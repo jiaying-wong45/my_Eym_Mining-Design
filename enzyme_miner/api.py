@@ -1,0 +1,53 @@
+"""Local ASGI service for the enzyme mining workflow."""
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from starlette.applications import Starlette
+from starlette.concurrency import run_in_threadpool
+from starlette.requests import Request
+from starlette.responses import JSONResponse
+from starlette.routing import Route
+
+from .agent import execute
+from .sources import CASES
+
+
+class ResearchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    request: str = Field(min_length=1, max_length=1000)
+    limit: int | None = Field(default=None, ge=1, le=30)
+    similarity: float = Field(default=0.95, ge=0.8, le=1.0)
+    species: str = Field(default="", max_length=140)
+    seed_examples: str = Field(default="", max_length=6500)
+    weights: dict[str, float] | None = None
+    sync: bool = False
+
+
+async def catalog(_request):
+    return JSONResponse({
+        "status": "ok",
+        "cases": [{"id": key, "title": case["title"], "input": case["target"]} for key, case in CASES.items()],
+    })
+
+
+async def research(http: Request):
+    try:
+        body = await http.body()
+        if len(body) > 8192:
+            return JSONResponse({"error": "请求体超出大小上限。"}, status_code=413)
+        query = ResearchRequest.model_validate_json(body)
+        result = await run_in_threadpool(
+            execute, query.request, query.limit, query.similarity, query.species, query.weights,
+            sync=query.sync, seed_examples=query.seed_examples,
+        )
+    except (ValidationError, ValueError) as error:
+        return JSONResponse({"error": str(error)}, status_code=422)
+    except OSError as error:
+        return JSONResponse({"error": str(error)}, status_code=503)
+    return JSONResponse(result)
+
+
+app = Starlette(routes=[
+    Route("/health", catalog),
+    Route("/research", research, methods=["POST"]),
+])

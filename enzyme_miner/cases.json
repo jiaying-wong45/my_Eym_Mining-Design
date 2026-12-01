@@ -1,0 +1,46 @@
+{
+  "ctp": {
+    "title": "CTP 六酶级联",
+    "doi": "10.1186/s40643-023-00724-6",
+    "target": "胞苷 → CTP",
+    "inputs": ["cytidine", "water", "atp", "polyp"],
+    "product": "ctp",
+    "stages": {"1": {"pH": 5.0, "temperature_C": 50}, "2": {"pH": 8.0, "temperature_C": 45}},
+    "observations": [
+      {"name": "起始胞苷", "value": 20, "unit": "mM", "context": "起始浓度"},
+      {"name": "阶段 I UMP", "value": 19.8, "unit": "mM", "context": "阶段 I 产物"},
+      {"name": "末端 CTP", "value": 16.5, "unit": "mM", "context": "完整级联约 10 h"}
+    ],
+    "cautions": ["终端 CTPS 的反馈抑制来自原论文观察", "两个阶段的 pH 和温度设定不同", "各步比活性的测定条件不同，无法据此确定级联限速步骤"],
+    "steps": [
+      {"id": "cda", "label": "胞苷脱氨酶", "equation": "cytidine + water -> uridine + ammonium", "ec": ["3.5.4.5"], "rhea": [16069], "lookup": ["3.5.4.5"], "stage": 1, "role": "core"},
+      {"id": "nk", "label": "尿苷激酶", "equation": "uridine + ATP -> UMP + ADP", "ec": ["2.7.1.48"], "rhea": [16825], "lookup": ["2.7.1.48"], "site_reference_accessions": ["A0A4R1GA85"], "stage": 1, "role": "core"},
+      {"id": "umpk", "label": "UMP 激酶", "equation": "UMP + ATP -> UDP + ADP", "ec": ["2.7.4.22", "2.7.4.14"], "rhea": [24400], "lookup": ["2.7.4.22", "2.7.4.14"], "site_reference_accessions": ["A0A7U4M0C5"], "stage": 2, "role": "core"},
+      {"id": "ndk", "label": "核苷二磷酸激酶", "equation": "UDP + ATP <=> UTP + ADP", "ec": ["2.7.4.6"], "rhea": [25098], "lookup": ["2.7.4.6"], "stage": 2, "role": "core"},
+      {"id": "ctps", "label": "CTP 合成酶", "equation": "UTP + ATP + ammonium -> CTP + ADP + phosphate", "ec": [], "related_ec": ["6.3.4.2"], "rhea": [16597], "lookup": ["6.3.4.2"], "site_reference_accessions": ["O67353"], "stage": 2, "role": "core"},
+      {"id": "ppk", "label": "聚磷酸激酶", "equation": "ADP + polyP -> ATP + shorter polyP", "ec": ["2.7.4.1"], "rhea": [19573], "direction_note": "应用方向与 Rhea 主条目的书写方向相反", "lookup": ["2.7.4.1"], "site_reference_accessions": ["A0A7U4M185"], "stage": 2, "applies_to_stages": [1, 2], "role": "auxiliary"}
+    ]
+  },
+  "penicillin_g": {
+    "title": "青霉素 G 四酶级联",
+    "doi": "10.1038/s41467-026-72466-w",
+    "target": "L-Cys + L-Val + phenylacetate → penicillin G",
+    "inputs": ["l-cys", "l-val", "atp", "phenylacetate", "coa", "oxygen"],
+    "product": "penicillin g",
+    "stages": {},
+    "observations": [
+      {"name": "完整四酶产率", "value": 3.0, "unit": "%", "context": "以 L-Val 为分母"},
+      {"name": "缩短三酶产率", "value": 18.2, "unit": "%", "context": "以预制 L-Cys-L-Val 为分母"},
+      {"name": "末端变体转化率", "value": 50.6, "unit": "%", "context": "以预制 PaaCV 为分母"}
+    ],
+    "cautions": ["论文指出 TabS 和末端 IPNS 的活性限制，前处理成分可能影响末端环化", "四酶总产率、三酶产率和末端转化率使用不同起始物", "前后两部分之间有换液处理，当前缺少候选的可比条件窗口"],
+    "steps": [
+      {"id": "tabs", "label": "TabS 二肽连接", "equation": "L-Cys + L-Val + ATP -> L-Cys-L-Val + ADP + phosphate", "ec": [], "rhea": [], "terms": ["L-amino acid ligase"], "stage": 1, "role": "core"},
+      {"id": "epi", "label": "二肽差向异构", "equation": "L-Cys-L-Val <=> L-Cys-D-Val", "ec": [], "related_ec": ["5.1.1.20"], "rhea": [], "terms": ["dipeptide epimerase"], "stage": 2, "role": "core"},
+      {"id": "phla", "label": "苯乙酸 CoA 连接", "equation": "phenylacetate + CoA + ATP -> phenylacetyl-CoA + AMP + diphosphate", "ec": ["6.2.1.30"], "rhea": [20956], "lookup": ["6.2.1.30"], "stage": 3, "role": "core"},
+      {"id": "transfer", "label": "硫酯交换及酰基迁移", "equation": "phenylacetyl-CoA + L-Cys-D-Val -> PaaCV + CoA", "ec": [], "rhea": [], "stage": 3, "role": "chemical"},
+      {"id": "ipns", "label": "工程化 IPNS 环化", "equation": "PaaCV + oxygen -> penicillin G + water", "ec": [], "related_ec": ["1.21.3.1"], "rhea": [], "related_rhea": [22428], "lookup": ["1.21.3.1"], "cofactors": ["Fe(II)"], "stage": 4, "role": "core"},
+      {"id": "catalase", "label": "过氧化氢酶", "equation": "2 hydrogen peroxide -> oxygen + 2 water", "ec": ["1.11.1.6", "1.11.1.21"], "rhea": [20309], "lookup": ["1.11.1.6", "1.11.1.21"], "stage": 4, "role": "auxiliary"}
+    ]
+  }
+}

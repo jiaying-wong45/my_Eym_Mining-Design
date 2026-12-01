@@ -1,0 +1,1186 @@
+"""Local Streamlit entry point for the same agent used by the CLI."""
+
+import sqlite3
+import sys
+from collections import Counter
+from datetime import datetime
+from importlib.util import find_spec
+from pathlib import Path
+from urllib.parse import urlencode
+
+import streamlit as st
+
+from combination_view import show_combination_results, show_design_plan
+from enzyme_miner.agent import (
+    LiteratureTextsRequired, PredictionMaterialsRequired, ReactionChoicesRequired, execute, finish_prediction_review,
+)
+from enzyme_miner.discovery import DISCOVERY_LABELS
+from enzyme_miner.esmfold import ESMFOLD_STATUS_LABELS
+from enzyme_miner.history import INTERRUPTED, finish_search, list_searches, load_search, save_search, update_search_options
+from enzyme_miner.literature_review import REVIEW_LABELS, SUBMISSION_LIMIT, pending_literature, validate_literature_text
+from enzyme_miner.models import host_key, solubility_model_hosts, solubility_prediction_model
+from enzyme_miner.prediction_materials import structure_material
+from enzyme_miner.seeds import examples as submitted_examples, submitted_sequence
+from enzyme_miner.residues import (
+    LITERATURE_STATUS_LABELS, REFERENCE_BASIS_LABELS, SITE_USE_LABELS, literature_links, paper_url,
+    residue_label, site_screen_summary, structure_site_label,
+)
+from enzyme_miner.review import (
+    METRIC_LABELS, REACTION_EVIDENCE_LABELS, coverage_counts, participating_sites,
+    predicted_value, prediction_gaps, prediction_missing_reason,
+)
+from enzyme_miner.structures import PDBE_STATUS_LABELS
+from enzyme_miner.swiss import SWISS_STATUS_LABELS
+from enzyme_miner.template_model import TEMPLATE_STATUS_LABELS
+from page_scrollbars import show_page_scrollbars
+
+PAGE_TITLE = "Eym-Mining&Design Agent"
+ASSETS = Path(__file__).parent / "assets"
+VIEWS = {"task": "挖酶任务", "results": "候选结果", "design": "突变设计", "evidence": "证据与日志", "history": "历史记录"}
+
+TASK_EXAMPLES = (
+    ("葡萄糖磷酸化", "D-glucose + ATP → D-glucose 6-phosphate + ADP", "P04807"),
+    ("甘油 → 甘油酸 → 丙酮酸", "甘油 → 甘油酸 → 丙酮酸", "QKN69540.1, WP_132585145.1"),
+    ("胞苷 → CTP", "胞苷 → CTP", ""),
+    ("D-lactate + NAD(+) → pyruvate + NADH", "D-lactate + NAD(+) → pyruvate + NADH", ""),
+    ("Ethyl acetate + water → ethanol + acetate", "Ethyl acetate + water → ethanol + acetate", ""),
+    ("5-Aminopentanal → 5-aminovalerate", "5-Aminopentanal → 5-aminovalerate", "NP_415903.4"),
+    ("L-lactic acid + NAD(+) → pyruvate + NADH", "L-lactic acid + NAD(+) → pyruvate + NADH", ""),
+    ("Pyruvate + L-glutamate → L-alanine + 2-oxoglutarate",
+     "Pyruvate + L-glutamate → L-alanine + 2-oxoglutarate", ""),
+    ("Succinate + FAD → fumarate + FADH2", "Succinate + FAD → fumarate + FADH2", ""),
+    ("Cyclohexanol → cyclohexanone → ε-caprolactone", "Cyclohexanol → cyclohexanone → ε-caprolactone", ""),
+)
+
+SCREENING_GOALS = {
+    "活性": ("kcat",),
+    "可溶性": ("solubility",),
+    "热稳定性": ("tm",),
+    "活性 + 可溶性": ("kcat", "solubility"),
+    "活性 + 热稳定性": ("kcat", "tm"),
+    "活性 + 可溶性 + 热稳定性": ("kcat", "solubility", "tm"),
+}
+
+PREDICTION_LABELS = {
+    "kcat": "预测 kcat（s⁻¹）",
+    "solubility": "可溶表达预测值（0–1）",
+    "tm": "预测 Tm（°C）",
+}
+
+SITE_GOALS = {"kcat": "活性", "tm": "热稳定性", "solubility": "可溶性"}
+SPECIES_OPTIONS = {
+    "": "不限物种",
+    "Escherichia coli": "大肠杆菌（Escherichia coli）",
+    "Bacillus subtilis": "枯草芽孢杆菌（Bacillus subtilis）",
+    "Saccharomyces cerevisiae": "酿酒酵母（Saccharomyces cerevisiae）",
+    "Arabidopsis thaliana": "拟南芥（Arabidopsis thaliana）",
+    "Oryza sativa": "水稻（Oryza sativa）",
+    "其他": "其他",
+}
+
+STRUCTURE_STATUS = {
+    "eligible": "参与结构排序",
+    "below_threshold": "低于结构排序阈值",
+    "shared_template": "与参考共享建模模板",
+    "template_dependent": "模板重建结构，比对供参考",
+    "partial_alignment": "已比较对应结构片段，供参考",
+    "no_structure": "缺少可用结构",
+    "alignment_failed": "结构比对未完成",
+    "reference": "本步结构参考",
+    "not_aligned": "已取得结构，待比对",
+}
+
+
+def show_structure_alignment(alignment):
+    if reference := alignment.get("reference_accession"):
+        st.write(f"比对对象为本步参考酶 {reference}。")
+    scope = "局部" if alignment.get("partial") else "整体"
+    score = f"US-align {scope} TM-score 为 {alignment['tm_score']:.3f}"
+    if alignment.get("tm_reference") is not None and alignment.get("tm_candidate") is not None:
+        score += (f"（参考链归一化 {alignment['tm_reference']:.3f}，"
+                  f"候选链归一化 {alignment['tm_candidate']:.3f}，取较小值）")
+    st.write(f"{score}。"
+             f"参考与候选覆盖率分别为 {alignment['reference_coverage']:.1%} 和 {alignment['candidate_coverage']:.1%}，"
+             f"RMSD 为 {alignment['rmsd_A']:.2f} Å。")
+    if alignment.get("partial"):
+        st.caption(f"两条序列共有 {alignment['aligned_residues']:,} 个对应残基纳入比对。"
+                   "覆盖率以各自的完整序列为分母，局部 TM-score 供参考。")
+    for label, key in (("参考结构", "reference_structure"), ("候选结构", "candidate_structure")):
+        structure = alignment[key]
+        identifier = structure["id"]
+        detail = f"{structure['type']}，链 {structure['chain']}"
+        if structure.get("partial"):
+            detail += f"，可用坐标范围 {structure['residue_start']}–{structure['residue_end']}"
+        if "mean_plddt" in structure:
+            detail += f"，纳入比对残基的平均 pLDDT 为 {structure['mean_plddt']:.1f}"
+        if "qmean_disco" in structure:
+            detail += f"，QMEANDisCo 为 {structure['qmean_disco']:.3f}"
+            if structure.get("template"):
+                detail += f"，模板为 {structure['template']}"
+        if url := structure.get("url"):
+            identifier = f"[{identifier}]({url})"
+        st.markdown(f"{label}采用 {detail}。 {identifier}")
+
+
+def show_combination_member(label, row, step):
+    st.markdown(f"**{label} · {row['name']}（{row['accession']}）**")
+    grade = row["evidence"]
+    st.write(f"{row['organism']}。{grade} 级 · {REACTION_EVIDENCE_LABELS[grade]}。{row['reason']}")
+    missing_structure = row.get("structure_status") == "no_structure"
+    if missing_structure:
+        gap = next((item for item in step.get("structure_search", {}).get("structure_gaps", ())
+                    if item["accession"] == row["accession"]), {})
+        fallbacks = gap.get("fallbacks", {})
+        reasons = [
+            SWISS_STATUS_LABELS.get(gap.get("status", row.get("modeling_status"))),
+            ESMFOLD_STATUS_LABELS.get(fallbacks.get("esmfold")),
+            TEMPLATE_STATUS_LABELS.get(fallbacks.get("template")),
+            TEMPLATE_STATUS_LABELS.get(fallbacks.get("regional_template")),
+        ]
+        detail = "；".join(dict.fromkeys(reason for reason in reasons if reason))
+        st.caption(f"{row['accession']} 缺少可用的三维坐标。{detail}" if detail
+                   else f"{row['accession']} 缺少可用的三维坐标，本次记录未保存建模详情。")
+    estimates = []
+    for metric, label in PREDICTION_LABELS.items():
+        value = row["performance"].get(metric)
+        evidence = row.get("performance_evidence", {}).get(metric) or {}
+        host = f" · 宿主 {evidence['expression_host']}" if evidence.get("expression_host") else ""
+        origin = "待补" if value is None else "探索性预测" if evidence.get("origin") == "exploratory_baseline" else "实测"
+        estimates.append({
+            "指标": label, "值": value, "来源": origin + host,
+            "预测缺失原因": prediction_missing_reason(step, row, metric)
+            if predicted_value(row, metric) is None else "",
+        })
+    st.dataframe(estimates, hide_index=True, alt="候选酶的性能数值、来源和缺失原因")
+    if alignment := row.get("structure_alignment"):
+        show_structure_alignment(alignment)
+    status = STRUCTURE_STATUS.get(row.get("structure_status"), "暂缺结构比对")
+    if not missing_structure:
+        st.write(status)
+    if model := row.get("coordinate_source"):
+        st.caption(f"{model['type']} · {model['file']} · 序列覆盖率 {model['coordinate_coverage']:.1%}。")
+        if model.get("confidence_filtered_fragment"):
+            st.caption("仅保留 pLDDT ≥ 70 的坐标。局部比对覆盖率以候选全序列计算。")
+        if model.get("backbone_only"):
+            if model.get("partial"):
+                st.caption("此同源模型提供局部主链坐标。侧链构象需要独立模型或实验结构。")
+            else:
+                st.caption("此同源模型提供全序列主链坐标，可用于整体结构叠合。侧链构象需要独立模型或实验结构。")
+        if model.get("template_dependent"):
+            template = model["template"]
+            if template_accession := model.get("template_accession"):
+                template = f"{template_accession} · {template}"
+            if url := model.get("template_url"):
+                template = f"[{template}]({url})"
+            coverage_label = "所建片段的模板主链覆盖" if model.get("partial") else "初始模板主链覆盖"
+            st.caption(f"模板序列一致性 {model['template_sequence_identity']:.1%}，"
+                       f"{coverage_label} {model['template_backbone_coverage']:.1%}。{template}")
+    if screen := row.get("residue_screen"):
+        sites = [
+            {"关键位点": f"{site['reference']}{site['position']}",
+             "候选结构对应": residue_label(site["structure"]), "复核结果": structure_site_label(site),
+             "用法": SITE_USE_LABELS[site["mode"]],
+             "参考资料": paper_url(site)}
+            for site in screen["sites"]
+        ]
+        if sites:
+            st.dataframe(sites, hide_index=True, column_config={"参考资料": st.column_config.LinkColumn()})
+    if not row.get("residue_screen", {}).get("sites"):
+        st.caption("暂无已核验的候选关键位点对应关系。")
+    links = [f"[蛋白记录]({row['source']})"]
+    if row.get("literature_source"):
+        links.append(f"[反应实验论文]({row['literature_source']})")
+    links.extend(f"[PubMed {pmid}](https://pubmed.ncbi.nlm.nih.gov/{pmid}/)" for pmid in row.get("pubmed", ()))
+    st.markdown(" · ".join(links))
+
+
+def show_prediction_summary(step, proteins):
+    prediction = step["performance_prediction"]
+    total = prediction["candidate_count"]
+    scored = prediction["complete_scores"]
+    if not total:
+        return
+    st.caption(f"{total} 条候选中有 {scored} 条获得所选目标的完整评分。")
+    for metric, reason, count in prediction_gaps(step, proteins):
+        st.caption(f"{METRIC_LABELS[metric]} · {count} 条缺少预测值。{reason}。")
+    if context := prediction.get("activity_context"):
+        if context["substrate"]:
+            compounds = "、".join(row["name"] for row in context["reactants"])
+            temperature, ph = context["conditions"]
+            st.caption(f"活性预测反应物为 {compounds}。"
+                       f"温度 {f'{temperature:g} °C' if temperature is not None else '未知'}，"
+                       f"pH {f'{ph:g}' if ph is not None else '未知'}。")
+
+
+def show_literature_sites(screen):
+    verified = []
+    lookups = []
+    for entry in sorted(screen["references"], key=lambda item: item.get("reference_basis") != "structure"):
+        metric = SITE_GOALS[entry["metric"]]
+        search = entry["literature"]
+        status = search["status"]
+        identity = {"文献参考酶": f"{entry['seed']}（{entry['accession']}）",
+                    "参考来源": REFERENCE_BASIS_LABELS.get(entry.get("reference_basis"), "历史记录"), "目标": metric}
+        lookups.append({**identity, "文献检索": (
+            f"{search.get('provider', '公开数据库')}返回 {len(search['papers'])} 条线索"
+            if status == "ok" else LITERATURE_STATUS_LABELS.get(status, status)
+        ), "核验位点数": len(entry["sites"])})
+        for site in entry["sites"]:
+            verified.append({
+                **identity,
+                "参考位点": f"{site['reference']}{site['position']}",
+                "论文变体残基": site.get("reported_residue"),
+                "用法": SITE_USE_LABELS[site["mode"]],
+                "实验依据": site["evidence"], "论文": paper_url(site),
+            })
+    if lookups:
+        st.dataframe(lookups, hide_index=True, height=min(306, 36 * (len(lookups) + 1)))
+    if verified:
+        st.markdown("**已核验的参考位点**")
+        st.dataframe(verified, hide_index=True, column_config={"论文": st.column_config.LinkColumn()})
+        checks = screen["counts"]
+        if checks.get("priority_review"):
+            st.caption(f"{checks['priority_review']} 条候选完成位点结构核查流程。"
+                       f"其中 {checks.get('priority_supported', 0)} 条获得排序支持，"
+                       f"{checks.get('priority_caution', 0)} 条因论文已证实的不利残基降低优先级。"
+                       "局部结构证据不足的候选沿用原有排序依据。")
+        if checks.get("matched") or checks.get("different") or checks.get("pending"):
+            st.caption(f"核查 {checks['checked']} 条候选。"
+                       f"整体和局部结构比对支持保留必需位点的有 {checks.get('matched', 0)} 条，"
+                       f"必需位点结构对应残基不同的有 {checks.get('different', 0)} 条，"
+                       f"必需位点结构证据待补的有 {checks.get('pending', 0)} 条。")
+        elif not checks.get("checked"):
+            st.caption("已核对论文位点及参考序列，本次结果暂未逐条复核候选酶的对应位点。")
+        if advisory := checks.get("advisory"):
+            st.caption(f"其中 {advisory} 条候选执行辅助位点比较，局部对应与证据状态见候选详情。")
+        if checks.get("checked"):
+            st.caption("序列位点出现差异时继续做结构复核。"
+                       "用参考酶的实验结构叠合候选结构，核对关键位点及其邻近 Cα。")
+        if checks.get("direct_evidence_exception"):
+            st.caption(f"{checks['direct_evidence_exception']} 条候选有目标反应的直接实验依据，照常参与排序。")
+    if reviews := screen.get("paper_review"):
+        st.markdown("**文献核验记录**")
+        st.dataframe([
+            {"参考酶": row["accession"], "论文": row["title"], "核验材料": row["source"] or "未取得文本",
+             "来源": row.get("provider"), "反应方向": row.get("direction_check", "—"),
+             "核验结论": REVIEW_LABELS[row["status"]], "原文链接": paper_url(row)}
+            for row in reviews
+        ], hide_index=True, height=285, alt="逐篇核验参考酶、反应方向和关键位点的结果",
+            column_config={"原文链接": st.column_config.LinkColumn()})
+    elif papers := list(literature_links(screen)):
+        st.markdown("**可查阅的文献线索**")
+        st.dataframe([
+            {"参考酶": f"{item['seed']}（{item['accession']}）", "论文": item["title"],
+             "索引": item["provider"], "原文链接": item["url"]}
+            for item in papers
+        ], hide_index=True, height=238, column_config={"原文链接": st.column_config.LinkColumn()})
+    if disagreements := screen.get("sequence_disagreements"):
+        st.markdown(f"**序列位点差异的结构复核（{len(disagreements)} 条候选）**")
+        rows = []
+        for candidate in disagreements:
+            alignment = candidate["structure_alignment"]
+            source = alignment["candidate_structure"] if alignment else None
+            for site in candidate["sites"]:
+                rows.append({
+                    "蛋白编号": candidate["accession"],
+                    "参考位点": f"{site['reference']}{site['position']}",
+                    "序列对应位点": residue_label(site),
+                    "结构对应位点": residue_label(site["structure"]),
+                    "参考结构": alignment["reference_structure"]["id"] if alignment else None,
+                    "候选结构来源": f"{source['type']} · {source['id']}" if source else None,
+                    "TM-score": round(alignment["tm_score"], 3) if alignment else None,
+                    "局部结构判断": structure_site_label(site),
+                })
+        st.dataframe(rows, hide_index=True)
+
+
+def site_summary(screen):
+    return "、".join(
+        f"{site['reference']}{site['position']} → {residue_label(site['structure'])}"
+        f"（{structure_site_label(site)}）"
+        for site in screen["sites"]
+    ) or "暂无适用位点"
+
+
+def show_excluded_reaction_directions(excluded):
+    for item in excluded:
+        opposite = item["opposite_rhea_id"]
+        st.caption(f"RHEA:{item['rhea_id']} · 人工审核的催化注释仅支持相反方向。"
+                   f" [查看已有证据的 Rhea 方向](https://www.rhea-db.org/rhea/{opposite})")
+
+
+def show_step_sources(step, proteins):
+    st.write(step["equation"])
+    if (submitted := step.get("input_equation")) and submitted != step["equation"]:
+        st.caption(f"输入方程式 · {submitted}")
+    if method := DISCOVERY_LABELS.get(step.get("discovery_method")):
+        st.caption(f"检索依据 · {method}")
+    if source := step.get("chemical_source"):
+        st.caption(f"[查看自发反应依据]({source})")
+    if source := step.get("kegg_url"):
+        st.caption(f"[查看 KEGG 反应记录]({source})")
+    for note in step.get("seed_warnings", ()):
+        st.warning(note)
+    if note := step.get("candidate_source_issue"):
+        st.warning(note)
+    if analogues := step.get("analogy_evidence"):
+        st.info("这些候选来自同类化学转化。目标底物上的活性仍需验证。")
+        for reference in analogues:
+            identifier = reference["rhea"]
+            st.caption(f"{reference['equation']} · [RHEA:{identifier}](https://www.rhea-db.org/rhea/{identifier})")
+    if publications := step.get("reaction_publications"):
+        detail = LITERATURE_STATUS_LABELS.get(publications["status"], f"找到 {len(publications['papers'])} 篇待核验论文")
+        st.caption(f"论文线索 · {detail}")
+        for paper in publications["papers"]:
+            url = (f"https://doi.org/{paper['doi']}" if paper.get("doi") else
+                   f"https://pubmed.ncbi.nlm.nih.gov/{paper['pmid']}/" if paper.get("pmid") else None)
+            st.caption(f"[{paper['title']}]({url})" if url else paper["title"])
+        if publications["papers"]:
+            st.caption("论文与目标反应及蛋白的对应关系待核验。")
+    show_excluded_reaction_directions(step.get("excluded_reaction_directions", ()))
+    if step.get("resolution_error"):
+        st.warning(step["resolution_error"])
+        if site_screen := step.get("literature_site_screen"):
+            show_literature_sites(site_screen)
+        return
+    if step.get("experiments"):
+        st.caption(f"[查看本步的实验论文](https://doi.org/{step['doi']})")
+    if mining := step.get("seed_mining"):
+        if mining["seeds"]:
+            seeds = "、".join(f"{seed['name']}（{seed['accession']}）" for seed in mining["seeds"])
+            st.caption(f"参考酶为 {seeds}。")
+        else:
+            st.warning("未核验到参考酶的完整序列，请启用联网获取。")
+    if step.get("rhea_url"):
+        omitted = step["unprovided_participants"]
+        note = f"输入省略了 {omitted} 个参与物，完整方程式如上。 " if omitted else ""
+        st.caption(f"{note}[查看 Rhea 反应记录]({step['rhea_url']})")
+        if accessions := step.get("direction_evidence", {}).get("accessions"):
+            links = "、".join(f"[{protein}](https://www.uniprot.org/uniprotkb/{protein}/entry)"
+                            for protein in accessions[:3])
+            st.caption(f"该方向有 {len(accessions)} 条人工审核的酶注释。{links}")
+        if step["query_rows"].get("species_fallback_to_global"):
+            st.caption("部分物种结果来自本地候选快照，启用联网可按物种补充查询。")
+    if site_screen := step.get("literature_site_screen"):
+        show_literature_sites(site_screen)
+    if structure := step.get("structure_search"):
+        for reference in structure["references"]:
+            if reference.get("selection") == "reviewed_reaction_annotation":
+                st.caption(f"自动采用 {reference['accession']} 的结构作为参考。"
+                           "该酶有人工审核的反应注释，当前方向的实验依据仍待核验。")
+        for check in structure.get("reference_sources", ()):
+            if mapped := check.get("uniparc_accessions"):
+                st.caption(f"{check['accession']} · UniParc 全序列核对通过 {', '.join(mapped)}。")
+            if label := PDBE_STATUS_LABELS.get(check.get("pdbe")):
+                st.caption(f"{check['accession']} · PDBe 补查。{label}。")
+        aligned = structure["statuses"].get("eligible", 0)
+        compared = sum(structure["statuses"].get(label, 0)
+                       for label in ("eligible", "below_threshold", "template_dependent", "shared_template", "partial_alignment"))
+        if "candidates_with_coordinates" in structure:
+            st.caption(f"{structure['candidates_with_coordinates']}/{structure['candidates']} 个候选已取得可用三维结构，"
+                       f"其中 {compared} 个完成比对，{aligned} 个达到结构计分条件。")
+        if structure["statuses"].get("shared_template"):
+            st.caption("共享模板可使比对分数偏高，这类分数列作参考。")
+        if partial := structure["statuses"].get("partial_alignment"):
+            st.caption(f"{partial} 个候选完成局部结构比对，覆盖率和局部 TM-score 供参考。")
+        if structure["status"] == "no_reference":
+            st.caption("本步缺少结构参考酶，可填写已知示例酶。")
+        elif structure["status"] == "no_reference_structure":
+            st.caption("本步暂缺可用的参考酶三维结构。")
+        elif structure["status"] == "aligner_unavailable":
+            st.caption("当前环境未检测到 US-align。")
+        if structure.get("af3") in {"not_configured", "missing_dependencies"}:
+            st.caption("部分序列缺少可下载的合格结构。AlphaFold 3 本地推理环境尚未配置完整。")
+        elif structure.get("af3") == "prediction_failed":
+            st.caption("AlphaFold 3 预测运行未完整完成，已生成的合格结构仍可参与比对。")
+        if swiss := structure.get("swiss_model"):
+            st.caption(f"SWISS-MODEL 补充了 {swiss.get('repository', 0)} 份公开仓库模型，"
+                       f"提交建模取得 {swiss.get('modeled', 0)} 份模型，"
+                       f"保留了 {swiss.get('partial_model', 0)} 份可核验的局部模型。")
+        if alternatives := structure.get("fallback_models"):
+            esm = alternatives["esmfold"].get("modeled", 0)
+            rebuilt = alternatives["template"].get("modeled", 0)
+            if esm or rebuilt:
+                st.caption(f"备选建模获得 {esm} 份 ESMFold 结构和 {rebuilt} 份本地模板重建坐标。"
+                           "模板重建比对仅供参考。")
+            if regional := alternatives.get("regional_template", {}).get("modeled"):
+                st.caption(f"另有 {regional} 份局部主链由本地同源模板建模获得，覆盖率供参考。")
+        if gaps := structure.get("structure_gaps"):
+            st.dataframe([
+                {"待补结构的蛋白编号": row["accession"],
+                 "SWISS-MODEL": SWISS_STATUS_LABELS.get(row["status"], "尚缺可用结构"),
+                 "ESMFold": ESMFOLD_STATUS_LABELS.get(row.get("fallbacks", {}).get("esmfold")),
+                 "本地模板重建": TEMPLATE_STATUS_LABELS.get(row.get("fallbacks", {}).get("template")),
+                 "局部模板建模": TEMPLATE_STATUS_LABELS.get(row.get("fallbacks", {}).get("regional_template"))}
+                for row in gaps
+            ], hide_index=True, height=min(258, 40 + 35 * len(gaps)))
+    if step.get("performance_prediction"):
+        show_prediction_summary(step, proteins)
+
+
+
+def show_evidence(result, run_number):
+    steps = result["steps"]
+    if steps:
+        with st.container(border=True):
+            selected_step = st.selectbox(
+                "查看反应步骤", range(len(steps)), format_func=lambda index: steps[index]["label"],
+                key=f"evidence_step_{run_number}", persist_state="session",
+            )
+            step = steps[selected_step]
+            show_step_sources(step, result["candidate_pool"].get(step["id"], ()))
+
+    trace = result.get("tool_trace", [])
+    st.subheader("运行记录")
+    progress_events = [event for event in trace if event["tool"] == "run_progress"]
+    if progress_events:
+        st.dataframe(
+            [{"进度": f"{event['progress']}%", "执行步骤": event["message"]} for event in progress_events],
+            hide_index=True, height="content", alt="本次挖酶分析的实际执行步骤和进度",
+        )
+    if trace:
+        with st.expander("工具执行记录", icon=":material/terminal:"):
+            st.json(trace)
+    else:
+        st.caption("这份结果没有附带工具执行记录。")
+
+
+def set_task_example(reaction, examples):
+    st.session_state.task_request = reaction
+    st.session_state.task_examples = examples
+
+
+def show_task_settings():
+    st.session_state.setdefault("task_request", "胞苷 → CTP")
+    settings, context = st.columns((3, 2), gap="medium")
+    with settings, st.container(border=True, key="reaction_workspace"):
+        st.subheader("反应与筛选条件")
+        request = st.text_area(
+            "反应式", height=96, key="task_request", persist_state="session",
+        )
+        st.caption(
+            "- **简式**可填 `底物 → 产物`，多步反应依次写出中间产物。\n"
+            "- **完整反应式**按反应顺序每行填一条，程序会识别相邻两步共有的中间体。\n"
+            "- **化合物名称**支持中文全称、英文全称和 ChEBI 编号。"
+        )
+        examples = st.text_area(
+            "示例酶（可选）", height=88, key="task_examples", persist_state="session",
+            placeholder="例如 P04807、WP_132585145.1，或粘贴氨基酸序列",
+            help="支持蛋白编号、已登记酶简称、原始氨基酸序列和 FASTA。",
+        )
+        st.caption(
+            "- **UniProt 蛋白编号**可填 `P04807`，末位缺失时可联网核对。\n"
+            "- **NCBI 蛋白编号**可填 `BAB21578.1`，也可省略版本号或填较长的编号前缀。\n"
+            "- **NCBI 核酸编号**通过 CDS 注释查找唯一对应的蛋白编号。\n"
+            "- **蛋白序列**可直接粘贴。多条序列可按 FASTA 格式粘贴，编号列表用逗号分隔。\n"
+            "- **多步反应**示例酶可少填或乱序输入。智能体按反应证据对应，空缺步骤自动检索参考酶。"
+        )
+        screening_goal = st.selectbox(
+            "主要筛选目标", tuple(SCREENING_GOALS), key="task_goal", persist_state="session",
+        )
+        st.caption(
+            "- **性能指标**数据具备时，评估活性、可溶性和热稳定性。\n"
+            "- **排序权重**所选指标按双倍权重计入综合排序。"
+        )
+        source_field, host_field = st.columns(2, gap="small")
+        with source_field:
+            species = st.selectbox(
+                "来源物种", SPECIES_OPTIONS, format_func=SPECIES_OPTIONS.__getitem__,
+                key="task_species", persist_state="session", help="按候选酶的来源学名筛选。",
+            )
+            custom_species = species == "其他"
+            if custom_species:
+                species = st.text_input("来源物种学名", placeholder="例如 Penicillium rubens",
+                                        key="task_custom_species", persist_state="session").strip()
+        with host_field:
+            host_options = {
+                "": f"跟随来源物种（{species}）" if species else "请选择表达宿主",
+                **{host: label for host, label in SPECIES_OPTIONS.items() if host not in {"", "其他"}},
+                "Komagataella phaffii": "毕赤酵母（Komagataella phaffii）",
+            }
+            common_host_keys = {host_key(host) for host in host_options}
+            host_options.update({host: host for host in solubility_model_hosts() if host_key(host) not in common_host_keys})
+            host_options["其他"] = "其他"
+            selected_host = st.selectbox(
+                "表达宿主", host_options, format_func=host_options.__getitem__,
+                key="expression_host_option", persist_state="session",
+                help="- 选择计划用来表达候选酶的生物。\n- 可溶表达模型按所选宿主匹配。",
+            )
+            if selected_host == "其他":
+                expression_host = st.text_input(
+                    "表达宿主学名", placeholder="例如 Corynebacterium glutamicum",
+                    key="task_custom_host", persist_state="session",
+                ).strip()
+            else:
+                expression_host = selected_host or species
+        sync = st.checkbox(
+            "联网补齐候选与结构数据", value=True, key="task_sync", persist_state="session",
+        )
+        st.caption(
+            "- **开启时**补查候选、示例酶和底物结构，并尝试在线建模。\n"
+            "- **关闭时**候选查询和结构预测使用本地快照与模型。\n"
+            "- **文献核验**每次运行自动联网检索和取文。"
+        )
+    with context, st.container(border=True, key="workflow_card"):
+        st.subheader("运行前检查")
+        st.markdown("**数据来源**")
+        st.caption("候选与结构数据联网补齐，文献自动回查。" if sync
+                   else "候选与结构数据使用本地快照与模型，文献自动联网回查。")
+        st.markdown("**可溶表达模型**")
+        if custom_species and not species:
+            st.caption("填写来源物种后可核对将使用的模型。")
+        else:
+            model = solubility_prediction_model(expression_host)
+            if model is None:
+                st.warning("目前缺少可用的可溶表达模型，结果中会标明该项缺失。")
+            else:
+                _, card = model
+                actual_host = card["expression_host"]
+                model_name = card["model_name"]
+                if host_key(expression_host) == host_key(actual_host):
+                    st.caption(f"将使用 {actual_host} 的 {model_name} 模型预测可溶表达。")
+                else:
+                    reason = f"当前缺少适用于 {expression_host} 的可溶表达模型" if expression_host else "当前未选择表达宿主"
+                    st.warning(
+                        f"- **使用后备模型的原因** {reason}。\n"
+                        f"- **实际使用的模型** 大肠杆菌的 {model_name}，预测值按大肠杆菌宿主解释。"
+                    )
+    with context, st.container(border=True, key="task_examples_card", gap="xsmall"):
+        st.subheader("反应示例")
+        st.caption("点击可填入反应和示例酶，提交前可编辑。")
+        for index, (label, reaction, accessions) in enumerate(TASK_EXAMPLES):
+            st.button(label, key=f"fill_example_{index}", width="stretch", wrap=True, icon=":material/arrow_left_alt:",
+                      on_click=set_task_example, args=(reaction, accessions))
+
+    emphasis = SCREENING_GOALS[screening_goal]
+    return {
+        "request": request, "species": species,
+        "weights": {metric: 2 if metric in emphasis else 1 for metric in PREDICTION_LABELS},
+        "sync": sync, "seed_examples": examples, "exploratory_models": True,
+        "expression_host": expression_host,
+    }, custom_species and not species
+
+
+def show_reference_mappings(events):
+    for event in events:
+        if event["tool"] == "resolve_nucleotide_seed":
+            st.caption(f"示例酶编号已转换 · {event['nucleotide']} → {event['protein']}")
+        elif event["tool"] == "resolve_protein_version":
+            st.caption(f"示例酶版本已核验 · {event['submitted']} → {event['protein']}")
+        elif event["tool"] == "resolve_protein_completion":
+            st.caption(f"示例酶编号已补全 · {event['submitted']} → {event['protein']}")
+        elif event["tool"] == "resolve_seed_crossref":
+            st.caption(f"示例酶对应 UniProt 条目 · {event['protein']} → {event['uniprot']}")
+        elif event["tool"] == "match_seed_reaction":
+            if event["status"] == "ok":
+                st.caption(f"{event['submitted']} → {event['label']} · {event['accession']} · {event['basis']}")
+            else:
+                st.warning(f"{event['submitted']} · {event['message']}")
+
+
+def show_result_summary(result, options):
+    data_mode = "允许联网补齐" if options.get("sync") else "本地快照与模型"
+    st.caption(f"本次候选与结构数据 · {data_mode}。")
+    if result.get("literature_online"):
+        st.caption("本次文献核验已启用自动联网回查。")
+    trace = result.get("tool_trace", ())
+    show_reference_mappings(trace)
+    name_statuses = {
+        "ok": "已核验", "source_unavailable": "名称数据库暂不可用", "not_cached": "本地暂无名称记录",
+        "no_exact_name": "暂无精确对应", "no_chebi_identifier": "缺少 ChEBI 编号",
+        "ambiguous": "存在多个对应", "unverified_chebi_identifier": "ChEBI 记录待核验",
+    }
+    name_mappings = [
+        {"输入名称": event["input_name"], "标准英文名": event.get("english_name"), "ChEBI": event.get("chebi"),
+         "匹配状态": name_statuses[event["status"]]}
+        for event in trace if event["tool"] == "resolve_compound_name"
+    ]
+    if name_mappings:
+        st.dataframe(name_mappings, hide_index=True, alt="输入化合物的中文名称、标准英文名和核验状态")
+    if solubility := result["applied_exploratory_models"].get("solubility"):
+        host = solubility.get("expression_host")
+        model_name = solubility.get("model_name")
+        model_label = f"{model_name} 模型" if model_name else "模型"
+        if solubility.get("fallback"):
+            st.warning(f"本次使用大肠杆菌（{host}）的后备{model_label}，可溶表达分按该宿主解释。")
+        elif host:
+            st.caption(f"本次使用 {host} 的 {model_label}预测可溶表达。")
+    if result["species_filter"]:
+        st.caption(f"本次结果按来源物种「{result['species_filter']}」筛选。")
+    steps, candidates, combinations = st.columns(3, gap="small")
+    candidate_count = sum(len(rows) for rows in result["candidate_pool"].values())
+    steps.metric("反应步骤", len(result["steps"]), border=True)
+    candidates.metric("候选条目", candidate_count, border=True)
+    combinations.metric("排序条目", result["combination_ranking"]["count"], border=True)
+    if not candidate_count:
+        st.info("本次没有取得候选酶序列，尚未进入性能预测。下方列出了各步骤的检索状态。")
+    excluded = result["combination_ranking"].get("excluded_by_sites", {})
+    applied_sites = participating_sites(result)
+    discovery = []
+    for step in result["steps"]:
+        method = "chemical" if step["role"] == "chemical" else step.get("discovery_method")
+        references = (step.get("structure_search") or {}).get("references", [])
+        if method in DISCOVERY_LABELS:
+            lookup = step.get("reference_selection", {})
+            selection = {"provided": "示例酶", "literature": "文献参考", "database": "自动检索"}.get(lookup.get("basis"))
+            lookup_ids = "、".join(item["accession"] for item in lookup.get("proteins", ()))
+            reference_origin = f"{selection} · {lookup_ids or '暂无匹配'}" if selection else "—"
+            if step.get("resolution_error") and not lookup_ids:
+                reference_origin = "反应未匹配，尚未检索参考酶"
+            reference_labels = [
+                f"{ref['accession']}（自动）" if ref.get("selection") in {"direct_evidence", "reviewed_reaction_annotation"}
+                else ref["accession"] for ref in references
+            ]
+            discovery.append({
+                "反应步骤": step["label"], "检索依据": DISCOVERY_LABELS[method],
+                "去冗余候选": len(result["candidate_pool"].get(step["id"], ())),
+                "参考酶来源": reference_origin,
+                "本步结构参考酶": "、".join(reference_labels) or "—",
+                "参与筛选的位点": "、".join(
+                    f"{accession} {residue}{position}" + (f"（{SITE_GOALS[metric]}）" if metric in SITE_GOALS else "")
+                    for accession, position, residue, metric in applied_sites.get(step["id"], ())
+                ) or "—",
+                "关键位点筛选": site_screen_summary(step, len(excluded.get(step["id"], ()))),
+            })
+    if discovery:
+        st.dataframe(
+            discovery, hide_index=True,
+            column_config={
+                "参与筛选的位点": st.column_config.TextColumn(
+                    help="参考酶编号、参考序列中的残基位置及筛选目标。仅列出实际用于候选过滤或排序的位点。"
+                ),
+            },
+            alt="各反应步骤的候选数量、结构参考酶和实际用于筛选的位点",
+        )
+    unmatched = [{"反应步骤": step["label"], "原因": step["resolution_error"]}
+                 for step in result["steps"] if step.get("resolution_error")]
+    if unmatched:
+        st.warning(f"有 {len(unmatched)} 个反应步骤未匹配，无法生成包含这些步骤的完整酶组合。")
+        st.dataframe(unmatched, hide_index=True, alt="未匹配到反应记录的步骤及原因")
+    query_issues = [{"反应步骤": step["label"], "检索备注": note}
+                    for step in result["steps"]
+                    for note in [*step.get("seed_warnings", ()), step.get("candidate_source_issue")] if note]
+    if query_issues:
+        st.dataframe(query_issues, hide_index=True, alt="各步骤的示例酶和候选数据库检索备注")
+    gaps = [
+        {"反应步骤": step["label"], "指标": PREDICTION_LABELS[metric], "缺值候选数": count, "原因": reason}
+        for step in result["steps"]
+        for metric, reason, count in prediction_gaps(step, result["candidate_pool"].get(step["id"], ()))
+    ]
+    if gaps:
+        st.markdown("**预测值缺失原因**")
+        st.dataframe(gaps, hide_index=True, alt="各反应步骤缺少预测值的具体原因")
+    structures = [
+        {"反应步骤": step["label"], "反应物": reactant["name"], "来源": reactant["source"]}
+        for step in result["steps"]
+        for reactant in ((step.get("performance_prediction") or {}).get("activity_context") or {}).get("reactants", ())
+        if reactant.get("provided_by_user")
+    ]
+    if structures:
+        with st.expander("查看本次补充的反应物结构来源"):
+            st.dataframe(structures, hide_index=True, alt="用户补充的反应物、所属反应步骤和来源")
+    coverage = []
+    for step, counts in coverage_counts(result):
+        activity = (step.get("performance_prediction") or {}).get("activity_context") or {}
+        missing = "、".join(activity.get("missing_reactants", ()))
+        count = counts["total"]
+        coverage.append({
+            "反应步骤": step["label"],
+            "已有活性值": f"{counts['activity']}/{count}",
+            "缺少可用化学结构的反应物": missing or "—",
+            "可用三维坐标": f"{counts['coordinates']}/{count}",
+            "已完成结构比对": f"{counts['compared']}/{count}",
+            "结构比对可计分": f"{counts['alignment']}/{count}",
+        })
+    if coverage:
+        with st.expander("查看各步骤活性与结构覆盖", icon=":material/analytics:"):
+            st.dataframe(coverage, hide_index=True, alt="各步骤活性预测和三维结构的覆盖情况")
+            st.caption("三维坐标取得后仍需与同一步参考酶比对，达到相似度和覆盖率要求才计分。"
+                       "参考酶本身参与选酶排序，结构列跳过自比对。"
+                       "详细建模状态可在「证据与日志」查看。")
+
+
+def show_search_history(username, run_number):
+    st.title("历史记录")
+    st.caption(f"用户名 · {username}")
+    try:
+        records = list_searches(username)
+        if not records:
+            st.info("这个用户名下还没有检索记录。")
+            return
+        counts = Counter(record["run_date"] for record in records)
+        status_labels = {
+            "completed": "已完成", "partial": "部分结果", "empty": "无候选",
+            "failed": "失败", "interrupted": "已中断", "unsaved": "暂无结果",
+            "awaiting_reactions": "待选反应路径", "awaiting_literature": "待补充文献",
+            "awaiting_prediction": "待确认预测缺项",
+        }
+        labels = {}
+        for record in records:
+            date = record["run_date"]
+            if counts[date] > 1:
+                date += f" #{record['daily_number']}"
+            preview = " ".join(record["request"].split())
+            if len(preview) > 68:
+                preview = preview[:68] + "…"
+            labels[record["id"]] = f"{date} · {status_labels[record['status']]} · {preview or '空反应式'}"
+        chosen = st.selectbox("检索记录", tuple(labels), index=None, format_func=labels.__getitem__, key="history_search")
+        if chosen is None:
+            return
+        saved = load_search(username, chosen)
+    except (OSError, sqlite3.Error, ValueError):
+        st.error("无法读取本机历史记录。")
+        return
+    if saved is None:
+        return
+    options = saved["options"]
+    info = next(record for record in records if record["id"] == chosen)
+    st.caption(f"提交时间 · {info['created_at'][:10]} {info['created_at'][11:19]}")
+    st.text(options.get("request", info["request"]) or "空反应式")
+    example_labels = ["氨基酸序列" if submitted_sequence(entry) is not None else entry
+                      for entry in submitted_examples("", options.get("seed_examples", ""))]
+    st.caption(f"示例酶 · {'、'.join(example_labels) or '未填写'}。"
+               f"来源物种 · {options.get('species') or '不限物种'}。"
+               f"表达宿主 · {options.get('expression_host') or '未指定'}。")
+    prioritized = [metric for metric, weight in options.get("weights", {}).items() if weight > 1]
+    if prioritized:
+        st.caption(f"主要筛选目标 · {' + '.join(SITE_GOALS.get(metric, metric) for metric in prioritized)}。")
+    previous = saved["result"]
+    if previous is None:
+        followups = {"pending_reactions": "继续选择反应路径", "pending_literature": "继续分析并自动查找文献",
+                     "pending_prediction": "继续处理预测缺项"}
+        if kind := next((key for key in followups if key in options), None):
+            if st.button(followups[kind], type="primary", key=f"resume_history_{chosen}"):
+                items = options.pop(kind)
+                checkpoint = options.pop("prediction_checkpoint", None)
+                current = st.session_state.get("analysis_followup", {})
+                materials = current.get("materials") if current.get("history_id") == chosen else None
+                show_followup(username, options, kind, items, chosen, chosen, materials,
+                              retry_literature=kind == "pending_literature", prediction_checkpoint=checkpoint)
+        elif saved["error"]:
+            st.error(saved["error"])
+        else:
+            st.info("这次检索的提交信息已保存，暂无分析结果。")
+        return
+    count = sum(map(len, previous["candidate_pool"].values()))
+    st.caption(f"{count:,} 条候选 · {previous['combination_ranking']['count']:,} 条排序结果")
+    if any(step.get("resolution_error") and step.get("reaction_ambiguous") for step in previous["steps"]):
+        if st.button("重新解析并选择反应路径"):
+            st.session_state.reaction_retry_options = options
+            st.session_state.workbench_next_view = "task"
+            st.rerun()
+    if st.button("打开这次结果", key="open_history_result", type="primary", icon=":material/arrow_forward:"):
+        st.session_state.mining_result = previous
+        st.session_state.mining_options = options
+        st.session_state.combination_run = run_number + 1
+        st.session_state.workbench_next_view = "results"
+        st.rerun()
+
+
+def show_reaction_choices(request):
+    st.subheader("选择反应路径")
+    st.caption(f"本次输入 · {request['options']['request']}。请为每个存在多条记录的步骤选一条反应。")
+    selected = {}
+    with st.form(f"reaction_choices_{request['key']}"):
+        for step in request["items"]:
+            labels = {}
+            for option in step["choices"]:
+                rhea_id = option["rhea_id"]
+                evidence = option.get("direction_evidence", {})
+                support = " · 有人工审核的同方向酶注释" if evidence.get("accessions") else ""
+                labels[rhea_id] = f"RHEA:{rhea_id} · {option['record']['equation']}{support}"
+            key = f"reaction_choice_{request['key']}_{step['step']}"
+            select = st.radio if len(labels) <= 5 else st.selectbox
+            selected[step["step"]] = select(step["label"], tuple(labels), index=None, format_func=labels.__getitem__, key=key)
+            show_excluded_reaction_directions(step.get("excluded", ()))
+        confirmed = st.form_submit_button("确认反应并继续分析", type="primary")
+    if confirmed:
+        if any(value is None for value in selected.values()):
+            st.warning("请为每个待确认的反应步骤选择一条路径。")
+        else:
+            return selected
+    return None
+
+
+def show_literature_list(papers):
+    st.dataframe([
+        {"题名": paper["title"], "反应步骤": " / ".join(paper["steps"]),
+         "参考酶": " / ".join(paper["references"]), "DOI": paper.get("doi"), "PMID": paper.get("pmid"),
+         "取文结果": paper.get("access_note") or "未取得可核验文本",
+         "文献入口": paper_url(paper) or "https://www.google.com/search?" + urlencode({"q": f'"{paper["title"]}"'})}
+        for paper in papers
+    ], hide_index=True, alt="待补充文献的题名、标识符和查阅链接",
+        column_config={"文献入口": st.column_config.LinkColumn(display_text="打开文献入口")})
+
+
+def uploaded_literature_text(upload):
+    if upload.size > 10 * 1024 * 1024:
+        raise ValueError("文件限 10 MB，也可粘贴摘要或有关正文段落。")
+    if upload.name.casefold().endswith(".txt"):
+        try:
+            return upload.getvalue().decode("utf-8-sig")
+        except UnicodeError as exc:
+            raise ValueError("请使用 UTF-8 编码的 TXT 文件，或直接粘贴文字。") from exc
+
+    if find_spec("pypdf") is None:
+        local_packages = ASSETS.parent / ".venv" / "Lib" / "site-packages"
+        if (local_packages / "pypdf").is_dir() and str(local_packages) not in sys.path:
+            sys.path.append(str(local_packages))
+
+    try:
+        from pypdf import PdfReader
+
+        reader = PdfReader(upload)
+        if reader.is_encrypted or len(reader.pages) > 60:
+            raise ValueError("请上传未加密且不超过 60 页的 PDF，或粘贴摘要与正文段落。")
+        text = "\n".join(page.extract_text() or "" for page in reader.pages).strip()
+    except ValueError:
+        raise
+    except ImportError as exc:
+        raise ValueError("当前运行环境缺少 PDF 读取依赖，可上传 TXT 或直接粘贴正文。") from exc
+    except Exception as exc:
+        raise ValueError("无法读取此 PDF，请粘贴摘要或有关正文段落。") from exc
+    if not text:
+        raise ValueError("PDF 没有可提取的文字，请粘贴摘要或正文段落。")
+    return text
+
+
+def show_literature_choices(request):
+    st.subheader("补充文献后继续筛选")
+    st.caption("智能体已自动查找可读摘要和正文。下表只列出仍缺少可核验文本的文献，可重新检查，也可跳过。")
+    show_literature_list(request["items"])
+    if st.button("重新检查文献", key=f"retry_literature_{request['key']}"):
+        return {}, False
+    inputs = []
+    with st.form(f"literature_followup_{request['key']}"):
+        st.caption("若要补充材料，请在摘要或正文开头保留标题或 DOI。")
+        for paper in request["items"]:
+            key = f"{request['key']}_{paper['key']}"
+            with st.expander(paper["title"]):
+                excerpt = st.text_area("粘贴摘要或正文", key=f"literature_text_{key}", max_chars=SUBMISSION_LIMIT)
+                upload = st.file_uploader("上传 PDF 或 TXT", type=["pdf", "txt"], key=f"literature_file_{key}")
+                inputs.append((paper, excerpt.strip(), upload))
+        send = st.form_submit_button("提交材料并继续筛选", type="primary")
+        skip = st.form_submit_button("不查，直接继续筛选")
+    if skip:
+        return {}, True
+    if not send:
+        return None
+    submitted = {}
+    invalid = False
+    for paper, excerpt, upload in inputs:
+        if excerpt or upload is not None:
+            try:
+                text = excerpt or uploaded_literature_text(upload)
+                submitted[paper["key"]] = validate_literature_text(paper, text)
+            except ValueError as error:
+                st.error(f"{paper['title']} · {error}")
+                invalid = True
+    if invalid:
+        return None
+    if not submitted:
+        st.warning("请粘贴或上传至少一篇文献的摘要或正文，也可选择直接继续筛选。")
+        return None
+    return submitted, False
+
+
+def show_prediction_choices(request):
+    st.subheader("处理预测值缺项")
+    st.caption("本次分析已暂停。补充材料或选择直接继续后，才会生成本次排名。")
+    st.dataframe([
+        {"反应步骤": item["label"], "指标": PREDICTION_LABELS[item["metric"]],
+         "缺值候选数": item["count"], "原因": item["reason"],
+         "可补充材料": "反应物的 ChEBI 编号或有出处的 SMILES" if item["structures"] else "本项可直接跳过"}
+        for item in request["items"]
+    ], hide_index=True, alt="等待确认的预测缺项及可补充材料")
+    compounds = {(item["step"], issue["position"]): (item["label"], issue)
+                 for item in request["items"] for issue in item["structures"]}
+    key = request["key"]
+    if not compounds:
+        return {} if st.button("直接继续筛选", key=f"skip_prediction_{key}", type="primary") else None
+    inputs = []
+    with st.form(f"prediction_followup_{key}"):
+        st.caption("可先补充已查到的结构。请核对结构对应本步反应物，填写 SMILES 时需注明出处。")
+        for (step_id, position), (label, issue) in compounds.items():
+            material_key = f"{key}_{step_id}_{position}"
+            with st.expander(f"{label} · {issue['name']}", expanded=True):
+                if identifier := issue.get("chebi"):
+                    st.caption(f"本步反应物对应 {identifier}。")
+                value = st.text_input("ChEBI 编号或 SMILES", key=f"reactant_{material_key}", max_chars=4096)
+                source = st.text_input("SMILES 的出处", key=f"reactant_source_{material_key}", max_chars=500)
+                inputs.append((step_id, position, issue, value, source))
+        send = st.form_submit_button("提交材料并继续筛选", type="primary")
+        skip = st.form_submit_button("直接继续筛选")
+    if skip:
+        return {}
+    if not send:
+        return None
+    submitted = {}
+    invalid = False
+    for step_id, position, issue, value, source in inputs:
+        if value.strip():
+            try:
+                record = structure_material(value, source, issue, request["options"]["sync"])
+            except ValueError as error:
+                st.error(f"{issue['name']} · {error}")
+                invalid = True
+            else:
+                submitted.setdefault(step_id, {})[str(position)] = record
+    if invalid:
+        return None
+    if not submitted:
+        st.warning("请填写至少一种反应物的结构资料，也可直接继续筛选。")
+        return None
+    return submitted
+
+
+def show_followup(username, options, kind, items, history_id, key, materials=None, *,
+                  retry_literature=False, prediction_checkpoint=None):
+    st.session_state.analysis_followup = {
+        "username": username, "options": options, "kind": kind, "items": items,
+        "history_id": history_id, "key": key, "materials": materials or {}, "retry_literature": retry_literature,
+        "prediction_checkpoint": prediction_checkpoint,
+    }
+    st.session_state.workbench_next_view = "task"
+    st.rerun()
+
+
+def analyze_task(options, materials, *, prediction_checkpoint=None, prediction_structures=None):
+    mappings = []
+    with st.status("正在分析反应", expanded=True) as running:
+        progress_bar = st.progress(0, text="准备分析")
+
+        def update_progress(event):
+            if event["tool"] == "run_progress":
+                progress_bar.progress(event["progress"], text=event["message"])
+            elif event["tool"] in {"resolve_nucleotide_seed", "resolve_protein_version",
+                                   "resolve_protein_completion", "resolve_seed_crossref"}:
+                mappings.append(event)
+                show_reference_mappings((event,))
+
+        try:
+            if prediction_checkpoint is not None:
+                completed = finish_prediction_review(prediction_checkpoint, structures=prediction_structures,
+                                                     emit=update_progress)
+            else:
+                completed = execute(**options, emit=update_progress, require_reaction_choices=True,
+                                    require_literature=True, submitted_literature=materials,
+                                    require_prediction_review=True)
+        except ReactionChoicesRequired as error:
+            running.update(label="等待选择反应路径", state="complete", expanded=False)
+            return None, None, mappings, ("pending_reactions", error.steps, None)
+        except LiteratureTextsRequired as error:
+            running.update(label="等待补充文献", state="complete", expanded=False)
+            return None, None, mappings, ("pending_literature", error.papers, None)
+        except PredictionMaterialsRequired as error:
+            running.update(label="等待用户确认预测缺项", state="complete", expanded=False)
+            return None, None, mappings, ("pending_prediction", error.requests, error.checkpoint)
+        except (ValueError, OSError) as error:
+            running.update(label="分析失败", state="error", expanded=False)
+            return None, str(error) or type(error).__name__, mappings, None
+        label = "分析完成" if completed["combination_ranking"]["count"] else "本次检索未生成排序结果"
+        running.update(label=label, state="complete")
+        return completed, None, mappings, None
+
+
+def set_view(view):
+    st.session_state["workbench_view"] = view
+
+
+st.set_page_config(page_title=PAGE_TITLE, page_icon=":material/biotech:", layout="wide", initial_sidebar_state="expanded")
+st.html(ASSETS / "workbench.css")
+if next_view := st.session_state.pop("workbench_next_view", None):
+    set_view(next_view)
+result = st.session_state.get("mining_result")
+result_options = st.session_state.get("mining_options", {})
+run_number = st.session_state.get("combination_run", 0)
+if warning := st.session_state.pop("history_warning", None):
+    st.warning(warning)
+
+with st.sidebar:
+    with st.container(key="workbench_sidebar", gap="medium"):
+        st.subheader("酶工程工作台")
+        view = st.radio("工作台导航", tuple(VIEWS), format_func=VIEWS.__getitem__, key="workbench_view",
+                        label_visibility="collapsed", width="stretch")
+        username = st.text_input("用户名", value="本地用户", key="history_username", max_chars=80,
+                                 help="检索记录按用户名保存在本机。", persist_state="session").strip() or "本地用户"
+        followup = st.session_state.get("analysis_followup")
+        if followup and followup["username"] != username:
+            followup = None
+        with st.container(border=True, key="workbench_sidebar_status", gap="small"):
+            st.markdown("**当前任务**")
+            if followup:
+                label = {"pending_reactions": "待选反应路径", "pending_literature": "待补充文献",
+                         "pending_prediction": "待确认预测缺项"}[followup["kind"]]
+                st.badge(label, color="orange")
+                st.caption(followup["options"]["request"])
+            elif result:
+                if result["combination_ranking"]["count"]:
+                    st.badge("分析完成", icon=":material/check_circle:", color="green")
+                else:
+                    st.badge("尚无排序结果", color="gray")
+                st.caption(result["target_reaction"])
+            else:
+                st.badge("等待分析", color="gray")
+
+if view == "task":
+    with st.container(key="workbench_hero"):
+        introduction, artwork = st.columns((3, 1), vertical_alignment="center")
+        with introduction:
+            st.markdown("**酶工程研究工作台**")
+            st.title(PAGE_TITLE)
+            st.write("从目标反应出发，筛选候选酶并制定突变设计计划。")
+        hero_image = ASSETS / "scaldo-2vfr.webp"
+        if hero_image.is_file():
+            with artwork:
+                st.image(hero_image, width="stretch",
+                         alt="根据 ScAldO 实验结构 2VFR 的 A 链坐标绘制的蛋白主链示意")
+    options, missing_species = show_task_settings()
+    with st.container(border=True, key="task_activity"):
+        summary, controls = st.columns((3, 2), gap="small", vertical_alignment="center")
+        with summary, st.container(gap="xsmall"):
+            st.subheader("运行与结果")
+            if result:
+                candidates = sum(len(rows) for rows in result["candidate_pool"].values())
+                st.caption(f"最近一次分析 · {result['target_reaction']} · {candidates:,} 条候选")
+            else:
+                st.caption("提交后可在此查看实时进度，完成后进入候选结果。")
+        with controls, st.container(horizontal=True, horizontal_alignment="right", gap="xsmall"):
+            if result:
+                st.button("查看已完成的结果", key="open_previous_result", icon=":material/arrow_forward:",
+                          on_click=set_view, args=("results",))
+            can_resume = options["sync"] and result and result_options and any(
+                row.get("structure_status") in {
+                    "no_structure", "template_dependent", "shared_template", "alignment_failed", "partial_alignment",
+                }
+                for rows in result["candidate_pool"].values() for row in rows
+            )
+            resume = can_resume and st.button("补查结构与比对")
+            submitted = st.button("运行分析", type="primary", icon=":material/play_arrow:")
+        selected = supplied = prediction_structures = None
+        if followup:
+            if followup["kind"] == "pending_reactions":
+                selected = show_reaction_choices(followup)
+            elif followup["kind"] == "pending_prediction":
+                prediction_structures = show_prediction_choices(followup)
+            elif followup.pop("retry_literature", False):
+                supplied = {}, False
+            else:
+                supplied = show_literature_choices(followup)
+        retry_options = st.session_state.pop("reaction_retry_options", None)
+        confirming = selected is not None or supplied is not None or prediction_structures is not None
+        if submitted or resume or confirming or retry_options is not None:
+            materials = {}
+            prediction_checkpoint = None
+            if confirming:
+                options = dict(followup["options"])
+                materials = dict(followup["materials"])
+                if selected is not None:
+                    options["reaction_choices"] = {**options.get("reaction_choices", {}), **selected}
+                elif supplied is not None:
+                    attachments, skip = supplied
+                    materials.update(attachments)
+                    options["skip_literature"] = skip
+                else:
+                    prediction_checkpoint = followup["prediction_checkpoint"]
+            elif retry_options is not None:
+                options = retry_options
+            elif resume:
+                options = {**result_options, "sync": True}
+            started = datetime.now().astimezone()
+            history_warning = None
+            history_id = followup["history_id"] if confirming else None
+            if history_id is None:
+                try:
+                    history_id = save_search(username, options, started=started)
+                except (OSError, sqlite3.Error, TypeError, ValueError):
+                    history_warning = "本次检索的提交信息未能写入历史记录。"
+            failure = None
+            completed = None
+            mappings = []
+            pending = None
+            invalid_species = submitted and missing_species and not (resume or confirming or retry_options)
+            try:
+                if invalid_species:
+                    failure = "请输入来源物种学名，或选择「不限物种」。"
+                else:
+                    completed, failure, mappings, pending = analyze_task(
+                        options, materials, prediction_checkpoint=prediction_checkpoint,
+                        prediction_structures=prediction_structures,
+                    )
+                    if completed is not None and resume and result.get("mutation_design_plan"):
+                        completed["mutation_design_plan"] = result["mutation_design_plan"]
+            except Exception as error:
+                failure = f"分析遇到意外错误（{type(error).__name__}）。"
+                completed = None
+                raise
+            finally:
+                if history_id is not None:
+                    try:
+                        if pending:
+                            kind, items, checkpoint = pending
+                            saved = {**options, kind: items}
+                            if checkpoint is not None:
+                                saved["prediction_checkpoint"] = checkpoint
+                            update_search_options(history_id, saved)
+                        else:
+                            if completed is None:
+                                finish_search(history_id, error=failure or INTERRUPTED, options=options)
+                            else:
+                                finish_search(history_id, result=completed, options=options)
+                    except (TypeError, ValueError):
+                        history_warning = "分析已结束，结果无法写入历史记录。"
+                        try:
+                            finish_search(history_id, error=history_warning)
+                        except (OSError, sqlite3.Error):
+                            pass
+                    except (OSError, sqlite3.Error):
+                        history_warning = "本次检索结果未能写入本机历史记录。"
+            if pending:
+                kind, items, checkpoint = pending
+                st.session_state.history_warning = history_warning
+                show_followup(username, options, kind, items, history_id, history_id or started.isoformat(), materials,
+                              prediction_checkpoint=checkpoint)
+            st.session_state.pop("analysis_followup", None)
+            if completed is not None:
+                if not resume:
+                    st.session_state.combination_run = run_number + 1
+                st.session_state.mining_result = completed
+                st.session_state.mining_options = options
+                st.session_state.workbench_next_view = "results"
+                st.session_state.history_warning = history_warning
+                st.rerun()
+            if history_warning:
+                st.warning(history_warning)
+            if failure is not None:
+                if invalid_species:
+                    st.warning(failure)
+                else:
+                    show_reference_mappings(mappings)
+                    st.error(failure)
+elif view == "history":
+    show_search_history(username, run_number)
+else:
+    st.title(VIEWS[view])
+    if not result:
+        st.info("运行一次挖酶分析后，这里会显示本次任务的数据。")
+        st.button("前往挖酶任务", on_click=set_view, args=("task",))
+    else:
+        st.caption(result["target_reaction"])
+        if view == "results":
+            show_result_summary(result, result_options)
+            if papers := pending_literature(result["steps"]):
+                with st.expander(f"可补充的文献（{len(papers)} 篇）", expanded=True):
+                    show_literature_list(papers)
+                    if st.button("自动重新查找文献并筛选"):
+                        options = {key: value for key, value in result_options.items() if key != "skip_literature"}
+                        show_followup(username, options, "pending_literature", papers, None, f"result_{run_number}",
+                                      retry_literature=True)
+            show_combination_results(result, run_number, show_combination_member)
+        elif view == "design":
+            show_design_plan(result, run_number)
+            st.button("返回候选结果", on_click=set_view, args=("results",), icon=":material/arrow_back:")
+        else:
+            show_evidence(result, run_number)
+
+show_page_scrollbars()

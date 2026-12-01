@@ -1,0 +1,906 @@
+"""Plan and execute the enzyme-mining tools for a supported research request."""
+
+import hashlib
+import re
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+
+from .compound_names import normalize_reaction_names
+from .discovery import expand_analogy, publication_leads
+from .kegg import recover_reactions
+from .literature_review import pending_literature
+from .pipeline import (
+    literature_proteins, load_directions, ncbi_fasta_description, read_candidate, read_json, resolve,
+    resolve_curated, run, seq_ok, snapshot_key, step_source, unmatched_step, verified_fasta, verified_snapshot,
+)
+from .prediction_materials import apply_prediction_materials, prediction_material_requests
+from .reactions import (
+    LITERATURE, RHEA_ID, ReactionAmbiguous, ReactionCatalogUnavailable, ReactionChainMismatch, ReactionNotFound,
+    chain_equations, equation_parts, find_reaction, lookup_filename, lookup_query, reviewed_direction_accessions,
+    separate_equations,
+)
+from .review import METRICS, prepare_ranking
+from .seeds import (
+    NCBI_ID, NUCLEOTIDE_ID, UNIPROT_ID, accession_job, annotated_proteins, examples, normalize_ebi_protein,
+    normalize_seed_identifier, nucleotide_feature_job, protein_crossref_job, protein_prefix_job, sequence_checksum_job,
+    submitted_sequence, uniref_seed_job,
+)
+from .sources import (
+    CASES, RAW, digest, fetch, literature_sequence_jobs, ncbi_step_jobs, queries, report_download, rhea_search_job,
+    rhea_table_job, uniprot_search,
+)
+from .structures import StructureSearch
+
+GOALS = {
+    "kcat": ("kcat", "活性", "周转数"),
+    "km": ("km", "米氏常数"),
+    "tm": ("tm", "稳定性", "耐热", "熔解温度"),
+    "solubility": ("solubility", "可溶性", "可溶表达"),
+    "specificity": ("specificity", "特异性", "选择性"),
+}
+
+
+class ReactionChoicesRequired(ValueError):
+    def __init__(self, steps):
+        super().__init__("请确认可能的反应路径后继续。")
+        self.steps = steps
+
+
+class LiteratureTextsRequired(ValueError):
+    def __init__(self, papers):
+        super().__init__("请补充文献材料，或选择直接继续筛选。")
+        self.papers = papers
+
+
+class PredictionMaterialsRequired(ValueError):
+    def __init__(self, requests, checkpoint):
+        super().__init__("请确认如何处理缺失的预测值后继续筛选。")
+        self.requests = requests
+        self.checkpoint = checkpoint
+
+
+def finish_prediction_review(checkpoint, *, structures=None, emit=None):
+    result = deepcopy(checkpoint["result"]) if structures is not None else checkpoint["result"]
+
+    def record(tool, status, **details):
+        event = {"tool": tool, "status": status, **details}
+        result["tool_trace"].append(event)
+        if emit:
+            emit(event)
+
+    if structures is not None:
+        if structures:
+            record("run_progress", "working", progress=93, message="根据补充结构重算活性")
+            applied = apply_prediction_materials(result, structures)
+            record("supplement_prediction", "applied", structures=applied,
+                   remaining_gaps=len(prediction_material_requests(result)))
+        else:
+            record("supplement_prediction", "skipped", remaining_gaps=len(prediction_material_requests(result)))
+    record("run_progress", "working", progress=96, message="汇总组合分数并生成排序")
+    result["combination_ranking"] = prepare_ranking(result, checkpoint["requested_weights"])
+    record("rank_combinations", "ok", count=result["combination_ranking"]["count"])
+    record("benchmark", "ok", eligible=result["benchmark"]["eligible"])
+    record("run_progress", "working", progress=100, message="分析完成")
+    return result
+
+
+def apply_reaction_choices(steps, choices, record):
+    for step_id, rhea_id in choices.items():
+        step = next((item for item in steps if item["id"] == step_id), None)
+        selected = next((candidate for candidate in (step or {}).get("reaction_choices", ())
+                         if candidate["rhea_id"] == rhea_id), None)
+        if not selected:
+            raise ValueError(f"{step_id} 的 RHEA:{rhea_id} 已不在当前匹配选项中，请重新确认反应。")
+        match = selected["record"]
+        prefix, separator, _ = step["label"].partition(" · ")
+        label = prefix + separator + match["label"] if separator else match["label"]
+        step.setdefault("input_equation", step["equation"])
+        step.update({field: value for field, value in match.items() if field not in {"id", "label", "stage"}})
+        step.update(label=label, source_case=f"rhea_{rhea_id}", source_step=match["id"],
+                    selected_reaction=rhea_id, reaction_ambiguous=False, seed_recoverable=False)
+        step.pop("resolution_error")
+        step.pop("reaction_choices")
+        if evidence := selected.get("direction_evidence"):
+            step["direction_evidence"] = evidence
+        record("select_reaction", "ok", step=step_id, rhea_id=rhea_id, equation=step["equation"])
+
+
+def review_reaction_choices(steps, choices, sync, record):
+    selections = dict(choices)
+    candidates = [step for step in steps if step.get("reaction_choices")]
+    identifiers = set()
+    for step in candidates:
+        for option in step["reaction_choices"]:
+            reaction = option["record"]
+            identifiers.update(reaction["required_rhea_directions"] or ())
+            if opposite := reaction.get("opposite_rhea_id"):
+                identifiers.add(opposite)
+    if not identifiers:
+        return selections
+
+    filename = "rhea2uniprot_sprot.tsv"
+    if sync:
+        fetch(*rhea_table_job(filename), timeout=20)
+    try:
+        checksum = read_json(RAW / f"{filename}.meta.json", {}).get("sha256")
+        annotations = (reviewed_direction_accessions(RAW / filename, checksum, tuple(sorted(identifiers)))
+                       if checksum else None)
+    except (OSError, ValueError, KeyError):
+        annotations = None
+    if annotations is None:
+        record("review_reaction_direction", "source_unavailable", source=filename)
+        return selections
+
+    for step in candidates:
+        accepted = []
+        excluded = []
+        for option in step["reaction_choices"]:
+            reaction = option["record"]
+            forward = sorted({accession for direction in reaction["required_rhea_directions"] or ()
+                              for accession in annotations[direction]})
+            opposite_id = reaction["opposite_rhea_id"]
+            opposite = annotations.get(opposite_id, [])
+            status = ("supported" if forward else "opposite_only" if opposite and reaction["role"] != "chemical"
+                      else "unconfirmed")
+            evidence = {"status": status, "rhea_id": option["rhea_id"], "accessions": forward,
+                        "opposite_rhea_id": opposite_id, "opposite_accessions": opposite}
+            record("review_reaction_direction", status, step=step["id"], source=filename, **{
+                name: value for name, value in evidence.items() if name != "status"
+            })
+            if status == "opposite_only":
+                excluded.append(evidence)
+            else:
+                accepted.append({**option, "direction_evidence": evidence})
+        step["reaction_choices"] = accepted
+        if excluded:
+            step["excluded_reaction_directions"] = excluded
+            if selections.get(step["id"]) in {item["rhea_id"] for item in excluded}:
+                selections.pop(step["id"])
+        if len(accepted) == 1 and excluded and accepted[0]["direction_evidence"]["status"] == "supported":
+            selections.setdefault(step["id"], accepted[0]["rhea_id"])
+        elif not accepted:
+            step["resolution_error"] = "可核验的酶学注释只支持相反方向。当前方向缺少可用的酶学证据。"
+    return selections
+
+
+def is_reaction(text):
+    if RHEA_ID.fullmatch(text):
+        return True
+    try:
+        for expression in chain_equations(text) or [text]:
+            lhs, _, rhs = equation_parts(expression)
+            if not all(any(any(c.isalpha() for c in name) for _, name in side) for side in (lhs, rhs)):
+                return False
+    except ValueError:
+        return False
+    return True
+
+
+def interpret(request):
+    prompt = request.strip()
+    lower = prompt.casefold()
+    names = {
+        "ctp": ("ctp", "胞苷三磷酸"),
+        "penicillin_g": ("penicillin_g", "penicillin g", "青霉素 g", "青霉素g"),
+    }
+    if resolve_curated(prompt):
+        reaction = prompt
+    else:
+        pieces = [
+            re.sub(r"^(?:请|帮我|分析|筛选|对|研究)+\s*", "", piece.strip())
+            for piece in re.split(r"[，。；;\n]+|,\s+(?=[^,]*(?:权重|top\s*\d))", prompt, flags=re.I)
+        ]
+        candidates = [piece for piece in pieces if is_reaction(piece)]
+        if candidates:
+            reaction = "\n".join(candidates)
+        else:
+            mention = [key for key, labels in names.items() if any(label in lower for label in labels)]
+            if len(mention) != 1:
+                raise ValueError("请输入底物 → 产物的反应式、Rhea 编号或案例名称。")
+            reaction = CASES[mention[0]]["target"]
+    weights = {}
+    for key, terms in GOALS.items():
+        labels = "|".join(map(re.escape, terms))
+        explicit = re.search(rf"(?:{labels})\s*(?:[=:：]\s*|权重\s*)\s*(\d+(?:\.\d+)?)(%)?", lower)
+        if explicit:
+            weights[key] = float(explicit[1]) / (100 if explicit[2] else 1)
+        elif any(label in lower for label in terms):
+            weights[key] = 1.0
+    top = re.search(r"(?:top\s*|前\s*)(\d+)\s*(?:条|个)?", lower)
+    return reaction, weights, int(top[1]) if top else None
+
+
+def resolve_nucleotide_seed(identifier, sync, record):
+    accession = identifier.upper()
+    path, job = nucleotide_feature_job(accession)
+    if sync:
+        receipt = fetch(*job, timeout=20)
+        report_download(receipt)
+        record("fetch_nucleotide_cds", "error" if "errors" in receipt else "ok",
+               file=receipt["file"], cache_hit=receipt.get("cache_hit", False))
+    try:
+        metadata = read_json(path.with_suffix(".ft.meta.json"), {})
+        if metadata.get("requested_url") not in job[1] or metadata.get("sha256") != digest(path):
+            raise ValueError("CDS 注释未通过校验")
+        with path.open(encoding="utf-8") as handle:
+            matched, proteins = annotated_proteins(handle, accession)
+    except (OSError, ValueError, AttributeError) as error:
+        detail = "暂未取得可校验的 NCBI CDS 注释。" if sync else "本地没有可校验的 CDS 注释，请勾选「联网补齐候选与结构数据」。"
+        raise ValueError(f"示例酶「{identifier}」是核酸编号。{detail}也可直接填写蛋白编号。") from error
+    if not matched or not proteins:
+        raise ValueError(f"核酸编号「{identifier}」暂无可核验的 CDS 蛋白编号，请直接填写蛋白编号。")
+    if len(proteins) != 1:
+        choices = "、".join(proteins[:8])
+        raise ValueError(f"核酸编号「{identifier}」对应 {len(proteins)} 个蛋白。请指定目标蛋白，例如 {choices}。")
+    protein = proteins[0]
+    record("resolve_nucleotide_seed", "ok", submitted=identifier, nucleotide=matched, protein=protein,
+           source=metadata["requested_url"], file=path.name)
+    return protein
+
+
+def seed_database_records(job, sync, record, tool):
+    path, request = job
+    if sync:
+        receipt = fetch(*request, timeout=18)
+        report_download(receipt)
+        record(tool, "error" if "errors" in receipt else "ok", file=path.name,
+               cache_hit=receipt.get("cache_hit", False), errors=receipt.get("errors", []))
+    return (verified_snapshot(path) or {}).get("results", ())
+
+
+class SeedRecordUnavailable(ValueError):
+    pass
+
+
+def read_exact_seed(identifier, registered, sync, record):
+    if identifier.casefold() in registered:
+        return registered[identifier.casefold()]
+    path, job = accession_job(identifier)
+    receipt = {}
+    if sync:
+        receipt = fetch(*job, timeout=18)
+        report_download(receipt)
+        record("fetch_seed", "error" if "errors" in receipt else "ok",
+               file=receipt["file"], cache_hit=receipt.get("cache_hit", False),
+               source=receipt.get("requested_url"), errors=receipt.get("errors", []))
+    if path.suffix == ".json":
+        doc = normalize_ebi_protein(verified_snapshot(path))
+        if not isinstance(doc, dict):
+            doc = {}
+        if doc and "results" in doc:
+            records = doc["results"]
+            status = read_json(path.with_name(path.name + ".meta.json"), {})
+            if len(records) == 1 and status.get("total_hits") == 1:
+                doc = records[0]
+            elif records:
+                options = "、".join(row["primaryAccession"] for row in records[:5])
+                raise ValueError(f"示例酶「{identifier}」对应多个蛋白记录，请指定编号，例如 {options}。")
+        if doc and doc.get("primaryAccession"):
+            if UNIPROT_ID.fullmatch(identifier.upper()) and identifier.upper() not in {
+                doc["primaryAccession"], *doc.get("secondaryAccessions", ()),
+            }:
+                raise ValueError(f"数据库返回的蛋白记录与示例酶编号 {identifier} 不一致。")
+            row = read_candidate(doc, {"rhea": []}, {}, path.name)
+            if row:
+                row["literature_citations"] = [
+                    {"title": citation["title"], "doi": links.get("DOI"), "pmid": links.get("PubMed")}
+                    for reference in doc.get("references", [])
+                    if (citation := reference.get("citation", {})).get("title")
+                    if (links := {link["database"]: link["id"] for link in citation.get("citationCrossReferences", [])})
+                    and (links.get("DOI") or links.get("PubMed"))
+                ][:12]
+                return row
+    else:
+        accession = identifier.upper()
+        matches = [(key, sequence) for key, sequence in verified_fasta(path).items()
+                   if key == accession or ("." not in accession and key.partition(".")[0] == accession
+                                            and NCBI_ID.fullmatch(key) and "." in key)]
+        if len(matches) == 1 and seq_ok(matches[0][1]):
+            versioned, sequence = matches[0]
+            if accession != versioned:
+                record("resolve_protein_version", "ok", submitted=identifier, protein=versioned)
+            crossref_job = protein_crossref_job(versioned)
+            references = seed_database_records(crossref_job, sync, record, "fetch_seed_crossref")
+            matching = [entry for entry in references if entry.get("sequence", {}).get("value") == sequence
+                        and any(item.get("database") in {"EMBL", "RefSeq"}
+                                and (item.get("id") == versioned or any(prop.get("value") == versioned
+                                     for prop in item.get("properties", [])))
+                                for item in entry.get("uniProtKBCrossReferences", []))]
+            if len(matching) == 1 and (row := read_candidate(matching[0], {"rhea": []}, {}, crossref_job[0].name)):
+                record("resolve_seed_crossref", "ok", protein=versioned, uniprot=row["accession"])
+                return row
+            name, organism = ncbi_fasta_description(path, versioned)
+            return {"accession": versioned, "name": name, "organism": organism, "sequence": sequence, "ec": [],
+                    "source_file": path.name, "source": f"https://www.ncbi.nlm.nih.gov/protein/{versioned}"}
+    errors = receipt.get("errors", [])
+    if not sync:
+        detail = "本地暂无可校验记录，联网可以补查。"
+    elif errors and all(re.search(r"(?:returned error: |HTTP Error )(404|410)\b", item["error"]) for item in errors):
+        detail = "已查询的数据库入口未找到该记录。请核对编号及版本。"
+    elif errors:
+        detail = "联网已开启。本次数据库请求失败或返回了不可用的数据，已尝试备用入口。"
+    else:
+        detail = "数据库未提供与该编号匹配的可用完整序列。"
+    raise SeedRecordUnavailable(f"未核验到示例酶 {identifier} 的完整蛋白记录。{detail}")
+
+
+def complete_protein_prefix(lookup, identifier, sync, record):
+    provider, prefix, path, job = lookup
+    if sync:
+        receipt = fetch(*job, timeout=12)
+        report_download(receipt)
+        record("lookup_protein_prefix", "error" if "errors" in receipt else "ok", prefix=prefix,
+               source=provider, file=path.name, errors=receipt.get("errors", []))
+    data = verified_snapshot(path)
+    if not isinstance(data, dict):
+        detail = "数据库请求暂未返回补全结果。" if sync else "请开启联网查询，或填写完整编号。"
+        raise ValueError(f"暂无法核验示例酶「{identifier}」的补全结果。{detail}")
+    if provider == "uniprot":
+        total = read_json(path.with_name(path.name + ".meta.json"), {}).get("total_hits")
+        accessions = [row.get("primaryAccession", "") for row in data.get("results", ())]
+        options = sorted({accession for accession in accessions if accession.startswith(prefix)
+                          and len(accession) == len(prefix) + 1 and UNIPROT_ID.fullmatch(accession)})
+    else:
+        search = data.get("esearchresult", {})
+        count = search.get("count", "")
+        total = int(count) if isinstance(count, str) and count.isdecimal() else None
+        options = sorted({accession for accession in search.get("idlist", ()) if NCBI_ID.fullmatch(accession)
+                          and "." in accession and accession.partition(".")[0].startswith(prefix)})
+        if search.get("errorlist") or search.get("warninglist"):
+            total = None
+    if total == 1 and len(options) == 1:
+        return options[0]
+    if len(options) > 1 or (total is not None and total > 1):
+        choices = f"，例如 {'、'.join(options)}" if options else ""
+        raise ValueError(f"示例酶「{identifier}」匹配多个蛋白编号{choices}。请填写所需的完整编号。")
+    if total == 0:
+        raise ValueError(f"数据库未找到以「{prefix}」开头的蛋白编号。请核对输入。")
+    raise ValueError(f"暂无法确认示例酶「{identifier}」的编号是否唯一。请填写完整编号。")
+
+
+def resolve_seed(identifier, registered, sync, record):
+    normalized = normalize_seed_identifier(identifier)
+    lookup = protein_prefix_job(normalized)
+    is_complete = UNIPROT_ID.fullmatch(normalized) or NCBI_ID.fullmatch(normalized)
+    if not normalized.endswith("*") and (not lookup or is_complete or normalized.casefold() in registered):
+        try:
+            row = read_exact_seed(normalized, registered, sync, record)
+        except SeedRecordUnavailable:
+            if not lookup:
+                raise
+        else:
+            if is_complete and normalized != identifier.strip().upper():
+                record("resolve_protein_completion", "ok", submitted=identifier, protein=normalized)
+            return row
+    if not lookup:
+        raise ValueError(f"示例酶「{identifier}」的前缀太短或格式不明确。请提供更多编号字符。")
+    completed = complete_protein_prefix(lookup, identifier, sync, record)
+    row = read_exact_seed(completed, registered, sync, record)
+    record("resolve_protein_completion", "ok", submitted=identifier, protein=completed)
+    return row
+
+
+def seed_family_lookup(seeds, sync, record):
+    names = set()
+    accessions = set()
+    for seed in seeds:
+        accession = seed["accession"]
+        is_uniprot = UNIPROT_ID.fullmatch(accession)
+        if not is_uniprot and not seed.get("source", "").startswith("https://www.ncbi.nlm.nih.gov/protein/"):
+            continue
+        name = re.sub(r"^(?:putative|probable|predicted)\s+", "", seed["name"].strip(), flags=re.I)
+        if (5 <= len(name) <= 120 and name != accession
+                and name.casefold() not in {"uncharacterized protein", "hypothetical protein"}):
+            names.add(name)
+        if not is_uniprot:
+            continue
+        clusters = seed_database_records(uniref_seed_job(accession), sync, record, "fetch_seed_uniref")
+        if len(clusters) != 1:
+            continue
+        cluster = clusters[0]
+        representative = cluster.get("representativeMember", {}).get("accessions", [])
+        members = [*representative, *cluster.get("members", [])]
+        homologs = (item for item in members if isinstance(item, str) and UNIPROT_ID.fullmatch(item) and item != accession)
+        accessions.update(list(dict.fromkeys(homologs))[:40])
+    return sorted(names), sorted(accessions)[:80]
+
+
+def resolve_example_sequence(sequence, entry, known, sync, record):
+    if not seq_ok(sequence):
+        raise ValueError("蛋白序列格式或长度不符合要求，请提供完整的氨基酸序列。")
+    matches = {row["accession"]: row for row in known.values() if row.get("sequence") == sequence}
+    if entry.startswith(">"):
+        header = entry.splitlines()[0][1:].split()
+        if header and (identifier := normalize_seed_identifier(header[0])):
+            if UNIPROT_ID.fullmatch(identifier) or NCBI_ID.fullmatch(identifier):
+                try:
+                    row = resolve_seed(identifier, known, sync, record)
+                except (OSError, ValueError):
+                    pass
+                else:
+                    if row.get("sequence") == sequence:
+                        matches[row["accession"]] = row
+    if matches:
+        return list(matches.values())
+
+    entries = seed_database_records(sequence_checksum_job(sequence), sync, record, "lookup_sequence_checksum")
+    identifiers = {accession for row in entries if row.get("sequence", {}).get("value") == sequence
+                   for accession in row.get("uniProtKBAccessions", ())}
+    accessions = sorted({item for item in identifiers if UNIPROT_ID.fullmatch(item)}
+                        or {item.split(".")[0] for item in identifiers if UNIPROT_ID.fullmatch(item.split(".")[0])})
+    for start in range(0, len(accessions), 30):
+        batch = accessions[start:start + 30]
+        fingerprint = hashlib.sha256(",".join(batch).encode()).hexdigest()[:20]
+        name = f"seed_sequence_annotations_{fingerprint}.json"
+        job = RAW / name, (name, [uniprot_search(" OR ".join(f"accession:{value}" for value in batch), len(batch))],
+                           "UniProt CC BY 4.0")
+        records = seed_database_records(job, sync, record, "lookup_sequence_annotations")
+        for row in records:
+            if row.get("primaryAccession") in batch and row.get("sequence", {}).get("value") == sequence:
+                if protein := read_candidate(row, {"rhea": []}, {}, name):
+                    matches[protein["accession"]] = protein
+        if not records:
+            # A batch search can fail while the per-accession snapshot or EBI mirror is available.
+            for accession in batch:
+                try:
+                    protein = read_exact_seed(accession, known, False, record)
+                except (OSError, ValueError):
+                    continue
+                if protein.get("sequence") == sequence:
+                    matches[protein["accession"]] = protein
+    if not matches and sync and accessions:
+        for accession in accessions:
+            try:
+                protein = read_exact_seed(accession, known, True, record)
+            except (OSError, ValueError):
+                continue
+            if protein.get("sequence") == sequence:
+                matches[protein["accession"]] = protein
+                break
+    if not matches:
+        raise ValueError("未取得与提交序列完全相同的蛋白注释。")
+    return list(matches.values())
+
+
+def seed_reaction_evidence(step, protein, directions):
+    accession = protein["accession"]
+    if any(item["accession"] == accession and item.get("evidence", "A") == "A"
+           for item in [*step.get("experiments", ()), *step.get("alternatives", ())]):
+        return 3, "本步已核验实验文献"
+
+    target_ids = set(step.get("rhea", ()))
+    required = set(step.get("required_rhea_directions") or ())
+    opposite = step.get("opposite_rhea_id")
+    match = (0, "")
+    for annotation in protein.get("reactions", ()):
+        numbers = set(annotation.get("rhea", ())) | set(annotation.get("physiological_rhea", ()))
+        if opposite in numbers and required.isdisjoint(numbers):
+            continue
+        masters = set(annotation.get("rhea_master", ())) | {directions.get(number, number) for number in numbers}
+        if not target_ids.isdisjoint(masters):
+            if required and not required.isdisjoint(numbers):
+                return 3, "Rhea 反应及方向与蛋白催化注释一致"
+            match = (2, "Rhea 反应与蛋白催化注释一致")
+            continue
+        if not annotation.get("equation"):
+            continue
+        for equation in (step.get("input_equation"), step.get("equation")):
+            if not equation:
+                continue
+            try:
+                left, _, right = equation_parts(equation)
+                known_left, _, known_right = equation_parts(annotation["equation"])
+            except ValueError:
+                continue
+            if not match[0] and set(left) <= set(known_left) and set(right) <= set(known_right):
+                match = (2, "目标底物和产物与蛋白催化注释一致")
+    return match
+
+
+def attach_seeds(key, steps, references, sync, record):
+    active = [step for step in steps if step["role"] != "chemical"]
+    if not active:
+        return
+    known = {}
+    for item in [*LITERATURE, *active]:
+        for protein in [*literature_proteins(item), *literature_proteins(item, alternatives=True)]:
+            for label in (protein["name"], protein["accession"]):
+                known[label.casefold()] = protein
+    directions = load_directions()
+    examples_by_input = {}
+    for index, entry in enumerate(dict.fromkeys(references), 1):
+        sequence = submitted_sequence(entry)
+        label = f"氨基酸序列 {index}" if sequence is not None else entry
+        try:
+            if sequence is not None:
+                proteins = resolve_example_sequence(sequence, entry, known, sync, record)
+            else:
+                identifier = normalize_seed_identifier(entry)
+                if NUCLEOTIDE_ID.fullmatch(identifier.upper()):
+                    identifier = resolve_nucleotide_seed(identifier, sync, record)
+                proteins = [resolve_seed(identifier, known, sync, record)]
+        except (OSError, ValueError) as error:
+            record("match_seed_reaction", "unavailable", submitted=label, message=str(error))
+        else:
+            examples_by_input[label] = proteins
+
+    for step in active:
+        if not step.get("resolution_error"):
+            continue
+        supported = [option["rhea_id"] for option in step.get("reaction_choices", ())
+                     if option["record"]["role"] != "chemical"
+                     and any(seed_reaction_evidence(option["record"], protein, directions)[0]
+                             for proteins in examples_by_input.values() for protein in proteins)]
+        if len(supported) == 1:
+            apply_reaction_choices(steps, {step["id"]: supported[0]}, record)
+
+    for submitted, proteins in examples_by_input.items():
+        matched = False
+        for step in active:
+            if step.get("reaction_ambiguous"):
+                continue
+            evidence = [(seed_reaction_evidence(step, protein, directions), protein) for protein in proteins]
+            (strength, basis), protein = max(evidence, key=lambda item: (item[0][0], bool(item[1].get("reviewed"))))
+            if not strength:
+                continue
+            seeds = step.setdefault("seed_records", [])
+            if protein["accession"] not in {seed["accession"] for seed in seeds}:
+                seeds.append(protein)
+            matched = True
+            record("match_seed_reaction", "ok", submitted=submitted, step=step["id"], label=step["label"],
+                   accession=protein["accession"], basis=basis)
+        if not matched:
+            record("match_seed_reaction", "unmatched", submitted=submitted,
+                   message="没有足够证据将该示例酶分配到某一步，相关步骤将自动查找参考酶。")
+
+    for step in active:
+        if not (seeds := step.get("seed_records")):
+            continue
+        record("attach_seed", "ok", step=step["id"], accessions=[protein["accession"] for protein in seeds])
+        if step.get("resolution_error") and not step.get("seed_recoverable"):
+            continue
+        current = set(step.get("lookup", ()))
+        annotated = {
+            ec for protein in seeds for ec in [*protein.get("ec", []), protein.get("family_ec")]
+            if ec and re.fullmatch(r"\d+\.\d+\.\d+\.\d+", ec)
+        }
+        names, homologs = [], []
+        if step.get("seed_recoverable") and step.get("resolution_error") and not annotated:
+            names, homologs = seed_family_lookup(seeds, sync, record)
+        if step.get("seed_recoverable") and (annotated or names or homologs) and step.get("resolution_error"):
+            step["reaction_lookup_note"] = step.pop("resolution_error")
+            step["discovery_method"] = "provided_reference"
+        if annotated - current or names or homologs:
+            base, source = step_source(key, step)
+            step["lookup"] = sorted(annotated | current)
+            if names:
+                step["terms"] = names
+            if homologs:
+                step["seed_homolog_accessions"] = homologs
+            fingerprint = hashlib.sha256(",".join([*step["lookup"], *names, *homologs]).encode()).hexdigest()[:12]
+            step["source_case"] = f"seed_{base}_{fingerprint}"
+            step["source_step"] = source["id"]
+
+
+def resolve_with_refresh(reaction, sync, record):
+    input_equations = separate_equations(reaction)
+    normalized = reaction
+    ambiguous_aliases = set()
+
+    def record_name_lookup(tool, status, **fields):
+        if tool == "resolve_compound_name" and status == "ambiguous":
+            ambiguous_aliases.add(fields["input_name"])
+        record(tool, status, **fields)
+
+    def alias_note(equations):
+        names = set()
+        if ambiguous_aliases:
+            for equation in equations:
+                if not RHEA_ID.fullmatch(equation):
+                    left, _, right = equation_parts(equation)
+                    names.update(name for _, name in [*left, *right] if name in ambiguous_aliases)
+        return f" 别名「{'、'.join(sorted(names))}」对应多个化合物，请填写标准全称或 ChEBI 编号。" if names else ""
+
+    def describe_unmatched(plan, error, equations):
+        if error:
+            if note := alias_note(equations):
+                raise type(error)(f"{error}{note}") from error
+            raise error
+        for step in plan[1]:
+            if step.get("resolution_error"):
+                step["resolution_error"] += alias_note([step["equation"]])
+        return plan
+
+    def attempt():
+        try:
+            plan = resolve(reaction, normalized=normalized)
+        except ReactionChainMismatch as error:
+            return None, input_equations, error
+        except ReactionNotFound as error:
+            return None, [normalized], error
+        if normalized != reaction and len(plan[1]) == 1:
+            plan[1][0].setdefault("input_equation", reaction)
+        return plan, [step["equation"] for step in plan[1] if step.get("seed_recoverable")], None
+
+    def download_result(receipt, tool):
+        succeeded = "errors" not in receipt
+        record(tool, "ok" if succeeded else "source_unavailable", file=receipt["file"],
+               errors=receipt.get("errors", []))
+        return succeeded
+
+    plan, missing, error = attempt()
+    if missing:
+        normalized = normalize_reaction_names(
+            reaction, missing, sync, record_name_lookup, resolve_intermediates=isinstance(error, ReactionChainMismatch),
+        )
+        if normalized != reaction:
+            record("normalize_reaction_names", "ok", equation=normalized)
+            plan, missing, error = attempt()
+    if isinstance(error, ReactionChainMismatch) or not sync or not missing:
+        return describe_unmatched(plan, error, missing)
+    directions = fetch(*rhea_table_job("rhea-directions.tsv"), refresh=True, timeout=25)
+    directions_ready = download_result(directions, "refresh_rhea_catalog")
+    scoped = [
+        rhea_search_job(lookup_filename(text), query) for text in dict.fromkeys(missing)
+        if (query := lookup_query(text))
+    ]
+    if scoped:
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            for receipt in pool.map(lambda job: fetch(*job, refresh=True, timeout=30), scoped):
+                download_result(receipt, "lookup_rhea_reaction")
+        plan, missing, error = attempt()
+        if not missing:
+            return plan
+    # A scoped miss is sufficient to move on when a verified full snapshot already exists.
+    catalog_missing = isinstance(error, ReactionCatalogUnavailable) or (
+        plan is not None and any(step.get("catalog_unavailable") for step in plan[1])
+    )
+    if catalog_missing:
+        table = fetch(*rhea_search_job("rhea-reactions.tsv"), refresh=True, timeout=100)
+        table_ready = download_result(table, "refresh_rhea_catalog")
+        note = ("已从 Rhea 更新并重查反应记录。" if table_ready and directions_ready
+                else "Rhea 快照未能完整更新，本次匹配范围以可用快照为准。")
+        plan, missing, error = attempt()
+    else:
+        note = ""
+    if error and note:
+        error = type(error)(f"{note}{error}")
+    if plan and note:
+        for step in plan[1]:
+            if step.get("seed_recoverable"):
+                step["resolution_error"] = f"{note}{step['resolution_error']}"
+    return describe_unmatched(plan, error, missing)
+
+
+def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=False, emit=None,
+            measurements=None, assay=None, exploratory_models=False, seed_examples="", expression_host=None,
+            reaction_choices=None, require_reaction_choices=False, *, sync_literature=True,
+            require_literature=False, submitted_literature=None, skip_literature=False,
+            require_prediction_review=False):
+    reaction, inferred_weights, inferred_limit = interpret(request)
+    references = examples(request, seed_examples)
+    requested = weights if weights is not None else (inferred_weights or None)
+    explicit_goals = {metric: value for metric, value in (requested or {"kcat": 1}).items()
+                      if metric in METRICS[:3] and value > 0}
+    screening_goals = {metric for metric, value in explicit_goals.items() if value > 1} or set(explicit_goals)
+    if exploratory_models:
+        requested = {**dict.fromkeys(METRICS[:3], 1), **(requested or {})}
+    goals = requested or {"kcat": 1}
+    trace = []
+
+    def record(tool, state, **details):
+        event = {"tool": tool, "status": state, **details}
+        trace.append(event)
+        if emit:
+            emit(event)
+
+    def advance(progress, message):
+        record("run_progress", "working", progress=progress, message=message)
+
+    def collect_literature(step, seeds, basis):
+        from .residues import prepare_sites
+
+        existing = step.get("literature_site_screen")
+        if existing and basis == "structure":
+            selected = {seed["accession"] for seed in seeds}
+            searched = set()
+            for entry in existing["references"]:
+                if entry["accession"] in selected:
+                    entry["reference_basis"] = basis
+                    searched.add(entry["accession"])
+            seeds = [seed for seed in seeds if seed["accession"] not in searched]
+        if not seeds:
+            return existing
+        screen = prepare_sites({**step, "seed_records": seeds}, goals, sync_literature, reference_basis=basis,
+                               advisory_only=basis == "candidate", screening_goals=screening_goals,
+                               submitted_literature=submitted_literature)
+        if screen:
+            entries = screen["references"]
+            if existing:
+                existing["references"].extend(entries)
+                existing.setdefault("paper_review", []).extend(screen["paper_review"])
+            else:
+                step["literature_site_screen"] = screen
+            statuses = sorted({row["literature"]["status"] for row in entries})
+            record("search_seed_site_literature", statuses[0] if len(statuses) == 1 else "mixed",
+                   step=step["id"], goals=sorted({row["metric"] for row in entries}), searches=statuses,
+                   reference_basis=basis, accessions=sorted({row["accession"] for row in entries}),
+                   papers=sum(len(row["literature"]["papers"]) for row in entries),
+                   paper_reviews=len(screen["paper_review"]), online=sync_literature,
+                   verified_sites=sum(len(row["sites"]) for row in entries))
+        return step.get("literature_site_screen")
+
+    def pause_for_literature(steps):
+        if require_literature and not skip_literature and (papers := pending_literature(steps)):
+            raise LiteratureTextsRequired(papers)
+
+    def structure_literature(step, seeds):
+        screen = collect_literature(step, seeds, "structure")
+        pause_for_literature([step])
+        return screen
+
+    advance(5, "识别反应与反应方向")
+    ambiguity = None
+    try:
+        plan = resolve_with_refresh(reaction, sync, record)
+    except (ReactionNotFound, ReactionAmbiguous) as error:
+        if isinstance(error, ReactionAmbiguous):
+            ambiguity = error
+        if RHEA_ID.fullmatch(reaction.strip()) and not references:
+            raise
+        if not RHEA_ID.fullmatch(reaction.strip()):
+            equation_parts(reaction)
+        identifier = hashlib.sha256(reaction.encode()).hexdigest()[:12]
+        lookup_equation = next((event["equation"] for event in reversed(trace)
+                                if event["tool"] == "normalize_reaction_names"), reaction)
+        plan = f"seed_{identifier}", [unmatched_step(lookup_equation, error)], "open_reaction"
+        if lookup_equation != reaction:
+            plan[1][0]["input_equation"] = reaction
+    key, steps, route = plan
+    steps = [dict(step) for step in steps]
+    plan = key, steps, route
+    advance(8, "回查 Rhea 未匹配反应的 KEGG 记录")
+    recover_reactions(steps, sync, record)
+    advance(9, "核对各条反应的催化方向证据")
+    selections = review_reaction_choices(steps, reaction_choices or {}, sync, record)
+    apply_reaction_choices(steps, selections, record)
+    if (ambiguity and steps[0].get("reaction_choices")
+            and not (references or require_reaction_choices or reaction_choices)):
+        raise ambiguity
+    record("resolve_reaction", "ok", route=route, steps=[step["id"] for step in steps])
+    advance(12, "核对参考酶和公开文献")
+    if sync:
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            for row in pool.map(lambda job: fetch(*job), literature_sequence_jobs(steps)):
+                report_download(row)
+                record("fetch_ncbi", "error" if "errors" in row else "ok",
+                       file=row["file"], cache_hit=row.get("cache_hit", False))
+    if references:
+        attach_seeds(key, steps, references, sync, record)
+    if require_reaction_choices:
+        undecided = [{"step": step["id"], "label": step["label"], "equation": step["equation"],
+                      "choices": step["reaction_choices"], "excluded": step.get("excluded_reaction_directions", ())}
+                     for step in steps if step.get("resolution_error") and step.get("reaction_choices")]
+        if undecided:
+            raise ReactionChoicesRequired(undecided)
+    advance(16, "核对各步的反应检索依据")
+    for step in steps:
+        if step["role"] == "chemical":
+            step["discovery_method"] = "chemical"
+            continue
+        if not RHEA_ID.fullmatch(step["equation"].strip()):
+            if step.get("seed_recoverable") or (step.get("experiments") and not step["rhea"]):
+                step["reaction_publications"] = publication_leads(
+                    step["equation"], sync_literature, input_equation=step.get("input_equation"),
+                )
+            if step.get("resolution_error"):
+                expand_analogy(step, sync_literature)
+        if "discovery_method" not in step:
+            if step.get("resolution_error"):
+                method = "unresolved"
+            elif step.get("rhea_url"):
+                method = "rhea_literature" if step.get("experiments") else "rhea"
+            else:
+                method = "literature_reference" if step.get("experiments") else "curated"
+            step["discovery_method"] = method
+        record("reaction_discovery", step["discovery_method"], step=step["id"],
+               rhea=step["rhea"], related_rhea=step.get("related_rhea", []), doi=step.get("doi"),
+               publications=(step.get("reaction_publications") or {}).get("status"))
+        if step.get("seed_records"):
+            collect_literature(step, step["seed_records"], "provided")
+        elif step.get("experiments") and (curated_seeds := literature_proteins(step)):
+            collect_literature(step, curated_seeds, "case")
+        elif accessions := step.get("site_reference_accessions"):
+            site_references = []
+            for accession in accessions:
+                try:
+                    site_references.append(read_exact_seed(accession, {}, sync, record))
+                except (OSError, ValueError) as error:
+                    record("resolve_literature_site_reference", "unavailable", step=step["id"],
+                           accession=accession, message=str(error))
+            if site_references:
+                collect_literature(step, site_references, "case")
+    pause_for_literature(steps)
+    if sync:
+        advance(19, "获取 UniProt、NCBI 候选与缓存记录")
+        sources = {}
+        for step in steps:
+            if not step.get("resolution_error"):
+                source_key, source_step = step_source(key, step)
+                cache_key = snapshot_key(source_key, species)
+                sources[(cache_key, source_step["id"])] = (source_key, source_step)
+        jobs = [
+            (f"{cache_key}_{step['id']}_{label}.json", [url], "UniProt CC BY 4.0")
+            for (cache_key, _), (source_key, step) in sources.items()
+            for label, url in queries(
+                step, 45, species.casefold() if cache_key != source_key else "",
+            )
+        ]
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            for row in pool.map(lambda job: fetch(*job), jobs):
+                report_download(row)
+                record("fetch_uniprot", "error" if "errors" in row else "ok",
+                       file=row["file"], cache_hit=row.get("cache_hit", False))
+            ncbi_jobs = [
+                job for (cache_key, _), (_, step) in sources.items()
+                for job in ncbi_step_jobs(cache_key, [step])
+            ]
+            for row in pool.map(lambda job: fetch(*job), ncbi_jobs):
+                report_download(row)
+                record("fetch_ncbi", "error" if "errors" in row else "ok",
+                       file=row["file"], cache_hit=row.get("cache_hit", False))
+    result = run(
+        reaction, limit if limit is not None else (inferred_limit if inferred_limit is not None else 30),
+        threshold, species, requested,
+        measurements, assay, exploratory_models, resolved=plan, structural_search=StructureSearch(sync),
+        sync_model_inputs=sync, expression_host=expression_host, progress=advance,
+        screening_goals=screening_goals,
+        structure_literature=structure_literature,
+    )
+    for step in result["steps"]:
+        coverage = step["query_rows"]
+        if coverage and queries(step, 1) and all(coverage.get(name) is None for name in ("reviewed", "unreviewed")):
+            step["candidate_source_issue"] = (
+                "已开启联网，但本步候选数据库暂未返回可核验的数据。详见工具执行记录。" if sync else
+                "本地没有本步候选数据库快照，首次查询可开启联网。"
+            )
+    record(
+        "retrieve_and_rank", "ok", candidates=sum(len(step["candidates"]) for step in result["steps"]),
+        missing_snapshots=[
+            step["id"] for step in result["steps"]
+            if any(value is None for value in step["query_rows"].values())
+        ],
+    )
+    advance(90, "汇总各步的关键位点结构复核结果")
+    if result["compatibility"]:
+        record("check_cascade", "ok", links=len(result["compatibility"]["links"]))
+    for step in result["steps"]:
+        if not step.get("literature_site_screen"):
+            candidate = next((row for row in step["candidates"] if row["exact_reaction_annotation"]
+                              and row["evidence"] in {"A", "B"}), None)
+            if candidate:
+                collect_literature(step, [candidate], "candidate")
+        if site_screen := step.get("literature_site_screen"):
+            has_sites = any(entry["sites"] for entry in site_screen["references"])
+            status = "ok" if site_screen["counts"] else "literature_evidence" if has_sites else "no_verified_sites"
+            record("screen_key_residues", status,
+                   step=step["id"], **site_screen["counts"])
+        if prediction := step.get("performance_prediction"):
+            status = "ok" if prediction["complete_scores"] else "unavailable"
+            record("predict_performance", status, step=step["id"], models=prediction["models"],
+                   complete_scores=prediction["complete_scores"], missing_models=prediction["missing_models"],
+                   missing_reasons=prediction["missing_reasons"],
+                   expression_host=result["expression_host"], requested_expression_host=result["requested_expression_host"])
+        if structure := step.get("structure_search"):
+            record("compare_structures", structure["status"], step=step["id"],
+                   aligned=structure["statuses"].get("eligible", 0), af3=structure.get("af3"),
+                   candidates_with_coordinates=structure.get("candidates_with_coordinates", 0),
+                   swiss_model=structure.get("swiss_model", {}), fallback_models=structure.get("fallback_models", {}))
+    pause_for_literature(result["steps"])
+    if skip_literature and (papers := pending_literature(result["steps"])):
+        record("supplement_literature", "skipped", papers=len(papers))
+    result.update(request=request, literature_online=sync_literature, tool_trace=trace)
+    checkpoint = {"result": result, "requested_weights": requested}
+    if require_prediction_review and (gaps := prediction_material_requests(result)):
+        raise PredictionMaterialsRequired(gaps, checkpoint)
+    return finish_prediction_review(checkpoint, emit=emit)

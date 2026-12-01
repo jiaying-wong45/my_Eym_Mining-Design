@@ -1,0 +1,273 @@
+[
+  {
+    "id": "pig_ddc",
+    "accessions": ["P80041"],
+    "label": "猪芳香族 L-氨基酸脱羧酶",
+    "sequence_sha256": "ee90b83edf5b8542e298b42de01e19ef5cf6ac8c1e80a0d6f032f28f2c0ba53d",
+    "rhea": [18533],
+    "directions": [18534],
+    "search_names": ["P80041", "pig DOPA decarboxylase"],
+    "sites": {
+      "kcat": [
+        {
+          "position": 303, "reference": "K", "mode": "prioritize",
+          "doi": "10.1038/nsb1101-963",
+          "evidence": "猪酶的晶体结构确认 Lys303 与辅酶 PLP 形成席夫碱。结构对应位点保留赖氨酸时，可作为这一步的活性排序证据。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "human_asmt",
+    "accessions": ["P46597"],
+    "label": "人 N-乙酰血清素 O-甲基转移酶（ASMT）",
+    "sequence_sha256": "4f2eaee79800d237ffca876b54d259cdd092e8189cacf583091e02b64d254128",
+    "rhea": [15573],
+    "directions": [15574],
+    "search_names": ["P46597", "human acetylserotonin methyltransferase"],
+    "sites": {
+      "kcat": [
+        {
+          "position": 248, "reference": "Y", "mode": "prioritize", "adverse": "H",
+          "doi": "10.1111/j.1600-079X.2012.01020.x",
+          "evidence": "原论文图 1 对照人 ASMT 的野生型，发现 Y248H 变体的酶活性接近消失。"
+        },
+        {
+          "position": 296, "reference": "T", "mode": "prioritize", "adverse": "M",
+          "doi": "10.1111/j.1600-079X.2012.01020.x",
+          "evidence": "原论文图 1 对照人 ASMT 的野生型，发现 T296M 变体的酶活性接近消失。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ecoli_malp",
+    "accessions": ["P00490"],
+    "label": "大肠杆菌 K-12 麦芽糊精磷酸化酶（MalP）",
+    "sequence_sha256": "b815b0744f5212e6c5fa09051e79bc05a6cbb89515c3d055873df9a00b53adeb",
+    "rhea": [41732],
+    "search_names": ["P00490", "Escherichia coli maltodextrin phosphorylase"],
+    "sites": {
+      "kcat": [
+        {
+          "position": 535, "reference": "R", "mode": "prioritize", "adverse": "Q",
+          "doi": "10.1016/0014-5793(91)80956-4",
+          "evidence": "原论文的 Arg534 对应 UniProt 全长序列的 Arg535。该位点参与磷酸识别，原论文测得改变该位点显著降低催化速率。"
+        },
+        {
+          "position": 540, "reference": "K", "mode": "prioritize", "adverse": "R",
+          "doi": "10.1016/0014-5793(91)80956-4",
+          "evidence": "原论文的 Lys539 对应 UniProt 全长序列的 Lys540。论文的位点实验确认该残基影响麦芽糊精磷酸化酶催化速率。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "human_uck2",
+    "accessions": ["Q9BZX2"],
+    "label": "人尿苷-胞苷激酶 2（UCK2）",
+    "sequence_sha256": "c3368bad8b7cff5d1671b72bfd9167719b9d609fadd9870301b5fe407e1459fa",
+    "rhea": [16825],
+    "search_names": ["Q9BZX2", "uridine-cytidine kinase 2"],
+    "sites": {
+      "kcat": [
+        {
+          "position": 117, "reference": "H", "mode": "prioritize", "adverse": "Y",
+          "doi": "10.1016/j.bbrep.2017.07.002",
+          "evidence": "原论文通过变体实验确认 His117 参与维持人 UCK2 的尿苷磷酸化活性。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ecoli_pyrh",
+    "accessions": ["P0A7E9"],
+    "label": "大肠杆菌 K-12 UMP 激酶（PyrH）",
+    "sequence_sha256": "2a6772f7c47541323f67b088b27ca3fbc4a5d68e426e9691dbdeb59f9eebe353",
+    "rhea": [24400],
+    "search_names": ["P0A7E9", "UMP kinase Escherichia coli"],
+    "sites": {
+      "kcat": [
+        {
+          "position": 146, "reference": "D", "mode": "prioritize", "adverse": "N",
+          "doi": "10.1128/jb.180.3.473-477.1998",
+          "evidence": "原论文的动力学实验将 Asp146 确认为参与 UMP 激酶催化的残基。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "scaldo",
+    "accessions": ["QKN69540.1", "Q9ZBU1"],
+    "sequence_sha256": "dec8b485cf634d34d77cc444aed912bb688af118a9c2a1c10174846b20200469",
+    "reactants": [17754, 15379],
+    "search_names": ["ScAldO", "Q9ZBU1", "alditol oxidase Streptomyces coelicolor"],
+    "sites": {
+      "kcat": [
+        {
+          "position": 46, "reference": "H", "mode": "retain",
+          "doi": "10.1074/jbc.M610849200",
+          "evidence": "原论文通过位点变体实验确认 His46 参与 FAD 共价连接。此条件用于筛选与示例酶机制相符的候选。"
+        }
+      ],
+      "tm": [
+        {
+          "position": 50, "reference": "E", "adverse": "P", "mode": "contextual",
+          "doi": "10.1007/s00253-011-3750-0",
+          "evidence": "表 2 中，ScAldO 野生型和该位点为脯氨酸的变体测得 Tm 分别为 61.0 °C 和 59.9 °C。用于同类候选的辅助比较。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pudht",
+    "accessions": ["WP_132585145.1", "A0A4R3LQ44"],
+    "sequence_sha256": "8576587b0b6dea34ebe8bff74288f9d6f6bd6c7ff098cacac51e495ee3b1d485",
+    "reactants": [16659],
+    "search_names": ["PuDHT", "WP_132585145.1", "dehydratase Paralcaligenes ureilyticus"],
+    "sites": {
+      "kcat": [
+        {
+          "position": 57, "reference": "C", "mode": "retain",
+          "doi": "10.1002/chem.202203140",
+          "evidence": "晶体结构确认 Cys57 配位催化相关的铁硫簇。"
+        },
+        {
+          "position": 125, "reference": "C", "mode": "retain",
+          "doi": "10.1002/chem.202203140",
+          "evidence": "晶体结构确认 Cys125 配位催化相关的铁硫簇。"
+        },
+        {
+          "position": 198, "reference": "C", "mode": "retain",
+          "doi": "10.1002/chem.202203140",
+          "evidence": "晶体结构确认 Cys198 配位催化相关的铁硫簇。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "yeast_hxk2",
+    "accessions": ["P04807"],
+    "sequence_sha256": "5583212b1e90650354e5da33415a904765cd35b61f46c776b1ea7439c49c79b4",
+    "rhea": [17825],
+    "search_names": ["P04807", "Hxk2", "hexokinase Saccharomyces cerevisiae"],
+    "sites": {
+      "kcat": [
+        {
+          "position": 211, "reference": "D", "mode": "retain",
+          "doi": "10.1371/journal.pgen.1008484",
+          "evidence": "酿酒酵母己糖激酶研究通过位点实验核验了 Asp211 对催化活性的作用。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "kivd_2k6ac",
+    "accessions": ["AIS03677.1", "A0A089XNX7"],
+    "sequence_sha256": "8f50253840a6eee18c298089bd57accbe420864c4995f14158fdc5ceecdd6785",
+    "reactants": [58183],
+    "search_names": ["AIS03677.1", "KivD 2K6AC", "KivD 5-aminovalerate"],
+    "sites": {
+      "kcat": [
+        {
+          "position": 381, "reference": "F", "mode": "contextual",
+          "doi": "10.3389/fbioe.2021.633028",
+          "evidence": "原论文图 3 将 F381 定位到结合口袋，表 3 报告该位点变体的级联动力学差异，用于候选的辅助复核。"
+        },
+        {
+          "position": 461, "reference": "V", "mode": "contextual",
+          "doi": "10.3389/fbioe.2021.633028",
+          "evidence": "图 3 和表 3 使用 V461，与 AIS03677.1 序列一致。原文引言另有 M461 写法。用作候选的辅助复核。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ptnk",
+    "label": "PtNK",
+    "accessions": ["A0A4R1GA85"],
+    "sequence_sha256": "9379b7c11d0dfa6595465c0b375b70195618937ce7472b55338d183a9b33a999",
+    "rhea": [16825],
+    "search_names": ["PtNK", "A0A4R1GA85", "nucleoside kinase Phorcysia thermohydrogeniphila"],
+    "sites": {
+      "kcat": [
+        {
+          "position": 220, "reference": "A", "reported_residue": "L", "mode": "contextual",
+          "doi": "10.1186/s40643-023-00724-6",
+          "evidence": "表 1 和路线设计部分报告了 A220L/H252A 双突变体的活性证据。"
+        },
+        {
+          "position": 252, "reference": "H", "reported_residue": "A", "mode": "contextual",
+          "doi": "10.1186/s40643-023-00724-6",
+          "evidence": "表 1 和路线设计部分报告了 A220L/H252A 双突变体的活性证据。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slumpk",
+    "label": "SlUMPK",
+    "accessions": ["A0A7U4M0C5"],
+    "sequence_sha256": "48aa999cf3968a16bff29848b2c7781e5f5142a7dec3804f15bd21f713a15d3f",
+    "rhea": [24400],
+    "search_names": ["SlUMPK", "A0A7U4M0C5", "uridylate kinase Sulfurovum lithotrophicum"],
+    "sites": {
+      "kcat": [
+        {
+          "position": 117, "reference": "R", "reported_residue": "A", "mode": "contextual",
+          "doi": "10.1186/s40643-023-00724-6",
+          "evidence": "表 1 明确记录级联使用了 R117A 变体，并报告该酶的比活性。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "aactps",
+    "label": "AaCTPS",
+    "accessions": ["O67353"],
+    "sequence_sha256": "89dc7d4fb34a0f9079a1d27bbf081af78eb47ecccb2c29982c9b23c1e36fd5c8",
+    "rhea": [16597],
+    "search_names": ["AaCTPS", "O67353", "CTP synthase Aquifex aeolicus"],
+    "sites": {
+      "kcat": [
+        {
+          "position": 19, "reference": "I", "reported_residue": "T", "mode": "contextual",
+          "doi": "10.1186/s40643-023-00724-6",
+          "evidence": "表 3 与图 4 给出变体动力学和 ATP 结合建模结果。"
+        },
+        {
+          "position": 34, "reference": "R", "reported_residue": "G", "mode": "contextual",
+          "doi": "10.1186/s40643-023-00724-6",
+          "evidence": "表 1 和表 3 报告了包含该位点的三突变体及其动力学。"
+        },
+        {
+          "position": 262, "reference": "R", "reported_residue": "H", "mode": "contextual",
+          "doi": "10.1186/s40643-023-00724-6",
+          "evidence": "表 1 和表 3 报告了包含该位点的三突变体及其动力学。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slppk2",
+    "label": "SlPPK2",
+    "accessions": ["A0A7U4M185", "WP_046551064.1"],
+    "sequence_sha256": "52a3e561ca436120693c45e89b60287747f692fb28eaaedafed9408383987088",
+    "rhea": [19573],
+    "search_names": ["SlPPK2", "WP_046551064.1", "polyphosphate kinase Sulfurovum lithotrophicum"],
+    "sites": {
+      "tm": [
+        {
+          "position": 35, "reference": "L", "reported_residue": "F", "mode": "contextual",
+          "doi": "10.1128/aem.01574-23",
+          "evidence": "论文比较了 L35F 单突变体、双突变体和野生型的热失活半衰期。"
+        },
+        {
+          "position": 144, "reference": "T", "reported_residue": "S", "mode": "contextual",
+          "doi": "10.1128/aem.01574-23",
+          "evidence": "论文比较了 T144S 单突变体、双突变体和野生型的热失活半衰期。"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,838 @@
+"""Compare sequence-verified protein chains with US-align before applying the output limit."""
+
+import hashlib
+import json
+import math
+import re
+import shlex
+import shutil
+import subprocess
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from difflib import SequenceMatcher
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.parse import urlencode, urlsplit
+
+from .af3 import cached_prediction, predict_missing
+from . import esmfold, template_model
+from .seeds import global_alignment
+from .sources import RAW, ROOT, digest, fetch
+from .swiss import (
+    MIN_QMEAN_DISCO, SWISS_ORIGIN, authenticated_coordinates, coordinates_url, project_models, qmean_disco,
+)
+
+MIN_TM_SCORE = 0.5
+MIN_COVERAGE = 0.70
+MIN_PLDDT = 70
+MIN_FRAGMENT_RESIDUES = 50
+EXPERIMENTAL_PDB = "PDB 实验结构"
+PDBE_STATUS_LABELS = {
+    "matched": "找到并核验了实验结构",
+    "no_records": "未查到结构映射",
+    "below_threshold": "结构映射覆盖率不足",
+    "unusable": "有映射，暂未取得可用坐标",
+    "source_unavailable": "接口暂不可用",
+    "not_cached": "本地暂无查询快照",
+    "invalid_snapshot": "查询快照未通过校验",
+    "no_uniprot_id": "缺少用于映射的 UniProt 编号",
+}
+UNIPROT_ID = re.compile(r"(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})")
+AMINO_ACIDS = dict(zip(
+    "ALA CYS ASP GLU PHE GLY HIS ILE LYS LEU MET ASN PRO GLN ARG SER THR VAL TRP TYR".split(),
+    "ACDEFGHIKLMNPQRSTVWY", strict=True,
+))
+AMINO_ACIDS.update(MSE="M", KCX="K")
+
+
+@dataclass(frozen=True)
+class Coordinates:
+    residues: tuple
+    source: dict
+    positions: tuple[int, ...]
+
+
+def public_file(name, urls, license_note, sync):
+    path = RAW / name
+    if not path.is_file() and sync:
+        fetch(name, urls, license_note, timeout=15)
+    try:
+        metadata = json.loads(path.with_name(f"{name}.meta.json").read_text(encoding="utf-8"))
+        if metadata["requested_url"] in urls and metadata["sha256"] == digest(path):
+            return path, metadata
+    except (OSError, ValueError, KeyError):
+        pass
+    if sync and path.is_file():
+        result = fetch(name, urls, license_note, refresh=True, timeout=15)
+        if "errors" not in result:
+            return path, result
+    return None
+
+
+def read_pdb_chains(filename):
+    chains = defaultdict(dict)
+    for line in filename.read_text(encoding="ascii", errors="replace").splitlines():
+        if line.startswith("ENDMDL"):
+            break
+        if (line[:6] not in ("ATOM  ", "HETATM") or line[12:16].strip() != "CA"
+                or line[16:17] not in (" ", "A") or line[17:20] not in AMINO_ACIDS):
+            continue
+        try:
+            xyz = tuple(float(line[index:index + 8]) for index in (30, 38, 46))
+            confidence = float(line[60:66])
+        except ValueError:
+            continue
+        if all(math.isfinite(value) for value in (*xyz, confidence)):
+            chains[line[21]].setdefault(line[22:27], (line[17:20], xyz, confidence))
+    return chains
+
+
+def read_cif_chains(filename):
+    chains = defaultdict(dict)
+    fields = []
+    for line in filename.read_text(encoding="ascii", errors="replace").splitlines():
+        line = line.strip()
+        if line.startswith("_atom_site."):
+            fields.append(line.split(".", 1)[1].strip())
+            continue
+        if not fields:
+            continue
+        if line.startswith(("#", "loop_", "_")):
+            fields.clear()
+            continue
+        try:
+            values = shlex.split(line)
+        except ValueError:
+            continue
+        if len(values) != len(fields):
+            continue
+        row = dict(zip(fields, values, strict=True))
+        residue = row.get("label_comp_id", "")
+        if row.get("label_atom_id") != "CA" or residue not in AMINO_ACIDS:
+            continue
+        try:
+            xyz = tuple(float(row[key]) for key in ("Cartn_x", "Cartn_y", "Cartn_z"))
+            confidence = float(row["B_iso_or_equiv"])
+            if all(math.isfinite(value) for value in (*xyz, confidence)):
+                chains[row["label_asym_id"]].setdefault(row["label_seq_id"], (residue, xyz, confidence))
+        except (KeyError, ValueError):
+            continue
+    return chains
+
+
+def match_chain(chains, sequence, metadata, predicted, *, allow_partial=False):
+    best = None
+    for chain, atoms in chains.items():
+        residues = list(atoms.values())
+        observed = "".join(AMINO_ACIDS[item[0]] for item in residues)
+        if not observed:
+            continue
+        blocks = SequenceMatcher(None, sequence, observed, autojunk=False).get_matching_blocks()
+        matches = sum(block.size for block in blocks)
+        if matches / min(len(sequence), len(observed)) < 0.98:
+            continue
+        mapped = tuple(
+            (block.a + offset + 1, residues[block.b + offset])
+            for block in blocks for offset in range(block.size)
+            if not predicted or residues[block.b + offset][2] >= MIN_PLDDT
+        )
+        coverage = len(mapped) / len(sequence)
+        partial = coverage < MIN_COVERAGE
+        if partial and (not allow_partial or len(mapped) < MIN_FRAGMENT_RESIDUES):
+            continue
+        if best is None or len(mapped) > len(best.residues):
+            positions, atoms = zip(*mapped, strict=True)
+            details = {**metadata, "chain": chain.strip() or "空白链", "coordinate_coverage": coverage}
+            if partial:
+                details.update(partial=True, confidence_filtered_fragment=True,
+                               residue_start=positions[0], residue_end=positions[-1])
+            if predicted:
+                details["mean_plddt"] = sum(atom[2] for atom in atoms) / len(atoms)
+            best = Coordinates(atoms, details, positions)
+    return best
+
+
+def pdb_model(identifier, sequence, sync):
+    code = identifier.lower()
+    urls = [
+        f"https://www.ebi.ac.uk/pdbe/entry-files/download/pdb{code}.ent",
+        f"https://files.rcsb.org/download/{identifier}.pdb",
+    ]
+    stored = public_file(f"structure_pdb_{identifier}.pdb", urls, "wwPDB CC0", sync)
+    if stored:
+        path, metadata = stored
+        return match_chain(read_pdb_chains(path), sequence, {
+            "type": EXPERIMENTAL_PDB, "id": identifier, "url": f"https://www.rcsb.org/structure/{identifier}",
+            "file": path.name, "sha256": metadata["sha256"],
+        }, predicted=False)
+    return None
+
+
+def alphafold_model(accession, sequence, sync):
+    api = f"https://alphafold.ebi.ac.uk/api/prediction/{accession}"
+    receipt = public_file(f"structure_afdb_{accession}.json", [api], "AlphaFold DB CC BY 4.0", sync)
+    if receipt is None:
+        return None
+    entries = json.loads(receipt[0].read_text(encoding="utf-8"))
+    if not isinstance(entries, list):
+        return None
+    for entry in entries:
+        if entry.get("isComplex") or entry.get("sequence", entry.get("uniprotSequence")) != sequence:
+            continue
+        location = urlsplit(entry.get("pdbUrl") or "")
+        name = Path(location.path).name
+        if not re.fullmatch(rf"AF-{accession}-F[0-9]+-model_v[0-9]+\.pdb", name):
+            continue
+        urls = [
+            f"https://alphafold.ebi.ac.uk/files/{name}",
+            f"https://www.alphafold.ebi.ac.uk/files/{name}",
+        ]
+        stored = public_file(name, urls, "AlphaFold DB CC BY 4.0", sync)
+        if stored:
+            path, metadata = stored
+            return match_chain(read_pdb_chains(path), sequence, {
+                "type": "AlphaFold DB 预测结构", "id": entry.get("entryId", accession),
+                "url": f"https://alphafold.ebi.ac.uk/entry/{accession}", "file": name, "sha256": metadata["sha256"],
+            }, predicted=True, allow_partial=True)
+    return None
+
+
+def protein_ids(protein):
+    ids = [protein["accession"].split(".")[0], *protein.get("alphafold", [])]
+    return [identifier for identifier in dict.fromkeys(ids) if UNIPROT_ID.fullmatch(identifier)]
+
+
+def sequence_uniprot_ids(sequence, sync):
+    checksum = hashlib.md5(sequence.encode("ascii"), usedforsecurity=False).hexdigest()
+    url = "https://rest.uniprot.org/uniparc/search?" + urlencode({
+        "query": f"checksum:{checksum}", "format": "json", "size": 5,
+    })
+    snapshot = public_file(f"structure_uniparc_{checksum}.json", [url], "UniProt CC BY 4.0", sync)
+    if snapshot is None:
+        return []
+    doc = json.loads(snapshot[0].read_text(encoding="utf-8"))
+    if not isinstance(doc, dict):
+        return []
+    ids = {
+        value.split(".", 1)[0] for record in doc.get("results", [])
+        if record.get("sequence", {}).get("value") == sequence
+        for value in record.get("uniProtKBAccessions", [])
+    }
+    valid = [value for value in ids if UNIPROT_ID.fullmatch(value)]
+    return sorted(valid, key=lambda accession: (accession[0] not in "OPQ", len(accession), accession))[:5]
+
+
+def pdbe_structures(accession, sync):
+    url = f"https://www.ebi.ac.uk/pdbe/api/mappings/best_structures/{accession}"
+    name = f"structure_pdbe_{accession}.json"
+    stored = public_file(name, [url], "PDBe PDB mappings", False)
+    if stored is None and sync:
+        downloaded = fetch(name, [url], "PDBe PDB mappings", timeout=12)
+        if errors := downloaded.get("errors"):
+            missing = all(re.search(r"returned error: 404\b", item["error"]) for item in errors)
+            return [], "no_records" if missing else "source_unavailable"
+        stored = public_file(name, [url], "PDBe PDB mappings", False)
+    if stored is None:
+        return [], "invalid_snapshot" if (RAW / name).is_file() or sync else "not_cached"
+    doc = json.loads(stored[0].read_text(encoding="utf-8"))
+    rows = doc.get(accession) if isinstance(doc, dict) else None
+    if not isinstance(rows, list):
+        return [], "invalid_snapshot"
+    ids = [
+        record["pdb_id"].upper() for record in rows
+        if record.get("pdb_id") and isinstance(record.get("coverage"), (int, float))
+        and record["coverage"] >= MIN_COVERAGE
+    ]
+    return list(dict.fromkeys(ids)), "ok" if ids else "below_threshold" if rows else "no_records"
+
+
+def find_coordinates(protein, sync, *, reference_sources=None):
+    sequence = protein["sequence"]
+    pdb_ids = list(dict.fromkeys(identifier.upper() for identifier in protein.get("pdb", [])))
+    for identifier in pdb_ids:
+        if re.fullmatch("[0-9][A-Z0-9]{3}", identifier):
+            model = pdb_model(identifier, sequence, sync)
+            if model:
+                if reference_sources is not None:
+                    reference_sources["pdb_cross_references"] = "matched"
+                return model
+    accessions = protein_ids(protein)
+    if reference_sources is not None:
+        reference_sources["pdb_cross_references"] = "unusable" if pdb_ids else "no_records"
+        reference_sources["pdbe"] = "no_uniprot_id"
+        if not accessions:
+            accessions = sequence_uniprot_ids(sequence, sync)
+            reference_sources["uniparc_accessions"] = accessions
+        for accession in accessions:
+            ids, status = pdbe_structures(accession, sync)
+            reference_sources["pdbe"] = status
+            for identifier in (ident for ident in ids if ident not in pdb_ids):
+                if model := pdb_model(identifier, sequence, sync):
+                    reference_sources["pdbe"] = "matched"
+                    return model
+            if ids:
+                reference_sources["pdbe"] = "unusable"
+    for accession in accessions:
+        model = alphafold_model(accession, sequence, sync)
+        if model:
+            return model
+    return af3_coordinates(sequence)
+
+
+def af3_coordinates(sequence):
+    cached = cached_prediction(sequence)
+    if cached:
+        path, metadata = cached
+        return match_chain(read_cif_chains(path), sequence, {
+            "type": "AlphaFold 3 本地预测", "id": metadata["sequence_id"],
+            "file": f"af3/{path.name}", "sha256": metadata["sha256"],
+        }, predicted=True)
+    return None
+
+
+def swiss_coordinates(models, sequence, sync, source_type, source_page, *, authenticated=False):
+    ranked = sorted((entry for entry in models if isinstance(entry, dict)),
+                    key=lambda entry: qmean_disco(entry) or 0, reverse=True)
+    best_fragment = None
+    for entry in ranked:
+        quality = qmean_disco(entry)
+        if quality is None or quality < MIN_QMEAN_DISCO:
+            continue
+        start, stop = entry.get("from"), entry.get("to")
+        has_range = (type(start) is int and type(stop) is int and 1 <= start <= stop <= len(sequence))
+        if has_range and best_fragment and stop - start + 1 <= len(best_fragment.positions):
+            continue
+        files = (
+            (entry.get("coordinates") or entry.get("coordinates_url"), ".pdb", read_pdb_chains),
+            (entry.get("modelcif_url"), ".cif", read_cif_chains),
+        )
+        for location, suffix, read_chains in files:
+            if not (url := coordinates_url(location)):
+                continue
+            key = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
+            name = f"structure_swiss_{key}{suffix}"
+            stored = public_file(name, [url], "SWISS-MODEL SIB", sync and not authenticated)
+            if stored is None and sync and authenticated:
+                stored = authenticated_coordinates(url, name)
+            if stored:
+                path, receipt = stored
+                metadata = {
+                    "type": source_type, "id": entry.get("template") or "SWISS-MODEL",
+                    "url": source_page or url, "file": path.name, "sha256": receipt["sha256"],
+                    "qmean_disco": quality, "template": entry.get("template"),
+                }
+                target = sequence[start - 1:stop] if has_range else sequence
+                model = match_chain(read_chains(path), target, metadata, predicted=False)
+                if not model:
+                    continue
+                offset = start - 1 if has_range else 0
+                positions = tuple(position + offset for position in model.positions)
+                coverage = len(positions) / len(sequence)
+                source = {**model.source, "coordinate_coverage": coverage}
+                if coverage >= MIN_COVERAGE:
+                    return Coordinates(model.residues, source, positions)
+                if len(positions) >= MIN_FRAGMENT_RESIDUES and (
+                    best_fragment is None or len(positions) > len(best_fragment.positions)
+                ):
+                    source.update(partial=True, residue_start=positions[0], residue_end=positions[-1])
+                    best_fragment = Coordinates(model.residues, source, positions)
+                break
+    return best_fragment
+
+
+def swiss_repository(protein, sync):
+    sequence = protein["sequence"]
+    fragment = None
+    for accession in protein_ids(protein):
+        page = f"{SWISS_ORIGIN}/repository/uniprot/{accession}"
+        stored = public_file(f"structure_smr_{accession}.json", [page + ".json?provider=swissmodel"],
+                             "SWISS-MODEL SIB", sync)
+        if stored:
+            doc = json.loads(stored[0].read_text(encoding="utf-8"))
+            result = doc.get("result", {})
+            if result.get("sequence") and result["sequence"] != sequence:
+                continue
+            entries = result.get("structures", [])
+            models = [entry for entry in entries if entry.get("provider", "").casefold() == "swissmodel"]
+            if model := swiss_coordinates(models, sequence, sync, "SWISS-MODEL 仓库同源模型", page):
+                if not model.source.get("partial"):
+                    return model
+                if fragment is None or len(model.positions) > len(fragment.positions):
+                    fragment = model
+    return fragment
+
+
+def aligner_path():
+    installed = ROOT / "data" / "tools" / "USalign.exe"
+    return str(installed) if installed.is_file() else shutil.which("USalign")
+
+
+def write_chain(filename, model):
+    lines = []
+    for index, (residue, (x, y, z), _) in enumerate(model.residues, 1):
+        name = "MET" if residue == "MSE" else "LYS" if residue == "KCX" else residue
+        lines.append(f"ATOM  {index:5d}  CA  {name} A{index:4d}    {x:8.3f}{y:8.3f}{z:8.3f}  1.00  0.00           C")
+    filename.write_text("\n".join([*lines, "END", ""]), encoding="ascii")
+
+
+def alignment_summary(tm_reference, tm_candidate, rmsd, aligned, ref_length, candidate_length):
+    if (not all(math.isfinite(value) for value in (tm_reference, tm_candidate, rmsd))
+            or not (0 < aligned <= min(ref_length, candidate_length))
+            or not (0 <= tm_reference <= 1 and 0 <= tm_candidate <= 1 and rmsd >= 0)):
+        return None
+    score = min(tm_reference, tm_candidate)
+    ref_coverage, candidate_coverage = aligned / ref_length, aligned / candidate_length
+    return {
+        "tm_score": score, "tm_reference": tm_reference, "tm_candidate": tm_candidate,
+        "rmsd_A": rmsd, "aligned_residues": aligned,
+        "reference_coverage": ref_coverage, "candidate_coverage": candidate_coverage,
+        "eligible": score >= MIN_TM_SCORE and min(ref_coverage, candidate_coverage) >= MIN_COVERAGE,
+    }
+
+
+def parse_detailed_alignment(output, ref_length, candidate_length):
+    scores = re.findall(r"^TM-score=\s*([\d.]+)", output, re.MULTILINE)
+    fit = re.search(r"^Aligned length=\s*(\d+), RMSD=\s*([\d.]+)", output, re.MULTILINE)
+    if len(scores) != 2 or not fit:
+        return None
+    summary = alignment_summary(*map(float, scores), float(fit[2]), int(fit[1]), ref_length, candidate_length)
+    if summary is None:
+        return None
+
+    _, marker, tail = output.partition('(":" denotes residue pairs of d < 5.0 Angstrom, "." denotes other aligned residues)')
+    lines = tail.splitlines()
+    if marker and len(lines) >= 4:
+        reference, distances, candidate = lines[1:4]
+        if len(reference) == len(distances) == len(candidate):
+            summary["alignment_columns"] = (reference, distances, candidate)
+    return summary
+
+
+def compare_pair(executable, reference, candidate, ref_length, candidate_length, *, detailed=False, fixed_alignment=None):
+    command = [executable, str(reference), str(candidate), "-mol", "prot", "-outfmt", "0" if detailed else "2"]
+    if fixed_alignment:
+        command.extend(("-I", str(fixed_alignment)))
+    try:
+        process = subprocess.run(
+            command,
+            capture_output=True, encoding="utf-8", errors="replace", timeout=45, check=True,
+        )
+        if detailed:
+            return parse_detailed_alignment(process.stdout, ref_length, candidate_length)
+        for line in process.stdout.splitlines():
+            columns = line.split("\t")
+            if not line.startswith("#") and len(columns) == 11:
+                tm_reference, tm_candidate, rmsd = map(float, columns[2:5])
+                return alignment_summary(tm_reference, tm_candidate, rmsd, int(columns[10]), ref_length, candidate_length)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        pass
+    return None
+
+
+def compare_fragments(engine, pair_path, reference, candidate, reference_sequence, candidate_sequence, *, detailed):
+    if (reference.source.get("confidence_filtered_fragment") or candidate.source.get("confidence_filtered_fragment")) and not any(
+        model.source.get("template_dependent") for model in (reference, candidate)
+    ):
+        reference_path = pair_path.with_suffix(".ref.pdb")
+        candidate_path = pair_path.with_suffix(".candidate.pdb")
+        write_chain(reference_path, reference)
+        write_chain(candidate_path, candidate)
+        result = compare_pair(engine, reference_path, candidate_path, len(reference_sequence), len(candidate_sequence),
+                              detailed=detailed)
+        if result and result["aligned_residues"] >= MIN_FRAGMENT_RESIDUES:
+            result.update(eligible=False, partial=True)
+            return result, reference, candidate
+        return None, reference, candidate
+    mapped = global_alignment(reference_sequence, candidate_sequence, reference.positions)["mapped_positions"]
+    candidate_atoms = dict(zip(candidate.positions, candidate.residues, strict=True))
+    pairs = [(position, atom, mapped[position], candidate_atoms[mapped[position]])
+             for position, atom in zip(reference.positions, reference.residues, strict=True)
+             if position in mapped and mapped[position] in candidate_atoms]
+    if len(pairs) < MIN_FRAGMENT_RESIDUES:
+        return None, reference, candidate
+    ref_positions, ref_atoms, cand_positions, cand_atoms = zip(*pairs, strict=True)
+    paired_reference = Coordinates(ref_atoms, reference.source, ref_positions)
+    paired_candidate = Coordinates(cand_atoms, candidate.source, cand_positions)
+    reference_path, candidate_path = pair_path.with_suffix(".ref.pdb"), pair_path.with_suffix(".candidate.pdb")
+    write_chain(reference_path, paired_reference)
+    write_chain(candidate_path, paired_candidate)
+    correspondence = pair_path.with_suffix(".fasta")
+    ref_letters = "".join(AMINO_ACIDS[atom[0]] for atom in ref_atoms)
+    cand_letters = "".join(AMINO_ACIDS[atom[0]] for atom in cand_atoms)
+    correspondence.write_text(f">reference\n{ref_letters}\n>candidate\n{cand_letters}\n", encoding="ascii")
+    result = compare_pair(engine, reference_path, candidate_path, len(reference_sequence), len(candidate_sequence),
+                          detailed=detailed, fixed_alignment=correspondence)
+    if result:
+        result.update(eligible=False, partial=True)
+    return result, paired_reference, paired_candidate
+
+
+def coordinate_mapping(columns, reference, candidate):
+    if not columns:
+        return {}
+    left, distances, right = columns
+    for aligned, model in ((left, reference), (right, candidate)):
+        expected = "".join(AMINO_ACIDS[atom[0]] for atom in model.residues)
+        if aligned.replace("-", "") != expected:
+            return {}
+    ref_positions, candidate_positions = iter(reference.positions), iter(candidate.positions)
+    mapping = {}
+    for ref_residue, distance, candidate_residue in zip(left, distances, right, strict=True):
+        position = next(ref_positions) if ref_residue != "-" else None
+        equivalent = next(candidate_positions) if candidate_residue != "-" else None
+        if position is not None and equivalent is not None:
+            mapping[position] = {"candidate_position": equivalent, "close": distance == ":"}
+    return mapping
+
+
+def structure_priority(row):
+    alignment = row.get("structure_alignment")
+    if (alignment and alignment["eligible"] and not alignment.get("shared_template")
+            and not alignment.get("template_dependent")):
+        return (0, -alignment["tm_score"])
+    return (1, 0)
+
+
+def shared_template(reference, row, reference_model, candidate_model):
+    def template(model):
+        name = model.source.get("template") or ""
+        return name.split(".")[0].upper()
+
+    reference_template = template(reference_model)
+    candidate_template = template(candidate_model)
+    reference_pdb = set(reference.get("pdb", [])) | {reference_model.source["id"]}
+    candidate_pdb = set(row.get("pdb", [])) | {candidate_model.source["id"]}
+    return bool(
+        (candidate_template and candidate_template in reference_pdb)
+        or (reference_template and reference_template in candidate_pdb)
+        or (candidate_template and candidate_template == reference_template)
+    )
+
+
+def reaction_references(candidates, site_references=()):
+    direct = [row for row in candidates if row["evidence"] == "A"]
+    annotated = [row for row in candidates if row["evidence"] == "B" and row["reviewed"]
+                 and row["exact_reaction_annotation"] and not row.get("opposite_direction_only")]
+    annotated.sort(key=lambda row: not row.get("pdb"))
+    references = [*direct[:3], *annotated[:3]]
+    included = {row["accession"] for row in references}
+    references.extend(row for row in candidates if row["accession"] in site_references
+                      and row["accession"] not in included and not row.get("opposite_direction_only"))
+    return references
+
+
+class StructureSearch:
+    def __init__(self, sync):
+        self.sync = sync
+        self.engine = aligner_path()
+        self.models = {}
+        self.fragments = {}
+        self.reference_sources = {}
+        self.swiss_statuses = {}
+        self.fallback_statuses = {}
+        self.esmfold_requests = 0
+
+    def find(self, proteins, *, references=False):
+        checked = self.reference_sources if references else self.models
+        jobs = {protein["accession"]: protein for protein in proteins if protein["accession"] not in checked}
+        if jobs:
+            def lookup(protein):
+                discovery = {} if references else None
+                model = find_coordinates(protein, self.sync, reference_sources=discovery)
+                return model, discovery
+
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                for accession, (model, discovery) in zip(jobs, pool.map(lookup, jobs.values()), strict=True):
+                    if model and model.source.get("partial"):
+                        self.fragments[accession] = model
+                        model = None
+                    if model or accession not in self.models:
+                        self.models[accession] = model
+                    if discovery is not None:
+                        self.reference_sources[accession] = discovery
+
+    def supplement_models(self, missing):
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            archived = pool.map(lambda row: swiss_repository(row, self.sync), missing.values())
+            for accession, model in zip(missing, archived, strict=True):
+                if model:
+                    if model.source.get("partial"):
+                        previous = self.fragments.get(accession)
+                        if not previous or len(model.positions) > len(previous.positions):
+                            self.fragments[accession] = model
+                    else:
+                        self.models[accession] = model
+                        self.swiss_statuses[accession] = "repository"
+            targets = {key: row["sequence"] for key, row in missing.items() if self.models[key] is None}
+            if not targets:
+                return
+            projects = project_models(targets.values(), self.sync)
+
+            def download(sequence):
+                project = projects[sequence]
+                if project.status != "completed":
+                    return None, project.status
+                if not project.models:
+                    return None, "no_model_returned"
+                model = swiss_coordinates(project.models, sequence, self.sync, "SWISS-MODEL 提交建模",
+                                          None, authenticated=True)
+                return (model, "modeled") if model else (None, "unusable_model")
+
+            downloaded = dict(zip(projects, pool.map(download, projects), strict=True))
+            for accession, sequence in targets.items():
+                model, status = downloaded[sequence]
+                if model and model.source.get("partial"):
+                    previous = self.fragments.get(accession)
+                    if not previous or len(model.positions) > len(previous.positions):
+                        self.fragments[accession] = model
+                else:
+                    self.models[accession] = model
+                self.swiss_statuses[accession] = status
+
+    def supplement_alternatives(self, proteins):
+        missing = {key: row for key, row in proteins.items() if self.models[key] is None}
+        esm_results = {}
+        for accession, row in missing.items():
+            sequence = row["sequence"]
+            if sequence not in esm_results:
+                allowed = self.sync and row.get("source") and self.esmfold_requests < esmfold.PUBLIC_REQUESTS_PER_RUN
+                if allowed and len(sequence) <= esmfold.MAX_LENGTH and not esmfold.archived_prediction(sequence):
+                    self.esmfold_requests += 1
+                saved, status = esmfold.predict(sequence, sync=bool(allowed))
+                if saved:
+                    path, metadata = saved
+                    model = match_chain(read_pdb_chains(path), sequence, {
+                        "type": "ESMFold v1 预测结构", "id": "esmfold-" + path.stem[:12],
+                        "file": metadata["file"], "sha256": metadata["sha256"], "url": esmfold.SOURCE_PAGE,
+                    }, predicted=True)
+                    esm_results[sequence] = (model, "modeled" if model else "unusable_model")
+                else:
+                    if status == "not_cached" and self.sync and self.esmfold_requests >= esmfold.PUBLIC_REQUESTS_PER_RUN:
+                        status = "public_budget"
+                    esm_results[sequence] = (None, status)
+            model, status = esm_results[sequence]
+            self.fallback_statuses.setdefault(accession, {})["esmfold"] = status
+            if model:
+                self.models[accession] = model
+
+        missing = {key: row for key, row in missing.items() if self.models[key] is None}
+        if not missing:
+            return
+        templates = []
+        for accession, row in proteins.items():
+            model = self.models[accession]
+            if model and not model.source.get("template_dependent"):
+                if template := template_model.read_template(row["sequence"], model.source, model.positions):
+                    templates.append(template)
+        python = template_model.worker_python()
+
+        def model_target(sequence):
+            saved, status = template_model.reconstruct(sequence, templates, python)
+            if not saved:
+                return None, status
+            path, metadata = saved
+            model = match_chain(read_pdb_chains(path), sequence, metadata, predicted=False)
+            if model and len(model.positions) == len(sequence):
+                return model, "modeled"
+            return None, "unusable_model"
+
+        sequences = list(dict.fromkeys(row["sequence"] for row in missing.values()))
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            outcomes = dict(zip(sequences, pool.map(model_target, sequences), strict=True))
+        for accession, row in missing.items():
+            model, status = outcomes[row["sequence"]]
+            self.fallback_statuses[accession]["template"] = status
+            if model:
+                self.models[accession] = model
+
+    def supplement_regional_models(self, proteins, references):
+        missing = {accession: row["sequence"] for accession, row in proteins.items()
+                   if self.models[accession] is None and len(row["sequence"]) > esmfold.MAX_LENGTH}
+        if not missing:
+            return
+
+        def direct_templates(rows):
+            for row in rows:
+                accession = row["accession"]
+                model = self.models[accession]
+                if model and not model.source.get("template_dependent"):
+                    source = {**model.source, "target_accession": accession}
+                    if template := template_model.read_template(row["sequence"], source, model.positions):
+                        yield template
+
+        templates = list(direct_templates(references)) or list(direct_templates(proteins.values()))
+        python = template_model.worker_python()
+
+        def model_region(sequence):
+            saved, status = template_model.reconstruct_region(sequence, templates, python, MIN_FRAGMENT_RESIDUES)
+            if not saved:
+                return None, status
+            path, metadata, start, stop = saved
+            fragment = sequence[start - 1:stop]
+            model = match_chain(read_pdb_chains(path), fragment, metadata, predicted=False)
+            if not model or len(model.positions) != len(fragment):
+                return None, "unusable_model"
+            positions = tuple(position + start - 1 for position in model.positions)
+            source = {**model.source, "partial": True, "residue_start": start, "residue_end": stop,
+                      "coordinate_coverage": len(positions) / len(sequence)}
+            return Coordinates(model.residues, source, positions), "modeled"
+
+        sequences = list(dict.fromkeys(missing.values()))
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            outcomes = dict(zip(sequences, pool.map(model_region, sequences), strict=True))
+        for accession, sequence in missing.items():
+            model, status = outcomes[sequence]
+            self.fallback_statuses.setdefault(accession, {})["regional_template"] = status
+            if model:
+                self.models[accession] = model
+
+    def score(self, candidates, seeds, *, prepare_sites=None, site_references=frozenset(), reference_candidates=None):
+        summary = {"method": "US-align", "candidates": len(candidates), "references": [], "statuses": {}}
+        if not candidates:
+            return {**summary, "status": "no_candidates"}
+
+        references = seeds or (reaction_references(candidates, site_references) if reference_candidates is None
+                               else reference_candidates)
+        self.find(references, references=True)
+        self.find(candidates)
+        summary["reference_sources"] = [
+            {"accession": row["accession"], **self.reference_sources[row["accession"]]} for row in references
+        ]
+        proteins = {row["accession"]: row for row in [*references, *candidates]}
+        missing = {key: row for key, row in proteins.items() if self.models[key] is None}
+        summary["af3"] = predict_missing(row["sequence"] for row in missing.values())
+        for accession, row in missing.items():
+            if predicted := af3_coordinates(row["sequence"]):
+                self.models[accession] = predicted
+        remaining = {key: row for key, row in missing.items() if self.models[key] is None}
+        if remaining:
+            self.supplement_models(remaining)
+            self.supplement_alternatives(proteins)
+        for accession in proteins:
+            if self.models[accession] is None and accession in self.fragments:
+                self.models[accession] = self.fragments[accession]
+                if self.models[accession].source["type"].startswith("SWISS-MODEL"):
+                    self.swiss_statuses[accession] = "partial_model"
+        self.supplement_regional_models(proteins, references)
+        summary["swiss_model"] = dict(Counter(
+            self.swiss_statuses[key] for key in proteins if key in self.swiss_statuses
+        ))
+        summary["structure_gaps"] = [
+            {"accession": key, "status": self.swiss_statuses.get(key), "fallbacks": self.fallback_statuses.get(key, {})}
+            for key in proteins if self.models[key] is None
+        ]
+        summary["fallback_models"] = {
+            method: dict(Counter(self.fallback_statuses[key][method] for key in proteins
+                                 if method in self.fallback_statuses.get(key, {})))
+            for method in ("esmfold", "template", "regional_template")
+        }
+        summary["fallback_coordinates"] = [
+            {"accession": key, "structure": self.models[key].source}
+            for key in proteins if "modeled" in self.fallback_statuses.get(key, {}).values() and self.models[key]
+        ]
+        for row in candidates:
+            accession = row["accession"]
+            row.pop("modeling_status", None)
+            row.pop("coordinate_source", None)
+            row.pop("structure_alignment", None)
+            if model := self.models[accession]:
+                row["coordinate_source"] = model.source
+            elif accession in self.swiss_statuses:
+                row["modeling_status"] = self.swiss_statuses[accession]
+        summary["candidates_with_coordinates"] = sum(self.models[row["accession"]] is not None for row in candidates)
+        usable = [row for row in references if self.models[row["accession"]] is not None]
+        if not seeds:
+            usable.sort(key=lambda row: (
+                not (row["accession"] in site_references
+                     and self.models[row["accession"]].source["type"] == EXPERIMENTAL_PDB),
+                bool(self.models[row["accession"]].source.get("partial")),
+                row["evidence"] != "A",
+            ))
+            usable = usable[:1]
+        summary["references"] = [
+            {"accession": row["accession"], "name": row["name"], "structure": self.models[row["accession"]].source,
+             "selection": "provided_or_curated" if seeds else "direct_evidence" if row["evidence"] == "A"
+             else "reviewed_reaction_annotation"}
+            for row in usable
+        ]
+        if prepare_sites and usable:
+            prepare_sites(candidates, usable)
+        if self.engine and usable:
+            self.align(candidates, usable)
+            counts = Counter(row["structure_status"] for row in candidates)
+            status = "ok" if counts["eligible"] else "partial_alignment" if counts["partial_alignment"] else "no_eligible_alignment"
+        else:
+            for row in candidates:
+                row["structure_status"] = "not_aligned" if row.get("coordinate_source") else "no_structure"
+            status = "aligner_unavailable" if not self.engine else "no_reference_structure" if references else "no_reference"
+        return {**summary, "status": status, "statuses": dict(Counter(row["structure_status"] for row in candidates))}
+
+    def align(self, candidates, references):
+        with TemporaryDirectory() as temp:
+            directory = Path(temp)
+            files = {}
+            for row in [*references, *candidates]:
+                accession = row["accession"]
+                if accession not in files and (model := self.models[accession]):
+                    path = directory / f"{len(files)}.pdb"
+                    write_chain(path, model)
+                    files[accession] = path
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                list(pool.map(lambda row: self.align_candidate(row, references, files), candidates))
+
+    def align_candidate(self, row, references, files):
+        accession = row["accession"]
+        if accession not in files:
+            row["structure_status"] = "no_structure"
+            return
+        if any(row["sequence"] == reference["sequence"] for reference in references):
+            row["structure_status"] = "reference"
+            return
+        comparisons = []
+        for reference in references:
+            seed = reference["accession"]
+            reference_model, candidate_model = self.models[seed], self.models[accession]
+            site_screen = row.get("residue_screen", {})
+            check_sites = bool(site_screen.get("sites") and site_screen["seed_accession"] == seed)
+            if reference_model.source.get("partial") or candidate_model.source.get("partial"):
+                prefix = files[seed].with_name(f"{files[seed].stem}-{files[accession].stem}")
+                alignment, reference_model, candidate_model = compare_fragments(
+                    self.engine, prefix, reference_model, candidate_model, reference["sequence"], row["sequence"],
+                    detailed=check_sites,
+                )
+            else:
+                alignment = compare_pair(
+                    self.engine, files[seed], files[accession], len(reference["sequence"]), len(row["sequence"]),
+                    detailed=check_sites,
+                )
+            if alignment:
+                columns = alignment.pop("alignment_columns", None)
+                alignment.update(
+                    reference_accession=seed, reference_structure=reference_model.source,
+                    candidate_structure=candidate_model.source,
+                    shared_template=shared_template(reference, row, reference_model, candidate_model),
+                    template_dependent=bool(candidate_model.source.get("template_dependent")
+                                            or reference_model.source.get("template_dependent")),
+                )
+                if check_sites:
+                    site_screen["structure_alignment"] = alignment
+                    site_screen["coordinate_mapping"] = coordinate_mapping(columns, reference_model, candidate_model)
+                comparisons.append(alignment)
+        if comparisons:
+            best = max(comparisons, key=lambda alignment: (
+                alignment["eligible"] and not alignment["shared_template"] and not alignment["template_dependent"],
+                not alignment.get("partial"),
+                alignment["tm_score"],
+            ))
+            row["structure_alignment"] = best
+            if best.get("partial"):
+                row["structure_status"] = "partial_alignment"
+            elif best["template_dependent"]:
+                row["structure_status"] = "template_dependent"
+            elif best["shared_template"]:
+                row["structure_status"] = "shared_template"
+            else:
+                row["structure_status"] = "eligible" if best["eligible"] else "below_threshold"
+        else:
+            row["structure_status"] = "alignment_failed"

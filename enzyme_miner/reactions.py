@@ -1,0 +1,443 @@
+"""Match a user-specified reaction against the archived Rhea release."""
+
+import csv
+import hashlib
+import json
+import re
+import unicodedata
+from functools import lru_cache
+from fractions import Fraction
+from pathlib import Path
+
+from .sources import RAW, digest
+
+RHEA_ID = re.compile(r"RHEA:\s*(\d+)", re.I)
+REACTION_TOKENS = re.compile(r"[()\[\]]|<=>|<->|⇌|↔|=>|->|→|=|<-|←")
+REVERSE = {"<-", "←"}
+BOTH = {"<=>", "<->", "⇌", "↔"}
+ALIASES = {
+    "甘油": "glycerol",
+    "甘油酸": "glycerate",
+    "d-甘油酸": "(r)-glycerate",
+    "d-glycerate": "(r)-glycerate",
+    "葡萄糖": "d-glucose",
+    "glucose": "d-glucose",
+    "葡萄糖-6-磷酸": "d-glucose 6-phosphate",
+    "6-磷酸葡萄糖": "d-glucose 6-phosphate",
+    "glucose-6-phosphate": "d-glucose 6-phosphate",
+    "glucose 6-phosphate": "d-glucose 6-phosphate",
+    "d-glucose-6-phosphate": "d-glucose 6-phosphate",
+    "乙醇": "ethanol",
+    "乙醛": "acetaldehyde",
+    "丙酮酸": "pyruvate",
+    "l-乳酸": "(s)-lactate",
+    "l-lactate": "(s)-lactate",
+    "d-乳酸": "(r)-lactate",
+    "d-lactate": "(r)-lactate",
+    "water": "h2o",
+    "水": "h2o",
+    "nad+": "nad(+)",
+    "nadp+": "nadp(+)",
+    "h+": "h(+)",
+    "hydron": "h(+)",
+    "l-赖氨酸": "l-lysine",
+    "赖氨酸": "l-lysine",
+    "2k6ac": "6-amino-2-oxohexanoate",
+    "2-酮-6-氨基己酸": "6-amino-2-oxohexanoate",
+    "6-氨基-2-氧代己酸": "6-amino-2-oxohexanoate",
+    "2-keto-6-aminocaproate": "6-amino-2-oxohexanoate",
+    "2-keto-6-aminocaproic acid": "6-amino-2-oxohexanoate",
+    "6-amino-2-oxohexanoic acid": "6-amino-2-oxohexanoate",
+    "5-氨基戊醛": "5-aminopentanal",
+    "5-aminovaleraldehyde": "5-aminopentanal",
+    "5-氨基戊酸": "5-aminopentanoate",
+    "5-ava": "5-aminopentanoate",
+    "5-aminovalerate": "5-aminopentanoate",
+    "5-aminovaleric acid": "5-aminopentanoate",
+    "5-aminopentanoic acid": "5-aminopentanoate",
+    "ethanoic acid": "acetate",
+    "acetic acid": "acetate",
+    "乙酸": "acetate",
+    "丙醛": "propanal",
+    "丙酸": "propanoate",
+    "propionic acid": "propanoate",
+    "戊醛": "pentanal",
+    "戊酸": "pentanoate",
+    "pentanoic acid": "pentanoate",
+    "1-propanol": "propan-1-ol",
+    "1-butanol": "butan-1-ol",
+    "1-pentanol": "pentan-1-ol",
+    "1-hexanol": "hexan-1-ol",
+    "1-heptanol": "heptan-1-ol",
+    "1-octanol": "octan-1-ol",
+    "heptanoic acid": "heptanoate",
+    "octanoic acid": "octanoate",
+    "δ1-哌啶-2-羧酸": "delta(1)-piperideine-2-carboxylate",
+    "δ1-哌啶-2-甲酸": "delta(1)-piperideine-2-carboxylate",
+    "1-piperideine-2-carboxylic acid": "delta(1)-piperideine-2-carboxylate",
+    "l-哌啶酸": "l-pipecolate",
+    "l-哌啶-2-羧酸": "l-pipecolate",
+    "l-pipecolic acid": "l-pipecolate",
+    "l-pipecolinic acid": "l-pipecolate",
+    "cis-3-hydroxypipecolic acid": "cis-3-hydroxy-l-pipecolate",
+    "cis-3-hydroxy-l-pipecolic acid": "cis-3-hydroxy-l-pipecolate",
+    "cis-3-hydroxy-l-pipecolinic acid": "cis-3-hydroxy-l-pipecolate",
+    "(2s,3r)-3-hydroxypipecolic acid": "cis-3-hydroxy-l-pipecolate",
+    "(2s,3r)-3-hydroxypipecolate": "cis-3-hydroxy-l-pipecolate",
+    "2-oxoglutaric acid": "2-oxoglutarate",
+    "alpha-ketoglutarate": "2-oxoglutarate",
+    "α-ketoglutarate": "2-oxoglutarate",
+    "反式-4-羟基-l-哌啶酸": "trans-4-hydroxy-l-pipecolate",
+    "反式-4-羟基-l-哌啶-2-羧酸": "trans-4-hydroxy-l-pipecolate",
+    "trans-4-hydroxy-l-pipecolic acid": "trans-4-hydroxy-l-pipecolate",
+    "环己醇": "cyclohexanol",
+    "环己酮": "cyclohexanone",
+    "ε-己内酯": "hexano-6-lactone",
+    "己内酯": "hexano-6-lactone",
+    "ε-caprolactone": "hexano-6-lactone",
+    "epsilon-caprolactone": "hexano-6-lactone",
+    "l-α-aminoadipic acid": "l-2-aminoadipate",
+    "l-alpha-aminoadipic acid": "l-2-aminoadipate",
+    "l-2-aminoadipic acid": "l-2-aminoadipate",
+    "δ-(l-α-aminoadipyl)-l-cysteinyl-d-valine": "chebi:58572",
+    "delta-(l-alpha-aminoadipyl)-l-cysteinyl-d-valine": "chebi:58572",
+    "delta-(l-alpha-aminoadipoyl)-l-cysteinyl-d-valine": "chebi:58572",
+}
+COMMON_SEARCH_PARTICIPANTS = {
+    "h(+)", "h2o", "o2", "dioxygen", "oxygen", "h2o2", "co2", "carbon dioxide",
+    "nad(+)", "nadh", "nadp(+)", "nadph", "atp", "adp", "amp", "phosphate", "diphosphate",
+    "2-oxoglutarate", "succinate", "chebi:16810", "chebi:15379", "chebi:16526", "chebi:30031",
+    "chebi:15377", "chebi:15378", "chebi:58349", "chebi:57783", "chebi:57540", "chebi:57945",
+    "chebi:30616", "chebi:456216",
+}
+LITERATURE = json.loads(Path(__file__).with_name("literature_reactions.json").read_text(encoding="utf-8"))
+SPONTANEOUS_STEPS = {
+    31068: ("2-酮-6-氨基己酸自发环化", "https://doi.org/10.3389/fmicb.2022.842804"),
+}
+
+
+class ReactionNotFound(ValueError):
+    pass
+
+
+class ReactionCatalogUnavailable(ReactionNotFound):
+    pass
+
+
+class ReactionAmbiguous(ValueError):
+    def __init__(self, message, choices=()):
+        super().__init__(message)
+        self.choices = choices
+
+
+class ReactionChainMismatch(ValueError):
+    pass
+
+
+def normalize(name):
+    name = " ".join(unicodedata.normalize("NFKC", name).casefold().split())
+    name = re.sub(r"(?<=\w)\s*[-‐‑–—−]\s*(?=\w)", "-", name)
+    if synonyms := re.fullmatch(r"(.+?)\s*\(([^()]+)\)", name):
+        base, alias = (value.strip() for value in synonyms.groups())
+        if alias in ALIASES and ALIASES.get(base, base) == ALIASES[alias]:
+            return ALIASES[alias]
+        if name.startswith(base + " ") and re.fullmatch(r"[a-z][a-z0-9]{1,11}", alias):
+            parts = re.findall(r"[a-z]+|[0-9]+", base)
+            initials = "".join(part if part.isdecimal() else part[0] for part in parts)
+            if alias == initials:
+                name = base
+    return ALIASES.get(name, name)
+
+
+def components(side):
+    terms = []
+    for value in re.split(r"\s+\+\s+|\+(?=[^\s()+])", side.strip()):
+        match = re.fullmatch(r"(?:(\d+)\s+)?(.+?)", value.strip())
+        if not match or match[1] == "0":
+            raise ValueError("请填写箭头两侧的化合物，并用带空格的 + 分隔。")
+        terms.append((int(match[1] or 1), normalize(match[2])))
+    return terms
+
+
+def split_reaction_arrows(text):
+    text = unicodedata.normalize("NFKC", text).strip()
+    parts = []
+    depth = start = 0
+    for token in REACTION_TOKENS.finditer(text):
+        value = token[0]
+        if value in ("(", "["):
+            depth += 1
+        elif value in (")", "]"):
+            depth = max(0, depth - 1)
+        elif depth == 0:
+            parts.extend((text[start:token.start()], value))
+            start = token.end()
+    parts.append(text[start:])
+    return parts
+
+
+def equation_parts(text):
+    parts = split_reaction_arrows(text)
+    if len(parts) != 3:
+        raise ValueError("请输入包含反应箭头的方程式，或输入 Rhea 编号。")
+    left, arrow, right = parts
+    lhs, rhs = components(left), components(right)
+    return (rhs, arrow, lhs) if arrow in REVERSE else (lhs, arrow, rhs)
+
+
+def separate_equations(text):
+    equations = [part.strip() for part in re.split(r"[;；\r\n]+", text) if part.strip()]
+    return equations if len(equations) > 1 else []
+
+
+def chain_equations(text):
+    if equations := separate_equations(text):
+        for equation in equations:
+            equation_parts(equation)
+        return equations
+    parts = split_reaction_arrows(text)
+    if len(parts) < 5:
+        return []
+    compounds, arrows = parts[::2], parts[1::2]
+    if not all(part.strip() for part in compounds):
+        raise ValueError("请输入每个中间体，例如 甘油 → 甘油酸 → 丙酮酸。")
+    if any(arrow in REVERSE or arrow == "=" for arrow in arrows):
+        raise ValueError("请按列出的底物到产物顺序写多步反应，并用 → 或 ⇌ 标记各步。")
+    return [
+        f"{left.strip()} {arrow} {right.strip()}"
+        for left, arrow, right in zip(compounds[:-1], arrows, compounds[1:], strict=True)
+    ]
+
+
+def find_literature(text):
+    try:
+        lhs, arrow, rhs = equation_parts(text)
+    except ValueError:
+        return None
+    if arrow in BOTH or arrow == "=":
+        return None
+    wanted = (sorted(lhs), sorted(rhs))
+    for item in LITERATURE:
+        for expression in (item["equation"], *item["aliases"]):
+            left, _, right = equation_parts(expression)
+            if wanted == (sorted(left), sorted(right)):
+                step = {key: value for key, value in item.items() if key not in {"key", "aliases"}}
+                step.update(id="reaction", role="core", stage=1, ec=[], rhea=[])
+                reference = step.pop("rhea_reference", None)
+                try:
+                    _, [exact], _ = find_reaction(f"RHEA:{reference}" if reference else step["equation"])
+                except ValueError:
+                    exact = None  # A missing or ambiguous Rhea record leaves the verified literature route available.
+                if exact and (reference or exact["rhea_match"] == "equation"):
+                    complete_left, _, complete_right = equation_parts(exact["equation"])
+                    exact["unprovided_participants"] = max(0, len(complete_left) + len(complete_right) - len(lhs) - len(rhs))
+                    step = {**step, **exact, "label": step["label"], "lookup": step["lookup"]}
+                return item["key"], [step], "literature_match"
+    return None
+
+
+@lru_cache(maxsize=2)
+def load_catalog(table, checksum):
+    if digest(table) != checksum:
+        raise ReactionCatalogUnavailable("本地 Rhea 反应快照未通过校验。")
+    reactions = {}
+    with table.open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            identifier = RHEA_ID.fullmatch(row["Reaction identifier"])
+            if not identifier:
+                continue
+            try:
+                left, _, right = equation_parts(row["Equation"])
+            except ValueError:
+                continue
+            participants = left + right
+            ids = row["ChEBI identifier"].split(";")
+            names = row["ChEBI name"].split(";")
+            # Rhea lists participants in the order used in the equation.
+            if len(participants) == len(ids) == len(names):
+                slots = [
+                    (count, frozenset({term, normalize(chebi_id), normalize(name)}))
+                    for (count, term), chebi_id, name in zip(participants, ids, names)
+                ]
+            else:
+                slots = [(count, frozenset({term})) for count, term in participants]
+            reactions[int(identifier[1])] = (
+                row["Equation"], row["EC number"], slots[:len(left)], slots[len(left):],
+            )
+    return reactions
+
+
+@lru_cache(maxsize=2)
+def direction_groups(path, modified):
+    if not modified:
+        return {}, {}
+    with path.open(encoding="utf-8", newline="") as handle:
+        rows = csv.DictReader(handle, delimiter="\t")
+        groups = {
+            int(row["RHEA_ID_MASTER"]): tuple(int(row[key]) for key in ("RHEA_ID_LR", "RHEA_ID_RL", "RHEA_ID_BI"))
+            for row in rows
+        }
+    return groups, {identifier: (master, index) for master, ids in groups.items() for index, identifier in enumerate(ids)}
+
+
+@lru_cache(maxsize=16)
+def reviewed_direction_accessions(path, checksum, identifiers):
+    if digest(path) != checksum:
+        return None
+    matches = {identifier: [] for identifier in identifiers}
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            if row["DIRECTION"] != "UN" and (identifier := int(row["RHEA_ID"])) in matches:
+                matches[identifier].append(row["ID"])
+    return matches
+
+
+def match_side(query, reference):
+    positions = set()
+    ratios = []
+    for count, term in query:
+        possible = [index for index, (_, names) in enumerate(reference) if term in names and index not in positions]
+        if len(possible) != 1:
+            return None
+        index = possible[0]
+        positions.add(index)
+        ratios.append(Fraction(count, reference[index][0]))
+    missing = [names for index, (_, names) in enumerate(reference) if index not in positions]
+    return ratios, missing
+
+
+def lookup_filename(text):
+    normalized = " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+    return f"rhea-lookup-{hashlib.sha256(normalized.encode('utf-8')).hexdigest()[:20]}.tsv"
+
+
+def reaction_search_terms(text):
+    left, _, right = equation_parts(text)
+    terms = []
+    for side in (left, right):
+        names = [name for _, name in side]
+        preferred = [name for name in names if name not in COMMON_SEARCH_PARTICIPANTS]
+        terms.append(next(iter(preferred or names)))
+    return tuple(terms)
+
+
+def lookup_query(text):
+    direct = RHEA_ID.fullmatch(text.strip())
+    if direct:
+        selected = int(direct[1])
+        path = RAW / "rhea-directions.tsv"
+        _, by_direction = direction_groups(path, path.stat().st_mtime_ns if path.is_file() else None)
+        return f"id:{by_direction.get(selected, (selected, None))[0]}"
+    terms = []
+    for term in reaction_search_terms(text):
+        term = term.replace('"', " ")
+        chebi = re.fullmatch(r"chebi:(\d+)", term)
+        terms.append(f"chebi_exact:{chebi[1]}" if chebi else f'"{term}"')
+    return " AND ".join(terms)
+
+
+def find_reaction(text, *, reference_ids=()):
+    try:
+        return match_catalog(text, "rhea-reactions.tsv", reference_ids=reference_ids)
+    except ReactionNotFound:
+        filename = lookup_filename(text)
+        if not (RAW / filename).is_file():
+            raise
+        return match_catalog(text, filename, reference_ids=reference_ids)
+
+
+def verified_catalog(filename="rhea-reactions.tsv"):
+    file = RAW / filename
+    metadata = file.with_name(file.name + ".meta.json")
+    if not file.is_file() or not metadata.is_file():
+        raise ReactionCatalogUnavailable("本地缺少 Rhea 通用反应索引，请开启联网获取。")
+    try:
+        checksum = json.loads(metadata.read_text(encoding="utf-8"))["sha256"]
+    except (OSError, ValueError, KeyError) as error:
+        raise ReactionCatalogUnavailable("本地 Rhea 反应快照的来源记录无法读取。") from error
+    return load_catalog(file, checksum)
+
+
+def match_catalog(text, filename, *, reference_ids=()):
+    catalog = verified_catalog(filename)
+    path = RAW / "rhea-directions.tsv"
+    groups, by_direction = direction_groups(path, path.stat().st_mtime_ns if path.is_file() else None)
+
+    def describe(master, selected, direction, missing, match):
+        equation, ec, _, _ = catalog[master]
+        if direction is not None:
+            left, right = equation.split(" = ", 1)
+            if direction == 1:
+                left, right = right, left
+            arrow = "<=>" if direction == 2 else "=>"
+            equation = f"{left} {arrow} {right}"
+        return {
+            "id": "reaction", "label": f"RHEA:{selected}", "equation": equation,
+            "ec": re.findall(r"EC:([0-9.-]+)", ec), "rhea": [master], "lookup": [],
+            "role": "chemical" if selected in SPONTANEOUS_STEPS else "core", "stage": 1, "rhea_match": match,
+            "rhea_url": f"https://www.rhea-db.org/rhea/{selected}",
+            "rhea_snapshot": filename, "unprovided_participants": len(missing),
+            "required_rhea_directions": sorted({selected, groups[master][2]}) if direction is not None
+            and master in groups else None,
+            "opposite_rhea_id": groups[master][1 - direction] if direction in (0, 1) and master in groups else None,
+        }
+
+    direct = RHEA_ID.fullmatch(text.strip())
+    if direct:
+        selected = int(direct[1])
+        master, direction = by_direction.get(selected, (selected, None))
+        if master not in catalog:
+            raise ReactionNotFound(f"当前 Rhea 快照未收录 RHEA:{selected}。")
+        missing = []
+        match = "identifier"
+    else:
+        lhs, arrow, rhs = equation_parts(text)
+        hits = []
+        for number, (equation, _, left, right) in catalog.items():
+            for reverse, reference_left, reference_right in ((False, left, right), (True, right, left)):
+                a = match_side(lhs, reference_left)
+                if a is None:
+                    continue
+                b = match_side(rhs, reference_right)
+                if b is None or len(set(a[0] + b[0])) != 1:
+                    continue
+                missing = a[1] + b[1]
+                # A proton is frequently omitted when writing a biological equation.
+                partial = any("h(+)" not in names for names in missing)
+                hits.append((partial, number, reverse, equation, missing))
+                break
+        if not hits:
+            raise ReactionNotFound("Rhea 快照未匹配到该反应。请核对底物、产物及立体构型，也可使用 ChEBI 编号。")
+        best = min(hit[0] for hit in hits)
+        options = [hit for hit in hits if hit[0] == best]
+        disambiguated = False
+        if len(options) > 1 and reference_ids:
+            reference_masters = {by_direction.get(number, (number, None))[0] for number in reference_ids}
+            consistent = [option for option in options if option[1] in reference_masters]
+            if len(consistent) == 1:
+                options = consistent
+                disambiguated = True
+        if len(options) != 1:
+            alternatives = "；".join(f"RHEA:{hit[1]}（{hit[3]}）" for hit in options[:5])
+            choices = []
+            for partial, number, reverse, equation, missing in options:
+                direction = (2 if arrow in BOTH else int(reverse)) if arrow != "=" else None
+                selected = groups[number][direction] if direction is not None and number in groups else number
+                choices.append({
+                    "rhea_id": selected, "catalog_equation": equation, "reverse_lookup": direction == 1,
+                    "record": describe(number, selected, direction, missing, "partial_equation" if partial else "equation"),
+                })
+            raise ReactionAmbiguous(
+                f"找到 {len(options)} 条可能的反应。请选择符合实际反应的记录。{alternatives}", choices
+            )
+        partial, master, reverse, _, missing = options[0]
+        direction = (2 if arrow in BOTH else int(reverse)) if arrow != "=" else None
+        selected = groups[master][direction] if direction is not None and master in groups else master
+        match = "partial_equation" if partial else "equation"
+    rhea = describe(master, selected, direction, missing, match)
+    if not direct and disambiguated:
+        rhea["reference_resolved_ambiguity"] = True
+    if selected in SPONTANEOUS_STEPS:
+        rhea["label"], rhea["chemical_source"] = SPONTANEOUS_STEPS[selected]
+        rhea["role"] = "chemical"
+    return f"rhea_{selected}", [rhea], "rhea_match"

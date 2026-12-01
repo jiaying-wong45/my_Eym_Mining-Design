@@ -1,0 +1,445 @@
+"""Download and validate bounded snapshots of public research datasets."""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+from time import monotonic
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import ProxyHandler, Request, build_opener, getproxies
+from uuid import uuid4
+from zipfile import is_zipfile
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw"
+NETWORK_CONFIG = ROOT / "data" / "network.local.json"
+CASES = json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf-8"))
+UNIPROT = "https://rest.uniprot.org/uniprotkb"
+EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/"
+LITERATURE_ALTERNATIVES = "literature_glycerol_alternatives.fasta"
+RHEA_HEADERS = {
+    "rhea-reactions.tsv": {"Reaction identifier", "Equation", "EC number", "ChEBI identifier", "ChEBI name"},
+    "rhea-directions.tsv": {"RHEA_ID_MASTER", "RHEA_ID_LR", "RHEA_ID_RL", "RHEA_ID_BI"},
+    "rhea2uniprot_sprot.tsv": {"RHEA_ID", "DIRECTION", "MASTER_ID", "ID"},
+    "chebi_pH7_3_mapping.tsv": {"CHEBI", "CHEBI_PH7_3", "ORIGIN"},
+}
+
+
+def digest(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(f".{path.name}.{uuid4().hex}.tmp")
+    try:
+        temp.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def uniprot_search(query, size):
+    return UNIPROT + "/search?" + urlencode({
+        "query": query, "format": "json", "size": size,
+    })
+
+
+def queries(step, size, species=""):
+    if step["role"] == "chemical":
+        return []
+    alternatives = [f"ec:{ec}" for ec in step.get("lookup", ())]
+    alternatives += [f"rhea:{rhea}" for rhea in [*step.get("rhea", ()), *step.get("related_rhea", ())]]
+    for term in step.get("terms", ()):
+        term = term.replace('"', " ").replace("\\", " ")
+        alternatives.append(f'protein_name:"{term}"')
+    alternatives += [f"accession:{accession}" for accession in step.get("seed_homolog_accessions", ())]
+    if not alternatives:
+        return []
+    # Leave the literature reference identifiers out of the discovery query.
+    clauses = " OR ".join(alternatives)
+    restriction = ""
+    if species:
+        escaped = species.replace("\\", "\\\\").replace('"', '\\"')
+        restriction = f' AND organism_name:"{escaped}"'
+    return [
+        ("reviewed", uniprot_search(f"reviewed:true AND ({clauses}){restriction}", size)),
+        ("unreviewed", uniprot_search(f"reviewed:false AND fragment:false AND ({clauses}){restriction}", size)),
+    ]
+
+
+def valid(path, suffix, name=None):
+    if not path.is_file() or not path.stat().st_size:
+        return False
+    with path.open("rb") as handle:
+        head = handle.read(2048).lstrip()
+    if name and (name in RHEA_HEADERS or name.startswith("rhea-lookup-")):
+        lines = head.decode("utf-8-sig", errors="replace").splitlines()
+        headers = RHEA_HEADERS.get(name, RHEA_HEADERS["rhea-reactions.tsv"])
+        return bool(lines and headers.issubset(lines[0].split("\t"))
+                    and (len(lines) > 1 or name.startswith("rhea-lookup-")))
+    if suffix == ".json":
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            return isinstance(doc, (dict, list)) and not (
+                isinstance(doc, dict) and ("messages" in doc or (name and name.startswith("compound_") and "error" in doc))
+            )
+        except (UnicodeError, ValueError):
+            return False
+    if suffix in {".zip", ".xlsx"}:
+        return is_zipfile(path)
+    if suffix == ".pdf":
+        return head.startswith(b"%PDF")
+    if suffix == ".xml":
+        marker = b"<PubmedArticleSet" if name and name.startswith("site_review_pubmed_") else b"<article"
+        with path.open("rb") as handle:
+            return marker in handle.read(10000)
+    if suffix == ".jsonl":
+        return head.startswith(b"{")
+    if suffix == ".fasta":
+        return head.startswith(b">")
+    if suffix == ".ft":
+        return head.startswith(b">Feature ")
+    if suffix == ".pdb":
+        return any(line.startswith(b"ATOM  ") for line in path.read_bytes().splitlines())
+    if suffix == ".cif":
+        return head.startswith(b"data_")
+    if suffix in {".csv", ".tsv"}:
+        return not head.startswith(b"<") and (b"," if suffix == ".csv" else b"\t") in head.splitlines()[0]
+    return True
+
+
+def https_proxy():
+    system_proxy = getproxies().get("https")
+    if system_proxy:
+        return system_proxy
+    try:
+        settings = json.loads(NETWORK_CONFIG.read_text(encoding="utf-8"))
+        return settings.get("https_proxy")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def download_through_proxy(url, destination, accept, timeout, proxy):
+    opener = build_opener(ProxyHandler({"https": proxy}))
+    request = Request(url, headers={"User-Agent": "enzyme_miner/1.0", "Accept": accept})
+    deadline = monotonic() + timeout
+    with opener.open(request, timeout=min(timeout, 15)) as response, destination.open("wb") as output:
+        while chunk := response.read1(1024 * 1024):
+            if monotonic() > deadline:
+                raise TimeoutError("HTTPS 下载超时")
+            output.write(chunk)
+        return str(response.headers)
+
+
+def fetch(name, urls, license_note, refresh=False, *, timeout=None):
+    RAW.mkdir(parents=True, exist_ok=True)
+    path = RAW / name
+    meta = RAW / (name + ".meta.json")
+    if not refresh and path.exists() and meta.exists() and valid(path, path.suffix, name):
+        old = json.loads(meta.read_text(encoding="utf-8"))
+        if old.get("requested_url") in urls and old.get("sha256") == digest(path):
+            return {**old, "cache_hit": True}
+    errors = []
+    if timeout is None:
+        timeout = 360 if name in {
+            "kcat.csv", "catpred_archive.zip", "train_promelt_seq.csv", "test_promelt_seq.csv",
+            "PSI_Biology_solubility_trainset.csv", "rhea-reactions.tsv",
+        } else 80
+    proxy = https_proxy()
+    for url in urls:
+        temp = RAW / f".{name}.{uuid4().hex}.part"
+        header = temp.with_suffix(".headers")
+        accept = "*/*"
+        if "api.github.com/repos/" in url and "/contents/" in url:
+            accept = "application/vnd.github.raw+json"
+        if "www.ebi.ac.uk/proteins/api/proteins/" in url:
+            accept = "application/json"
+        try:
+            headers = None
+            if proxy and url.startswith("https://"):
+                try:
+                    headers = download_through_proxy(url, temp, accept, timeout, proxy)
+                except HTTPError as exc:
+                    errors.append({"url": url, "error": f"HTTP Error {exc.code}: {exc.reason}"})
+                    continue
+                except (OSError, ValueError) as exc:
+                    errors.append({"url": url, "error": f"HTTPS 代理请求失败：{exc}"})
+            if headers is None:
+                result = subprocess.run(
+                    ["curl", "-4", "--fail", "--location", "--silent", "--show-error", "--compressed",
+                     "--user-agent", "enzyme_miner/1.0", "--header", f"Accept: {accept}",
+                     "--connect-timeout", "9", "--max-time", str(timeout), "--retry", "1",
+                     "--dump-header", str(header), "--output", str(temp), url],
+                    capture_output=True, encoding="utf-8", errors="replace",
+                    timeout=timeout * 2 + 30, check=False,
+                )
+                if result.returncode:
+                    errors.append({"url": url, "error": result.stderr.strip() or f"curl {result.returncode}"})
+                    continue
+                headers = header.read_text(encoding="latin1")
+            if not valid(temp, path.suffix, name):
+                errors.append({"url": url, "error": "文件格式校验失败"})
+                continue
+            release = re.findall(r"^x-uniprot-release:\s*([^\r\n]+)", headers, re.I | re.M)
+            total = re.findall(r"^x-total-results:\s*(\d+)", headers, re.I | re.M)
+            timestamp = datetime.now().astimezone().isoformat(timespec="seconds")
+            os.replace(temp, path)
+            record = {
+                "file": name, "requested_url": url, "retrieved_at": timestamp,
+                "bytes": path.stat().st_size, "sha256": digest(path), "license": license_note,
+                "release": release[-1] if release else None,
+                "total_hits": int(total[-1]) if total else None,
+            }
+            write_json(meta, record)
+            return record
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            errors.append({"url": url, "error": str(exc)})
+        finally:
+            temp.unlink(missing_ok=True)
+            header.unlink(missing_ok=True)
+    return {"file": name, "errors": errors, "cached_file_exists": path.exists()}
+
+
+def knowledge_jobs(case_keys, size):
+    for case_key in case_keys:
+        for step in CASES[case_key]["steps"]:
+            for label, url in queries(step, size):
+                yield f"{case_key}_{step['id']}_{label}.json", [url], "UniProt CC BY 4.0"
+
+
+def rhea_table_job(filename):
+    return filename, [
+        f"https://ftp.expasy.org/databases/rhea/tsv/{filename}",
+        f"https://ftp.ebi.ac.uk/pub/databases/rhea/tsv/{filename}",
+    ], "Rhea CC BY 4.0"
+
+
+def reference_jobs():
+    yield "ctp.xml", [EPMC + "PMC10992187/fullTextXML"], "CC BY 4.0"
+    yield "ctp_supp.zip", [EPMC + "PMC10992187/supplementaryFiles"], "随论文附录"
+    yield "penicillin_search.json", [
+        EPMC + "search?" + urlencode({"query": "DOI:10.1038/s41467-026-72466-w", "format": "json"}),
+    ], "Europe PMC 元数据"
+    for filename in ("rhea2ec.tsv", "rhea-directions.tsv"):
+        yield rhea_table_job(filename)
+
+
+def model_jobs():
+    yield "catpred_metadata.json", [
+        "https://huggingface.co/api/datasets/RosettaCommons/CatPred-DB",
+    ], "参见数据集说明"
+    yield "catpred_db_tree.json", [
+        "https://api.github.com/repos/maranasgroup/CatPred-DB/git/trees/main?recursive=1",
+    ], "参见作者数据许可"
+    yield "fireprot.jsonl", [
+        "https://loschmidt.chemi.muni.cz/fireprotdb/api/search?format=jsonl&sort=",
+    ], "参见 FireProtDB 使用条款"
+    yield "fireprot_sample.json", [
+        "https://loschmidt.chemi.muni.cz/fireprotdb/api/search?format=json&limit=500&sort=",
+    ], "FireProtDB 分页样本，参见数据库使用条款"
+    yield "soluprot_page.html", [
+        "https://loschmidt.chemi.muni.cz/soluprotmutdb/",
+    ], "参见 SoluProtMutDB 使用条款"
+    yield "soluprot.zip", [
+        "https://loschmidt.chemi.muni.cz/soluprot/?f=soluprot_data.zip",
+    ], "参见 SoluProt 使用条款"
+
+
+def stability_jobs():
+    base = "https://zenodo.org/records/20067528/files/"
+    for file in ("train_promelt_seq.csv", "test_promelt_seq.csv", "FIREPROT.csv"):
+        yield file, [base + file + "?download=1", base + file], "TmProt 作者数据，参见 Zenodo 记录"
+
+
+def solubility_jobs():
+    base = "https://services.healthtech.dtu.dk/services/NetSolP-1.0/data/"
+    for file in ("PSI_Biology_solubility_trainset.csv", "NESG_testset.csv"):
+        yield file, [base + file], "NetSolP 作者划分，参见公开数据说明"
+
+
+def literature_details_jobs():
+    path = RAW / "penicillin_search.json"
+    if not path.exists():
+        return
+    search = json.loads(path.read_text(encoding="utf-8"))
+    for item in search.get("resultList", {}).get("result", []):
+        pmc = item.get("pmcid")
+        if pmc and re.fullmatch(r"PMC\d+", pmc):
+            yield "penicillin.xml", [EPMC + f"{pmc}/fullTextXML"], "CC BY 4.0"
+            yield "penicillin_supp.zip", [EPMC + f"{pmc}/supplementaryFiles"], "随论文附录"
+            return
+
+
+def model_table_jobs():
+    metadata = RAW / "catpred_metadata.json"
+    urls = []
+    if metadata.exists():
+        info = json.loads(metadata.read_text(encoding="utf-8"))
+        revision = info.get("sha", "main")
+        for item in info.get("siblings", []):
+            path = item["rfilename"]
+            if path.endswith("/kcat-random_trainvaltest.csv"):
+                urls.append(f"https://huggingface.co/datasets/RosettaCommons/CatPred-DB/resolve/{revision}/{path}")
+    tree_file = RAW / "catpred_db_tree.json"
+    if tree_file.exists():
+        tree = json.loads(tree_file.read_text(encoding="utf-8"))
+        for item in tree.get("tree", []):
+            path = item["path"]
+            if path.endswith("/kcat-random_trainvaltest.csv"):
+                urls.extend(catpred_urls(tree, path))
+        yield "catpred_archive.zip", [
+            f"https://api.github.com/repos/maranasgroup/CatPred-DB/zipball/{tree['sha']}",
+            f"https://codeload.github.com/maranasgroup/CatPred-DB/zip/{tree['sha']}",
+        ], "CatPred-DB 作者存档，参见数据许可"
+    if urls:
+        yield "kcat.csv", urls, "参见 CatPred-DB 数据授权及上游数据库条款"
+    if tree_file.exists():
+        for cluster in (40, 80):
+            filename = f"kcat-seq_test_sequence_{cluster}cluster.csv"
+            yield f"kcat_ood{cluster}.csv", catpred_urls(tree, f"datasets/splits/{filename}"), (
+                "参见 CatPred-DB 数据授权及上游数据库条款"
+            )
+
+
+def catpred_urls(tree, path):
+    sha = tree["sha"]
+    return [
+        f"https://api.github.com/repos/maranasgroup/CatPred-DB/contents/{path}?ref={sha}",
+        f"https://raw.githubusercontent.com/maranasgroup/CatPred-DB/{sha}/{path}",
+        f"https://media.githubusercontent.com/media/maranasgroup/CatPred-DB/{sha}/{path}",
+    ]
+
+
+def ncbi_step_jobs(key, steps):
+    for step in steps:
+        path = RAW / f"{key}_{step['id']}_reviewed.json"
+        if not path.exists():
+            continue
+        refseq = []
+        for entry in json.loads(path.read_text(encoding="utf-8")).get("results", []):
+            refs = [
+                ref["id"] for ref in entry.get("uniProtKBCrossReferences", [])
+                if ref.get("database") == "RefSeq"
+            ]
+            if refs:
+                refseq.append(refs[0])
+        if refseq:
+            id_list = ",".join(dict.fromkeys(refseq[:12]))
+            request = urlencode({"db": "protein", "id": id_list,
+                                 "rettype": "fasta", "retmode": "text", "tool": "enzyme_miner"})
+            yield f"{key}_{step['id']}_ncbi.fasta", [
+                "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?" + request,
+                "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?" + urlencode({
+                    "db": "protein", "id": id_list, "report": "fasta", "retmode": "text",
+                }),
+                f"https://www.ebi.ac.uk/Tools/dbfetch/dbfetch/refseqp/{id_list}/fasta",
+            ], "NCBI Protein RefSeq"
+
+
+def ncbi_jobs(case_keys):
+    for key in case_keys:
+        yield from ncbi_step_jobs(key, CASES[key]["steps"])
+
+
+def literature_sequence_jobs(steps):
+    bundles = {
+        s["sequence_snapshot"]: ",".join(s["sequence_accessions"])
+        for s in steps if s.get("sequence_snapshot")
+    }
+    if any(step.get("alternatives") and not step.get("alternative_sequence_snapshot") for step in steps):
+        from .reactions import LITERATURE
+
+        alternatives = [item for step in LITERATURE if not step.get("alternative_sequence_snapshot")
+                        for item in step.get("alternatives", [])]
+        bundles[LITERATURE_ALTERNATIVES] = ",".join(item["accession"] for item in alternatives
+                                                   if item.get("sequence_database") != "uniprot")
+    for step in steps:
+        if snapshot := step.get("alternative_sequence_snapshot"):
+            accessions = [item["accession"] for item in step.get("alternatives", [])
+                          if item.get("sequence_database") != "uniprot"]
+            if accessions:
+                bundles[snapshot] = ",".join(accessions)
+    for accession in dict.fromkeys(item["accession"] for step in steps for group in ("experiments", "alternatives")
+                                   for item in step.get(group, ()) if item.get("sequence_database") == "uniprot"):
+        yield f"literature_uniprot_{accession}.fasta", [
+            f"{UNIPROT}/{accession}.fasta",
+            f"https://www.ebi.ac.uk/Tools/dbfetch/dbfetch/uniprotkb/{accession}/fasta",
+        ], "UniProt CC BY 4.0"
+    for name, accessions in bundles.items():
+        query = urlencode({"db": "protein", "id": accessions, "rettype": "fasta", "retmode": "text", "tool": "enzyme_miner"})
+        yield name, [
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?" + query,
+            "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?" + urlencode({
+                "db": "protein", "id": accessions, "report": "fasta", "retmode": "text",
+            }),
+        ], "NCBI Protein, literature accessions"
+
+
+def rhea_search_job(filename, query=""):
+    url = "https://www.rhea-db.org/rhea?" + urlencode({
+        "query": query, "columns": "rhea-id,equation,ec,chebi-id,chebi", "format": "tsv",
+    }, safe=",")
+    return filename, [url], "Rhea CC BY 4.0"
+
+
+def reaction_jobs():
+    yield rhea_search_job("rhea-reactions.tsv")
+    yield rhea_table_job("rhea-directions.tsv")
+    yield rhea_table_job("chebi_pH7_3_mapping.tsv")
+
+
+def run_download(args):
+    jobs = []
+    if args.scope in {"reactions", "all"}:
+        jobs.extend(reaction_jobs())
+    if args.scope in {"knowledge", "all"}:
+        jobs.extend(knowledge_jobs(args.case or CASES, args.size))
+    if args.scope in {"references", "all"}:
+        jobs.extend(reference_jobs())
+    if args.scope in {"models", "all"}:
+        jobs.extend(model_jobs())
+    if args.scope in {"stability", "all"}:
+        jobs.extend(stability_jobs())
+    if args.scope in {"solubility", "all"}:
+        jobs.extend(solubility_jobs())
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        def download_batch(batch):
+            return pool.map(lambda job: fetch(*job, refresh=args.refresh), batch)
+
+        for row in download_batch({job[0]: job for job in jobs}.values()):
+            report_download(row)
+        if args.scope in {"references", "all"}:
+            for row in download_batch(literature_details_jobs()):
+                report_download(row)
+        if args.scope in {"models", "tables", "all"}:
+            for row in download_batch(model_table_jobs()):
+                report_download(row)
+        if args.scope in {"ncbi", "all"}:
+            for row in download_batch(ncbi_jobs(args.case or CASES)):
+                report_download(row)
+
+
+def report_download(row):
+    status = row.get("bytes", "FAILED")
+    print(f"{row['file']}: {status}", flush=True)
+    if "errors" in row:
+        write_json(RAW / (row["file"] + ".error.json"), row)
+    else:
+        (RAW / (row["file"] + ".error.json")).unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("scope", choices=["reactions", "knowledge", "references", "models", "tables", "ncbi", "stability", "solubility", "all"])
+    parser.add_argument("--case", action="append", choices=CASES)
+    parser.add_argument("--size", type=int, choices=range(1, 501), default=40, metavar="1..500")
+    parser.add_argument("--refresh", action="store_true")
+    run_download(parser.parse_args())

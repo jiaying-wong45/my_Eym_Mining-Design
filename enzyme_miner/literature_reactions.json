@@ -1,0 +1,288 @@
+[
+  {
+    "key": "literature_maltodextrin_phosphorolysis",
+    "label": "麦芽糊精磷酸解生成 α-D-葡萄糖-1-磷酸",
+    "equation": "[(1->4)-alpha-D-glucosyl](n) + phosphate -> [(1->4)-alpha-D-glucosyl](n-1) + alpha-D-glucose 1-phosphate",
+    "aliases": [
+      "maltodextrin -> glucose-1-phosphate",
+      "maltodextrin -> glucose 1-phosphate",
+      "maltodextrin -> alpha-D-glucose 1-phosphate",
+      "maltodextrin + phosphate -> alpha-D-glucose 1-phosphate"
+    ],
+    "lookup": ["2.4.1.1"],
+    "rhea_reference": 41733,
+    "activity_reactants": [15444, 43474],
+    "doi": "10.1016/j.biortech.2024.130611"
+  },
+  {
+    "key": "literature_glucosylglycerate_phosphorylase_synthesis",
+    "label": "由 α-D-葡萄糖-1-磷酸和 D-甘油酸合成葡糖基甘油酸",
+    "equation": "alpha-D-glucose 1-phosphate + (R)-glycerate -> (2R)-2-O-(alpha-D-glucopyranosyl)-glycerate + phosphate",
+    "aliases": [
+      "glucose-1-phosphate -> glucosylglycerate (GG)",
+      "glucose-1-phosphate -> glucosylglycerate",
+      "glucose 1-phosphate -> glucosylglycerate (GG)",
+      "glucose 1-phosphate -> glucosylglycerate",
+      "alpha-D-glucose 1-phosphate -> glucosylglycerate (GG)",
+      "alpha-D-glucose 1-phosphate -> glucosylglycerate"
+    ],
+    "lookup": ["2.4.1.352"],
+    "rhea_reference": 55270,
+    "activity_reactants": [58601, 16659],
+    "doi": "10.1016/j.biortech.2024.130611"
+  },
+  {
+    "key": "literature_glycerol_oxidation",
+    "label": "甘油氧化为 D-甘油酸",
+    "equation": "glycerol -> (R)-glycerate",
+    "activity_reactants": [17754, 15379],
+    "aliases": ["glycerol -> glycerate"],
+    "lookup": ["1.1.3.41"],
+    "terms": ["alditol oxidase"],
+    "related_rhea": [22308, 25908],
+    "sequence_snapshot": "literature_glycerol_pyruvate.fasta",
+    "sequence_accessions": ["QKN69540.1", "WP_132585145.1"],
+    "doi": "10.3390/catal11111282",
+    "alternatives": [
+      {
+        "accession": "WP_142259226.1",
+        "name": "TfAldO",
+        "organism": "Thermopolyspora flexuosa",
+        "family_ec": "1.1.3.41",
+        "doi": "10.1007/s12033-022-00459-3",
+        "evidence_note": "Chen 等实验证实该醇糖氧化酶可以将甘油转化为 D-甘油酸。"
+      },
+      {
+        "accession": "A0ACD6BB05",
+        "name": "AldO-Ab",
+        "organism": "Actinomycetota bacterium",
+        "family_ec": "1.1.3.41",
+        "sequence_database": "uniprot",
+        "pdb": ["8OT8"],
+        "doi": "10.1007/s00253-023-12883-9",
+        "evidence": "B",
+        "evidence_note": "论文测到该醇糖氧化酶对甘油的氧化活性。目标产物 D-甘油酸仍需独立核验。"
+      }
+    ],
+    "experiments": [
+      {
+        "accession": "QKN69540.1",
+        "name": "ScAldO",
+        "pdb": ["2VFR", "2VFS", "2VFT", "2VFU", "2VFV"],
+        "alphafold": ["Q9ZBU1"],
+        "organism": "Streptomyces coelicolor A3",
+        "family_ec": "1.1.3.41",
+        "evidence_note": "论文记载该 ScAldO 构建体用于将甘油氧化为 D-甘油酸。"
+      }
+    ]
+  },
+  {
+    "key": "literature_glycerate_dehydration",
+    "label": "D-甘油酸脱水为丙酮酸",
+    "equation": "(R)-glycerate -> pyruvate",
+    "activity_reactants": [16659],
+    "aliases": ["glycerate -> pyruvate"],
+    "lookup": ["4.2.1.9", "4.2.1.82"],
+    "terms": ["dihydroxy-acid dehydratase", "IlvD/Edd family dehydratase"],
+    "related_rhea": [24809, 27694],
+    "sequence_snapshot": "literature_glycerol_pyruvate.fasta",
+    "sequence_accessions": ["QKN69540.1", "WP_132585145.1"],
+    "doi": "10.3390/catal11111282",
+    "alternatives": [
+      {
+        "accession": "Q9A9Z2.1",
+        "name": "CcXylD",
+        "pdb": ["5OYN"],
+        "organism": "Caulobacter crescentus",
+        "family_ec": "4.2.1.82",
+        "doi": "10.3390/catal11111282",
+        "evidence_note": "原论文报告该酶可由甘油酸生成丙酮酸，同文测得其活性约为 PuDHT 的十分之一。",
+        "activity_comparison": {
+          "assay": "10.3390/catal11111282 §2.1 Figure 1c",
+          "reference": "PuDHT",
+          "relative_activity": 0.1
+        }
+      },
+      {
+        "accession": "WP_063492879.1",
+        "name": "SsDHAD",
+        "alphafold": ["Q97UB2"],
+        "organism": "Sulfolobus solfataricus",
+        "family_ec": "4.2.1.9",
+        "doi": "10.3390/catal11111282",
+        "evidence_note": "原论文报告该酶可由甘油酸生成丙酮酸，同文测得 PuDHT 的活性约为该酶的 123 倍。",
+        "activity_comparison": {
+          "assay": "10.3390/catal11111282 §2.1 Figure 1c",
+          "reference": "PuDHT",
+          "relative_activity": 0.00813
+        }
+      }
+    ],
+    "experiments": [
+      {
+        "accession": "WP_132585145.1",
+        "name": "PuDHT",
+        "pdb": ["8EJ0", "8EPZ"],
+        "organism": "Paralcaligenes ureilyticus",
+        "family_ec": "4.2.1.9",
+        "evidence_note": "论文报告该 PuDHT 对 D-甘油酸生成丙酮酸有直接实验支持。",
+        "activity_comparison": {
+          "assay": "10.3390/catal11111282 §2.1 Figure 1c",
+          "reference": "PuDHT",
+          "relative_activity": 1
+        }
+      }
+    ]
+  },
+  {
+    "key": "literature_lysine_alpha_oxidation",
+    "label": "L-赖氨酸氧化为 2K6AC",
+    "equation": "L-lysine + O2 + H2O -> 6-amino-2-oxohexanoate + H2O2 + NH4(+)",
+    "aliases": ["L-lysine -> 6-amino-2-oxohexanoate", "CHEBI:32551 -> CHEBI:58183"],
+    "rhea_reference": 14438,
+    "lookup": ["1.4.3.14"],
+    "terms": ["L-lysine alpha-oxidase", "L-lysine 2-oxidase"],
+    "activity_reactants": [32551, 15379, 15377],
+    "sequence_snapshot": "seed_AWK77811.1.fasta",
+    "sequence_accessions": ["AWK77811.1"],
+    "doi": "10.3389/fbioe.2021.633028",
+    "experiments": [
+      {
+        "accession": "AWK77811.1",
+        "name": "RaiP",
+        "organism": "Scomber japonicus",
+        "family_ec": "1.4.3.14",
+        "evidence": "B",
+        "evidence_note": "Cheng 等将 RaiP 用于以 2K6AC 为中间体的 5-AVA 路线。GenBank 核酸记录 MG423617.1 的 CDS 对应此蛋白。"
+      }
+    ]
+  },
+  {
+    "key": "literature_2k6ac_decarboxylation",
+    "label": "2K6AC 脱羧为 5-氨基戊醛",
+    "equation": "6-amino-2-oxohexanoate -> 5-aminopentanal",
+    "aliases": ["6-amino-2-oxohexanoate + H(+) -> 5-aminopentanal + CO2", "CHEBI:58183 -> CHEBI:144896"],
+    "lookup": ["4.1.1.72"],
+    "terms": ["alpha-keto-acid decarboxylase", "branched-chain 2-oxoacid decarboxylase", "ketoisovalerate decarboxylase"],
+    "activity_reactants": [58183],
+    "sequence_snapshot": "seed_AIS03677.1.fasta",
+    "sequence_accessions": ["AIS03677.1"],
+    "doi": "10.3389/fbioe.2021.633028",
+    "experiments": [
+      {
+        "accession": "AIS03677.1",
+        "name": "KivD",
+        "organism": "Lactococcus lactis",
+        "family_ec": "4.1.1.72",
+        "evidence": "B",
+        "evidence_note": "Cheng 等在图 1D 中给出 KivD 的脱羧步骤，材料与方法列出 AIS03677.1。论文检测了级联产物，单步活性需结合对应测定解读。"
+      }
+    ]
+  },
+  {
+    "key": "literature_aminopentanal_oxidation",
+    "label": "5-氨基戊醛氧化为 5-AVA",
+    "equation": "5-aminopentanal + NAD(+) + H2O -> 5-aminopentanoate + NADH + 2 H(+)",
+    "aliases": ["5-aminopentanal -> 5-aminopentanoate", "CHEBI:144896 -> CHEBI:356010"],
+    "rhea_reference": 61633,
+    "lookup": ["1.2.1.39"],
+    "terms": ["phenylacetaldehyde dehydrogenase"],
+    "activity_reactants": [144896, 57540, 15377],
+    "sequence_snapshot": "seed_NP_415903.4.fasta",
+    "sequence_accessions": ["NP_415903.4"],
+    "doi": "10.3389/fbioe.2021.633028",
+    "experiments": [
+      {
+        "accession": "NP_415903.4",
+        "name": "PadA",
+        "organism": "Escherichia coli",
+        "family_ec": "1.2.1.39",
+        "evidence": "B",
+        "evidence_note": "Cheng 等在图 1D 中用 PadA 完成末步，材料与方法列出 NP_415903.4。"
+      }
+    ]
+  },
+  {
+    "key": "literature_trans_4_pipecolate_hydroxylation",
+    "label": "L-哌啶酸转化为反式-4-羟基-L-哌啶酸",
+    "equation": "L-pipecolate -> trans-4-hydroxy-L-pipecolate",
+    "aliases": [],
+    "lookup": [],
+    "activity_reactants": [61185],
+    "sequence_snapshot": "literature_pipecolate_reference.fasta",
+    "sequence_accessions": ["EGU81245.1"],
+    "alternative_sequence_snapshot": "literature_pipecolate_alternatives.fasta",
+    "doi": "10.1128/AEM.03764-15",
+    "experiments": [
+      {
+        "accession": "EGU81245.1",
+        "name": "FoPip4H",
+        "organism": "Fusarium oxysporum c8D",
+        "family_ec": null,
+        "evidence_note": "原论文核对了该酶与 EGU81245.1 的序列一致，并确认目标产物的构型。"
+      }
+    ],
+    "alternatives": [
+      {
+        "accession": "XP_001827566.1",
+        "name": "AoPip4H",
+        "organism": "Aspergillus oryzae RIB40",
+        "family_ec": null,
+        "evidence_note": "原论文表 2 直接检测到此酶对 L-哌啶酸生成反式-4-羟基-L-哌啶酸。"
+      }
+    ]
+  },
+  {
+    "key": "literature_cis_3_pipecolate_hydroxylation",
+    "label": "L-哌啶酸转化为顺式-3-羟基-L-哌啶酸",
+    "equation": "L-pipecolate + 2-oxoglutarate + O2 -> cis-3-hydroxy-L-pipecolate + succinate + CO2",
+    "aliases": ["L-pipecolate -> cis-3-hydroxy-L-pipecolate"],
+    "lookup": [],
+    "terms": ["L-proline cis-3-hydroxylase", "pipecolic acid hydroxylase"],
+    "activity_reactants": [61185, 16810, 15379],
+    "sequence_snapshot": "literature_cis3_pipecolate_reference.fasta",
+    "sequence_accessions": ["CBL93717.1"],
+    "alternative_sequence_snapshot": "literature_cis3_pipecolate_alternatives.fasta",
+    "doi": "10.1002/cbic.201700187",
+    "experiments": [
+      {
+        "accession": "CBL93717.1",
+        "name": "GetF",
+        "organism": "Streptomyces sp. L-49973",
+        "family_ec": null,
+        "evidence_note": "Mattay 与 Hüttel 在体外验证 GetF 对 L-哌啶酸的羟化。Zhang 等在图 6 核对了顺式-3-羟化注释及 GenBank 编号。"
+      }
+    ],
+    "alternatives": [
+      {
+        "accession": "CAJ61202.1",
+        "name": "PiFa",
+        "organism": "Frankia alni ACN14a",
+        "family_ec": null,
+        "evidence_note": "Mattay 与 Hüttel 在体外验证 PiFa 对 L-哌啶酸的羟化。Zhang 等在图 6 核对了顺式-3-羟化注释及 GenBank 编号。"
+      }
+    ]
+  },
+  {
+    "key": "literature_cyclohexanol_nadp_oxidation",
+    "label": "环己醇氧化为环己酮（NADP 依赖）",
+    "equation": "cyclohexanol + NADP(+) -> cyclohexanone + NADPH + H(+)",
+    "aliases": ["cyclohexanol -> cyclohexanone", "CHEBI:18099 -> CHEBI:17854"],
+    "lookup": ["1.1.1.2"],
+    "terms": ["NADP-dependent alcohol dehydrogenase"],
+    "activity_reactants": [18099, 58349],
+    "sequence_snapshot": "seed_AAP94029.1.fasta",
+    "sequence_accessions": ["AAP94029.1"],
+    "doi": "10.1111/1751-7915.14062",
+    "experiments": [
+      {
+        "accession": "AAP94029.1",
+        "name": "LkADH",
+        "organism": "Lentilactobacillus kefiri",
+        "family_ec": "1.1.1.2",
+        "alphafold": ["Q6WVP7"],
+        "evidence_note": "Tian 等在级联研究中确认该来源醇脱氢酶将环己醇氧化为环己酮，同时还原 NADP(+)，方法部分给出相应核酸记录 AY267012.1。"
+      }
+    ]
+  }
+]

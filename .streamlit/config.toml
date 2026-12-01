@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#087F75"
+backgroundColor = "#F3F7F9"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#172B3D"
+borderColor = "#D7E4E9"
+dataframeHeaderBackgroundColor = "#EAF2F5"
+baseRadius = "0.75rem"
+buttonRadius = "0.55rem"
+showWidgetBorder = true
+headingFontWeights = [750, 700, 650, 650, 650, 650]
+paddingTop = "2rem"
+
+[theme.sidebar]
+backgroundColor = "#EAF3F5"
+secondaryBackgroundColor = "#FFFFFF"

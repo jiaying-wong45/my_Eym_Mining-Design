@@ -1,0 +1,18 @@
+{
+  "R07400": {
+    "doi": "10.1016/s0141-0229(00)00247-7",
+    "experiments": [
+      {
+        "accession": "Q99042",
+        "name": "TvDAO",
+        "organism": "Trigonopsis variabilis",
+        "family_ec": "1.4.3.3",
+        "sequence_database": "uniprot",
+        "evidence_note": "UniProt Q99042 引用头孢菌素 C 氧化为 α-酮己二酰基-7-ACA 的实验记录（PMID 10978770、19909828）。"
+      }
+    ]
+  },
+  "R07401": {
+    "chemical_source": "https://pubmed.ncbi.nlm.nih.gov/18623345/"
+  }
+}
