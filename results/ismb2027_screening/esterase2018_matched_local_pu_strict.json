@@ -1,0 +1,1490 @@
+{
+  "protocol": {
+    "methods": [
+      "specificity",
+      "kcat_only",
+      "property_fusion",
+      "fixed_fusion",
+      "fixed_budget",
+      "adaptive"
+    ],
+    "top_k": 5,
+    "auxiliary_candidates_per_query": 12,
+    "development_top_k": 2,
+    "development_auxiliary_candidates_per_query": 2,
+    "primary_endpoint": "number of detected candidates in the deployed Top-K",
+    "paired_contrast": "adaptive versus fixed_budget",
+    "quantitative_endpoint": "mean observed assay readout in the deployed Top-K, within assay only",
+    "cache": "Each method starts empty, reuses successful fixed-host sequence-only scores within a study, and evaluates kcat per reaction. Specificity is inferred once for the shared roster.",
+    "scope": "Historical measured rosters. Study-level and query-level descriptive statistics only."
+  },
+  "panel": "esterase2018",
+  "panel_sha256": "14ec314905a754e745c4ff46339b82e31f8378ed8f077f51d894495808b52d7c",
+  "source": {
+    "doi": "10.1021/acschembio.7b00996",
+    "url": "https://doi.org/10.1021/acschembio.7b00996",
+    "workbook_record": "https://doi.org/10.1021/acschembio.7b00996.s002",
+    "workbook_mirror": "https://github.com/samgoldman97/enzyme-datasets/blob/main/data/raw/esterase/cb7b00996_si_002.xls",
+    "workbook_mirror_git_blob": "5a2bdfe7fb3c53fcd84440bba246105178842c5a",
+    "workbook_mirror_sha256": "0962fe6628a628d8a4fcaee692099fd2b37d9f701a2801441bc286f2a68e726a",
+    "reuse_status": "The publisher workbook is marked CC BY-NC 4.0. This panel was compiled from the verified mirror.",
+    "label_rule": "Positive entries are detected and numeric zero entries are assay non-detections. Blank entries are unmeasured.",
+    "quantitative_rule": "S3 reports whole-cell specific activity in U/g wet cell pellet. Compare within substrate under this assay. Expression and catalytic effects are combined.",
+    "protocols": {
+      "table_s3": "Table S3, reported pH-indicator assay, 30 °C and pH 8.0."
+    }
+  },
+  "study_role": "external_replay",
+  "query_order": [
+    "hexyl_acetate_hydrolysis",
+    "octyl_acetate_hydrolysis"
+  ],
+  "top_k": 5,
+  "budget": 12,
+  "n_candidates": 89,
+  "assay_counts": {
+    "detected": 20,
+    "not_detected": 158
+  },
+  "families": {
+    "FIV": 16,
+    "FVII": 4,
+    "FI": 20,
+    "FV": 31,
+    "FVI": 3,
+    "CE (carbohydrate esterase like)": 6,
+    "FII": 8,
+    "C-C MCPh": 1
+  },
+  "specificity": {
+    "model": "Local PU B1 (ranking + nnPU)",
+    "training_overlap": "unverified_for_local_PU",
+    "calibrated_on_panel": false,
+    "checkpoint_sha256": {
+      "03_feature_ablation/B1_ranking/weights.pt": "8656f9847deba22871447fdeca36f2ba3ac4b1e7cbc466f1ce331f7728995b3f",
+      "03_feature_ablation/B1_nnpu/weights.pt": "58f866a000c093473d3a7e3472a7a47428ff7bffa99b0cd9ed20d78b4f33518a"
+    },
+    "wall_seconds": 0.15808880000258796,
+    "candidate_pairs": 178
+  },
+  "property_exact_training_audit": {
+    "kcat": {
+      "status": "exact_sequence_only",
+      "train_or_validation_overlaps": [],
+      "manifest_sha256": "92852703879603f3cb67cdcd27e120a777be707b38817eee1b76ea573ab30946"
+    },
+    "tm": {
+      "status": "exact_sequence_only",
+      "train_or_validation_overlaps": [],
+      "manifest_sha256": "e1380217d95c550413e0f56530cbe165593b00f8af6524b0cdaccdc7dfe9974f"
+    },
+    "solubility": {
+      "status": "exact_sequence_only",
+      "train_or_validation_overlaps": [],
+      "manifest_sha256": "bd25795ed2ffe7bc787904a429222a4eda062280a3857c2de4c7b6a13e604008"
+    }
+  },
+  "property_homology_sensitivity": {
+    "mode": "local_models_homology_and_exact_reactions",
+    "audit_sha256": "d277dfef4cc4c7b3f2cadc6f0cadd6d7c2505b94e0c1c65ddb7bf62e6532a67b",
+    "excluded": [
+      "EH1(72)",
+      "EH10(58)",
+      "EH11(53)",
+      "EH12(51)",
+      "EH13(49)",
+      "EH16(42)",
+      "EH17(39)",
+      "EH18(38)",
+      "EH19(37)",
+      "EH2(71)",
+      "EH21(36)",
+      "EH22(35)",
+      "EH29(31)",
+      "EH3(69)",
+      "EH33(29)",
+      "EH34(29)",
+      "EH35(29)",
+      "EH36(28)",
+      "EH38(28)",
+      "EH4(67)",
+      "EH45(24)",
+      "EH5(67)",
+      "EH50(22)",
+      "EH54(21)",
+      "EH55(21)",
+      "EH6(66)",
+      "EH60(21)",
+      "EH61(20)",
+      "EH63(20)",
+      "EH64(20)",
+      "EH8(63)",
+      "EH84(13)",
+      "EH86(13)",
+      "EH9(61)",
+      "EH98(11)"
+    ],
+    "excluded_query_ids": [
+      "butyl_acetate_hydrolysis",
+      "ethyl_acetate_hydrolysis",
+      "propyl_acetate_hydrolysis"
+    ]
+  },
+  "readout_units_by_query": {
+    "hexyl_acetate_hydrolysis": "U/g wet cell pellet",
+    "octyl_acetate_hydrolysis": "U/g wet cell pellet"
+  },
+  "cost_interpretation": "Auxiliary calls are candidate-metric misses and include failed attempts. Specificity cost is shared. Warm-process wall seconds are descriptive.",
+  "macro": {
+    "specificity": {
+      "status_counts": {
+        "scored": 2
+      },
+      "endpoints": {
+        "top_k_detected": {
+          "mean": 0,
+          "n": 2
+        },
+        "top_k_precision": {
+          "mean": 0.0,
+          "n": 2
+        },
+        "top_k_recall": {
+          "mean": 0.0,
+          "n": 2
+        },
+        "AUROC": {
+          "mean": 0.4803224553224553,
+          "n": 2
+        },
+        "AUPRC_AP": {
+          "mean": 0.11257222717966056,
+          "n": 2
+        }
+      },
+      "auxiliary_cost": {
+        "allocated_candidate_metric_calls": 0,
+        "requested_candidate_metric_calls": 0,
+        "cache_hits": 0,
+        "wall_seconds": 0.0
+      }
+    },
+    "kcat_only": {
+      "status_counts": {
+        "scored": 2
+      },
+      "endpoints": {
+        "top_k_detected": {
+          "mean": 1,
+          "n": 2
+        },
+        "top_k_precision": {
+          "mean": 0.2,
+          "n": 2
+        },
+        "top_k_recall": {
+          "mean": 0.10101010101010101,
+          "n": 2
+        },
+        "AUROC": {
+          "mean": 0.44680458430458425,
+          "n": 2
+        },
+        "AUPRC_AP": {
+          "mean": 0.13236727203448773,
+          "n": 2
+        }
+      },
+      "auxiliary_cost": {
+        "allocated_candidate_metric_calls": 178,
+        "requested_candidate_metric_calls": 178,
+        "cache_hits": 0,
+        "wall_seconds": 0.30177090000506723
+      }
+    },
+    "property_fusion": {
+      "status_counts": {
+        "scored": 2
+      },
+      "endpoints": {
+        "top_k_detected": {
+          "mean": 1,
+          "n": 2
+        },
+        "top_k_precision": {
+          "mean": 0.2,
+          "n": 2
+        },
+        "top_k_recall": {
+          "mean": 0.10101010101010101,
+          "n": 2
+        },
+        "AUROC": {
+          "mean": 0.5580176767676768,
+          "n": 2
+        },
+        "AUPRC_AP": {
+          "mean": 0.18833403977649693,
+          "n": 2
+        }
+      },
+      "auxiliary_cost": {
+        "allocated_candidate_metric_calls": 534,
+        "requested_candidate_metric_calls": 356,
+        "cache_hits": 178,
+        "wall_seconds": 0.5210481000030995
+      }
+    },
+    "fixed_fusion": {
+      "status_counts": {
+        "scored": 2
+      },
+      "endpoints": {
+        "top_k_detected": {
+          "mean": 0,
+          "n": 2
+        },
+        "top_k_precision": {
+          "mean": 0.0,
+          "n": 2
+        },
+        "top_k_recall": {
+          "mean": 0.0,
+          "n": 2
+        },
+        "AUROC": {
+          "mean": 0.4814879564879565,
+          "n": 2
+        },
+        "AUPRC_AP": {
+          "mean": 0.1120660683315412,
+          "n": 2
+        }
+      },
+      "auxiliary_cost": {
+        "allocated_candidate_metric_calls": 534,
+        "requested_candidate_metric_calls": 356,
+        "cache_hits": 178,
+        "wall_seconds": 0.22246120000636438
+      }
+    },
+    "fixed_budget": {
+      "status_counts": {
+        "scored": 2
+      },
+      "endpoints": {
+        "top_k_detected": {
+          "mean": 0,
+          "n": 2
+        },
+        "top_k_precision": {
+          "mean": 0.0,
+          "n": 2
+        },
+        "top_k_recall": {
+          "mean": 0.0,
+          "n": 2
+        },
+        "AUROC": {
+          "mean": 0.4803224553224553,
+          "n": 2
+        },
+        "AUPRC_AP": {
+          "mean": 0.11257222717966056,
+          "n": 2
+        }
+      },
+      "auxiliary_cost": {
+        "allocated_candidate_metric_calls": 72,
+        "requested_candidate_metric_calls": 48,
+        "cache_hits": 24,
+        "wall_seconds": 0.1318816000057268
+      }
+    },
+    "adaptive": {
+      "status_counts": {
+        "scored": 2
+      },
+      "endpoints": {
+        "top_k_detected": {
+          "mean": 0,
+          "n": 2
+        },
+        "top_k_precision": {
+          "mean": 0.0,
+          "n": 2
+        },
+        "top_k_recall": {
+          "mean": 0.0,
+          "n": 2
+        },
+        "AUROC": {
+          "mean": 0.4814879564879565,
+          "n": 2
+        },
+        "AUPRC_AP": {
+          "mean": 0.11297807133550472,
+          "n": 2
+        }
+      },
+      "auxiliary_cost": {
+        "allocated_candidate_metric_calls": 72,
+        "requested_candidate_metric_calls": 48,
+        "cache_hits": 24,
+        "wall_seconds": 0.1272289999978966
+      }
+    }
+  },
+  "paired_query_differences": {
+    "hexyl_acetate_hydrolysis": {
+      "top_k_detected": 0,
+      "top_k_measured_mean": 0.0,
+      "requested_candidate_metric_calls": 0
+    },
+    "octyl_acetate_hydrolysis": {
+      "top_k_detected": 0,
+      "top_k_measured_mean": 0.0,
+      "requested_candidate_metric_calls": 0
+    }
+  },
+  "mean_paired_detected_difference": {
+    "mean": 0,
+    "n": 2
+  },
+  "by_query": {
+    "hexyl_acetate_hydrolysis": {
+      "specificity": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 0,
+          "wall_seconds": 0.0,
+          "available": {},
+          "missing": {},
+          "models": {},
+          "allocated_candidate_metric_calls": 0,
+          "selected_accessions": []
+        },
+        "metrics": {
+          "phenotyped": 89,
+          "detected": 9,
+          "assay_non_detections": 80,
+          "AUROC": 0.49444444444444446,
+          "AUPRC_AP": 0.10557070491236245,
+          "kcat_ndcg": null,
+          "MRR": 0.0625,
+          "Hit@5": 0.0,
+          "Recall@5": 0.0,
+          "ExpectedActives@5": 0.0,
+          "Precision@5": 0.0,
+          "assay_readout_ndcg": 0.0,
+          "top_k_mean_assay_readout": 0.0
+        },
+        "top_accessions": [
+          "EH66(19)",
+          "EH53(21)",
+          "EH97(11)",
+          "EH116(7)",
+          "EH40(27)"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0,
+        "top_k_measured_mean": 0.0
+      },
+      "kcat_only": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 89,
+          "wall_seconds": 0.24372460000449792,
+          "missing": {},
+          "cache_hits": 0,
+          "available": {
+            "kcat": 89
+          },
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288"
+          },
+          "allocated_candidate_metric_calls": 89,
+          "selected_accessions": [
+            "EH31(29)",
+            "EH68(18)",
+            "EH99(11)",
+            "EH66(19)",
+            "EH14(48)",
+            "EH108(9)",
+            "EH140(1)",
+            "EH94(12)",
+            "EH70(18)",
+            "EH88(13)",
+            "EH107(9)",
+            "EH62(20)",
+            "EH97(11)",
+            "EH67(18)",
+            "EH15(42)",
+            "EH93(12)",
+            "EH114(8)",
+            "EH115(8)",
+            "EH53(21)",
+            "EH138(2)",
+            "EH40(27)",
+            "EH59(21)",
+            "EH111(8)",
+            "EH47(23)",
+            "EH37(28)",
+            "EH87(13)",
+            "EH48(23)",
+            "EH135(2)",
+            "EH100(11)",
+            "EH113(8)",
+            "EH32(29)",
+            "EH92(12)",
+            "EH82(14)",
+            "EH90(13)",
+            "EH44(25)",
+            "EH103(10)",
+            "EH127(4)",
+            "EH49(23)",
+            "EH134(2)",
+            "EH58(21)",
+            "EH101(11)",
+            "EH142(1)",
+            "EH109(9)",
+            "EH102(10)",
+            "EH51(22)",
+            "EH128(4)",
+            "EH136(2)",
+            "EH137(2)",
+            "EH39(28)",
+            "EH42(27)",
+            "EH41(27)",
+            "EH23(34)",
+            "EH71(18)",
+            "EH85(13)",
+            "EH83(14)",
+            "EH73(17)",
+            "EH20(37)",
+            "EH77(16)",
+            "EH145(1)",
+            "EH91(13)",
+            "EH110(8)",
+            "EH126(4)",
+            "EH132(2)",
+            "EH118(6)",
+            "EH75(16)",
+            "EH116(7)",
+            "EH28(31)",
+            "EH26(32)",
+            "EH65(20)",
+            "EH119(6)",
+            "EH96(11)",
+            "EH139(2)",
+            "EH112(8)",
+            "EH120(5)",
+            "EH25(33)",
+            "EH57(21)",
+            "EH56(21)",
+            "EH123(4)",
+            "EH79(14)",
+            "EH72(18)",
+            "EH30(30)",
+            "EH131(2)",
+            "EH46(23)",
+            "EH74(17)",
+            "EH104(10)",
+            "EH76(16)",
+            "EH52(21)",
+            "EH81(14)",
+            "EH43(27)"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 89,
+          "detected": 9,
+          "assay_non_detections": 80,
+          "AUROC": 0.4472222222222222,
+          "AUPRC_AP": 0.12466676690679712,
+          "kcat_ndcg": null,
+          "MRR": 0.2,
+          "Hit@5": 1.0,
+          "Recall@5": 0.1111111111111111,
+          "ExpectedActives@5": 1.0,
+          "Precision@5": 0.2,
+          "assay_readout_ndcg": 0.24654249101285197,
+          "top_k_mean_assay_readout": 82.19966
+        },
+        "top_accessions": [
+          "EH75(16)",
+          "EH31(29)",
+          "EH135(2)",
+          "EH113(8)",
+          "EH23(34)"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.2,
+        "top_k_recall": 0.1111111111111111,
+        "top_k_measured_mean": 82.19966
+      },
+      "property_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 267,
+          "wall_seconds": 0.4723076000009314,
+          "missing": {},
+          "cache_hits": 0,
+          "available": {
+            "kcat": 89,
+            "tm": 89,
+            "solubility": 89
+          },
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 267,
+          "selected_accessions": [
+            "EH31(29)",
+            "EH68(18)",
+            "EH99(11)",
+            "EH66(19)",
+            "EH14(48)",
+            "EH108(9)",
+            "EH140(1)",
+            "EH94(12)",
+            "EH70(18)",
+            "EH88(13)",
+            "EH107(9)",
+            "EH62(20)",
+            "EH97(11)",
+            "EH67(18)",
+            "EH15(42)",
+            "EH93(12)",
+            "EH114(8)",
+            "EH115(8)",
+            "EH53(21)",
+            "EH138(2)",
+            "EH40(27)",
+            "EH59(21)",
+            "EH111(8)",
+            "EH47(23)",
+            "EH37(28)",
+            "EH87(13)",
+            "EH48(23)",
+            "EH135(2)",
+            "EH100(11)",
+            "EH113(8)",
+            "EH32(29)",
+            "EH92(12)",
+            "EH82(14)",
+            "EH90(13)",
+            "EH44(25)",
+            "EH103(10)",
+            "EH127(4)",
+            "EH49(23)",
+            "EH134(2)",
+            "EH58(21)",
+            "EH101(11)",
+            "EH142(1)",
+            "EH109(9)",
+            "EH102(10)",
+            "EH51(22)",
+            "EH128(4)",
+            "EH136(2)",
+            "EH137(2)",
+            "EH39(28)",
+            "EH42(27)",
+            "EH41(27)",
+            "EH23(34)",
+            "EH71(18)",
+            "EH85(13)",
+            "EH83(14)",
+            "EH73(17)",
+            "EH20(37)",
+            "EH77(16)",
+            "EH145(1)",
+            "EH91(13)",
+            "EH110(8)",
+            "EH126(4)",
+            "EH132(2)",
+            "EH118(6)",
+            "EH75(16)",
+            "EH116(7)",
+            "EH28(31)",
+            "EH26(32)",
+            "EH65(20)",
+            "EH119(6)",
+            "EH96(11)",
+            "EH139(2)",
+            "EH112(8)",
+            "EH120(5)",
+            "EH25(33)",
+            "EH57(21)",
+            "EH56(21)",
+            "EH123(4)",
+            "EH79(14)",
+            "EH72(18)",
+            "EH30(30)",
+            "EH131(2)",
+            "EH46(23)",
+            "EH74(17)",
+            "EH104(10)",
+            "EH76(16)",
+            "EH52(21)",
+            "EH81(14)",
+            "EH43(27)"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 89,
+          "detected": 9,
+          "assay_non_detections": 80,
+          "AUROC": 0.5402777777777777,
+          "AUPRC_AP": 0.1646172234973866,
+          "kcat_ndcg": null,
+          "MRR": 0.3333333333333333,
+          "Hit@5": 1.0,
+          "Recall@5": 0.1111111111111111,
+          "ExpectedActives@5": 1.0,
+          "Precision@5": 0.2,
+          "assay_readout_ndcg": 0.0008672630045710335,
+          "top_k_mean_assay_readout": 0.22372
+        },
+        "top_accessions": [
+          "EH75(16)",
+          "EH31(29)",
+          "EH48(23)",
+          "EH99(11)",
+          "EH100(11)"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.2,
+        "top_k_recall": 0.1111111111111111,
+        "top_k_measured_mean": 0.22372
+      },
+      "fixed_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 267,
+          "wall_seconds": 0.1737522000039462,
+          "missing": {},
+          "cache_hits": 0,
+          "available": {
+            "kcat": 89,
+            "tm": 89,
+            "solubility": 89
+          },
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 267,
+          "selected_accessions": [
+            "EH31(29)",
+            "EH68(18)",
+            "EH99(11)",
+            "EH66(19)",
+            "EH14(48)",
+            "EH108(9)",
+            "EH140(1)",
+            "EH94(12)",
+            "EH70(18)",
+            "EH88(13)",
+            "EH107(9)",
+            "EH62(20)",
+            "EH97(11)",
+            "EH67(18)",
+            "EH15(42)",
+            "EH93(12)",
+            "EH114(8)",
+            "EH115(8)",
+            "EH53(21)",
+            "EH138(2)",
+            "EH40(27)",
+            "EH59(21)",
+            "EH111(8)",
+            "EH47(23)",
+            "EH37(28)",
+            "EH87(13)",
+            "EH48(23)",
+            "EH135(2)",
+            "EH100(11)",
+            "EH113(8)",
+            "EH32(29)",
+            "EH92(12)",
+            "EH82(14)",
+            "EH90(13)",
+            "EH44(25)",
+            "EH103(10)",
+            "EH127(4)",
+            "EH49(23)",
+            "EH134(2)",
+            "EH58(21)",
+            "EH101(11)",
+            "EH142(1)",
+            "EH109(9)",
+            "EH102(10)",
+            "EH51(22)",
+            "EH128(4)",
+            "EH136(2)",
+            "EH137(2)",
+            "EH39(28)",
+            "EH42(27)",
+            "EH41(27)",
+            "EH23(34)",
+            "EH71(18)",
+            "EH85(13)",
+            "EH83(14)",
+            "EH73(17)",
+            "EH20(37)",
+            "EH77(16)",
+            "EH145(1)",
+            "EH91(13)",
+            "EH110(8)",
+            "EH126(4)",
+            "EH132(2)",
+            "EH118(6)",
+            "EH75(16)",
+            "EH116(7)",
+            "EH28(31)",
+            "EH26(32)",
+            "EH65(20)",
+            "EH119(6)",
+            "EH96(11)",
+            "EH139(2)",
+            "EH112(8)",
+            "EH120(5)",
+            "EH25(33)",
+            "EH57(21)",
+            "EH56(21)",
+            "EH123(4)",
+            "EH79(14)",
+            "EH72(18)",
+            "EH30(30)",
+            "EH131(2)",
+            "EH46(23)",
+            "EH74(17)",
+            "EH104(10)",
+            "EH76(16)",
+            "EH52(21)",
+            "EH81(14)",
+            "EH43(27)"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 89,
+          "detected": 9,
+          "assay_non_detections": 80,
+          "AUROC": 0.4944444444444444,
+          "AUPRC_AP": 0.1047425403007933,
+          "kcat_ndcg": null,
+          "MRR": 0.05555555555555555,
+          "Hit@5": 0.0,
+          "Recall@5": 0.0,
+          "ExpectedActives@5": 0.0,
+          "Precision@5": 0.0,
+          "assay_readout_ndcg": 0.0,
+          "top_k_mean_assay_readout": 0.0
+        },
+        "top_accessions": [
+          "EH66(19)",
+          "EH53(21)",
+          "EH97(11)",
+          "EH116(7)",
+          "EH40(27)"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0,
+        "top_k_measured_mean": 0.0
+      },
+      "fixed_budget": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 36,
+          "wall_seconds": 0.10063870000158204,
+          "missing": {},
+          "cache_hits": 0,
+          "available": {
+            "kcat": 12,
+            "tm": 12,
+            "solubility": 12
+          },
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 36,
+          "selected_accessions": [
+            "EH66(19)",
+            "EH53(21)",
+            "EH97(11)",
+            "EH116(7)",
+            "EH40(27)",
+            "EH20(37)",
+            "EH137(2)",
+            "EH57(21)",
+            "EH44(25)",
+            "EH58(21)",
+            "EH71(18)",
+            "EH92(12)"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 89,
+          "detected": 9,
+          "assay_non_detections": 80,
+          "AUROC": 0.49444444444444446,
+          "AUPRC_AP": 0.10557070491236245,
+          "kcat_ndcg": null,
+          "MRR": 0.0625,
+          "Hit@5": 0.0,
+          "Recall@5": 0.0,
+          "ExpectedActives@5": 0.0,
+          "Precision@5": 0.0,
+          "assay_readout_ndcg": 0.0,
+          "top_k_mean_assay_readout": 0.0
+        },
+        "top_accessions": [
+          "EH66(19)",
+          "EH53(21)",
+          "EH97(11)",
+          "EH116(7)",
+          "EH40(27)"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0,
+        "top_k_measured_mean": 0.0
+      },
+      "adaptive": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 36,
+          "wall_seconds": 0.0955965000030119,
+          "missing": {},
+          "cache_hits": 0,
+          "available": {
+            "kcat": 12,
+            "tm": 12,
+            "solubility": 12
+          },
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 36,
+          "selected_accessions": [
+            "EH58(21)",
+            "EH57(21)",
+            "EH40(27)",
+            "EH32(29)",
+            "EH137(2)",
+            "EH20(37)",
+            "EH131(2)",
+            "EH39(28)",
+            "EH92(12)",
+            "EH37(28)",
+            "EH91(13)",
+            "EH104(10)"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 89,
+          "detected": 9,
+          "assay_non_detections": 80,
+          "AUROC": 0.49444444444444446,
+          "AUPRC_AP": 0.10557070491236245,
+          "kcat_ndcg": null,
+          "MRR": 0.0625,
+          "Hit@5": 0.0,
+          "Recall@5": 0.0,
+          "ExpectedActives@5": 0.0,
+          "Precision@5": 0.0,
+          "assay_readout_ndcg": 0.0,
+          "top_k_mean_assay_readout": 0.0
+        },
+        "top_accessions": [
+          "EH66(19)",
+          "EH53(21)",
+          "EH97(11)",
+          "EH116(7)",
+          "EH40(27)"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0,
+        "top_k_measured_mean": 0.0
+      }
+    },
+    "octyl_acetate_hydrolysis": {
+      "specificity": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 0,
+          "wall_seconds": 0.0,
+          "available": {},
+          "missing": {},
+          "models": {},
+          "allocated_candidate_metric_calls": 0,
+          "selected_accessions": []
+        },
+        "metrics": {
+          "phenotyped": 89,
+          "detected": 11,
+          "assay_non_detections": 78,
+          "AUROC": 0.4662004662004662,
+          "AUPRC_AP": 0.11957374944695867,
+          "kcat_ndcg": null,
+          "MRR": 0.0625,
+          "Hit@5": 0.0,
+          "Recall@5": 0.0,
+          "ExpectedActives@5": 0.0,
+          "Precision@5": 0.0,
+          "assay_readout_ndcg": 0.0,
+          "top_k_mean_assay_readout": 0.0
+        },
+        "top_accessions": [
+          "EH66(19)",
+          "EH53(21)",
+          "EH97(11)",
+          "EH116(7)",
+          "EH40(27)"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0,
+        "top_k_measured_mean": 0.0
+      },
+      "kcat_only": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 89,
+          "wall_seconds": 0.05804630000056932,
+          "missing": {},
+          "cache_hits": 0,
+          "available": {
+            "kcat": 89
+          },
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288"
+          },
+          "allocated_candidate_metric_calls": 89,
+          "selected_accessions": [
+            "EH31(29)",
+            "EH68(18)",
+            "EH99(11)",
+            "EH66(19)",
+            "EH14(48)",
+            "EH108(9)",
+            "EH140(1)",
+            "EH94(12)",
+            "EH70(18)",
+            "EH88(13)",
+            "EH107(9)",
+            "EH62(20)",
+            "EH97(11)",
+            "EH67(18)",
+            "EH15(42)",
+            "EH93(12)",
+            "EH114(8)",
+            "EH115(8)",
+            "EH53(21)",
+            "EH138(2)",
+            "EH40(27)",
+            "EH59(21)",
+            "EH111(8)",
+            "EH47(23)",
+            "EH37(28)",
+            "EH87(13)",
+            "EH48(23)",
+            "EH135(2)",
+            "EH100(11)",
+            "EH113(8)",
+            "EH32(29)",
+            "EH92(12)",
+            "EH82(14)",
+            "EH90(13)",
+            "EH44(25)",
+            "EH103(10)",
+            "EH127(4)",
+            "EH49(23)",
+            "EH134(2)",
+            "EH58(21)",
+            "EH101(11)",
+            "EH142(1)",
+            "EH109(9)",
+            "EH102(10)",
+            "EH51(22)",
+            "EH128(4)",
+            "EH136(2)",
+            "EH137(2)",
+            "EH39(28)",
+            "EH42(27)",
+            "EH41(27)",
+            "EH23(34)",
+            "EH71(18)",
+            "EH85(13)",
+            "EH83(14)",
+            "EH73(17)",
+            "EH20(37)",
+            "EH77(16)",
+            "EH145(1)",
+            "EH91(13)",
+            "EH110(8)",
+            "EH126(4)",
+            "EH132(2)",
+            "EH118(6)",
+            "EH75(16)",
+            "EH116(7)",
+            "EH28(31)",
+            "EH26(32)",
+            "EH65(20)",
+            "EH119(6)",
+            "EH96(11)",
+            "EH139(2)",
+            "EH112(8)",
+            "EH120(5)",
+            "EH25(33)",
+            "EH57(21)",
+            "EH56(21)",
+            "EH123(4)",
+            "EH79(14)",
+            "EH72(18)",
+            "EH30(30)",
+            "EH131(2)",
+            "EH46(23)",
+            "EH74(17)",
+            "EH104(10)",
+            "EH76(16)",
+            "EH52(21)",
+            "EH81(14)",
+            "EH43(27)"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 89,
+          "detected": 11,
+          "assay_non_detections": 78,
+          "AUROC": 0.44638694638694637,
+          "AUPRC_AP": 0.14006777716217836,
+          "kcat_ndcg": null,
+          "MRR": 0.25,
+          "Hit@5": 1.0,
+          "Recall@5": 0.09090909090909091,
+          "ExpectedActives@5": 1.0,
+          "Precision@5": 0.2,
+          "assay_readout_ndcg": 0.3323736090873245,
+          "top_k_mean_assay_readout": 83.04932
+        },
+        "top_accessions": [
+          "EH75(16)",
+          "EH31(29)",
+          "EH135(2)",
+          "EH23(34)",
+          "EH113(8)"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.2,
+        "top_k_recall": 0.09090909090909091,
+        "top_k_measured_mean": 83.04932
+      },
+      "property_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 89,
+          "wall_seconds": 0.04874050000216812,
+          "missing": {},
+          "cache_hits": 178,
+          "available": {
+            "tm": 89,
+            "solubility": 89,
+            "kcat": 89
+          },
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 267,
+          "selected_accessions": [
+            "EH31(29)",
+            "EH68(18)",
+            "EH99(11)",
+            "EH66(19)",
+            "EH14(48)",
+            "EH108(9)",
+            "EH140(1)",
+            "EH94(12)",
+            "EH70(18)",
+            "EH88(13)",
+            "EH107(9)",
+            "EH62(20)",
+            "EH97(11)",
+            "EH67(18)",
+            "EH15(42)",
+            "EH93(12)",
+            "EH114(8)",
+            "EH115(8)",
+            "EH53(21)",
+            "EH138(2)",
+            "EH40(27)",
+            "EH59(21)",
+            "EH111(8)",
+            "EH47(23)",
+            "EH37(28)",
+            "EH87(13)",
+            "EH48(23)",
+            "EH135(2)",
+            "EH100(11)",
+            "EH113(8)",
+            "EH32(29)",
+            "EH92(12)",
+            "EH82(14)",
+            "EH90(13)",
+            "EH44(25)",
+            "EH103(10)",
+            "EH127(4)",
+            "EH49(23)",
+            "EH134(2)",
+            "EH58(21)",
+            "EH101(11)",
+            "EH142(1)",
+            "EH109(9)",
+            "EH102(10)",
+            "EH51(22)",
+            "EH128(4)",
+            "EH136(2)",
+            "EH137(2)",
+            "EH39(28)",
+            "EH42(27)",
+            "EH41(27)",
+            "EH23(34)",
+            "EH71(18)",
+            "EH85(13)",
+            "EH83(14)",
+            "EH73(17)",
+            "EH20(37)",
+            "EH77(16)",
+            "EH145(1)",
+            "EH91(13)",
+            "EH110(8)",
+            "EH126(4)",
+            "EH132(2)",
+            "EH118(6)",
+            "EH75(16)",
+            "EH116(7)",
+            "EH28(31)",
+            "EH26(32)",
+            "EH65(20)",
+            "EH119(6)",
+            "EH96(11)",
+            "EH139(2)",
+            "EH112(8)",
+            "EH120(5)",
+            "EH25(33)",
+            "EH57(21)",
+            "EH56(21)",
+            "EH123(4)",
+            "EH79(14)",
+            "EH72(18)",
+            "EH30(30)",
+            "EH131(2)",
+            "EH46(23)",
+            "EH74(17)",
+            "EH104(10)",
+            "EH76(16)",
+            "EH52(21)",
+            "EH81(14)",
+            "EH43(27)"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 89,
+          "detected": 11,
+          "assay_non_detections": 78,
+          "AUROC": 0.5757575757575758,
+          "AUPRC_AP": 0.21205085605560722,
+          "kcat_ndcg": null,
+          "MRR": 0.5,
+          "Hit@5": 1.0,
+          "Recall@5": 0.09090909090909091,
+          "ExpectedActives@5": 1.0,
+          "Precision@5": 0.2,
+          "assay_readout_ndcg": 0.004141509113746519,
+          "top_k_mean_assay_readout": 0.70638
+        },
+        "top_accessions": [
+          "EH75(16)",
+          "EH48(23)",
+          "EH31(29)",
+          "EH100(11)",
+          "EH99(11)"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.2,
+        "top_k_recall": 0.09090909090909091,
+        "top_k_measured_mean": 0.70638
+      },
+      "fixed_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 89,
+          "wall_seconds": 0.04870900000241818,
+          "missing": {},
+          "cache_hits": 178,
+          "available": {
+            "tm": 89,
+            "solubility": 89,
+            "kcat": 89
+          },
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 267,
+          "selected_accessions": [
+            "EH31(29)",
+            "EH68(18)",
+            "EH99(11)",
+            "EH66(19)",
+            "EH14(48)",
+            "EH108(9)",
+            "EH140(1)",
+            "EH94(12)",
+            "EH70(18)",
+            "EH88(13)",
+            "EH107(9)",
+            "EH62(20)",
+            "EH97(11)",
+            "EH67(18)",
+            "EH15(42)",
+            "EH93(12)",
+            "EH114(8)",
+            "EH115(8)",
+            "EH53(21)",
+            "EH138(2)",
+            "EH40(27)",
+            "EH59(21)",
+            "EH111(8)",
+            "EH47(23)",
+            "EH37(28)",
+            "EH87(13)",
+            "EH48(23)",
+            "EH135(2)",
+            "EH100(11)",
+            "EH113(8)",
+            "EH32(29)",
+            "EH92(12)",
+            "EH82(14)",
+            "EH90(13)",
+            "EH44(25)",
+            "EH103(10)",
+            "EH127(4)",
+            "EH49(23)",
+            "EH134(2)",
+            "EH58(21)",
+            "EH101(11)",
+            "EH142(1)",
+            "EH109(9)",
+            "EH102(10)",
+            "EH51(22)",
+            "EH128(4)",
+            "EH136(2)",
+            "EH137(2)",
+            "EH39(28)",
+            "EH42(27)",
+            "EH41(27)",
+            "EH23(34)",
+            "EH71(18)",
+            "EH85(13)",
+            "EH83(14)",
+            "EH73(17)",
+            "EH20(37)",
+            "EH77(16)",
+            "EH145(1)",
+            "EH91(13)",
+            "EH110(8)",
+            "EH126(4)",
+            "EH132(2)",
+            "EH118(6)",
+            "EH75(16)",
+            "EH116(7)",
+            "EH28(31)",
+            "EH26(32)",
+            "EH65(20)",
+            "EH119(6)",
+            "EH96(11)",
+            "EH139(2)",
+            "EH112(8)",
+            "EH120(5)",
+            "EH25(33)",
+            "EH57(21)",
+            "EH56(21)",
+            "EH123(4)",
+            "EH79(14)",
+            "EH72(18)",
+            "EH30(30)",
+            "EH131(2)",
+            "EH46(23)",
+            "EH74(17)",
+            "EH104(10)",
+            "EH76(16)",
+            "EH52(21)",
+            "EH81(14)",
+            "EH43(27)"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 89,
+          "detected": 11,
+          "assay_non_detections": 78,
+          "AUROC": 0.46853146853146854,
+          "AUPRC_AP": 0.11938959636228912,
+          "kcat_ndcg": null,
+          "MRR": 0.0625,
+          "Hit@5": 0.0,
+          "Recall@5": 0.0,
+          "ExpectedActives@5": 0.0,
+          "Precision@5": 0.0,
+          "assay_readout_ndcg": 0.0,
+          "top_k_mean_assay_readout": 0.0
+        },
+        "top_accessions": [
+          "EH66(19)",
+          "EH53(21)",
+          "EH97(11)",
+          "EH116(7)",
+          "EH40(27)"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0,
+        "top_k_measured_mean": 0.0
+      },
+      "fixed_budget": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 12,
+          "wall_seconds": 0.031242900004144758,
+          "missing": {},
+          "cache_hits": 24,
+          "available": {
+            "tm": 12,
+            "solubility": 12,
+            "kcat": 12
+          },
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 36,
+          "selected_accessions": [
+            "EH66(19)",
+            "EH53(21)",
+            "EH97(11)",
+            "EH116(7)",
+            "EH40(27)",
+            "EH20(37)",
+            "EH137(2)",
+            "EH57(21)",
+            "EH44(25)",
+            "EH58(21)",
+            "EH71(18)",
+            "EH92(12)"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 89,
+          "detected": 11,
+          "assay_non_detections": 78,
+          "AUROC": 0.4662004662004662,
+          "AUPRC_AP": 0.11957374944695867,
+          "kcat_ndcg": null,
+          "MRR": 0.0625,
+          "Hit@5": 0.0,
+          "Recall@5": 0.0,
+          "ExpectedActives@5": 0.0,
+          "Precision@5": 0.0,
+          "assay_readout_ndcg": 0.0,
+          "top_k_mean_assay_readout": 0.0
+        },
+        "top_accessions": [
+          "EH66(19)",
+          "EH53(21)",
+          "EH97(11)",
+          "EH116(7)",
+          "EH40(27)"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0,
+        "top_k_measured_mean": 0.0
+      },
+      "adaptive": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 12,
+          "wall_seconds": 0.03163249999488471,
+          "missing": {},
+          "cache_hits": 24,
+          "available": {
+            "tm": 12,
+            "solubility": 12,
+            "kcat": 12
+          },
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 36,
+          "selected_accessions": [
+            "EH58(21)",
+            "EH57(21)",
+            "EH40(27)",
+            "EH32(29)",
+            "EH137(2)",
+            "EH20(37)",
+            "EH131(2)",
+            "EH39(28)",
+            "EH92(12)",
+            "EH37(28)",
+            "EH91(13)",
+            "EH104(10)"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 89,
+          "detected": 11,
+          "assay_non_detections": 78,
+          "AUROC": 0.46853146853146854,
+          "AUPRC_AP": 0.12038543775864699,
+          "kcat_ndcg": null,
+          "MRR": 0.07142857142857142,
+          "Hit@5": 0.0,
+          "Recall@5": 0.0,
+          "ExpectedActives@5": 0.0,
+          "Precision@5": 0.0,
+          "assay_readout_ndcg": 0.0,
+          "top_k_mean_assay_readout": 0.0
+        },
+        "top_accessions": [
+          "EH66(19)",
+          "EH53(21)",
+          "EH97(11)",
+          "EH116(7)",
+          "EH40(27)"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0,
+        "top_k_measured_mean": 0.0
+      }
+    }
+  }
+}

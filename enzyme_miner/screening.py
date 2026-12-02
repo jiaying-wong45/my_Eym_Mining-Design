@@ -253,7 +253,7 @@ def without_property_homologs(panel, proteins, panel_name, path, *, include_loca
     return without_candidates(panel, proteins, excluded)
 
 
-def without_ezhit_exposure(panel, proteins, panel_name, path):
+def without_ezhit_exposure(panel, proteins, panel_name, path, *, extended=False):
     audit = json.loads(path.read_text(encoding="utf-8"))
     upstream = audit["ezhit_upstream"]
     if upstream["status"] != "exact_checks_on_verified_archive_members" or not upstream["files"]:
@@ -264,6 +264,14 @@ def without_ezhit_exposure(panel, proteins, panel_name, path):
     exposed_reactions = {identifier for file in upstream["files"] for hit in file["reaction_overlap"]
                          for identifier in hit.split(" / ")}
     prefix = f"{panel_name}:"
+    if extended:
+        scope = audit["ezhit_scope_extension"]
+        if scope["panel"] != panel_name:
+            raise ValueError("Extended EzHit audit does not cover this measured cohort")
+        exposed_sequences.update(prefix + accession for hit in scope["best_hits"]
+                                 for source, _, accession in hit["assay_candidates"] if source == panel_name)
+        exposed_reactions.update(f"{panel_name}/{query}" for member in scope["files"]
+                                 for query in member["charge_normalized_reaction_overlap"])
     excluded = {identifier[len(prefix):] for identifier in exposed_sequences if identifier.startswith(prefix)}
     queries = [query for query in panel["queries"] if f"{panel_name}/{query['id']}" not in exposed_reactions]
     if not queries:

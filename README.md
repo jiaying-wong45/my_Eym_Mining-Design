@@ -162,3 +162,10 @@ python -m enzyme_miner.screening_submission --audit results/ismb2027_screening/s
 给 `screening_comparison` 加上 `--evidence-out 路径` 可导出冻结的逐候选分数和实测标签。解压复跑包后，按 `REPLAY.txt` 的命令用 `python -S` 运行独立表格复算。它从逐候选证据重新执行排序和缓存策略，再计算命中数、AUROC、AP、Recall 与调用次数。全量模型推理仍依赖上面列出的模型资产。
 
 EzHit 训练归档使用 Zenodo 的版本记录 `20278478`。运行 `python -m enzyme_miner.ezhit_training --fetch --list-csv` 可断点下载、按公布的大小和 MD5 校验，并列出归档中的 CSV。`screening_audit --reuse-study-audit` 接收已有划分报告，配合 `--ezhit-training-archive` 检查选定的归档成员。本次使用 `internal-training-test-set/train.csv` 和 `internal-training-test-set/valid.csv` 各作为一个 `--ezhit-training-member`。用 `screening_comparison --exclude-ezhit-training` 复跑已见反应和训练序列剔除后的结果。[版本记录](https://zenodo.org/records/20278478) · [训练暴露审计](results/ismb2027_screening/submission_ezhit_archive_audit.json)
+
+酯酶扩展审计复核无法解析的反应字段，检查电荷归一化后的目标反应，并搜索归档训练与验证序列的同源近邻。用上面的兼容性环境运行以下命令。[扩展审计](results/ismb2027_screening/submission_ezhit_scope_audit.json)
+
+```powershell
+python -m enzyme_miner.screening_ezhit_scope --exact-audit results/ismb2027_screening/submission_ezhit_archive_audit.json --mmseqs data/tools/compatibility_mmseqs2_20/mmseqs/bin/mmseqs.exe --out results/ismb2027_screening/submission_ezhit_scope_audit.json
+python -m enzyme_miner.screening_comparison --panel esterase2018 --ezhit-scores results/ismb2027_screening/esterase2018_ezhit.json --exclude-ezhit-scope results/ismb2027_screening/submission_ezhit_scope_audit.json --out results/ismb2027_screening/esterase2018_matched_ezhit_scope.json
+```

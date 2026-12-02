@@ -1,0 +1,5502 @@
+{
+  "panels": {
+    "gao2014": {
+      "sha256": "40b98b7f9477061791d01e66e713555b8be5deed9968a82de1b8d924fc33f677",
+      "role": "development",
+      "candidate_count": 5,
+      "reaction_count": 5,
+      "family_counts": {
+        "GH1": 1,
+        "GH3": 4
+      },
+      "property_exposure": {
+        "kcat": {
+          "status": "exact_sequence_only",
+          "train_or_validation_overlaps": [],
+          "manifest_sha256": "92852703879603f3cb67cdcd27e120a777be707b38817eee1b76ea573ab30946"
+        },
+        "tm": {
+          "status": "exact_sequence_only",
+          "train_or_validation_overlaps": [],
+          "manifest_sha256": "e1380217d95c550413e0f56530cbe165593b00f8af6524b0cdaccdc7dfe9974f"
+        },
+        "solubility": {
+          "status": "exact_sequence_only",
+          "train_or_validation_overlaps": [],
+          "manifest_sha256": "bd25795ed2ffe7bc787904a429222a4eda062280a3857c2de4c7b6a13e604008"
+        }
+      },
+      "database_retrieval": {
+        "query": "cellobiose_hydrolysis",
+        "status": "checked",
+        "source": "results/ismb2027_screening/agent_cellobiose/rhea_30680/result.json",
+        "source_sha256": "9ed718bcba47f967283da0356db3eb440d3091e6c3368ba78f7cb5ee0691774c",
+        "retrieved_candidates": 30,
+        "top_k_exported": 5,
+        "roster_size": 5,
+        "known_active_count": 2,
+        "exact_roster_matches_in_pool": [],
+        "exact_roster_matches_in_top_k": [],
+        "active_roster_matches_in_pool": [],
+        "scope": "Archived database retrieval compared by exact amino-acid sequence against the historical assay roster."
+      }
+    },
+    "esterase2018": {
+      "sha256": "14ec314905a754e745c4ff46339b82e31f8378ed8f077f51d894495808b52d7c",
+      "role": "external_replay",
+      "candidate_count": 124,
+      "reaction_count": 5,
+      "family_counts": {
+        "FIV": 36,
+        "C-C MCPh": 9,
+        "FVII": 6,
+        "FI": 20,
+        "FV": 33,
+        "FVI": 5,
+        "CE (carbohydrate esterase like)": 6,
+        "FII": 9
+      },
+      "property_exposure": {
+        "kcat": {
+          "status": "exact_sequence_only",
+          "train_or_validation_overlaps": [],
+          "manifest_sha256": "92852703879603f3cb67cdcd27e120a777be707b38817eee1b76ea573ab30946"
+        },
+        "tm": {
+          "status": "exact_sequence_only",
+          "train_or_validation_overlaps": [],
+          "manifest_sha256": "e1380217d95c550413e0f56530cbe165593b00f8af6524b0cdaccdc7dfe9974f"
+        },
+        "solubility": {
+          "status": "exact_sequence_only",
+          "train_or_validation_overlaps": [],
+          "manifest_sha256": "bd25795ed2ffe7bc787904a429222a4eda062280a3857c2de4c7b6a13e604008"
+        }
+      },
+      "database_retrieval": {
+        "query": "ethyl_acetate_hydrolysis",
+        "status": "checked",
+        "source": "results/reaction_discovery_chinese_names/rhea_58149/result.json",
+        "source_sha256": "b9aa3108a915a0c358903cf8bca085000f27d9be685d3c1549f0f4a30100a104",
+        "retrieved_candidates": 12,
+        "top_k_exported": 3,
+        "roster_size": 124,
+        "known_active_count": 8,
+        "exact_roster_matches_in_pool": [],
+        "exact_roster_matches_in_top_k": [],
+        "active_roster_matches_in_pool": [],
+        "scope": "Archived database retrieval compared by exact amino-acid sequence against the historical assay roster."
+      }
+    },
+    "huang2015": {
+      "sha256": "72ec2aaa0fd3725a84ae4b75f995f52bb8fca8c29a1824f05447d7310cad635a",
+      "role": "external_replay",
+      "candidate_count": 214,
+      "reaction_count": 5,
+      "family_counts": {
+        "HADSF/C2.A": 17,
+        "HADSF/C1.5.5": 10,
+        "HADSF/C1.5.6": 81,
+        "HADSF/C1.5.1": 10,
+        "HADSF/C1.6.1": 21,
+        "HADSF/C1.6": 5,
+        "HADSF/C1.5": 6,
+        "HADSF/C1.3": 2,
+        "HADSF/C2.B.4": 39,
+        "HADSF/C2.B": 4,
+        "HADSF/C2.B.2": 1,
+        "HADSF/C2.B.1": 1,
+        "HADSF/C1.5.4": 5,
+        "HADSF/C1.5.2": 1,
+        "HADSF/C1.5.3": 1,
+        "HADSF/C1.2.2": 4,
+        "HADSF/C1.6.2": 5,
+        "HADSF/C1.7": 1
+      },
+      "property_exposure": {
+        "kcat": {
+          "status": "exact_sequence_only",
+          "train_or_validation_overlaps": [
+            "O32125",
+            "P0A8Y1",
+            "P0AE22",
+            "P32662",
+            "P63228",
+            "P77366",
+            "P96741",
+            "Q88M11",
+            "Q8A947",
+            "Q9HLQ2"
+          ],
+          "manifest_sha256": "92852703879603f3cb67cdcd27e120a777be707b38817eee1b76ea573ab30946"
+        },
+        "tm": {
+          "status": "exact_sequence_only",
+          "train_or_validation_overlaps": [
+            "E3PDZ7",
+            "O07565",
+            "O32125",
+            "P0A8Y3",
+            "P0A8Y5",
+            "P0AE22",
+            "P0AF24",
+            "P21829",
+            "P27848",
+            "P32662",
+            "P42962",
+            "P63228",
+            "P75792",
+            "P75809",
+            "P76329",
+            "P77247",
+            "Q5SLK1",
+            "Q5SMH9"
+          ],
+          "manifest_sha256": "e1380217d95c550413e0f56530cbe165593b00f8af6524b0cdaccdc7dfe9974f"
+        },
+        "solubility": {
+          "status": "exact_sequence_only",
+          "train_or_validation_overlaps": [],
+          "manifest_sha256": "bd25795ed2ffe7bc787904a429222a4eda062280a3857c2de4c7b6a13e604008"
+        }
+      },
+      "database_retrieval": {
+        "status": "no_retrieval_snapshot"
+      }
+    }
+  },
+  "exact_sequence_overlap_count": 0,
+  "exact_reaction_overlap": [],
+  "mmseqs": {
+    "version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+    "arguments": [
+      "--min-seq-id",
+      "0.4",
+      "-c",
+      "0.8",
+      "--cov-mode",
+      "0",
+      "--seq-id-mode",
+      "0",
+      "--alignment-mode",
+      "3",
+      "--cluster-mode",
+      "1",
+      "--single-step-clustering",
+      "1"
+    ],
+    "cluster_count": 239,
+    "cross_panel_clusters": [],
+    "clusters_touching_multiple_named_families": [],
+    "membership": {
+      "d902885cf54e95ea9463885940b8dc3757fe4766499aeced40865466f1d891d7": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q4K8M3"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q5QZ59"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q88M11"
+        ]
+      ],
+      "d9c1cdf17e5594995ff6e1fbb2c689c3d3d74272882083f167984971771ba16d": [
+        [
+          "esterase2018",
+          "FIV",
+          "EH25(33)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH79(14)"
+        ]
+      ],
+      "dc2e92e1c77bfb3930e2a1ae9ba15de42a732da7e9af71b8d6e3b2e3ffbe73f7": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "A6TGK6"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "P27848"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q83SV5"
+        ]
+      ],
+      "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c": [
+        [
+          "gao2014",
+          "GH3",
+          "F4H4T8"
+        ]
+      ],
+      "dd27bd258b9f19aa1a0826378135267bd77c87cb79276502d4f3b9ade95df525": [
+        [
+          "esterase2018",
+          "FI",
+          "EH72(18)"
+        ]
+      ],
+      "dd2d25109ddf887b14270154221c669a0fc4233dd29221ba892149988d7b43ab": [
+        [
+          "huang2015",
+          "HADSF/C1.2.2",
+          "Q97JQ5"
+        ]
+      ],
+      "df27d4ff73e06c427adbb927f15c0d3b5732029ff84a1a49b01b2b2b248706f3": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q03DM7"
+        ]
+      ],
+      "dff9cc6e9952295e6fb748866d72065667a670d8842f36e695b5bad995da3c82": [
+        [
+          "esterase2018",
+          "FI",
+          "EH131(2)"
+        ]
+      ],
+      "e0a767bcb81ac921d0c097dbc3ec909355cda8e25fdad95fffcc048a7eed3746": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q47RC3"
+        ]
+      ],
+      "e1e11acd7436cae5df374c705c4f8829e2a98d0de16076eca179126468b4ed44": [
+        [
+          "huang2015",
+          "HADSF/C1.5",
+          "Q6M720"
+        ]
+      ],
+      "e262bf8b3950c15cf62c3c508b859dd1603a0a17aa89af592899045e7b51be11": [
+        [
+          "esterase2018",
+          "FI",
+          "EH46(23)"
+        ]
+      ],
+      "e2caaed85b2b44253c07f1135a0a86a05372535412261e3752a937cfc5ccad7b": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "O58216"
+        ]
+      ],
+      "e2fccc6b705467e6ef5a3eddd1e01d3a17faf22ccc56a22516cabc9aafbd7817": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q8NLP8"
+        ]
+      ],
+      "e67dba3f3797f0a8ea14885c06346a6db90925b1caedda339454be227e17937f": [
+        [
+          "esterase2018",
+          "FV",
+          "EH74(17)"
+        ]
+      ],
+      "e74d37b8500a3c976f1459eaf46c8ad6513a90d39f0cedc5b149418cab33a1a6": [
+        [
+          "esterase2018",
+          "FIV",
+          "EH1(72)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH10(58)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH11(53)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH12(51)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH13(49)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH14(48)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH16(42)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH2(71)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH21(36)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH22(35)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH29(31)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH35(29)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH4(67)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH5(67)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH54(21)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH6(66)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH8(63)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH86(13)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH9(61)"
+        ]
+      ],
+      "e961e899c59a2a9dd76e1dfe0764f96ac01ed664fbd90b89ce415a15c16dcacd": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "P77247"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q8Z6H5"
+        ]
+      ],
+      "f04ef785007adf480ce5f4bd61c1725cf7b8f65345422ca1023360e8dbabb006": [
+        [
+          "esterase2018",
+          "FV",
+          "EH104(10)"
+        ],
+        [
+          "esterase2018",
+          "FV",
+          "EH56(21)"
+        ]
+      ],
+      "f08763c229dad849b4c02d62fe2372a40b7acc587cdbfdc6d3676c3079a33394": [
+        [
+          "esterase2018",
+          "FV",
+          "EH76(16)"
+        ]
+      ],
+      "f0e219f798f0518628a2e531b35ed9ad24543497cf3ab964f7da7545aaa34935": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q9HLQ2"
+        ]
+      ],
+      "f172347ff862a69b28fc24bf7e9d2430baf7c16285d429c419ec7ecba1f09a2d": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q97TM8"
+        ]
+      ],
+      "f26cca6f288e49c52da354beadd8309546baefe42700e0dc2dbed6a95fc7847e": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q82G78"
+        ]
+      ],
+      "f7cc4e8d508fa951c9628660d0f3d51c5a139a6dc64176ceb778a4171a8da663": [
+        [
+          "esterase2018",
+          "FIV",
+          "EH15(42)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH42(27)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH43(27)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH48(23)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH52(21)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH67(18)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH87(13)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH99(11)"
+        ]
+      ],
+      "f7efc9838b11b93b2c1e91d2e049efa5552b1afc6bcb14b789b76d7ee7a4520f": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q89YN2"
+        ]
+      ],
+      "fc1c8b3edc9f217f1db2df8ca301e6a53885cea91e887407ff138f554cd7701b": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q6N3Q4"
+        ]
+      ],
+      "fe9c7a72c991f276344c61f8f9d9a191f69e94836031ec6ce6e0433e3ac02e64": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q5ZT71"
+        ]
+      ],
+      "fec8d1c70ed4add8eaa3b39bd10a7ae7fcea4d14494dc104441e27a84ee85756": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q9K9F5"
+        ]
+      ],
+      "89a7eb3eaffa96bc8588c2906be08e4c719a5736a8f83b9bef7e87a1b88a55b4": [
+        [
+          "huang2015",
+          "HADSF/C1.5.2",
+          "Q97H15"
+        ]
+      ],
+      "89bba3125e8b10827782f48572c7f23460519fe1b7252d9078c815ae36d3893c": [
+        [
+          "huang2015",
+          "HADSF/C1.2.2",
+          "Q49VS1"
+        ]
+      ],
+      "8a9cd1b54688ed3c351b549881c023d87b7384ee4b33ae5ebac98cafc169a19c": [
+        [
+          "esterase2018",
+          "FII",
+          "EH102(10)"
+        ]
+      ],
+      "8ade49cb9ad630871d75013dde3105eecdd0dfa74ab59cd713433aa5cb49d241": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q58832"
+        ]
+      ],
+      "8beaaa630caacf7ab29e8d39e880ddf4b5062e9f31db885c611a8ec810443488": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q88LY7"
+        ]
+      ],
+      "8d2863210732b592139b896d1781097a1aca3f6d30cc5109a978b4ffd802ceef": [
+        [
+          "esterase2018",
+          "FII",
+          "EH51(22)"
+        ]
+      ],
+      "8f27f034f786f94a5cd90a17656494c67e908470955f3822607bc6363f1fa1d9": [
+        [
+          "esterase2018",
+          "FV",
+          "EH128(4)"
+        ]
+      ],
+      "8f2c0aa743ddce1c2b5a754825a1b76dec54ade9386792ad383709757e95f56c": [
+        [
+          "esterase2018",
+          "FII",
+          "EH136(2)"
+        ]
+      ],
+      "8f4be3811bcd14f7a39c0c4704b424d8761a0741c6bcfbdb864652f7ba7a2d4f": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q97T51"
+        ]
+      ],
+      "8f95bb5f483be87bf8349722a9a5d276278a9c26b550e2c68a08d53e3427c7a7": [
+        [
+          "esterase2018",
+          "CE (carbohydrate esterase like)",
+          "EH137(2)"
+        ]
+      ],
+      "900fdcfd90b340dd0f207e0f39985ae51a15918a6aa3ba22f620ad31d892cecc": [
+        [
+          "esterase2018",
+          "FIV",
+          "EH39(28)"
+        ]
+      ],
+      "91c6857a5ae65c09d9db7947f17f0f2f882ff278caec0956cf919b13a6da8790": [
+        [
+          "huang2015",
+          "HADSF/C1.5.5",
+          "Q31KP3"
+        ]
+      ],
+      "9248835a0d24c8717daedc774abfcbceaf0e617bc82386c62a508dadb84c3336": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q9RR83"
+        ]
+      ],
+      "92ec95796519cac830579afee2d6ffff2d41c44c153cdd8f53780cd0809a487e": [
+        [
+          "huang2015",
+          "HADSF/C1.5.1",
+          "P0A8Y3"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.1",
+          "Q8XG41"
+        ]
+      ],
+      "956f46dd15f7e9fd95ef4873a0e2f8bf07994e200187a8347bafe428cc761b85": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q48C05"
+        ]
+      ],
+      "96b9971004075518fe99cdf3a05fe6ab69c71c8e8444cf9346c6fd628fe17c78": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q5M5S4"
+        ]
+      ],
+      "9804644e5b3812fe2e3a8a23ec2a040f573557430862d067960e0178f5045021": [
+        [
+          "huang2015",
+          "HADSF/C1.5.5",
+          "D2QPE6"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.5",
+          "Q8ABA7"
+        ]
+      ],
+      "98876687639e8cbd222710657c9f7380ba2b7b34f75f9be7fa37387d59aa941a": [
+        [
+          "esterase2018",
+          "FI",
+          "EH41(27)"
+        ]
+      ],
+      "99fd44597b31ba2fbc9578524d65394bffa6ace1f78ecaa8084a875a693b99b7": [
+        [
+          "huang2015",
+          "HADSF/C1.6",
+          "Q4K719"
+        ]
+      ],
+      "9bb6e4edd2f3061a6ce77462c51a0026bf2fb48cc85f36d26caacf193ef2f770": [
+        [
+          "esterase2018",
+          "FIV",
+          "EH23(34)"
+        ]
+      ],
+      "9d21f14f4ed5f62bd2601bd0bfb0ae857471edf69416510710199f3191f46b96": [
+        [
+          "esterase2018",
+          "FI",
+          "EH71(18)"
+        ]
+      ],
+      "9d91f6fea203e217ccacd6e2c4957bda48b4be4c7294d39b7a32e92c03187aa5": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "P64636"
+        ]
+      ],
+      "9f8c70fae9ab6acaa85fc9a14514f12a06f40f930e70c54c2124aa3fb16c6d1e": [
+        [
+          "esterase2018",
+          "FV",
+          "EH83(14)"
+        ]
+      ],
+      "9f8c8e1a97fb309adab51b0a05daec416acaf97feeeeb4cf7481845eeaa60c2a": [
+        [
+          "esterase2018",
+          "FII",
+          "EH73(17)"
+        ]
+      ],
+      "a1ab549d414cdc40fd643bdfd00919128b11ad1fc13592bb761621710b3658a3": [
+        [
+          "esterase2018",
+          "FVII",
+          "EH20(37)"
+        ]
+      ],
+      "a20746bac0288cf7e3c7c27ec3b6729099f2c44292cfd8f5ee6ad62582ee8bad": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q6F1U7"
+        ]
+      ],
+      "a2370c7a1081e28cfffe687ae9b372b93ffc18d13407daf50438c66bd8be48fe": [
+        [
+          "huang2015",
+          "HADSF/C1.3",
+          "O08430"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.3",
+          "P0AE22"
+        ]
+      ],
+      "a31601f2f3f75b3db4232204b4d5dbcd982d754f03e1d08649a336c02bac7f50": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q5LIT6"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q8A2F3"
+        ]
+      ],
+      "a3b51a586c5ba13ff9a8c745fd12ef3146586e9ec2e12bac6e040645f4b7067d": [
+        [
+          "esterase2018",
+          "FI",
+          "EH77(16)"
+        ]
+      ],
+      "a47f19eb9f09f761dbef5ad76d29f61a19de98e43ee26d386f7d2c243ee76d64": [
+        [
+          "esterase2018",
+          "FI",
+          "EH145(1)"
+        ]
+      ],
+      "a589bbddf33a52804f669218e9dd40142fc3d565812f4ea42930f7249146ee11": [
+        [
+          "esterase2018",
+          "FIV",
+          "EH91(13)"
+        ]
+      ],
+      "a6014566f500575000e02ddf5cf5b26a2b3378b91e62280adf8a0dcf951cb36b": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "P32662"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "P44755"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q88QS2"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q8Z202"
+        ]
+      ],
+      "a7f5fa0d3a0a361b32969e5a826f64cdc033fec2f2706ef4978a2e17f17c84a6": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q8A037"
+        ]
+      ],
+      "a85b7832e0d5bd641f07ec0af2401b92080a745bfc7753b7476503aca95e13bc": [
+        [
+          "esterase2018",
+          "FI",
+          "EH110(8)"
+        ]
+      ],
+      "a8ee0c7070633dbd79f9888c51e866ed8212421ba0a015f52f0c0d0a7b332452": [
+        [
+          "huang2015",
+          "HADSF/C1.6.2",
+          "Q48EB9"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.2",
+          "Q5ZX93"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.2",
+          "Q8Z3G5"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.2",
+          "Q9KP52"
+        ]
+      ],
+      "a9138d456bc81887e344db4227064412e4a1699b45d8e88533137d5b4e8ea828": [
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "P0AF24"
+        ]
+      ],
+      "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d": [
+        [
+          "gao2014",
+          "GH1",
+          "F4H7E6"
+        ]
+      ],
+      "aa16f02536abb987cb1b96cb5987f442a12c42d18f75f964ab265b5b03812ba2": [
+        [
+          "esterase2018",
+          "CE (carbohydrate esterase like)",
+          "EH126(4)"
+        ]
+      ],
+      "ab03fa897d70bbee68be79df94ce0d49bd4a6f4d4ebfdde63eb6a59e9ba570c4": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q819K1"
+        ]
+      ],
+      "ac3f48a175f5d148f91aa35c6c1d2d5b17a02e51f36a1375744fa4e20081882e": [
+        [
+          "esterase2018",
+          "FI",
+          "EH132(2)"
+        ]
+      ],
+      "ac7d1879dd390b21e71b48ce6448eda2654f74afbf0c9b1373ee9ed3118170f2": [
+        [
+          "esterase2018",
+          "FI",
+          "EH118(6)"
+        ]
+      ],
+      "adb3dbc5949c07cd236936cbf22870f45c39c8af602606050eaaf3c8d21fcd3e": [
+        [
+          "esterase2018",
+          "FI",
+          "EH75(16)"
+        ]
+      ],
+      "af064c8ce5f3ec2cd62ae2c5d41628e8b23830dd3bd8bb89c0dd719b65f1d180": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q99RV3"
+        ]
+      ],
+      "b0556ac133f50f5c9aa656f4796b41b34da495745d564f7bc0a70cdcbf48b7b7": [
+        [
+          "esterase2018",
+          "FII",
+          "EH116(7)"
+        ]
+      ],
+      "b06790324ce72162ef5a235b76a7133de013da6799b8b149bb9e50e6d9724709": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q9K668"
+        ]
+      ],
+      "b0bb20e811c72cd783d5605faa8868818d6df04e7afe9006738cb7b7cabcff79": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q88LM3"
+        ]
+      ],
+      "b117fda686a6e1896260ed56e4e72df5be50ab213e68a3c61410ebbfc3a7d53c": [
+        [
+          "esterase2018",
+          "FV",
+          "EH28(31)"
+        ]
+      ],
+      "b3842e1710091a3284920395bb038a6e4f9452aa3e5868ae0f9c3c0c055d4fc2": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q88KX7"
+        ]
+      ],
+      "b41d749c32500d088dbae5e3c014cb088528c0b20b348adfe868c3c2c2f81022": [
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q4K474"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q7W0A9"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q87UL0"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q88CN3"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q9JZF6"
+        ]
+      ],
+      "b4eae4d014ffbe7ac4ce7b874554553a6587778635f37a0e6cc342972662f6ab": [
+        [
+          "huang2015",
+          "HADSF/C1.5",
+          "Q9K8N3"
+        ]
+      ],
+      "b6bc140c49760386f910bd373fb0c36377c76fabce106a3385f42a55017ddd4c": [
+        [
+          "huang2015",
+          "HADSF/C1.5.5",
+          "P46452"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.5",
+          "P63228"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.5",
+          "Q8EDB1"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.5",
+          "Q8Z989"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.5",
+          "Q9KTJ4"
+        ]
+      ],
+      "b6e5b45e7f1413d14c4a9985a1839cc7c1ae5ef2f571c394a5b6f49f607366d8": [
+        [
+          "esterase2018",
+          "FI",
+          "EH26(32)"
+        ]
+      ],
+      "b9d99275bcdbf6c1452ed7b1c893be3a942b5cc36a09264d7d8fbeb07ecb976d": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "O86207"
+        ]
+      ],
+      "badc173732baa6cd5f16f6a657aa3cbe4a568f61cafd09b1faa5a3edfb188f33": [
+        [
+          "esterase2018",
+          "FV",
+          "EH65(20)"
+        ],
+        [
+          "esterase2018",
+          "FV",
+          "EH81(14)"
+        ]
+      ],
+      "baeadc09d5eff1f89868ada9f80818a3878d45c0411b95ffb81167806574a800": [
+        [
+          "esterase2018",
+          "FIV",
+          "EH119(6)"
+        ]
+      ],
+      "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77": [
+        [
+          "gao2014",
+          "GH3",
+          "F4H1R5"
+        ]
+      ],
+      "bda660c1af95d1778c788f910d9243d6d5311e02956d95444bd9ab8a8f9e2a6b": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "A5LVA8"
+        ]
+      ],
+      "bde7f3be73be029c3354fbe584a8996407dfe4ee7fb4c3c009aa2a5386a6d4e3": [
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "Q11S56"
+        ]
+      ],
+      "be56536f9dfeb68ae8b04ab1896b5216a58fe34ff86d9c9dfc040a1278639390": [
+        [
+          "huang2015",
+          "HADSF/C1.5.1",
+          "Q8A4Q5"
+        ]
+      ],
+      "c04c534d1f6086c92613db6138a33bc14218f40706921c862c33090c36cbee30": [
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "Q8A9J5"
+        ]
+      ],
+      "c435009d3c3111cb5b7247c6e23bd6438730f680a10d5f815f9fccedb99a76f0": [
+        [
+          "esterase2018",
+          "FV",
+          "EH96(11)"
+        ]
+      ],
+      "c565b4d0700c8d072e904ab92e55af1e294b280375c777d81b2b703033a3a4f8": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q4JB35"
+        ]
+      ],
+      "c591825aa400bcb7c429454c8cadc0b7220bf70e2852489156245e8f4a0f42d5": [
+        [
+          "huang2015",
+          "HADSF/C1.2.2",
+          "Q97DU2"
+        ]
+      ],
+      "c7269ae007216b27ed6ddf9199c270d2f9439a9de3a08ae5f587701af403456e": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "A0LWR5"
+        ]
+      ],
+      "c80a8326488efafc1e5cf8d4e4262c5a090f889529484d1848f9bd13e57db0dd": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q8A759"
+        ]
+      ],
+      "c8d95918fc3ed91d7394312b65706f0054a05e3f3f63d89efe719fa2502e29f7": [
+        [
+          "huang2015",
+          "HADSF/C1.6.2",
+          "Q82HY3"
+        ]
+      ],
+      "c91bbe4d725246d16e020ab58964de198356431b59c61f0f2a3a09adca71c3e1": [
+        [
+          "esterase2018",
+          "FVII",
+          "EH139(2)"
+        ]
+      ],
+      "ca984fc8dde0561f249500915040507379128a2917ad6f69959795a62f64bd3f": [
+        [
+          "esterase2018",
+          "FVII",
+          "EH112(8)"
+        ],
+        [
+          "esterase2018",
+          "FVII",
+          "EH64(20)"
+        ],
+        [
+          "esterase2018",
+          "FVII",
+          "EH84(13)"
+        ]
+      ],
+      "ce1a802a6f55fb53461719d75b1bb20b18389146d7429424480f25937b1dc9d1": [
+        [
+          "huang2015",
+          "HADSF/C1.5",
+          "Q9RUP0"
+        ]
+      ],
+      "cfc9c093fcf740b1b1bbb74cfa02174965d2787faff221e5bef2ab3557e42206": [
+        [
+          "esterase2018",
+          "FV",
+          "EH120(5)"
+        ]
+      ],
+      "d15224e8971b99ba1769ccec63e6f78489357b2a3ef3cd65284f9ed4ee26a6b4": [
+        [
+          "esterase2018",
+          "FV",
+          "EH57(21)"
+        ]
+      ],
+      "d568054e24f9ee8b98ad0d23585e7a8849044db65676caea3f57055ebf691424": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "P96741"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q65E64"
+        ]
+      ],
+      "d5808e0e5cbeef6dd42d90f667cfee7b30b2b6c26f93983dca8efc0ed3de77e8": [
+        [
+          "huang2015",
+          "HADSF/C1.5.3",
+          "Q753U1"
+        ]
+      ],
+      "d5b543ff2409dbb9e21aa4282f5c0bfe2a24fb1833e32eea0ea1f711cbd3bf32": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q5QUA4"
+        ]
+      ],
+      "4317836418c345dddff9a2949bfc74c315b8b5a837071a3456c2d9ec6a071bf0": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "P21829"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q9KMS7"
+        ]
+      ],
+      "44ecd4ee8262994d50b8c2baea474821642da81cd8a38fc4b9186cc76a45ebe5": [
+        [
+          "huang2015",
+          "HADSF/C2.B.2",
+          "P76329"
+        ]
+      ],
+      "457fb6e2126e516e656f0ef39dafc6937537daf052fdafe8db577d82b634207e": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "P75792"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "P75809"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q8XGA8"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q8Z854"
+        ]
+      ],
+      "46fe7087518a388b93c92717c5e5be406b8cf2be58f5b786695910275c4cf1cf": [
+        [
+          "huang2015",
+          "HADSF/C1.5.1",
+          "Q9RW42"
+        ]
+      ],
+      "480b3eef31d1cb6259fecc59238088be42460a3b2e129b53fe45e66f1e650e77": [
+        [
+          "huang2015",
+          "HADSF/C1.6",
+          "O31667"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6",
+          "Q819E7"
+        ]
+      ],
+      "489e0965a79755bf9f324c0a1b2dde7794e837c397d504ce36f2d9907673c605": [
+        [
+          "huang2015",
+          "HADSF/C1.5.1",
+          "Q9RTQ1"
+        ]
+      ],
+      "4ac2986b7687b28d430bf1bf6ef31f412aab11a3751f2d403c7d6840bd5c8cf7": [
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "P94526"
+        ]
+      ],
+      "4b119d3a25187cc1e203474a8673ffff49f8686b707145173ea50b31ad4b2c2d": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "A6B4T0"
+        ]
+      ],
+      "4b94db0afa13e9ee18cbebb5114917410217bbd8d980bb0da8f27f57b68652ff": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q97G73"
+        ]
+      ],
+      "4d8b92869571472f534266cee4fbc6b4e562164749f68e9312bb57337134a60b": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "P31467"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q8Z2P3"
+        ]
+      ],
+      "4da3b5fa564c38be90e21a3ab8391e1695723e4a2471ea324c1526199e912565": [
+        [
+          "huang2015",
+          "HADSF/C1.5.5",
+          "Q6N2R1"
+        ]
+      ],
+      "4dd48a72f5586588a1ad165069e10233afd051474a99a72df6224a32145dc22f": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "P42962"
+        ]
+      ],
+      "4f410a7eaf66b6e94006e4985df885d449daf5338d4663b5e0cdf5bd31e96159": [
+        [
+          "esterase2018",
+          "FV",
+          "EH100(11)"
+        ]
+      ],
+      "4ff0d8d860194047d03db482314e2155fdbce0d94a089eb7a9bfbd180a51477e": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q9EX06"
+        ]
+      ],
+      "50250d1ebf2974eb41c3ed6ac0ee8e9abf43f819feea45c35d7886a9d8b0b749": [
+        [
+          "huang2015",
+          "HADSF/C2.B",
+          "Q8FGN5"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.B",
+          "Q8Z5U3"
+        ]
+      ],
+      "53519be3ed433a931ec1a05c844049b5371da268c78e17d1738860d6f19c69ab": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q51645"
+        ]
+      ],
+      "541e70e9b316212f6d9b82eb61f927746ba251035bbc154acc0cdbbc0862ed86": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q5SMH9"
+        ]
+      ],
+      "5861b6a4d055557869abc038849cd360385fc1b42a376a300d686f367d7a7d4a": [
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "O29873"
+        ]
+      ],
+      "590e12d08d0992e296e8a9461f229cc1b65ab5b37c7bb15505d2fd9e3c01bace": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q5SLK1"
+        ]
+      ],
+      "5a3d1c4a06e455cec174acb792eb5eb4373633b5c471b87a71a13936dd3a575a": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q8DV60"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q97NG6"
+        ]
+      ],
+      "5c802b51639cc4a3122c9a28e29ae99c571e6db7c8af26a762643c1333b00070": [
+        [
+          "huang2015",
+          "HADSF/C1.5.1",
+          "Q6N2K3"
+        ]
+      ],
+      "5d1b3035af072f8276e50d5ef559a4844a0443474daf91e39c98f966c0d11743": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q5LGR4"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q89ZR1"
+        ]
+      ],
+      "5dd08bd3694cffa7fa21af89d4a1aa332b4f978fc594cdc4f6cd613368a5d861": [
+        [
+          "huang2015",
+          "HADSF/C1.7",
+          "Q047K1"
+        ]
+      ],
+      "5fba1e5fc216fe4e55c88b686ac0523156c50c3bd0fffb2f6a1b7afdf0296184": [
+        [
+          "esterase2018",
+          "FI",
+          "EH113(8)"
+        ]
+      ],
+      "60ef39cd641357bb832d545eec8295b8b451badde5515429a2a7bc181700aa20": [
+        [
+          "esterase2018",
+          "FIV",
+          "EH18(38)"
+        ],
+        [
+          "esterase2018",
+          "FIV",
+          "EH3(69)"
+        ]
+      ],
+      "612e2d16207d8bdf985daad7125e76a480bd65ca567b5acade1dcee58497d0c2": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q81IN0"
+        ]
+      ],
+      "61a894413ba6e75f669a42539feeeb132860f93cf73c7d2e43d5ba826d77e52a": [
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q5NH99"
+        ]
+      ],
+      "62c8db4af02d953aa11cc02f755782c75cedb0dec5be56087cec8a0f0ed08cf9": [
+        [
+          "esterase2018",
+          "FV",
+          "EH32(29)"
+        ]
+      ],
+      "63179f2e4cf9c58017935fc649271830c2665e4c901088bf9b963bbe75fd86ff": [
+        [
+          "esterase2018",
+          "FV",
+          "EH92(12)"
+        ]
+      ],
+      "649658eef23e8604605adc5c7d60befc3a45c5b3a9d71a2e2352ac405391f81f": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q03SE9"
+        ]
+      ],
+      "64a508ce4af8e4a1cb4dbbb4604f0924f59f9134d9f9802ad4e3b84bd57d0f59": [
+        [
+          "esterase2018",
+          "FV",
+          "EH82(14)"
+        ]
+      ],
+      "6551e617abf884aa3e3f279a65997b5cb77d515b4c45c1170176d159f3dfc929": [
+        [
+          "huang2015",
+          "HADSF/C2.B",
+          "Q186K0"
+        ]
+      ],
+      "657b745737105833beedc04a94146736d8af6a919637f79cfdc619847d9ba2d9": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q03DW8"
+        ]
+      ],
+      "68084be064278f5aca326c8d0492cc9e486f5fb1ad19c7f13a0ca1daa477d839": [
+        [
+          "esterase2018",
+          "FI",
+          "EH90(13)"
+        ]
+      ],
+      "6842ec0b48231e0c5648017690388531fdf438780efa3da36e9d051af7202565": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q9JYB3"
+        ]
+      ],
+      "68823c1da655e1f1eeefca273dd9e05d086a5b2b3279c0bae4677d83c74ede81": [
+        [
+          "esterase2018",
+          "CE (carbohydrate esterase like)",
+          "EH44(25)"
+        ]
+      ],
+      "68a7ebc72710202164076872199edcf46322f584b3198c1f889eaba6e8adf3d3": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q926W0"
+        ]
+      ],
+      "68b017d47194f8758b4225f26ceb12e30e797ce612696f717dad0fabe7dadf0f": [
+        [
+          "esterase2018",
+          "FV",
+          "EH103(10)"
+        ]
+      ],
+      "691ee3b8b1d7eb857882c2905c4bfa4a793192f8c58f513e59048820f1828be2": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q6NCM3"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q82E90"
+        ]
+      ],
+      "6a1c6d1246256f94e1164b14535c86fb4916851a5eb325febcad832273d09dbb": [
+        [
+          "huang2015",
+          "HADSF/C1.6",
+          "Q883R9"
+        ]
+      ],
+      "6ba856f9bcada391618f113a18e31efa9246c46b39ff95829bcf4d672958dcb0": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q8PWF4"
+        ]
+      ],
+      "6bc34b4e7d8f660415f92507106baff764c9d6856ae2a3691ff9971f7b590c48": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q9CHC1"
+        ]
+      ],
+      "6e27a8da52f560bfe90ad5c7113f8cc8efd34ccbeabfb88484b7af8e62b2a577": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "A5LSE1"
+        ]
+      ],
+      "6ec1af418c1690610856330b8fa79863a0ad3f58bd61573a96a7cb6dcc13e980": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "A6L7P8"
+        ]
+      ],
+      "6f0ee076df289e86eb535979810a080389a691afcea18d01028d1a2bb616702c": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q8NMF7"
+        ]
+      ],
+      "6f8ab4135043d4f03283c7133074156382e3717dfed24a0255c1fce184872f12": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q82B76"
+        ]
+      ],
+      "70d90fde4ebb49ba0dd0ab1dcfe8147e80b43cbbf0a4a0fe8a6b12636e9fa95a": [
+        [
+          "esterase2018",
+          "C-C MCPh",
+          "EH38(28)"
+        ],
+        [
+          "esterase2018",
+          "C-C MCPh",
+          "EH50(22)"
+        ]
+      ],
+      "7160e69b53a3a4b1a3b40064e1c2b7501bd9a2765b5aacffb948a3850a9bd1f8": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "O06480"
+        ]
+      ],
+      "7218ae50f83a4cf607020aecced39f604ea8dfc12b789b2847eb4bb32a7dc3fc": [
+        [
+          "esterase2018",
+          "FV",
+          "EH127(4)"
+        ]
+      ],
+      "7653d76c7c26b431f636daed04da907a194accaaf565542a30aa799b2fb74bb7": [
+        [
+          "esterase2018",
+          "FV",
+          "EH49(23)"
+        ]
+      ],
+      "77b392ac5de4b79058b200cab33df67c533f35438f696971deb507d37a16d2cd": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q5L8P5"
+        ]
+      ],
+      "78ea8b17ae1ce977a66500c7132279813909255b42a586fda3408bb95233cfa1": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q99W54"
+        ]
+      ],
+      "79840050416a68880e21659e83d79a57cbc79dd0947b6e8cf9ad4ad3dfe12cc0": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q186U3"
+        ]
+      ],
+      "7988241a61c5ecc5930de8ea89558be15ee40be79b7d26fc29ae78462a125494": [
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q9S281"
+        ]
+      ],
+      "79dda7e12837cc950c1b37d38157c43ff6d864a6c30c756c38cf7496635471cc": [
+        [
+          "esterase2018",
+          "CE (carbohydrate esterase like)",
+          "EH134(2)"
+        ],
+        [
+          "esterase2018",
+          "CE (carbohydrate esterase like)",
+          "EH135(2)"
+        ]
+      ],
+      "7a30ed828dd3cdeceee59025656f8614c8e1f5ac11e5ef75b0e7137c5a2bfcec": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q929G5"
+        ]
+      ],
+      "7a3ab6725798904d4c3f156959113acf36dda1e25a28e35e27f77b690248eac3": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q9X0Y1"
+        ]
+      ],
+      "7b9a60a73d43c125a19c7355960c025fcd825baeb6e02d173294b60e72210ad3": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q03RL7"
+        ]
+      ],
+      "7c5d7144a04278e0a1ab02086fd04276c8e5d69ba704303b6da8b58d15518f06": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q1GA24"
+        ]
+      ],
+      "7d69844cf49fa5a425a91423d54eed053fa72b8524120b4a19b5c242e46831c1": [
+        [
+          "huang2015",
+          "HADSF/C1.5.4",
+          "A1TZ36"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.4",
+          "Q60AP9"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.4",
+          "Q7V8Y7"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.4",
+          "Q828K9"
+        ]
+      ],
+      "7d8da2491c0e8958bafd765437fdfd2a2a2d1b8aabdd8f23458bf6afcbb5d1bb": [
+        [
+          "esterase2018",
+          "FV",
+          "EH58(21)"
+        ]
+      ],
+      "7d9b6ff6b8fa0415f5fb3ef6d02d888e637ac93408fb4c1340f1b5987e01e5e5": [
+        [
+          "huang2015",
+          "HADSF/C1.2.2",
+          "P68522"
+        ]
+      ],
+      "8175802bed9b3807e6cbf2ee3df56aecc580fcce22294a3a7aaa59b362ad8057": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q9KAY1"
+        ]
+      ],
+      "839c2aa7d64c9c51f535b13b4411e92e3249c137cc7e1c1d2a7bde8e10b09f02": [
+        [
+          "huang2015",
+          "HADSF/C2.B.1",
+          "O07565"
+        ]
+      ],
+      "8465c764bce9ced718c667aa6d3059f3f49e8a7b08b4e76f5237a367ecbb30bc": [
+        [
+          "esterase2018",
+          "FI",
+          "EH101(11)"
+        ]
+      ],
+      "860eef1455043f90ab14e0e3250916d69a3e52499fdc27d906e630f55620a0e5": [
+        [
+          "esterase2018",
+          "FI",
+          "EH142(1)"
+        ]
+      ],
+      "861c725b14ef43849f43409dcb17e8317fb3fcfd08b4c7a0a376c127e08c2c4c": [
+        [
+          "huang2015",
+          "HADSF/C1.5.5",
+          "Q88RS0"
+        ]
+      ],
+      "86b0a1171b23004c7bd7e80c41ae441e3a9349f4a3c0d25884269c2c78b22d89": [
+        [
+          "esterase2018",
+          "FV",
+          "EH109(9)"
+        ],
+        [
+          "esterase2018",
+          "FV",
+          "EH123(4)"
+        ]
+      ],
+      "872d0c07b65b71a8f5640d26a1ab9ac980c5f6df05b0014c51eaefa376baceb7": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q88AV7"
+        ]
+      ],
+      "00fd1ed125d92208137eee5116a3529f82e612bfacf82e1a86aa82f4226c9870": [
+        [
+          "esterase2018",
+          "FV",
+          "EH31(29)"
+        ]
+      ],
+      "010e2307e613c1ff5578dca3a874bc4ec1988de87b3cdce1ff488d5c20eb222e": [
+        [
+          "huang2015",
+          "HADSF/C2.B",
+          "A0LR15"
+        ]
+      ],
+      "024ccad7f964e726cc0d37f14afc6f7137a998550600bdf8b712139eb54f4b8c": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q47PS3"
+        ]
+      ],
+      "02a7576e3b617862dbbaec271940e9b28432162b13d45cd368947b8ce439eb05": [
+        [
+          "huang2015",
+          "HADSF/C1.6",
+          "O28835"
+        ]
+      ],
+      "03949e5b390ac44706b4f77ec1e24967512377021f4da5823ca273af77da84a9": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q8A5G8"
+        ]
+      ],
+      "03f7805413b3b5e6d0a0d96b4090db59482bd09dd81f5ac2b59e5a1678aae70b": [
+        [
+          "esterase2018",
+          "FV",
+          "EH68(18)"
+        ]
+      ],
+      "058a8e364d36c5d55b62c1b2257b9fc5002513bd374902d6cc9a32c68ab2741b": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "O29334"
+        ]
+      ],
+      "06e8b5bf246efa2cbff87d628f642cd0aacc03e387c142f50ccc1247ca2743ea": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "O57991"
+        ]
+      ],
+      "09433283f5891d02d4282b0be5b9163d0a35a2ce446127d66875be7975ebe155": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "C0Q032"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "E3PDZ7"
+        ]
+      ],
+      "0cdc6ba91722308a0142d533bbbceb373745e54a48fa2bb73a630bd1d39b8b3f": [
+        [
+          "esterase2018",
+          "FV",
+          "EH66(19)"
+        ]
+      ],
+      "0e2ad893fb96f0a5b6c03bd20429fe375e3de4474813a8293724fdebe0c62ec8": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q9WZB9"
+        ]
+      ],
+      "0ee8c786955e26c9df8dbbd6ee83182d82d41f8c6b4d89fe7efd97aed0eea910": [
+        [
+          "esterase2018",
+          "FI",
+          "EH108(9)"
+        ]
+      ],
+      "10a5ccc626aca56a90de04de624412718447df09d15710922d160bcb24a7ba11": [
+        [
+          "esterase2018",
+          "FII",
+          "EH140(1)"
+        ]
+      ],
+      "113e81cece2908131639472e3afc451315735cb57c7d0ae5a86a4b35be4208e0": [
+        [
+          "esterase2018",
+          "FV",
+          "EH94(12)"
+        ]
+      ],
+      "121cacae000c2191ee70f6300fcbceefa6dd8d704f2f8c411c4e71b2f289cbc9": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "P95967"
+        ]
+      ],
+      "12c47bac2a360a98df9773b2c5c85558a7f4b20ae371f0cfa210ea9f9954a991": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q03QA8"
+        ]
+      ],
+      "170c2f604ed15ff4fdfa7b1fb49389a8d6da0b0d581827278bdaa1e664ac9e32": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q97RK1"
+        ]
+      ],
+      "173f496f208c3509baf52aa7b9208da1ca3e7e3c3e606a525f7167a4873528bb": [
+        [
+          "esterase2018",
+          "CE (carbohydrate esterase like)",
+          "EH70(18)"
+        ]
+      ],
+      "176f5cabec92572d049306a258b396c1fc04e895b41a375dd381a7c8f2da9ac5": [
+        [
+          "esterase2018",
+          "FII",
+          "EH88(13)"
+        ]
+      ],
+      "17e0dcd5256805f53b7b3bbb95cb19aae0b43ee279815e2b8438e16207d5c10e": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q03DT0"
+        ]
+      ],
+      "1830615ce11488d9967cc1fa6e98317583810725eb024fec1d0212c544646239": [
+        [
+          "esterase2018",
+          "FV",
+          "EH107(9)"
+        ]
+      ],
+      "185fbff92e9c1e601742079e7cb9b2a1fb55aad9b83d337c3be6cc63fc962c44": [
+        [
+          "huang2015",
+          "HADSF/C1.5.4",
+          "Q5AM80"
+        ]
+      ],
+      "187a3e39d36eeb75761712bec4e706e9bb8afdbd3a603b10977cfa789876ebe5": [
+        [
+          "huang2015",
+          "HADSF/C1.5.1",
+          "Q8NU30"
+        ]
+      ],
+      "1a6b86fb671ce3a057286b02c8e0fc1107ab855ba84f8b7d638624fb323fff90": [
+        [
+          "esterase2018",
+          "C-C MCPh",
+          "EH62(20)"
+        ]
+      ],
+      "1b120f6823e42b7d0ba508056b7ddde2ceda1b1ac577943d4c0c0f4c7085ba16": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q6N8C4"
+        ]
+      ],
+      "1d2756bc8cc31c5f2f21df43457bc4cde227a5b8ad7d14487ea6edcbf738da1d": [
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q8Z598"
+        ]
+      ],
+      "1d40136e6bcaaa6070928559ef6ce126bd74234f7e0cefbbbbfba137db573154": [
+        [
+          "esterase2018",
+          "FI",
+          "EH97(11)"
+        ]
+      ],
+      "1e825e698a09ebf7d0f51dd3d80bda22787e26258debb83e71522029f826e975": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "P0A8Y5"
+        ]
+      ],
+      "1efb5c1bed52b16a0fade892abf0a668cd497edd5565a9ca15fbc45febf38625": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q03SW9"
+        ]
+      ],
+      "204a36e88820b89cd687ecd9c2b579924c18ffabf1c2fb8440c46a8b67ba2243": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "P0A8Y1"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q9KLY3"
+        ]
+      ],
+      "206dfeec6f6992ee96837017bb54d9a35572bb62c5b162755e58c9a251eff116": [
+        [
+          "huang2015",
+          "HADSF/C1.5.1",
+          "Q6N3Z3"
+        ]
+      ],
+      "212aa9fc00b20d9485fdaefa1440fd684e4b84e87c7ab77544df46ab6492713d": [
+        [
+          "esterase2018",
+          "FII",
+          "EH98(11)"
+        ]
+      ],
+      "223b94a3d412819bd31f3b5d3243d643ccc81a6742e2a7a3f02f11a3aabfd454": [
+        [
+          "esterase2018",
+          "FV",
+          "EH45(24)"
+        ]
+      ],
+      "2402cacc61a423ab2bafc6cb950a614e3043eaac8b8d64e755738af4f72f0664": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "P77366"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q82ZA8"
+        ]
+      ],
+      "240580db7a4ef8112f3a584999866735ee7b3081277e40d94ac912e47d606d14": [
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q8XFZ5"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q9KPM2"
+        ]
+      ],
+      "2438ae62458c81a2a9e0bf7848bedd8e96d7a688c368198ab10c79750fe84a29": [
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "Q48I72"
+        ]
+      ],
+      "28490c21441878df1c5581773236bfb27d30d9e12dc704fe1861b2824868c730": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "Q819D3"
+        ]
+      ],
+      "28c6cda16d85ad1971737ea3328da096a8f29e0e35bd2000274189982e9b5bfa": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q9RTX8"
+        ]
+      ],
+      "298283d976db1c9e833e1caa911761ae9a3613c045dbc523d1063390ec08449b": [
+        [
+          "huang2015",
+          "HADSF/C1.5",
+          "Q3J021"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5",
+          "Q8A5Q8"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5",
+          "Q8P4B4"
+        ]
+      ],
+      "2998a3f01c25499f5a9ab2fafdbf504f2b95b8e7fe71ffef41551363f261c678": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "O29805"
+        ]
+      ],
+      "2a7ae452a638faa99d90528967389acc56f06024d9c9c842cd9b8d9a69499cd2": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q4K5L5"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q88DR2"
+        ]
+      ],
+      "2b88259bae7cae9f87f8ef79e7d17d0a774643d4361bfe20584d06c6c1b993e7": [
+        [
+          "esterase2018",
+          "FV",
+          "EH55(21)"
+        ]
+      ],
+      "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68": [
+        [
+          "gao2014",
+          "GH3",
+          "F4H6T9"
+        ]
+      ],
+      "2df24cf99a2bce0d176dc2422153d08804544eb7ab4f8107a3c731bc7a5f1bfe": [
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q6M863"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q82EL0"
+        ]
+      ],
+      "2e6a47f2fbf5318db3333a54b7ec75f17e23d51397840b49ae9b7febea177014": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "A4FIX7"
+        ]
+      ],
+      "2ea8d63bb639d8b4eded6abbe9a7fd5549e1a84f215a9075ebe73242fef49d05": [
+        [
+          "esterase2018",
+          "FVII",
+          "EH93(12)"
+        ]
+      ],
+      "2ffad573e11db73d0ef3b3e372279787eedcb19d7622d46d262c51c8386d76b7": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q88KT1"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q8Z8W5"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q9KLY5"
+        ]
+      ],
+      "304b802fca92e0005e32940bed6c34d5f8b774f534d48b3ab287b4b19ab123bf": [
+        [
+          "esterase2018",
+          "FV",
+          "EH114(8)"
+        ]
+      ],
+      "317258954b0fdb755e58b6a948ee3455c18860c9ed74ae38b6be128e861486c7": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q8A9W8"
+        ]
+      ],
+      "3238d01cf9925a3d4d32a2427189cabd46d871ee90c47bd48d9fc73e78c102ea": [
+        [
+          "esterase2018",
+          "FI",
+          "EH115(8)"
+        ]
+      ],
+      "32401880cbceb7aea5bc152ca33dd7be0c10194b0d7fc1977e3f22316422af51": [
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q9KQQ8"
+        ]
+      ],
+      "3295e91faf7a02f148e08bcd59d71c6a78c9c8a2f9a9fb84a8c5255e87fd2bcf": [
+        [
+          "esterase2018",
+          "FV",
+          "EH53(21)"
+        ]
+      ],
+      "33001272c86889b81c3e43322ec08a74191b3a85db5f4572e0f66b18ed2f8362": [
+        [
+          "huang2015",
+          "HADSF/C1.5.1",
+          "Q8A947"
+        ]
+      ],
+      "3445459ce069bbac107d8b36d396a0fcda87d3a9d522f8ca6ef65e109f8a6097": [
+        [
+          "esterase2018",
+          "C-C MCPh",
+          "EH19(37)"
+        ]
+      ],
+      "356e57180529de5395424ee44c4b468bc5bf1f4b128e830ad0d571637e87dc28": [
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "O32125"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "O59622"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "Q049B0"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "Q816A9"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "Q836C7"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "Q8DTD6"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "Q8E044"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "Q97Q24"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "Q99VE8"
+        ],
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "Q99ZW4"
+        ]
+      ],
+      "35936017f60296b657cb0dd58094394e7a281ae01f29c03387bf16f7e9ab1bdd": [
+        [
+          "esterase2018",
+          "FII",
+          "EH138(2)"
+        ]
+      ],
+      "369d8e8a26256f4e853fb5a05f0fe614b18484434d502adbf11a9964ebc47ebb": [
+        [
+          "esterase2018",
+          "FI",
+          "EH40(27)"
+        ]
+      ],
+      "36eb1fd0a271e7eccc4c5c21d028c5a29ac59d685374e28add267976ba6ea533": [
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "C7RF86"
+        ]
+      ],
+      "3707ad44103993c608f08d6bf76b09e85b2a496ad82b5bfc54f55c6c5e0adffe": [
+        [
+          "huang2015",
+          "HADSF/C2.B.4",
+          "A6VL55"
+        ]
+      ],
+      "38419c3b1ee9e381d47aae9f47e56cbb9d5b1174a4116e7a7c96e874ebacbdf7": [
+        [
+          "huang2015",
+          "HADSF/C1.5.1",
+          "Q97D99"
+        ]
+      ],
+      "3866a588e6c8269ad47a37e6e98f25e536089dbddb3d240602cc0c4889594855": [
+        [
+          "esterase2018",
+          "FVI",
+          "EH30(30)"
+        ],
+        [
+          "esterase2018",
+          "FVI",
+          "EH34(29)"
+        ],
+        [
+          "esterase2018",
+          "FVI",
+          "EH59(21)"
+        ],
+        [
+          "esterase2018",
+          "FVI",
+          "EH61(20)"
+        ],
+        [
+          "esterase2018",
+          "FVI",
+          "EH85(13)"
+        ]
+      ],
+      "38ea4a63a9b0c7f4bbb0071616cbecf08da76cdc3c5a1d2e6bcb2df57bd4390c": [
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "A7H590"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q12A06"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q21YU0"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q5M3B3"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q5QXU4"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q7M7U5"
+        ],
+        [
+          "huang2015",
+          "HADSF/C1.6.1",
+          "Q9CHW3"
+        ]
+      ],
+      "3a9ba9068c1a3eb16096ef4435982aa19cbac5bd6df8784e3fb43bf531e9b957": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q97KR2"
+        ]
+      ],
+      "3b23059df7fb10bf812e26b8add3d2cfcac9b10728efa7121ac763f3b4036e6d": [
+        [
+          "esterase2018",
+          "FV",
+          "EH111(8)"
+        ]
+      ],
+      "3f6e0295b7ecfca34279c1bbb27375db20099f2c41a97ee0d21e3fcbeb84cf3e": [
+        [
+          "esterase2018",
+          "FV",
+          "EH47(23)"
+        ]
+      ],
+      "3ff7453b126f98878e629b1d249fd40322a6050ed0ff11b84d70b604167900fa": [
+        [
+          "huang2015",
+          "HADSF/C1.5.6",
+          "Q9RWE0"
+        ]
+      ],
+      "4031c6830e0095ebe0a93593092fcb54b72b663f13fcd46e99dc9e0b9fca5199": [
+        [
+          "esterase2018",
+          "C-C MCPh",
+          "EH17(39)"
+        ],
+        [
+          "esterase2018",
+          "C-C MCPh",
+          "EH33(29)"
+        ],
+        [
+          "esterase2018",
+          "C-C MCPh",
+          "EH36(28)"
+        ],
+        [
+          "esterase2018",
+          "C-C MCPh",
+          "EH60(21)"
+        ],
+        [
+          "esterase2018",
+          "C-C MCPh",
+          "EH63(20)"
+        ]
+      ],
+      "403de77097577cdb7a1e4fdbe0185538f94d6f3f2a7ede28ead0b3a03192cf20": [
+        [
+          "huang2015",
+          "HADSF/C2.A",
+          "A7H558"
+        ]
+      ],
+      "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df": [
+        [
+          "gao2014",
+          "GH3",
+          "F4H851"
+        ]
+      ],
+      "4260e45b2ae5fea474912f002478233611a38f133f7ac7951db40a74f185becf": [
+        [
+          "esterase2018",
+          "FIV",
+          "EH37(28)"
+        ]
+      ]
+    }
+  },
+  "local_pu_exposure": {
+    "scope": "Frozen B1 feature scope, including P and U. The compared training key set may include unused rows.",
+    "inputs_sha256": {
+      "results/compatibility_stage3_review/sequence_cluster/feature_keys_by_fold.json": "b906f681900579e659bf89aee08d371c26c7268a7186ef7b482e76f7dc8c3cf8",
+      "results/compatibility_stage2/reactions.csv": "9e379cd0242b64e326249290fd065095abad6831d19fdc20fce386340feca99b"
+    },
+    "folds": {
+      "train": {
+        "exact_sequence_overlap": [
+          [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "P77366"
+            ]
+          ],
+          [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "O32125"
+            ]
+          ],
+          [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "Q9HLQ2"
+            ]
+          ]
+        ],
+        "exact_reaction_overlap": [
+          "esterase2018/butyl_acetate_hydrolysis",
+          "esterase2018/ethyl_acetate_hydrolysis",
+          "esterase2018/propyl_acetate_hydrolysis",
+          "gao2014/pnp_beta_glucoside_hydrolysis"
+        ]
+      },
+      "validation": {
+        "exact_sequence_overlap": [],
+        "exact_reaction_overlap": [
+          "esterase2018/butyl_acetate_hydrolysis",
+          "esterase2018/ethyl_acetate_hydrolysis",
+          "esterase2018/propyl_acetate_hydrolysis",
+          "gao2014/pnp_beta_glucoside_hydrolysis"
+        ]
+      }
+    }
+  },
+  "ezhit_upstream": {
+    "status": "exact_checks_on_verified_archive_members",
+    "release": "https://zenodo.org/records/20278478",
+    "verified_archive": {
+      "record": "https://zenodo.org/records/20278478",
+      "md5": "93c2bf36a8575c8a16deab793682f463",
+      "sha256": "d2f09f640b960ebdda965ef8f9aa6cba31dc0e5b43b709dfd0a0a643221e2726"
+    },
+    "files": [
+      {
+        "file": "internal-training-test-set/train.csv",
+        "rows": 1445915,
+        "unparseable_reactions": 428718,
+        "sequence_overlap": {
+          "huang2015:P0A8Y3": 79,
+          "huang2015:Q21YU0": 20,
+          "huang2015:Q883R9": 20,
+          "huang2015:O31667": 2,
+          "huang2015:P32662": 13,
+          "huang2015:Q8A947": 15,
+          "huang2015:P63228": 24,
+          "huang2015:Q9CHW3": 18,
+          "huang2015:P0A8Y1": 44,
+          "huang2015:Q9S281": 20,
+          "huang2015:Q828K9": 4,
+          "huang2015:Q5QXU4": 20,
+          "huang2015:Q9KTJ4": 8,
+          "huang2015:P94526": 20,
+          "huang2015:P0AF24": 16,
+          "huang2015:E3PDZ7": 15,
+          "huang2015:A7H590": 20,
+          "huang2015:P46452": 8,
+          "huang2015:Q9HLQ2": 13,
+          "huang2015:P76329": 33,
+          "huang2015:Q88RS0": 8,
+          "huang2015:O32125": 15,
+          "huang2015:Q8Z202": 18,
+          "huang2015:O29805": 13,
+          "huang2015:Q7V8Y7": 2,
+          "huang2015:P21829": 10,
+          "huang2015:Q51645": 22,
+          "huang2015:P95967": 20,
+          "huang2015:A1TZ36": 4,
+          "huang2015:Q7M7U5": 20,
+          "huang2015:Q9KPM2": 20,
+          "huang2015:P64636": 20,
+          "huang2015:Q88M11": 6,
+          "huang2015:P77247": 19,
+          "huang2015:Q12A06": 20,
+          "huang2015:O07565": 9,
+          "huang2015:Q5M3B3": 20,
+          "huang2015:P44755": 13,
+          "huang2015:P77366": 5,
+          "huang2015:D2QPE6": 3,
+          "huang2015:P27848": 10,
+          "huang2015:Q6N2R1": 8,
+          "huang2015:Q60AP9": 4,
+          "huang2015:Q88QS2": 13,
+          "huang2015:P42962": 3,
+          "huang2015:Q8Z989": 8,
+          "huang2015:Q8Z8W5": 4,
+          "huang2015:Q88KT1": 4,
+          "huang2015:Q8Z3G5": 10,
+          "huang2015:Q9KLY5": 8,
+          "huang2015:Q8ABA7": 3,
+          "huang2015:P75809": 3,
+          "huang2015:Q5AM80": 2,
+          "huang2015:Q819E7": 2,
+          "huang2015:P96741": 3
+        },
+        "reaction_overlap": {
+          "esterase2018/ethyl_acetate_hydrolysis": 66
+        },
+        "pair_overlap": {},
+        "source_record": "https://zenodo.org/records/20278478",
+        "member_bytes": 2979245372
+      },
+      {
+        "file": "internal-training-test-set/valid.csv",
+        "rows": 67677,
+        "unparseable_reactions": 23100,
+        "sequence_overlap": {
+          "huang2015:Q7M7U5": 2,
+          "huang2015:Q9CHW3": 2,
+          "huang2015:D2QPE6": 1,
+          "huang2015:Q819E7": 1,
+          "huang2015:Q9S281": 2,
+          "huang2015:Q5QXU4": 2,
+          "huang2015:Q8Z202": 4,
+          "huang2015:E3PDZ7": 1,
+          "huang2015:Q60AP9": 1,
+          "huang2015:Q883R9": 2,
+          "huang2015:Q8ABA7": 1,
+          "huang2015:Q12A06": 2,
+          "huang2015:P95967": 4,
+          "huang2015:P27848": 1,
+          "huang2015:Q8A947": 1,
+          "huang2015:O29805": 1,
+          "huang2015:Q51645": 4,
+          "huang2015:O31667": 1,
+          "huang2015:P0A8Y3": 2,
+          "huang2015:P0A8Y1": 1,
+          "huang2015:Q88QS2": 1,
+          "huang2015:Q828K9": 1,
+          "huang2015:P75809": 1,
+          "huang2015:P94526": 2,
+          "huang2015:Q88KT1": 1,
+          "huang2015:Q5M3B3": 2,
+          "huang2015:P44755": 1,
+          "huang2015:Q21YU0": 3,
+          "huang2015:Q9KPM2": 3,
+          "huang2015:P32662": 1,
+          "huang2015:P96741": 1,
+          "huang2015:A1TZ36": 1,
+          "huang2015:Q8Z8W5": 1,
+          "huang2015:P42962": 1,
+          "huang2015:P77247": 1,
+          "huang2015:P21829": 1,
+          "huang2015:Q8Z3G5": 1,
+          "huang2015:Q9HLQ2": 1,
+          "huang2015:Q9KLY5": 1,
+          "huang2015:A7H590": 2,
+          "huang2015:O32125": 1
+        },
+        "reaction_overlap": {},
+        "pair_overlap": {},
+        "source_record": "https://zenodo.org/records/20278478",
+        "member_bytes": 141148846
+      }
+    ],
+    "limits": "Exact sequences and stereo-aware reactions, with reversed direction folded. No sequence homology, alternative protonation states, or pretraining exposure were checked."
+  },
+  "property_model_homology": {
+    "kcat": {
+      "train_validation_unique_sequences": 6985,
+      "search_arguments": [
+        "--min-seq-id",
+        "0.4",
+        "-c",
+        "0.8",
+        "--cov-mode",
+        "0",
+        "--alignment-mode",
+        "3",
+        "--format-output",
+        "query,target,pident,qcov,tcov",
+        "--threads",
+        "2",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--prefilter-mode",
+        "1"
+      ],
+      "assay_sequences_with_hit": 77,
+      "best_hits": [
+        {
+          "train_sequence_sha256": "d067f19cc09e73729def3d7d5ea2a4effe0c38b0ecf0534e2f3c46c2bd93d19d",
+          "identity_percent": 60.7,
+          "query_coverage": 0.963,
+          "train_coverage": 0.965,
+          "assay_candidates": [
+            [
+              "gao2014",
+              "GH1",
+              "F4H7E6"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "9e5fc47a879f222ff242d7cc9382605d2d957d22451752e58092128e124cc757",
+          "identity_percent": 48.4,
+          "query_coverage": 0.981,
+          "train_coverage": 0.892,
+          "assay_candidates": [
+            [
+              "gao2014",
+              "GH3",
+              "F4H1R5"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "3ac67fbbc3432a1ff478ac7c828ed3887681fd4e8cfb06740c9cb741edb581cc",
+          "identity_percent": 46.1,
+          "query_coverage": 0.946,
+          "train_coverage": 0.948,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH29(31)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "af8b756d4d41e3ff490ea8e95dcd330283cefbb3a690bfdac3e6fff687cead95",
+          "identity_percent": 66.6,
+          "query_coverage": 0.989,
+          "train_coverage": 0.968,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "C-C MCPh",
+              "EH33(29)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "f6b925754d8a6e851a8f041b51e1550fa0c03a2435764e69e1de08f364c131ff",
+          "identity_percent": 55.1,
+          "query_coverage": 1.0,
+          "train_coverage": 0.983,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "Q88RS0"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "c626c04be3295fa2b1e29b615d11b0ae8910986e0b85a55a9c9b2be662e86e9f",
+          "identity_percent": 90.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q8Z6H5"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "c626c04be3295fa2b1e29b615d11b0ae8910986e0b85a55a9c9b2be662e86e9f",
+          "identity_percent": 99.5,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "P77247"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d902885cf54e95ea9463885940b8dc3757fe4766499aeced40865466f1d891d7",
+          "identity_percent": 40.5,
+          "query_coverage": 0.938,
+          "train_coverage": 0.96,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q5QZ59"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "f18ae274da79b9da5fefcbdf5aeac0e468ee970fa85e9cdbc1b0f6608abb40a0",
+          "identity_percent": 99.5,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.3",
+              "O08430"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a6014566f500575000e02ddf5cf5b26a2b3378b91e62280adf8a0dcf951cb36b",
+          "identity_percent": 44.6,
+          "query_coverage": 0.904,
+          "train_coverage": 0.996,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q88QS2"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "f0e219f798f0518628a2e531b35ed9ad24543497cf3ab964f7da7545aaa34935",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "Q9HLQ2"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 47.8,
+          "query_coverage": 0.977,
+          "train_coverage": 0.977,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q8DTD6"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 48.4,
+          "query_coverage": 0.984,
+          "train_coverage": 0.973,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q99ZW4"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "O32125"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e413934827670fb3bf1031fa11d6e6dbb099cb35d097bbee9be129b4fc6691cb",
+          "identity_percent": 50.0,
+          "query_coverage": 0.954,
+          "train_coverage": 0.932,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q82ZA8"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "45c1098815afbd9c8d7662b4b1746730477e233663f981663b4cf93d14506434",
+          "identity_percent": 41.9,
+          "query_coverage": 0.963,
+          "train_coverage": 0.981,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q9KLY5"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "532d24b049f769db9ad8a3b3caebb397fc7a7d11e087ae5257c3555f3f64ae07",
+          "identity_percent": 47.3,
+          "query_coverage": 0.944,
+          "train_coverage": 0.899,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.2",
+              "Q48EB9"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+          "identity_percent": 45.8,
+          "query_coverage": 0.819,
+          "train_coverage": 0.815,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH1(72)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "3ac67fbbc3432a1ff478ac7c828ed3887681fd4e8cfb06740c9cb741edb581cc",
+          "identity_percent": 42.5,
+          "query_coverage": 0.897,
+          "train_coverage": 0.99,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH2(71)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+          "identity_percent": 47.6,
+          "query_coverage": 0.815,
+          "train_coverage": 0.802,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH16(42)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "af8b756d4d41e3ff490ea8e95dcd330283cefbb3a690bfdac3e6fff687cead95",
+          "identity_percent": 96.8,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "C-C MCPh",
+              "EH17(39)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "36aaaabccf84fd1a02088dc5dd7f8c4a76a44aa5ba8b23af9664bcea31f6d8a0",
+          "identity_percent": 66.0,
+          "query_coverage": 0.988,
+          "train_coverage": 0.985,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH18(38)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "986a8765a0409dd39e5fb909012524048e88794d44b0935dfd181b0d492c8da3",
+          "identity_percent": 61.9,
+          "query_coverage": 0.993,
+          "train_coverage": 0.99,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "C-C MCPh",
+              "EH19(37)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+          "identity_percent": 44.6,
+          "query_coverage": 0.812,
+          "train_coverage": 0.818,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH21(36)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+          "identity_percent": 45.7,
+          "query_coverage": 0.917,
+          "train_coverage": 0.917,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH22(35)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+          "identity_percent": 48.2,
+          "query_coverage": 0.809,
+          "train_coverage": 0.891,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH54(21)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "6fae1c749ad001b8e15c04be5003db5666aa35e6c75468196a5040071461ba7f",
+          "identity_percent": 40.3,
+          "query_coverage": 0.976,
+          "train_coverage": 0.988,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FVII",
+              "EH64(20)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a6014566f500575000e02ddf5cf5b26a2b3378b91e62280adf8a0dcf951cb36b",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "P32662"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "fb63e3afe6a987070e4888cb4f088671ee2f2d0b8aab0c5f83c0e38658257eef",
+          "identity_percent": 72.9,
+          "query_coverage": 0.893,
+          "train_coverage": 0.973,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "A6L7P8"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d568054e24f9ee8b98ad0d23585e7a8849044db65676caea3f57055ebf691424",
+          "identity_percent": 74.0,
+          "query_coverage": 0.997,
+          "train_coverage": 0.997,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "Q65E64"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d03df6106391dcd1d572236acc90a27603bddf56badcbce85b8cd858a889767f",
+          "identity_percent": 59.6,
+          "query_coverage": 0.957,
+          "train_coverage": 0.948,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "Q8EDB1"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "14ee203d46279c0f55bb0c24b9d5883dcba08cb77a90038deb1923fe6c81edb4",
+          "identity_percent": 57.9,
+          "query_coverage": 0.962,
+          "train_coverage": 0.978,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "O57991"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "9f56dec03549892febbc411c3960ae9e52314e9e965b090e0b5c2ebe4eaef954",
+          "identity_percent": 99.5,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q5SLK1"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 48.4,
+          "query_coverage": 0.977,
+          "train_coverage": 0.977,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q8E044"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 46.0,
+          "query_coverage": 0.984,
+          "train_coverage": 0.98,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q836C7"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "532d24b049f769db9ad8a3b3caebb397fc7a7d11e087ae5257c3555f3f64ae07",
+          "identity_percent": 48.1,
+          "query_coverage": 0.907,
+          "train_coverage": 0.883,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.2",
+              "Q5ZX93"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "532d24b049f769db9ad8a3b3caebb397fc7a7d11e087ae5257c3555f3f64ae07",
+          "identity_percent": 59.5,
+          "query_coverage": 0.989,
+          "train_coverage": 0.973,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.2",
+              "Q9KP52"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e815a7b660607521a5ed63e0a9b2db00bc2ee2e6c9e64be73fe6208354a2fe40",
+          "identity_percent": 51.2,
+          "query_coverage": 0.978,
+          "train_coverage": 0.928,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "C-C MCPh",
+              "EH50(22)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "ce05577302ebc1e418783dd06f48ffe016e96ba7d8e0794dc216119e66a6847f",
+          "identity_percent": 41.2,
+          "query_coverage": 0.887,
+          "train_coverage": 0.858,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "C-C MCPh",
+              "EH60(21)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "af8b756d4d41e3ff490ea8e95dcd330283cefbb3a690bfdac3e6fff687cead95",
+          "identity_percent": 80.2,
+          "query_coverage": 0.996,
+          "train_coverage": 0.972,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "C-C MCPh",
+              "EH63(20)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "6fae1c749ad001b8e15c04be5003db5666aa35e6c75468196a5040071461ba7f",
+          "identity_percent": 41.7,
+          "query_coverage": 0.971,
+          "train_coverage": 0.978,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FVII",
+              "EH84(13)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "3ac67fbbc3432a1ff478ac7c828ed3887681fd4e8cfb06740c9cb741edb581cc",
+          "identity_percent": 44.4,
+          "query_coverage": 0.884,
+          "train_coverage": 0.861,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH86(13)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "6a28931cb837b164ebb7da2c4e3662ebd215d86730edc880e3cc006464b03695",
+          "identity_percent": 45.8,
+          "query_coverage": 0.896,
+          "train_coverage": 0.9,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FII",
+              "EH98(11)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "33001272c86889b81c3e43322ec08a74191b3a85db5f4572e0f66b18ed2f8362",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.1",
+              "Q8A947"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e413934827670fb3bf1031fa11d6e6dbb099cb35d097bbee9be129b4fc6691cb",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "P77366"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a6014566f500575000e02ddf5cf5b26a2b3378b91e62280adf8a0dcf951cb36b",
+          "identity_percent": 90.4,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q8Z202"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 71.2,
+          "query_coverage": 0.984,
+          "train_coverage": 0.977,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q816A9"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "45c1098815afbd9c8d7662b4b1746730477e233663f981663b4cf93d14506434",
+          "identity_percent": 41.2,
+          "query_coverage": 0.955,
+          "train_coverage": 0.966,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q8Z8W5"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 50.4,
+          "query_coverage": 0.973,
+          "train_coverage": 0.973,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q97Q24"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a6014566f500575000e02ddf5cf5b26a2b3378b91e62280adf8a0dcf951cb36b",
+          "identity_percent": 46.9,
+          "query_coverage": 0.969,
+          "train_coverage": 0.913,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "P44755"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d03df6106391dcd1d572236acc90a27603bddf56badcbce85b8cd858a889767f",
+          "identity_percent": 67.0,
+          "query_coverage": 0.984,
+          "train_coverage": 0.953,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "P46452"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d03df6106391dcd1d572236acc90a27603bddf56badcbce85b8cd858a889767f",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "P63228"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d03df6106391dcd1d572236acc90a27603bddf56badcbce85b8cd858a889767f",
+          "identity_percent": 61.7,
+          "query_coverage": 1.0,
+          "train_coverage": 0.984,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "Q9KTJ4"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e2b708a8665ba19fd8dd0205d799c89e8fb9e7db99ae9a48d52361c4500a0667",
+          "identity_percent": 61.7,
+          "query_coverage": 0.991,
+          "train_coverage": 0.987,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q9KLY3"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 53.9,
+          "query_coverage": 0.981,
+          "train_coverage": 0.988,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q99VE8"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "36aaaabccf84fd1a02088dc5dd7f8c4a76a44aa5ba8b23af9664bcea31f6d8a0",
+          "identity_percent": 63.0,
+          "query_coverage": 0.98,
+          "train_coverage": 0.991,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH3(69)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "af042a668212450e7ec329d5d3594f688ec5ed4d88c9d41b82937cc5f69c250f",
+          "identity_percent": 41.4,
+          "query_coverage": 0.83,
+          "train_coverage": 0.908,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH4(67)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "3ac67fbbc3432a1ff478ac7c828ed3887681fd4e8cfb06740c9cb741edb581cc",
+          "identity_percent": 45.3,
+          "query_coverage": 0.84,
+          "train_coverage": 0.852,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH5(67)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "8397ee81f8ab2c349c0f1a389e4814317cb95927b282d84365b6a2f1738818ef",
+          "identity_percent": 47.6,
+          "query_coverage": 0.811,
+          "train_coverage": 0.804,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH6(66)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "3ac67fbbc3432a1ff478ac7c828ed3887681fd4e8cfb06740c9cb741edb581cc",
+          "identity_percent": 40.8,
+          "query_coverage": 0.816,
+          "train_coverage": 0.91,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH8(63)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "8397ee81f8ab2c349c0f1a389e4814317cb95927b282d84365b6a2f1738818ef",
+          "identity_percent": 43.0,
+          "query_coverage": 0.817,
+          "train_coverage": 0.82,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH9(61)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "3ac67fbbc3432a1ff478ac7c828ed3887681fd4e8cfb06740c9cb741edb581cc",
+          "identity_percent": 43.7,
+          "query_coverage": 0.839,
+          "train_coverage": 0.916,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH10(58)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "3ac67fbbc3432a1ff478ac7c828ed3887681fd4e8cfb06740c9cb741edb581cc",
+          "identity_percent": 47.7,
+          "query_coverage": 0.839,
+          "train_coverage": 0.845,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH11(53)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "3ac67fbbc3432a1ff478ac7c828ed3887681fd4e8cfb06740c9cb741edb581cc",
+          "identity_percent": 45.6,
+          "query_coverage": 0.84,
+          "train_coverage": 0.852,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH12(51)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+          "identity_percent": 45.9,
+          "query_coverage": 0.804,
+          "train_coverage": 0.84,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH13(49)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "3ac67fbbc3432a1ff478ac7c828ed3887681fd4e8cfb06740c9cb741edb581cc",
+          "identity_percent": 44.8,
+          "query_coverage": 0.99,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FIV",
+              "EH35(29)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "af8b756d4d41e3ff490ea8e95dcd330283cefbb3a690bfdac3e6fff687cead95",
+          "identity_percent": 66.6,
+          "query_coverage": 0.989,
+          "train_coverage": 0.968,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "C-C MCPh",
+              "EH36(28)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "079c1797e64a8616dec40a1e415ad36c6446186f5f8b73d578576a673191a82b",
+          "identity_percent": 55.7,
+          "query_coverage": 0.985,
+          "train_coverage": 0.924,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "C-C MCPh",
+              "EH38(28)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d902885cf54e95ea9463885940b8dc3757fe4766499aeced40865466f1d891d7",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q88M11"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e2b708a8665ba19fd8dd0205d799c89e8fb9e7db99ae9a48d52361c4500a0667",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "P0A8Y1"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a2370c7a1081e28cfffe687ae9b372b93ffc18d13407daf50438c66bd8be48fe",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.3",
+              "P0AE22"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d568054e24f9ee8b98ad0d23585e7a8849044db65676caea3f57055ebf691424",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "P96741"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "532d24b049f769db9ad8a3b3caebb397fc7a7d11e087ae5257c3555f3f64ae07",
+          "identity_percent": 96.8,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.2",
+              "Q8Z3G5"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d03df6106391dcd1d572236acc90a27603bddf56badcbce85b8cd858a889767f",
+          "identity_percent": 95.2,
+          "query_coverage": 1.0,
+          "train_coverage": 0.984,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "Q8Z989"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "6fdfe0607abc879d1fd2e793d50308b4018b788d01e80ff3ba7f4195b70b16cf",
+          "identity_percent": 50.6,
+          "query_coverage": 0.961,
+          "train_coverage": 0.966,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.1",
+              "Q9S281"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 44.7,
+          "query_coverage": 0.992,
+          "train_coverage": 0.984,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q049B0"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d902885cf54e95ea9463885940b8dc3757fe4766499aeced40865466f1d891d7",
+          "identity_percent": 81.6,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q4K8M3"
+            ]
+          ]
+        }
+      ]
+    },
+    "tm": {
+      "train_validation_unique_sequences": 34425,
+      "search_arguments": [
+        "--min-seq-id",
+        "0.4",
+        "-c",
+        "0.8",
+        "--cov-mode",
+        "0",
+        "--alignment-mode",
+        "3",
+        "--format-output",
+        "query,target,pident,qcov,tcov",
+        "--threads",
+        "2",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--prefilter-mode",
+        "1"
+      ],
+      "assay_sequences_with_hit": 72,
+      "best_hits": [
+        {
+          "train_sequence_sha256": "66406b9aee1be91ccc822ccad967cdb3bd4252c0be804cefbefcbf12f690d177",
+          "identity_percent": 50.4,
+          "query_coverage": 0.997,
+          "train_coverage": 0.976,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FV",
+              "EH55(21)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "09433283f5891d02d4282b0be5b9163d0a35a2ce446127d66875be7975ebe155",
+          "identity_percent": 86.9,
+          "query_coverage": 0.982,
+          "train_coverage": 0.995,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "C0Q032"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a2370c7a1081e28cfffe687ae9b372b93ffc18d13407daf50438c66bd8be48fe",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.3",
+              "P0AE22"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a6014566f500575000e02ddf5cf5b26a2b3378b91e62280adf8a0dcf951cb36b",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "P32662"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "c102eb2f8a446603cef535d1554d96d354eadf3fda678a376edb3ac41ccf1d08",
+          "identity_percent": 98.8,
+          "query_coverage": 0.933,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B",
+              "Q8FGN5"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "9db9f69f4e60de3fe599bbfb80837535ba02134c622bc1848d42dc84ada7b1d2",
+          "identity_percent": 40.0,
+          "query_coverage": 0.983,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "P96741"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "9db9f69f4e60de3fe599bbfb80837535ba02134c622bc1848d42dc84ada7b1d2",
+          "identity_percent": 40.0,
+          "query_coverage": 0.983,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "Q65E64"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d03df6106391dcd1d572236acc90a27603bddf56badcbce85b8cd858a889767f",
+          "identity_percent": 59.6,
+          "query_coverage": 0.957,
+          "train_coverage": 0.948,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "Q8EDB1"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "760daa3224201d1b839219427db1dfba3d0462d9cb96d6139e9a02d615060221",
+          "identity_percent": 48.9,
+          "query_coverage": 0.997,
+          "train_coverage": 0.994,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "D2QPE6"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "2653f1f4493ec771ae5930d4fbfd35429eaa8ea7e4b9bde63f9e45a516b37a21",
+          "identity_percent": 44.2,
+          "query_coverage": 0.986,
+          "train_coverage": 0.982,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.1",
+              "Q9JZF6"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "89a734750edbceee4adbd9aa408a58b2c6d6736171842266bf0c9cc06779e3b4",
+          "identity_percent": 60.9,
+          "query_coverage": 0.965,
+          "train_coverage": 0.979,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.3",
+              "Q753U1"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a6014566f500575000e02ddf5cf5b26a2b3378b91e62280adf8a0dcf951cb36b",
+          "identity_percent": 46.9,
+          "query_coverage": 0.969,
+          "train_coverage": 0.913,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "P44755"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d03df6106391dcd1d572236acc90a27603bddf56badcbce85b8cd858a889767f",
+          "identity_percent": 67.0,
+          "query_coverage": 0.984,
+          "train_coverage": 0.953,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "P46452"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d03df6106391dcd1d572236acc90a27603bddf56badcbce85b8cd858a889767f",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "P63228"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "1c2437535177b5e34b2de2edf21298cb0abd4881c0e293b1435f2d7e4a49ac78",
+          "identity_percent": 47.3,
+          "query_coverage": 1.0,
+          "train_coverage": 0.932,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "Q9HLQ2"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 47.8,
+          "query_coverage": 0.977,
+          "train_coverage": 0.977,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q8DTD6"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 48.4,
+          "query_coverage": 0.984,
+          "train_coverage": 0.973,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q99ZW4"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "4dd48a72f5586588a1ad165069e10233afd051474a99a72df6224a32145dc22f",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "P42962"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "74f391eccc855736841b398f9c45433042a48de5213eeaa42115557e703d2132",
+          "identity_percent": 42.8,
+          "query_coverage": 0.887,
+          "train_coverage": 0.871,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.4",
+              "Q828K9"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "O32125"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "cb72cc0acf40ee3a23927e9758baa0f06a8cbdc66c258b2b901d5fb39cf6b9c3",
+          "identity_percent": 45.6,
+          "query_coverage": 0.965,
+          "train_coverage": 0.918,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FII",
+              "EH98(11)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a2370c7a1081e28cfffe687ae9b372b93ffc18d13407daf50438c66bd8be48fe",
+          "identity_percent": 89.4,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.3",
+              "O08430"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a6014566f500575000e02ddf5cf5b26a2b3378b91e62280adf8a0dcf951cb36b",
+          "identity_percent": 90.4,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q8Z202"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 71.2,
+          "query_coverage": 0.984,
+          "train_coverage": 0.977,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q816A9"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "09903067d2f47b301b2dc1463ecf6377df5884c88bfc818d46469a4259edec0b",
+          "identity_percent": 50.9,
+          "query_coverage": 1.0,
+          "train_coverage": 0.996,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "Q819K1"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "c102eb2f8a446603cef535d1554d96d354eadf3fda678a376edb3ac41ccf1d08",
+          "identity_percent": 73.4,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B",
+              "Q8Z5U3"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 50.4,
+          "query_coverage": 0.973,
+          "train_coverage": 0.973,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q97Q24"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "74f391eccc855736841b398f9c45433042a48de5213eeaa42115557e703d2132",
+          "identity_percent": 45.5,
+          "query_coverage": 0.891,
+          "train_coverage": 0.84,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.4",
+              "A1TZ36"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "4317836418c345dddff9a2949bfc74c315b8b5a837071a3456c2d9ec6a071bf0",
+          "identity_percent": 40.8,
+          "query_coverage": 0.985,
+          "train_coverage": 0.985,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "Q9KMS7"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "79320b2f5b2ffb0aa11589cab1597883f82e23402900a63adcca63add5d47976",
+          "identity_percent": 46.6,
+          "query_coverage": 0.992,
+          "train_coverage": 0.984,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q049B0"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "4e693f830794ec45b2c330bead8a0daddaf014f2065cd96e0a4ecaa197b3769c",
+          "identity_percent": 41.9,
+          "query_coverage": 0.973,
+          "train_coverage": 0.983,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FVI",
+              "EH34(29)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "6f30298b6b763ba1e50cfd088bdd892510e9120970debc6b5f4e6d8a6b6b58a5",
+          "identity_percent": 40.9,
+          "query_coverage": 0.865,
+          "train_coverage": 0.897,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FV",
+              "EH45(24)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "dc2e92e1c77bfb3930e2a1ae9ba15de42a732da7e9af71b8d6e3b2e3ffbe73f7",
+          "identity_percent": 89.8,
+          "query_coverage": 0.996,
+          "train_coverage": 0.996,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "Q83SV5"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "dc2e92e1c77bfb3930e2a1ae9ba15de42a732da7e9af71b8d6e3b2e3ffbe73f7",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "P27848"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "900f2de47011b1c190fb2d1d5350791bcbf6a62366936861f79d86a8ddc682d7",
+          "identity_percent": 62.3,
+          "query_coverage": 0.966,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q9KAY1"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "b7c1c01c77dcc79557369ba4bbed1c8d6c18ff18064fb8d5cd4d27f9b2cd8767",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "P75809"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a6133d3d7cee62f823d63f6ed5b626dfe1d4322057694619f40bb66c4e262772",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "P75792"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "b7c1c01c77dcc79557369ba4bbed1c8d6c18ff18064fb8d5cd4d27f9b2cd8767",
+          "identity_percent": 84.0,
+          "query_coverage": 0.993,
+          "train_coverage": 0.993,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "Q8Z854"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "44ecd4ee8262994d50b8c2baea474821642da81cd8a38fc4b9186cc76a45ebe5",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.2",
+              "P76329"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "4317836418c345dddff9a2949bfc74c315b8b5a837071a3456c2d9ec6a071bf0",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "P21829"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "74f391eccc855736841b398f9c45433042a48de5213eeaa42115557e703d2132",
+          "identity_percent": 44.6,
+          "query_coverage": 0.978,
+          "train_coverage": 0.906,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.4",
+              "Q60AP9"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "590e12d08d0992e296e8a9461f229cc1b65ab5b37c7bb15505d2fd9e3c01bace",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q5SLK1"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "541e70e9b316212f6d9b82eb61f927746ba251035bbc154acc0cdbbc0862ed86",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q5SMH9"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d03df6106391dcd1d572236acc90a27603bddf56badcbce85b8cd858a889767f",
+          "identity_percent": 61.7,
+          "query_coverage": 1.0,
+          "train_coverage": 0.984,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "Q9KTJ4"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "79320b2f5b2ffb0aa11589cab1597883f82e23402900a63adcca63add5d47976",
+          "identity_percent": 55.2,
+          "query_coverage": 0.992,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q99VE8"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "140068d9864f95dda5003565cb00629cddbb16e56db8d91dafd8de8030dbfd62",
+          "identity_percent": 46.7,
+          "query_coverage": 0.944,
+          "train_coverage": 0.899,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.2",
+              "Q48EB9"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "4e693f830794ec45b2c330bead8a0daddaf014f2065cd96e0a4ecaa197b3769c",
+          "identity_percent": 41.2,
+          "query_coverage": 0.914,
+          "train_coverage": 0.903,
+          "assay_candidates": [
+            [
+              "esterase2018",
+              "FVI",
+              "EH61(20)"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "92ec95796519cac830579afee2d6ffff2d41c44c153cdd8f53780cd0809a487e",
+          "identity_percent": 89.4,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.1",
+              "Q8XG41"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "92ec95796519cac830579afee2d6ffff2d41c44c153cdd8f53780cd0809a487e",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.1",
+              "P0A8Y3"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "09433283f5891d02d4282b0be5b9163d0a35a2ce446127d66875be7975ebe155",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "E3PDZ7"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "2653f1f4493ec771ae5930d4fbfd35429eaa8ea7e4b9bde63f9e45a516b37a21",
+          "identity_percent": 47.2,
+          "query_coverage": 1.0,
+          "train_coverage": 0.995,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.1",
+              "Q88CN3"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e961e899c59a2a9dd76e1dfe0764f96ac01ed664fbd90b89ce415a15c16dcacd",
+          "identity_percent": 89.6,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q8Z6H5"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e961e899c59a2a9dd76e1dfe0764f96ac01ed664fbd90b89ce415a15c16dcacd",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "P77247"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "1e825e698a09ebf7d0f51dd3d80bda22787e26258debb83e71522029f826e975",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "P0A8Y5"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a6014566f500575000e02ddf5cf5b26a2b3378b91e62280adf8a0dcf951cb36b",
+          "identity_percent": 44.6,
+          "query_coverage": 0.904,
+          "train_coverage": 0.996,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.6",
+              "Q88QS2"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "5a5d6a40d4484303d4a9fec54ca59dc682337316e23ce3c42253d72a7846a807",
+          "identity_percent": 93.4,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.1",
+              "Q8XFZ5"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "760daa3224201d1b839219427db1dfba3d0462d9cb96d6139e9a02d615060221",
+          "identity_percent": 46.1,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "Q8ABA7"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "839c2aa7d64c9c51f535b13b4411e92e3249c137cc7e1c1d2a7bde8e10b09f02",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.1",
+              "O07565"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "2653f1f4493ec771ae5930d4fbfd35429eaa8ea7e4b9bde63f9e45a516b37a21",
+          "identity_percent": 41.3,
+          "query_coverage": 0.948,
+          "train_coverage": 0.986,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.1",
+              "Q7W0A9"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "140068d9864f95dda5003565cb00629cddbb16e56db8d91dafd8de8030dbfd62",
+          "identity_percent": 96.2,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.2",
+              "Q8Z3G5"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "d03df6106391dcd1d572236acc90a27603bddf56badcbce85b8cd858a889767f",
+          "identity_percent": 95.2,
+          "query_coverage": 1.0,
+          "train_coverage": 0.984,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.5",
+              "Q8Z989"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a6133d3d7cee62f823d63f6ed5b626dfe1d4322057694619f40bb66c4e262772",
+          "identity_percent": 88.8,
+          "query_coverage": 1.0,
+          "train_coverage": 0.993,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "Q8XGA8"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "dc2e92e1c77bfb3930e2a1ae9ba15de42a732da7e9af71b8d6e3b2e3ffbe73f7",
+          "identity_percent": 86.4,
+          "query_coverage": 0.996,
+          "train_coverage": 0.996,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "A6TGK6"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+          "identity_percent": 48.4,
+          "query_coverage": 0.977,
+          "train_coverage": 0.977,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q8E044"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "79320b2f5b2ffb0aa11589cab1597883f82e23402900a63adcca63add5d47976",
+          "identity_percent": 47.2,
+          "query_coverage": 0.984,
+          "train_coverage": 0.98,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "Q836C7"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "a9138d456bc81887e344db4227064412e4a1699b45d8e88533137d5b4e8ea828",
+          "identity_percent": 100.0,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.A",
+              "P0AF24"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "1aa69773d075327f5b6a217206d9be8996938448930e7ca45c168d5e62c20a80",
+          "identity_percent": 43.2,
+          "query_coverage": 0.872,
+          "train_coverage": 0.921,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.5.4",
+              "Q5AM80"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "2653f1f4493ec771ae5930d4fbfd35429eaa8ea7e4b9bde63f9e45a516b37a21",
+          "identity_percent": 47.9,
+          "query_coverage": 0.995,
+          "train_coverage": 0.991,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.1",
+              "Q87UL0"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "2653f1f4493ec771ae5930d4fbfd35429eaa8ea7e4b9bde63f9e45a516b37a21",
+          "identity_percent": 47.2,
+          "query_coverage": 1.0,
+          "train_coverage": 0.995,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.1",
+              "Q4K474"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "5a5d6a40d4484303d4a9fec54ca59dc682337316e23ce3c42253d72a7846a807",
+          "identity_percent": 54.0,
+          "query_coverage": 0.863,
+          "train_coverage": 0.879,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.1",
+              "Q9KPM2"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "140068d9864f95dda5003565cb00629cddbb16e56db8d91dafd8de8030dbfd62",
+          "identity_percent": 48.1,
+          "query_coverage": 0.907,
+          "train_coverage": 0.883,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.2",
+              "Q5ZX93"
+            ]
+          ]
+        },
+        {
+          "train_sequence_sha256": "140068d9864f95dda5003565cb00629cddbb16e56db8d91dafd8de8030dbfd62",
+          "identity_percent": 59.5,
+          "query_coverage": 0.989,
+          "train_coverage": 0.973,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C1.6.2",
+              "Q9KP52"
+            ]
+          ]
+        }
+      ]
+    },
+    "solubility": {
+      "train_validation_unique_sequences": 11109,
+      "search_arguments": [
+        "--min-seq-id",
+        "0.4",
+        "-c",
+        "0.8",
+        "--cov-mode",
+        "0",
+        "--alignment-mode",
+        "3",
+        "--format-output",
+        "query,target,pident,qcov,tcov",
+        "--threads",
+        "2",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--prefilter-mode",
+        "1"
+      ],
+      "assay_sequences_with_hit": 1,
+      "best_hits": [
+        {
+          "train_sequence_sha256": "882d3b891690fd3655222a55ad93f4d7a56452aee4657240ed7f9194b482c32e",
+          "identity_percent": 99.5,
+          "query_coverage": 1.0,
+          "train_coverage": 1.0,
+          "assay_candidates": [
+            [
+              "huang2015",
+              "HADSF/C2.B.4",
+              "A5LSE1"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "local_pu_homology": {
+    "inputs_sha256": {
+      "results/compatibility_stage3_review/sequence_cluster/feature_keys_by_fold.json": "b906f681900579e659bf89aee08d371c26c7268a7186ef7b482e76f7dc8c3cf8",
+      "results/compatibility_stage2/proteins.csv": "08656f78ae0b16d0f39c2171806fe7db6c96da0dc514738979b90d25e6206975"
+    },
+    "train_validation_unique_sequences": 2153,
+    "search_arguments": [
+      "--min-seq-id",
+      "0.4",
+      "-c",
+      "0.8",
+      "--cov-mode",
+      "0",
+      "--alignment-mode",
+      "3",
+      "--format-output",
+      "query,target,pident,qcov,tcov",
+      "--threads",
+      "2",
+      "--createdb-mode",
+      "1",
+      "--shuffle",
+      "0",
+      "--prefilter-mode",
+      "1"
+    ],
+    "assay_sequences_with_hit": 37,
+    "best_hits": [
+      {
+        "train_sequence_sha256": "eed659520c9d4c26079fcfc239730db14c3b43f2c35b3eb727f162c5345111de",
+        "identity_percent": 48.6,
+        "query_coverage": 0.946,
+        "train_coverage": 0.971,
+        "assay_candidates": [
+          [
+            "gao2014",
+            "GH1",
+            "F4H7E6"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "b598dca2e2806d2f6d6c00c865e3387ac3256e8b4f770425bbb621840a5b2626",
+        "identity_percent": 42.0,
+        "query_coverage": 0.883,
+        "train_coverage": 0.984,
+        "assay_candidates": [
+          [
+            "gao2014",
+            "GH3",
+            "F4H1R5"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+        "identity_percent": 45.7,
+        "query_coverage": 0.917,
+        "train_coverage": 0.917,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH22(35)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+        "identity_percent": 53.9,
+        "query_coverage": 0.981,
+        "train_coverage": 0.988,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C2.A",
+            "Q99VE8"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "62ffefe9cd72bf252ae40b3eadb343b39799d88381e083179561a7fc6ddfaed9",
+        "identity_percent": 41.4,
+        "query_coverage": 0.83,
+        "train_coverage": 0.908,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH4(67)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+        "identity_percent": 43.9,
+        "query_coverage": 0.859,
+        "train_coverage": 0.859,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH5(67)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "8397ee81f8ab2c349c0f1a389e4814317cb95927b282d84365b6a2f1738818ef",
+        "identity_percent": 47.6,
+        "query_coverage": 0.811,
+        "train_coverage": 0.804,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH6(66)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "8397ee81f8ab2c349c0f1a389e4814317cb95927b282d84365b6a2f1738818ef",
+        "identity_percent": 43.0,
+        "query_coverage": 0.817,
+        "train_coverage": 0.82,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH9(61)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+        "identity_percent": 43.2,
+        "query_coverage": 0.903,
+        "train_coverage": 0.984,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH10(58)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "8397ee81f8ab2c349c0f1a389e4814317cb95927b282d84365b6a2f1738818ef",
+        "identity_percent": 44.1,
+        "query_coverage": 0.829,
+        "train_coverage": 0.817,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH11(53)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+        "identity_percent": 45.1,
+        "query_coverage": 0.869,
+        "train_coverage": 0.872,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH12(51)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+        "identity_percent": 45.9,
+        "query_coverage": 0.804,
+        "train_coverage": 0.84,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH13(49)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+        "identity_percent": 48.2,
+        "query_coverage": 0.809,
+        "train_coverage": 0.891,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH54(21)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "5b84450a676d1582f1a71aed61e06390d899df4b39c6bb81d0a91a4eb14776ea",
+        "identity_percent": 43.4,
+        "query_coverage": 0.872,
+        "train_coverage": 0.928,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C1.6.2",
+            "Q8Z3G5"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "6fdfe0607abc879d1fd2e793d50308b4018b788d01e80ff3ba7f4195b70b16cf",
+        "identity_percent": 50.6,
+        "query_coverage": 0.961,
+        "train_coverage": 0.966,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C1.6.1",
+            "Q9S281"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+        "identity_percent": 44.7,
+        "query_coverage": 0.992,
+        "train_coverage": 0.984,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C2.A",
+            "Q049B0"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "5b84450a676d1582f1a71aed61e06390d899df4b39c6bb81d0a91a4eb14776ea",
+        "identity_percent": 42.1,
+        "query_coverage": 0.934,
+        "train_coverage": 0.961,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C1.6.2",
+            "Q5ZX93"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "5b84450a676d1582f1a71aed61e06390d899df4b39c6bb81d0a91a4eb14776ea",
+        "identity_percent": 40.2,
+        "query_coverage": 0.859,
+        "train_coverage": 0.883,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C1.6.2",
+            "Q9KP52"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "62ffefe9cd72bf252ae40b3eadb343b39799d88381e083179561a7fc6ddfaed9",
+        "identity_percent": 42.8,
+        "query_coverage": 0.878,
+        "train_coverage": 0.843,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH86(13)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e413934827670fb3bf1031fa11d6e6dbb099cb35d097bbee9be129b4fc6691cb",
+        "identity_percent": 100.0,
+        "query_coverage": 1.0,
+        "train_coverage": 1.0,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C1.5.6",
+            "P77366"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+        "identity_percent": 71.2,
+        "query_coverage": 0.984,
+        "train_coverage": 0.977,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C2.A",
+            "Q816A9"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+        "identity_percent": 50.4,
+        "query_coverage": 0.973,
+        "train_coverage": 0.973,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C2.A",
+            "Q97Q24"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "f0e219f798f0518628a2e531b35ed9ad24543497cf3ab964f7da7545aaa34935",
+        "identity_percent": 100.0,
+        "query_coverage": 1.0,
+        "train_coverage": 1.0,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C2.B.4",
+            "Q9HLQ2"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+        "identity_percent": 47.8,
+        "query_coverage": 0.977,
+        "train_coverage": 0.977,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C2.A",
+            "Q8DTD6"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+        "identity_percent": 48.4,
+        "query_coverage": 0.984,
+        "train_coverage": 0.973,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C2.A",
+            "Q99ZW4"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+        "identity_percent": 100.0,
+        "query_coverage": 1.0,
+        "train_coverage": 1.0,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C2.A",
+            "O32125"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e413934827670fb3bf1031fa11d6e6dbb099cb35d097bbee9be129b4fc6691cb",
+        "identity_percent": 50.0,
+        "query_coverage": 0.954,
+        "train_coverage": 0.932,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C1.5.6",
+            "Q82ZA8"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "5b84450a676d1582f1a71aed61e06390d899df4b39c6bb81d0a91a4eb14776ea",
+        "identity_percent": 40.6,
+        "query_coverage": 0.894,
+        "train_coverage": 0.889,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C1.6.2",
+            "Q48EB9"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+        "identity_percent": 45.8,
+        "query_coverage": 0.819,
+        "train_coverage": 0.815,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH1(72)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "62ffefe9cd72bf252ae40b3eadb343b39799d88381e083179561a7fc6ddfaed9",
+        "identity_percent": 41.7,
+        "query_coverage": 0.862,
+        "train_coverage": 0.941,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH2(71)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+        "identity_percent": 47.6,
+        "query_coverage": 0.815,
+        "train_coverage": 0.802,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH16(42)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+        "identity_percent": 44.6,
+        "query_coverage": 0.812,
+        "train_coverage": 0.818,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH21(36)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+        "identity_percent": 45.7,
+        "query_coverage": 0.917,
+        "train_coverage": 0.917,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH29(31)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "a1bf90536e2b679aff1eab3c35301a07ccd586d915b36770cb0269a9144a04a5",
+        "identity_percent": 44.4,
+        "query_coverage": 0.907,
+        "train_coverage": 0.911,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH35(29)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "fb63e3afe6a987070e4888cb4f088671ee2f2d0b8aab0c5f83c0e38658257eef",
+        "identity_percent": 72.9,
+        "query_coverage": 0.893,
+        "train_coverage": 0.973,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C1.5.6",
+            "A6L7P8"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+        "identity_percent": 48.4,
+        "query_coverage": 0.977,
+        "train_coverage": 0.977,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C2.A",
+            "Q8E044"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e6be3669c28704334fab22cc415f7fd3641351882b9daf9f4f6ccd1319dfbfb8",
+        "identity_percent": 46.0,
+        "query_coverage": 0.984,
+        "train_coverage": 0.98,
+        "assay_candidates": [
+          [
+            "huang2015",
+            "HADSF/C2.A",
+            "Q836C7"
+          ]
+        ]
+      }
+    ]
+  },
+  "ezhit_scope_extension": {
+    "panel": "esterase2018",
+    "exact_audit_sha256": "757213ca36d245658e37ac51d27bcd86f2d000110a5a538cf82dd599e38c2387",
+    "files": [
+      {
+        "file": "internal-training-test-set/train.csv",
+        "rows": 1445915,
+        "reaction_coverage": {
+          "generic_atom_marker": 428718,
+          "parseable": 1017197
+        },
+        "charge_normalized_reaction_overlap": {
+          "ethyl_acetate_hydrolysis": 66
+        },
+        "unusable_sequence_rows": 0
+      },
+      {
+        "file": "internal-training-test-set/valid.csv",
+        "rows": 67677,
+        "reaction_coverage": {
+          "generic_atom_marker": 23100,
+          "parseable": 44577
+        },
+        "charge_normalized_reaction_overlap": {},
+        "unusable_sequence_rows": 0
+      }
+    ],
+    "reaction_rule": "Neutralize formal charges with the RDKit Uncharger while retaining stereo, side components and multiplicity. Fold reversed direction as in the exact audit.",
+    "sequence_rule": "Search distinct alphabetic amino-acid strings from both archive members with MMseqs2. Retain alignments at 40% identity and 80% coverage of both sequences.",
+    "train_validation_unique_sequences": 158521,
+    "mmseqs_version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+    "search_arguments": [
+      "--min-seq-id",
+      "0.4",
+      "-c",
+      "0.8",
+      "--cov-mode",
+      "0",
+      "--alignment-mode",
+      "3",
+      "--format-output",
+      "query,target,pident,qcov,tcov",
+      "--threads",
+      "2",
+      "--createdb-mode",
+      "1",
+      "--shuffle",
+      "0",
+      "--prefilter-mode",
+      "1"
+    ],
+    "assay_sequences_with_hit": 26,
+    "best_hits": [
+      {
+        "train_sequence_sha256": "57aa838c52fefc8dc465201cdfacfc5ed23256d776121ac8fb129313d90627f0",
+        "identity_percent": 41.3,
+        "query_coverage": 0.903,
+        "train_coverage": 0.838,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH2(71)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "7040721ade2a7187acd2b151b635e8582689192a92433db8d3e0534dd85e1977",
+        "identity_percent": 64.9,
+        "query_coverage": 0.975,
+        "train_coverage": 0.971,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH63(20)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "b94c6361b1ab69e255dc5739a5073e29fd8fd40cd23d58fe5c2c195ac7d78bd2",
+        "identity_percent": 41.8,
+        "query_coverage": 0.888,
+        "train_coverage": 0.89,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH29(31)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "57aa838c52fefc8dc465201cdfacfc5ed23256d776121ac8fb129313d90627f0",
+        "identity_percent": 42.0,
+        "query_coverage": 0.99,
+        "train_coverage": 0.83,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH11(53)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "da484e09c03fef9642eb02a6d15ecb79137f418fc09ecf9cfb87a2c4388385fb",
+        "identity_percent": 63.3,
+        "query_coverage": 0.993,
+        "train_coverage": 0.99,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH19(37)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "d0a8b1e6931e6280351c021bbaf90f4b46333d7cfde08ecfd6f4a3185007d26d",
+        "identity_percent": 48.2,
+        "query_coverage": 0.89,
+        "train_coverage": 0.927,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FVI",
+            "EH59(21)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e9c0f6d08bace0adde84f616bbe6c1880cceeac476a8580aa43d27bdc817c3a5",
+        "identity_percent": 40.3,
+        "query_coverage": 0.818,
+        "train_coverage": 0.806,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH12(51)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e815a7b660607521a5ed63e0a9b2db00bc2ee2e6c9e64be73fe6208354a2fe40",
+        "identity_percent": 51.2,
+        "query_coverage": 0.978,
+        "train_coverage": 0.928,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH50(22)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e9c0f6d08bace0adde84f616bbe6c1880cceeac476a8580aa43d27bdc817c3a5",
+        "identity_percent": 46.2,
+        "query_coverage": 0.82,
+        "train_coverage": 0.806,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH35(29)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e9c0f6d08bace0adde84f616bbe6c1880cceeac476a8580aa43d27bdc817c3a5",
+        "identity_percent": 42.0,
+        "query_coverage": 0.817,
+        "train_coverage": 0.863,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH54(21)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "b94c6361b1ab69e255dc5739a5073e29fd8fd40cd23d58fe5c2c195ac7d78bd2",
+        "identity_percent": 42.6,
+        "query_coverage": 0.893,
+        "train_coverage": 0.903,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH9(61)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e815a7b660607521a5ed63e0a9b2db00bc2ee2e6c9e64be73fe6208354a2fe40",
+        "identity_percent": 55.3,
+        "query_coverage": 0.985,
+        "train_coverage": 0.924,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH38(28)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "7657af7d74a60eb18a6db45c8f52414e64e90fe00a107543c11bf0ade93b739c",
+        "identity_percent": 64.2,
+        "query_coverage": 0.982,
+        "train_coverage": 0.958,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH33(29)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "57aa838c52fefc8dc465201cdfacfc5ed23256d776121ac8fb129313d90627f0",
+        "identity_percent": 41.2,
+        "query_coverage": 0.86,
+        "train_coverage": 0.801,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH4(67)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "fd75008a4810dbd823faf33974be0cc267252fe3401f580354e29d40405d526a",
+        "identity_percent": 93.5,
+        "query_coverage": 1.0,
+        "train_coverage": 1.0,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FI",
+            "EH97(11)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "2f6b512a6ad02b934da718c689b0e1863f776dea42da16260554d38dc83c75a9",
+        "identity_percent": 50.5,
+        "query_coverage": 0.965,
+        "train_coverage": 1.0,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FII",
+            "EH98(11)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "7657af7d74a60eb18a6db45c8f52414e64e90fe00a107543c11bf0ade93b739c",
+        "identity_percent": 64.2,
+        "query_coverage": 0.982,
+        "train_coverage": 0.958,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH36(28)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "1381c38e87190069491bacc994cebf7391e72bc176415b60b361972cb7c4f058",
+        "identity_percent": 43.6,
+        "query_coverage": 0.828,
+        "train_coverage": 0.838,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH48(23)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "7657af7d74a60eb18a6db45c8f52414e64e90fe00a107543c11bf0ade93b739c",
+        "identity_percent": 64.2,
+        "query_coverage": 0.961,
+        "train_coverage": 0.958,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH17(39)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e9c0f6d08bace0adde84f616bbe6c1880cceeac476a8580aa43d27bdc817c3a5",
+        "identity_percent": 40.5,
+        "query_coverage": 0.818,
+        "train_coverage": 0.806,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH16(42)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "d0a8b1e6931e6280351c021bbaf90f4b46333d7cfde08ecfd6f4a3185007d26d",
+        "identity_percent": 43.7,
+        "query_coverage": 0.968,
+        "train_coverage": 0.972,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FVI",
+            "EH85(13)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "49ad0d435e4a897ecea20a55311356c6f29e3be43401fd07a667ebf250d0f78a",
+        "identity_percent": 45.5,
+        "query_coverage": 0.998,
+        "train_coverage": 0.996,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FVII",
+            "EH20(37)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "b94c6361b1ab69e255dc5739a5073e29fd8fd40cd23d58fe5c2c195ac7d78bd2",
+        "identity_percent": 41.4,
+        "query_coverage": 0.888,
+        "train_coverage": 0.89,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH22(35)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e290239d5b582e25e0d2fea2818566d044c69b72d4686e5de3c18256b2a2b934",
+        "identity_percent": 42.0,
+        "query_coverage": 0.942,
+        "train_coverage": 0.959,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FVI",
+            "EH34(29)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "8c16a71f938927e815c522006ce24fce1684f6627670b23d1852a7ab1bcd1127",
+        "identity_percent": 42.2,
+        "query_coverage": 0.893,
+        "train_coverage": 0.94,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH13(49)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "d0a8b1e6931e6280351c021bbaf90f4b46333d7cfde08ecfd6f4a3185007d26d",
+        "identity_percent": 40.7,
+        "query_coverage": 0.967,
+        "train_coverage": 0.986,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FVI",
+            "EH30(30)"
+          ]
+        ]
+      }
+    ]
+  }
+}

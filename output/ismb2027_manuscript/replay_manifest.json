@@ -1,12 +1,13 @@
 {
   "inputs_sha256": {
-    "submission_ezhit_archive_audit.json": "757213ca36d245658e37ac51d27bcd86f2d000110a5a538cf82dd599e38c2387",
+    "submission_ezhit_scope_audit.json": "d277dfef4cc4c7b3f2cadc6f0cadd6d7c2505b94e0c1c65ddb7bf62e6532a67b",
     "gao2014_matched_ezhit.json": "aba96c1e46d9fc113dc68e29d2b4924ef959c15498309862724cd904753c6230",
     "esterase2018_matched_local_pu.json": "2ef39ae293fa19a04747e2cd6c2af5d950430ad7e937f7647ff62f2c0bc5815e",
     "huang2015_matched_local_pu.json": "61d42774d77c0762cfbe21b2faa93b001e62542783c201b24eb05844012283ae",
-    "esterase2018_matched_local_pu_strict.json": "06cea8453fc68a276612d797cf3c64400fa06707dfa7663fcbaeec90b3b14c9e",
-    "huang2015_matched_local_pu_strict.json": "9641ca55856ae12f0124450531ab77825abc608bea50aa463da593612edc693d",
-    "esterase2018_matched_ezhit_strict.json": "0115bd3cf30a9113c4994a2f26ce58dba29a8c07ca9da011b312ff8c37208c05",
+    "esterase2018_matched_local_pu_strict.json": "a5dd1dcd54f9e362c26801baa1168f1edcb1c0634986a450f25a14db234b9a6a",
+    "huang2015_matched_local_pu_strict.json": "310d817ee834559e9d34b7ed70ff35c3e298d648826116e3fde84e622880c5c5",
+    "esterase2018_matched_ezhit_strict.json": "714d9e2c6089368f1a4d419f86372bcaab02790a48a4ad766c89b85cd82be6ff",
+    "esterase2018_matched_ezhit_scope.json": "3a6e0982537b5aee7bfd9e212ac35898a473d0fbdae263b332258abec33418c9",
     "esterase2018_matched_ezhit.json": "e6342dc570c15945c5f6a098a9fc6e96d634430f073f8d4b532203190c721d72"
   },
   "frozen_protocol": {
@@ -263,6 +264,399 @@
     ],
     "limits": "Exact sequences and stereo-aware reactions, with reversed direction folded. No sequence homology, alternative protonation states, or pretraining exposure were checked."
   },
+  "upstream_ezhit_scope": {
+    "panel": "esterase2018",
+    "exact_audit_sha256": "757213ca36d245658e37ac51d27bcd86f2d000110a5a538cf82dd599e38c2387",
+    "files": [
+      {
+        "file": "internal-training-test-set/train.csv",
+        "rows": 1445915,
+        "reaction_coverage": {
+          "generic_atom_marker": 428718,
+          "parseable": 1017197
+        },
+        "charge_normalized_reaction_overlap": {
+          "ethyl_acetate_hydrolysis": 66
+        },
+        "unusable_sequence_rows": 0
+      },
+      {
+        "file": "internal-training-test-set/valid.csv",
+        "rows": 67677,
+        "reaction_coverage": {
+          "generic_atom_marker": 23100,
+          "parseable": 44577
+        },
+        "charge_normalized_reaction_overlap": {},
+        "unusable_sequence_rows": 0
+      }
+    ],
+    "reaction_rule": "Neutralize formal charges with the RDKit Uncharger while retaining stereo, side components and multiplicity. Fold reversed direction as in the exact audit.",
+    "sequence_rule": "Search distinct alphabetic amino-acid strings from both archive members with MMseqs2. Retain alignments at 40% identity and 80% coverage of both sequences.",
+    "train_validation_unique_sequences": 158521,
+    "mmseqs_version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+    "search_arguments": [
+      "--min-seq-id",
+      "0.4",
+      "-c",
+      "0.8",
+      "--cov-mode",
+      "0",
+      "--alignment-mode",
+      "3",
+      "--format-output",
+      "query,target,pident,qcov,tcov",
+      "--threads",
+      "2",
+      "--createdb-mode",
+      "1",
+      "--shuffle",
+      "0",
+      "--prefilter-mode",
+      "1"
+    ],
+    "assay_sequences_with_hit": 26,
+    "best_hits": [
+      {
+        "train_sequence_sha256": "57aa838c52fefc8dc465201cdfacfc5ed23256d776121ac8fb129313d90627f0",
+        "identity_percent": 41.3,
+        "query_coverage": 0.903,
+        "train_coverage": 0.838,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH2(71)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "7040721ade2a7187acd2b151b635e8582689192a92433db8d3e0534dd85e1977",
+        "identity_percent": 64.9,
+        "query_coverage": 0.975,
+        "train_coverage": 0.971,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH63(20)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "b94c6361b1ab69e255dc5739a5073e29fd8fd40cd23d58fe5c2c195ac7d78bd2",
+        "identity_percent": 41.8,
+        "query_coverage": 0.888,
+        "train_coverage": 0.89,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH29(31)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "57aa838c52fefc8dc465201cdfacfc5ed23256d776121ac8fb129313d90627f0",
+        "identity_percent": 42.0,
+        "query_coverage": 0.99,
+        "train_coverage": 0.83,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH11(53)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "da484e09c03fef9642eb02a6d15ecb79137f418fc09ecf9cfb87a2c4388385fb",
+        "identity_percent": 63.3,
+        "query_coverage": 0.993,
+        "train_coverage": 0.99,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH19(37)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "d0a8b1e6931e6280351c021bbaf90f4b46333d7cfde08ecfd6f4a3185007d26d",
+        "identity_percent": 48.2,
+        "query_coverage": 0.89,
+        "train_coverage": 0.927,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FVI",
+            "EH59(21)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e9c0f6d08bace0adde84f616bbe6c1880cceeac476a8580aa43d27bdc817c3a5",
+        "identity_percent": 40.3,
+        "query_coverage": 0.818,
+        "train_coverage": 0.806,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH12(51)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e815a7b660607521a5ed63e0a9b2db00bc2ee2e6c9e64be73fe6208354a2fe40",
+        "identity_percent": 51.2,
+        "query_coverage": 0.978,
+        "train_coverage": 0.928,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH50(22)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e9c0f6d08bace0adde84f616bbe6c1880cceeac476a8580aa43d27bdc817c3a5",
+        "identity_percent": 46.2,
+        "query_coverage": 0.82,
+        "train_coverage": 0.806,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH35(29)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e9c0f6d08bace0adde84f616bbe6c1880cceeac476a8580aa43d27bdc817c3a5",
+        "identity_percent": 42.0,
+        "query_coverage": 0.817,
+        "train_coverage": 0.863,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH54(21)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "b94c6361b1ab69e255dc5739a5073e29fd8fd40cd23d58fe5c2c195ac7d78bd2",
+        "identity_percent": 42.6,
+        "query_coverage": 0.893,
+        "train_coverage": 0.903,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH9(61)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e815a7b660607521a5ed63e0a9b2db00bc2ee2e6c9e64be73fe6208354a2fe40",
+        "identity_percent": 55.3,
+        "query_coverage": 0.985,
+        "train_coverage": 0.924,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH38(28)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "7657af7d74a60eb18a6db45c8f52414e64e90fe00a107543c11bf0ade93b739c",
+        "identity_percent": 64.2,
+        "query_coverage": 0.982,
+        "train_coverage": 0.958,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH33(29)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "57aa838c52fefc8dc465201cdfacfc5ed23256d776121ac8fb129313d90627f0",
+        "identity_percent": 41.2,
+        "query_coverage": 0.86,
+        "train_coverage": 0.801,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH4(67)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "fd75008a4810dbd823faf33974be0cc267252fe3401f580354e29d40405d526a",
+        "identity_percent": 93.5,
+        "query_coverage": 1.0,
+        "train_coverage": 1.0,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FI",
+            "EH97(11)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "2f6b512a6ad02b934da718c689b0e1863f776dea42da16260554d38dc83c75a9",
+        "identity_percent": 50.5,
+        "query_coverage": 0.965,
+        "train_coverage": 1.0,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FII",
+            "EH98(11)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "7657af7d74a60eb18a6db45c8f52414e64e90fe00a107543c11bf0ade93b739c",
+        "identity_percent": 64.2,
+        "query_coverage": 0.982,
+        "train_coverage": 0.958,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH36(28)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "1381c38e87190069491bacc994cebf7391e72bc176415b60b361972cb7c4f058",
+        "identity_percent": 43.6,
+        "query_coverage": 0.828,
+        "train_coverage": 0.838,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH48(23)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "7657af7d74a60eb18a6db45c8f52414e64e90fe00a107543c11bf0ade93b739c",
+        "identity_percent": 64.2,
+        "query_coverage": 0.961,
+        "train_coverage": 0.958,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "C-C MCPh",
+            "EH17(39)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e9c0f6d08bace0adde84f616bbe6c1880cceeac476a8580aa43d27bdc817c3a5",
+        "identity_percent": 40.5,
+        "query_coverage": 0.818,
+        "train_coverage": 0.806,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH16(42)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "d0a8b1e6931e6280351c021bbaf90f4b46333d7cfde08ecfd6f4a3185007d26d",
+        "identity_percent": 43.7,
+        "query_coverage": 0.968,
+        "train_coverage": 0.972,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FVI",
+            "EH85(13)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "49ad0d435e4a897ecea20a55311356c6f29e3be43401fd07a667ebf250d0f78a",
+        "identity_percent": 45.5,
+        "query_coverage": 0.998,
+        "train_coverage": 0.996,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FVII",
+            "EH20(37)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "b94c6361b1ab69e255dc5739a5073e29fd8fd40cd23d58fe5c2c195ac7d78bd2",
+        "identity_percent": 41.4,
+        "query_coverage": 0.888,
+        "train_coverage": 0.89,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH22(35)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "e290239d5b582e25e0d2fea2818566d044c69b72d4686e5de3c18256b2a2b934",
+        "identity_percent": 42.0,
+        "query_coverage": 0.942,
+        "train_coverage": 0.959,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FVI",
+            "EH34(29)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "8c16a71f938927e815c522006ce24fce1684f6627670b23d1852a7ab1bcd1127",
+        "identity_percent": 42.2,
+        "query_coverage": 0.893,
+        "train_coverage": 0.94,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FIV",
+            "EH13(49)"
+          ]
+        ]
+      },
+      {
+        "train_sequence_sha256": "d0a8b1e6931e6280351c021bbaf90f4b46333d7cfde08ecfd6f4a3185007d26d",
+        "identity_percent": 40.7,
+        "query_coverage": 0.967,
+        "train_coverage": 0.986,
+        "assay_candidates": [
+          [
+            "esterase2018",
+            "FVI",
+            "EH30(30)"
+          ]
+        ]
+      }
+    ]
+  },
   "property_checkpoints": {
     "kcat": [
       "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288"
@@ -277,8 +671,8 @@
   "outputs_sha256": {
     "main_results.tsv": "4263453d11405d4f452775111529521b25607ab0641455fad69f4f7a80e68c34",
     "paired_queries.tsv": "d4b1c0e910f50d4d12381f858cce1057e6d4bb24f08aad02dbf5d2c9844c2f95",
-    "comparison_tables.tex": "ab55fbe2cb5f0e39cb929973145f12db3e5850bfe47a44dfcd17bc378c0e9e0c",
-    "sensitivity_results.tsv": "2a3e2e504673b1ce15ca895bc78932d30408109d6e916011181663aab2c4c1d4",
+    "comparison_tables.tex": "5a0a57a669571d1e124919c35888eebacb9ea40a107188c1ce9ce9cb092acac1",
+    "sensitivity_results.tsv": "9742b55abd6d1d8d7a58c174d088abe1c9f3457a6143c4878d4b7a89d41e55a3",
     "external_ezhit_results.tsv": "82868f4fea3f87e8cbd83c6deb904ef4eab16816acc7d6098594aed69b5b896f",
     "external_ezhit_paired.tsv": "e89979801e0f5ac776af444e3486e71c17e3820fd65f32075ecd2bbf0e8f76db"
   }

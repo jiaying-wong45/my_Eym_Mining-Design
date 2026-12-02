@@ -27,6 +27,7 @@ PROTOCOL = {
              "and evaluates kcat per reaction. Specificity is inferred once for the shared roster.",
     "scope": "Historical measured rosters. Study-level and query-level descriptive statistics only.",
 }
+EZHIT_EXPOSURE_MODES = {"ezhit_exact_and_property_homology": False, "ezhit_neighbors_and_reaction_equivalence": True}
 
 
 def mean_defined(records, metric):
@@ -35,18 +36,19 @@ def mean_defined(records, metric):
 
 
 def compare(panel_name, engine, path=None, *, property_audit=None, exclude_exact=False, exclude_local_training=False,
-            exclude_ezhit_training=False, evidence_out=None):
+            exclude_ezhit_training=False, exclude_ezhit_scope=False, evidence_out=None):
     panel, proteins = read_panel(panel_name)
     sensitivity = None
     if property_audit:
         if exclude_local_training and engine != "local_pu":
             raise ValueError("Local specificity exposure exclusion requires the corresponding local model")
-        if exclude_ezhit_training and engine != "ezhit":
+        if (exclude_ezhit_training or exclude_ezhit_scope) and engine != "ezhit":
             raise ValueError("EzHit exposure exclusion requires the corresponding model")
         target_ids = {query["id"] for query in panel["queries"]}
-        if exclude_ezhit_training:
-            panel, proteins, excluded = without_ezhit_exposure(panel, proteins, panel_name, property_audit)
-            mode = "ezhit_exact_and_property_homology"
+        if exclude_ezhit_training or exclude_ezhit_scope:
+            panel, proteins, excluded = without_ezhit_exposure(panel, proteins, panel_name, property_audit,
+                                                             extended=exclude_ezhit_scope)
+            mode = "ezhit_neighbors_and_reaction_equivalence" if exclude_ezhit_scope else "ezhit_exact_and_property_homology"
         else:
             panel, proteins, excluded = without_property_homologs(panel, proteins, panel_name, property_audit,
                                                                  include_local_pu=exclude_local_training)
@@ -167,15 +169,19 @@ def main():
                            help="Exclude local model sequence neighbors and known local specificity reactions")
     exclusion.add_argument("--exclude-ezhit-training", type=Path,
                            help="Exclude documented EzHit exact exposures and local property training neighbors")
+    exclusion.add_argument("--exclude-ezhit-scope", type=Path,
+                           help="Also exclude EzHit sequence neighbors and charge-normalized target matches")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--ezhit-scores", type=Path)
     source.add_argument("--local-pu", action="store_true")
     args = parser.parse_args()
     try:
         report = compare(args.panel, "local_pu" if args.local_pu else "ezhit", args.ezhit_scores,
-                         property_audit=args.exclude_property_homologs or args.exclude_local_training or args.exclude_ezhit_training,
+                         property_audit=(args.exclude_property_homologs or args.exclude_local_training
+                                         or args.exclude_ezhit_training or args.exclude_ezhit_scope),
                          exclude_exact=args.exclude_property_exact, exclude_local_training=bool(args.exclude_local_training),
                          exclude_ezhit_training=bool(args.exclude_ezhit_training),
+                         exclude_ezhit_scope=bool(args.exclude_ezhit_scope),
                          evidence_out=args.evidence_out)
         write_json(args.out, report)
     except (KeyError, OSError, ValueError, ImportError) as error:

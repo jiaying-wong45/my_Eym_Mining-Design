@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import mean
 
 from .screening import read_panel, without_ezhit_exposure, without_property_homologs
-from .screening_comparison import PROTOCOL
+from .screening_comparison import EZHIT_EXPOSURE_MODES, PROTOCOL
 from .screening_panels import PANELS
 from .sources import ROOT, digest, write_json
 
@@ -37,11 +37,12 @@ def summarize(path, audit, audit_path):
     frozen_panel, proteins = read_panel(study)
     if sensitivity := report["property_homology_sensitivity"]:
         mode = sensitivity["mode"]
-        if (mode not in {"exact_or_homology", "local_models_homology_and_exact_reactions", "ezhit_exact_and_property_homology"}
+        if (mode not in {"exact_or_homology", "local_models_homology_and_exact_reactions", *EZHIT_EXPOSURE_MODES}
                 or sensitivity["audit_sha256"] != digest(audit_path)):
             raise ValueError(f"Sensitivity result does not match the selected audit for {study}")
-        if mode == "ezhit_exact_and_property_homology":
-            frozen_panel, proteins, excluded = without_ezhit_exposure(frozen_panel, proteins, study, audit_path)
+        if mode in EZHIT_EXPOSURE_MODES:
+            frozen_panel, proteins, excluded = without_ezhit_exposure(frozen_panel, proteins, study, audit_path,
+                                                                     extended=EZHIT_EXPOSURE_MODES[mode])
         else:
             frozen_panel, proteins, excluded = without_property_homologs(
                 frozen_panel, proteins, study, audit_path, include_local_pu=mode == "local_models_homology_and_exact_reactions"
@@ -123,6 +124,36 @@ def latex_body(reports, records):
     ])
 
 
+def ezhit_latex_table(external, sensitivity):
+    if not external:
+        return ""
+    methods = ("specificity", "fixed_budget", "adaptive")
+    labels = {"ezhit_exact_and_property_homology": "Exact exposure filter",
+              "ezhit_neighbors_and_reaction_equivalence": "Extended exposure filter"}
+    groups = [("Full measured roster", external)]
+    for mode in EZHIT_EXPOSURE_MODES:
+        rows = [row for row in sensitivity if row["analysis"] == mode and row["panel"] == external[0]["panel"]]
+        if rows:
+            groups.append((labels[mode], rows))
+    lines = []
+    for label, rows in groups:
+        selected = {row["method"]: row for row in rows}
+        sample = selected["specificity"]
+        cells = [label, str(sample["candidates"]), str(sample["queries"])]
+        for method in methods:
+            row = selected[method]
+            detections = round(row["mean_detected"] * row["queries"])
+            selections = row["top_k"] * row["queries"]
+            cells.append(f"{detections}/{selections} ({row['physical_calls']})")
+        lines.append(" & ".join(cells) + r" \\")
+    return "\n".join([r"\begin{table*}[t]",
+                      r"\caption{Published EzHit esterase comparison. Cells report detected candidates per total selections "
+                      r"and auxiliary calls after cache lookup in parentheses.\label{tab:ezhit}}",
+                      r"\begin{tabular}{lrrrrr}", r"\hline",
+                      r"Roster & Enzymes & Reactions & EzHit alone & Fixed budget & Adaptive \\",
+                      r"\hline", *lines, r"\hline", r"\end{tabular}", r"\end{table*}", ""])
+
+
 def build(results, out, audit_path, sensitivity_paths=(), external_path=None):
     audit = json.loads(audit_path.read_text(encoding="utf-8"))
     reports, comparison, paired = [], [], []
@@ -159,7 +190,8 @@ def build(results, out, audit_path, sensitivity_paths=(), external_path=None):
     out.mkdir(parents=True, exist_ok=True)
     write_tsv(out / "main_results.tsv", comparison)
     write_tsv(out / "paired_queries.tsv", paired)
-    (out / "comparison_tables.tex").write_text(latex_body(reports, comparison), encoding="utf-8")
+    (out / "comparison_tables.tex").write_text(latex_body(reports, comparison) + ezhit_latex_table(external_rows, sensitivity_rows),
+                                               encoding="utf-8", newline="\n")
     outputs = ["main_results.tsv", "paired_queries.tsv", "comparison_tables.tex"]
     if sensitivity_rows:
         write_tsv(out / "sensitivity_results.tsv", sensitivity_rows)
@@ -178,6 +210,7 @@ def build(results, out, audit_path, sensitivity_paths=(), external_path=None):
         "cross_study_exact_reactions": audit["exact_reaction_overlap"],
         "external_ezhit": external_provenance,
         "upstream_ezhit_audit": audit["ezhit_upstream"],
+        "upstream_ezhit_scope": audit.get("ezhit_scope_extension"),
         "property_checkpoints": {metric: sorted({checksum for report in reports
                                                  for query in report["by_query"].values()
                                                  for row in query.values()
