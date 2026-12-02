@@ -1,0 +1,319 @@
+{
+  "properties": {
+    "kcat": {
+      "target": "log10(kcat / s⁻¹)",
+      "grouping": "CatPred 作者 40% 子集留出并移除冲突簇",
+      "architecture": "ExtraTreesRegressor",
+      "encoder": "composition",
+      "artifact_sha256": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+      "split_sha256": "92852703879603f3cb67cdcd27e120a777be707b38817eee1b76ea573ab30946",
+      "test_predictions_sha256": "2ae7ddee88b7eab685dc35e808f5ff441f6533141748a6a0ec13c26882b94768",
+      "sources_sha256": {
+        "kcat.csv": "1b42e2523be7ae55959fc277d1873713812e8000090bf4512c100e66c827f949",
+        "kcat_ood40.csv": "67b548cd7a3cb3f2ed344702a7d0e1ffa5a54128c3cd02f224081023b619a74e"
+      },
+      "source_rows_per_split": {
+        "train": {
+          "kcat.csv": 18968
+        },
+        "validation": {
+          "kcat.csv": 3907
+        },
+        "test": {
+          "kcat_ood40.csv": 160
+        }
+      },
+      "training_validation_group_overlap": 0,
+      "training_validation_exact_sequence_overlap": 0,
+      "test_development_exact_sequence_overlap": 0,
+      "test_development_reported_group_overlap": 0,
+      "homology_rule": [
+        "--min-seq-id",
+        "0.4",
+        "-c",
+        "0.8",
+        "--cov-mode",
+        "0",
+        "--alignment-mode",
+        "3",
+        "--format-output",
+        "query,target,pident,qcov,tcov",
+        "--threads",
+        "2",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--prefilter-mode",
+        "1"
+      ],
+      "unique_test_sequences": 157,
+      "test_sequences_with_neighbor": 5,
+      "test_rows_with_neighbor": 5,
+      "test_metrics": {
+        "all_test": {
+          "mae": 1.2343414873314444,
+          "rmse": 1.5955216361244042,
+          "pearson": 0.3989040489767524,
+          "spearman": 0.34578933378637144,
+          "mean_prediction_minus_observed": -0.048632883414484816,
+          "interval_radius": 2.503216986630668,
+          "covered": 136,
+          "n": 160
+        },
+        "without_train_validation_neighbors": {
+          "mae": 1.2600581460972275,
+          "rmse": 1.6178468727702862,
+          "pearson": 0.3816525219997801,
+          "spearman": 0.32642265390554637,
+          "mean_prediction_minus_observed": -0.04298189010606937,
+          "interval_radius": 2.503216986630668,
+          "covered": 131,
+          "n": 155
+        }
+      },
+      "constant_baseline": {
+        "mae": 1.3605147823887114,
+        "rmse": 1.7445213004421785,
+        "pearson": null,
+        "spearman": null
+      },
+      "calibration": {
+        "validation_n": 3907,
+        "reported_p90_radius": 2.503216986630668,
+        "validation_empirical_coverage": 0.8999232147427694,
+        "kind": "approximate marginal residual interval; no test labels fitted"
+      },
+      "chemistry": {
+        "test_records_with_seen_exact_substrate_string": 100,
+        "test_records_with_missing_temperature_or_ph": 13
+      }
+    },
+    "tm": {
+      "target": "熔解温度 Tm（°C）",
+      "grouping": "TmProt 作者 ProMelt 25% 最大序列一致性划分",
+      "architecture": "ExtraTreesRegressor",
+      "encoder": "composition",
+      "artifact_sha256": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+      "split_sha256": "e1380217d95c550413e0f56530cbe165593b00f8af6524b0cdaccdc7dfe9974f",
+      "test_predictions_sha256": "e70f2b030af17288ea60647113c2fed29d268fa23644c5fedce70ff0c19fa4e0",
+      "sources_sha256": {
+        "test_promelt_seq.csv": "ef6ab8bf24305f12480a827079fc7b209edba0fcf8e56f079ad4103ded8a5da4",
+        "train_promelt_seq.csv": "801c6dcc39bf99ed4aa9951c0259afdcc9e9d2167e5c50e5c088d101a206949f"
+      },
+      "source_rows_per_split": {
+        "train": {
+          "train_promelt_seq.csv": 27527
+        },
+        "validation": {
+          "train_promelt_seq.csv": 6898
+        },
+        "test": {
+          "test_promelt_seq.csv": 6398
+        }
+      },
+      "training_validation_group_overlap": 0,
+      "training_validation_exact_sequence_overlap": 0,
+      "test_development_exact_sequence_overlap": 0,
+      "test_development_reported_group_overlap": 0,
+      "homology_rule": [
+        "--min-seq-id",
+        "0.4",
+        "-c",
+        "0.8",
+        "--cov-mode",
+        "0",
+        "--alignment-mode",
+        "3",
+        "--format-output",
+        "query,target,pident,qcov,tcov",
+        "--threads",
+        "2",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--prefilter-mode",
+        "1"
+      ],
+      "unique_test_sequences": 6398,
+      "test_sequences_with_neighbor": 946,
+      "test_rows_with_neighbor": 946,
+      "test_metrics": {
+        "all_test": {
+          "mae": 5.081321389555841,
+          "rmse": 6.823129795101127,
+          "pearson": 0.7342890874171749,
+          "spearman": 0.4349390200688746,
+          "mean_prediction_minus_observed": 0.05494193295482036,
+          "interval_radius": 11.398180311458333,
+          "covered": 5846,
+          "n": 6398
+        },
+        "without_train_validation_neighbors": {
+          "mae": 4.974098563347766,
+          "rmse": 6.687974717048722,
+          "pearson": 0.740687822407885,
+          "spearman": 0.4386667048337249,
+          "mean_prediction_minus_observed": 0.08307145679206838,
+          "interval_radius": 11.398180311458333,
+          "covered": 5005,
+          "n": 5452
+        }
+      },
+      "constant_baseline": {
+        "mae": 6.4662683963738665,
+        "rmse": 10.014001346884665,
+        "pearson": null,
+        "spearman": null
+      },
+      "calibration": {
+        "validation_n": 6898,
+        "reported_p90_radius": 11.398180311458333,
+        "validation_empirical_coverage": 0.8999710060887214,
+        "kind": "approximate marginal residual interval; no test labels fitted"
+      },
+      "chemistry": null
+    },
+    "solubility": {
+      "target": "E. coli 可溶表达",
+      "grouping": "NetSolP 作者 PSI Biology 训练及独立 NESG 测试集",
+      "architecture": "ExtraTreesClassifier",
+      "encoder": "composition",
+      "artifact_sha256": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3",
+      "split_sha256": "bd25795ed2ffe7bc787904a429222a4eda062280a3857c2de4c7b6a13e604008",
+      "test_predictions_sha256": "ec3c9fe79b6e38bdb268990942415fda1367070d78adc4c67ee23bde3ba7f937",
+      "sources_sha256": {
+        "NESG_testset.csv": "2e1add8a80bf4ef90efc600c8b5302e68f43c1339c922b8d003da8f405bb99fd",
+        "PSI_Biology_solubility_trainset.csv": "6c25f1fe86895276ccc8cf909033e9fe4e27fb47be09557d3cefaf37622f31dc"
+      },
+      "source_rows_per_split": {
+        "train": {
+          "PSI_Biology_solubility_trainset.csv": 8188
+        },
+        "validation": {
+          "PSI_Biology_solubility_trainset.csv": 2921
+        },
+        "test": {
+          "NESG_testset.csv": 1323
+        }
+      },
+      "training_validation_group_overlap": 0,
+      "training_validation_exact_sequence_overlap": 0,
+      "test_development_exact_sequence_overlap": 0,
+      "test_development_reported_group_overlap": 0,
+      "homology_rule": [
+        "--min-seq-id",
+        "0.4",
+        "-c",
+        "0.8",
+        "--cov-mode",
+        "0",
+        "--alignment-mode",
+        "3",
+        "--format-output",
+        "query,target,pident,qcov,tcov",
+        "--threads",
+        "2",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--prefilter-mode",
+        "1"
+      ],
+      "unique_test_sequences": 1323,
+      "test_sequences_with_neighbor": 77,
+      "test_rows_with_neighbor": 77,
+      "test_metrics": {
+        "all_test": {
+          "auroc": 0.6667497938281786,
+          "auprc": 0.7724807753219036,
+          "brier": 0.2137688155062116,
+          "n": 1323,
+          "prevalence": 0.636432350718065
+        },
+        "without_train_validation_neighbors": {
+          "auroc": 0.6656313238270036,
+          "auprc": 0.767670226379535,
+          "brier": 0.2153116732835038,
+          "n": 1246,
+          "prevalence": 0.6316211878009631
+        }
+      },
+      "constant_baseline": {
+        "auroc": 0.5,
+        "auprc": 0.636432350718065,
+        "brier": 0.23171245065238424
+      },
+      "calibration": null,
+      "chemistry": null
+    }
+  },
+  "gao_turnover": {
+    "source_doi": "10.1128/JB.02194-14",
+    "exposure_audit_sha256": "d277dfef4cc4c7b3f2cadc6f0cadd6d7c2505b94e0c1c65ddb7bf62e6532a67b",
+    "by_query": {
+      "pnp_beta_glucoside_hydrolysis": {
+        "substrate_smiles": "OC[C@H]1O[C@@H](Oc2ccc([N+](=O)[O-])cc2)[C@H](O)[C@@H](O)[C@@H]1O",
+        "ph": 7.4,
+        "temperature_c": 30,
+        "reaction_exposure_counts": {
+          "all_source_rows_matching_exact_normalized_reaction": 9,
+          "train_validation_records_matching_exact_normalized_reaction": 9
+        },
+        "rows": [
+          {
+            "accession": "F4H7E6",
+            "observed_s_inv": 32.27,
+            "predicted_s_inv": 20.57488997310872,
+            "with_train_validation_neighbor": true,
+            "family": "GH1"
+          },
+          {
+            "accession": "F4H4T8",
+            "observed_s_inv": 172.29,
+            "predicted_s_inv": 12.944295746707569,
+            "with_train_validation_neighbor": false,
+            "family": "GH3"
+          },
+          {
+            "accession": "F4H851",
+            "observed_s_inv": 0.71,
+            "predicted_s_inv": 9.83063165375346,
+            "with_train_validation_neighbor": false,
+            "family": "GH3"
+          },
+          {
+            "accession": "F4H1R5",
+            "observed_s_inv": 32.03,
+            "predicted_s_inv": 20.060213896493188,
+            "with_train_validation_neighbor": true,
+            "family": "GH3"
+          }
+        ],
+        "all": {
+          "mae": 0.6660468855426258,
+          "rmse": 0.8133121841135579,
+          "pearson": 0.5541319256033206,
+          "spearman": 0.39999999999999997,
+          "mean_prediction_minus_observed": -0.09538534803969356,
+          "interval_radius": 2.503216986630668,
+          "covered": 4,
+          "n": 4
+        },
+        "without_known_sequence_neighbors": {
+          "mae": 1.132752359508933,
+          "rmse": 1.132784783238716,
+          "pearson": 1.0,
+          "spearman": 0.9999999999999999,
+          "mean_prediction_minus_observed": 0.008570715496931447,
+          "interval_radius": 2.503216986630668,
+          "covered": 2,
+          "n": 2
+        }
+      }
+    },
+    "independent_calibration_status": "descriptive checks only; no case-level calibration fitted"
+  }
+}

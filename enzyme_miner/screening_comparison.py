@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 from statistics import mean
 
-from .screening import (audit_property_overlap, evaluate, exact_property_exposure, local_pu_scores, rank,
+from .screening import (audit_property_overlap, evaluate, exact_property_exposure, local_pu_scores, property_scores, rank,
                         read_panel, reuse_specificity, sequence_property_scorer, without_candidates,
                         without_ezhit_exposure, without_property_homologs)
 from .screening_panels import PANELS
@@ -36,7 +36,7 @@ def mean_defined(records, metric):
 
 
 def compare(panel_name, engine, path=None, *, property_audit=None, exclude_exact=False, exclude_local_training=False,
-            exclude_ezhit_training=False, exclude_ezhit_scope=False, evidence_out=None):
+            exclude_ezhit_training=False, exclude_ezhit_scope=False, evidence_out=None, cold_cache=False):
     panel, proteins = read_panel(panel_name)
     sensitivity = None
     if property_audit:
@@ -70,7 +70,7 @@ def compare(panel_name, engine, path=None, *, property_audit=None, exclude_exact
         scores, provenance = local_pu_scores(panel, proteins)
 
     methods = PROTOCOL["methods"]
-    scorers = {name: sequence_property_scorer() for name in methods}
+    scorers = {name: property_scores if cold_cache else sequence_property_scorer() for name in methods}
     fingerprints = {key: sequence_key(row) for key, row in proteins.items()} if evidence_out else {}
     evidence = []
     by_query = {}
@@ -104,6 +104,12 @@ def compare(panel_name, engine, path=None, *, property_audit=None, exclude_exact
         if any(by_method[method]["cost"]["allocated_candidate_metric_calls"] != 3 * budget
                for method in ("fixed_budget", "adaptive")):
             raise ValueError(f"Candidate-metric allocation differs from the fixed protocol for {query_id}")
+        if cold_cache and any(
+            by_method[method]["cost"]["requested_candidate_metric_calls"] != 3 * budget
+            or sum(by_method[method]["cost"]["available"].values()) != 3 * budget
+            for method in ("fixed_budget", "adaptive")
+        ):
+            raise ValueError(f"Cold-cache comparison needs equal and complete inference for {query_id}")
         if evidence_out:
             if full_properties.keys() != proteins.keys() or set(observations.values()) - {"detected", "not_detected"}:
                 raise ValueError(f"The independent table replay requires a fully measured and scored roster: {query_id}")
@@ -143,7 +149,9 @@ def compare(panel_name, engine, path=None, *, property_audit=None, exclude_exact
         paired[query_id]["requested_candidate_metric_calls"] = (
             adaptive["cost"]["requested_candidate_metric_calls"] - fixed["cost"]["requested_candidate_metric_calls"]
         )
-    return {"protocol": PROTOCOL, "panel": panel_name, "panel_sha256": digest(PANELS[panel_name]),
+    protocol = {**PROTOCOL, "cache": "No auxiliary score reuse. Each metric is scored once on its selected batch per query. "
+                                   "Specificity is inferred once for the shared roster."} if cold_cache else PROTOCOL
+    return {"protocol": protocol, "panel": panel_name, "panel_sha256": digest(PANELS[panel_name]),
             "source": panel["source"], "study_role": "development" if development else "external_replay",
             "query_order": list(by_query), "top_k": top_k, "budget": budget, "n_candidates": len(proteins),
             "assay_counts": dict(Counter(value for query in panel["queries"] for value in query["observations"].values())),
@@ -162,6 +170,8 @@ def main():
     parser.add_argument("--panel", required=True, choices=PANELS)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--evidence-out", type=Path, help="Export scored inputs and measured outcomes for clean table replay")
+    parser.add_argument("--cold-cache", action="store_true",
+                        help="Disable auxiliary score reuse and require equal complete fixed/adaptive inference")
     exclusion = parser.add_mutually_exclusive_group()
     exclusion.add_argument("--exclude-property-homologs", type=Path)
     exclusion.add_argument("--exclude-property-exact", action="store_true")
@@ -182,7 +192,7 @@ def main():
                          exclude_exact=args.exclude_property_exact, exclude_local_training=bool(args.exclude_local_training),
                          exclude_ezhit_training=bool(args.exclude_ezhit_training),
                          exclude_ezhit_scope=bool(args.exclude_ezhit_scope),
-                         evidence_out=args.evidence_out)
+                         evidence_out=args.evidence_out, cold_cache=args.cold_cache)
         write_json(args.out, report)
     except (KeyError, OSError, ValueError, ImportError) as error:
         parser.error(str(error))

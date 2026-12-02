@@ -1,0 +1,565 @@
+panel	query	method	family_or_subgroup	positive	in_top_k	recall_at_k
+gao2014	cellobiose_hydrolysis	specificity	GH1	1	0	0.0
+gao2014	cellobiose_hydrolysis	specificity	GH3	1	1	1.0
+gao2014	cellobiose_hydrolysis	kcat_only	GH1	1	1	1.0
+gao2014	cellobiose_hydrolysis	kcat_only	GH3	1	1	1.0
+gao2014	cellobiose_hydrolysis	property_fusion	GH1	1	1	1.0
+gao2014	cellobiose_hydrolysis	property_fusion	GH3	1	0	0.0
+gao2014	cellobiose_hydrolysis	fixed_fusion	GH1	1	0	0.0
+gao2014	cellobiose_hydrolysis	fixed_fusion	GH3	1	0	0.0
+gao2014	cellobiose_hydrolysis	fixed_budget	GH1	1	0	0.0
+gao2014	cellobiose_hydrolysis	fixed_budget	GH3	1	1	1.0
+gao2014	cellobiose_hydrolysis	adaptive	GH1	1	0	0.0
+gao2014	cellobiose_hydrolysis	adaptive	GH3	1	1	1.0
+gao2014	sophorose_hydrolysis	specificity	GH1	1	0	0.0
+gao2014	sophorose_hydrolysis	specificity	GH3	1	0	0.0
+gao2014	sophorose_hydrolysis	kcat_only	GH1	1	1	1.0
+gao2014	sophorose_hydrolysis	kcat_only	GH3	1	1	1.0
+gao2014	sophorose_hydrolysis	property_fusion	GH1	1	1	1.0
+gao2014	sophorose_hydrolysis	property_fusion	GH3	1	0	0.0
+gao2014	sophorose_hydrolysis	fixed_fusion	GH1	1	0	0.0
+gao2014	sophorose_hydrolysis	fixed_fusion	GH3	1	0	0.0
+gao2014	sophorose_hydrolysis	fixed_budget	GH1	1	0	0.0
+gao2014	sophorose_hydrolysis	fixed_budget	GH3	1	0	0.0
+gao2014	sophorose_hydrolysis	adaptive	GH1	1	0	0.0
+gao2014	sophorose_hydrolysis	adaptive	GH3	1	0	0.0
+gao2014	laminaribiose_hydrolysis	specificity	GH1	1	0	0.0
+gao2014	laminaribiose_hydrolysis	specificity	GH3	1	0	0.0
+gao2014	laminaribiose_hydrolysis	kcat_only	GH1	1	1	1.0
+gao2014	laminaribiose_hydrolysis	kcat_only	GH3	1	1	1.0
+gao2014	laminaribiose_hydrolysis	property_fusion	GH1	1	1	1.0
+gao2014	laminaribiose_hydrolysis	property_fusion	GH3	1	0	0.0
+gao2014	laminaribiose_hydrolysis	fixed_fusion	GH1	1	0	0.0
+gao2014	laminaribiose_hydrolysis	fixed_fusion	GH3	1	0	0.0
+gao2014	laminaribiose_hydrolysis	fixed_budget	GH1	1	0	0.0
+gao2014	laminaribiose_hydrolysis	fixed_budget	GH3	1	0	0.0
+gao2014	laminaribiose_hydrolysis	adaptive	GH1	1	0	0.0
+gao2014	laminaribiose_hydrolysis	adaptive	GH3	1	0	0.0
+gao2014	xylobiose_hydrolysis	specificity	GH3	1	1	1.0
+gao2014	xylobiose_hydrolysis	kcat_only	GH3	1	0	0.0
+gao2014	xylobiose_hydrolysis	property_fusion	GH3	1	0	0.0
+gao2014	xylobiose_hydrolysis	fixed_fusion	GH3	1	1	1.0
+gao2014	xylobiose_hydrolysis	fixed_budget	GH3	1	1	1.0
+gao2014	xylobiose_hydrolysis	adaptive	GH3	1	0	0.0
+gao2014	pnp_beta_glucoside_hydrolysis	specificity	GH1	1	0	0.0
+gao2014	pnp_beta_glucoside_hydrolysis	specificity	GH3	3	1	0.3333333333333333
+gao2014	pnp_beta_glucoside_hydrolysis	kcat_only	GH1	1	1	1.0
+gao2014	pnp_beta_glucoside_hydrolysis	kcat_only	GH3	3	1	0.3333333333333333
+gao2014	pnp_beta_glucoside_hydrolysis	property_fusion	GH1	1	1	1.0
+gao2014	pnp_beta_glucoside_hydrolysis	property_fusion	GH3	3	1	0.3333333333333333
+gao2014	pnp_beta_glucoside_hydrolysis	fixed_fusion	GH1	1	0	0.0
+gao2014	pnp_beta_glucoside_hydrolysis	fixed_fusion	GH3	3	1	0.3333333333333333
+gao2014	pnp_beta_glucoside_hydrolysis	fixed_budget	GH1	1	0	0.0
+gao2014	pnp_beta_glucoside_hydrolysis	fixed_budget	GH3	3	1	0.3333333333333333
+gao2014	pnp_beta_glucoside_hydrolysis	adaptive	GH1	1	0	0.0
+gao2014	pnp_beta_glucoside_hydrolysis	adaptive	GH3	3	1	0.3333333333333333
+esterase2018	hexyl_acetate_hydrolysis	specificity	C-C MCPh	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	specificity	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	specificity	FIV	24	4	0.16666666666666666
+esterase2018	hexyl_acetate_hydrolysis	specificity	FV	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	kcat_only	C-C MCPh	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	kcat_only	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	kcat_only	FIV	24	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	kcat_only	FV	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	property_fusion	C-C MCPh	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	property_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	property_fusion	FIV	24	1	0.041666666666666664
+esterase2018	hexyl_acetate_hydrolysis	property_fusion	FV	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	fixed_fusion	C-C MCPh	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	fixed_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	fixed_fusion	FIV	24	4	0.16666666666666666
+esterase2018	hexyl_acetate_hydrolysis	fixed_fusion	FV	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	fixed_budget	C-C MCPh	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	fixed_budget	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	fixed_budget	FIV	24	4	0.16666666666666666
+esterase2018	hexyl_acetate_hydrolysis	fixed_budget	FV	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	adaptive	C-C MCPh	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	adaptive	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	hexyl_acetate_hydrolysis	adaptive	FIV	24	4	0.16666666666666666
+esterase2018	hexyl_acetate_hydrolysis	adaptive	FV	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	specificity	C-C MCPh	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	specificity	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	specificity	FI	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	specificity	FIV	22	4	0.18181818181818182
+esterase2018	octyl_acetate_hydrolysis	specificity	FV	2	0	0.0
+esterase2018	octyl_acetate_hydrolysis	kcat_only	C-C MCPh	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	kcat_only	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	kcat_only	FI	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	kcat_only	FIV	22	0	0.0
+esterase2018	octyl_acetate_hydrolysis	kcat_only	FV	2	0	0.0
+esterase2018	octyl_acetate_hydrolysis	property_fusion	C-C MCPh	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	property_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	property_fusion	FI	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	property_fusion	FIV	22	2	0.09090909090909091
+esterase2018	octyl_acetate_hydrolysis	property_fusion	FV	2	0	0.0
+esterase2018	octyl_acetate_hydrolysis	fixed_fusion	C-C MCPh	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	fixed_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	fixed_fusion	FI	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	fixed_fusion	FIV	22	4	0.18181818181818182
+esterase2018	octyl_acetate_hydrolysis	fixed_fusion	FV	2	0	0.0
+esterase2018	octyl_acetate_hydrolysis	fixed_budget	C-C MCPh	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	fixed_budget	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	fixed_budget	FI	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	fixed_budget	FIV	22	4	0.18181818181818182
+esterase2018	octyl_acetate_hydrolysis	fixed_budget	FV	2	0	0.0
+esterase2018	octyl_acetate_hydrolysis	adaptive	C-C MCPh	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	adaptive	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	adaptive	FI	1	0	0.0
+esterase2018	octyl_acetate_hydrolysis	adaptive	FIV	22	4	0.18181818181818182
+esterase2018	octyl_acetate_hydrolysis	adaptive	FV	2	0	0.0
+esterase2018	ethyl_acetate_hydrolysis	specificity	FIV	7	0	0.0
+esterase2018	ethyl_acetate_hydrolysis	specificity	FVII	1	0	0.0
+esterase2018	ethyl_acetate_hydrolysis	kcat_only	FIV	7	0	0.0
+esterase2018	ethyl_acetate_hydrolysis	kcat_only	FVII	1	0	0.0
+esterase2018	ethyl_acetate_hydrolysis	property_fusion	FIV	7	0	0.0
+esterase2018	ethyl_acetate_hydrolysis	property_fusion	FVII	1	0	0.0
+esterase2018	ethyl_acetate_hydrolysis	fixed_fusion	FIV	7	0	0.0
+esterase2018	ethyl_acetate_hydrolysis	fixed_fusion	FVII	1	0	0.0
+esterase2018	ethyl_acetate_hydrolysis	fixed_budget	FIV	7	0	0.0
+esterase2018	ethyl_acetate_hydrolysis	fixed_budget	FVII	1	0	0.0
+esterase2018	ethyl_acetate_hydrolysis	adaptive	FIV	7	0	0.0
+esterase2018	ethyl_acetate_hydrolysis	adaptive	FVII	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	specificity	C-C MCPh	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	specificity	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	specificity	FI	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	specificity	FII	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	specificity	FIV	23	0	0.0
+esterase2018	propyl_acetate_hydrolysis	specificity	FV	3	0	0.0
+esterase2018	propyl_acetate_hydrolysis	specificity	FVII	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	kcat_only	C-C MCPh	1	1	1.0
+esterase2018	propyl_acetate_hydrolysis	kcat_only	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	kcat_only	FI	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	kcat_only	FII	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	kcat_only	FIV	23	2	0.08695652173913043
+esterase2018	propyl_acetate_hydrolysis	kcat_only	FV	3	0	0.0
+esterase2018	propyl_acetate_hydrolysis	kcat_only	FVII	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	property_fusion	C-C MCPh	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	property_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	property_fusion	FI	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	property_fusion	FII	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	property_fusion	FIV	23	2	0.08695652173913043
+esterase2018	propyl_acetate_hydrolysis	property_fusion	FV	3	0	0.0
+esterase2018	propyl_acetate_hydrolysis	property_fusion	FVII	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_fusion	C-C MCPh	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_fusion	FI	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_fusion	FII	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_fusion	FIV	23	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_fusion	FV	3	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_fusion	FVII	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_budget	C-C MCPh	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_budget	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_budget	FI	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_budget	FII	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_budget	FIV	23	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_budget	FV	3	0	0.0
+esterase2018	propyl_acetate_hydrolysis	fixed_budget	FVII	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	adaptive	C-C MCPh	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	adaptive	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	adaptive	FI	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	adaptive	FII	1	0	0.0
+esterase2018	propyl_acetate_hydrolysis	adaptive	FIV	23	0	0.0
+esterase2018	propyl_acetate_hydrolysis	adaptive	FV	3	0	0.0
+esterase2018	propyl_acetate_hydrolysis	adaptive	FVII	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	specificity	C-C MCPh	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	specificity	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	specificity	FI	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	specificity	FIV	25	3	0.12
+esterase2018	butyl_acetate_hydrolysis	specificity	FV	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	specificity	FVI	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	specificity	FVII	2	0	0.0
+esterase2018	butyl_acetate_hydrolysis	kcat_only	C-C MCPh	1	1	1.0
+esterase2018	butyl_acetate_hydrolysis	kcat_only	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	kcat_only	FI	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	kcat_only	FIV	25	2	0.08
+esterase2018	butyl_acetate_hydrolysis	kcat_only	FV	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	kcat_only	FVI	1	1	1.0
+esterase2018	butyl_acetate_hydrolysis	kcat_only	FVII	2	0	0.0
+esterase2018	butyl_acetate_hydrolysis	property_fusion	C-C MCPh	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	property_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	property_fusion	FI	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	property_fusion	FIV	25	2	0.08
+esterase2018	butyl_acetate_hydrolysis	property_fusion	FV	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	property_fusion	FVI	1	1	1.0
+esterase2018	butyl_acetate_hydrolysis	property_fusion	FVII	2	0	0.0
+esterase2018	butyl_acetate_hydrolysis	fixed_fusion	C-C MCPh	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	fixed_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	fixed_fusion	FI	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	fixed_fusion	FIV	25	3	0.12
+esterase2018	butyl_acetate_hydrolysis	fixed_fusion	FV	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	fixed_fusion	FVI	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	fixed_fusion	FVII	2	0	0.0
+esterase2018	butyl_acetate_hydrolysis	fixed_budget	C-C MCPh	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	fixed_budget	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	fixed_budget	FI	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	fixed_budget	FIV	25	3	0.12
+esterase2018	butyl_acetate_hydrolysis	fixed_budget	FV	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	fixed_budget	FVI	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	fixed_budget	FVII	2	0	0.0
+esterase2018	butyl_acetate_hydrolysis	adaptive	C-C MCPh	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	adaptive	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	adaptive	FI	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	adaptive	FIV	25	3	0.12
+esterase2018	butyl_acetate_hydrolysis	adaptive	FV	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	adaptive	FVI	1	0	0.0
+esterase2018	butyl_acetate_hydrolysis	adaptive	FVII	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	specificity	HADSF/C1.2.2	2	1	0.5
+huang2015	d_ribose_5_phosphate_hydrolysis	specificity	HADSF/C1.3	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	specificity	HADSF/C1.5	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	specificity	HADSF/C1.5.1	5	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	specificity	HADSF/C1.5.4	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	specificity	HADSF/C1.5.6	16	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	specificity	HADSF/C1.6.1	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	specificity	HADSF/C2.A	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	specificity	HADSF/C2.B	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	specificity	HADSF/C2.B.1	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	specificity	HADSF/C2.B.4	20	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	kcat_only	HADSF/C1.2.2	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	kcat_only	HADSF/C1.3	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	kcat_only	HADSF/C1.5	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	kcat_only	HADSF/C1.5.1	5	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	kcat_only	HADSF/C1.5.4	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	kcat_only	HADSF/C1.5.6	16	1	0.0625
+huang2015	d_ribose_5_phosphate_hydrolysis	kcat_only	HADSF/C1.6.1	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	kcat_only	HADSF/C2.A	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	kcat_only	HADSF/C2.B	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	kcat_only	HADSF/C2.B.1	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	kcat_only	HADSF/C2.B.4	20	2	0.1
+huang2015	d_ribose_5_phosphate_hydrolysis	property_fusion	HADSF/C1.2.2	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	property_fusion	HADSF/C1.3	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	property_fusion	HADSF/C1.5	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	property_fusion	HADSF/C1.5.1	5	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	property_fusion	HADSF/C1.5.4	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	property_fusion	HADSF/C1.5.6	16	1	0.0625
+huang2015	d_ribose_5_phosphate_hydrolysis	property_fusion	HADSF/C1.6.1	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	property_fusion	HADSF/C2.A	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	property_fusion	HADSF/C2.B	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	property_fusion	HADSF/C2.B.1	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	property_fusion	HADSF/C2.B.4	20	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_fusion	HADSF/C1.2.2	2	1	0.5
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_fusion	HADSF/C1.3	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.1	5	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.4	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.6	16	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_fusion	HADSF/C1.6.1	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_fusion	HADSF/C2.A	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_fusion	HADSF/C2.B	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_fusion	HADSF/C2.B.1	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_fusion	HADSF/C2.B.4	20	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_budget	HADSF/C1.2.2	2	1	0.5
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_budget	HADSF/C1.3	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_budget	HADSF/C1.5	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.1	5	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.4	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.6	16	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_budget	HADSF/C1.6.1	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_budget	HADSF/C2.A	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_budget	HADSF/C2.B	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_budget	HADSF/C2.B.1	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_budget	HADSF/C2.B.4	20	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	adaptive	HADSF/C1.2.2	2	1	0.5
+huang2015	d_ribose_5_phosphate_hydrolysis	adaptive	HADSF/C1.3	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	adaptive	HADSF/C1.5	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	adaptive	HADSF/C1.5.1	5	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	adaptive	HADSF/C1.5.4	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	adaptive	HADSF/C1.5.6	16	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	adaptive	HADSF/C1.6.1	2	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	adaptive	HADSF/C2.A	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	adaptive	HADSF/C2.B	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	adaptive	HADSF/C2.B.1	1	0	0.0
+huang2015	d_ribose_5_phosphate_hydrolysis	adaptive	HADSF/C2.B.4	20	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	specificity	HADSF/C1.5	1	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	specificity	HADSF/C1.5.1	2	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	specificity	HADSF/C1.5.4	1	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	specificity	HADSF/C1.5.6	16	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	specificity	HADSF/C2.B.4	12	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.5	1	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.5.1	2	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.5.4	1	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.5.6	16	2	0.125
+huang2015	d_galactose_6_phosphate_hydrolysis	kcat_only	HADSF/C2.B.4	12	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.5	1	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.5.1	2	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.5.4	1	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.5.6	16	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	property_fusion	HADSF/C2.B.4	12	2	0.16666666666666666
+huang2015	d_galactose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5	1	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.1	2	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.4	1	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.6	16	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C2.B.4	12	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.5	1	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.1	2	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.4	1	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.6	16	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	fixed_budget	HADSF/C2.B.4	12	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	adaptive	HADSF/C1.5	1	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	adaptive	HADSF/C1.5.1	2	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	adaptive	HADSF/C1.5.4	1	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	adaptive	HADSF/C1.5.6	16	0	0.0
+huang2015	d_galactose_6_phosphate_hydrolysis	adaptive	HADSF/C2.B.4	12	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	specificity	HADSF/C1.2.2	2	1	0.5
+huang2015	d_glucose_6_phosphate_hydrolysis	specificity	HADSF/C1.3	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	specificity	HADSF/C1.5	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	specificity	HADSF/C1.5.1	4	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	specificity	HADSF/C1.5.6	11	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	specificity	HADSF/C1.6.1	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	specificity	HADSF/C2.A	2	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	specificity	HADSF/C2.B	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	specificity	HADSF/C2.B.1	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	specificity	HADSF/C2.B.4	22	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.2.2	2	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.3	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.5	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.5.1	4	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.5.6	11	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.6.1	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	kcat_only	HADSF/C2.A	2	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	kcat_only	HADSF/C2.B	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	kcat_only	HADSF/C2.B.1	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	kcat_only	HADSF/C2.B.4	22	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.2.2	2	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.3	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.5	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.5.1	4	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.5.6	11	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.6.1	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	property_fusion	HADSF/C2.A	2	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	property_fusion	HADSF/C2.B	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	property_fusion	HADSF/C2.B.1	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	property_fusion	HADSF/C2.B.4	22	1	0.045454545454545456
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.2.2	2	1	0.5
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.3	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.1	4	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.6	11	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.6.1	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C2.A	2	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C2.B	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C2.B.1	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C2.B.4	22	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.2.2	2	1	0.5
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.3	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.5	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.1	4	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.6	11	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.6.1	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_budget	HADSF/C2.A	2	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_budget	HADSF/C2.B	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_budget	HADSF/C2.B.1	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_budget	HADSF/C2.B.4	22	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	adaptive	HADSF/C1.2.2	2	1	0.5
+huang2015	d_glucose_6_phosphate_hydrolysis	adaptive	HADSF/C1.3	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	adaptive	HADSF/C1.5	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	adaptive	HADSF/C1.5.1	4	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	adaptive	HADSF/C1.5.6	11	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	adaptive	HADSF/C1.6.1	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	adaptive	HADSF/C2.A	2	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	adaptive	HADSF/C2.B	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	adaptive	HADSF/C2.B.1	1	0	0.0
+huang2015	d_glucose_6_phosphate_hydrolysis	adaptive	HADSF/C2.B.4	22	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	specificity	HADSF/C1.2.2	2	1	0.5
+huang2015	d_mannose_6_phosphate_hydrolysis	specificity	HADSF/C1.5.1	3	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	specificity	HADSF/C1.5.4	1	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	specificity	HADSF/C1.5.6	12	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	specificity	HADSF/C1.6.1	3	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	specificity	HADSF/C2.A	2	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	specificity	HADSF/C2.B.1	1	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	specificity	HADSF/C2.B.4	21	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.2.2	2	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.5.1	3	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.5.4	1	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.5.6	12	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.6.1	3	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	kcat_only	HADSF/C2.A	2	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	kcat_only	HADSF/C2.B.1	1	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	kcat_only	HADSF/C2.B.4	21	1	0.047619047619047616
+huang2015	d_mannose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.2.2	2	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.5.1	3	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.5.4	1	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.5.6	12	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.6.1	3	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	property_fusion	HADSF/C2.A	2	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	property_fusion	HADSF/C2.B.1	1	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	property_fusion	HADSF/C2.B.4	21	1	0.047619047619047616
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.2.2	2	1	0.5
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.1	3	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.4	1	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.6	12	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.6.1	3	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C2.A	2	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C2.B.1	1	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C2.B.4	21	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.2.2	2	1	0.5
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.1	3	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.4	1	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.6	12	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.6.1	3	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_budget	HADSF/C2.A	2	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_budget	HADSF/C2.B.1	1	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_budget	HADSF/C2.B.4	21	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	adaptive	HADSF/C1.2.2	2	1	0.5
+huang2015	d_mannose_6_phosphate_hydrolysis	adaptive	HADSF/C1.5.1	3	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	adaptive	HADSF/C1.5.4	1	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	adaptive	HADSF/C1.5.6	12	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	adaptive	HADSF/C1.6.1	3	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	adaptive	HADSF/C2.A	2	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	adaptive	HADSF/C2.B.1	1	0	0.0
+huang2015	d_mannose_6_phosphate_hydrolysis	adaptive	HADSF/C2.B.4	21	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	specificity	HADSF/C1.2.2	2	1	0.5
+huang2015	d_fructose_6_phosphate_hydrolysis	specificity	HADSF/C1.3	2	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	specificity	HADSF/C1.5.1	4	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	specificity	HADSF/C1.5.6	16	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	specificity	HADSF/C1.6.1	2	1	0.5
+huang2015	d_fructose_6_phosphate_hydrolysis	specificity	HADSF/C1.6.2	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	specificity	HADSF/C2.A	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	specificity	HADSF/C2.B	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	specificity	HADSF/C2.B.1	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	specificity	HADSF/C2.B.4	22	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.2.2	2	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.3	2	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.5.1	4	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.5.6	16	1	0.0625
+huang2015	d_fructose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.6.1	2	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	kcat_only	HADSF/C1.6.2	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	kcat_only	HADSF/C2.A	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	kcat_only	HADSF/C2.B	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	kcat_only	HADSF/C2.B.1	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	kcat_only	HADSF/C2.B.4	22	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.2.2	2	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.3	2	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.5.1	4	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.5.6	16	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.6.1	2	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	property_fusion	HADSF/C1.6.2	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	property_fusion	HADSF/C2.A	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	property_fusion	HADSF/C2.B	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	property_fusion	HADSF/C2.B.1	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	property_fusion	HADSF/C2.B.4	22	1	0.045454545454545456
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.2.2	2	1	0.5
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.3	2	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.1	4	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.5.6	16	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.6.1	2	1	0.5
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C1.6.2	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C2.A	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C2.B	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C2.B.1	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_fusion	HADSF/C2.B.4	22	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.2.2	2	1	0.5
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.3	2	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.1	4	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.5.6	16	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.6.1	2	1	0.5
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_budget	HADSF/C1.6.2	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_budget	HADSF/C2.A	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_budget	HADSF/C2.B	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_budget	HADSF/C2.B.1	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_budget	HADSF/C2.B.4	22	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	adaptive	HADSF/C1.2.2	2	1	0.5
+huang2015	d_fructose_6_phosphate_hydrolysis	adaptive	HADSF/C1.3	2	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	adaptive	HADSF/C1.5.1	4	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	adaptive	HADSF/C1.5.6	16	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	adaptive	HADSF/C1.6.1	2	1	0.5
+huang2015	d_fructose_6_phosphate_hydrolysis	adaptive	HADSF/C1.6.2	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	adaptive	HADSF/C2.A	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	adaptive	HADSF/C2.B	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	adaptive	HADSF/C2.B.1	1	0	0.0
+huang2015	d_fructose_6_phosphate_hydrolysis	adaptive	HADSF/C2.B.4	22	0	0.0
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	specificity	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	specificity	FIV	7	2	0.2857142857142857
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	kcat_only	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	kcat_only	FIV	7	1	0.14285714285714285
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	property_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	property_fusion	FIV	7	0	0.0
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	fixed_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	fixed_fusion	FIV	7	2	0.2857142857142857
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	fixed_budget	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	fixed_budget	FIV	7	2	0.2857142857142857
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	adaptive	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	adaptive	FIV	7	2	0.2857142857142857
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	specificity	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	specificity	FI	1	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	specificity	FIV	6	2	0.3333333333333333
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	specificity	FV	2	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	kcat_only	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	kcat_only	FI	1	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	kcat_only	FIV	6	1	0.16666666666666666
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	kcat_only	FV	2	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	property_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	property_fusion	FI	1	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	property_fusion	FIV	6	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	property_fusion	FV	2	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	fixed_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	fixed_fusion	FI	1	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	fixed_fusion	FIV	6	2	0.3333333333333333
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	fixed_fusion	FV	2	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	fixed_budget	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	fixed_budget	FI	1	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	fixed_budget	FIV	6	2	0.3333333333333333
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	fixed_budget	FV	2	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	adaptive	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	adaptive	FI	1	0	0.0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	adaptive	FIV	6	2	0.3333333333333333
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	adaptive	FV	2	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	specificity	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	specificity	FI	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	specificity	FII	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	specificity	FIV	6	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	specificity	FV	3	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	kcat_only	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	kcat_only	FI	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	kcat_only	FII	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	kcat_only	FIV	6	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	kcat_only	FV	3	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	property_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	property_fusion	FI	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	property_fusion	FII	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	property_fusion	FIV	6	1	0.16666666666666666
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	property_fusion	FV	3	1	0.3333333333333333
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fixed_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fixed_fusion	FI	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fixed_fusion	FII	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fixed_fusion	FIV	6	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fixed_fusion	FV	3	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fixed_budget	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fixed_budget	FI	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fixed_budget	FII	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fixed_budget	FIV	6	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fixed_budget	FV	3	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	adaptive	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	adaptive	FI	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	adaptive	FII	1	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	adaptive	FIV	6	0	0.0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	adaptive	FV	3	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	specificity	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	specificity	FI	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	specificity	FIV	7	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	specificity	FV	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	specificity	FVII	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	kcat_only	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	kcat_only	FI	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	kcat_only	FIV	7	2	0.2857142857142857
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	kcat_only	FV	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	kcat_only	FVII	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	property_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	property_fusion	FI	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	property_fusion	FIV	7	2	0.2857142857142857
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	property_fusion	FV	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	property_fusion	FVII	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fixed_fusion	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fixed_fusion	FI	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fixed_fusion	FIV	7	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fixed_fusion	FV	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fixed_fusion	FVII	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fixed_budget	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fixed_budget	FI	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fixed_budget	FIV	7	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fixed_budget	FV	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fixed_budget	FVII	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	adaptive	CE (carbohydrate esterase like)	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	adaptive	FI	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	adaptive	FIV	7	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	adaptive	FV	1	0	0.0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	adaptive	FVII	1	0	0.0

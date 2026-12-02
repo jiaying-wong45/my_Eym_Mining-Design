@@ -169,3 +169,7 @@ EzHit 训练归档使用 Zenodo 的版本记录 `20278478`。运行 `python -m e
 python -m enzyme_miner.screening_ezhit_scope --exact-audit results/ismb2027_screening/submission_ezhit_archive_audit.json --mmseqs data/tools/compatibility_mmseqs2_20/mmseqs/bin/mmseqs.exe --out results/ismb2027_screening/submission_ezhit_scope_audit.json
 python -m enzyme_miner.screening_comparison --panel esterase2018 --ezhit-scores results/ismb2027_screening/esterase2018_ezhit.json --exclude-ezhit-scope results/ismb2027_screening/submission_ezhit_scope_audit.json --out results/ismb2027_screening/esterase2018_matched_ezhit_scope.json
 ```
+
+### 最小发表闭环的补充验证
+
+补充材料包含数据库召回与排序、三项性质模型误差、六种排序方法、冷缓存同等调用数对照、逐反应配对、消融、整家族敏感性分析及论文图。Esterase 为主外部面板，Huang 为超家族内部的外部验证，Gao 为开发面板。现有全局数据库快照的召回为零，限定来源菌株的结果用于说明流程的适用范围。[补充报告](output/ismb2027_closure/README.md) · [结果与复跑包](output/ismb2027_closure.zip)

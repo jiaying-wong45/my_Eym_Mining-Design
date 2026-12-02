@@ -1,0 +1,5 @@
+panel	engine	assay_pairs_used	producer_pairs	producer_seconds	reused_primary_scores	ensemble_members
+gao2014	ezhit	25	25	1747.5797285999988	True	5
+esterase2018	ezhit	620	620	830.879022699999	True	5
+huang2015	local_pu	1070	1070	0.3295335000002524	False	2
+esterase2018_no_known_exposure	ezhit	332	620	830.879022699999	True	5

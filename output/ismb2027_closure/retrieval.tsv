@@ -1,0 +1,7 @@
+case	stage	n_candidates	known_positive	recovered_positive	positive_families	recovered_families	without_assay_label
+cellobiose	database_pool	414	2	0	2	0	414
+cellobiose	property_top_5	5	2	0	2	0	5
+cellobiose_source_strain	database_pool	12	2	2	2	2	7
+cellobiose_source_strain	property_top_5	5	2	1	2	1	4
+ethyl_acetate	database_pool	298	8	0	2	0	298
+ethyl_acetate	property_top_5	5	8	0	2	0	5

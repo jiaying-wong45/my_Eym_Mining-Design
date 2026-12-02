@@ -213,14 +213,14 @@ def audit_local_pu_homology(mmseqs, queries, memberships):
     return {"inputs_sha256": sources, "train_validation_unique_sequences": len(targets), **hits}
 
 
-def audit_property_homology(mmseqs, queries, memberships):
+def audit_property_homology(mmseqs, queries, memberships, *, kinds=("kcat", "tm", "solubility")):
     mmseqs = str(mmseqs.resolve())
     report = {}
     with TemporaryDirectory(prefix="screening-property-search-") as temp:
         folder = Path(temp)
         query_path = folder / "queries.fasta"
         query_path.write_text("".join(f">{key}\n{seq}\n" for key, seq in queries.items()), encoding="ascii", newline="\n")
-        for kind in ("kcat", "tm", "solubility"):
+        for kind in kinds:
             model = ROOT / "results" / "models" / kind
             card = json.loads((model / "metrics.json").read_text(encoding="utf-8"))
             with (model / "split.csv").open(encoding="utf-8", newline="") as handle:

@@ -1,0 +1,20 @@
+panel	query	k	engine	fixed_detected	adaptive_detected	delta_detected	delta_mean_assay_readout	assay_unit	fixed_calls	adaptive_calls
+gao2014	cellobiose_hydrolysis	2	ezhit	1	1	0			6	6
+gao2014	sophorose_hydrolysis	2	ezhit	0	0	0			6	6
+gao2014	laminaribiose_hydrolysis	2	ezhit	0	0	0			6	6
+gao2014	xylobiose_hydrolysis	2	ezhit	1	0	-1			6	6
+gao2014	pnp_beta_glucoside_hydrolysis	2	ezhit	1	1	0			6	6
+esterase2018	hexyl_acetate_hydrolysis	5	ezhit	4	4	0	0.0	U/g wet cell pellet	36	36
+esterase2018	octyl_acetate_hydrolysis	5	ezhit	4	4	0	0.0	U/g wet cell pellet	36	36
+esterase2018	ethyl_acetate_hydrolysis	5	ezhit	0	0	0	0.0	U/g wet cell pellet	36	36
+esterase2018	propyl_acetate_hydrolysis	5	ezhit	0	0	0	0.0	U/g wet cell pellet	36	36
+esterase2018	butyl_acetate_hydrolysis	5	ezhit	3	3	0	0.0	U/g wet cell pellet	36	36
+huang2015	d_ribose_5_phosphate_hydrolysis	5	local_pu	1	1	0	0.007700000000000012	background-corrected relative absorbance at 650 nm	36	36
+huang2015	d_galactose_6_phosphate_hydrolysis	5	local_pu	0	0	0	0.0	background-corrected relative absorbance at 650 nm	36	36
+huang2015	d_glucose_6_phosphate_hydrolysis	5	local_pu	1	1	0	0.008099999999999996	background-corrected relative absorbance at 650 nm	36	36
+huang2015	d_mannose_6_phosphate_hydrolysis	5	local_pu	1	1	0	0.010200000000000008	background-corrected relative absorbance at 650 nm	36	36
+huang2015	d_fructose_6_phosphate_hydrolysis	5	local_pu	2	2	0	0.008900000000000019	background-corrected relative absorbance at 650 nm	36	36
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	5	ezhit	2	2	0	0.0	U/g wet cell pellet	36	36
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	5	ezhit	2	2	0	0.0	U/g wet cell pellet	36	36
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	5	ezhit	0	0	0	0.0	U/g wet cell pellet	36	36
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	5	ezhit	0	0	0	0.0	U/g wet cell pellet	36	36

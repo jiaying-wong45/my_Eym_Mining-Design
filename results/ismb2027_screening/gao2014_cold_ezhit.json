@@ -1,0 +1,1611 @@
+{
+  "protocol": {
+    "methods": [
+      "specificity",
+      "kcat_only",
+      "property_fusion",
+      "fixed_fusion",
+      "fixed_budget",
+      "adaptive"
+    ],
+    "top_k": 5,
+    "auxiliary_candidates_per_query": 12,
+    "development_top_k": 2,
+    "development_auxiliary_candidates_per_query": 2,
+    "primary_endpoint": "number of detected candidates in the deployed Top-K",
+    "paired_contrast": "adaptive versus fixed_budget",
+    "quantitative_endpoint": "mean observed assay readout in the deployed Top-K, within assay only",
+    "cache": "No auxiliary score reuse. Each metric is scored once on its selected batch per query. Specificity is inferred once for the shared roster.",
+    "scope": "Historical measured rosters. Study-level and query-level descriptive statistics only."
+  },
+  "panel": "gao2014",
+  "panel_sha256": "40b98b7f9477061791d01e66e713555b8be5deed9968a82de1b8d924fc33f677",
+  "source": {
+    "doi": "10.1128/JB.02194-14",
+    "url": "https://doi.org/10.1128/JB.02194-14",
+    "study": "Gao and Wakarchuk, Characterization of Five β-Glycoside Hydrolases from Cellulomonas fimi ATCC 484",
+    "reuse_status": "Local article-derived feasibility panel. Check measurement redistribution rights before public release.",
+    "sequence_reference": "UniProt canonical sequences; the assayed recombinant proteins were His-tagged.",
+    "label_rule": "Author-observed hydrolysis or release signal is detected. Author-reported absence of a signal under the same protocol is not_detected. No numerical detection limit was reported. The binary endpoint is assay detection.",
+    "chemistry": "ChEBI structures for carbohydrate reactants and products; PubChem CID 92930 for pNP-beta-D-glucoside. Reducing sugar product anomers are left unspecified when the readout does not resolve them.",
+    "protocols": {
+      "table4_tlc": "Table 4, qualitative TLC, 5 mg/mL substrate, HEPES pH 7.4, 37 °C, 0–60 min.",
+      "table3_pnp": "Table 3, 2 mM pNP substrate, phosphate pH 7.4, 30 °C, 60 min, released pNP measured at 410 nm.",
+      "table5_kinetics": "Table 5, pNP kinetic measurements at pH 7.4 and 30 °C. Only reported kcat means are used. ND in Table 3 has no kcat value."
+    }
+  },
+  "study_role": "development",
+  "query_order": [
+    "cellobiose_hydrolysis",
+    "sophorose_hydrolysis",
+    "laminaribiose_hydrolysis",
+    "xylobiose_hydrolysis",
+    "pnp_beta_glucoside_hydrolysis"
+  ],
+  "top_k": 2,
+  "budget": 2,
+  "n_candidates": 5,
+  "assay_counts": {
+    "detected": 11,
+    "not_detected": 14
+  },
+  "families": {
+    "GH1": 1,
+    "GH3": 4
+  },
+  "specificity": {
+    "model": "EzHit general ensemble",
+    "revisions": {
+      "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+      "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+      "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+    },
+    "asset_sha256": {
+      "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+      "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+      "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+      "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+      "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+      "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+      "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+      "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+      "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+      "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+      "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+      "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+    },
+    "device": "cpu",
+    "encoder_dtype": "float16",
+    "max_tokens": 1600,
+    "cpu_fp32_linear": true,
+    "wall_seconds": 1747.5797285999988,
+    "candidate_pairs": 25,
+    "calibrated_on_panel": false,
+    "training_overlap": "unverified",
+    "reused_scores_from_sha256": "7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342"
+  },
+  "property_exact_training_audit": {
+    "kcat": {
+      "status": "exact_sequence_only",
+      "train_or_validation_overlaps": [],
+      "manifest_sha256": "92852703879603f3cb67cdcd27e120a777be707b38817eee1b76ea573ab30946"
+    },
+    "tm": {
+      "status": "exact_sequence_only",
+      "train_or_validation_overlaps": [],
+      "manifest_sha256": "e1380217d95c550413e0f56530cbe165593b00f8af6524b0cdaccdc7dfe9974f"
+    },
+    "solubility": {
+      "status": "exact_sequence_only",
+      "train_or_validation_overlaps": [],
+      "manifest_sha256": "bd25795ed2ffe7bc787904a429222a4eda062280a3857c2de4c7b6a13e604008"
+    }
+  },
+  "property_homology_sensitivity": null,
+  "readout_units_by_query": {
+    "cellobiose_hydrolysis": null,
+    "sophorose_hydrolysis": null,
+    "laminaribiose_hydrolysis": null,
+    "xylobiose_hydrolysis": null,
+    "pnp_beta_glucoside_hydrolysis": null
+  },
+  "cost_interpretation": "Auxiliary calls are candidate-metric misses and include failed attempts. Specificity cost is shared. Warm-process wall seconds are descriptive.",
+  "macro": {
+    "specificity": {
+      "status_counts": {
+        "scored": 5
+      },
+      "endpoints": {
+        "top_k_detected": {
+          "mean": 0.6,
+          "n": 5
+        },
+        "top_k_precision": {
+          "mean": 0.3,
+          "n": 5
+        },
+        "top_k_recall": {
+          "mean": 0.35,
+          "n": 5
+        },
+        "AUROC": {
+          "mean": 0.3,
+          "n": 5
+        },
+        "AUPRC_AP": {
+          "mean": 0.5641666666666667,
+          "n": 5
+        }
+      },
+      "auxiliary_cost": {
+        "allocated_candidate_metric_calls": 0,
+        "requested_candidate_metric_calls": 0,
+        "cache_hits": 0,
+        "wall_seconds": 0.0
+      }
+    },
+    "kcat_only": {
+      "status_counts": {
+        "scored": 5
+      },
+      "endpoints": {
+        "top_k_detected": {
+          "mean": 1.6,
+          "n": 5
+        },
+        "top_k_precision": {
+          "mean": 0.8,
+          "n": 5
+        },
+        "top_k_recall": {
+          "mean": 0.7,
+          "n": 5
+        },
+        "AUROC": {
+          "mean": 0.8,
+          "n": 5
+        },
+        "AUPRC_AP": {
+          "mean": 0.84,
+          "n": 5
+        }
+      },
+      "auxiliary_cost": {
+        "allocated_candidate_metric_calls": 25,
+        "requested_candidate_metric_calls": 25,
+        "cache_hits": 0,
+        "wall_seconds": 0.4239263999988907
+      }
+    },
+    "property_fusion": {
+      "status_counts": {
+        "scored": 5
+      },
+      "endpoints": {
+        "top_k_detected": {
+          "mean": 1,
+          "n": 5
+        },
+        "top_k_precision": {
+          "mean": 0.5,
+          "n": 5
+        },
+        "top_k_recall": {
+          "mean": 0.4,
+          "n": 5
+        },
+        "AUROC": {
+          "mean": 0.55,
+          "n": 5
+        },
+        "AUPRC_AP": {
+          "mean": 0.6775,
+          "n": 5
+        }
+      },
+      "auxiliary_cost": {
+        "allocated_candidate_metric_calls": 75,
+        "requested_candidate_metric_calls": 75,
+        "cache_hits": 0,
+        "wall_seconds": 0.822853399993619
+      }
+    },
+    "fixed_fusion": {
+      "status_counts": {
+        "scored": 5
+      },
+      "endpoints": {
+        "top_k_detected": {
+          "mean": 0.4,
+          "n": 5
+        },
+        "top_k_precision": {
+          "mean": 0.2,
+          "n": 5
+        },
+        "top_k_recall": {
+          "mean": 0.25,
+          "n": 5
+        },
+        "AUROC": {
+          "mean": 0.23333333333333334,
+          "n": 5
+        },
+        "AUPRC_AP": {
+          "mean": 0.5391666666666667,
+          "n": 5
+        }
+      },
+      "auxiliary_cost": {
+        "allocated_candidate_metric_calls": 75,
+        "requested_candidate_metric_calls": 75,
+        "cache_hits": 0,
+        "wall_seconds": 0.4574464999968768
+      }
+    },
+    "fixed_budget": {
+      "status_counts": {
+        "scored": 5
+      },
+      "endpoints": {
+        "top_k_detected": {
+          "mean": 0.6,
+          "n": 5
+        },
+        "top_k_precision": {
+          "mean": 0.3,
+          "n": 5
+        },
+        "top_k_recall": {
+          "mean": 0.35,
+          "n": 5
+        },
+        "AUROC": {
+          "mean": 0.3,
+          "n": 5
+        },
+        "AUPRC_AP": {
+          "mean": 0.5641666666666667,
+          "n": 5
+        }
+      },
+      "auxiliary_cost": {
+        "allocated_candidate_metric_calls": 30,
+        "requested_candidate_metric_calls": 30,
+        "cache_hits": 0,
+        "wall_seconds": 0.4340546999956132
+      }
+    },
+    "adaptive": {
+      "status_counts": {
+        "scored": 5
+      },
+      "endpoints": {
+        "top_k_detected": {
+          "mean": 0.4,
+          "n": 5
+        },
+        "top_k_precision": {
+          "mean": 0.2,
+          "n": 5
+        },
+        "top_k_recall": {
+          "mean": 0.15,
+          "n": 5
+        },
+        "AUROC": {
+          "mean": 0.16666666666666669,
+          "n": 5
+        },
+        "AUPRC_AP": {
+          "mean": 0.4225,
+          "n": 5
+        }
+      },
+      "auxiliary_cost": {
+        "allocated_candidate_metric_calls": 30,
+        "requested_candidate_metric_calls": 30,
+        "cache_hits": 0,
+        "wall_seconds": 0.4380044999998063
+      }
+    }
+  },
+  "paired_query_differences": {
+    "cellobiose_hydrolysis": {
+      "top_k_detected": 0,
+      "requested_candidate_metric_calls": 0
+    },
+    "sophorose_hydrolysis": {
+      "top_k_detected": 0,
+      "requested_candidate_metric_calls": 0
+    },
+    "laminaribiose_hydrolysis": {
+      "top_k_detected": 0,
+      "requested_candidate_metric_calls": 0
+    },
+    "xylobiose_hydrolysis": {
+      "top_k_detected": -1,
+      "requested_candidate_metric_calls": 0
+    },
+    "pnp_beta_glucoside_hydrolysis": {
+      "top_k_detected": 0,
+      "requested_candidate_metric_calls": 0
+    }
+  },
+  "mean_paired_detected_difference": {
+    "mean": -0.2,
+    "n": 5
+  },
+  "by_query": {
+    "cellobiose_hydrolysis": {
+      "specificity": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 0,
+          "wall_seconds": 0.0,
+          "available": {},
+          "missing": {},
+          "models": {},
+          "allocated_candidate_metric_calls": 0,
+          "selected_accessions": []
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.33333333333333337,
+          "AUPRC_AP": 0.45,
+          "kcat_ndcg": null,
+          "MRR": 0.5,
+          "Hit@2": 1.0,
+          "Recall@2": 0.5,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H4T8"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 0.5
+      },
+      "kcat_only": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 5,
+          "wall_seconds": 0.3064860000013141,
+          "available": {
+            "kcat": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288"
+          },
+          "allocated_candidate_metric_calls": 5,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 1.0,
+          "AUPRC_AP": 1.0,
+          "kcat_ndcg": null,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 1.0,
+          "ExpectedActives@2": 2.0,
+          "Precision@2": 1.0
+        },
+        "top_accessions": [
+          "F4H7E6",
+          "F4H4T8"
+        ],
+        "top_k_detected": 2,
+        "top_k_precision": 1.0,
+        "top_k_recall": 1.0
+      },
+      "property_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 15,
+          "wall_seconds": 0.44901560000289464,
+          "available": {
+            "kcat": 5,
+            "tm": 5,
+            "solubility": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 15,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.6666666666666667,
+          "AUPRC_AP": 0.75,
+          "kcat_ndcg": null,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 0.5,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H7E6",
+          "F4H1R5"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 0.5
+      },
+      "fixed_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 15,
+          "wall_seconds": 0.09256789999926696,
+          "available": {
+            "kcat": 5,
+            "tm": 5,
+            "solubility": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 15,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.16666666666666669,
+          "AUPRC_AP": 0.3666666666666667,
+          "kcat_ndcg": null,
+          "MRR": 0.3333333333333333,
+          "Hit@2": 0.0,
+          "Recall@2": 0.0,
+          "ExpectedActives@2": 0.0,
+          "Precision@2": 0.0
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H851"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0
+      },
+      "fixed_budget": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 6,
+          "wall_seconds": 0.0887113999997382,
+          "available": {
+            "kcat": 2,
+            "tm": 2,
+            "solubility": 2
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 6,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.33333333333333337,
+          "AUPRC_AP": 0.45,
+          "kcat_ndcg": null,
+          "MRR": 0.5,
+          "Hit@2": 1.0,
+          "Recall@2": 0.5,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H4T8"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 0.5
+      },
+      "adaptive": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 6,
+          "wall_seconds": 0.08639210000546882,
+          "available": {
+            "kcat": 2,
+            "tm": 2,
+            "solubility": 2
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 6,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.33333333333333337,
+          "AUPRC_AP": 0.45,
+          "kcat_ndcg": null,
+          "MRR": 0.5,
+          "Hit@2": 1.0,
+          "Recall@2": 0.5,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H4T8"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 0.5
+      }
+    },
+    "sophorose_hydrolysis": {
+      "specificity": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 0,
+          "wall_seconds": 0.0,
+          "available": {},
+          "missing": {},
+          "models": {},
+          "allocated_candidate_metric_calls": 0,
+          "selected_accessions": []
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.16666666666666669,
+          "AUPRC_AP": 0.3666666666666667,
+          "kcat_ndcg": null,
+          "MRR": 0.3333333333333333,
+          "Hit@2": 0.0,
+          "Recall@2": 0.0,
+          "ExpectedActives@2": 0.0,
+          "Precision@2": 0.0
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H851"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0
+      },
+      "kcat_only": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 5,
+          "wall_seconds": 0.02904560000024503,
+          "available": {
+            "kcat": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288"
+          },
+          "allocated_candidate_metric_calls": 5,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 1.0,
+          "AUPRC_AP": 1.0,
+          "kcat_ndcg": null,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 1.0,
+          "ExpectedActives@2": 2.0,
+          "Precision@2": 1.0
+        },
+        "top_accessions": [
+          "F4H7E6",
+          "F4H4T8"
+        ],
+        "top_k_detected": 2,
+        "top_k_precision": 1.0,
+        "top_k_recall": 1.0
+      },
+      "property_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 15,
+          "wall_seconds": 0.08890499999688473,
+          "available": {
+            "kcat": 5,
+            "tm": 5,
+            "solubility": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 15,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.6666666666666667,
+          "AUPRC_AP": 0.75,
+          "kcat_ndcg": null,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 0.5,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H7E6",
+          "F4H1R5"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 0.5
+      },
+      "fixed_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 15,
+          "wall_seconds": 0.09435579999990296,
+          "available": {
+            "kcat": 5,
+            "tm": 5,
+            "solubility": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 15,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.0,
+          "AUPRC_AP": 0.325,
+          "kcat_ndcg": null,
+          "MRR": 0.25,
+          "Hit@2": 0.0,
+          "Recall@2": 0.0,
+          "ExpectedActives@2": 0.0,
+          "Precision@2": 0.0
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H851"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0
+      },
+      "fixed_budget": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 6,
+          "wall_seconds": 0.08627339999657124,
+          "available": {
+            "kcat": 2,
+            "tm": 2,
+            "solubility": 2
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 6,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.16666666666666669,
+          "AUPRC_AP": 0.3666666666666667,
+          "kcat_ndcg": null,
+          "MRR": 0.3333333333333333,
+          "Hit@2": 0.0,
+          "Recall@2": 0.0,
+          "ExpectedActives@2": 0.0,
+          "Precision@2": 0.0
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H851"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0
+      },
+      "adaptive": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 6,
+          "wall_seconds": 0.08602909999899566,
+          "available": {
+            "kcat": 2,
+            "tm": 2,
+            "solubility": 2
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 6,
+          "selected_accessions": [
+            "F4H851",
+            "F4H1R5"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.0,
+          "AUPRC_AP": 0.325,
+          "kcat_ndcg": null,
+          "MRR": 0.25,
+          "Hit@2": 0.0,
+          "Recall@2": 0.0,
+          "ExpectedActives@2": 0.0,
+          "Precision@2": 0.0
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H851"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0
+      }
+    },
+    "laminaribiose_hydrolysis": {
+      "specificity": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 0,
+          "wall_seconds": 0.0,
+          "available": {},
+          "missing": {},
+          "models": {},
+          "allocated_candidate_metric_calls": 0,
+          "selected_accessions": []
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.0,
+          "AUPRC_AP": 0.325,
+          "kcat_ndcg": null,
+          "MRR": 0.25,
+          "Hit@2": 0.0,
+          "Recall@2": 0.0,
+          "ExpectedActives@2": 0.0,
+          "Precision@2": 0.0
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H1R5"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0
+      },
+      "kcat_only": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 5,
+          "wall_seconds": 0.02998469999874942,
+          "available": {
+            "kcat": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288"
+          },
+          "allocated_candidate_metric_calls": 5,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 1.0,
+          "AUPRC_AP": 1.0,
+          "kcat_ndcg": null,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 1.0,
+          "ExpectedActives@2": 2.0,
+          "Precision@2": 1.0
+        },
+        "top_accessions": [
+          "F4H7E6",
+          "F4H4T8"
+        ],
+        "top_k_detected": 2,
+        "top_k_precision": 1.0,
+        "top_k_recall": 1.0
+      },
+      "property_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 15,
+          "wall_seconds": 0.09267889999318868,
+          "available": {
+            "kcat": 5,
+            "tm": 5,
+            "solubility": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 15,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.6666666666666667,
+          "AUPRC_AP": 0.75,
+          "kcat_ndcg": null,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 0.5,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H7E6",
+          "F4H1R5"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 0.5
+      },
+      "fixed_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 15,
+          "wall_seconds": 0.08919569999852683,
+          "available": {
+            "kcat": 5,
+            "tm": 5,
+            "solubility": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 15,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.0,
+          "AUPRC_AP": 0.325,
+          "kcat_ndcg": null,
+          "MRR": 0.25,
+          "Hit@2": 0.0,
+          "Recall@2": 0.0,
+          "ExpectedActives@2": 0.0,
+          "Precision@2": 0.0
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H1R5"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0
+      },
+      "fixed_budget": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 6,
+          "wall_seconds": 0.08741519999603042,
+          "available": {
+            "kcat": 2,
+            "tm": 2,
+            "solubility": 2
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 6,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H1R5"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.0,
+          "AUPRC_AP": 0.325,
+          "kcat_ndcg": null,
+          "MRR": 0.25,
+          "Hit@2": 0.0,
+          "Recall@2": 0.0,
+          "ExpectedActives@2": 0.0,
+          "Precision@2": 0.0
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H1R5"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0
+      },
+      "adaptive": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 6,
+          "wall_seconds": 0.09007779999956256,
+          "available": {
+            "kcat": 2,
+            "tm": 2,
+            "solubility": 2
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 6,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H1R5"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.0,
+          "AUPRC_AP": 0.325,
+          "kcat_ndcg": null,
+          "MRR": 0.25,
+          "Hit@2": 0.0,
+          "Recall@2": 0.0,
+          "ExpectedActives@2": 0.0,
+          "Precision@2": 0.0
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H1R5"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0
+      }
+    },
+    "xylobiose_hydrolysis": {
+      "specificity": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 0,
+          "wall_seconds": 0.0,
+          "available": {},
+          "missing": {},
+          "models": {},
+          "allocated_candidate_metric_calls": 0,
+          "selected_accessions": []
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 1,
+          "assay_non_detections": 4,
+          "AUROC": 1.0,
+          "AUPRC_AP": 1.0,
+          "kcat_ndcg": null,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 1.0,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H851"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 1.0
+      },
+      "kcat_only": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 5,
+          "wall_seconds": 0.02922989999933634,
+          "available": {
+            "kcat": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288"
+          },
+          "allocated_candidate_metric_calls": 5,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 1,
+          "assay_non_detections": 4,
+          "AUROC": 0.25,
+          "AUPRC_AP": 0.25,
+          "kcat_ndcg": null,
+          "MRR": 0.25,
+          "Hit@2": 0.0,
+          "Recall@2": 0.0,
+          "ExpectedActives@2": 0.0,
+          "Precision@2": 0.0
+        },
+        "top_accessions": [
+          "F4H7E6",
+          "F4H851"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0
+      },
+      "property_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 15,
+          "wall_seconds": 0.09663960000034422,
+          "available": {
+            "kcat": 5,
+            "tm": 5,
+            "solubility": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 15,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 1,
+          "assay_non_detections": 4,
+          "AUROC": 0.25,
+          "AUPRC_AP": 0.25,
+          "kcat_ndcg": null,
+          "MRR": 0.25,
+          "Hit@2": 0.0,
+          "Recall@2": 0.0,
+          "ExpectedActives@2": 0.0,
+          "Precision@2": 0.0
+        },
+        "top_accessions": [
+          "F4H7E6",
+          "F4H1R5"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0
+      },
+      "fixed_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 15,
+          "wall_seconds": 0.08864480000192998,
+          "available": {
+            "kcat": 5,
+            "tm": 5,
+            "solubility": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 15,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 1,
+          "assay_non_detections": 4,
+          "AUROC": 1.0,
+          "AUPRC_AP": 1.0,
+          "kcat_ndcg": null,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 1.0,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H851"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 1.0
+      },
+      "fixed_budget": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 6,
+          "wall_seconds": 0.08429289999912726,
+          "available": {
+            "kcat": 2,
+            "tm": 2,
+            "solubility": 2
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 6,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 1,
+          "assay_non_detections": 4,
+          "AUROC": 1.0,
+          "AUPRC_AP": 1.0,
+          "kcat_ndcg": null,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 1.0,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H851"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 1.0
+      },
+      "adaptive": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 6,
+          "wall_seconds": 0.08606119999603834,
+          "available": {
+            "kcat": 2,
+            "tm": 2,
+            "solubility": 2
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 6,
+          "selected_accessions": [
+            "F4H851",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 1,
+          "assay_non_detections": 4,
+          "AUROC": 0.5,
+          "AUPRC_AP": 0.3333333333333333,
+          "kcat_ndcg": null,
+          "MRR": 0.3333333333333333,
+          "Hit@2": 0.0,
+          "Recall@2": 0.0,
+          "ExpectedActives@2": 0.0,
+          "Precision@2": 0.0
+        },
+        "top_accessions": [
+          "F4H851",
+          "F4H4T8"
+        ],
+        "top_k_detected": 0,
+        "top_k_precision": 0.0,
+        "top_k_recall": 0.0
+      }
+    },
+    "pnp_beta_glucoside_hydrolysis": {
+      "specificity": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 0,
+          "wall_seconds": 0.0,
+          "available": {},
+          "missing": {},
+          "models": {},
+          "allocated_candidate_metric_calls": 0,
+          "selected_accessions": []
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 4,
+          "assay_non_detections": 1,
+          "AUROC": 0.0,
+          "AUPRC_AP": 0.6791666666666667,
+          "kcat_ndcg": 0.7305103134821205,
+          "MRR": 0.5,
+          "Hit@2": 1.0,
+          "Recall@2": 0.25,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H1R5"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 0.25
+      },
+      "kcat_only": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 5,
+          "wall_seconds": 0.029180199999245815,
+          "available": {
+            "kcat": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288"
+          },
+          "allocated_candidate_metric_calls": 5,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 4,
+          "assay_non_detections": 1,
+          "AUROC": 0.75,
+          "AUPRC_AP": 0.95,
+          "kcat_ndcg": 0.2724041106100308,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 0.5,
+          "ExpectedActives@2": 2.0,
+          "Precision@2": 1.0
+        },
+        "top_accessions": [
+          "F4H7E6",
+          "F4H1R5"
+        ],
+        "top_k_detected": 2,
+        "top_k_precision": 1.0,
+        "top_k_recall": 0.5
+      },
+      "property_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 15,
+          "wall_seconds": 0.09561430000030668,
+          "available": {
+            "kcat": 5,
+            "tm": 5,
+            "solubility": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 15,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 4,
+          "assay_non_detections": 1,
+          "AUROC": 0.5,
+          "AUPRC_AP": 0.8875,
+          "kcat_ndcg": 0.27194432959929904,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 0.5,
+          "ExpectedActives@2": 2.0,
+          "Precision@2": 1.0
+        },
+        "top_accessions": [
+          "F4H1R5",
+          "F4H7E6"
+        ],
+        "top_k_detected": 2,
+        "top_k_precision": 1.0,
+        "top_k_recall": 0.5
+      },
+      "fixed_fusion": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 15,
+          "wall_seconds": 0.09268229999725008,
+          "available": {
+            "kcat": 5,
+            "tm": 5,
+            "solubility": 5
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 15,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H851",
+            "F4H7E6",
+            "F4H1R5",
+            "F4H4T8"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 4,
+          "assay_non_detections": 1,
+          "AUROC": 0.0,
+          "AUPRC_AP": 0.6791666666666667,
+          "kcat_ndcg": 0.7305103134821205,
+          "MRR": 0.5,
+          "Hit@2": 1.0,
+          "Recall@2": 0.25,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H1R5"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 0.25
+      },
+      "fixed_budget": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 6,
+          "wall_seconds": 0.08736180000414606,
+          "available": {
+            "kcat": 2,
+            "tm": 2,
+            "solubility": 2
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 6,
+          "selected_accessions": [
+            "F4H6T9",
+            "F4H1R5"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 4,
+          "assay_non_detections": 1,
+          "AUROC": 0.0,
+          "AUPRC_AP": 0.6791666666666667,
+          "kcat_ndcg": 0.7305103134821205,
+          "MRR": 0.5,
+          "Hit@2": 1.0,
+          "Recall@2": 0.25,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H1R5"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 0.25
+      },
+      "adaptive": {
+        "status": "scored",
+        "cost": {
+          "requested_candidate_metric_calls": 6,
+          "wall_seconds": 0.0894442999997409,
+          "available": {
+            "kcat": 2,
+            "tm": 2,
+            "solubility": 2
+          },
+          "missing": {},
+          "models": {
+            "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+            "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+            "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+          },
+          "allocated_candidate_metric_calls": 6,
+          "selected_accessions": [
+            "F4H4T8",
+            "F4H1R5"
+          ]
+        },
+        "metrics": {
+          "phenotyped": 5,
+          "detected": 4,
+          "assay_non_detections": 1,
+          "AUROC": 0.0,
+          "AUPRC_AP": 0.6791666666666667,
+          "kcat_ndcg": 0.7305103134821205,
+          "MRR": 0.5,
+          "Hit@2": 1.0,
+          "Recall@2": 0.25,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "top_accessions": [
+          "F4H6T9",
+          "F4H1R5"
+        ],
+        "top_k_detected": 1,
+        "top_k_precision": 0.5,
+        "top_k_recall": 0.25
+      }
+    }
+  }
+}

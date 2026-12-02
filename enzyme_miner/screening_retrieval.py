@@ -124,9 +124,15 @@ def recall_view(keys, pool, reference, observations, pmid):
     active = sum(row["label"] == "detected" for row in matches)
     known_actives = sum(label == "detected" for label in observations.values())
     assessed = sum(row["label"] in {"detected", "not_detected"} for row in matches)
+    family_positives = Counter(family for accession, family in reference.values()
+                               if observations[accession] == "detected")
+    family_recovered = Counter(row["family"] for row in matches if row["label"] == "detected")
     return {"candidates": len(keys), "roster_matches": matches, "assay_status_counts": dict(Counter(
                 row["label"] for row in matches)), "known_actives": known_actives, "retrieved_known_actives": active,
             "known_active_recall": active / known_actives if known_actives else None,
+            "positive_families": len(family_positives), "recovered_positive_families": len(family_recovered),
+            "by_positive_family": {key: {"known_positive": value, "recovered": family_recovered[key]}
+                                   for key, value in sorted(family_positives.items())},
             "without_resolved_assay_label": len(keys) - assessed}
 
 
@@ -221,13 +227,13 @@ def audit(path, top, *, check_archive=False):
     return report
 
 
-def rank_strain_pool(path, top):
-    """Rank the frozen strain-scoped candidates before joining experimental outcomes."""
+def rank_catalogue_pool(path, top, case):
+    """Rank a frozen database pool with the fixed property policy before joining outcomes."""
     from .screening import compare_certified, rank, read_panel
 
     frozen = read_snapshot(path)
     pool = {}
-    for channel, query in ROUTES["cellobiose_source_strain"]:
+    for channel, query in ROUTES[case]:
         merge_stage(pool, frozen["snapshots"][query]["records"], channel)
     by_accession = {hit["accession"]: key for key, hit in pool.items()}
     proteins = {}
@@ -236,9 +242,10 @@ def rank_strain_pool(path, top):
         proteins[accession] = {"accession": accession, "sequence": record["Sequence"], "source_accession": accession,
                                "family": record["Pfam"].strip(";").replace(";", ", ")}
     if not 1 <= top <= len(proteins):
-        raise ValueError(f"Top-K must be between 1 and {len(proteins)} for the frozen strain-scoped pool")
-    panel, assay_proteins = read_panel("gao2014")
-    assay = next(query for query in panel["queries"] if query["id"] == "cellobiose_hydrolysis")
+        raise ValueError(f"Top-K must be between 1 and {len(proteins)} for {case}")
+    panel_name, assay_id, pmid = TARGETS[case]
+    panel, assay_proteins = read_panel(panel_name)
+    assay = next(query for query in panel["queries"] if query["id"] == assay_id)
     inputs = {key: assay[key] for key in ("reaction_smiles", "temperature_c", "ph")}
     baseline = rank("property_fusion", inputs, proteins, {}, top, 0)
     result = compare_certified(inputs, proteins, top, baseline)
@@ -249,9 +256,18 @@ def rank_strain_pool(path, top):
         key = by_accession[row["accession"]]
         row["retrieval_channels"] = pool[key]["channels"]
         row["pfam_domains"] = proteins[row["accession"]]["family"].split(", ")
-    return {"scope": "retrospective_strain_scoped_database_to_top_k", "release": frozen["release"],
+    pool_evaluation = recall_view(pool, pool, reference, assay["observations"], pmid)
+    top_evaluation = recall_view(top_keys, pool, reference, assay["observations"], pmid)
+    retrieved = pool_evaluation["retrieved_known_actives"]
+    return {"scope": "retrospective_database_to_top_k", "case": case, "release": frozen["release"],
             "snapshot_sha256": digest(path), "candidates": len(proteins), "ranking": result,
-            "evaluation": recall_view(top_keys, pool, reference, assay["observations"], "25225266")}
+            "retrieval": pool_evaluation, "evaluation": top_evaluation,
+            "retrieved_known_positive_retention_at_k": top_evaluation["retrieved_known_actives"] / retrieved if retrieved else None}
+
+
+def rank_strain_pool(path, top):
+    result = rank_catalogue_pool(path, top, "cellobiose_source_strain")
+    return {**result, "scope": "retrospective_strain_scoped_database_to_top_k"}
 
 
 def main():

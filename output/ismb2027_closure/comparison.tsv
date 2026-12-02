@@ -1,0 +1,115 @@
+panel	engine	query	method	k	n_candidates	assay_positives	detected	recall	mean_measured	auroc	average_precision	allocated_calls	physical_calls	precision	assay_unit	needs_specificity	warm_cache_calls	successful_auxiliary_predictions	auxiliary_estimator_batches	auxiliary_inference_seconds
+gao2014	ezhit	cellobiose_hydrolysis	specificity	2	5	2	1	0.5		0.3333333333333333	0.45	0	0	0.5		True	0	0	0	0.0
+gao2014	ezhit	cellobiose_hydrolysis	kcat_only	2	5	2	2	1.0		1.0	1.0	5	5	1.0		False	5	5	1	0.3064860000013141
+gao2014	ezhit	cellobiose_hydrolysis	property_fusion	2	5	2	1	0.5		0.6666666666666666	0.75	15	15	0.5		False	15	15	3	0.44901560000289464
+gao2014	ezhit	cellobiose_hydrolysis	fixed_fusion	2	5	2	0	0.0		0.16666666666666666	0.3666666666666667	15	15	0.0		True	15	15	3	0.09256789999926696
+gao2014	ezhit	cellobiose_hydrolysis	fixed_budget	2	5	2	1	0.5		0.3333333333333333	0.45	6	6	0.5		True	6	6	3	0.0887113999997382
+gao2014	ezhit	cellobiose_hydrolysis	adaptive	2	5	2	1	0.5		0.3333333333333333	0.45	6	6	0.5		True	6	6	3	0.08639210000546882
+gao2014	ezhit	sophorose_hydrolysis	specificity	2	5	2	0	0.0		0.16666666666666666	0.3666666666666667	0	0	0.0		True	0	0	0	0.0
+gao2014	ezhit	sophorose_hydrolysis	kcat_only	2	5	2	2	1.0		1.0	1.0	5	5	1.0		False	5	5	1	0.02904560000024503
+gao2014	ezhit	sophorose_hydrolysis	property_fusion	2	5	2	1	0.5		0.6666666666666666	0.75	15	15	0.5		False	5	15	3	0.08890499999688473
+gao2014	ezhit	sophorose_hydrolysis	fixed_fusion	2	5	2	0	0.0		0.0	0.325	15	15	0.0		True	5	15	3	0.09435579999990296
+gao2014	ezhit	sophorose_hydrolysis	fixed_budget	2	5	2	0	0.0		0.16666666666666666	0.3666666666666667	6	6	0.0		True	4	6	3	0.08627339999657124
+gao2014	ezhit	sophorose_hydrolysis	adaptive	2	5	2	0	0.0		0.0	0.325	6	6	0.0		True	6	6	3	0.08602909999899566
+gao2014	ezhit	laminaribiose_hydrolysis	specificity	2	5	2	0	0.0		0.0	0.325	0	0	0.0		True	0	0	0	0.0
+gao2014	ezhit	laminaribiose_hydrolysis	kcat_only	2	5	2	2	1.0		1.0	1.0	5	5	1.0		False	5	5	1	0.02998469999874942
+gao2014	ezhit	laminaribiose_hydrolysis	property_fusion	2	5	2	1	0.5		0.6666666666666666	0.75	15	15	0.5		False	5	15	3	0.09267889999318868
+gao2014	ezhit	laminaribiose_hydrolysis	fixed_fusion	2	5	2	0	0.0		0.0	0.325	15	15	0.0		True	5	15	3	0.08919569999852683
+gao2014	ezhit	laminaribiose_hydrolysis	fixed_budget	2	5	2	0	0.0		0.0	0.325	6	6	0.0		True	4	6	3	0.08741519999603042
+gao2014	ezhit	laminaribiose_hydrolysis	adaptive	2	5	2	0	0.0		0.0	0.325	6	6	0.0		True	2	6	3	0.09007779999956256
+gao2014	ezhit	xylobiose_hydrolysis	specificity	2	5	1	1	1.0		1.0	1.0	0	0	0.5		True	0	0	0	0.0
+gao2014	ezhit	xylobiose_hydrolysis	kcat_only	2	5	1	0	0.0		0.25	0.25	5	5	0.0		False	5	5	1	0.02922989999933634
+gao2014	ezhit	xylobiose_hydrolysis	property_fusion	2	5	1	0	0.0		0.25	0.25	15	15	0.0		False	5	15	3	0.09663960000034422
+gao2014	ezhit	xylobiose_hydrolysis	fixed_fusion	2	5	1	1	1.0		1.0	1.0	15	15	0.5		True	5	15	3	0.08864480000192998
+gao2014	ezhit	xylobiose_hydrolysis	fixed_budget	2	5	1	1	1.0		1.0	1.0	6	6	0.5		True	2	6	3	0.08429289999912726
+gao2014	ezhit	xylobiose_hydrolysis	adaptive	2	5	1	0	0.0		0.5	0.3333333333333333	6	6	0.0		True	2	6	3	0.08606119999603834
+gao2014	ezhit	pnp_beta_glucoside_hydrolysis	specificity	2	5	4	1	0.25		0.0	0.6791666666666667	0	0	0.5		True	0	0	0	0.0
+gao2014	ezhit	pnp_beta_glucoside_hydrolysis	kcat_only	2	5	4	2	0.5		0.75	0.95	5	5	1.0		False	5	5	1	0.029180199999245815
+gao2014	ezhit	pnp_beta_glucoside_hydrolysis	property_fusion	2	5	4	2	0.5		0.5	0.8875	15	15	1.0		False	5	15	3	0.09561430000030668
+gao2014	ezhit	pnp_beta_glucoside_hydrolysis	fixed_fusion	2	5	4	1	0.25		0.0	0.6791666666666667	15	15	0.5		True	5	15	3	0.09268229999725008
+gao2014	ezhit	pnp_beta_glucoside_hydrolysis	fixed_budget	2	5	4	1	0.25		0.0	0.6791666666666667	6	6	0.5		True	2	6	3	0.08736180000414606
+gao2014	ezhit	pnp_beta_glucoside_hydrolysis	adaptive	2	5	4	1	0.25		0.0	0.6791666666666667	6	6	0.5		True	2	6	3	0.0894442999997409
+esterase2018	ezhit	hexyl_acetate_hydrolysis	specificity	5	124	27	4	0.14814814814814814	17.04538	0.7724322260404735	0.5126521942185499	0	0	0.8	U/g wet cell pellet	True	0	0	0	0.0
+esterase2018	ezhit	hexyl_acetate_hydrolysis	kcat_only	5	124	27	0	0.0	0.0	0.5078274150439099	0.2329667277582187	124	124	0.0	U/g wet cell pellet	False	124	124	1	0.27650930000527296
+esterase2018	ezhit	hexyl_acetate_hydrolysis	property_fusion	5	124	27	1	0.037037037037037035	0.22372	0.5742649866361207	0.2808688762078879	372	372	0.2	U/g wet cell pellet	False	372	372	3	0.5900408000015887
+esterase2018	ezhit	hexyl_acetate_hydrolysis	fixed_fusion	5	124	27	4	0.14814814814814814	17.04538	0.7743413516609393	0.5209809270568919	372	372	0.8	U/g wet cell pellet	True	372	372	3	0.225644199999806
+esterase2018	ezhit	hexyl_acetate_hydrolysis	fixed_budget	5	124	27	4	0.14814814814814814	17.04538	0.7724322260404735	0.5190307950415952	36	36	0.8	U/g wet cell pellet	True	36	36	3	0.0967227000001003
+esterase2018	ezhit	hexyl_acetate_hydrolysis	adaptive	5	124	27	4	0.14814814814814814	17.04538	0.768995799923635	0.5136266664220644	36	36	0.8	U/g wet cell pellet	True	36	36	3	0.09207400000013877
+esterase2018	ezhit	octyl_acetate_hydrolysis	specificity	5	124	27	4	0.14814814814814814	37.41936	0.7086674303169148	0.45515360285978645	0	0	0.8	U/g wet cell pellet	True	0	0	0	0.0
+esterase2018	ezhit	octyl_acetate_hydrolysis	kcat_only	5	124	27	0	0.0	0.0	0.5032455135547919	0.2313277055788093	124	124	0.0	U/g wet cell pellet	False	124	124	1	0.07766860000265297
+esterase2018	ezhit	octyl_acetate_hydrolysis	property_fusion	5	124	27	2	0.07407407407407407	0.7428	0.5662466590301641	0.27509931753192796	372	372	0.4	U/g wet cell pellet	False	124	372	3	0.22932530000252882
+esterase2018	ezhit	octyl_acetate_hydrolysis	fixed_fusion	5	124	27	4	0.14814814814814814	37.41936	0.7117220313096602	0.46737334966405963	372	372	0.8	U/g wet cell pellet	True	124	372	3	0.21369650000269758
+esterase2018	ezhit	octyl_acetate_hydrolysis	fixed_budget	5	124	27	4	0.14814814814814814	37.41936	0.709049255441008	0.46441286211904576	36	36	0.8	U/g wet cell pellet	True	12	36	3	0.09456390000559622
+esterase2018	ezhit	octyl_acetate_hydrolysis	adaptive	5	124	27	4	0.14814814814814814	37.41936	0.7048491790759832	0.45322890074942557	36	36	0.8	U/g wet cell pellet	True	12	36	3	0.0901771999997436
+esterase2018	ezhit	ethyl_acetate_hydrolysis	specificity	5	124	8	0	0.0	0.0	0.5894396551724138	0.08939950725632331	0	0	0.0	U/g wet cell pellet	True	0	0	0	0.0
+esterase2018	ezhit	ethyl_acetate_hydrolysis	kcat_only	5	124	8	0	0.0	0.0	0.6239224137931034	0.10562027995098028	124	124	0.0	U/g wet cell pellet	False	124	124	1	0.05216899999504676
+esterase2018	ezhit	ethyl_acetate_hydrolysis	property_fusion	5	124	8	0	0.0	0.0	0.6433189655172413	0.11663523694773696	372	372	0.0	U/g wet cell pellet	False	124	372	3	0.18418279999605147
+esterase2018	ezhit	ethyl_acetate_hydrolysis	fixed_fusion	5	124	8	0	0.0	0.0	0.6056034482758621	0.09634626186371333	372	372	0.0	U/g wet cell pellet	True	124	372	3	0.18819449999864446
+esterase2018	ezhit	ethyl_acetate_hydrolysis	fixed_budget	5	124	8	0	0.0	0.0	0.5894396551724138	0.08939950725632331	36	36	0.0	U/g wet cell pellet	True	34	36	3	0.09403900000324938
+esterase2018	ezhit	ethyl_acetate_hydrolysis	adaptive	5	124	8	0	0.0	0.0	0.5743534482758621	0.08473464861420583	36	36	0.0	U/g wet cell pellet	True	36	36	3	0.09286219999921741
+esterase2018	ezhit	propyl_acetate_hydrolysis	specificity	5	124	31	0	0.0	0.0	0.5920915712799167	0.2754946671701863	0	0	0.0	U/g wet cell pellet	True	0	0	0	0.0
+esterase2018	ezhit	propyl_acetate_hydrolysis	kcat_only	5	124	31	3	0.0967741935483871	2475.81976	0.5997225112729795	0.3440872426475388	124	124	0.6	U/g wet cell pellet	False	124	124	1	0.05291489999945043
+esterase2018	ezhit	propyl_acetate_hydrolysis	property_fusion	5	124	31	2	0.06451612903225806	2771.7684	0.6295525494276795	0.3745724762106637	372	372	0.4	U/g wet cell pellet	False	124	372	3	0.1867984999989858
+esterase2018	ezhit	propyl_acetate_hydrolysis	fixed_fusion	5	124	31	0	0.0	0.0	0.5959070412764481	0.27817455201163743	372	372	0.0	U/g wet cell pellet	True	124	372	3	0.19673609999881592
+esterase2018	ezhit	propyl_acetate_hydrolysis	fixed_budget	5	124	31	0	0.0	0.0	0.5920915712799167	0.2754946671701863	36	36	0.0	U/g wet cell pellet	True	20	36	3	0.10629000000335509
+esterase2018	ezhit	propyl_acetate_hydrolysis	adaptive	5	124	31	0	0.0	0.0	0.5931321540062435	0.27650709560196957	36	36	0.0	U/g wet cell pellet	True	22	36	3	0.1115085999990697
+esterase2018	ezhit	butyl_acetate_hydrolysis	specificity	5	124	32	3	0.09375	420.47512	0.7326766304347826	0.4376509760070969	0	0	0.6	U/g wet cell pellet	True	0	0	0	0.0
+esterase2018	ezhit	butyl_acetate_hydrolysis	kcat_only	5	124	32	4	0.125	1294.5471	0.5974864130434783	0.4205271126595509	124	124	0.8	U/g wet cell pellet	False	124	124	1	0.07550029999401886
+esterase2018	ezhit	butyl_acetate_hydrolysis	property_fusion	5	124	32	3	0.09375	45.132960000000004	0.6365489130434783	0.42473433794610027	372	372	0.6	U/g wet cell pellet	False	124	372	3	0.21586869999737246
+esterase2018	ezhit	butyl_acetate_hydrolysis	fixed_fusion	5	124	32	3	0.09375	420.47512	0.7438858695652174	0.4590708839911298	372	372	0.6	U/g wet cell pellet	True	124	372	3	0.19891220000135945
+esterase2018	ezhit	butyl_acetate_hydrolysis	fixed_budget	5	124	32	3	0.09375	420.47512	0.733016304347826	0.4428593093404302	36	36	0.6	U/g wet cell pellet	True	14	36	3	0.10468389999732608
+esterase2018	ezhit	butyl_acetate_hydrolysis	adaptive	5	124	32	3	0.09375	420.47512	0.7302989130434783	0.4241799310325415	36	36	0.6	U/g wet cell pellet	True	16	36	3	0.09596080000483198
+huang2015	local_pu	d_ribose_5_phosphate_hydrolysis	specificity	5	214	52	1	0.019230769230769232	0.06730000000000001	0.5163817663817664	0.26281165469384393	0	0	0.2	background-corrected relative absorbance at 650 nm	True	0	0	0	0.0
+huang2015	local_pu	d_ribose_5_phosphate_hydrolysis	kcat_only	5	214	52	3	0.057692307692307696	0.23329999999999995	0.5638651471984806	0.3184085589330555	214	214	0.6	background-corrected relative absorbance at 650 nm	False	214	214	1	0.5111665000003995
+huang2015	local_pu	d_ribose_5_phosphate_hydrolysis	property_fusion	5	214	52	1	0.019230769230769232	0.09549999999999997	0.4702041785375119	0.2362517859698799	642	642	0.2	background-corrected relative absorbance at 650 nm	False	642	642	3	0.68938199999684
+huang2015	local_pu	d_ribose_5_phosphate_hydrolysis	fixed_fusion	5	214	52	1	0.019230769230769232	0.0615	0.5167378917378918	0.2621950896341021	642	642	0.2	background-corrected relative absorbance at 650 nm	True	642	642	3	0.2557039999956032
+huang2015	local_pu	d_ribose_5_phosphate_hydrolysis	fixed_budget	5	214	52	1	0.019230769230769232	0.0615	0.5165004748338081	0.2633944052765945	36	36	0.2	background-corrected relative absorbance at 650 nm	True	36	36	3	0.09978079999564216
+huang2015	local_pu	d_ribose_5_phosphate_hydrolysis	adaptive	5	214	52	1	0.019230769230769232	0.06920000000000001	0.5172127255460589	0.26827771640990566	36	36	0.2	background-corrected relative absorbance at 650 nm	True	36	36	3	0.09722700000565965
+huang2015	local_pu	d_galactose_6_phosphate_hydrolysis	specificity	5	214	32	0	0.0	0.020000000000000007	0.5401785714285714	0.1585699330306064	0	0	0.0	background-corrected relative absorbance at 650 nm	True	0	0	0	0.0
+huang2015	local_pu	d_galactose_6_phosphate_hydrolysis	kcat_only	5	214	32	2	0.0625	0.14510000000000003	0.5934065934065934	0.2675925224924009	214	214	0.4	background-corrected relative absorbance at 650 nm	False	214	214	1	0.09340830000292044
+huang2015	local_pu	d_galactose_6_phosphate_hydrolysis	property_fusion	5	214	32	2	0.0625	0.19329999999999997	0.5832760989010989	0.20233213254875315	642	642	0.4	background-corrected relative absorbance at 650 nm	False	214	642	3	0.2682511000020895
+huang2015	local_pu	d_galactose_6_phosphate_hydrolysis	fixed_fusion	5	214	32	0	0.0	0.020000000000000007	0.5458447802197802	0.16111170999269478	642	642	0.0	background-corrected relative absorbance at 650 nm	True	214	642	3	0.2581657000046107
+huang2015	local_pu	d_galactose_6_phosphate_hydrolysis	fixed_budget	5	214	32	0	0.0	0.020000000000000007	0.5403502747252747	0.15891715525282862	36	36	0.0	background-corrected relative absorbance at 650 nm	True	14	36	3	0.09808509999857051
+huang2015	local_pu	d_galactose_6_phosphate_hydrolysis	adaptive	5	214	32	0	0.0	0.020000000000000007	0.5406936813186813	0.15990921874489214	36	36	0.0	background-corrected relative absorbance at 650 nm	True	14	36	3	0.1065020000023651
+huang2015	local_pu	d_glucose_6_phosphate_hydrolysis	specificity	5	214	46	1	0.021739130434782608	0.11499999999999999	0.535455486542443	0.24254238935407713	0	0	0.2	background-corrected relative absorbance at 650 nm	True	0	0	0	0.0
+huang2015	local_pu	d_glucose_6_phosphate_hydrolysis	kcat_only	5	214	46	0	0.0	0.0358	0.5170807453416149	0.22805604026004594	214	214	0.0	background-corrected relative absorbance at 650 nm	False	214	214	1	0.10976669999945443
+huang2015	local_pu	d_glucose_6_phosphate_hydrolysis	property_fusion	5	214	46	1	0.021739130434782608	0.13470000000000001	0.4340062111801242	0.20872877946323323	642	642	0.2	background-corrected relative absorbance at 650 nm	False	214	642	3	0.27300889999605715
+huang2015	local_pu	d_glucose_6_phosphate_hydrolysis	fixed_fusion	5	214	46	1	0.021739130434782608	0.1118	0.5328674948240165	0.24143006778200413	642	642	0.2	background-corrected relative absorbance at 650 nm	True	214	642	3	0.2650370999981533
+huang2015	local_pu	d_glucose_6_phosphate_hydrolysis	fixed_budget	5	214	46	1	0.021739130434782608	0.1118	0.5357142857142857	0.2436183665170108	36	36	0.2	background-corrected relative absorbance at 650 nm	True	12	36	3	0.09638429999904474
+huang2015	local_pu	d_glucose_6_phosphate_hydrolysis	adaptive	5	214	46	1	0.021739130434782608	0.11989999999999999	0.535455486542443	0.2431094218551426	36	36	0.2	background-corrected relative absorbance at 650 nm	True	12	36	3	0.09810460000153398
+huang2015	local_pu	d_mannose_6_phosphate_hydrolysis	specificity	5	214	45	1	0.022222222222222223	0.0569	0.4987508218277449	0.22038369049672268	0	0	0.2	background-corrected relative absorbance at 650 nm	True	0	0	0	0.0
+huang2015	local_pu	d_mannose_6_phosphate_hydrolysis	kcat_only	5	214	45	1	0.022222222222222223	0.13739999999999997	0.5221564760026298	0.23625460123706257	214	214	0.2	background-corrected relative absorbance at 650 nm	False	214	214	1	0.10919380000268575
+huang2015	local_pu	d_mannose_6_phosphate_hydrolysis	property_fusion	5	214	45	1	0.022222222222222223	0.12199999999999997	0.3939513477975016	0.20748157484051014	642	642	0.2	background-corrected relative absorbance at 650 nm	False	214	642	3	0.2711310999948182
+huang2015	local_pu	d_mannose_6_phosphate_hydrolysis	fixed_fusion	5	214	45	1	0.022222222222222223	0.0569	0.49441157133464825	0.2197248658790631	642	642	0.2	background-corrected relative absorbance at 650 nm	True	214	642	3	0.26492750000033993
+huang2015	local_pu	d_mannose_6_phosphate_hydrolysis	fixed_budget	5	214	45	1	0.022222222222222223	0.0569	0.4990138067061144	0.22128155806125693	36	36	0.2	background-corrected relative absorbance at 650 nm	True	12	36	3	0.13727990000188584
+huang2015	local_pu	d_mannose_6_phosphate_hydrolysis	adaptive	5	214	45	1	0.022222222222222223	0.0671	0.4983563445101907	0.2200707512535775	36	36	0.2	background-corrected relative absorbance at 650 nm	True	14	36	3	0.09750740000163205
+huang2015	local_pu	d_fructose_6_phosphate_hydrolysis	specificity	5	214	52	2	0.038461538461538464	0.18819999999999998	0.5262345679012346	0.26864732743004877	0	0	0.4	background-corrected relative absorbance at 650 nm	True	0	0	0	0.0
+huang2015	local_pu	d_fructose_6_phosphate_hydrolysis	kcat_only	5	214	52	1	0.019230769230769232	0.127	0.5715811965811965	0.3054033641713004	214	214	0.2	background-corrected relative absorbance at 650 nm	False	214	214	1	0.0892122000004747
+huang2015	local_pu	d_fructose_6_phosphate_hydrolysis	property_fusion	5	214	52	1	0.019230769230769232	0.09430000000000001	0.47032288698955366	0.2481392553659022	642	642	0.2	background-corrected relative absorbance at 650 nm	False	214	642	3	0.2711554999987129
+huang2015	local_pu	d_fructose_6_phosphate_hydrolysis	fixed_fusion	5	214	52	2	0.038461538461538464	0.18819999999999998	0.5251661918328585	0.2717486028284835	642	642	0.4	background-corrected relative absorbance at 650 nm	True	214	642	3	0.26647000000230037
+huang2015	local_pu	d_fructose_6_phosphate_hydrolysis	fixed_budget	5	214	52	2	0.038461538461538464	0.18819999999999998	0.5264719848053181	0.27243520621792766	36	36	0.4	background-corrected relative absorbance at 650 nm	True	12	36	3	0.09691539999766974
+huang2015	local_pu	d_fructose_6_phosphate_hydrolysis	adaptive	5	214	52	2	0.038461538461538464	0.1971	0.5259971509971509	0.2668063887789626	36	36	0.4	background-corrected relative absorbance at 650 nm	True	12	36	3	0.09315679999417625
+esterase2018_no_known_exposure	ezhit	hexyl_acetate_hydrolysis	specificity	5	83	8	2	0.25	45.023320000000005	0.7466666666666667	0.3504863504766456	0	0	0.4	U/g wet cell pellet	True	0	0	0	0.0
+esterase2018_no_known_exposure	ezhit	hexyl_acetate_hydrolysis	kcat_only	5	83	8	1	0.125	82.19966	0.4033333333333333	0.11298466560939624	83	83	0.2	U/g wet cell pellet	False	83	83	1	0.2998728000020492
+esterase2018_no_known_exposure	ezhit	hexyl_acetate_hydrolysis	property_fusion	5	83	8	0	0.0	0.0	0.485	0.11528265119620884	249	249	0.0	U/g wet cell pellet	False	249	249	3	0.5756334999969113
+esterase2018_no_known_exposure	ezhit	hexyl_acetate_hydrolysis	fixed_fusion	5	83	8	2	0.25	45.023320000000005	0.7466666666666667	0.344669839089482	249	249	0.4	U/g wet cell pellet	True	249	249	3	0.15609370000311173
+esterase2018_no_known_exposure	ezhit	hexyl_acetate_hydrolysis	fixed_budget	5	83	8	2	0.25	45.023320000000005	0.745	0.343789921905217	36	36	0.4	U/g wet cell pellet	True	36	36	3	0.09659030000329949
+esterase2018_no_known_exposure	ezhit	hexyl_acetate_hydrolysis	adaptive	5	83	8	2	0.25	45.023320000000005	0.7566666666666667	0.3791337883719796	36	36	0.4	U/g wet cell pellet	True	36	36	3	0.09596549999696435
+esterase2018_no_known_exposure	ezhit	octyl_acetate_hydrolysis	specificity	5	83	10	2	0.2	9.0314	0.5534246575342465	0.28923823090489764	0	0	0.4	U/g wet cell pellet	True	0	0	0	0.0
+esterase2018_no_known_exposure	ezhit	octyl_acetate_hydrolysis	kcat_only	5	83	10	1	0.1	83.04932	0.4095890410958904	0.12919359956493712	83	83	0.2	U/g wet cell pellet	False	83	83	1	0.05049120000330731
+esterase2018_no_known_exposure	ezhit	octyl_acetate_hydrolysis	property_fusion	5	83	10	0	0.0	0.0	0.5328767123287671	0.1541304420037554	249	249	0.0	U/g wet cell pellet	False	83	249	3	0.1816264000008232
+esterase2018_no_known_exposure	ezhit	octyl_acetate_hydrolysis	fixed_fusion	5	83	10	2	0.2	9.0314	0.5534246575342465	0.28437489951375755	249	249	0.4	U/g wet cell pellet	True	83	249	3	0.14697489999525715
+esterase2018_no_known_exposure	ezhit	octyl_acetate_hydrolysis	fixed_budget	5	83	10	2	0.2	9.0314	0.552054794520548	0.28388108804775475	36	36	0.4	U/g wet cell pellet	True	12	36	3	0.08971789999486646
+esterase2018_no_known_exposure	ezhit	octyl_acetate_hydrolysis	adaptive	5	83	10	2	0.2	9.0314	0.552054794520548	0.3047974625931616	36	36	0.4	U/g wet cell pellet	True	12	36	3	0.09465510000154609
+esterase2018_no_known_exposure	ezhit	propyl_acetate_hydrolysis	specificity	5	83	12	0	0.0	0.0	0.42370892018779344	0.1285397404198892	0	0	0.0	U/g wet cell pellet	True	0	0	0	0.0
+esterase2018_no_known_exposure	ezhit	propyl_acetate_hydrolysis	kcat_only	5	83	12	0	0.0	0.0	0.5375586854460094	0.18347648250687532	83	83	0.0	U/g wet cell pellet	False	83	83	1	0.044619000000238884
+esterase2018_no_known_exposure	ezhit	propyl_acetate_hydrolysis	property_fusion	5	83	12	2	0.16666666666666666	0.7707400000000001	0.5669014084507042	0.24806852958933306	249	249	0.4	U/g wet cell pellet	False	83	249	3	0.16275170000153594
+esterase2018_no_known_exposure	ezhit	propyl_acetate_hydrolysis	fixed_fusion	5	83	12	0	0.0	0.0	0.42488262910798125	0.12917213661620686	249	249	0.0	U/g wet cell pellet	True	83	249	3	0.14424680000229273
+esterase2018_no_known_exposure	ezhit	propyl_acetate_hydrolysis	fixed_budget	5	83	12	0	0.0	0.0	0.42488262910798125	0.12946566634581513	36	36	0.0	U/g wet cell pellet	True	20	36	3	0.09474159999808762
+esterase2018_no_known_exposure	ezhit	propyl_acetate_hydrolysis	adaptive	5	83	12	0	0.0	0.0	0.42488262910798125	0.12946566634581513	36	36	0.0	U/g wet cell pellet	True	28	36	3	0.09547569999995176
+esterase2018_no_known_exposure	ezhit	butyl_acetate_hydrolysis	specificity	5	83	11	0	0.0	0.0	0.6186868686868687	0.17104761142642388	0	0	0.0	U/g wet cell pellet	True	0	0	0	0.0
+esterase2018_no_known_exposure	ezhit	butyl_acetate_hydrolysis	kcat_only	5	83	11	2	0.18181818181818182	1201.37442	0.5353535353535354	0.27099869068057564	83	83	0.4	U/g wet cell pellet	False	83	83	1	0.04521260000183247
+esterase2018_no_known_exposure	ezhit	butyl_acetate_hydrolysis	property_fusion	5	83	11	2	0.18181818181818182	22.0977	0.6022727272727273	0.30616699977792583	249	249	0.4	U/g wet cell pellet	False	83	249	3	0.16965690000506584
+esterase2018_no_known_exposure	ezhit	butyl_acetate_hydrolysis	fixed_fusion	5	83	11	0	0.0	0.0	0.6300505050505051	0.1786158191654847	249	249	0.0	U/g wet cell pellet	True	83	249	3	0.1468715000009979
+esterase2018_no_known_exposure	ezhit	butyl_acetate_hydrolysis	fixed_budget	5	83	11	0	0.0	0.0	0.6199494949494949	0.17187405770741565	36	36	0.0	U/g wet cell pellet	True	14	36	3	0.09006790000421461
+esterase2018_no_known_exposure	ezhit	butyl_acetate_hydrolysis	adaptive	5	83	11	0	0.0	0.0	0.6186868686868687	0.17122470705806497	36	36	0.0	U/g wet cell pellet	True	16	36	3	0.09265929999673972

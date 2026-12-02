@@ -1,0 +1,1307 @@
+{
+  "scope": "retrospective_catalogue_coverage",
+  "release": "2026_04",
+  "snapshot_sha256": "881a84210ceca345dd296cde8d0157c8162cc15c1742a250339571182fc51e32",
+  "top_k": 5,
+  "source": "https://www.uniprot.org/help/api_queries",
+  "licence": "UniProt CC BY 4.0",
+  "unmeasured_policy": "Catalogue candidates without a known assay result remain unlabeled.",
+  "annotation_exposure": "Modern curation can include the target experiments. A missing PMID in a catalytic comment does not establish independence from those experiments.",
+  "cases": {
+    "cellobiose": {
+      "panel": "gao2014",
+      "panel_sha256": "40b98b7f9477061791d01e66e713555b8be5deed9968a82de1b8d924fc33f677",
+      "query": "cellobiose_hydrolysis",
+      "assay_publication_pmid_to_check": "25225266",
+      "scope": "global_catalogue",
+      "by_stage": {
+        "reaction": {
+          "source_hits": 136,
+          "downloaded": 136,
+          "capped": false,
+          "usable_entries": 136,
+          "pool": {
+            "candidates": 134,
+            "roster_matches": [],
+            "assay_status_counts": {},
+            "known_actives": 2,
+            "retrieved_known_actives": 0,
+            "known_active_recall": 0.0,
+            "positive_families": 2,
+            "recovered_positive_families": 0,
+            "by_positive_family": {
+              "GH1": {
+                "known_positive": 1,
+                "recovered": 0
+              },
+              "GH3": {
+                "known_positive": 1,
+                "recovered": 0
+              }
+            },
+            "without_resolved_assay_label": 134
+          },
+          "top_k": {
+            "candidates": 5,
+            "roster_matches": [],
+            "assay_status_counts": {},
+            "known_actives": 2,
+            "retrieved_known_actives": 0,
+            "known_active_recall": 0.0,
+            "positive_families": 2,
+            "recovered_positive_families": 0,
+            "by_positive_family": {
+              "GH1": {
+                "known_positive": 1,
+                "recovered": 0
+              },
+              "GH3": {
+                "known_positive": 1,
+                "recovered": 0
+              }
+            },
+            "without_resolved_assay_label": 5
+          }
+        },
+        "ec": {
+          "source_hits": 48489,
+          "downloaded": 300,
+          "capped": true,
+          "usable_entries": 300,
+          "pool": {
+            "candidates": 414,
+            "roster_matches": [],
+            "assay_status_counts": {},
+            "known_actives": 2,
+            "retrieved_known_actives": 0,
+            "known_active_recall": 0.0,
+            "positive_families": 2,
+            "recovered_positive_families": 0,
+            "by_positive_family": {
+              "GH1": {
+                "known_positive": 1,
+                "recovered": 0
+              },
+              "GH3": {
+                "known_positive": 1,
+                "recovered": 0
+              }
+            },
+            "without_resolved_assay_label": 414
+          },
+          "top_k": {
+            "candidates": 5,
+            "roster_matches": [],
+            "assay_status_counts": {},
+            "known_actives": 2,
+            "retrieved_known_actives": 0,
+            "known_active_recall": 0.0,
+            "positive_families": 2,
+            "recovered_positive_families": 0,
+            "by_positive_family": {
+              "GH1": {
+                "known_positive": 1,
+                "recovered": 0
+              },
+              "GH3": {
+                "known_positive": 1,
+                "recovered": 0
+              }
+            },
+            "without_resolved_assay_label": 5
+          }
+        }
+      },
+      "last_channel": "ec"
+    },
+    "cellobiose_source_strain": {
+      "panel": "gao2014",
+      "panel_sha256": "40b98b7f9477061791d01e66e713555b8be5deed9968a82de1b8d924fc33f677",
+      "query": "cellobiose_hydrolysis",
+      "assay_publication_pmid_to_check": "25225266",
+      "scope": "specified_source_strain",
+      "by_stage": {
+        "reaction": {
+          "source_hits": 0,
+          "downloaded": 0,
+          "capped": false,
+          "usable_entries": 0,
+          "pool": {
+            "candidates": 0,
+            "roster_matches": [],
+            "assay_status_counts": {},
+            "known_actives": 2,
+            "retrieved_known_actives": 0,
+            "known_active_recall": 0.0,
+            "positive_families": 2,
+            "recovered_positive_families": 0,
+            "by_positive_family": {
+              "GH1": {
+                "known_positive": 1,
+                "recovered": 0
+              },
+              "GH3": {
+                "known_positive": 1,
+                "recovered": 0
+              }
+            },
+            "without_resolved_assay_label": 0
+          },
+          "top_k": {
+            "candidates": 0,
+            "roster_matches": [],
+            "assay_status_counts": {},
+            "known_actives": 2,
+            "retrieved_known_actives": 0,
+            "known_active_recall": 0.0,
+            "positive_families": 2,
+            "recovered_positive_families": 0,
+            "by_positive_family": {
+              "GH1": {
+                "known_positive": 1,
+                "recovered": 0
+              },
+              "GH3": {
+                "known_positive": 1,
+                "recovered": 0
+              }
+            },
+            "without_resolved_assay_label": 0
+          }
+        },
+        "ec": {
+          "source_hits": 4,
+          "downloaded": 4,
+          "capped": false,
+          "usable_entries": 4,
+          "pool": {
+            "candidates": 4,
+            "roster_matches": [
+              {
+                "assay_candidate": "F4H4T8",
+                "family": "GH3",
+                "database_accessions": [
+                  "F4H4T8"
+                ],
+                "channels": [
+                  "ec"
+                ],
+                "label": "detected",
+                "catalogue_comment_mentions_assay_pmid": false
+              },
+              {
+                "assay_candidate": "F4H7E6",
+                "family": "GH1",
+                "database_accessions": [
+                  "F4H7E6"
+                ],
+                "channels": [
+                  "ec"
+                ],
+                "label": "detected",
+                "catalogue_comment_mentions_assay_pmid": false
+              }
+            ],
+            "assay_status_counts": {
+              "detected": 2
+            },
+            "known_actives": 2,
+            "retrieved_known_actives": 2,
+            "known_active_recall": 1.0,
+            "positive_families": 2,
+            "recovered_positive_families": 2,
+            "by_positive_family": {
+              "GH1": {
+                "known_positive": 1,
+                "recovered": 1
+              },
+              "GH3": {
+                "known_positive": 1,
+                "recovered": 1
+              }
+            },
+            "without_resolved_assay_label": 2
+          },
+          "top_k": {
+            "candidates": 4,
+            "roster_matches": [
+              {
+                "assay_candidate": "F4H4T8",
+                "family": "GH3",
+                "database_accessions": [
+                  "F4H4T8"
+                ],
+                "channels": [
+                  "ec"
+                ],
+                "label": "detected",
+                "catalogue_comment_mentions_assay_pmid": false
+              },
+              {
+                "assay_candidate": "F4H7E6",
+                "family": "GH1",
+                "database_accessions": [
+                  "F4H7E6"
+                ],
+                "channels": [
+                  "ec"
+                ],
+                "label": "detected",
+                "catalogue_comment_mentions_assay_pmid": false
+              }
+            ],
+            "assay_status_counts": {
+              "detected": 2
+            },
+            "known_actives": 2,
+            "retrieved_known_actives": 2,
+            "known_active_recall": 1.0,
+            "positive_families": 2,
+            "recovered_positive_families": 2,
+            "by_positive_family": {
+              "GH1": {
+                "known_positive": 1,
+                "recovered": 1
+              },
+              "GH3": {
+                "known_positive": 1,
+                "recovered": 1
+              }
+            },
+            "without_resolved_assay_label": 2
+          }
+        },
+        "domain": {
+          "source_hits": 12,
+          "downloaded": 12,
+          "capped": false,
+          "usable_entries": 12,
+          "pool": {
+            "candidates": 12,
+            "roster_matches": [
+              {
+                "assay_candidate": "F4H4T8",
+                "family": "GH3",
+                "database_accessions": [
+                  "F4H4T8"
+                ],
+                "channels": [
+                  "ec",
+                  "domain"
+                ],
+                "label": "detected",
+                "catalogue_comment_mentions_assay_pmid": false
+              },
+              {
+                "assay_candidate": "F4H7E6",
+                "family": "GH1",
+                "database_accessions": [
+                  "F4H7E6"
+                ],
+                "channels": [
+                  "ec",
+                  "domain"
+                ],
+                "label": "detected",
+                "catalogue_comment_mentions_assay_pmid": false
+              },
+              {
+                "assay_candidate": "F4H1R5",
+                "family": "GH3",
+                "database_accessions": [
+                  "F4H1R5"
+                ],
+                "channels": [
+                  "domain"
+                ],
+                "label": "not_detected",
+                "catalogue_comment_mentions_assay_pmid": false
+              },
+              {
+                "assay_candidate": "F4H6T9",
+                "family": "GH3",
+                "database_accessions": [
+                  "F4H6T9"
+                ],
+                "channels": [
+                  "domain"
+                ],
+                "label": "not_detected",
+                "catalogue_comment_mentions_assay_pmid": false
+              },
+              {
+                "assay_candidate": "F4H851",
+                "family": "GH3",
+                "database_accessions": [
+                  "F4H851"
+                ],
+                "channels": [
+                  "domain"
+                ],
+                "label": "not_detected",
+                "catalogue_comment_mentions_assay_pmid": false
+              }
+            ],
+            "assay_status_counts": {
+              "detected": 2,
+              "not_detected": 3
+            },
+            "known_actives": 2,
+            "retrieved_known_actives": 2,
+            "known_active_recall": 1.0,
+            "positive_families": 2,
+            "recovered_positive_families": 2,
+            "by_positive_family": {
+              "GH1": {
+                "known_positive": 1,
+                "recovered": 1
+              },
+              "GH3": {
+                "known_positive": 1,
+                "recovered": 1
+              }
+            },
+            "without_resolved_assay_label": 7
+          },
+          "top_k": {
+            "candidates": 5,
+            "roster_matches": [
+              {
+                "assay_candidate": "F4H4T8",
+                "family": "GH3",
+                "database_accessions": [
+                  "F4H4T8"
+                ],
+                "channels": [
+                  "ec",
+                  "domain"
+                ],
+                "label": "detected",
+                "catalogue_comment_mentions_assay_pmid": false
+              },
+              {
+                "assay_candidate": "F4H7E6",
+                "family": "GH1",
+                "database_accessions": [
+                  "F4H7E6"
+                ],
+                "channels": [
+                  "ec",
+                  "domain"
+                ],
+                "label": "detected",
+                "catalogue_comment_mentions_assay_pmid": false
+              }
+            ],
+            "assay_status_counts": {
+              "detected": 2
+            },
+            "known_actives": 2,
+            "retrieved_known_actives": 2,
+            "known_active_recall": 1.0,
+            "positive_families": 2,
+            "recovered_positive_families": 2,
+            "by_positive_family": {
+              "GH1": {
+                "known_positive": 1,
+                "recovered": 1
+              },
+              "GH3": {
+                "known_positive": 1,
+                "recovered": 1
+              }
+            },
+            "without_resolved_assay_label": 3
+          }
+        }
+      },
+      "last_channel": "domain"
+    },
+    "ethyl_acetate": {
+      "panel": "esterase2018",
+      "panel_sha256": "14ec314905a754e745c4ff46339b82e31f8378ed8f077f51d894495808b52d7c",
+      "query": "ethyl_acetate_hydrolysis",
+      "assay_publication_pmid_to_check": "29182315",
+      "scope": "global_catalogue",
+      "by_stage": {
+        "reaction": {
+          "source_hits": 12,
+          "downloaded": 12,
+          "capped": false,
+          "usable_entries": 12,
+          "pool": {
+            "candidates": 12,
+            "roster_matches": [],
+            "assay_status_counts": {},
+            "known_actives": 8,
+            "retrieved_known_actives": 0,
+            "known_active_recall": 0.0,
+            "positive_families": 2,
+            "recovered_positive_families": 0,
+            "by_positive_family": {
+              "FIV": {
+                "known_positive": 7,
+                "recovered": 0
+              },
+              "FVII": {
+                "known_positive": 1,
+                "recovered": 0
+              }
+            },
+            "without_resolved_assay_label": 12
+          },
+          "top_k": {
+            "candidates": 5,
+            "roster_matches": [],
+            "assay_status_counts": {},
+            "known_actives": 8,
+            "retrieved_known_actives": 0,
+            "known_active_recall": 0.0,
+            "positive_families": 2,
+            "recovered_positive_families": 0,
+            "by_positive_family": {
+              "FIV": {
+                "known_positive": 7,
+                "recovered": 0
+              },
+              "FVII": {
+                "known_positive": 1,
+                "recovered": 0
+              }
+            },
+            "without_resolved_assay_label": 5
+          }
+        },
+        "ec": {
+          "source_hits": 2,
+          "downloaded": 2,
+          "capped": false,
+          "usable_entries": 2,
+          "pool": {
+            "candidates": 12,
+            "roster_matches": [],
+            "assay_status_counts": {},
+            "known_actives": 8,
+            "retrieved_known_actives": 0,
+            "known_active_recall": 0.0,
+            "positive_families": 2,
+            "recovered_positive_families": 0,
+            "by_positive_family": {
+              "FIV": {
+                "known_positive": 7,
+                "recovered": 0
+              },
+              "FVII": {
+                "known_positive": 1,
+                "recovered": 0
+              }
+            },
+            "without_resolved_assay_label": 12
+          },
+          "top_k": {
+            "candidates": 5,
+            "roster_matches": [],
+            "assay_status_counts": {},
+            "known_actives": 8,
+            "retrieved_known_actives": 0,
+            "known_active_recall": 0.0,
+            "positive_families": 2,
+            "recovered_positive_families": 0,
+            "by_positive_family": {
+              "FIV": {
+                "known_positive": 7,
+                "recovered": 0
+              },
+              "FVII": {
+                "known_positive": 1,
+                "recovered": 0
+              }
+            },
+            "without_resolved_assay_label": 5
+          }
+        },
+        "related_ec": {
+          "source_hits": 379,
+          "downloaded": 300,
+          "capped": true,
+          "usable_entries": 300,
+          "pool": {
+            "candidates": 298,
+            "roster_matches": [],
+            "assay_status_counts": {},
+            "known_actives": 8,
+            "retrieved_known_actives": 0,
+            "known_active_recall": 0.0,
+            "positive_families": 2,
+            "recovered_positive_families": 0,
+            "by_positive_family": {
+              "FIV": {
+                "known_positive": 7,
+                "recovered": 0
+              },
+              "FVII": {
+                "known_positive": 1,
+                "recovered": 0
+              }
+            },
+            "without_resolved_assay_label": 298
+          },
+          "top_k": {
+            "candidates": 5,
+            "roster_matches": [],
+            "assay_status_counts": {},
+            "known_actives": 8,
+            "retrieved_known_actives": 0,
+            "known_active_recall": 0.0,
+            "positive_families": 2,
+            "recovered_positive_families": 0,
+            "by_positive_family": {
+              "FIV": {
+                "known_positive": 7,
+                "recovered": 0
+              },
+              "FVII": {
+                "known_positive": 1,
+                "recovered": 0
+              }
+            },
+            "without_resolved_assay_label": 5
+          }
+        }
+      },
+      "last_channel": "related_ec"
+    }
+  },
+  "unisave": {
+    "scope": "Pre-publication entry versions for matches in the modern strain-scoped pool.",
+    "cutoff": "2014-01-01",
+    "entries": [
+      {
+        "accession": "F4H1R5",
+        "status": "checked",
+        "entry_version": 13,
+        "release_date": "2013-10-16",
+        "url": "https://rest.uniprot.org/unisave/F4H1R5?format=txt&versions=13",
+        "sha256": "aad54d012644bd84052ba9bfba08fbcd7a601b3c9d243289dc77d875e1b4af7c",
+        "same_sequence": true,
+        "ec_3_2_1_21_in_protein_name": false,
+        "domains": [
+          "PF00933"
+        ]
+      },
+      {
+        "accession": "F4H4T8",
+        "status": "checked",
+        "entry_version": 13,
+        "release_date": "2013-10-16",
+        "url": "https://rest.uniprot.org/unisave/F4H4T8?format=txt&versions=13",
+        "sha256": "2516b4bc12d7c42f0fadcae4a93d73bb742ccb080cb93496eb20efa66a2dd841",
+        "same_sequence": true,
+        "ec_3_2_1_21_in_protein_name": false,
+        "domains": [
+          "PF00933"
+        ]
+      },
+      {
+        "accession": "F4H6T9",
+        "status": "checked",
+        "entry_version": 13,
+        "release_date": "2013-10-16",
+        "url": "https://rest.uniprot.org/unisave/F4H6T9?format=txt&versions=13",
+        "sha256": "05e342fdd11ba7f7d1e5916a8e90fb67e44a54a35d6baca5b5b70f06ce602fb8",
+        "same_sequence": true,
+        "ec_3_2_1_21_in_protein_name": false,
+        "domains": [
+          "PF00933"
+        ]
+      },
+      {
+        "accession": "F4H7E6",
+        "status": "checked",
+        "entry_version": 16,
+        "release_date": "2013-10-16",
+        "url": "https://rest.uniprot.org/unisave/F4H7E6?format=txt&versions=16",
+        "sha256": "09ac57735b7481f465fc8a13c34d677b1129f912f85eeeeeb87f0172dc46393f",
+        "same_sequence": true,
+        "ec_3_2_1_21_in_protein_name": true,
+        "domains": [
+          "PF00232"
+        ]
+      },
+      {
+        "accession": "F4H851",
+        "status": "checked",
+        "entry_version": 13,
+        "release_date": "2013-10-16",
+        "url": "https://rest.uniprot.org/unisave/F4H851?format=txt&versions=13",
+        "sha256": "30a04004b77d309d168ade4d55a59de2a41c2f216383aa9f1ab0dba013bf51c0",
+        "same_sequence": true,
+        "ec_3_2_1_21_in_protein_name": false,
+        "domains": [
+          "PF00933"
+        ]
+      }
+    ]
+  },
+  "property_top_k": {
+    "cellobiose": {
+      "scope": "retrospective_database_to_top_k",
+      "case": "cellobiose",
+      "release": "2026_04",
+      "snapshot_sha256": "881a84210ceca345dd296cde8d0157c8162cc15c1742a250339571182fc51e32",
+      "candidates": 414,
+      "ranking": {
+        "status": "certified",
+        "stages": [
+          {
+            "metric": "kcat",
+            "considered": 414,
+            "retained": 414,
+            "remaining_bound": 0.05,
+            "trace": {
+              "requested_candidate_metric_calls": 414,
+              "wall_seconds": 0.24413999999524094,
+              "available": {
+                "kcat": 414
+              },
+              "missing": {},
+              "models": {
+                "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288"
+              }
+            }
+          },
+          {
+            "metric": "solubility",
+            "considered": 414,
+            "retained": 411,
+            "remaining_bound": 0.02,
+            "trace": {
+              "requested_candidate_metric_calls": 414,
+              "wall_seconds": 0.22889320000103908,
+              "available": {
+                "solubility": 414
+              },
+              "missing": {},
+              "models": {
+                "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+              }
+            }
+          },
+          {
+            "metric": "tm",
+            "considered": 411,
+            "retained": 411,
+            "remaining_bound": 0,
+            "trace": {
+              "requested_candidate_metric_calls": 411,
+              "wall_seconds": 0.21442540000134613,
+              "available": {
+                "tm": 411
+              },
+              "missing": {},
+              "models": {
+                "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0"
+              }
+            }
+          }
+        ],
+        "top_k": [
+          {
+            "accession": "Q9LKR7",
+            "score": 0.073902451,
+            "predicted_properties": {
+              "kcat": 65.67466335894237,
+              "solubility": 0.7335416666666668,
+              "tm": 48.96503372708334
+            },
+            "retrieval_channels": [
+              "ec"
+            ],
+            "pfam_domains": [
+              "PF00232"
+            ]
+          },
+          {
+            "accession": "A0A2K6UMF8",
+            "score": 0.0725682322,
+            "predicted_properties": {
+              "kcat": 45.99373126927768,
+              "solubility": 0.775,
+              "tm": 50.967416124999986
+            },
+            "retrieval_channels": [
+              "ec"
+            ],
+            "pfam_domains": [
+              "PF00232"
+            ]
+          },
+          {
+            "accession": "Q56078",
+            "score": 0.0701289301,
+            "predicted_properties": {
+              "kcat": 46.18955751052174,
+              "solubility": 0.7395833333333335,
+              "tm": 50.4037050625
+            },
+            "retrieval_channels": [
+              "ec"
+            ],
+            "pfam_domains": [
+              "PF14310",
+              "PF00933",
+              "PF01915"
+            ]
+          },
+          {
+            "accession": "P33363",
+            "score": 0.0694643364,
+            "predicted_properties": {
+              "kcat": 28.010181418171154,
+              "solubility": 0.8225000000000001,
+              "tm": 52.80570846041665
+            },
+            "retrieval_channels": [
+              "ec"
+            ],
+            "pfam_domains": [
+              "PF14310",
+              "PF00933",
+              "PF01915"
+            ]
+          },
+          {
+            "accession": "A0A2K6P4U2",
+            "score": 0.0691335023,
+            "predicted_properties": {
+              "kcat": 55.89416832505979,
+              "solubility": 0.676875,
+              "tm": 50.41317858333332
+            },
+            "retrieval_channels": [
+              "ec"
+            ],
+            "pfam_domains": [
+              "PF00232"
+            ]
+          }
+        ],
+        "verified_against_full_pool": true,
+        "calls": 1239,
+        "full_pool_calls": 1242
+      },
+      "retrieval": {
+        "candidates": 414,
+        "roster_matches": [],
+        "assay_status_counts": {},
+        "known_actives": 2,
+        "retrieved_known_actives": 0,
+        "known_active_recall": 0.0,
+        "positive_families": 2,
+        "recovered_positive_families": 0,
+        "by_positive_family": {
+          "GH1": {
+            "known_positive": 1,
+            "recovered": 0
+          },
+          "GH3": {
+            "known_positive": 1,
+            "recovered": 0
+          }
+        },
+        "without_resolved_assay_label": 414
+      },
+      "evaluation": {
+        "candidates": 5,
+        "roster_matches": [],
+        "assay_status_counts": {},
+        "known_actives": 2,
+        "retrieved_known_actives": 0,
+        "known_active_recall": 0.0,
+        "positive_families": 2,
+        "recovered_positive_families": 0,
+        "by_positive_family": {
+          "GH1": {
+            "known_positive": 1,
+            "recovered": 0
+          },
+          "GH3": {
+            "known_positive": 1,
+            "recovered": 0
+          }
+        },
+        "without_resolved_assay_label": 5
+      },
+      "retrieved_known_positive_retention_at_k": null
+    },
+    "cellobiose_source_strain": {
+      "scope": "retrospective_database_to_top_k",
+      "case": "cellobiose_source_strain",
+      "release": "2026_04",
+      "snapshot_sha256": "881a84210ceca345dd296cde8d0157c8162cc15c1742a250339571182fc51e32",
+      "candidates": 12,
+      "ranking": {
+        "status": "certified",
+        "stages": [
+          {
+            "metric": "kcat",
+            "considered": 12,
+            "retained": 12,
+            "remaining_bound": 0.05,
+            "trace": {
+              "requested_candidate_metric_calls": 12,
+              "wall_seconds": 0.0342263999991701,
+              "available": {
+                "kcat": 12
+              },
+              "missing": {},
+              "models": {
+                "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288"
+              }
+            }
+          },
+          {
+            "metric": "solubility",
+            "considered": 12,
+            "retained": 12,
+            "remaining_bound": 0.02,
+            "trace": {
+              "requested_candidate_metric_calls": 12,
+              "wall_seconds": 0.03148289999808185,
+              "available": {
+                "solubility": 12
+              },
+              "missing": {},
+              "models": {
+                "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+              }
+            }
+          },
+          {
+            "metric": "tm",
+            "considered": 12,
+            "retained": 12,
+            "remaining_bound": 0,
+            "trace": {
+              "requested_candidate_metric_calls": 12,
+              "wall_seconds": 0.0336883999989368,
+              "available": {
+                "tm": 12
+              },
+              "missing": {},
+              "models": {
+                "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0"
+              }
+            }
+          }
+        ],
+        "top_k": [
+          {
+            "accession": "F4H2G4",
+            "score": 0.0667533808,
+            "predicted_properties": {
+              "kcat": 18.125678428414176,
+              "solubility": 0.7308333333333333,
+              "tm": 66.44035766666667
+            },
+            "retrieval_channels": [
+              "ec",
+              "domain"
+            ],
+            "pfam_domains": [
+              "PF14310",
+              "PF00933",
+              "PF01915"
+            ]
+          },
+          {
+            "accession": "F4H7E6",
+            "score": 0.0622721567,
+            "predicted_properties": {
+              "kcat": 19.555719307252417,
+              "solubility": 0.7104166666666665,
+              "tm": 59.907045352083344
+            },
+            "retrieval_channels": [
+              "ec",
+              "domain"
+            ],
+            "pfam_domains": [
+              "PF00232"
+            ]
+          },
+          {
+            "accession": "F4GY55",
+            "score": 0.0578845782,
+            "predicted_properties": {
+              "kcat": 13.016360940272913,
+              "solubility": 0.7272916666666668,
+              "tm": 60.64613810833333
+            },
+            "retrieval_channels": [
+              "ec",
+              "domain"
+            ],
+            "pfam_domains": [
+              "PF16640",
+              "PF03160",
+              "PF03425",
+              "PF00754",
+              "PF00933",
+              "PF01915"
+            ]
+          },
+          {
+            "accession": "F4H7F4",
+            "score": 0.0570887326,
+            "predicted_properties": {
+              "kcat": 9.37917860501815,
+              "solubility": 0.6881250000000001,
+              "tm": 70.09360852083336
+            },
+            "retrieval_channels": [
+              "domain"
+            ],
+            "pfam_domains": [
+              "PF14310",
+              "PF00933",
+              "PF01915"
+            ]
+          },
+          {
+            "accession": "F4GYI5",
+            "score": 0.0538986181,
+            "predicted_properties": {
+              "kcat": 14.451126403659437,
+              "solubility": 0.6664583333333334,
+              "tm": 57.87159212500001
+            },
+            "retrieval_channels": [
+              "domain"
+            ],
+            "pfam_domains": [
+              "PF00933"
+            ]
+          }
+        ],
+        "verified_against_full_pool": true,
+        "calls": 36,
+        "full_pool_calls": 36
+      },
+      "retrieval": {
+        "candidates": 12,
+        "roster_matches": [
+          {
+            "assay_candidate": "F4H4T8",
+            "family": "GH3",
+            "database_accessions": [
+              "F4H4T8"
+            ],
+            "channels": [
+              "ec",
+              "domain"
+            ],
+            "label": "detected",
+            "catalogue_comment_mentions_assay_pmid": false
+          },
+          {
+            "assay_candidate": "F4H7E6",
+            "family": "GH1",
+            "database_accessions": [
+              "F4H7E6"
+            ],
+            "channels": [
+              "ec",
+              "domain"
+            ],
+            "label": "detected",
+            "catalogue_comment_mentions_assay_pmid": false
+          },
+          {
+            "assay_candidate": "F4H1R5",
+            "family": "GH3",
+            "database_accessions": [
+              "F4H1R5"
+            ],
+            "channels": [
+              "domain"
+            ],
+            "label": "not_detected",
+            "catalogue_comment_mentions_assay_pmid": false
+          },
+          {
+            "assay_candidate": "F4H6T9",
+            "family": "GH3",
+            "database_accessions": [
+              "F4H6T9"
+            ],
+            "channels": [
+              "domain"
+            ],
+            "label": "not_detected",
+            "catalogue_comment_mentions_assay_pmid": false
+          },
+          {
+            "assay_candidate": "F4H851",
+            "family": "GH3",
+            "database_accessions": [
+              "F4H851"
+            ],
+            "channels": [
+              "domain"
+            ],
+            "label": "not_detected",
+            "catalogue_comment_mentions_assay_pmid": false
+          }
+        ],
+        "assay_status_counts": {
+          "detected": 2,
+          "not_detected": 3
+        },
+        "known_actives": 2,
+        "retrieved_known_actives": 2,
+        "known_active_recall": 1.0,
+        "positive_families": 2,
+        "recovered_positive_families": 2,
+        "by_positive_family": {
+          "GH1": {
+            "known_positive": 1,
+            "recovered": 1
+          },
+          "GH3": {
+            "known_positive": 1,
+            "recovered": 1
+          }
+        },
+        "without_resolved_assay_label": 7
+      },
+      "evaluation": {
+        "candidates": 5,
+        "roster_matches": [
+          {
+            "assay_candidate": "F4H7E6",
+            "family": "GH1",
+            "database_accessions": [
+              "F4H7E6"
+            ],
+            "channels": [
+              "ec",
+              "domain"
+            ],
+            "label": "detected",
+            "catalogue_comment_mentions_assay_pmid": false
+          }
+        ],
+        "assay_status_counts": {
+          "detected": 1
+        },
+        "known_actives": 2,
+        "retrieved_known_actives": 1,
+        "known_active_recall": 0.5,
+        "positive_families": 2,
+        "recovered_positive_families": 1,
+        "by_positive_family": {
+          "GH1": {
+            "known_positive": 1,
+            "recovered": 1
+          },
+          "GH3": {
+            "known_positive": 1,
+            "recovered": 0
+          }
+        },
+        "without_resolved_assay_label": 4
+      },
+      "retrieved_known_positive_retention_at_k": 0.5
+    },
+    "ethyl_acetate": {
+      "scope": "retrospective_database_to_top_k",
+      "case": "ethyl_acetate",
+      "release": "2026_04",
+      "snapshot_sha256": "881a84210ceca345dd296cde8d0157c8162cc15c1742a250339571182fc51e32",
+      "candidates": 298,
+      "ranking": {
+        "status": "certified",
+        "stages": [
+          {
+            "metric": "kcat",
+            "considered": 298,
+            "retained": 298,
+            "remaining_bound": 0.05,
+            "trace": {
+              "requested_candidate_metric_calls": 298,
+              "wall_seconds": 0.09468710000510328,
+              "available": {
+                "kcat": 298
+              },
+              "missing": {},
+              "models": {
+                "kcat": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288"
+              }
+            }
+          },
+          {
+            "metric": "solubility",
+            "considered": 298,
+            "retained": 277,
+            "remaining_bound": 0.02,
+            "trace": {
+              "requested_candidate_metric_calls": 298,
+              "wall_seconds": 0.0967982000001939,
+              "available": {
+                "solubility": 298
+              },
+              "missing": {},
+              "models": {
+                "solubility": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+              }
+            }
+          },
+          {
+            "metric": "tm",
+            "considered": 277,
+            "retained": 277,
+            "remaining_bound": 0,
+            "trace": {
+              "requested_candidate_metric_calls": 277,
+              "wall_seconds": 0.0864478000003146,
+              "available": {
+                "tm": 277
+              },
+              "missing": {},
+              "models": {
+                "tm": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0"
+              }
+            }
+          }
+        ],
+        "top_k": [
+          {
+            "accession": "Q2FUU5",
+            "score": 0.0812882834,
+            "predicted_properties": {
+              "kcat": 71.71743977522739,
+              "solubility": 0.8456249999999998,
+              "tm": 48.04493620833331
+            },
+            "retrieval_channels": [
+              "related_ec"
+            ],
+            "pfam_domains": [
+              "PF24708",
+              "PF04650"
+            ]
+          },
+          {
+            "accession": "Q06174",
+            "score": 0.0769048887,
+            "predicted_properties": {
+              "kcat": 30.261155225745515,
+              "solubility": 0.8585416666666668,
+              "tm": 59.04430785000001
+            },
+            "retrieval_channels": [
+              "related_ec"
+            ],
+            "pfam_domains": [
+              "PF12146"
+            ]
+          },
+          {
+            "accession": "P65288",
+            "score": 0.0768711571,
+            "predicted_properties": {
+              "kcat": 59.555504310896744,
+              "solubility": 0.8179166666666665,
+              "tm": 47.948140374999994
+            },
+            "retrieval_channels": [
+              "related_ec"
+            ],
+            "pfam_domains": [
+              "PF24708",
+              "PF04650"
+            ]
+          },
+          {
+            "accession": "Q6GDD3",
+            "score": 0.0754841765,
+            "predicted_properties": {
+              "kcat": 53.95442520282343,
+              "solubility": 0.8110416666666668,
+              "tm": 48.63116120833332
+            },
+            "retrieval_channels": [
+              "related_ec"
+            ],
+            "pfam_domains": [
+              "PF24708",
+              "PF04650"
+            ]
+          },
+          {
+            "accession": "A0A0H2XJL0",
+            "score": 0.0725975307,
+            "predicted_properties": {
+              "kcat": 35.84214516822043,
+              "solubility": 0.8562500000000002,
+              "tm": 49.114096331249996
+            },
+            "retrieval_channels": [
+              "related_ec"
+            ],
+            "pfam_domains": [
+              "PF12146"
+            ]
+          }
+        ],
+        "verified_against_full_pool": true,
+        "calls": 873,
+        "full_pool_calls": 894
+      },
+      "retrieval": {
+        "candidates": 298,
+        "roster_matches": [],
+        "assay_status_counts": {},
+        "known_actives": 8,
+        "retrieved_known_actives": 0,
+        "known_active_recall": 0.0,
+        "positive_families": 2,
+        "recovered_positive_families": 0,
+        "by_positive_family": {
+          "FIV": {
+            "known_positive": 7,
+            "recovered": 0
+          },
+          "FVII": {
+            "known_positive": 1,
+            "recovered": 0
+          }
+        },
+        "without_resolved_assay_label": 298
+      },
+      "evaluation": {
+        "candidates": 5,
+        "roster_matches": [],
+        "assay_status_counts": {},
+        "known_actives": 8,
+        "retrieved_known_actives": 0,
+        "known_active_recall": 0.0,
+        "positive_families": 2,
+        "recovered_positive_families": 0,
+        "by_positive_family": {
+          "FIV": {
+            "known_positive": 7,
+            "recovered": 0
+          },
+          "FVII": {
+            "known_positive": 1,
+            "recovered": 0
+          }
+        },
+        "without_resolved_assay_label": 5
+      },
+      "retrieved_known_positive_retention_at_k": null
+    }
+  }
+}

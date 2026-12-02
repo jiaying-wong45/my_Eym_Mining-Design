@@ -1,0 +1,96 @@
+panel	query	method	assay_unit	detected	recall	mean_measured	auroc	average_precision	allocated_calls	physical_calls
+gao2014	cellobiose_hydrolysis	specificity		1	0.5		0.3333333333333333	0.45	0	0
+gao2014	cellobiose_hydrolysis	fixed_fusion		0	0.0		0.16666666666666666	0.3666666666666667	15	15
+gao2014	cellobiose_hydrolysis	fusion_without_kcat		0	0.0		0.0	0.325	15	10
+gao2014	cellobiose_hydrolysis	fusion_without_tm		1	0.5		0.5	0.5	15	10
+gao2014	cellobiose_hydrolysis	fusion_without_solubility		0	0.0		0.16666666666666666	0.3666666666666667	15	10
+gao2014	sophorose_hydrolysis	specificity		0	0.0		0.16666666666666666	0.3666666666666667	0	0
+gao2014	sophorose_hydrolysis	fixed_fusion		0	0.0		0.0	0.325	15	5
+gao2014	sophorose_hydrolysis	fusion_without_kcat		0	0.0		0.0	0.325	15	0
+gao2014	sophorose_hydrolysis	fusion_without_tm		0	0.0		0.16666666666666666	0.3666666666666667	15	5
+gao2014	sophorose_hydrolysis	fusion_without_solubility		0	0.0		0.16666666666666666	0.3666666666666667	15	5
+gao2014	laminaribiose_hydrolysis	specificity		0	0.0		0.0	0.325	0	0
+gao2014	laminaribiose_hydrolysis	fixed_fusion		0	0.0		0.0	0.325	15	5
+gao2014	laminaribiose_hydrolysis	fusion_without_kcat		0	0.0		0.0	0.325	15	0
+gao2014	laminaribiose_hydrolysis	fusion_without_tm		0	0.0		0.0	0.325	15	5
+gao2014	laminaribiose_hydrolysis	fusion_without_solubility		0	0.0		0.0	0.325	15	5
+gao2014	xylobiose_hydrolysis	specificity		1	1.0		1.0	1.0	0	0
+gao2014	xylobiose_hydrolysis	fixed_fusion		1	1.0		1.0	1.0	15	5
+gao2014	xylobiose_hydrolysis	fusion_without_kcat		1	1.0		1.0	1.0	15	0
+gao2014	xylobiose_hydrolysis	fusion_without_tm		1	1.0		1.0	1.0	15	5
+gao2014	xylobiose_hydrolysis	fusion_without_solubility		1	1.0		1.0	1.0	15	5
+gao2014	pnp_beta_glucoside_hydrolysis	specificity		1	0.25		0.0	0.6791666666666667	0	0
+gao2014	pnp_beta_glucoside_hydrolysis	fixed_fusion		1	0.25		0.0	0.6791666666666667	15	5
+gao2014	pnp_beta_glucoside_hydrolysis	fusion_without_kcat		1	0.25		0.0	0.6791666666666667	15	0
+gao2014	pnp_beta_glucoside_hydrolysis	fusion_without_tm		1	0.25		0.0	0.6791666666666667	15	5
+gao2014	pnp_beta_glucoside_hydrolysis	fusion_without_solubility		1	0.25		0.0	0.6791666666666667	15	5
+esterase2018	hexyl_acetate_hydrolysis	specificity	U/g wet cell pellet	4	0.14814814814814814	17.04538	0.7724322260404735	0.5126521942185499	0	0
+esterase2018	hexyl_acetate_hydrolysis	fixed_fusion	U/g wet cell pellet	4	0.14814814814814814	17.04538	0.7743413516609393	0.5209809270568919	372	372
+esterase2018	hexyl_acetate_hydrolysis	fusion_without_kcat	U/g wet cell pellet	4	0.14814814814814814	17.04538	0.7754868270332188	0.5142576334434495	372	248
+esterase2018	hexyl_acetate_hydrolysis	fusion_without_tm	U/g wet cell pellet	4	0.14814814814814814	17.04538	0.7743413516609393	0.5200916973155344	372	248
+esterase2018	hexyl_acetate_hydrolysis	fusion_without_solubility	U/g wet cell pellet	4	0.14814814814814814	17.04538	0.7709049255441008	0.517798379936682	372	248
+esterase2018	octyl_acetate_hydrolysis	specificity	U/g wet cell pellet	4	0.14814814814814814	37.41936	0.7086674303169148	0.45515360285978645	0	0
+esterase2018	octyl_acetate_hydrolysis	fixed_fusion	U/g wet cell pellet	4	0.14814814814814814	37.41936	0.7117220313096602	0.46737334966405963	372	124
+esterase2018	octyl_acetate_hydrolysis	fusion_without_kcat	U/g wet cell pellet	4	0.14814814814814814	37.41936	0.7109583810614738	0.4521961957315035	372	0
+esterase2018	octyl_acetate_hydrolysis	fusion_without_tm	U/g wet cell pellet	4	0.14814814814814814	37.41936	0.7105765559373807	0.46604560506621817	372	124
+esterase2018	octyl_acetate_hydrolysis	fusion_without_solubility	U/g wet cell pellet	4	0.14814814814814814	37.41936	0.7082856051928217	0.4626407870784493	372	124
+esterase2018	ethyl_acetate_hydrolysis	specificity	U/g wet cell pellet	0	0.0	0.0	0.5894396551724138	0.08939950725632331	0	0
+esterase2018	ethyl_acetate_hydrolysis	fixed_fusion	U/g wet cell pellet	0	0.0	0.0	0.6056034482758621	0.09634626186371333	372	124
+esterase2018	ethyl_acetate_hydrolysis	fusion_without_kcat	U/g wet cell pellet	0	0.0	0.0	0.5969827586206896	0.09129508937734118	372	0
+esterase2018	ethyl_acetate_hydrolysis	fusion_without_tm	U/g wet cell pellet	0	0.0	0.0	0.6045258620689655	0.09534469526518737	372	124
+esterase2018	ethyl_acetate_hydrolysis	fusion_without_solubility	U/g wet cell pellet	0	0.0	0.0	0.5980603448275862	0.09378977780224201	372	124
+esterase2018	propyl_acetate_hydrolysis	specificity	U/g wet cell pellet	0	0.0	0.0	0.5920915712799167	0.2754946671701863	0	0
+esterase2018	propyl_acetate_hydrolysis	fixed_fusion	U/g wet cell pellet	0	0.0	0.0	0.5959070412764481	0.27817455201163743	372	124
+esterase2018	propyl_acetate_hydrolysis	fusion_without_kcat	U/g wet cell pellet	0	0.0	0.0	0.5910509885535901	0.2755522275002672	372	0
+esterase2018	propyl_acetate_hydrolysis	fusion_without_tm	U/g wet cell pellet	0	0.0	0.0	0.595213319458897	0.27751901288878483	372	124
+esterase2018	propyl_acetate_hydrolysis	fusion_without_solubility	U/g wet cell pellet	0	0.0	0.0	0.5966007630939993	0.27775101668111973	372	124
+esterase2018	butyl_acetate_hydrolysis	specificity	U/g wet cell pellet	3	0.09375	420.47512	0.7326766304347826	0.4376509760070969	0	0
+esterase2018	butyl_acetate_hydrolysis	fixed_fusion	U/g wet cell pellet	3	0.09375	420.47512	0.7438858695652174	0.4590708839911298	372	124
+esterase2018	butyl_acetate_hydrolysis	fusion_without_kcat	U/g wet cell pellet	2	0.0625	399.92844	0.7404891304347826	0.45143571578367725	372	0
+esterase2018	butyl_acetate_hydrolysis	fusion_without_tm	U/g wet cell pellet	3	0.09375	420.47512	0.7425271739130435	0.4569999278840583	372	124
+esterase2018	butyl_acetate_hydrolysis	fusion_without_solubility	U/g wet cell pellet	3	0.09375	420.47512	0.7391304347826086	0.4539161130162904	372	124
+huang2015	d_ribose_5_phosphate_hydrolysis	specificity	background-corrected relative absorbance at 650 nm	1	0.019230769230769232	0.06730000000000001	0.5163817663817664	0.26281165469384393	0	0
+huang2015	d_ribose_5_phosphate_hydrolysis	fixed_fusion	background-corrected relative absorbance at 650 nm	1	0.019230769230769232	0.0615	0.5167378917378918	0.2621950896341021	642	642
+huang2015	d_ribose_5_phosphate_hydrolysis	fusion_without_kcat	background-corrected relative absorbance at 650 nm	1	0.019230769230769232	0.0615	0.5112773029439696	0.26917058475109845	642	428
+huang2015	d_ribose_5_phosphate_hydrolysis	fusion_without_tm	background-corrected relative absorbance at 650 nm	1	0.019230769230769232	0.0615	0.5159069325735992	0.2697027691790866	642	428
+huang2015	d_ribose_5_phosphate_hydrolysis	fusion_without_solubility	background-corrected relative absorbance at 650 nm	1	0.019230769230769232	0.0615	0.5188746438746439	0.26348515998881616	642	428
+huang2015	d_galactose_6_phosphate_hydrolysis	specificity	background-corrected relative absorbance at 650 nm	0	0.0	0.020000000000000007	0.5401785714285714	0.1585699330306064	0	0
+huang2015	d_galactose_6_phosphate_hydrolysis	fixed_fusion	background-corrected relative absorbance at 650 nm	0	0.0	0.020000000000000007	0.5458447802197802	0.16111170999269478	642	214
+huang2015	d_galactose_6_phosphate_hydrolysis	fusion_without_kcat	background-corrected relative absorbance at 650 nm	0	0.0	0.020000000000000007	0.5413804945054945	0.15892219411286684	642	0
+huang2015	d_galactose_6_phosphate_hydrolysis	fusion_without_tm	background-corrected relative absorbance at 650 nm	0	0.0	0.020000000000000007	0.5436126373626373	0.16016523741751082	642	214
+huang2015	d_galactose_6_phosphate_hydrolysis	fusion_without_solubility	background-corrected relative absorbance at 650 nm	0	0.0	0.020000000000000007	0.545157967032967	0.15995188609295935	642	214
+huang2015	d_glucose_6_phosphate_hydrolysis	specificity	background-corrected relative absorbance at 650 nm	1	0.021739130434782608	0.11499999999999999	0.535455486542443	0.24254238935407713	0	0
+huang2015	d_glucose_6_phosphate_hydrolysis	fixed_fusion	background-corrected relative absorbance at 650 nm	1	0.021739130434782608	0.1118	0.5328674948240165	0.24143006778200413	642	214
+huang2015	d_glucose_6_phosphate_hydrolysis	fusion_without_kcat	background-corrected relative absorbance at 650 nm	1	0.021739130434782608	0.1118	0.5328674948240165	0.24253014043162502	642	0
+huang2015	d_glucose_6_phosphate_hydrolysis	fusion_without_tm	background-corrected relative absorbance at 650 nm	1	0.021739130434782608	0.1118	0.53222049689441	0.24023252426273933	642	214
+huang2015	d_glucose_6_phosphate_hydrolysis	fusion_without_solubility	background-corrected relative absorbance at 650 nm	1	0.021739130434782608	0.1118	0.5340320910973085	0.240833486842809	642	214
+huang2015	d_mannose_6_phosphate_hydrolysis	specificity	background-corrected relative absorbance at 650 nm	1	0.022222222222222223	0.0569	0.4987508218277449	0.22038369049672268	0	0
+huang2015	d_mannose_6_phosphate_hydrolysis	fixed_fusion	background-corrected relative absorbance at 650 nm	1	0.022222222222222223	0.0569	0.49441157133464825	0.2197248658790631	642	214
+huang2015	d_mannose_6_phosphate_hydrolysis	fusion_without_kcat	background-corrected relative absorbance at 650 nm	1	0.022222222222222223	0.0569	0.49467455621301776	0.21740581988069177	642	0
+huang2015	d_mannose_6_phosphate_hydrolysis	fusion_without_tm	background-corrected relative absorbance at 650 nm	1	0.022222222222222223	0.0569	0.49783037475345165	0.2222519727087982	642	214
+huang2015	d_mannose_6_phosphate_hydrolysis	fusion_without_solubility	background-corrected relative absorbance at 650 nm	1	0.022222222222222223	0.0569	0.4967784352399737	0.22009842617789394	642	214
+huang2015	d_fructose_6_phosphate_hydrolysis	specificity	background-corrected relative absorbance at 650 nm	2	0.038461538461538464	0.18819999999999998	0.5262345679012346	0.26864732743004877	0	0
+huang2015	d_fructose_6_phosphate_hydrolysis	fixed_fusion	background-corrected relative absorbance at 650 nm	2	0.038461538461538464	0.18819999999999998	0.5251661918328585	0.2717486028284835	642	214
+huang2015	d_fructose_6_phosphate_hydrolysis	fusion_without_kcat	background-corrected relative absorbance at 650 nm	2	0.038461538461538464	0.18819999999999998	0.5230294396961064	0.26813094447229485	642	0
+huang2015	d_fructose_6_phosphate_hydrolysis	fusion_without_tm	background-corrected relative absorbance at 650 nm	2	0.038461538461538464	0.1971	0.5264719848053181	0.27230389189500503	642	214
+huang2015	d_fructose_6_phosphate_hydrolysis	fusion_without_solubility	background-corrected relative absorbance at 650 nm	2	0.038461538461538464	0.18819999999999998	0.5256410256410257	0.270516910110281	642	214
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	specificity	U/g wet cell pellet	2	0.25	45.023320000000005	0.7466666666666667	0.3504863504766456	0	0
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	fixed_fusion	U/g wet cell pellet	2	0.25	45.023320000000005	0.7466666666666667	0.344669839089482	249	249
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	fusion_without_kcat	U/g wet cell pellet	2	0.25	45.023320000000005	0.7516666666666667	0.353418812816904	249	166
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	fusion_without_tm	U/g wet cell pellet	2	0.25	45.023320000000005	0.7483333333333333	0.3455756361909313	249	166
+esterase2018_no_known_exposure	hexyl_acetate_hydrolysis	fusion_without_solubility	U/g wet cell pellet	2	0.25	45.023320000000005	0.7433333333333333	0.33853786043595163	249	166
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	specificity	U/g wet cell pellet	2	0.2	9.0314	0.5534246575342465	0.28923823090489764	0	0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	fixed_fusion	U/g wet cell pellet	2	0.2	9.0314	0.5534246575342465	0.28437489951375755	249	83
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	fusion_without_kcat	U/g wet cell pellet	2	0.2	9.0314	0.5561643835616439	0.29001775665661467	249	0
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	fusion_without_tm	U/g wet cell pellet	2	0.2	9.0314	0.5534246575342465	0.284324407393373	249	83
+esterase2018_no_known_exposure	octyl_acetate_hydrolysis	fusion_without_solubility	U/g wet cell pellet	2	0.2	9.0314	0.5547945205479452	0.28466061379947183	249	83
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	specificity	U/g wet cell pellet	0	0.0	0.0	0.42370892018779344	0.1285397404198892	0	0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fixed_fusion	U/g wet cell pellet	0	0.0	0.0	0.42488262910798125	0.12917213661620686	249	83
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fusion_without_kcat	U/g wet cell pellet	0	0.0	0.0	0.42018779342723006	0.12784013419928514	249	0
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fusion_without_tm	U/g wet cell pellet	0	0.0	0.0	0.42488262910798125	0.1292372435047334	249	83
+esterase2018_no_known_exposure	propyl_acetate_hydrolysis	fusion_without_solubility	U/g wet cell pellet	0	0.0	0.0	0.4295774647887324	0.1303234098616307	249	83
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	specificity	U/g wet cell pellet	0	0.0	0.0	0.6186868686868687	0.17104761142642388	0	0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fixed_fusion	U/g wet cell pellet	0	0.0	0.0	0.6300505050505051	0.1786158191654847	249	83
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fusion_without_kcat	U/g wet cell pellet	0	0.0	0.0	0.6262626262626263	0.17569843586524442	249	0
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fusion_without_tm	U/g wet cell pellet	0	0.0	0.0	0.6275252525252525	0.1767218797715453	249	83
+esterase2018_no_known_exposure	butyl_acetate_hydrolysis	fusion_without_solubility	U/g wet cell pellet	0	0.0	0.0	0.6186868686868687	0.17173410324226676	249	83
