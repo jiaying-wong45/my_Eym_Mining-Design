@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\caption{Frozen historical assay rosters. The Huang groups are SFLD subgroups of a single superfamily. A non-detection is defined by the assay.\label{tab:roster}}
+\begin{tabular}{lrrrrr}
+\hline
+Study & Sequences & Named groups & Queries & Detections & Non-detections \\
+\hline
+Gao 2014 (pilot) & 5 & 2 & 5 & 11 & 14 \\
+Martinez 2018 & 124 & 8 & 5 & 125 & 495 \\
+Huang 2015 & 214 & 18 & 5 & 227 & 843 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Mean detected candidates per query / total auxiliary candidate--metric requests after caching. The pilot used $K=2$ and the two external studies used $K=5$. Specificity inference was shared within each study.\label{tab:results}}
+\begin{tabular}{lrrr}
+\hline
+Method & Gao 2014 (pilot) & Martinez 2018 & Huang 2015 \\
+\hline
+Specificity & 0.6 / 0 & 0.4 / 0 & 1.0 / 0 \\
+$k_{\mathrm{cat}}$ only & 1.6 / 25 & 1.4 / 620 & 1.4 / 1070 \\
+Property fusion & 1.0 / 35 & 1.6 / 868 & 1.2 / 1498 \\
+Full fixed fusion & 0.4 / 35 & 0.4 / 868 & 1.0 / 1498 \\
+Fixed budget & 0.6 / 18 & 0.4 / 84 & 1.0 / 86 \\
+Adaptive & 0.4 / 18 & 0.4 / 86 & 1.0 / 88 \\
+\hline
+\end{tabular}
+\end{table*}

@@ -1,0 +1,285 @@
+{
+  "inputs_sha256": {
+    "submission_ezhit_archive_audit.json": "757213ca36d245658e37ac51d27bcd86f2d000110a5a538cf82dd599e38c2387",
+    "gao2014_matched_ezhit.json": "aba96c1e46d9fc113dc68e29d2b4924ef959c15498309862724cd904753c6230",
+    "esterase2018_matched_local_pu.json": "2ef39ae293fa19a04747e2cd6c2af5d950430ad7e937f7647ff62f2c0bc5815e",
+    "huang2015_matched_local_pu.json": "61d42774d77c0762cfbe21b2faa93b001e62542783c201b24eb05844012283ae",
+    "esterase2018_matched_local_pu_strict.json": "06cea8453fc68a276612d797cf3c64400fa06707dfa7663fcbaeec90b3b14c9e",
+    "huang2015_matched_local_pu_strict.json": "9641ca55856ae12f0124450531ab77825abc608bea50aa463da593612edc693d",
+    "esterase2018_matched_ezhit_strict.json": "0115bd3cf30a9113c4994a2f26ce58dba29a8c07ca9da011b312ff8c37208c05",
+    "esterase2018_matched_ezhit.json": "e6342dc570c15945c5f6a098a9fc6e96d634430f073f8d4b532203190c721d72"
+  },
+  "frozen_protocol": {
+    "methods": [
+      "specificity",
+      "kcat_only",
+      "property_fusion",
+      "fixed_fusion",
+      "fixed_budget",
+      "adaptive"
+    ],
+    "top_k": 5,
+    "auxiliary_candidates_per_query": 12,
+    "development_top_k": 2,
+    "development_auxiliary_candidates_per_query": 2,
+    "primary_endpoint": "number of detected candidates in the deployed Top-K",
+    "paired_contrast": "adaptive versus fixed_budget",
+    "quantitative_endpoint": "mean observed assay readout in the deployed Top-K, within assay only",
+    "cache": "Each method starts empty, reuses successful fixed-host sequence-only scores within a study, and evaluates kcat per reaction. Specificity is inferred once for the shared roster.",
+    "scope": "Historical measured rosters. Study-level and query-level descriptive statistics only."
+  },
+  "panels": {
+    "gao2014": {
+      "sha256": "40b98b7f9477061791d01e66e713555b8be5deed9968a82de1b8d924fc33f677",
+      "source": "10.1128/JB.02194-14",
+      "specificity": {
+        "model": "EzHit general ensemble",
+        "revisions": {
+          "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+          "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+          "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+        },
+        "asset_sha256": {
+          "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+          "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+          "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+          "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+          "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+          "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+          "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+          "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+          "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+          "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+          "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+          "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+        },
+        "device": "cpu",
+        "encoder_dtype": "float16",
+        "max_tokens": 1600,
+        "cpu_fp32_linear": true,
+        "candidate_pairs": 25,
+        "calibrated_on_panel": false,
+        "training_overlap": "unverified",
+        "reused_scores_from_sha256": "7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342"
+      }
+    },
+    "esterase2018": {
+      "sha256": "14ec314905a754e745c4ff46339b82e31f8378ed8f077f51d894495808b52d7c",
+      "source": "10.1021/acschembio.7b00996",
+      "specificity": {
+        "model": "Local PU B1 (ranking + nnPU)",
+        "training_overlap": "unverified_for_local_PU",
+        "calibrated_on_panel": false,
+        "checkpoint_sha256": {
+          "03_feature_ablation/B1_ranking/weights.pt": "8656f9847deba22871447fdeca36f2ba3ac4b1e7cbc466f1ce331f7728995b3f",
+          "03_feature_ablation/B1_nnpu/weights.pt": "58f866a000c093473d3a7e3472a7a47428ff7bffa99b0cd9ed20d78b4f33518a"
+        },
+        "candidate_pairs": 620
+      }
+    },
+    "huang2015": {
+      "sha256": "72ec2aaa0fd3725a84ae4b75f995f52bb8fca8c29a1824f05447d7310cad635a",
+      "source": "10.1073/pnas.1423570112",
+      "specificity": {
+        "model": "Local PU B1 (ranking + nnPU)",
+        "training_overlap": "unverified_for_local_PU",
+        "calibrated_on_panel": false,
+        "checkpoint_sha256": {
+          "03_feature_ablation/B1_ranking/weights.pt": "8656f9847deba22871447fdeca36f2ba3ac4b1e7cbc466f1ce331f7728995b3f",
+          "03_feature_ablation/B1_nnpu/weights.pt": "58f866a000c093473d3a7e3472a7a47428ff7bffa99b0cd9ed20d78b4f33518a"
+        },
+        "candidate_pairs": 1070
+      }
+    }
+  },
+  "cross_study_sequence_clusters": 0,
+  "cross_study_exact_reactions": [],
+  "external_ezhit": {
+    "panel": "esterase2018",
+    "panel_sha256": "14ec314905a754e745c4ff46339b82e31f8378ed8f077f51d894495808b52d7c",
+    "specificity": {
+      "model": "EzHit general ensemble",
+      "revisions": {
+        "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+        "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+        "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+      },
+      "asset_sha256": {
+        "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+        "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+        "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+        "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+        "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+        "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+        "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+        "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+        "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+        "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+        "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+        "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+      },
+      "device": "cpu",
+      "encoder_dtype": "float32",
+      "max_tokens": 2000,
+      "cpu_fp32_linear": false,
+      "encoder_batch_checkpoints": true,
+      "encoder_disk_offload": true,
+      "wall_seconds": 830.879022699999,
+      "candidate_pairs": 620,
+      "calibrated_on_panel": false,
+      "training_overlap": "unverified",
+      "reused_scores_from_sha256": "2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21"
+    }
+  },
+  "upstream_ezhit_audit": {
+    "status": "exact_checks_on_verified_archive_members",
+    "release": "https://zenodo.org/records/20278478",
+    "verified_archive": {
+      "record": "https://zenodo.org/records/20278478",
+      "md5": "93c2bf36a8575c8a16deab793682f463",
+      "sha256": "d2f09f640b960ebdda965ef8f9aa6cba31dc0e5b43b709dfd0a0a643221e2726"
+    },
+    "files": [
+      {
+        "file": "internal-training-test-set/train.csv",
+        "rows": 1445915,
+        "unparseable_reactions": 428718,
+        "sequence_overlap": {
+          "huang2015:P0A8Y3": 79,
+          "huang2015:Q21YU0": 20,
+          "huang2015:Q883R9": 20,
+          "huang2015:O31667": 2,
+          "huang2015:P32662": 13,
+          "huang2015:Q8A947": 15,
+          "huang2015:P63228": 24,
+          "huang2015:Q9CHW3": 18,
+          "huang2015:P0A8Y1": 44,
+          "huang2015:Q9S281": 20,
+          "huang2015:Q828K9": 4,
+          "huang2015:Q5QXU4": 20,
+          "huang2015:Q9KTJ4": 8,
+          "huang2015:P94526": 20,
+          "huang2015:P0AF24": 16,
+          "huang2015:E3PDZ7": 15,
+          "huang2015:A7H590": 20,
+          "huang2015:P46452": 8,
+          "huang2015:Q9HLQ2": 13,
+          "huang2015:P76329": 33,
+          "huang2015:Q88RS0": 8,
+          "huang2015:O32125": 15,
+          "huang2015:Q8Z202": 18,
+          "huang2015:O29805": 13,
+          "huang2015:Q7V8Y7": 2,
+          "huang2015:P21829": 10,
+          "huang2015:Q51645": 22,
+          "huang2015:P95967": 20,
+          "huang2015:A1TZ36": 4,
+          "huang2015:Q7M7U5": 20,
+          "huang2015:Q9KPM2": 20,
+          "huang2015:P64636": 20,
+          "huang2015:Q88M11": 6,
+          "huang2015:P77247": 19,
+          "huang2015:Q12A06": 20,
+          "huang2015:O07565": 9,
+          "huang2015:Q5M3B3": 20,
+          "huang2015:P44755": 13,
+          "huang2015:P77366": 5,
+          "huang2015:D2QPE6": 3,
+          "huang2015:P27848": 10,
+          "huang2015:Q6N2R1": 8,
+          "huang2015:Q60AP9": 4,
+          "huang2015:Q88QS2": 13,
+          "huang2015:P42962": 3,
+          "huang2015:Q8Z989": 8,
+          "huang2015:Q8Z8W5": 4,
+          "huang2015:Q88KT1": 4,
+          "huang2015:Q8Z3G5": 10,
+          "huang2015:Q9KLY5": 8,
+          "huang2015:Q8ABA7": 3,
+          "huang2015:P75809": 3,
+          "huang2015:Q5AM80": 2,
+          "huang2015:Q819E7": 2,
+          "huang2015:P96741": 3
+        },
+        "reaction_overlap": {
+          "esterase2018/ethyl_acetate_hydrolysis": 66
+        },
+        "pair_overlap": {},
+        "source_record": "https://zenodo.org/records/20278478",
+        "member_bytes": 2979245372
+      },
+      {
+        "file": "internal-training-test-set/valid.csv",
+        "rows": 67677,
+        "unparseable_reactions": 23100,
+        "sequence_overlap": {
+          "huang2015:Q7M7U5": 2,
+          "huang2015:Q9CHW3": 2,
+          "huang2015:D2QPE6": 1,
+          "huang2015:Q819E7": 1,
+          "huang2015:Q9S281": 2,
+          "huang2015:Q5QXU4": 2,
+          "huang2015:Q8Z202": 4,
+          "huang2015:E3PDZ7": 1,
+          "huang2015:Q60AP9": 1,
+          "huang2015:Q883R9": 2,
+          "huang2015:Q8ABA7": 1,
+          "huang2015:Q12A06": 2,
+          "huang2015:P95967": 4,
+          "huang2015:P27848": 1,
+          "huang2015:Q8A947": 1,
+          "huang2015:O29805": 1,
+          "huang2015:Q51645": 4,
+          "huang2015:O31667": 1,
+          "huang2015:P0A8Y3": 2,
+          "huang2015:P0A8Y1": 1,
+          "huang2015:Q88QS2": 1,
+          "huang2015:Q828K9": 1,
+          "huang2015:P75809": 1,
+          "huang2015:P94526": 2,
+          "huang2015:Q88KT1": 1,
+          "huang2015:Q5M3B3": 2,
+          "huang2015:P44755": 1,
+          "huang2015:Q21YU0": 3,
+          "huang2015:Q9KPM2": 3,
+          "huang2015:P32662": 1,
+          "huang2015:P96741": 1,
+          "huang2015:A1TZ36": 1,
+          "huang2015:Q8Z8W5": 1,
+          "huang2015:P42962": 1,
+          "huang2015:P77247": 1,
+          "huang2015:P21829": 1,
+          "huang2015:Q8Z3G5": 1,
+          "huang2015:Q9HLQ2": 1,
+          "huang2015:Q9KLY5": 1,
+          "huang2015:A7H590": 2,
+          "huang2015:O32125": 1
+        },
+        "reaction_overlap": {},
+        "pair_overlap": {},
+        "source_record": "https://zenodo.org/records/20278478",
+        "member_bytes": 141148846
+      }
+    ],
+    "limits": "Exact sequences and stereo-aware reactions, with reversed direction folded. No sequence homology, alternative protonation states, or pretraining exposure were checked."
+  },
+  "property_checkpoints": {
+    "kcat": [
+      "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288"
+    ],
+    "tm": [
+      "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0"
+    ],
+    "solubility": [
+      "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3"
+    ]
+  },
+  "outputs_sha256": {
+    "main_results.tsv": "4263453d11405d4f452775111529521b25607ab0641455fad69f4f7a80e68c34",
+    "paired_queries.tsv": "d4b1c0e910f50d4d12381f858cce1057e6d4bb24f08aad02dbf5d2c9844c2f95",
+    "comparison_tables.tex": "ab55fbe2cb5f0e39cb929973145f12db3e5850bfe47a44dfcd17bc378c0e9e0c",
+    "sensitivity_results.tsv": "2a3e2e504673b1ce15ca895bc78932d30408109d6e916011181663aab2c4c1d4",
+    "external_ezhit_results.tsv": "82868f4fea3f87e8cbd83c6deb904ef4eab16816acc7d6098594aed69b5b896f",
+    "external_ezhit_paired.tsv": "e89979801e0f5ac776af444e3486e71c17e3820fd65f32075ecd2bbf0e8f76db"
+  }
+}

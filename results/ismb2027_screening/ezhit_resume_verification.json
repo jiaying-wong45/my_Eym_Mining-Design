@@ -1,0 +1,12 @@
+{
+  "study": "esterase2018",
+  "checkpoint_batch_count": 22,
+  "candidate_pairs": 620,
+  "candidate_scores_and_rankings_exactly_equal": true,
+  "published_result_sha256": "2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21",
+  "resumed_result_sha256": "197f517e0813c69be8fb236f532d8cae254a00cf64d2b7fe92f605d6fa022ee9",
+  "common_candidate_rankings_sha256": "0e9847e562333d95c7a1dfc68cfc558dc08ea8d643a70732b82a1fca4c9fc523",
+  "no_encoder_checkpoint_wall_seconds": 830.879022699999,
+  "complete_encoder_checkpoint_wall_seconds": 27.805634199998167,
+  "condition": "Single matching CPU inference replay. The second run reused the already saved encoder batches."
+}

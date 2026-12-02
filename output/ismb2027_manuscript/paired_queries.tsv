@@ -1,0 +1,16 @@
+panel	query	adaptive_detected	fixed_detected	adaptive_measured_mean	fixed_measured_mean	assay_readout_unit
+gao2014	cellobiose_hydrolysis	1	1			
+gao2014	sophorose_hydrolysis	0	0			
+gao2014	laminaribiose_hydrolysis	0	0			
+gao2014	xylobiose_hydrolysis	0	1			
+gao2014	pnp_beta_glucoside_hydrolysis	1	1			
+esterase2018	hexyl_acetate_hydrolysis	0	0	0.0	0.0	U/g wet cell pellet
+esterase2018	octyl_acetate_hydrolysis	0	0	0.0	0.0	U/g wet cell pellet
+esterase2018	ethyl_acetate_hydrolysis	0	0	0.0	0.0	U/g wet cell pellet
+esterase2018	propyl_acetate_hydrolysis	1	1	0.64698	0.64698	U/g wet cell pellet
+esterase2018	butyl_acetate_hydrolysis	1	1	48.523039999999995	48.523039999999995	U/g wet cell pellet
+huang2015	d_ribose_5_phosphate_hydrolysis	1	1	0.06920000000000001	0.0615	background-corrected relative absorbance at 650 nm
+huang2015	d_galactose_6_phosphate_hydrolysis	0	0	0.020000000000000007	0.020000000000000007	background-corrected relative absorbance at 650 nm
+huang2015	d_glucose_6_phosphate_hydrolysis	1	1	0.11989999999999999	0.1118	background-corrected relative absorbance at 650 nm
+huang2015	d_mannose_6_phosphate_hydrolysis	1	1	0.0671	0.0569	background-corrected relative absorbance at 650 nm
+huang2015	d_fructose_6_phosphate_hydrolysis	2	2	0.1971	0.18819999999999998	background-corrected relative absorbance at 650 nm

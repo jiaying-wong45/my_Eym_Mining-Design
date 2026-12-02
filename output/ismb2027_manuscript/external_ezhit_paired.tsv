@@ -1,0 +1,6 @@
+panel	query	adaptive_detected	fixed_detected	adaptive_measured_mean	fixed_measured_mean	assay_readout_unit
+esterase2018	hexyl_acetate_hydrolysis	4	4	17.04538	17.04538	U/g wet cell pellet
+esterase2018	octyl_acetate_hydrolysis	4	4	37.41936	37.41936	U/g wet cell pellet
+esterase2018	ethyl_acetate_hydrolysis	0	0	0.0	0.0	U/g wet cell pellet
+esterase2018	propyl_acetate_hydrolysis	0	0	0.0	0.0	U/g wet cell pellet
+esterase2018	butyl_acetate_hydrolysis	3	3	420.47512	420.47512	U/g wet cell pellet

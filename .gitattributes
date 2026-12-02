@@ -1,0 +1,4 @@
+/results/ismb2027_screening/*.json -text whitespace=cr-at-eol
+/output/ismb2027_manuscript/*.tsv -text whitespace=-blank-at-eol
+/output/ismb2027_manuscript/comparison_tables.tex -text whitespace=cr-at-eol
+/output/ismb2027_manuscript/replay_manifest.json -text whitespace=cr-at-eol

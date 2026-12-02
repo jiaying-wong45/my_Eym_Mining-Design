@@ -1,5 +1,7 @@
 """Write the result analysis from the actual archived data and run metrics."""
 
+import re
+
 from .discovery import DISCOVERY_LABELS
 from .pipeline import read_json
 from .esmfold import ESMFOLD_STATUS_LABELS
@@ -47,9 +49,12 @@ def report_case(result):
         f"## {result['title']}", "",
         f"输入为 **{result['target_reaction']}**。输出 {sum(counts.values())} 条候选记录，"
         f"其中 A 级 {counts['A']} 条、B 级 {counts['B']} 条、C 级 {counts['C']} 条。"
-        f"每步上限为 {result['limit']}，序列去冗余阈值为 {result['similarity_threshold']:.0%}。"
+        f"每步最多导出 {result['limit']} 条，序列去冗余阈值为 {result['similarity_threshold']:.0%}。"
         + reference, "",
     ]
+    for event in result.get("tool_trace", ()):
+        if event["tool"] == "match_seed_reaction" and event["status"] in {"unavailable", "unmatched"}:
+            lines.append(f"- 示例酶 {event['submitted']}。{event['message']}")
     if ranking := result.get("combination_ranking"):
         pooled = sum(len(rows) for rows in result["candidate_pool"].values())
         category = "多步组合" if len(ranking["groups"]) > 1 else "排序条目"
@@ -75,6 +80,10 @@ def report_case(result):
             f"{counts} | {families}/{len(rows)} | {matches}/{len(rows)} |"
         )
     lines += ["", "### 结果分析", ""]
+    if (summary := result.get("llm_summary")) and summary["status"] == "ok":
+        plain = " ".join(summary["summary"].split())
+        plain = re.sub(r"([\\`*_{}\[\]<>])", r"\\\1", plain)
+        lines.extend([f"**DeepSeek 统计摘要**  {plain}", ""])
     if result["applied_exploratory_models"]:
         endpoints = "、".join(model["endpoint"] for model in result["applied_exploratory_models"].values())
         lines.extend([
@@ -200,12 +209,17 @@ def report_case(result):
                         names = "、".join(row["name"] for row in context["reactants"])
                         lines.append(f"  - 活性预测输入的反应物为 {names}。")
             if structure:
-                eligible = structure["statuses"].get("eligible", 0)
-                if "candidates_with_coordinates" in structure:
-                    lines.append(f"  - {structure['candidates_with_coordinates']}/{structure['candidates']} 条候选已取得可用三维结构，"
-                                 f"{eligible} 条进入结构优先排序。")
-                if structure.get("af3") in {"not_configured", "missing_dependencies"}:
-                    lines.append("  - 部分候选缺少合格结构，AlphaFold 3 本地推理环境尚未配置完整。")
+                pool = result.get("candidate_pool", {}).get(step["id"], rows)
+                with_coordinates = sum(bool(row.get("coordinate_source") or
+                                            (row.get("structure_alignment") or {}).get("candidate_structure"))
+                                       for row in pool)
+                eligible = sum(row.get("structure_status") == "eligible" for row in pool)
+                partial = sum(row.get("structure_status") == "partial_alignment" for row in pool)
+                lines.append(f"  - 去冗余后的 {len(pool)} 条候选中，{with_coordinates} 条有三维坐标，"
+                             f"{eligible} 条通过整体结构比对阈值，{partial} 条只有局部结构比对结果。")
+                if with_coordinates < len(pool) and structure.get("af3") in {"not_configured", "missing_dependencies"}:
+                    lines.append(f"  - 另有 {len(pool) - with_coordinates} 条候选缺少三维坐标。"
+                                 "AlphaFold 3 本地推理环境尚未配置完整。")
                 if swiss := structure.get("swiss_model"):
                     lines.append(f"  - SWISS-MODEL 提供了 {swiss.get('repository', 0)} 份公开仓库模型和 "
                                  f"{swiss.get('modeled', 0)} 份提交建模获得的模型。")

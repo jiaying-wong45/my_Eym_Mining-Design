@@ -72,6 +72,13 @@ class OpenReactionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "未匹配"):
             resolve("2 D-glucose + ATP -> D-glucose 6-phosphate + ADP")
 
+    def test_greek_anomer_notation_preserves_stereochemistry(self):
+        printed = "α,α-trehalose 6-phosphate + H₂O ＝ α,α-trehalose + phosphate"
+        canonical = "alpha,alpha-trehalose 6-phosphate + H2O = alpha,alpha-trehalose + phosphate"
+        self.assertEqual(equation_parts(printed), equation_parts(canonical))
+        self.assertEqual(normalize("UDP-α-D-glucose"), normalize("UDP-alpha-D-glucose"))
+        self.assertNotEqual(normalize("α-D-glucose"), normalize("β-D-glucose"))
+
     def test_identifiers_and_reverse_direction(self):
         self.assertEqual(resolve("CHEBI:4167 + CHEBI:30616 -> D-glucose 6-phosphate + ADP")[0], "rhea_17826")
         _, steps, _ = resolve("RHEA:17827")
@@ -264,7 +271,7 @@ class OpenReactionTests(unittest.TestCase):
                 patch("enzyme_miner.compound_names.microspecies_index", return_value={15838: 57536}):
             normalized = normalize_reaction_names(equation, equation.splitlines(), False, lambda *args, **kwargs: None)
         self.assertEqual(normalized, "test substrate → CHEBI:57536\nCHEBI:57536 → test product")
-        self.assertEqual([call.args for call in read.call_args_list], [(15838, False), (15838, False)])
+        read.assert_called_once_with(15838, False)
 
     def test_kegg_fallback_requires_matching_direction_and_chemical_evidence(self):
         from enzyme_miner.kegg import match_reaction, recover_reactions

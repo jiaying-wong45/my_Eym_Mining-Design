@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 
 from .compound_names import normalize_reaction_names
+from .deepseek import summarize
 from .discovery import expand_analogy, publication_leads
 from .kegg import recover_reactions
 from .literature_review import pending_literature
@@ -80,6 +81,10 @@ def finish_prediction_review(checkpoint, *, structures=None, emit=None):
     result["combination_ranking"] = prepare_ranking(result, checkpoint["requested_weights"])
     record("rank_combinations", "ok", count=result["combination_ranking"]["count"])
     record("benchmark", "ok", eligible=result["benchmark"]["eligible"])
+    if checkpoint.get("online_summary") and (summary := summarize(result)):
+        result["llm_summary"] = summary
+        record("summarize_with_deepseek", summary["status"], model=summary["model"],
+               reason=summary.get("reason"))
     record("run_progress", "working", progress=100, message="分析完成")
     return result
 
@@ -900,7 +905,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     if skip_literature and (papers := pending_literature(result["steps"])):
         record("supplement_literature", "skipped", papers=len(papers))
     result.update(request=request, literature_online=sync_literature, tool_trace=trace)
-    checkpoint = {"result": result, "requested_weights": requested}
+    checkpoint = {"result": result, "requested_weights": requested, "online_summary": sync}
     if require_prediction_review and (gaps := prediction_material_requests(result)):
         raise PredictionMaterialsRequired(gaps, checkpoint)
     return finish_prediction_review(checkpoint, emit=emit)

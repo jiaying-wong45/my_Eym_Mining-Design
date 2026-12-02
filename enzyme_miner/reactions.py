@@ -137,6 +137,8 @@ class ReactionChainMismatch(ValueError):
 def normalize(name):
     name = " ".join(unicodedata.normalize("NFKC", name).casefold().split())
     name = re.sub(r"(?<=\w)\s*[-‐‑–—−]\s*(?=\w)", "-", name)
+    if name not in ALIASES:
+        name = re.sub(r"(?<!\w)[αβ](?=[,-])", lambda match: {"α": "alpha", "β": "beta"}[match[0]], name)
     if synonyms := re.fullmatch(r"(.+?)\s*\(([^()]+)\)", name):
         base, alias = (value.strip() for value in synonyms.groups())
         if alias in ALIASES and ALIASES.get(base, base) == ALIASES[alias]:

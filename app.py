@@ -1,5 +1,6 @@
 """Local Streamlit entry point for the same agent used by the CLI."""
 
+import json
 import sqlite3
 import sys
 from collections import Counter
@@ -36,6 +37,7 @@ from page_scrollbars import show_page_scrollbars
 
 PAGE_TITLE = "Eym-Mining&Design Agent"
 ASSETS = Path(__file__).parent / "assets"
+RESULTS = ASSETS.parent / "results"
 VIEWS = {"task": "挖酶任务", "results": "候选结果", "design": "突变设计", "evidence": "证据与日志", "history": "历史记录"}
 
 TASK_EXAMPLES = (
@@ -700,8 +702,49 @@ def show_result_summary(result, options):
                        "详细建模状态可在「证据与日志」查看。")
 
 
+def show_workbench_validation(username):
+    index = max(RESULTS.glob("workbench_literature_validation_*/workbench_runs.json"), default=None)
+    if index is None:
+        return
+    fit_path = index.with_name("reaction_text_fit.json")
+    try:
+        validation = json.loads(index.read_text(encoding="utf-8"))
+        source = json.loads(index.with_name("source_manifest.json").read_text(encoding="utf-8"))
+        fit_data = fit_path.read_bytes()
+        fit = json.loads(fit_data)
+    except (OSError, ValueError):
+        st.warning("本机验证与训练报告暂时无法读取。")
+        return
+
+    with st.container(border=True):
+        st.subheader("验证与训练记录")
+        st.caption("检索验证由 Streamlit 页面测试入口提交。训练在本地 Python 进程中运行。")
+        st.dataframe([
+            {"历史记录": f"{row['run_date']} #{row['daily_number']}",
+             "提交时间（北京时间）": row["created_at"][11:19],
+             "状态": "已完成", "候选数": row["candidates"], "组合数": row["combinations"]}
+            for row in validation["runs"]
+        ], hide_index=True, alt="已保存的页面测试运行")
+        if username != validation["username"]:
+            st.button("打开页面测试历史", key="open_workbench_validation", on_click=set_history_username,
+                      args=(validation["username"],))
+        st.markdown("**反应式文本匹配训练**")
+        st.write(f"{source['reactions']} 个反应。按实验酶和论文分组做五折验证，逻辑回归正确 "
+                 f"{fit['totals']['learned_correct']}/{fit['count']} 条，字符相似度对照正确 "
+                 f"{fit['totals']['edit_baseline_correct']}/{fit['count']} 条。")
+        st.caption("训练任务是识别同一反应式的不同写法。结果仅用于本机比较。")
+        st.download_button("下载训练与验证结果", fit_data, file_name=fit_path.name, mime="application/json")
+
+
+def set_history_username(username):
+    st.session_state["history_username"] = username
+    st.session_state.pop("history_search", None)
+
+
 def show_search_history(username, run_number):
     st.title("历史记录")
+    show_workbench_validation(username)
+    st.subheader("按用户名查看检索记录")
     st.caption(f"用户名 · {username}")
     try:
         records = list_searches(username)
@@ -1002,8 +1045,10 @@ with st.sidebar:
         st.subheader("酶工程工作台")
         view = st.radio("工作台导航", tuple(VIEWS), format_func=VIEWS.__getitem__, key="workbench_view",
                         label_visibility="collapsed", width="stretch")
-        username = st.text_input("用户名", value="本地用户", key="history_username", max_chars=80,
-                                 help="检索记录按用户名保存在本机。", persist_state="session").strip() or "本地用户"
+        st.session_state.setdefault("history_username", "本地用户")
+        username_value = st.text_input("用户名", value=None, key="history_username", max_chars=80,
+                                       help="检索记录按用户名保存在本机。", persist_state="session")
+        username = (username_value or "").strip() or "本地用户"
         followup = st.session_state.get("analysis_followup")
         if followup and followup["username"] != username:
             followup = None
@@ -1030,11 +1075,9 @@ if view == "task":
             st.markdown("**酶工程研究工作台**")
             st.title(PAGE_TITLE)
             st.write("从目标反应出发，筛选候选酶并制定突变设计计划。")
-        hero_image = ASSETS / "scaldo-2vfr.webp"
-        if hero_image.is_file():
-            with artwork:
-                st.image(hero_image, width="stretch",
-                         alt="根据 ScAldO 实验结构 2VFR 的 A 链坐标绘制的蛋白主链示意")
+        with artwork:
+            st.image(ASSETS / "scaldo-2vfr.webp", width="stretch",
+                     alt="根据 ScAldO 实验结构 2VFR 的 A 链坐标绘制的蛋白主链示意")
     options, missing_species = show_task_settings()
     with st.container(border=True, key="task_activity"):
         summary, controls = st.columns((3, 2), gap="small", vertical_alignment="center")
