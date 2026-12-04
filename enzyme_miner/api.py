@@ -21,6 +21,7 @@ class ResearchRequest(BaseModel):
     seed_examples: str = Field(default="", max_length=6500)
     weights: dict[str, float] | None = None
     sync: bool = False
+    exploratory_models: bool = False
 
 
 async def catalog(_request):
@@ -38,7 +39,8 @@ async def research(http: Request):
         query = ResearchRequest.model_validate_json(body)
         result = await run_in_threadpool(
             execute, query.request, query.limit, query.similarity, query.species, query.weights,
-            sync=query.sync, seed_examples=query.seed_examples,
+            sync=query.sync, seed_examples=query.seed_examples, exploratory_models=query.exploratory_models,
+            sync_literature=query.sync,
         )
     except (ValidationError, ValueError) as error:
         return JSONResponse({"error": str(error)}, status_code=422)

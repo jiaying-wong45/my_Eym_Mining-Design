@@ -1,0 +1,2 @@
+# Shared chemistry runtime for the agent and the offline chemistry tools.
+rdkit==2026.9.2

@@ -8,6 +8,7 @@ from functools import lru_cache
 from html import unescape
 from urllib.parse import quote
 
+from .chemistry import structure_evidence
 from .pipeline import read_json, verified_snapshot
 from .reactions import ReactionCatalogUnavailable, equation_parts, load_catalog, verified_catalog
 from .sources import RAW, fetch
@@ -76,13 +77,14 @@ def chemical_record(identifier, sync):
         return None
     structure = doc.get("default_structure") or {}
     smiles = structure.get("smiles")
-    if not smiles or structure.get("is_r_group") or "*" in smiles:
+    if structure.get("is_r_group") or not (evidence := structure_evidence(smiles)):
         return None
     name = unescape(re.sub(r"<[^>]*>", "", doc["name"]))
     formula = (doc.get("chemical_data") or {}).get("formula") or ""
     formula = unescape(re.sub(r"<[^>]*>", "", formula))
     return {
         "name": name, "chebi": doc["chebi_accession"], "smiles": smiles, "source": f"{CHEBI_API}/{identifier}/",
+        "chemical_structure": evidence,
         "variable_polymer": bool(re.search(r"\)\s*[nm](?![a-z])", formula)),
     }
 
@@ -105,10 +107,12 @@ def pubchem_reactant(name, sync):
     record = records[0]
     cid, smiles = record.get("CID"), record.get("SMILES")
     stereo_requested = re.search(r"\(\d*[rs]\)|\b[dl]-", name, re.I)
-    if not isinstance(cid, int) or not smiles or "*" in smiles or (stereo_requested and "@" not in smiles):
+    if not isinstance(cid, int) or not (evidence := structure_evidence(smiles)):
+        return None
+    if stereo_requested and not evidence["stereochemistry_specified"]:
         return None
     return {"name": record.get("Title") or name, "pubchem_cid": cid, "smiles": smiles,
-            "source": f"https://pubchem.ncbi.nlm.nih.gov/compound/{cid}"}
+            "source": f"https://pubchem.ncbi.nlm.nih.gov/compound/{cid}", "chemical_structure": evidence}
 
 
 def chemistry_name(name):

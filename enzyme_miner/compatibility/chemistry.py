@@ -7,8 +7,9 @@ from collections import defaultdict
 from functools import lru_cache
 
 from pysmiles import read_smiles
-from rdkit import Chem, RDLogger
+from rdkit import RDLogger
 
+from ..chemistry import canonical_molecule
 from ..reactions import load_catalog
 from ..sources import RAW
 from .inputs import CHEBI_SDF, provenance, read_json, rows
@@ -29,18 +30,6 @@ def passes_phase_one(smiles):
         return bool(read_smiles(smiles, strict=True))
     except (ValueError, TypeError, KeyError, IndexError, AssertionError, ZeroDivisionError):
         return False
-
-
-@lru_cache(maxsize=None)
-def canonical_molecule(smiles):
-    molecule = Chem.MolFromSmiles(smiles)
-    if molecule is None or not molecule.GetNumAtoms() or any(atom.GetAtomicNum() == 0 for atom in molecule.GetAtoms()):
-        return None
-    for atom in molecule.GetAtoms():
-        atom.SetAtomMapNum(0)
-    stereo = Chem.FindPotentialStereo(molecule)
-    specified = sum(site.specified == Chem.StereoSpecified.Specified for site in stereo)
-    return Chem.MolToSmiles(molecule, isomericSmiles=True), specified, len(stereo) - specified
 
 
 def canonical_side(smiles):

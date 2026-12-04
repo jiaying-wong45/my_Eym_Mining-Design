@@ -3,13 +3,15 @@ import unittest
 from collections import defaultdict
 from unittest.mock import patch
 
-if importlib.util.find_spec("rdkit"):
+HAS_COMPATIBILITY_DEPS = all(importlib.util.find_spec(name) for name in ("rdkit", "pysmiles"))
+
+if HAS_COMPATIBILITY_DEPS:
     from enzyme_miner.compatibility.chemistry import canonical_side, check_direction, quiet_parsers
     from enzyme_miner.compatibility.dataset import add_protein, identifier, measured_pairs
     from enzyme_miner.compatibility.prepare import frozen_pools
 
 
-@unittest.skipUnless(importlib.util.find_spec("rdkit"), "Install requirements-compatibility.txt in the preparation environment")
+@unittest.skipUnless(HAS_COMPATIBILITY_DEPS, "Install requirements-test.txt in the test environment")
 class CompatibilityDataTests(unittest.TestCase):
     def test_stereoisomers_and_directions_remain_distinct(self):
         quiet_parsers()

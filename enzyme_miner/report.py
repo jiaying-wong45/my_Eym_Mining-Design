@@ -21,10 +21,11 @@ def archives():
     for folder in ("esmfold", "template_models"):
         receipts.extend(sorted((RAW / folder).glob("*.pdb.meta.json")))
     for path in receipts:
-        row = read_json(path)
-        actual = RAW / row["file"]
-        row["verified"] = actual.exists() and digest(actual) == row["sha256"]
-        sources.append(row)
+        actual = path.with_name(path.name.removesuffix(".meta.json"))
+        row = read_json(path, {})
+        checksum = row.get("sha256")
+        sources.append({**row, "file": actual.relative_to(RAW).as_posix(),
+                        "verified": bool(checksum and actual.is_file() and digest(actual) == checksum)})
     verified = {row["file"] for row in sources if row["verified"]}
     errors = [
         read_json(path) for path in sorted(RAW.glob("*.error.json"))
@@ -325,7 +326,7 @@ def make_report(results, out):
         "其余条目依据可用的结构和功能证据排序。案例论文的实验指标作为外部基准记录。",
         "",
         "反应检索使用 Rhea、已核验的论文与参考酶记录，以及受支持的相似反应。"
-        "相似反应只提供待验证候选。UniProt 审核与未审核快照各自有条数上限。"
+        "相似反应只提供待验证候选。UniProt 检索记录审核状态、分页覆盖及下载完成状态。"
         "工业案例分析保留细胞生物来源的条目。相似性聚类使用匹配块比例，并保留完全相同序列的交叉编号。"
         "A 级依据可追溯的直接实验记录，B 级依据人工审核的匹配或近缘反应，"
         "C 级表示仍需核验的数据库条目。", "",

@@ -1,0 +1,214 @@
+{
+  "reaction": "RHEA:30680",
+  "species": "Cellulomonas fimi",
+  "provider_access": "verified local snapshots",
+  "reused_managed_environment": true,
+  "preparation_only_pysmiles_installed": false,
+  "dependencies": {
+    "rdkit": "2026.9.2",
+    "drfp": "0.3.7",
+    "streamlit": "1.68.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1"
+  },
+  "cli": {
+    "candidate_count": 21,
+    "output_candidates": 5,
+    "uniprot_complete": true,
+    "ncbi_complete": true,
+    "model_coverage": {
+      "kcat": {
+        "predicted": 21
+      },
+      "solubility": {
+        "predicted": 21
+      },
+      "tm": {
+        "predicted": 21
+      }
+    },
+    "structure_evidence": [
+      {
+        "name": "cellobiose",
+        "chebi": "CHEBI:17057",
+        "smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O",
+        "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/17057/",
+        "chemical_structure": {
+          "canonical_smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O",
+          "stereochemistry_specified": 9,
+          "stereochemistry_unspecified": 1,
+          "parser": "RDKit",
+          "parser_version": "2026.09.2"
+        },
+        "variable_polymer": false,
+        "position": 0
+      },
+      {
+        "name": "water",
+        "chebi": "CHEBI:15377",
+        "smiles": "[H]O[H]",
+        "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/15377/",
+        "chemical_structure": {
+          "canonical_smiles": "O",
+          "stereochemistry_specified": 0,
+          "stereochemistry_unspecified": 0,
+          "parser": "RDKit",
+          "parser_version": "2026.09.2"
+        },
+        "variable_polymer": false,
+        "position": 1
+      }
+    ],
+    "returncode": 0,
+    "exports_sha256": {
+      "result.json": "a162f464414cf07eb33d6642f4cf66d6cae06397fced70f928fb8c70bf090958",
+      "candidates.csv": "fd8df40dbaf79bc21c70575c4388677a7b741710705111b984641c4f9dbfb9bb",
+      "candidates.fasta": "761641b31e09ace2bfb70a4326909e1d197c5a51416979506970cd9c19683536",
+      "evidence.sqlite": "39e2a7f9419de513def6c9891a9cfa5105d96c681f560877b6cfe1c4510883d6",
+      "analysis_report.md": "6aa88e2a68b3c0eacfe74bf56732f904e2244a40a280e9b70b9bd38ebe8eb87a"
+    }
+  },
+  "api_research": {
+    "candidate_count": 21,
+    "output_candidates": 5,
+    "uniprot_complete": true,
+    "ncbi_complete": true,
+    "model_coverage": {
+      "kcat": {
+        "predicted": 21
+      },
+      "solubility": {
+        "predicted": 21
+      },
+      "tm": {
+        "predicted": 21
+      }
+    },
+    "structure_evidence": [
+      {
+        "name": "cellobiose",
+        "chebi": "CHEBI:17057",
+        "smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O",
+        "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/17057/",
+        "chemical_structure": {
+          "canonical_smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O",
+          "stereochemistry_specified": 9,
+          "stereochemistry_unspecified": 1,
+          "parser": "RDKit",
+          "parser_version": "2026.09.2"
+        },
+        "variable_polymer": false,
+        "position": 0
+      },
+      {
+        "name": "water",
+        "chebi": "CHEBI:15377",
+        "smiles": "[H]O[H]",
+        "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/15377/",
+        "chemical_structure": {
+          "canonical_smiles": "O",
+          "stereochemistry_specified": 0,
+          "stereochemistry_unspecified": 0,
+          "parser": "RDKit",
+          "parser_version": "2026.09.2"
+        },
+        "variable_polymer": false,
+        "position": 1
+      }
+    ]
+  },
+  "supplement": {
+    "missing_chemical_provider_response": "simulated",
+    "complete_scores_after_resume": 21,
+    "supplied_structure": {
+      "canonical_smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O",
+      "stereochemistry_specified": 9,
+      "stereochemistry_unspecified": 1,
+      "parser": "RDKit",
+      "parser_version": "2026.09.2"
+    },
+    "stereo_controls": [
+      {
+        "canonical_smiles": "C[C@H](O)C(=O)O",
+        "stereochemistry_specified": 1,
+        "stereochemistry_unspecified": 0,
+        "parser": "RDKit",
+        "parser_version": "2026.09.2"
+      },
+      {
+        "canonical_smiles": "C[C@@H](O)C(=O)O",
+        "stereochemistry_specified": 1,
+        "stereochemistry_unspecified": 0,
+        "parser": "RDKit",
+        "parser_version": "2026.09.2"
+      },
+      {
+        "canonical_smiles": "CC(O)C(=O)O",
+        "stereochemistry_specified": 0,
+        "stereochemistry_unspecified": 1,
+        "parser": "RDKit",
+        "parser_version": "2026.09.2"
+      }
+    ]
+  },
+  "streamlit": {
+    "candidate_count": 21,
+    "output_candidates": 21,
+    "uniprot_complete": true,
+    "ncbi_complete": true,
+    "model_coverage": {
+      "kcat": {
+        "predicted": 21
+      },
+      "solubility": {
+        "predicted": 21
+      },
+      "tm": {
+        "predicted": 21
+      }
+    },
+    "structure_evidence": [
+      {
+        "name": "cellobiose",
+        "chebi": "CHEBI:17057",
+        "smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O",
+        "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/17057/",
+        "chemical_structure": {
+          "canonical_smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O",
+          "stereochemistry_specified": 9,
+          "stereochemistry_unspecified": 1,
+          "parser": "RDKit",
+          "parser_version": "2026.09.2"
+        },
+        "variable_polymer": false,
+        "position": 0
+      },
+      {
+        "name": "water",
+        "chebi": "CHEBI:15377",
+        "smiles": "[H]O[H]",
+        "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/15377/",
+        "chemical_structure": {
+          "canonical_smiles": "O",
+          "stereochemistry_specified": 0,
+          "stereochemistry_unspecified": 0,
+          "parser": "RDKit",
+          "parser_version": "2026.09.2"
+        },
+        "variable_polymer": false,
+        "position": 1
+      }
+    ],
+    "result_view_rendered": true,
+    "history_database": "temporary",
+    "public_checkout_landing": {
+      "passed": true,
+      "optional_illustration_present": false,
+      "legacy_venv_present": false
+    }
+  },
+  "drfp": {
+    "folded_length": 2048,
+    "nonzero": 7
+  }
+}

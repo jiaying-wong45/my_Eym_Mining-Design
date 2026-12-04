@@ -2,10 +2,8 @@
 
 import json
 import sqlite3
-import sys
 from collections import Counter
 from datetime import datetime
-from importlib.util import find_spec
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -865,11 +863,6 @@ def uploaded_literature_text(upload):
         except UnicodeError as exc:
             raise ValueError("请使用 UTF-8 编码的 TXT 文件，或直接粘贴文字。") from exc
 
-    if find_spec("pypdf") is None:
-        local_packages = ASSETS.parent / ".venv" / "Lib" / "site-packages"
-        if (local_packages / "pypdf").is_dir() and str(local_packages) not in sys.path:
-            sys.path.append(str(local_packages))
-
     try:
         from pypdf import PdfReader
 
@@ -1076,8 +1069,9 @@ if view == "task":
             st.title(PAGE_TITLE)
             st.write("从目标反应出发，筛选候选酶并制定突变设计计划。")
         with artwork:
-            st.image(ASSETS / "scaldo-2vfr.webp", width="stretch",
-                     alt="根据 ScAldO 实验结构 2VFR 的 A 链坐标绘制的蛋白主链示意")
+            image = ASSETS / "scaldo-2vfr.webp"
+            if image.is_file():
+                st.image(image, width="stretch", alt="根据 ScAldO 实验结构 2VFR 的 A 链坐标绘制的蛋白主链示意")
     options, missing_species = show_task_settings()
     with st.container(border=True, key="task_activity"):
         summary, controls = st.columns((3, 2), gap="small", vertical_alignment="center")

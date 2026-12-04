@@ -67,6 +67,13 @@ class PredictionReviewTests(unittest.TestCase):
         for value, source in [("CHEBI:15379", ""), ("C(C", "Test source"), ("O", "")]:
             with self.subTest(value=value, source=source), self.assertRaises(ValueError):
                 structure_material(value, source, issue, False)
+        left = structure_material("C[C@H](O)C(=O)O", "Test source", issue, False)
+        right = structure_material("C[C@@H](O)C(=O)O", "Test source", issue, False)
+        unspecified = structure_material("CC(O)C(=O)O", "Test source", issue, False)
+        self.assertEqual(left["smiles"], "C[C@H](O)C(=O)O")
+        self.assertNotEqual(left["chemical_structure"]["canonical_smiles"], right["chemical_structure"]["canonical_smiles"])
+        self.assertEqual(left["chemical_structure"]["stereochemistry_specified"], 1)
+        self.assertEqual(unspecified["chemical_structure"]["stereochemistry_unspecified"], 1)
 
 
 if __name__ == "__main__":

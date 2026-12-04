@@ -67,17 +67,32 @@ CPU 基线使用 Extra Trees 与轻量蛋白特征。可选的 ESM-2 模式需�
 
 ## 交互界面和服务
 
-在项目目录用 Python 启动服务，保持启动终端运行，即可用浏览器访问本地网页。项目可独立于 Codex 运行。
+在项目目录运行启动脚本。首次启动会创建独立的 `.venv-agent`，自动安装并核验默认依赖。之后复用该环境，依赖清单变化或运行库缺失时自动检查并补装。以下命令共用该运行环境。
 
-    python -m streamlit run app.py --server.address 127.0.0.1
-    python -m uvicorn enzyme_miner.api:app --host 127.0.0.1 --port 8765
+    python run_agent.py
+    python run_agent.py api
+    python run_agent.py cli RHEA:30680 --species "Cellulomonas fimi" --exploratory-models --out results/example
+    python run_agent.py check
 
-网页支持手动输入反应式，也可点击「反应示例」填入后编辑。
+网页和 API 默认监听本机。网页支持手动输入反应式，也可点击「反应示例」填入后编辑。ChEBI、PubChem 和用户补交的结构都经过 RDKit 解析。结果保留原始 SMILES，并单独记录异构体规范结构及立体位点信息。kcat 模型继续使用原始 SMILES 作为输入。
 
-服务使用 GET /health 查看预设案例，使用 POST /research 运行分析。新反应的首次查询可以在请求体中开启联网。请求示例如下。
+服务使用 GET /health 查看预设案例，使用 POST /research 运行分析。新反应的首次查询可以在请求体中开启联网。将 `exploratory_models` 设为 `true` 可执行性质预测。请求示例如下。
 
     {"request":"胞苷 → CTP","limit":10,"weights":{"kcat":0.7,"tm":0.3}}
-    {"request":"D-glucose + ATP -> D-glucose 6-phosphate + ADP","limit":10,"sync":true}
+    {"request":"D-glucose + ATP -> D-glucose 6-phosphate + ADP","limit":10,"sync":true,"exploratory_models":true}
+
+## 依赖和完整测试
+
+`requirements.txt` 是启动脚本使用的运行清单。RDKit 由主流程和离线化学工具共享，定义在 `requirements-chemistry.txt`。DRFP 在同一运行环境中提供反应指纹编码，供相应检索模块使用。`requirements-compatibility.txt` 是独立的离线数据准备配置，其中 pysmiles 用于严格读取实验数据的 SMILES。完整测试清单组合运行和离线配置，测试运行器使用 Python 的 `unittest`。外部模型仍按各自章节配置权重和运行依赖。
+
+在项目根目录执行以下 PowerShell 命令，建立独立的完整测试环境。
+
+    python -m venv .venv-test
+    .\.venv-test\Scripts\python.exe -m pip install -r requirements-test.txt
+    .\.venv-test\Scripts\python.exe -m pip check
+    .\.venv-test\Scripts\python.exe -m unittest discover -s tests -v
+
+现有测试使用的快照和模型可按数据准备说明取得。单独准备离线实验数据时，可在独立环境安装 `requirements-compatibility.txt`。[主智能体依赖与端到端验收](results/ismb2027_screening/dependency_runtime_acceptance.md)
 
 ## 结果目录
 

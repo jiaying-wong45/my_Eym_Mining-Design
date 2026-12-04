@@ -4,6 +4,7 @@ import re
 from collections import Counter
 
 from .activity import CHEBI_ID, chemical_record
+from .chemistry import structure_evidence
 from .pipeline import benchmark, order_screening_candidates, score
 from .review import prediction_gaps
 
@@ -54,18 +55,10 @@ def structure_material(value, source, issue, sync):
             raise ValueError("SMILES 的括号不匹配。")
     if brackets:
         raise ValueError("SMILES 的括号不匹配。")
-    try:
-        from pysmiles import read_smiles
-    except ImportError as error:
-        raise ValueError("当前环境缺少本地 SMILES 解析器，可填写 ChEBI 编号。") from error
-    try:
-        molecule = read_smiles(value, strict=True)
-        if not molecule or not all(atom.get("element") for _, atom in molecule.nodes(data=True)):
-            raise ValueError("分子结构不完整")
-    except (ValueError, IndexError, KeyError, TypeError) as error:
-        raise ValueError("无法解析该 SMILES。请核对原始结构和完整性。") from error
+    if not (evidence := structure_evidence(value)):
+        raise ValueError("无法解析该 SMILES。请核对原始结构和完整性。")
     return {"name": issue["name"], "smiles": value, "source": source,
-            "provided_by_user": True, "chebi": None}
+            "provided_by_user": True, "chebi": None, "chemical_structure": evidence}
 
 
 def apply_prediction_materials(result, materials):
@@ -103,6 +96,10 @@ def apply_prediction_materials(result, materials):
             prediction["models"] = list(dict.fromkeys([*prediction["models"], "kcat"]))
             prediction["missing_models"] = [metric for metric in prediction["missing_models"] if metric != "kcat"]
             result["applied_exploratory_models"].update(used)
+        if "model_coverage" in prediction:
+            prediction["model_coverage"]["kcat"] = dict(Counter(
+                row.get("prediction_status", {}).get("kcat", "missing") for row in rows
+            ))
         ordered = score(rows, result["weights"])
         order_screening_candidates(ordered, prediction, step.get("structure_search"), step.get("literature_site_screen"))
         for row in ordered:

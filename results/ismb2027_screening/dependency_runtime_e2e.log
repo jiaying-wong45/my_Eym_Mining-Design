@@ -1,0 +1,5 @@
+rhea_30680: 5 candidate rows
+2026-12-04 21:15:15.854 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Managed CLI, API, compound review, Streamlit result view and DRFP checks passed.
+Streamlit result view rerun after launch compatibility fixes: 21 candidates and 21 complete scores.
+Public checkout landing renders with managed dependencies and no untracked illustration or legacy virtual environment.

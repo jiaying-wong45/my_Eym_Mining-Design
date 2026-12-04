@@ -1,0 +1,3 @@
+# Use an independent environment to run all tests, including offline compatibility tests.
+-r requirements.txt
+-r requirements-compatibility.txt
