@@ -21,6 +21,9 @@ RAW = ROOT / "data" / "raw"
 NETWORK_CONFIG = ROOT / "data" / "network.local.json"
 CASES = json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf-8"))
 UNIPROT = "https://rest.uniprot.org/uniprotkb"
+UNIPROT_KEYS = {f"https://rest.uniprot.org/{database}/search?": field for database, field in
+                (("uniprotkb", "primaryAccession"), ("uniref", "id"), ("uniparc", "uniParcId"))}
+QUERY_BATCH_SIZE = 40
 ENZYME_TERMS = {
     "3.1.1.113": {
         "names": ("ethyl acetate hydrolase", "acetate esterase", "acetate ester hydrolase"),
@@ -100,30 +103,69 @@ def queries(step, size, species=""):
     if not alternatives:
         return []
     # Leave the literature reference identifiers out of the discovery query.
-    clauses = " OR ".join(alternatives)
     restriction = ""
     if species:
         escaped = species.replace("\\", "\\\\").replace('"', '\\"')
         restriction = f' AND organism_name:"{escaped}"'
-    return [("catalogue", uniprot_search(f"({clauses}){restriction} AND NOT taxonomy_id:10239", size))]
+    alternatives = list(dict.fromkeys(alternatives))
+    return [("catalogue", uniprot_search(
+        f"({' OR '.join(alternatives[start:start + QUERY_BATCH_SIZE])}){restriction} AND NOT taxonomy_id:10239", size))
+            for start in range(0, len(alternatives), QUERY_BATCH_SIZE)]
 
 
-def fetch_catalogue(name, url, refresh):
+def candidate_catalogue_job(key, step, size=500, species=""):
+    urls = [url for _, url in queries(step, size, species)]
+    return (f"{key}_{step['id']}_catalogue.json", urls, "UniProt CC BY 4.0") if urls else None
+
+
+def fetch_catalogue(name, urls, refresh):
     from .uniprot_paging import collect_pages, json_records
 
     path = RAW / name
-    result = collect_pages(url, RAW / "uniprot_pages", "application/json", json_records,
-                           lambda row: row["primaryAccession"], refresh=refresh)
-    records = result.pop("records")
-    coverage = {**result, "downloaded": len(records), "page_count": len(result["pages"])}
+    by_accession, channels, pages, errors, conflicts = {}, [], [], [], []
+    cached_pages = 0
+    for index, url in enumerate(urls, 1):
+        field = next(value for prefix, value in UNIPROT_KEYS.items() if url.startswith(prefix))
+        result = collect_pages(url, RAW / "uniprot_pages", "application/json", json_records,
+                               lambda row: row[field], refresh=refresh)
+        records = result.pop("records")
+        pages.extend(result.pop("pages"))
+        cached_pages += result.pop("cached_pages")
+        channels.append({"query_url": url, "downloaded": len(records), **result})
+        if result["error"]:
+            errors.append(result["error"])
+        for record in records:
+            accession = record[field]
+            if accession not in by_accession:
+                by_accession[accession] = (record, [index])
+                continue
+            previous, searches = by_accession[accession]
+            if previous == record:
+                searches.append(index)
+            else:
+                conflicts.append({"accession": accession, "query_batch": index, "conflicting_record": record})
+    releases = {row["release"] for row in channels if row["release"]}
+    if len(releases) > 1:
+        errors.append({"reason": "UniProt query batches used different releases"})
+    if conflicts:
+        errors.append({"reason": "Duplicate accessions returned conflicting records", "count": len(conflicts)})
+    complete = len(releases) == 1 and not errors and all(row["complete"] for row in channels)
+    records = [{**row, "_retrieval_batches": indices} for row, indices in by_accession.values()] if len(urls) > 1 else [
+        row for row, _ in by_accession.values()]
+    coverage = {"release": next(iter(releases)) if len(releases) == 1 else None,
+                "total": len(records) if complete else channels[0]["total"] if len(urls) == 1 else None,
+                "complete": complete, "pages": pages, "cached_pages": cached_pages, "page_count": len(pages),
+                "downloaded": len(records), "batch_downloaded": sum(row["downloaded"] for row in channels),
+                "overlap_accession_records": sum(len(indices) - 1 for _, indices in by_accession.values()),
+                "error": errors[0] if errors else None, "channels": channels, "conflicts": conflicts}
     doc = {"results": records, "retrieval": coverage}
     write_json(path, doc)
-    receipt = {"file": name, "requested_url": url, "bytes": path.stat().st_size, "sha256": digest(path),
+    receipt = {"file": name, "requested_url": urls[0], "query_urls": urls, "bytes": path.stat().st_size, "sha256": digest(path),
                "license": "UniProt CC BY 4.0", "release": coverage["release"], "total_hits": coverage["total"],
                "downloaded": len(records), "complete": coverage["complete"], "page_count": coverage["page_count"],
                "cache_hit": coverage["complete"] and coverage["cached_pages"] == coverage["page_count"]}
     if not coverage["complete"]:
-        receipt["errors"] = [coverage["error"]]
+        receipt["errors"] = errors
     write_json(path.with_name(path.name + ".meta.json"), receipt)
     return receipt
 
@@ -193,8 +235,8 @@ def download_through_proxy(url, destination, accept, timeout, proxy):
 
 
 def fetch(name, urls, license_note, refresh=False, *, timeout=None):
-    if name.endswith("_catalogue.json") and len(urls) == 1 and urls[0].startswith(UNIPROT + "/search?"):
-        return fetch_catalogue(name, urls[0], refresh)
+    if name.endswith("_catalogue.json") and urls and all(url.startswith(tuple(UNIPROT_KEYS)) for url in urls):
+        return fetch_catalogue(name, urls, refresh)
     RAW.mkdir(parents=True, exist_ok=True)
     path = RAW / name
     meta = RAW / (name + ".meta.json")
@@ -266,8 +308,8 @@ def fetch(name, urls, license_note, refresh=False, *, timeout=None):
 def knowledge_jobs(case_keys, size):
     for case_key in case_keys:
         for step in CASES[case_key]["steps"]:
-            for label, url in queries(step, size):
-                yield f"{case_key}_{step['id']}_{label}.json", [url], "UniProt CC BY 4.0"
+            if job := candidate_catalogue_job(case_key, step, size):
+                yield job
 
 
 def rhea_table_job(filename):

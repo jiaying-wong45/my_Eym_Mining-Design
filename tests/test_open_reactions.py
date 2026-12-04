@@ -306,11 +306,15 @@ class OpenReactionTests(unittest.TestCase):
                 resolve_seed("BAB21578.2", {}, False, record)
         self.assertEqual(events, [("resolve_protein_version", "ok", {"submitted": "BAB21578", "protein": "BAB21578.1"})])
 
-    def test_uniref_search_result_contains_accession_strings(self):
+    def test_uniref_family_lookup_uses_complete_members_not_preview(self):
         seed = {"accession": "Q93D82", "name": "Halohydrin dehalogenase"}
-        cluster = {"representativeMember": {"accessions": ["P04807"]}, "members": ["Q93D82", "P04807", "UPI000002"]}
-        with patch("enzyme_miner.agent.seed_database_records", return_value=[cluster]):
-            self.assertEqual(seed_family_lookup([seed], True, None), ([seed["name"]], ["P04807"]))
+        cluster = {"id": "UniRef50_Q93D82", "memberCount": 97, "members": ["Q93D82"]}
+        accession_list = [f"Q1A{index:03d}" for index in range(96)]
+        members = {"records": [{"accessions": [acc]} for acc in [*accession_list, seed["accession"]]],
+                   "complete": True, "error": None}
+        with patch("enzyme_miner.agent.seed_database_records", return_value=[cluster]), \
+                patch("enzyme_miner.agent.uniref_members", return_value=members):
+            self.assertEqual(seed_family_lookup([seed], True, None), ([seed["name"]], accession_list))
 
     def test_protein_identifier_normalizes_copy_formats(self):
         for submitted, expected in ((" ＷＰ １３２５８５１４５．１ ", "WP_132585145.1"),

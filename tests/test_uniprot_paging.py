@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 
-from enzyme_miner.sources import queries
+from enzyme_miner.sources import fetch, queries
 from enzyme_miner.uniprot_paging import collect_pages, json_records, request_page
 
 
@@ -88,3 +88,26 @@ class UniProtPaginationTests(unittest.TestCase):
                 patch("enzyme_miner.uniprot_paging._retry_after", 0):
             self.assertEqual(request_page(self.url, "application/json")[0], b"ok")
         pause.assert_called_once_with(3)
+
+    def test_large_seed_list_is_split_into_complete_queries(self):
+        seeds = [f"Q1A{index:03d}" for index in range(123)]
+        urls = queries({"role": "core", "rhea": [30679], "seed_homolog_accessions": seeds}, 500)
+        parsed = [parse_qs(urlsplit(url).query)["query"][0] for _, url in urls]
+        self.assertEqual(len(parsed), 4)
+        self.assertTrue(all(sum(f"accession:{key}" in query for query in parsed) == 1 for key in seeds))
+
+    def test_multiple_query_batches_merge_overlaps_and_track_completeness(self):
+        first = self.url
+        second = first.replace("3.2.1.21", "3.2.1.22")
+        pages = [{"release": "r1", "total": 2, "complete": True, "pages": [url], "cached_pages": 0,
+                  "error": None, "records": [{"primaryAccession": label} for label in labels]}
+                 for url, labels in ((first, ("A", "B")), (second, ("B", "C")))]
+        with TemporaryDirectory() as folder, patch("enzyme_miner.sources.RAW", Path(folder)), \
+                patch("enzyme_miner.uniprot_paging.collect_pages", side_effect=pages):
+            passed = fetch("fixture_catalogue.json", [first, second], "CC BY 4.0")
+            snapshot = json.loads((Path(folder) / "fixture_catalogue.json").read_bytes())
+        self.assertTrue(passed["complete"])
+        self.assertEqual(passed["downloaded"], 3)
+        self.assertEqual(snapshot["retrieval"]["batch_downloaded"], 4)
+        self.assertEqual(snapshot["retrieval"]["overlap_accession_records"], 1)
+        self.assertEqual(snapshot["results"][1]["_retrieval_batches"], [1, 2])

@@ -71,7 +71,8 @@ def related_reactions(target):
                 evidence.append({"rhea": identifier, "equation": equation, "substrate": other[reactant],
                                  "product": other[product], "transformation": label,
                                  "distance": abs(STRAIGHT_CHAIN.index(skeleton) - STRAIGHT_CHAIN.index(other))})
-    return sorted(evidence, key=lambda row: (row["distance"], row["rhea"]))[:8]
+    unique = {(row["rhea"], row["substrate"], row["product"]): row for row in evidence}
+    return sorted(unique.values(), key=lambda row: (row["distance"], row["rhea"]))
 
 
 def publication_leads(equation, sync, *, input_equation=None):

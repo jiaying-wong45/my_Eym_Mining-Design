@@ -99,15 +99,64 @@ def cached_records(cache, identity, download, *, refresh=False):
     return records
 
 
-def search_proteins(query, cache, *, request=ncbi_request):
+def entrez_search_url(query, *, history=True):
+    return EUTILS + "esearch.fcgi?" + urlencode(
+        {"db": "protein", "term": query, "retmode": "json", "retmax": 0,
+         "usehistory": "y" if history else "n", "tool": "enzyme_miner"})
+
+
+def verify_query_translation(query, result, zero_count):
+    translated = result.get("querytranslation")
+    atom = r'"[^"]+"\[[^\]]+\]'
+    route = re.fullmatch(rf"\((?P<terms>{atom}(?: OR {atom})*)\)(?P<filters>.*)", query)
+
+    def normalize(expression):
+        # Provider parentheses can be omitted around a single atom. Preserve Boolean operators and quoted terms.
+        return re.sub(r"^\((" + atom + r")\)(?=\s|$)", r"\1", expression.strip()).casefold()
+
+    warnings = result.get("warninglist") or {}
+    evidence = {"query_translation": translated, "query_warnings": warnings, "query_translation_verified": False,
+                "zero_match_clauses": []}
+    if not isinstance(translated, str):
+        evidence["query_translation_status"] = "missing_provider_translation"
+        return evidence
+    if normalize(query) == normalize(translated) and not warnings.get("phrasesignored"):
+        evidence.update(query_translation_verified=True, query_translation_status="equivalent")
+        return evidence
+    if route and not warnings.get("phrasesignored"):
+        clauses = re.findall(atom, route["terms"])
+        missing = [term for term in clauses if term.casefold() not in translated.casefold()]
+        remaining = [term for term in clauses if term not in missing]
+        filters = route["filters"]
+        expected = "(" + " OR ".join(remaining) + ")" + filters
+        explainable = (remaining and normalize(expected) == normalize(translated)) or (
+            not remaining and int(result["count"]) == 0)
+        if missing and explainable and all(zero_count(f"({term}){filters}") == 0 for term in missing):
+            evidence.update(query_translation_verified=True, query_translation_status="zero_match_clauses_confirmed",
+                            zero_match_clauses=missing)
+            return evidence
+    evidence["query_translation_status"] = "unexplained_translation_change"
+    return evidence
+
+
+def search_proteins(query, cache, *, request=ncbi_request, refresh_search=False):
     """Freeze an Entrez History result and check the full sequence count."""
     received = {}
     total = None
     cache.mkdir(parents=True, exist_ok=True)
-    url = EUTILS + "esearch.fcgi?" + urlencode(
-        {"db": "protein", "term": query, "retmode": "json", "retmax": 0, "usehistory": "y", "tool": "enzyme_miner"})
+    url = entrez_search_url(query)
     search_key = "entrez-protein-search:" + query
-    for refresh in (False, True):
+    translation = {}
+
+    def zero_count(clause):
+        check_url = entrez_search_url(clause, history=False)
+        checked = cached_records(cache, check_url, lambda: json.loads(request(check_url, "application/json"))["esearchresult"],
+                                 refresh=refresh_search)
+        if checked.get("errorlist") or checked.get("warninglist", {}).get("phrasesignored"):
+            return None
+        return int(checked["count"])
+
+    for refresh in ((True,) if refresh_search else (False, True)):
         received = {}
         try:
             result = cached_records(cache, search_key, lambda: json.loads(request(url, "application/json"))["esearchresult"],
@@ -115,6 +164,9 @@ def search_proteins(query, cache, *, request=ncbi_request):
             if result.get("errorlist"):
                 raise ValueError(f"NCBI could not interpret the query: {result['errorlist']}")
             total = int(result["count"])
+            translation = verify_query_translation(query, result, zero_count)
+            if not translation["query_translation_verified"]:
+                raise ValueError("NCBI changed the search expression without a verified explanation")
             for start in range(0, total, PAGE_SIZE):
                 params = {"db": "protein", "query_key": result["querykey"], "WebEnv": result["webenv"],
                           "retstart": start, "retmax": PAGE_SIZE, "rettype": "fasta", "retmode": "text",
@@ -133,15 +185,15 @@ def search_proteins(query, cache, *, request=ncbi_request):
                     raise ValueError("NCBI result page cardinality or accession uniqueness changed")
                 received.update(rows)
             return received, {"query": query, "database_matches": total, "downloaded": len(received), "complete": True,
-                              "query_translation": result.get("querytranslation")}
+                              **translation}
         except (HTTPError, ValueError, OSError, KeyError) as error:
             reason = str(error)
             # A stale Entrez History may reject an uncached page. A new history uses its own cache keys.
-            if not refresh and received:
+            if not refresh and translation.get("query_translation_verified"):
                 continue
             break
     return received, {"query": query, "database_matches": total, "downloaded": len(received), "complete": False,
-                      "error": reason}
+                      "error": reason, **translation}
 
 
 def xref_links(record):
@@ -268,11 +320,11 @@ def archive_links(candidates, cache):
             {record["uniparc_id"]: record for record in archived.values()})
 
 
-def collect_ncbi(step, species, uniprot, cache):
+def collect_ncbi(step, species, uniprot, cache, *, refresh_search=False):
     cache.mkdir(parents=True, exist_ok=True)
     channels = search_routes(step, species)
     with ThreadPoolExecutor(max_workers=2) as workers:
-        results = list(workers.map(lambda query: search_proteins(query, cache), channels.values()))
+        results = list(workers.map(lambda query: search_proteins(query, cache, refresh_search=refresh_search), channels.values()))
     candidates, coverage = {}, {}
     for name, (records, counts) in zip(channels, results, strict=True):
         coverage[name] = counts
@@ -341,13 +393,14 @@ def checkpoint_name(key, step):
     return f"{key}_{step['id']}_ncbi_retrieval.json"
 
 
-def sync_ncbi(key, step, species="", *, raw=None):
+def sync_ncbi(key, step, species="", *, raw=None, refresh_search=False):
     from .pipeline import verified_snapshot
 
     raw = RAW if raw is None else raw
     path = raw / checkpoint_name(key, step)
     uniprot = verified_snapshot(raw / f"{key}_{step['id']}_catalogue.json") or {}
-    result = collect_ncbi(step, species, uniprot.get("results", ()), raw / "ncbi_candidate_pages")
+    result = collect_ncbi(step, species, uniprot.get("results", ()), raw / "ncbi_candidate_pages",
+                          refresh_search=refresh_search)
     write_json(path, result)
     write_json(path.with_name(path.name + ".meta.json"), {"sha256": digest(path)})
     return result

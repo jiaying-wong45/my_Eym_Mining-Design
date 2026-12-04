@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
-from enzyme_miner.ncbi_candidates import cds_records, collect_ncbi, fasta_records, search_routes
+from enzyme_miner.ncbi_candidates import cds_records, collect_ncbi, fasta_records, search_routes, verify_query_translation
 from enzyme_miner.pipeline import retrieve
 from enzyme_miner.seeds import accession_job
 from enzyme_miner.sources import digest, write_json
@@ -35,6 +35,18 @@ def write_snapshot(path, value):
 
 
 class NCBICandidateTests(unittest.TestCase):
+    def test_provider_can_remove_only_independently_verified_zero_clauses(self):
+        suffix = " NOT txid10239[Organism:exp]"
+        query = '("ethyl acetate"[Title] OR "acetate esterase"[Title])' + suffix
+        result = {"querytranslation": '"acetate esterase"[Title]' + suffix, "count": "3"}
+        accepted = verify_query_translation(query, result, lambda clause: 0 if "ethyl acetate" in clause else 1)
+        self.assertTrue(accepted["query_translation_verified"])
+        self.assertEqual(accepted["zero_match_clauses"], ['"ethyl acetate"[Title]'])
+        rejected = verify_query_translation(query, result, lambda clause: 1)
+        self.assertFalse(rejected["query_translation_verified"])
+        altered = {**result, "querytranslation": '"acetate esterase"[All Fields]' + suffix}
+        self.assertFalse(verify_query_translation(query, altered, lambda clause: 0)["query_translation_verified"])
+
     def test_seed_name_queries_include_unreviewed_and_synonyms(self):
         _, (_, (url,), _) = accession_job("ethyl acetate hydrolase")
         query, = parse_qs(urlsplit(url).query)["query"]
@@ -76,7 +88,7 @@ class NCBICandidateTests(unittest.TestCase):
             {"database": "RefSeq", "id": "WP_123456.1"},
             {"database": "RefSeq", "id": "WP_000001.1", "properties": [{"key": "NucleotideSequenceId", "value": "NC_123456.1"}]},
         ]
-        def search(_query, _cache):
+        def search(_query, _cache, **kwargs):
             return {}, {"complete": True}
         with tempfile.TemporaryDirectory() as folder, patch(
             "enzyme_miner.ncbi_candidates.search_proteins", side_effect=search

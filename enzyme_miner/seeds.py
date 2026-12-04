@@ -48,8 +48,8 @@ def submitted_sequence(entry):
 
 def sequence_checksum_job(sequence):
     checksum = hashlib.md5(sequence.encode("ascii"), usedforsecurity=False).hexdigest().upper()
-    name = f"seed_uniparc_{checksum}.json"
-    query = urlencode({"query": f"checksum:{checksum}", "format": "json", "size": 2})
+    name = f"seed_uniparc_{checksum}_catalogue.json"
+    query = urlencode({"query": f"checksum:{checksum}", "format": "json", "size": 500})
     return RAW / name, (name, ["https://rest.uniprot.org/uniparc/search?" + query], "UniProt CC BY 4.0")
 
 
@@ -72,16 +72,17 @@ def protein_prefix_job(identifier):
     prefix = identifier.removesuffix("*")
     if UNIPROT_ID.fullmatch(prefix + "0"):
         complete = [prefix + digit for digit in "0123456789"]
-        url = uniprot_search(" OR ".join(f"accession:{value}" for value in complete), 6) + "&fields=accession"
+        url = uniprot_search(" OR ".join(f"accession:{value}" for value in complete), 500) + "&fields=accession"
         provider, license_note = "uniprot", "UniProt CC BY 4.0"
     elif NCBI_PROTEIN_PREFIX.fullmatch(prefix) and not NUCLEOTIDE_ID.fullmatch(prefix):
+        # This response previews an ambiguous input. A candidate is resolved only when Count is one.
         query = urlencode({"db": "protein", "term": f"{prefix}*[Accession]", "idtype": "acc",
                            "retmode": "json", "retmax": 6, "tool": "enzyme_miner"})
         url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?" + query
         provider, license_note = "ncbi", "NCBI Protein accession search"
     else:
         return None
-    name = f"seed_prefix_{provider}_{prefix}.json"
+    name = f"seed_prefix_{provider}_{prefix}" + ("_catalogue.json" if provider == "uniprot" else ".json")
     return provider, prefix, RAW / name, (name, [url], license_note)
 
 
@@ -158,14 +159,34 @@ def accession_job(identifier):
 
 def protein_crossref_job(accession):
     database = "refseq" if "_" in accession else "embl"
-    name = f"seed_crossref_{accession}.json"
-    return RAW / name, (name, [uniprot_search(f"xref:{database}-{accession}", 6)], "UniProt CC BY 4.0")
+    name = f"seed_crossref_{accession}_catalogue.json"
+    return RAW / name, (name, [uniprot_search(f"xref:{database}-{accession}", 500)], "UniProt CC BY 4.0")
 
 
 def uniref_seed_job(accession):
-    name = f"seed_uniref50_{accession}.json"
-    query = urlencode({"query": f"uniprot_id:{accession} AND identity:0.5", "size": 2, "format": "json"})
+    name = f"seed_uniref50_{accession}_catalogue.json"
+    query = urlencode({"query": f"uniprot_id:{accession} AND identity:0.5", "size": 500, "format": "json"})
     return RAW / name, (name, ["https://rest.uniprot.org/uniref/search?" + query], "UniRef CC BY 4.0")
+
+
+def uniref_members(cluster, *, online):
+    from .uniprot_paging import collect_pages, json_records, request_page
+
+    identifier = cluster["id"]
+    if not re.fullmatch(r"UniRef(?:50|90|100)_[A-Z0-9_-]+", identifier):
+        raise ValueError("Unexpected UniRef cluster identifier")
+
+    def offline_request(_url, _accept):
+        raise OSError("UniRef member page is unavailable in the local cache")
+
+    url = f"https://rest.uniprot.org/uniref/{identifier}/members?format=json&size=500"
+    result = collect_pages(url, RAW / "uniprot_pages", "application/json", json_records,
+                           lambda row: (row["memberIdType"], row["memberId"]),
+                           request=request_page if online else offline_request)
+    if result["complete"] and result["total"] != cluster.get("memberCount"):
+        result["complete"] = False
+        result["error"] = {"reason": "UniRef member listing disagrees with the cluster count"}
+    return result
 
 
 def normalize_ebi_protein(doc):

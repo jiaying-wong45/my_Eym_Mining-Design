@@ -279,13 +279,13 @@ def freeze_candidate_pool(reaction, path, *, offline=False, predict=False):
     """Freeze the production candidate pool before reading any experimental labels."""
     from .ncbi_candidates import sync_ncbi
     from .pipeline import load_directions, resolve, retrieve, run
-    from .sources import fetch, queries
+    from .sources import candidate_catalogue_job, fetch
 
     resolved = resolve(reaction)
     key, (step,), _ = resolved
     if not offline:
-        for label, url in queries(step, 500):
-            fetch(f"{key}_{step['id']}_{label}.json", [url], "UniProt CC BY 4.0")
+        if job := candidate_catalogue_job(key, step):
+            fetch(*job)
         sync_ncbi(key, step)
     if predict:
         result = run(reaction, 5, weights={"kcat": 1, "tm": 1, "solubility": 1}, exploratory_models=True,

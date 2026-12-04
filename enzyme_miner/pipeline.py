@@ -455,14 +455,24 @@ def distinct(rows, threshold, order=base_order):
     groups = []
     for row in sorted(rows, key=order):
         group = next((other for other in groups if sequence_similarity(other["sequence"], row["sequence"], threshold)), None)
+        members = set(row.get("cluster_members", ())) | {row["accession"]}
+        exact = set(row.get("exact_sequence_accessions", ())) | {row["accession"]}
         if group is None:
-            row["cluster_members"] = [row["accession"]]
-            row["exact_sequence_accessions"] = [row["accession"]]
+            row["cluster_members"] = sorted(members)
+            row["exact_sequence_accessions"] = sorted(exact)
             groups.append(row)
         else:
-            group["cluster_members"].append(row["accession"])
+            group["cluster_members"] = sorted(set(group["cluster_members"]) | members)
             if row["sequence"] == group["sequence"]:
-                group["exact_sequence_accessions"].append(row["accession"])
+                group["exact_sequence_accessions"] = sorted(set(group["exact_sequence_accessions"]) | exact)
+                if row.get("retrieval_evidence"):
+                    group.setdefault("retrieval_evidence", []).extend(row["retrieval_evidence"])
+            else:
+                group.setdefault("cluster_variant_evidence", []).append({
+                    "accession": row["accession"], "source": row.get("source"),
+                    "sequence_sha256": fingerprint(row["sequence"]), "exact_sequence_accessions": sorted(exact),
+                    "retrieval_evidence": row.get("retrieval_evidence", []),
+                })
     return groups
 
 
@@ -649,6 +659,7 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
                 "reviewed": row["reviewed"], "source_file": filename, "source": row["source"],
                 "ec": row["ec"], "reactions": row["reactions"], "pubmed": row["pubmed"],
                 "pfam": row["pfam"], "interpro": row["interpro"],
+                "query_batches": record.get("_retrieval_batches", [1]),
                 "ncbi_mappings": links_by_uniprot.get(accession, []),
                 "matched_annotations": {"exact_reaction": row["exact_reaction_annotation"], "name": row["name"]},
             }]
@@ -720,8 +731,9 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
     else:
         rows = distinct(by_id.values(), threshold) if cluster else list(by_id.values())
     retrieval = catalogue[0].get("retrieval", {}) if catalogue else {}
-    official_sequences = {row["sequence"] for key, row in by_id.items() if key not in ncbi_accessions}
+    official_sequences = {row["sequence"] for row in by_id.values() if row["source_file"] != ncbi_path.name}
     ncbi_added = len({by_id[key]["sequence"] for key in ncbi_accessions} - official_sequences)
+    uniprot_downloaded = sum(len(doc["results"]) for doc, _ in complete_docs.values())
     return rows, {
         **coverage, "ncbi_sequences": len(ncbi),
         "excluded_viral_records": sum(item["reason"] == "viral_lineage" for item in excluded),
@@ -729,8 +741,11 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
         "retrieval_complete": retrieval.get("complete", False),
         "retrieval_status": ("complete" if retrieval.get("complete") else "incomplete") if catalogue else
                             ("legacy_snapshot" if complete_docs else "unavailable"),
-        "database_matches": retrieval.get("total"), "downloaded": sum(len(doc["results"]) for doc, _ in complete_docs.values()),
+        "database_matches": retrieval.get("total"), "downloaded": uniprot_downloaded,
         "uniprot_release": retrieval.get("release"), "query_url": next(iter(retrieval.get("pages", ())), None),
+        "uniprot_query_batches": retrieval.get("channels", ()),
+        "uniprot_batch_downloaded": retrieval.get("batch_downloaded", uniprot_downloaded),
+        "uniprot_overlap_accession_records": retrieval.get("overlap_accession_records", 0),
         "pages": retrieval.get("page_count", 0), "download_error": retrieval.get("error"),
         "retained_accessions": len(by_id), "deduplicated_candidates": len(rows),
         "recovered_from_ncbi": mapped, "ncbi_exact_links": sum(len(row.get("ncbi_exact_sequence", ())) for row in rows),
@@ -738,17 +753,20 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
         "ncbi_links_without_verified_sequence": unavailable, "excluded_records": excluded,
         "ncbi_independent_channels": (checkpoint or {}).get("channels", {}),
         "ncbi_search_complete": (checkpoint or {}).get("search_complete"),
+        "ncbi_accessions_downloaded": len(supplemental),
         "ncbi_accessions_admitted": len(ncbi_accessions), "ncbi_unique_sequences_added": ncbi_added,
         "ncbi_mapping_statuses": dict(Counter(link["status"] for link in (checkpoint or {}).get("mappings", ()))),
+        "exclusion_counts": dict(Counter(item["reason"] for item in excluded)),
+        "collapsed_accession_records": len(by_id) - len(rows),
         "ncbi_sequence_archive_lookup": (checkpoint or {}).get("sequence_archive_lookup"),
         "ncbi_evidence_file": ncbi_path.name if checkpoint is not None else None,
     }
 
 
-def mine_with_seeds(rows, literature, seeds, threshold, structural_search=None, site_screen=None, prepare_sites=None):
+def mine_with_seeds(rows, literature, seeds, threshold, structural_search=None, site_screen=None, prepare_sites=None,
+                    audit=None):
     if not seeds:
         return [], 0, None
-    seed_ids = {seed["accession"].split(".")[0] for seed in seeds}
     seed_sequences = {seed["sequence"] for seed in seeds}
     seed_species = {" ".join(seed.get("organism", "").casefold().split()[:2]) for seed in seeds}
     pool = []
@@ -757,18 +775,22 @@ def mine_with_seeds(rows, literature, seeds, threshold, structural_search=None, 
     positions = {accession: site_positions(rules) for accession, rules in sites.items()}
     reference_by_id = {seed["accession"]: seed for seed in seeds}
     minimum_length_ratio = MIN_COVERAGE if structural_search and structural_search.engine else 0.75
+    excluded = []
     for row in [*literature, *rows]:
-        if row["accession"].split(".")[0] in seed_ids or row["sequence"] in seed_sequences:
+        if row["sequence"] in seed_sequences:
+            excluded.append({"accession": row["accession"], "reason": "same_sequence_as_seed"})
             continue
         if not row.get("literature_source") and not any(
             min(row["length"], len(seed["sequence"])) / max(row["length"], len(seed["sequence"])) >= minimum_length_ratio
             for seed in seeds
         ):
+            excluded.append({"accession": row["accession"], "reason": "below_seed_length_ratio"})
             continue
         alignment = align_to_seeds(row["sequence"], seeds, positions)
         row["seed_alignment"] = alignment
         organism = " ".join(row["organism"].casefold().split()[:2])
         if organism and organism in seed_species and row["seed_alignment"]["identity"] >= 0.98:
+            excluded.append({"accession": row["accession"], "reason": "same_species_high_identity"})
             continue
         reference = alignment["seed_accession"]
         if reference in sites:
@@ -805,6 +827,8 @@ def mine_with_seeds(rows, literature, seeds, threshold, structural_search=None, 
                 })
         if accepted_candidate:
             accepted.append(row)
+        else:
+            excluded.append({"accession": row["accession"], "reason": "below_seed_homology_or_structure_threshold"})
     if site_screen:
         site_screen["counts"] = dict(site_counts)
         site_screen["sequence_disagreements"] = disagreements
@@ -812,7 +836,11 @@ def mine_with_seeds(rows, literature, seeds, threshold, structural_search=None, 
     def order(row):
         return residue_gate_priority(row), structure_priority(row), residue_priority(row), base_order(row)
 
-    return distinct(accepted, threshold, order=order), len(accepted), structure
+    grouped = distinct(accepted, threshold, order=order)
+    if audit is not None:
+        audit.update(input_count=len(rows) + len(literature), aligned_count=len(pool), accepted_count=len(accepted),
+                     grouped_count=len(grouped), excluded=excluded)
+    return grouped, len(accepted), structure
 
 
 def compare_stage_conditions(row, step, stages):
@@ -967,6 +995,7 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
             seeds = literature_proteins(step) if step.get("experiments") else []
         mining = bool(seeds)
         hit_count = 0
+        mining_audit = {}
         reference_candidates = []
         site_references = set()
 
@@ -1000,6 +1029,7 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
                 rows, hit_count, structure = mine_with_seeds(
                     rows, alternatives, seeds, threshold, structural_search, step.get("literature_site_screen"),
                     prepare_sites=identify_sites if structure_literature else None,
+                    audit=mining_audit,
                 )
             else:
                 site_references = {
@@ -1055,6 +1085,7 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
             public_step["seed_mining"] = {
                 "seeds": [{k: row[k] for k in ("accession", "name")} for row in seeds],
                 "precluster_hits": hit_count, "identity_min": 0.35, "coverage_min": 0.75,
+                "retrieval_filter_audit": mining_audit,
                 "method": "全局序列比对（匹配 +2，错配 −1，空位 −2）",
             }
         if structure:

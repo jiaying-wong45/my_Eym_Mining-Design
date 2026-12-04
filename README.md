@@ -143,6 +143,12 @@ EzHit 运行器复用作者的五个通用模型检查点、原版推理脚本�
     python -m enzyme_miner.retrieval_validation --pool results/ismb2027_screening/ethyl_acetate_mixed_pool.json
     python -m unittest discover -s tests -p test_ncbi_candidates.py
 
+工程验收通过主智能体入口运行两个反应，使用真实数据库和现有性质模型。结构服务与在线文本摘要在验收中关闭。按 UniRef 完整成员接口分页，长查询分批下载并合并重合编号。NCBI 记录提交表达式和 Entrez 实际表达式。省略的条件需单独查询证实为零命中。纤维二糖的纯 Rhea 入口和历史 Rhea＋EC 通道单独报告。[工程验收记录](results/ismb2027_screening/retrieval_engineering_acceptance.json)
+
+    python -m enzyme_miner.retrieval_acceptance run-agent --refresh
+    python -m enzyme_miner.retrieval_acceptance run-cellobiose
+    python -m enzyme_miner.retrieval_acceptance audit
+
 `rank` 使用已冻结的纤维二糖来源菌株候选池，以三项性质固定分权排序。导出文件同时记录候选来源、预测分数和与历史名单的重合，未测候选保持未标记。
 
 固定性质排序的精确 Top-K 支持按剩余贡献上界省略无法改变前 K 名的模型调用。在同一批反应、同一表达宿主下，可复用每条序列的 Tm 和可溶性预测。kcat 仍按反应、底物和条件计算。实验输出逐反应核验前 K 名及报告分数，与重复全池评分对照。

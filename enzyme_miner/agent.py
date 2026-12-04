@@ -25,10 +25,10 @@ from .review import METRICS, prepare_ranking
 from .seeds import (
     NCBI_ID, NUCLEOTIDE_ID, UNIPROT_ID, accession_job, annotated_proteins, examples, normalize_ebi_protein,
     normalize_seed_identifier, nucleotide_feature_job, protein_crossref_job, protein_prefix_job, sequence_checksum_job,
-    submitted_sequence, uniref_seed_job,
+    submitted_sequence, uniref_members, uniref_seed_job,
 )
 from .sources import (
-    CASES, RAW, digest, fetch, literature_sequence_jobs, queries, report_download, rhea_search_job,
+    CASES, RAW, candidate_catalogue_job, digest, fetch, literature_sequence_jobs, queries, report_download, rhea_search_job,
     rhea_table_job, uniprot_search,
 )
 from .structures import StructureSearch
@@ -251,7 +251,11 @@ def seed_database_records(job, sync, record, tool):
         report_download(receipt)
         record(tool, "error" if "errors" in receipt else "ok", file=path.name,
                cache_hit=receipt.get("cache_hit", False), errors=receipt.get("errors", []))
-    return (verified_snapshot(path) or {}).get("results", ())
+    snapshot = verified_snapshot(path)
+    if snapshot is None and not sync and path.name.endswith("_catalogue.json"):
+        legacy = path.with_name(path.name.removesuffix("_catalogue.json") + ".json")
+        snapshot = verified_snapshot(legacy)
+    return (snapshot or {}).get("results", ())
 
 
 class SeedRecordUnavailable(ValueError):
@@ -338,11 +342,16 @@ def complete_protein_prefix(lookup, identifier, sync, record):
         record("lookup_protein_prefix", "error" if "errors" in receipt else "ok", prefix=prefix,
                source=provider, file=path.name, errors=receipt.get("errors", []))
     data = verified_snapshot(path)
+    if data is None and provider == "uniprot" and not sync:
+        legacy = path.with_name(path.name.removesuffix("_catalogue.json") + ".json")
+        if (data := verified_snapshot(legacy)) is not None:
+            path = legacy
     if not isinstance(data, dict):
         detail = "数据库请求暂未返回补全结果。" if sync else "请开启联网查询，或填写完整编号。"
         raise ValueError(f"暂无法核验示例酶「{identifier}」的补全结果。{detail}")
     if provider == "uniprot":
-        total = read_json(path.with_name(path.name + ".meta.json"), {}).get("total_hits")
+        metadata = read_json(path.with_name(path.name + ".meta.json"), {})
+        total = metadata.get("total_hits") if metadata.get("complete", True) else None
         accessions = [row.get("primaryAccession", "") for row in data.get("results", ())]
         options = sorted({accession for accession in accessions if accession.startswith(prefix)
                           and len(accession) == len(prefix) + 1 and UNIPROT_ID.fullmatch(accession)})
@@ -401,14 +410,16 @@ def seed_family_lookup(seeds, sync, record):
         if not is_uniprot:
             continue
         clusters = seed_database_records(uniref_seed_job(accession), sync, record, "fetch_seed_uniref")
-        if len(clusters) != 1:
-            continue
-        cluster = clusters[0]
-        representative = cluster.get("representativeMember", {}).get("accessions", [])
-        members = [*representative, *cluster.get("members", [])]
-        homologs = (item for item in members if isinstance(item, str) and UNIPROT_ID.fullmatch(item) and item != accession)
-        accessions.update(list(dict.fromkeys(homologs))[:40])
-    return sorted(names), sorted(accessions)[:80]
+        for cluster in clusters:
+            result = uniref_members(cluster, online=sync)
+            member_ids = {value.partition(".")[0] for member in result["records"]
+                          for value in member.get("accessions", ()) if UNIPROT_ID.fullmatch(value.partition(".")[0])}
+            accessions.update(member_ids - {accession})
+            if record:
+                record("fetch_seed_uniref_members", "ok" if result["complete"] else "incomplete",
+                       cluster=cluster["id"], expected_members=cluster["memberCount"], downloaded=len(result["records"]),
+                       uniprot_accessions=len(member_ids), error=result["error"])
+    return sorted(names), sorted(accessions)
 
 
 def resolve_example_sequence(sequence, entry, known, sync, record):
@@ -432,17 +443,17 @@ def resolve_example_sequence(sequence, entry, known, sync, record):
     entries = seed_database_records(sequence_checksum_job(sequence), sync, record, "lookup_sequence_checksum")
     identifiers = {accession for row in entries if row.get("sequence", {}).get("value") == sequence
                    for accession in row.get("uniProtKBAccessions", ())}
-    accessions = sorted({item for item in identifiers if UNIPROT_ID.fullmatch(item)}
-                        or {item.split(".")[0] for item in identifiers if UNIPROT_ID.fullmatch(item.split(".")[0])})
+    accessions = sorted({item.partition(".")[0] for item in identifiers if UNIPROT_ID.fullmatch(item.partition(".")[0])})
     for start in range(0, len(accessions), 30):
         batch = accessions[start:start + 30]
         fingerprint = hashlib.sha256(",".join(batch).encode()).hexdigest()[:20]
-        name = f"seed_sequence_annotations_{fingerprint}.json"
-        job = RAW / name, (name, [uniprot_search(" OR ".join(f"accession:{value}" for value in batch), len(batch))],
+        name = f"seed_sequence_annotations_{fingerprint}_catalogue.json"
+        job = RAW / name, (name, [uniprot_search(" OR ".join(f"accession:{value}" for value in batch), 500)],
                            "UniProt CC BY 4.0")
         records = seed_database_records(job, sync, record, "lookup_sequence_annotations")
         for row in records:
-            if row.get("primaryAccession") in batch and row.get("sequence", {}).get("value") == sequence:
+            ids = {row["primaryAccession"], *row.get("secondaryAccessions", ())}
+            if ids.intersection(batch) and row.get("sequence", {}).get("value") == sequence:
                 if protein := read_candidate(row, {"rhea": []}, {}, name):
                     matches[protein["accession"]] = protein
         if not records:
@@ -546,15 +557,17 @@ def attach_seeds(key, steps, references, sync, record):
             if step.get("reaction_ambiguous"):
                 continue
             evidence = [(seed_reaction_evidence(step, protein, directions), protein) for protein in proteins]
-            (strength, basis), protein = max(evidence, key=lambda item: (item[0][0], bool(item[1].get("reviewed"))))
-            if not strength:
-                continue
-            seeds = step.setdefault("seed_records", [])
-            if protein["accession"] not in {seed["accession"] for seed in seeds}:
-                seeds.append(protein)
-            matched = True
-            record("match_seed_reaction", "ok", submitted=submitted, step=step["id"], label=step["label"],
-                   accession=protein["accession"], basis=basis)
+            for (strength, basis), protein in sorted(
+                evidence, key=lambda item: (item[0][0], bool(item[1].get("reviewed"))), reverse=True
+            ):
+                if not strength:
+                    continue
+                seeds = step.setdefault("seed_records", [])
+                if protein["accession"] not in {seed["accession"] for seed in seeds}:
+                    seeds.append(protein)
+                matched = True
+                record("match_seed_reaction", "ok", submitted=submitted, step=step["id"], label=step["label"],
+                       accession=protein["accession"], basis=basis)
         if not matched:
             record("match_seed_reaction", "unmatched", submitted=submitted,
                    message="没有足够证据将该示例酶分配到某一步，相关步骤将自动查找参考酶。")
@@ -835,13 +848,8 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                 source_key, source_step = step_source(key, step)
                 cache_key = snapshot_key(source_key, species)
                 sources[(cache_key, source_step["id"])] = (source_key, source_step)
-        jobs = [
-            (f"{cache_key}_{step['id']}_{label}.json", [url], "UniProt CC BY 4.0")
-            for (cache_key, _), (source_key, step) in sources.items()
-            for label, url in queries(
-                step, 500, species.casefold() if cache_key != source_key else "",
-            )
-        ]
+        jobs = [job for (cache_key, _), (source_key, step) in sources.items()
+                if (job := candidate_catalogue_job(cache_key, step, species=species if cache_key != source_key else ""))]
         with ThreadPoolExecutor(max_workers=3) as pool:
             for row in pool.map(lambda job: fetch(*job), jobs):
                 report_download(row)
