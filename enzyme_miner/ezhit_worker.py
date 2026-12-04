@@ -1,5 +1,6 @@
 """Run the verified upstream EzHit entry point with a selected encoder dtype."""
 
+import json
 import os
 import runpy
 import sys
@@ -50,6 +51,7 @@ def window_forward(model, torch, output_type, *, width, overlap):
     from enzyme_miner.long_sequence import reconstruct_residues
 
     forward = model.forward
+    trace = os.environ.get("ENZYME_MINER_EZHIT_INPUT_TRACE") == "1"
 
     def run(*args, **kwargs):
         if args or kwargs.keys() != {"input_ids", "attention_mask"}:
@@ -64,9 +66,11 @@ def window_forward(model, torch, output_type, *, width, overlap):
             if not bool(mask[index, :length].all()) or int(tokens[-1]) != model.config.eos_token_id:
                 raise ValueError("Expected right-padded ProtT5 input ending in EOS")
             eos = None
+            spans = []
 
             def encode(chunk):
                 nonlocal eos
+                spans.append([chunk.start, chunk.stop])
                 inputs = torch.cat((tokens[list(chunk)], tokens[-1:])).unsqueeze(0)
                 hidden = forward(input_ids=inputs, attention_mask=torch.ones_like(inputs)).last_hidden_state[0]
                 eos = hidden[-1].float()
@@ -74,6 +78,16 @@ def window_forward(model, torch, output_type, *, width, overlap):
 
             # The terminal window supplies EOS, which the author includes in masked mean pooling.
             rebuilt = reconstruct_residues(range(length - 1), encode, width=width, overlap=overlap)
+            if trace:
+                counts = [0] * (length - 1)
+                for start, stop in spans:
+                    for position in range(start, stop):
+                        counts[position] += 1
+                print("EZHIT_INPUT " + json.dumps({"type": "reconstruction", "residues": length - 1,
+                      "spans_zero_based_half_open": spans, "covered": sum(value > 0 for value in counts),
+                      "overlap_positions": sum(value > 1 for value in counts),
+                      "merge": "mean_by_residue", "shape": list(rebuilt.shape),
+                      "finite": bool(torch.from_numpy(rebuilt).isfinite().all()), "terminal_eos": True}), flush=True)
             padded[index, :length - 1] = torch.from_numpy(rebuilt)
             padded[index, length - 1] = eos
         return output_type(last_hidden_state=padded)
@@ -95,10 +109,13 @@ def main():
     offload = os.environ.get("ENZYME_MINER_EZHIT_OFFLOAD")
     overlap = os.environ.get("ENZYME_MINER_EZHIT_WINDOW_OVERLAP")
 
-    def batch_done(_module, _inputs, _output):
+    def batch_done(_module, _inputs, kwargs, _output):
         nonlocal completed
         completed += 1
         print(f"[ProtT5] encoded batch {completed}", flush=True)
+        if os.environ.get("ENZYME_MINER_EZHIT_INPUT_TRACE") == "1":
+            lengths = [int(length) - 1 for length in kwargs["attention_mask"].sum(dim=1).tolist()]
+            print("EZHIT_INPUT " + json.dumps({"type": "encoder_batch", "residues": lengths}), flush=True)
 
     def load(*args, **kwargs):
         kwargs["dtype"] = getattr(torch, precision)
@@ -125,7 +142,7 @@ def main():
             model.forward = resumable_forward(model, Path(cache) / namespace, torch, BaseModelOutput)
         if overlap is not None:
             model.forward = window_forward(model, torch, BaseModelOutput, width=1022, overlap=int(overlap))
-        model.register_forward_hook(batch_done)
+        model.register_forward_hook(batch_done, with_kwargs=True)
         return model
 
     def cpu_linear(inputs, weight, bias=None):

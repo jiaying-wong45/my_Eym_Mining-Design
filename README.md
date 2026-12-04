@@ -156,7 +156,7 @@ EzHit 运行器复用作者的五个通用模型检查点、原版推理脚本�
 
 候选池保留完整的数据库序列、长度及片段证据。本地模型的逐候选预测状态和输入适用范围独立于检索结果；使用种子筛选时，`raw_candidate_pool` 额外保存种子筛选前的数据库候选。第二阶段报告包含冻结性质模型的分长度复跑、EzHit 长序列试验和 Pfam 结构域证据。[全长度候选与预测验收](results/ismb2027_screening/sequence_compatibility.md)
 
-    python -m enzyme_miner.sequence_validation
+    python -m enzyme_miner.sequence_validation --global-prediction
 
 `rank` 使用已冻结的纤维二糖来源菌株候选池，以三项性质固定分权排序。导出文件同时记录候选来源、预测分数和与历史名单的重合，未测候选保持未标记。
 

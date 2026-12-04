@@ -45,7 +45,7 @@
       "archived_predictions_sha256": "2ae7ddee88b7eab685dc35e808f5ff441f6533141748a6a0ec13c26882b94768",
       "max_absolute_delta_from_archived_prediction": 1.3322676295501878e-15,
       "full_sequence": {
-        "wall_seconds": 0.13766739999937272,
+        "wall_seconds": 0.10223779999978433,
         "peak_gpu_bytes": null,
         "bins": {
           "1–34": {
@@ -60,7 +60,7 @@
             "coverage": 1.0,
             "metrics": {
               "mae": 1.2549076575501146,
-              "rmse": 1.6331203296010859,
+              "rmse": 1.6331203296010857,
               "pearson": 0.4194354036620908,
               "spearman": 0.31997916490629114
             }
@@ -72,7 +72,7 @@
             "metrics": {
               "mae": 1.1902157991466495,
               "rmse": 1.4752928265070322,
-              "pearson": 0.23690876213361234,
+              "pearson": 0.23690876213361237,
               "spearman": 0.29178196855580785
             }
           },
@@ -81,7 +81,7 @@
             "scored": 2,
             "coverage": 1.0,
             "metrics": {
-              "mae": 0.18369317711438715,
+              "mae": 0.18369317711438737,
               "rmse": 0.2511056198718468,
               "pearson": 1.0,
               "spearman": 0.9999999999999999
@@ -113,7 +113,7 @@
         }
       },
       "prefix_1022_sensitivity": {
-        "wall_seconds": 0.09896599999956379,
+        "wall_seconds": 0.1074625000001106,
         "peak_gpu_bytes": null,
         "bins": {
           "1–34": {
@@ -128,8 +128,8 @@
             "coverage": 1.0,
             "metrics": {
               "mae": 1.2549076575501146,
-              "rmse": 1.6331203296010857,
-              "pearson": 0.41943540366209076,
+              "rmse": 1.6331203296010859,
+              "pearson": 0.4194354036620908,
               "spearman": 0.31997916490629114
             }
           },
@@ -138,9 +138,9 @@
             "scored": 36,
             "coverage": 1.0,
             "metrics": {
-              "mae": 1.1902157991466495,
+              "mae": 1.1902157991466493,
               "rmse": 1.4752928265070322,
-              "pearson": 0.2369087621336124,
+              "pearson": 0.23690876213361237,
               "spearman": 0.29178196855580785
             }
           },
@@ -149,8 +149,8 @@
             "scored": 2,
             "coverage": 1.0,
             "metrics": {
-              "mae": 0.36284447574466405,
-              "rmse": 0.5048545715854242,
+              "mae": 0.3628444757446645,
+              "rmse": 0.5048545715854246,
               "pearson": -1.0,
               "spearman": -0.9999999999999999
             }
@@ -180,6 +180,60 @@
           }
         }
       },
+      "training_length_range": {
+        "kind": "kcat",
+        "n_train": 18968,
+        "min_length": 36,
+        "max_length": 2515,
+        "split_sha256": "92852703879603f3cb67cdcd27e120a777be707b38817eee1b76ea573ab30946"
+      },
+      "held_outside_training_length": {
+        "labels": 0,
+        "bins": {
+          "1–34": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "35–500": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "501–1022": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "1023–1500": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "1501–3000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "3001–5000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "≥5001": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          }
+        }
+      },
       "failed_test_records": []
     },
     "tm": {
@@ -192,7 +246,7 @@
       "archived_predictions_sha256": "e70f2b030af17288ea60647113c2fed29d268fa23644c5fedce70ff0c19fa4e0",
       "max_absolute_delta_from_archived_prediction": 2.842170943040401e-14,
       "full_sequence": {
-        "wall_seconds": 3.3607833000005485,
+        "wall_seconds": 2.579305100000056,
         "peak_gpu_bytes": null,
         "bins": {
           "1–34": {
@@ -208,7 +262,7 @@
             "metrics": {
               "mae": 5.5795340364080666,
               "rmse": 7.440550217654807,
-              "pearson": 0.737103376263376,
+              "pearson": 0.7371033762633759,
               "spearman": 0.4470429396380504
             }
           },
@@ -230,7 +284,7 @@
             "metrics": {
               "mae": 3.805393937337729,
               "rmse": 5.0881711127103495,
-              "pearson": 0.5428761586251746,
+              "pearson": 0.5428761586251745,
               "spearman": 0.3574446892306943
             }
           },
@@ -241,7 +295,7 @@
             "metrics": {
               "mae": 4.138916688119726,
               "rmse": 5.756002469262881,
-              "pearson": 0.6445856311969327,
+              "pearson": 0.6445856311969328,
               "spearman": 0.3444566651013802
             }
           },
@@ -260,7 +314,7 @@
         }
       },
       "prefix_1022_sensitivity": {
-        "wall_seconds": 3.299832400000014,
+        "wall_seconds": 2.088991200000237,
         "peak_gpu_bytes": null,
         "bins": {
           "1–34": {
@@ -276,7 +330,7 @@
             "metrics": {
               "mae": 5.5795340364080666,
               "rmse": 7.440550217654807,
-              "pearson": 0.737103376263376,
+              "pearson": 0.7371033762633757,
               "spearman": 0.4470429396380504
             }
           },
@@ -286,8 +340,8 @@
             "coverage": 1.0,
             "metrics": {
               "mae": 4.3301774875716,
-              "rmse": 5.707671281745491,
-              "pearson": 0.7289274514292927,
+              "rmse": 5.707671281745492,
+              "pearson": 0.7289274514292926,
               "spearman": 0.41118256977259077
             }
           },
@@ -298,7 +352,7 @@
             "metrics": {
               "mae": 3.7983647869556108,
               "rmse": 5.133193121297474,
-              "pearson": 0.5308899193186468,
+              "pearson": 0.5308899193186465,
               "spearman": 0.35389155344558715
             }
           },
@@ -309,9 +363,63 @@
             "metrics": {
               "mae": 4.1770516014240515,
               "rmse": 5.754326709985578,
-              "pearson": 0.6036281185133626,
-              "spearman": 0.2739185464196088
+              "pearson": 0.6036281185133627,
+              "spearman": 0.27392746553881914
             }
+          },
+          "3001–5000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "≥5001": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          }
+        }
+      },
+      "training_length_range": {
+        "kind": "tm",
+        "n_train": 27527,
+        "min_length": 35,
+        "max_length": 2000,
+        "split_sha256": "e1380217d95c550413e0f56530cbe165593b00f8af6524b0cdaccdc7dfe9974f"
+      },
+      "held_outside_training_length": {
+        "labels": 0,
+        "bins": {
+          "1–34": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "35–500": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "501–1022": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "1023–1500": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "1501–3000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
           },
           "3001–5000": {
             "labels": 0,
@@ -337,9 +445,9 @@
       },
       "model_sha256": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3",
       "archived_predictions_sha256": "ec3c9fe79b6e38bdb268990942415fda1367070d78adc4c67ee23bde3ba7f937",
-      "max_absolute_delta_from_archived_prediction": 4.440892098500626e-16,
+      "max_absolute_delta_from_archived_prediction": 2.220446049250313e-16,
       "full_sequence": {
-        "wall_seconds": 0.39459549999992305,
+        "wall_seconds": 0.24670709999918472,
         "peak_gpu_bytes": null,
         "bins": {
           "1–34": {
@@ -353,8 +461,8 @@
             "scored": 1301,
             "coverage": 1.0,
             "metrics": {
-              "auroc": 0.6640795661895094,
-              "auprc": 0.7757933827587524,
+              "auroc": 0.6640782812058287,
+              "auprc": 0.7758314980507406,
               "brier": 0.21250852611890098
             }
           },
@@ -395,7 +503,7 @@
         }
       },
       "prefix_1022_sensitivity": {
-        "wall_seconds": 0.3867175000004863,
+        "wall_seconds": 0.24386410000079195,
         "peak_gpu_bytes": null,
         "bins": {
           "1–34": {
@@ -409,8 +517,8 @@
             "scored": 1301,
             "coverage": 1.0,
             "metrics": {
-              "auroc": 0.6640937010099973,
-              "auprc": 0.7758075882165385,
+              "auroc": 0.6640821361568707,
+              "auprc": 0.775787897571902,
               "brier": 0.21250852611890098
             }
           },
@@ -423,6 +531,60 @@
               "auprc": 0.8010204081632653,
               "brier": 0.28829774700126265
             }
+          },
+          "1023–1500": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "1501–3000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "3001–5000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "≥5001": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          }
+        }
+      },
+      "training_length_range": {
+        "kind": "solubility",
+        "n_train": 8188,
+        "min_length": 49,
+        "max_length": 810,
+        "split_sha256": "bd25795ed2ffe7bc787904a429222a4eda062280a3857c2de4c7b6a13e604008"
+      },
+      "held_outside_training_length": {
+        "labels": 0,
+        "bins": {
+          "1–34": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "35–500": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "501–1022": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
           },
           "1023–1500": {
             "labels": 0,
@@ -481,7 +643,7 @@
                 "ExpectedActives@1": 1.0,
                 "Precision@1": 1.0
               },
-              "wall_seconds": 0.028571600000759645
+              "wall_seconds": 0.028338000000076136
             },
             "501–1022": {
               "eligible_labeled_pairs": 4,
@@ -500,7 +662,7 @@
                 "ExpectedActives@4": 1.0,
                 "Precision@4": 0.25
               },
-              "wall_seconds": 0.030988200000138022
+              "wall_seconds": 0.029373700001087855
             }
           }
         },
@@ -524,7 +686,7 @@
                 "ExpectedActives@1": 1.0,
                 "Precision@1": 1.0
               },
-              "wall_seconds": 0.030573399999411777
+              "wall_seconds": 0.02595629999996163
             },
             "501–1022": {
               "eligible_labeled_pairs": 4,
@@ -543,7 +705,7 @@
                 "ExpectedActives@4": 1.0,
                 "Precision@4": 0.25
               },
-              "wall_seconds": 0.030836800000543008
+              "wall_seconds": 0.029170100000555976
             }
           }
         },
@@ -567,7 +729,7 @@
                 "ExpectedActives@1": 1.0,
                 "Precision@1": 1.0
               },
-              "wall_seconds": 0.029745200000434124
+              "wall_seconds": 0.027219999999942956
             },
             "501–1022": {
               "eligible_labeled_pairs": 4,
@@ -586,7 +748,7 @@
                 "ExpectedActives@4": 1.0,
                 "Precision@4": 0.25
               },
-              "wall_seconds": 0.030529200000273704
+              "wall_seconds": 0.029015000000072177
             }
           }
         },
@@ -605,7 +767,7 @@
                 "AUPRC_AP": null,
                 "kcat_ndcg": null
               },
-              "wall_seconds": 0.02918020000015531
+              "wall_seconds": 0.026581500000247615
             },
             "501–1022": {
               "eligible_labeled_pairs": 4,
@@ -624,7 +786,7 @@
                 "ExpectedActives@4": 1.0,
                 "Precision@4": 0.25
               },
-              "wall_seconds": 0.03223089999937656
+              "wall_seconds": 0.02710759999899892
             }
           }
         },
@@ -648,7 +810,7 @@
                 "ExpectedActives@1": 1.0,
                 "Precision@1": 1.0
               },
-              "wall_seconds": 0.029266399999869463
+              "wall_seconds": 0.027755799999795272
             },
             "501–1022": {
               "eligible_labeled_pairs": 4,
@@ -667,7 +829,7 @@
                 "ExpectedActives@4": 3.0,
                 "Precision@4": 0.75
               },
-              "wall_seconds": 0.031213799999932235
+              "wall_seconds": 0.030716500001290115
             }
           }
         }
@@ -702,7 +864,7 @@
                 "assay_readout_ndcg": 0.0,
                 "top_k_mean_assay_readout": 0.0
               },
-              "wall_seconds": 0.07138639999993757
+              "wall_seconds": 0.04580530000021099
             },
             "501–1022": {
               "eligible_labeled_pairs": 8,
@@ -717,7 +879,7 @@
                 "kcat_ndcg": null,
                 "top_k_mean_assay_readout": 0.0
               },
-              "wall_seconds": 0.033317800000077114
+              "wall_seconds": 0.03124260000004142
             }
           }
         },
@@ -743,7 +905,7 @@
                 "assay_readout_ndcg": 0.0,
                 "top_k_mean_assay_readout": 0.0
               },
-              "wall_seconds": 0.07516070000019681
+              "wall_seconds": 0.05867209999996703
             },
             "501–1022": {
               "eligible_labeled_pairs": 8,
@@ -764,7 +926,7 @@
                 "assay_readout_ndcg": 0.5,
                 "top_k_mean_assay_readout": 0.57046
               },
-              "wall_seconds": 0.04455390000020998
+              "wall_seconds": 0.030556899999282905
             }
           }
         },
@@ -790,7 +952,7 @@
                 "assay_readout_ndcg": 0.0,
                 "top_k_mean_assay_readout": 0.0
               },
-              "wall_seconds": 0.07363579999946523
+              "wall_seconds": 0.045516799998949864
             },
             "501–1022": {
               "eligible_labeled_pairs": 8,
@@ -805,7 +967,7 @@
                 "kcat_ndcg": null,
                 "top_k_mean_assay_readout": 0.0
               },
-              "wall_seconds": 0.04552510000030452
+              "wall_seconds": 0.028664199999184348
             }
           }
         },
@@ -831,7 +993,7 @@
                 "assay_readout_ndcg": 0.36733737013766715,
                 "top_k_mean_assay_readout": 2475.81976
               },
-              "wall_seconds": 0.07361630000013974
+              "wall_seconds": 0.04403240000101505
             },
             "501–1022": {
               "eligible_labeled_pairs": 8,
@@ -852,7 +1014,7 @@
                 "assay_readout_ndcg": 0.0,
                 "top_k_mean_assay_readout": 0.0
               },
-              "wall_seconds": 0.03503990000081103
+              "wall_seconds": 0.029277499999807333
             }
           }
         },
@@ -878,7 +1040,7 @@
                 "assay_readout_ndcg": 0.12380033346620416,
                 "top_k_mean_assay_readout": 1294.5471000000002
               },
-              "wall_seconds": 0.06217560000004596
+              "wall_seconds": 0.04449170000043523
             },
             "501–1022": {
               "eligible_labeled_pairs": 8,
@@ -899,7 +1061,7 @@
                 "assay_readout_ndcg": 0.3182376621691411,
                 "top_k_mean_assay_readout": 45.4945
               },
-              "wall_seconds": 0.03377120000004652
+              "wall_seconds": 0.029431099999783328
             }
           }
         }
@@ -934,7 +1096,7 @@
                 "assay_readout_ndcg": 0.39389481327483233,
                 "top_k_mean_assay_readout": 0.23329999999999992
               },
-              "wall_seconds": 0.10134770000058779
+              "wall_seconds": 0.06319540000004054
             },
             "501–1022": {
               "eligible_labeled_pairs": 2,
@@ -950,7 +1112,7 @@
                 "assay_readout_ndcg": 1.0,
                 "top_k_mean_assay_readout": 0.014250000000000013
               },
-              "wall_seconds": 0.02979570000024978
+              "wall_seconds": 0.02806360000067798
             }
           }
         },
@@ -976,7 +1138,7 @@
                 "assay_readout_ndcg": 0.35639581020751504,
                 "top_k_mean_assay_readout": 0.14510000000000003
               },
-              "wall_seconds": 0.10479369999939081
+              "wall_seconds": 0.07305929999893124
             },
             "501–1022": {
               "eligible_labeled_pairs": 2,
@@ -992,7 +1154,7 @@
                 "assay_readout_ndcg": 1.0,
                 "top_k_mean_assay_readout": 0.05950000000000001
               },
-              "wall_seconds": 0.02942339999935939
+              "wall_seconds": 0.028163899998617126
             }
           }
         },
@@ -1018,7 +1180,7 @@
                 "assay_readout_ndcg": 0.06375960555067668,
                 "top_k_mean_assay_readout": 0.035800000000000005
               },
-              "wall_seconds": 0.10266750000027969
+              "wall_seconds": 0.06355439999970258
             },
             "501–1022": {
               "eligible_labeled_pairs": 2,
@@ -1034,7 +1196,7 @@
                 "assay_readout_ndcg": 0.668675928034068,
                 "top_k_mean_assay_readout": 0.0775
               },
-              "wall_seconds": 0.03076839999994263
+              "wall_seconds": 0.026411799999550567
             }
           }
         },
@@ -1060,7 +1222,7 @@
                 "assay_readout_ndcg": 0.23517729810979082,
                 "top_k_mean_assay_readout": 0.13739999999999997
               },
-              "wall_seconds": 0.0964390999997704
+              "wall_seconds": 0.0646932999989076
             },
             "501–1022": {
               "eligible_labeled_pairs": 2,
@@ -1076,7 +1238,7 @@
                 "assay_readout_ndcg": 0.6309297535714573,
                 "top_k_mean_assay_readout": 0.066
               },
-              "wall_seconds": 0.03100899999935791
+              "wall_seconds": 0.029240800000479794
             }
           }
         },
@@ -1102,7 +1264,7 @@
                 "assay_readout_ndcg": 0.16097469540396195,
                 "top_k_mean_assay_readout": 0.127
               },
-              "wall_seconds": 0.10191419999955542
+              "wall_seconds": 0.06961079999928188
             },
             "501–1022": {
               "eligible_labeled_pairs": 2,
@@ -1118,7 +1280,7 @@
                 "assay_readout_ndcg": 0.6842090196797764,
                 "top_k_mean_assay_readout": 0.07875000000000001
               },
-              "wall_seconds": 0.030342000000018743
+              "wall_seconds": 0.03017329999966023
             }
           }
         }
@@ -1127,6 +1289,7 @@
   },
   "ezhit_pilot": {
     "author": {
+      "status": "executed",
       "provenance": {
         "model": "EzHit general ensemble",
         "revisions": {
@@ -1157,15 +1320,31 @@
         "sequence_mode": "author",
         "encoder_input_limit": 1022,
         "author_truncated_accessions": [
-          "Q02401"
+          "O60346",
+          "Q02401",
+          "Q2M2H8"
         ],
         "window_overlap": null,
         "formal_author_baseline": true,
-        "wall_seconds": 122.40786579999985,
-        "candidate_pairs": 6,
+        "wall_seconds": 218.0271262999995,
+        "candidate_pairs": 50,
         "calibrated_on_panel": false,
         "training_overlap": "unverified"
       },
+      "gpu_peak_bytes": null,
+      "encoder_input_residue_lengths": [
+        484,
+        495,
+        753,
+        758,
+        760,
+        842,
+        1009,
+        1022,
+        1022,
+        1022
+      ],
+      "window_reconstruction": [],
       "measured_pairs": [
         {
           "query_id": "cellobiose_hydrolysis",
@@ -1174,7 +1353,10 @@
           "sequence_sha256": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
           "score": 0.00037556357,
           "ensemble_sd": 0.0003948582,
-          "experimental_observation": "detected"
+          "experimental_observation": "detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
         },
         {
           "query_id": "cellobiose_hydrolysis",
@@ -1183,21 +1365,199 @@
           "sequence_sha256": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
           "score": 0.058809437,
           "ensemble_sd": 0.07271783,
-          "experimental_observation": "not_detected"
+          "experimental_observation": "not_detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
         },
         {
-          "query_id": "pyridoxine_glucoside_hydrolysis",
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H4T8",
+          "length": 758,
+          "sequence_sha256": "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+          "score": 0.025169324,
+          "ensemble_sd": 0.032908574,
+          "experimental_observation": "detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
+        },
+        {
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H851",
+          "length": 842,
+          "sequence_sha256": "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+          "score": 0.022738874,
+          "ensemble_sd": 0.03214397,
+          "experimental_observation": "not_detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
+        },
+        {
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H1R5",
+          "length": 753,
+          "sequence_sha256": "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+          "score": 0.015366656,
+          "ensemble_sd": 0.023507684,
+          "experimental_observation": "not_detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
+        },
+        {
+          "query_id": "ethyl_acetate_hydrolysis",
+          "accession": "EH20(37)",
+          "length": 495,
+          "sequence_sha256": "a1ab549d414cdc40fd643bdfd00919128b11ad1fc13592bb761621710b3658a3",
+          "score": 0.6192157,
+          "ensemble_sd": 0.097973496,
+          "experimental_observation": "detected",
+          "label_source": "esterase2018",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": true
+        },
+        {
+          "query_id": "ethyl_acetate_hydrolysis",
+          "accession": "EH75(16)",
+          "length": 1009,
+          "sequence_sha256": "adb3dbc5949c07cd236936cbf22870f45c39c8af602606050eaaf3c8d21fcd3e",
+          "score": 0.20610699,
+          "ensemble_sd": 0.1514642,
+          "experimental_observation": "not_detected",
+          "label_source": "esterase2018",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": true
+        },
+        {
+          "query_id": "measured_hydrolysis_O60346",
+          "accession": "O60346",
+          "length": 1717,
+          "sequence_sha256": "ed1f267f196bfed7666686d4c371576bea506766c60232845f73b2c5e077e789",
+          "score": 0.2028676,
+          "ensemble_sd": 0.100685865,
+          "experimental_observation": "detected_kcat",
+          "label_source": "kcat_ood40.csv",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": true
+        },
+        {
+          "query_id": "measured_hydrolysis_Q02401",
           "accession": "Q02401",
           "length": 1928,
           "sequence_sha256": "dc1ec440bb25b16cee956c8243a6410ab6dcdb94403ece27f2d718e07ecce2f5",
-          "score": 0.13760555,
-          "ensemble_sd": 0.15857026,
-          "experimental_observation": "detected_kcat"
+          "score": 0.1376057,
+          "ensemble_sd": 0.15857054,
+          "experimental_observation": "detected_kcat",
+          "label_source": "kcat_ood40.csv",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
+        },
+        {
+          "query_id": "measured_hydrolysis_Q2M2H8",
+          "accession": "Q2M2H8",
+          "length": 2515,
+          "sequence_sha256": "c6e6378637cd53b09b214b686feffc324b8131b612ae8dcfafecb089091cb4f5",
+          "score": 0.07937284,
+          "ensemble_sd": 0.07762775,
+          "experimental_observation": "detected_kcat",
+          "label_source": "kcat.csv",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
         }
       ],
-      "gpu_peak_bytes": null
+      "assessment_by_reaction": {
+        "cellobiose_hydrolysis": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.33333333333333337,
+          "AUPRC_AP": 0.45,
+          "kcat_ndcg": null,
+          "MRR": 0.5,
+          "Hit@5": 1.0,
+          "Recall@5": 1.0,
+          "ExpectedActives@5": 2.0,
+          "Precision@5": 0.4
+        },
+        "ethyl_acetate_hydrolysis": {
+          "phenotyped": 2,
+          "detected": 1,
+          "assay_non_detections": 1,
+          "AUROC": 1.0,
+          "AUPRC_AP": 1.0,
+          "kcat_ndcg": null,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 1.0,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "measured_hydrolysis_O60346": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        },
+        "measured_hydrolysis_Q02401": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        },
+        "measured_hydrolysis_Q2M2H8": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        }
+      },
+      "short_control_max_abs_difference_from_author": 0.0,
+      "log_file": "sequence_ezhit_author.log",
+      "log_sha256": "247854436f46d9f6b8400bda0f834549617968a853f6547ca7e55da4f83885f2",
+      "label_counts_by_length": {
+        "35–500": {
+          "detected": 2
+        },
+        "501–1022": {
+          "not_detected": 4,
+          "detected": 1
+        },
+        "1501–3000": {
+          "detected_kcat": 3
+        }
+      },
+      "assessment_after_exact_training_exclusions": {
+        "cellobiose_hydrolysis": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.33333333333333337,
+          "AUPRC_AP": 0.45,
+          "kcat_ndcg": null,
+          "MRR": 0.5,
+          "Hit@5": 1.0,
+          "Recall@5": 1.0,
+          "ExpectedActives@5": 2.0,
+          "Precision@5": 0.4
+        },
+        "measured_hydrolysis_Q02401": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        },
+        "measured_hydrolysis_Q2M2H8": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        }
+      }
     },
     "full_sequence": {
+      "status": "executed",
       "provenance": {
         "model": "EzHit general ensemble",
         "revisions": {
@@ -1226,15 +1586,29 @@
         "encoder_batch_checkpoints": false,
         "encoder_disk_offload": true,
         "sequence_mode": "full_sequence",
-        "encoder_input_limit": 1928,
+        "encoder_input_limit": 2515,
         "author_truncated_accessions": [],
         "window_overlap": null,
         "formal_author_baseline": false,
-        "wall_seconds": 118.05891199999951,
-        "candidate_pairs": 6,
+        "wall_seconds": 329.49126419999993,
+        "candidate_pairs": 50,
         "calibrated_on_panel": false,
         "training_overlap": "unverified"
       },
+      "gpu_peak_bytes": null,
+      "encoder_input_residue_lengths": [
+        484,
+        495,
+        753,
+        758,
+        760,
+        842,
+        1009,
+        1717,
+        1928,
+        2515
+      ],
+      "window_reconstruction": [],
       "measured_pairs": [
         {
           "query_id": "cellobiose_hydrolysis",
@@ -1243,7 +1617,10 @@
           "sequence_sha256": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
           "score": 0.00037556357,
           "ensemble_sd": 0.0003948582,
-          "experimental_observation": "detected"
+          "experimental_observation": "detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
         },
         {
           "query_id": "cellobiose_hydrolysis",
@@ -1252,21 +1629,199 @@
           "sequence_sha256": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
           "score": 0.058809437,
           "ensemble_sd": 0.07271783,
-          "experimental_observation": "not_detected"
+          "experimental_observation": "not_detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
         },
         {
-          "query_id": "pyridoxine_glucoside_hydrolysis",
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H4T8",
+          "length": 758,
+          "sequence_sha256": "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+          "score": 0.025169324,
+          "ensemble_sd": 0.032908574,
+          "experimental_observation": "detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
+        },
+        {
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H851",
+          "length": 842,
+          "sequence_sha256": "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+          "score": 0.022738874,
+          "ensemble_sd": 0.03214397,
+          "experimental_observation": "not_detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
+        },
+        {
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H1R5",
+          "length": 753,
+          "sequence_sha256": "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+          "score": 0.015366656,
+          "ensemble_sd": 0.023507684,
+          "experimental_observation": "not_detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
+        },
+        {
+          "query_id": "ethyl_acetate_hydrolysis",
+          "accession": "EH20(37)",
+          "length": 495,
+          "sequence_sha256": "a1ab549d414cdc40fd643bdfd00919128b11ad1fc13592bb761621710b3658a3",
+          "score": 0.6192157,
+          "ensemble_sd": 0.097973496,
+          "experimental_observation": "detected",
+          "label_source": "esterase2018",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": true
+        },
+        {
+          "query_id": "ethyl_acetate_hydrolysis",
+          "accession": "EH75(16)",
+          "length": 1009,
+          "sequence_sha256": "adb3dbc5949c07cd236936cbf22870f45c39c8af602606050eaaf3c8d21fcd3e",
+          "score": 0.20610699,
+          "ensemble_sd": 0.1514642,
+          "experimental_observation": "not_detected",
+          "label_source": "esterase2018",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": true
+        },
+        {
+          "query_id": "measured_hydrolysis_O60346",
+          "accession": "O60346",
+          "length": 1717,
+          "sequence_sha256": "ed1f267f196bfed7666686d4c371576bea506766c60232845f73b2c5e077e789",
+          "score": 0.2056057,
+          "ensemble_sd": 0.07005979,
+          "experimental_observation": "detected_kcat",
+          "label_source": "kcat_ood40.csv",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": true
+        },
+        {
+          "query_id": "measured_hydrolysis_Q02401",
           "accession": "Q02401",
           "length": 1928,
           "sequence_sha256": "dc1ec440bb25b16cee956c8243a6410ab6dcdb94403ece27f2d718e07ecce2f5",
-          "score": 0.24950096,
-          "ensemble_sd": 0.27050328,
-          "experimental_observation": "detected_kcat"
+          "score": 0.24950103,
+          "ensemble_sd": 0.27050346,
+          "experimental_observation": "detected_kcat",
+          "label_source": "kcat_ood40.csv",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
+        },
+        {
+          "query_id": "measured_hydrolysis_Q2M2H8",
+          "accession": "Q2M2H8",
+          "length": 2515,
+          "sequence_sha256": "c6e6378637cd53b09b214b686feffc324b8131b612ae8dcfafecb089091cb4f5",
+          "score": 0.059296507,
+          "ensemble_sd": 0.07263864,
+          "experimental_observation": "detected_kcat",
+          "label_source": "kcat.csv",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
         }
       ],
-      "gpu_peak_bytes": null
+      "assessment_by_reaction": {
+        "cellobiose_hydrolysis": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.33333333333333337,
+          "AUPRC_AP": 0.45,
+          "kcat_ndcg": null,
+          "MRR": 0.5,
+          "Hit@5": 1.0,
+          "Recall@5": 1.0,
+          "ExpectedActives@5": 2.0,
+          "Precision@5": 0.4
+        },
+        "ethyl_acetate_hydrolysis": {
+          "phenotyped": 2,
+          "detected": 1,
+          "assay_non_detections": 1,
+          "AUROC": 1.0,
+          "AUPRC_AP": 1.0,
+          "kcat_ndcg": null,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 1.0,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "measured_hydrolysis_O60346": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        },
+        "measured_hydrolysis_Q02401": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        },
+        "measured_hydrolysis_Q2M2H8": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        }
+      },
+      "short_control_max_abs_difference_from_author": 0.0,
+      "log_file": "sequence_ezhit_full_sequence.log",
+      "log_sha256": "84f0d0a4bcd034d4d83f82e7f29cbfc25162aef5c75cc13c2b20853064f05b7e",
+      "label_counts_by_length": {
+        "35–500": {
+          "detected": 2
+        },
+        "501–1022": {
+          "not_detected": 4,
+          "detected": 1
+        },
+        "1501–3000": {
+          "detected_kcat": 3
+        }
+      },
+      "assessment_after_exact_training_exclusions": {
+        "cellobiose_hydrolysis": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.33333333333333337,
+          "AUPRC_AP": 0.45,
+          "kcat_ndcg": null,
+          "MRR": 0.5,
+          "Hit@5": 1.0,
+          "Recall@5": 1.0,
+          "ExpectedActives@5": 2.0,
+          "Precision@5": 0.4
+        },
+        "measured_hydrolysis_Q02401": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        },
+        "measured_hydrolysis_Q2M2H8": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        }
+      }
     },
     "window_reconstruction": {
+      "status": "executed",
       "provenance": {
         "model": "EzHit general ensemble",
         "revisions": {
@@ -1295,15 +1850,107 @@
         "encoder_batch_checkpoints": false,
         "encoder_disk_offload": true,
         "sequence_mode": "window_reconstruction",
-        "encoder_input_limit": 1928,
+        "encoder_input_limit": 2515,
         "author_truncated_accessions": [],
         "window_overlap": 128,
         "formal_author_baseline": false,
-        "wall_seconds": 132.67530999999963,
-        "candidate_pairs": 6,
+        "wall_seconds": 321.9060143000006,
+        "candidate_pairs": 50,
         "calibrated_on_panel": false,
         "training_overlap": "unverified"
       },
+      "gpu_peak_bytes": null,
+      "encoder_input_residue_lengths": [
+        484,
+        495,
+        753,
+        758,
+        760,
+        842,
+        1009,
+        1717,
+        1928,
+        2515
+      ],
+      "window_reconstruction": [
+        {
+          "type": "reconstruction",
+          "residues": 2515,
+          "spans_zero_based_half_open": [
+            [
+              0,
+              1022
+            ],
+            [
+              894,
+              1916
+            ],
+            [
+              1788,
+              2515
+            ]
+          ],
+          "covered": 2515,
+          "overlap_positions": 256,
+          "merge": "mean_by_residue",
+          "shape": [
+            2515,
+            1024
+          ],
+          "finite": true,
+          "terminal_eos": true
+        },
+        {
+          "type": "reconstruction",
+          "residues": 1928,
+          "spans_zero_based_half_open": [
+            [
+              0,
+              1022
+            ],
+            [
+              894,
+              1916
+            ],
+            [
+              1788,
+              1928
+            ]
+          ],
+          "covered": 1928,
+          "overlap_positions": 256,
+          "merge": "mean_by_residue",
+          "shape": [
+            1928,
+            1024
+          ],
+          "finite": true,
+          "terminal_eos": true
+        },
+        {
+          "type": "reconstruction",
+          "residues": 1717,
+          "spans_zero_based_half_open": [
+            [
+              0,
+              1022
+            ],
+            [
+              894,
+              1717
+            ]
+          ],
+          "covered": 1717,
+          "overlap_positions": 128,
+          "merge": "mean_by_residue",
+          "shape": [
+            1717,
+            1024
+          ],
+          "finite": true,
+          "terminal_eos": true
+        }
+      ],
       "measured_pairs": [
         {
           "query_id": "cellobiose_hydrolysis",
@@ -1312,7 +1959,10 @@
           "sequence_sha256": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
           "score": 0.00037556357,
           "ensemble_sd": 0.0003948582,
-          "experimental_observation": "detected"
+          "experimental_observation": "detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
         },
         {
           "query_id": "cellobiose_hydrolysis",
@@ -1321,19 +1971,196 @@
           "sequence_sha256": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
           "score": 0.058809437,
           "ensemble_sd": 0.07271783,
-          "experimental_observation": "not_detected"
+          "experimental_observation": "not_detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
         },
         {
-          "query_id": "pyridoxine_glucoside_hydrolysis",
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H4T8",
+          "length": 758,
+          "sequence_sha256": "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+          "score": 0.025169324,
+          "ensemble_sd": 0.032908574,
+          "experimental_observation": "detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
+        },
+        {
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H851",
+          "length": 842,
+          "sequence_sha256": "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+          "score": 0.022738874,
+          "ensemble_sd": 0.03214397,
+          "experimental_observation": "not_detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
+        },
+        {
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H1R5",
+          "length": 753,
+          "sequence_sha256": "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+          "score": 0.015366656,
+          "ensemble_sd": 0.023507684,
+          "experimental_observation": "not_detected",
+          "label_source": "gao2014",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
+        },
+        {
+          "query_id": "ethyl_acetate_hydrolysis",
+          "accession": "EH20(37)",
+          "length": 495,
+          "sequence_sha256": "a1ab549d414cdc40fd643bdfd00919128b11ad1fc13592bb761621710b3658a3",
+          "score": 0.6192157,
+          "ensemble_sd": 0.097973496,
+          "experimental_observation": "detected",
+          "label_source": "esterase2018",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": true
+        },
+        {
+          "query_id": "ethyl_acetate_hydrolysis",
+          "accession": "EH75(16)",
+          "length": 1009,
+          "sequence_sha256": "adb3dbc5949c07cd236936cbf22870f45c39c8af602606050eaaf3c8d21fcd3e",
+          "score": 0.20610699,
+          "ensemble_sd": 0.1514642,
+          "experimental_observation": "not_detected",
+          "label_source": "esterase2018",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": true
+        },
+        {
+          "query_id": "measured_hydrolysis_O60346",
+          "accession": "O60346",
+          "length": 1717,
+          "sequence_sha256": "ed1f267f196bfed7666686d4c371576bea506766c60232845f73b2c5e077e789",
+          "score": 0.25390482,
+          "ensemble_sd": 0.10110703,
+          "experimental_observation": "detected_kcat",
+          "label_source": "kcat_ood40.csv",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": true
+        },
+        {
+          "query_id": "measured_hydrolysis_Q02401",
           "accession": "Q02401",
           "length": 1928,
           "sequence_sha256": "dc1ec440bb25b16cee956c8243a6410ab6dcdb94403ece27f2d718e07ecce2f5",
-          "score": 0.3100412,
-          "ensemble_sd": 0.2311147,
-          "experimental_observation": "detected_kcat"
+          "score": 0.31004113,
+          "ensemble_sd": 0.23111475,
+          "experimental_observation": "detected_kcat",
+          "label_source": "kcat_ood40.csv",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
+        },
+        {
+          "query_id": "measured_hydrolysis_Q2M2H8",
+          "accession": "Q2M2H8",
+          "length": 2515,
+          "sequence_sha256": "c6e6378637cd53b09b214b686feffc324b8131b612ae8dcfafecb089091cb4f5",
+          "score": 0.14342542,
+          "ensemble_sd": 0.1581466,
+          "experimental_observation": "detected_kcat",
+          "label_source": "kcat.csv",
+          "training_sequence_exact_match": false,
+          "training_reaction_exact_match": false
         }
       ],
-      "gpu_peak_bytes": null
+      "assessment_by_reaction": {
+        "cellobiose_hydrolysis": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.33333333333333337,
+          "AUPRC_AP": 0.45,
+          "kcat_ndcg": null,
+          "MRR": 0.5,
+          "Hit@5": 1.0,
+          "Recall@5": 1.0,
+          "ExpectedActives@5": 2.0,
+          "Precision@5": 0.4
+        },
+        "ethyl_acetate_hydrolysis": {
+          "phenotyped": 2,
+          "detected": 1,
+          "assay_non_detections": 1,
+          "AUROC": 1.0,
+          "AUPRC_AP": 1.0,
+          "kcat_ndcg": null,
+          "MRR": 1.0,
+          "Hit@2": 1.0,
+          "Recall@2": 1.0,
+          "ExpectedActives@2": 1.0,
+          "Precision@2": 0.5
+        },
+        "measured_hydrolysis_O60346": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        },
+        "measured_hydrolysis_Q02401": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        },
+        "measured_hydrolysis_Q2M2H8": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        }
+      },
+      "short_control_max_abs_difference_from_author": 0.0,
+      "log_file": "sequence_ezhit_window_reconstruction.log",
+      "log_sha256": "76dd32955872fcacf0204bc4c5e43623a7a29240cf72f00000a0cabbd88ec3c1",
+      "label_counts_by_length": {
+        "35–500": {
+          "detected": 2
+        },
+        "501–1022": {
+          "not_detected": 4,
+          "detected": 1
+        },
+        "1501–3000": {
+          "detected_kcat": 3
+        }
+      },
+      "assessment_after_exact_training_exclusions": {
+        "cellobiose_hydrolysis": {
+          "phenotyped": 5,
+          "detected": 2,
+          "assay_non_detections": 3,
+          "AUROC": 0.33333333333333337,
+          "AUPRC_AP": 0.45,
+          "kcat_ndcg": null,
+          "MRR": 0.5,
+          "Hit@5": 1.0,
+          "Recall@5": 1.0,
+          "ExpectedActives@5": 2.0,
+          "Precision@5": 0.4
+        },
+        "measured_hydrolysis_Q02401": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        },
+        "measured_hydrolysis_Q2M2H8": {
+          "positives": 1,
+          "experimentally_negative": 0,
+          "AUROC": null,
+          "AUPRC_AP": null
+        }
+      }
     }
   },
   "pfam_interpro_hmmer_pilot": {
@@ -1616,24 +2443,354 @@
       "unreported": 48017,
       "fragment": 1715
     },
-    "eligibility_counts": {
-      "supported_by_input_policy": 47993,
-      "annotated_fragment": 1715,
-      "outside_frozen_model_residue_policy": 6,
-      "outside_frozen_model_length_policy": 18
-    },
     "provider_coverage": {
-      "database_matches": 50338,
-      "downloaded": 50338,
-      "deduplicated_candidates": 49732,
       "retrieval_complete": true,
       "ncbi_search_complete": false,
-      "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.2.1.21+OR+rhea%3A30679%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500"
+      "database_matches": 50338,
+      "downloaded": 50338
     },
-    "prediction_executed": false,
-    "prediction": null,
-    "receipt_sha256": "59640c6256d71f77438c3954055cca70f15570fa9b32543e515c6158e1d9c4ca",
-    "audited_records": 1739
+    "reaction": "RHEA:30680",
+    "sequence_set_sha256": "ff87cd867914ae29c97790528f55006fdb620fa61f28cad25949f4c5de53d3db",
+    "uniprot_catalogue_sha256": "fa6ef5082249e13a2387a923b8eae7de790ea954e5e8f7ae87c721b62d384248",
+    "ncbi_checkpoint_sha256": "698aa9648925bc255e3a147c0ba600b7fabfb1853064e4e96ffb64ce0f68b6c8",
+    "activity_context": {
+      "reactants": [
+        {
+          "name": "cellobiose",
+          "chebi": "CHEBI:17057",
+          "smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O",
+          "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/17057/",
+          "variable_polymer": false,
+          "position": 0
+        },
+        {
+          "name": "water",
+          "chebi": "CHEBI:15377",
+          "smiles": "[H]O[H]",
+          "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/15377/",
+          "variable_polymer": false,
+          "position": 1
+        }
+      ],
+      "missing_reactants": [],
+      "reactant_issues": [],
+      "substrate": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O.[H]O[H]",
+      "conditions": [
+        null,
+        null
+      ]
+    },
+    "prediction_executed": true,
+    "prediction_cache": "disabled",
+    "feature_cache": "disabled",
+    "metrics": {
+      "kcat": {
+        "success": 49732,
+        "unavailable": 0,
+        "statuses": {
+          "predicted": 49732
+        },
+        "failure_reasons": {},
+        "risk_counts": {
+          "annotated_fragment": 1715,
+          "noncanonical_residues": 209,
+          "length_outside_training_range": 55
+        },
+        "wall_seconds": 24.023829699999624,
+        "batches": 261,
+        "estimator_cache_hits": 0,
+        "estimator_cache_misses": 1,
+        "prediction_cache_hits": 0,
+        "model": {
+          "endpoint": "log10(kcat / s⁻¹)",
+          "model_sha256": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+          "status": "exploratory",
+          "case_calibration": null,
+          "test_metrics": {
+            "mae": 1.2343414873314447,
+            "rmse": 1.5955216361244042,
+            "pearson": 0.3989040489767524,
+            "spearman": 0.34578933378637144,
+            "validation_interval_test_coverage": 0.85
+          },
+          "n_test": 160,
+          "training_length_range": {
+            "kind": "kcat",
+            "n_train": 18968,
+            "min_length": 36,
+            "max_length": 2515,
+            "split_sha256": "92852703879603f3cb67cdcd27e120a777be707b38817eee1b76ea573ab30946"
+          }
+        },
+        "model_missing_reason": null,
+        "by_length": {
+          "1–34": {
+            "total": 7,
+            "scored": 7,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 7
+            }
+          },
+          "35–500": {
+            "total": 17609,
+            "scored": 17609,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 17609
+            }
+          },
+          "501–1022": {
+            "total": 30467,
+            "scored": 30467,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 30467
+            }
+          },
+          "1023–1500": {
+            "total": 1079,
+            "scored": 1079,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 1079
+            }
+          },
+          "1501–3000": {
+            "total": 552,
+            "scored": 552,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 552
+            }
+          },
+          "3001–5000": {
+            "total": 18,
+            "scored": 18,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 18
+            }
+          },
+          "≥5001": {
+            "total": 0,
+            "scored": 0,
+            "coverage": null,
+            "statuses": {}
+          }
+        }
+      },
+      "tm": {
+        "success": 49732,
+        "unavailable": 0,
+        "statuses": {
+          "predicted": 49732
+        },
+        "failure_reasons": {},
+        "risk_counts": {
+          "annotated_fragment": 1715,
+          "noncanonical_residues": 209,
+          "length_outside_training_range": 129
+        },
+        "wall_seconds": 21.71041580000019,
+        "batches": 261,
+        "estimator_cache_hits": 0,
+        "estimator_cache_misses": 1,
+        "prediction_cache_hits": 0,
+        "model": {
+          "endpoint": "熔解温度 Tm（°C）",
+          "model_sha256": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+          "status": "exploratory",
+          "case_calibration": null,
+          "test_metrics": {
+            "mae": 5.081321389555842,
+            "rmse": 6.823129795101127,
+            "pearson": 0.734289087417175,
+            "spearman": 0.4349390200688746,
+            "validation_interval_test_coverage": 0.9137230384495155
+          },
+          "n_test": 6398,
+          "training_length_range": {
+            "kind": "tm",
+            "n_train": 27527,
+            "min_length": 35,
+            "max_length": 2000,
+            "split_sha256": "e1380217d95c550413e0f56530cbe165593b00f8af6524b0cdaccdc7dfe9974f"
+          }
+        },
+        "model_missing_reason": null,
+        "by_length": {
+          "1–34": {
+            "total": 7,
+            "scored": 7,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 7
+            }
+          },
+          "35–500": {
+            "total": 17609,
+            "scored": 17609,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 17609
+            }
+          },
+          "501–1022": {
+            "total": 30467,
+            "scored": 30467,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 30467
+            }
+          },
+          "1023–1500": {
+            "total": 1079,
+            "scored": 1079,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 1079
+            }
+          },
+          "1501–3000": {
+            "total": 552,
+            "scored": 552,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 552
+            }
+          },
+          "3001–5000": {
+            "total": 18,
+            "scored": 18,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 18
+            }
+          },
+          "≥5001": {
+            "total": 0,
+            "scored": 0,
+            "coverage": null,
+            "statuses": {}
+          }
+        }
+      },
+      "solubility": {
+        "success": 49732,
+        "unavailable": 0,
+        "statuses": {
+          "predicted": 49732
+        },
+        "failure_reasons": {},
+        "risk_counts": {
+          "length_outside_training_range": 12072,
+          "annotated_fragment": 1715,
+          "noncanonical_residues": 209
+        },
+        "wall_seconds": 27.764142599999104,
+        "batches": 261,
+        "estimator_cache_hits": 0,
+        "estimator_cache_misses": 1,
+        "prediction_cache_hits": 0,
+        "model": {
+          "endpoint": "E. coli 可溶表达",
+          "model_sha256": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3",
+          "status": "exploratory",
+          "case_calibration": null,
+          "test_metrics": {
+            "auroc": 0.6667460901427648,
+            "auprc": 0.7724861478232252,
+            "brier": 0.2137688155062116
+          },
+          "n_test": 1323,
+          "training_length_range": {
+            "kind": "solubility",
+            "n_train": 8188,
+            "min_length": 49,
+            "max_length": 810,
+            "split_sha256": "bd25795ed2ffe7bc787904a429222a4eda062280a3857c2de4c7b6a13e604008"
+          },
+          "expression_host": "Escherichia coli",
+          "requested_expression_host": "Escherichia coli",
+          "fallback": false,
+          "model_name": "ExtraTreesClassifier"
+        },
+        "model_missing_reason": null,
+        "by_length": {
+          "1–34": {
+            "total": 7,
+            "scored": 7,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 7
+            }
+          },
+          "35–500": {
+            "total": 17609,
+            "scored": 17609,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 17609
+            }
+          },
+          "501–1022": {
+            "total": 30467,
+            "scored": 30467,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 30467
+            }
+          },
+          "1023–1500": {
+            "total": 1079,
+            "scored": 1079,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 1079
+            }
+          },
+          "1501–3000": {
+            "total": 552,
+            "scored": 552,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 552
+            }
+          },
+          "3001–5000": {
+            "total": 18,
+            "scored": 18,
+            "coverage": 1.0,
+            "statuses": {
+              "predicted": 18
+            }
+          },
+          "≥5001": {
+            "total": 0,
+            "scored": 0,
+            "coverage": null,
+            "statuses": {}
+          }
+        }
+      }
+    },
+    "prediction_file": "sequence_global_predictions.csv.gz",
+    "prediction_sha256": "9017683b97b0ff6ebe3a6f517f53557ebae949cf41c0891336a6bcb4a4d01073",
+    "log_file": "sequence_global_prediction.log",
+    "log_sha256": "4e7626f268005b0b596baaa796e70936acabad337552a2154bd00c633fa780ea",
+    "prior_input_gate_audit": {
+      "eligibility_counts": {
+        "supported_by_input_policy": 47993,
+        "annotated_fragment": 1715,
+        "outside_frozen_model_residue_policy": 6,
+        "outside_frozen_model_length_policy": 18
+      },
+      "audited_records": 1739,
+      "prediction_executed": false,
+      "receipt_sha256": "59640c6256d71f77438c3954055cca70f15570fa9b32543e515c6158e1d9c4ca",
+      "prediction": null
+    }
   },
   "scoped_candidate_pool": {
     "scope": "Cellulomonas fimi",
@@ -1711,5 +2868,37 @@
     },
     "receipt_sha256": "85735369c7b268a90a03189e699d55710354e9f636b09e581719669c6d022266",
     "audited_records": 21
+  },
+  "ezhit_pilot_training_audit": {
+    "record": "https://zenodo.org/records/20278478",
+    "md5": "93c2bf36a8575c8a16deab793682f463",
+    "sha256": "d2f09f640b960ebdda965ef8f9aa6cba31dc0e5b43b709dfd0a0a643221e2726",
+    "files": [
+      {
+        "file": "internal-training-test-set/train.csv",
+        "rows": 1445915,
+        "unparseable_reactions": 428718,
+        "sequence_overlap": {},
+        "reaction_overlap": {
+          "ethyl_acetate_hydrolysis": 66
+        },
+        "pair_overlap": {},
+        "source_record": "https://zenodo.org/records/20278478",
+        "member_bytes": 2979245372
+      },
+      {
+        "file": "internal-training-test-set/valid.csv",
+        "rows": 67677,
+        "unparseable_reactions": 23100,
+        "sequence_overlap": {},
+        "reaction_overlap": {
+          "measured_hydrolysis_O60346": 52
+        },
+        "pair_overlap": {},
+        "source_record": "https://zenodo.org/records/20278478",
+        "member_bytes": 141148846
+      }
+    ],
+    "interpretation": "Exact published training/validation matches. No claim of complete low-similarity exclusion."
   }
 }

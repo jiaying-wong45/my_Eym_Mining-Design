@@ -1,0 +1,23 @@
+{
+  "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288": {
+    "kind": "kcat",
+    "n_train": 18968,
+    "min_length": 36,
+    "max_length": 2515,
+    "split_sha256": "92852703879603f3cb67cdcd27e120a777be707b38817eee1b76ea573ab30946"
+  },
+  "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0": {
+    "kind": "tm",
+    "n_train": 27527,
+    "min_length": 35,
+    "max_length": 2000,
+    "split_sha256": "e1380217d95c550413e0f56530cbe165593b00f8af6524b0cdaccdc7dfe9974f"
+  },
+  "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3": {
+    "kind": "solubility",
+    "n_train": 8188,
+    "min_length": 49,
+    "max_length": 810,
+    "split_sha256": "bd25795ed2ffe7bc787904a429222a4eda062280a3857c2de4c7b6a13e604008"
+  }
+}

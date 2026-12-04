@@ -101,7 +101,8 @@ def audit_property_overlap(proteins):
 
 
 def official_scores(panel, proteins, model_dir, python, device, encoder_dtype, max_tokens, cpu_fp32_linear,
-                    *, encoder_cache=None, offload_encoder=False, sequence_mode="author", window_overlap=128):
+                    *, encoder_cache=None, offload_encoder=False, sequence_mode="author", window_overlap=128,
+                    run_log=None):
     """Invoke the publisher's unmodified predictor on label-free input."""
     model_dir = model_dir.resolve()
     verify_assets(model_dir)
@@ -134,6 +135,7 @@ def official_scores(panel, proteins, model_dir, python, device, encoder_dtype, m
         environment.pop("ENZYME_MINER_EZHIT_NAMESPACE", None)
         environment.pop("ENZYME_MINER_EZHIT_OFFLOAD", None)
         environment.pop("ENZYME_MINER_EZHIT_WINDOW_OVERLAP", None)
+        environment.pop("ENZYME_MINER_EZHIT_INPUT_TRACE", None)
         if sequence_mode == "window_reconstruction":
             environment["ENZYME_MINER_EZHIT_WINDOW_OVERLAP"] = str(window_overlap)
             environment["PYTHONPATH"] = str(ROOT)
@@ -148,7 +150,14 @@ def official_scores(panel, proteins, model_dir, python, device, encoder_dtype, m
             environment["ENZYME_MINER_EZHIT_NAMESPACE"] = fingerprint(namespace)
         if (deps := model_dir / "deps").is_dir():
             environment["PYTHONPATH"] = os.pathsep.join((str(deps), str(ROOT)))
-        process = subprocess.run(command, cwd=model_dir, check=False, env=environment)
+        if run_log is None:
+            process = subprocess.run(command, cwd=model_dir, check=False, env=environment)
+        else:
+            environment["ENZYME_MINER_EZHIT_INPUT_TRACE"] = "1"
+            environment["PYTHONIOENCODING"] = "utf-8"
+            with run_log.open("wb") as log:
+                process = subprocess.run(command, cwd=model_dir, check=False, env=environment,
+                                         stdout=log, stderr=subprocess.STDOUT)
         elapsed = perf_counter() - started
         if process.returncode:
             raise ValueError(f"EzHit inference failed (exit code {process.returncode})")

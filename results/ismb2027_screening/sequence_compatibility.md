@@ -4,9 +4,23 @@
 
 纤维二糖无物种限制的主智能体复跑使用第一阶段完整的 UniProt 快照和当时的 NCBI 缓存。按精确序列去重后有 49,732 个候选，第一阶段同一快照为 48,016。新候选中有 1,716 条至少触及一项旧长度或片段规则。全池有 7 条短于 35 aa、1,715 条标注为片段，两项有重合。长度为 15–4,882 aa。此处的 NCBI EC 下载覆盖仍沿用第一阶段的未完成标记。
 
-独立真实 API 工程样例 Q8WZ42 的 34,350 aa 序列已完整入池，并标记超出本地预测长度范围。该样例用于检查长度边界，属于反应筛选面板之外的数据。纤维二糖限定 *Cellulomonas fimi* 的实际主智能体运行对 21/21 个候选生成了 kcat、Tm 和可溶性预测，候选最长 1,745 aa。
+此前的独立真实 API 工程样例 Q8WZ42 验证了 34,350 aa 序列可以完整入池。该样例属于反应筛选面板之外的数据。纤维二糖限定 *Cellulomonas fimi* 的主智能体运行对 21/21 个候选生成了 kcat、Tm 和可溶性预测，候选最长 1,745 aa。
 
-全池的 1,739 条不满足本地模型输入条件，分别为片段 1,715 条、超出冻结模型长度规则 18 条、超出冻结模型残基规则 6 条。清单为输入适用性检查；这一全池复跑未执行性质模型。模型只尝试其支持的候选，记录逐候选状态及原因。完整性缺少来源注释时标记 `unreported`。
+收尾版本删除了 ExtraTrees 推理的 35–3,000 aa 硬门槛、片段排除和非标准残基比例门槛。原版权重、训练数据、特征定义和计分算法保持原样。组成特征对 20 种标准氨基酸按输入全长归一化，二肽特征对原始相邻残基做哈希，单残基输入没有二肽。片段分数只描述提交的片段。序列长度越出实际训练区间、片段和非标准残基分别保存在逐模型风险字段中。
+
+## 全池实际运行
+
+在冻结候选池上实际运行了三个 CPU 模型，`prediction_executed=true`。每个模型有 261 个批次，权重缓存各缺失一次，特征与预测缓存均关闭。各长度组全部完成，全池共有 18 条大于 3,000 aa、7 条短于 35 aa、1,715 条标注片段的序列。209 条序列含至少一种非标准残基。
+
+| 模型 | 成功 | 不可用 | CPU 耗时 | 实际训练长度 | 越出训练长度 |
+|---|---:|---:|---:|---:|---:|
+| kcat | 49,732 | 0 | 24.02 秒 | 36–2,515 aa | 55 |
+| Tm | 49,732 | 0 | 21.71 秒 | 35–2,000 aa | 129 |
+| 可溶性 | 49,732 | 0 | 27.76 秒 | 49–810 aa | 12,072 |
+
+训练长度来自逐条核验的冻结训练划分。全池值为模型预测，区间外预测的误差尚无独立标签估计。纤维二糖 kcat 使用冻结的反应物输入，温度和 pH 按缺失编码。
+
+[全量预测 CSV.gz](sequence_global_predictions.csv.gz) · [逐模型运行收据](sequence_global_prediction.json) · [逐批运行日志](sequence_global_prediction.log) · [预测不可用清单](sequence_prediction_unavailable.json)
 
 ## 模型适用性清单
 
@@ -14,7 +28,7 @@
 
 | 模型 | 审计到的输入、预处理与特征 | 长序列与运行状态 | 原版依据 |
 |---|---|---|---|
-| 智能体本地 kcat、Tm、可溶性 | 全序列长度、组成和二肽哈希；kcat 增加底物和测定条件；ExtraTrees | 冻结输入规则 35–3,000 aa，保留原有残基规则。本地 CPU 分批执行；超范围或已知片段保留候选并给出缺失原因。全序列无截断 | 项目 `enzyme_miner/models.py` 和冻结权重记录 |
+| 智能体本地 kcat、Tm、可溶性 | 全序列长度、组成和二肽哈希，kcat 增加底物和测定条件 | 本地 CPU 全长分批。长度、片段和非标准残基按模型记录风险。非法序列不生成数值 | 项目 `enzyme_miner/models.py` 和冻结权重记录 |
 | 项目可选 ESM2 特征 | ESM2-t6-8M 或指定编码器，掩码平均池化 | 历史训练入口为 1,024 token（常规 1,022 残基），发生截断时发出日志；现有三个上线模型使用组成特征 | 项目 `enzyme_miner/models.py` |
 | EzHit | ProtT5 XL 编码器，歧义残基部分映射为 X；含 EOS 的掩码均值拼接 DRFP 和反应物 Morgan 指纹 | 原版默认前 1,022 aa，原脚本不逐候选提示。实际复用了原版权重和动态 token 批处理，以 FP32 CPU 和磁盘卸载跑通原版、全长及重叠窗口。窗口保留每个残基位置，对重叠处求均值，末窗提供 EOS；下游仍用原版分类头 | [EzHit 作者代码](https://github.com/ld139/EzHit/blob/fc8f7db48548d4b7ab2874e48db476020dc28516/predict.py) |
 | EnzymeCAGE | ESM-C 600M 全蛋白特征、口袋残基特征、GVP 结构图及反应特征 | 审计的推理配置读入预提取特征，未查到适用于所有特征路径的单一序列上限。窗口不能替代空间口袋或位点对齐；未上机 | [作者推理配置](https://github.com/GENTEL-lab/EnzymeCAGE/blob/84997aab938d1c93fee21501ddc5325b5a15402d/config/demo/infer.yaml) · [模型](https://github.com/GENTEL-lab/EnzymeCAGE/blob/84997aab938d1c93fee21501ddc5325b5a15402d/enzymecage/model.py) |
@@ -46,18 +60,26 @@
 
 kcat 误差单位为 log10(s⁻¹)。可溶性独立测试集的最长序列为 599 aa。Gao 2014、Esterase 2018、Huang 2015 长度均不超过 1,022 aa。结果 JSON 按反应、长度段报告仅 kcat 评分的覆盖率、AUROC、AUPRC 和 Top-K 指标；这些面板无从衡量长序列筛选精度。
 
-| EzHit 实际推理 | 1,928 aa 实验阳性样本的分数 | 运行时间（整批，含载入） | 结果定位 |
-|---|---:|---:|---|
-| 作者默认前缀 | 0.137606 | 122.4 秒 | 原版输入 |
-| 完整序列 | 0.249501 | 118.1 秒 | 原版权重、扩展输入的试验 |
-| 重叠窗口 | 0.310041 | 132.7 秒 | 重建特征的试验 |
+## EzHit 滑动窗口收尾验证
 
-三种 EzHit 模式对两个短序列对照给出相同分数。长序列只有一个明确实验阳性，训练暴露未核实，无法计算长序列判别指标。窗口参考 PEPE 的逐残基重建方案；重建后的上下文与一次性全序列编码并不等价。[PEPE 论文](https://doi.org/10.1093/bioinformatics/btag375) · [PEPE 代码](https://github.com/csi-greifflab/pepe-cli)
+三种模式实际执行了同一批 10 条序列和 50 个反应配对。指标仅使用有标签的匹配配对，保留作者权重和分类头。全长和窗口模式单独标记为试验。原版、全长和窗口三批的 CPU 耗时分别为 218.03、329.49 和 321.91 秒，均含权重载入。
+
+| 有活性测量的长序列 | 长度 | 原版前缀分数 | 全长分数 | 窗口分数 | 实际重建形状 | 窗口数／重叠残基数 |
+|---|---:|---:|---:|---:|---|---:|
+| O60346 | 1,717 | 0.202868 | 0.205606 | 0.253905 | 1,717 × 1,024 | 2／128 |
+| Q02401 | 1,928 | 0.137606 | 0.249501 | 0.310041 | 1,928 × 1,024 | 3／256 |
+| Q2M2H8 | 2,515 | 0.079373 | 0.059296 | 0.143425 | 2,515 × 1,024 | 3／256 |
+
+运行日志确认三个长样本均覆盖全部残基。窗口宽 1,022 aa，重叠 128 aa，按原残基位置对重叠特征取均值。末窗提供 EOS，作者的均值池化和分类头正常返回有限分数。单元测试额外验证了三窗重叠区域的数值合并。[PEPE 论文](https://doi.org/10.1093/bioinformatics/btag375) · [PEPE 代码](https://github.com/csi-greifflab/pepe-cli)
+
+三种模式在 7 个不超过 1,022 aa 的实测对照上分数一致。Gao 的纤维二糖对照有 2 个阳性、3 个未检出，三个模式的 AUROC 均为 0.333，AUPRC 均为 0.450。已发布训练与验证归档中，10 条样本均无精确序列重合。按可解析记录的精确反应审计，乙酸乙酯和 O60346 对应的反应有重合，从独立子集排除。审计未覆盖不可解析反应及序列同源关系。剩余两个长样本只有阳性测量，无法估计长序列的判别性能或判定窗口的准确性优势。
+
+[作者前缀完整日志](sequence_ezhit_author.log) · [全长完整日志](sequence_ezhit_full_sequence.log) · [窗口完整日志](sequence_ezhit_window_reconstruction.log) · [训练归档核对](sequence_ezhit_pilot_training_audit.json)
 
 本地 HMMER 使用 InterPro 提供的两套有版本 Pfam 模型及其 gathering 阈值，给 Gao 面板的两条阳性与三条未检出序列都找到家族结构域。另一个 1,745 aa 的未测候选在 847–1,180 位有 PF00933 命中。结构域证据用于功能审查。整蛋白性质分数来自整条候选序列的预测。
 
 ## 复跑
 
-使用工作区已有的冻结模型和测量文件运行 `python -m enzyme_miner.sequence_validation`。传入 `--ezhit-dir data/tools/ezhit --ezhit-python data/tools/compatibility_env/Scripts/python.exe` 可重新执行三种 EzHit 试验。准备有 SHA 记录的 Pfam 模型并让 Python 能导入 PyHMMER 后，可分别用 `--pfam-profile` 指定两个模型。传入 `--live-length-fixture` 会重复真实 UniProt 超长序列检查。
+使用工作区已有的冻结模型和测量文件运行 `python -m enzyme_miner.sequence_validation --global-prediction`，从冻结快照全量重算。传入 `--ezhit-dir data/tools/ezhit --ezhit-python data/tools/compatibility_env/Scripts/python.exe` 可重新执行三种 EzHit 试验。带 RDKit 的环境可用 `--ezhit-training-archive` 复核归档。最终测试共 138 项，135 项通过，3 项跳过。
 
-[完整分组结果和耗时](sequence_compatibility_validation.json) · [超出本地模型支持范围的逐候选记录](sequence_prediction_unavailable.json)
+[完整分组结果和耗时](sequence_compatibility_validation.json) · [单元测试完整日志](sequence_closure_unittest.log)

@@ -9,6 +9,7 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 from pickle import UnpicklingError
+from time import perf_counter
 
 import joblib
 import numpy as np
@@ -23,7 +24,7 @@ from sklearn.model_selection import GroupShuffleSplit
 
 from .activity import activity_missing_message
 from .benchmarks import BENCHMARKS, fingerprint
-from .long_sequence import residue_batches
+from .long_sequence import residue_batches, valid_protein_sequence
 from .pipeline import measurement_sequence_ok, read_json
 from .sources import RAW, ROOT, digest, write_json
 
@@ -33,6 +34,7 @@ DEFAULT_ESM = "facebook/esm2_t6_8M_UR50D"
 EXCLUDED_HT_ACCESSIONS = {"B6HVC6"}
 ECOLI_EXPRESSION_HOST = "Escherichia coli"
 AUTO_SOLUBILITY_MODEL = object()
+COMPOSITION_TRAINING_RANGES = read_json(Path(__file__).with_name("composition_training_ranges.json"), {})
 
 
 def numeric(value):
@@ -371,17 +373,28 @@ def solubility_prediction_model(expression_host):
 
 
 def composition_eligibility(row):
-    if row.get("fragment") is True:
-        return "annotated_fragment"
-    sequence = row["sequence"]
-    if not 35 <= len(sequence) <= 3000:
-        return "outside_frozen_model_length_policy"
-    if not measurement_sequence_ok(sequence, max_length=3000):
-        return "outside_frozen_model_residue_policy"
+    if not valid_protein_sequence(row.get("sequence")):
+        return "invalid_or_missing_protein_sequence"
     return None
 
 
-def predict_composition(estimator, inputs, kind):
+def composition_risks(row, training):
+    sequence = row["sequence"]
+    risks = []
+    if training is None:
+        risks.append("training_length_range_unknown")
+    elif not training["min_length"] <= len(sequence) <= training["max_length"]:
+        risks.append("length_outside_training_range")
+    if row.get("fragment") is True:
+        risks.append("annotated_fragment")
+    if not set(sequence) <= set(ALPHABET):
+        risks.append("noncanonical_residues")
+    if len(sequence) == 1:
+        risks.append("no_dipeptides")
+    return risks
+
+
+def predict_composition(estimator, inputs, kind, *, batch_report=None):
     """Run the original CPU estimator in bounded batches and retry smaller batches on memory failure."""
     def run(indexes):
         try:
@@ -405,12 +418,18 @@ def predict_composition(estimator, inputs, kind):
             yield from ((index, value, None) for index, value in zip(indexes, values, strict=True))
 
     sizes = [(index, len(row["sequence"])) for index, row in enumerate(inputs)]
-    for batch in residue_batches(sizes, max_tokens=128_000):
-        yield from run(batch)
+    for number, batch in enumerate(residue_batches(sizes, max_tokens=128_000), 1):
+        started = perf_counter()
+        result = list(run(batch))
+        if batch_report:
+            batch_report(kind=kind, batch=number, attempted=len(batch),
+                         inference_errors=sum(error is not None for _, _, error in result),
+                         wall_seconds=perf_counter() - started)
+        yield from result
 
 
 def predict_baselines(rows, weights, *, activity=None, expression_host=None, solubility_model=AUTO_SOLUBILITY_MODEL,
-                      missing_reasons=None):
+                      missing_reasons=None, batch_report=None):
     reasons = missing_reasons if missing_reasons is not None else {}
     metrics = [kind for kind in weights if kind in {"kcat", "tm", "solubility"}]
     if not rows:
@@ -456,6 +475,7 @@ def predict_baselines(rows, weights, *, activity=None, expression_host=None, sol
                 reasons[kind] = "该指标的本地模型无法加载或未通过校验"
             continue
         estimator, card = model
+        training = COMPOSITION_TRAINING_RANGES.get(card["artifact_sha256"])
         host_details = {}
         if kind == "solubility":
             actual_host = card["expression_host"]
@@ -469,8 +489,10 @@ def predict_baselines(rows, weights, *, activity=None, expression_host=None, sol
                   for row in eligible] if kind == "kcat" else eligible
         spread = card.get("validation_absolute_residual_p90")
         available = 0
-        for index, estimate, error in predict_composition(estimator, inputs, kind):
+        for index, estimate, error in predict_composition(estimator, inputs, kind, batch_report=batch_report):
             row = eligible[index]
+            risks = composition_risks(row, training)
+            row.setdefault("prediction_risks", {})[kind] = risks
             value = numeric(estimate)
             if kind == "kcat" and value is not None:
                 try:
@@ -489,6 +511,8 @@ def predict_baselines(rows, weights, *, activity=None, expression_host=None, sol
                 "model_sha256": card["artifact_sha256"], "case_calibration": None,
                 "external_validation_residual_p90": spread,
                 "sequence_input": "full_sequence",
+                "sequence_scope": "submitted_fragment" if row.get("fragment") is True else "submitted_sequence",
+                "input_risks": risks,
                 **host_details,
             }
             if kind == "kcat":
@@ -500,6 +524,7 @@ def predict_baselines(rows, weights, *, activity=None, expression_host=None, sol
             "endpoint": card["target"], "model_sha256": card["artifact_sha256"],
             "status": "exploratory", "case_calibration": None,
             "test_metrics": card.get("metrics", {}), "n_test": card.get("n_test"),
+            "training_length_range": training,
             **host_details,
         }
     for row in rows:

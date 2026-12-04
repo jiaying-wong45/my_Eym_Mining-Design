@@ -1,0 +1,32 @@
+{
+  "record": "https://zenodo.org/records/20278478",
+  "md5": "93c2bf36a8575c8a16deab793682f463",
+  "sha256": "d2f09f640b960ebdda965ef8f9aa6cba31dc0e5b43b709dfd0a0a643221e2726",
+  "files": [
+    {
+      "file": "internal-training-test-set/train.csv",
+      "rows": 1445915,
+      "unparseable_reactions": 428718,
+      "sequence_overlap": {},
+      "reaction_overlap": {
+        "ethyl_acetate_hydrolysis": 66
+      },
+      "pair_overlap": {},
+      "source_record": "https://zenodo.org/records/20278478",
+      "member_bytes": 2979245372
+    },
+    {
+      "file": "internal-training-test-set/valid.csv",
+      "rows": 67677,
+      "unparseable_reactions": 23100,
+      "sequence_overlap": {},
+      "reaction_overlap": {
+        "measured_hydrolysis_O60346": 52
+      },
+      "pair_overlap": {},
+      "source_record": "https://zenodo.org/records/20278478",
+      "member_bytes": 141148846
+    }
+  ],
+  "interpretation": "Exact published training/validation matches. No claim of complete low-similarity exclusion."
+}
