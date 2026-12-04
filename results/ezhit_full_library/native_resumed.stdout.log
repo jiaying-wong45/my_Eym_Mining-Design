@@ -1,0 +1,18 @@
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed40.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed41.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed42.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed43.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed44.pt | hidden=512
+[DRFP] rows=2 unique_rxn=2
+[Reactant FP] rows=2 unique_rxn=2
+Verified 187 legacy full-length scores against reloaded cache
+EzHit full-length coverage 209/3760; terminal failures 0
+Validated completed records: 209; corrupt records rescheduled: 0
+Native cpu FP32 encoder mapped {'sha256': 'd68d76968806eefc637e462a523abf6fde11c4261787e5e0006e316be3a9b2e5', 'bytes': 4833091584}
+Batch 10 scored aa-tokens=1364 at 24.87s peak RSS=5996.0 MiB
+Batch 11 scored aa-tokens=1020 at 18.25s peak RSS=5744.1 MiB
+Batch 12 scored aa-tokens=1020 at 14.85s peak RSS=5743.9 MiB
+Batch 13 scored aa-tokens=1014 at 15.42s peak RSS=5740.3 MiB
+Batch 14 scored aa-tokens=1013 at 15.31s peak RSS=5739.7 MiB
+Batch 15 scored aa-tokens=1013 at 15.09s peak RSS=5739.7 MiB
+EzHit full-length coverage 215/3760; terminal failures 0

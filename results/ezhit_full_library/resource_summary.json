@@ -1,0 +1,10 @@
+{
+  "snapshot_complete": false,
+  "successful_native_batches": 24,
+  "sampled_process_peak_rss_gib": 6.431465148925781,
+  "observed_padded_tokens_per_second": 54.22925433733432,
+  "pending_raw_sequence_tokens_with_eos": 1177522,
+  "cpu_hours_linear_projection": 6.031605052316911,
+  "gpu_tested": false,
+  "interrupted_batches": 1
+}

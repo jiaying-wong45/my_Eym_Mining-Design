@@ -1,0 +1,25 @@
+{
+  "pre_restart_rows_verified_unchanged": 195,
+  "initial_64_original_ensemble_pairs_verified_exact": 128,
+  "initial_64_recovered_without_encoding": 63,
+  "initial_64_previously_limited_proteins": [
+    {
+      "sequence_sha256": "019de166c37b59a77b212acd4fa7fcb6dc615f4d4b7db47e8741a1630493ebe7",
+      "accession": "F4H3W7",
+      "length": 1118,
+      "native_full_score": true
+    }
+  ],
+  "source_counts": {
+    "legacy_identical_inputs": 187,
+    "native_full_fp32": 26,
+    "legacy_encoder_batch_without_fusion": 14
+  },
+  "matched_snapshots": {
+    "fusion.tsv": "d6afc8bdfbef516887f2467d7cd2c610125dcca4a0e60a093a9f859827c18982",
+    "checkpoints.tsv": "ae65ccd2181255f128e5245616c5534e669798df51ff7645e79844cb0bf7ceec",
+    "per_protein.tsv": "3ee8b5b9c050561bc8851e1c9e022bf02311e5aaa19bb30a81362d3e136f12aa",
+    "legacy_fusion.tsv": "f3effa000981e7bbd5db618c192b65c7a0069455c6b54a4c09790cde2fdd1ded",
+    "batches.json": "20ef46639164175acf188d8f8f16478602882f4637dba4da409621943f95567b"
+  }
+}

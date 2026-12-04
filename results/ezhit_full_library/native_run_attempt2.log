@@ -1,0 +1,31 @@
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed40.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed41.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed42.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed43.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed44.pt | hidden=512
+[DRFP] rows=2 unique_rxn=2
+[Reactant FP] rows=2 unique_rxn=2
+.venv-agent/Scripts/python.exe : You are using the default legacy behaviour of the <class 'transformers.models.t5.token
+ization_t5.T5Tokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so noth
+ing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understan
+d what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/trans
+formers/pull/24565
+所在位置 行:3 字符: 1
++ .venv-agent/Scripts/python.exe run_agent.py ezhit-full --threads 6 -- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (You are using t...mers/pull/24565:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Verified 187 legacy full-length scores against reloaded cache
+EzHit full-length coverage 187/3760; terminal failures 0
+Validated completed records: 187; corrupt records rescheduled: 0
+Native cpu FP32 encoder mapped {'sha256': 'd68d76968806eefc637e462a523abf6fde11c4261787e5e0006e316be3a9b2e5', 'bytes': 4833091584}
+Batch 2 scored aa-tokens=2071 at 57.25s peak RSS=5765.3 MiB
+Batch 3 scored aa-tokens=2037 at 44.98s peak RSS=6585.8 MiB
+Batch 4 scored aa-tokens=1974 at 44.78s peak RSS=6496.7 MiB
+Batch 5 scored aa-tokens=1746 at 38.76s peak RSS=6165.8 MiB
+Batch 6 scored aa-tokens=1669 at 31.44s peak RSS=5970.0 MiB
+Batch 7 scored aa-tokens=1652 at 30.87s peak RSS=5944.6 MiB
+Batch 8 scored aa-tokens=1594 at 32.88s peak RSS=5866.0 MiB
+Batch 9 scored aa-tokens=1570 at 35.35s peak RSS=5847.5 MiB
+EzHit full-length coverage 195/3760; terminal failures 0

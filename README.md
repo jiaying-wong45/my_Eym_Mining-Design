@@ -189,6 +189,15 @@ python run_agent.py mine audit --config $config --output $out --library data/pha
 
 以上配置以方向明确的 Rhea 反应号选择目标。可用 `--target 30680` 单独运行纤维二糖水解。MMseqs2 及 PyHMMER 可用 `--mmseqs`、`--hmmer-deps` 指定本地工具路径。EzHit 资产和推理环境沿用作者模型安装说明，`--ezhit` 和 `--ezhit-python` 可指定其他位置。在同一输出目录重复运行 EzHit 时会读取已校验的批次检查点。
 
+### EzHit 全长评分
+
+`python run_agent.py ezhit-full` 使用锁定的 3,760 条蛋白和两项水解反应，调用独立的 EzHit 推理环境。运行器保存每个检查点的 logit、概率和作者的融合分数，按蛋白写入可续跑数据库。已经过验证的全长结果直接复用。发布版附带可校验的蛋白库与反应输入，并沿用上面的作者资产安装步骤。[全长评分运行记录与资源数据](results/ezhit_full_library/README.md)
+
+```powershell
+python run_agent.py ezhit-full --threads 8 --max-tokens 3000
+python run_agent.py ezhit-full --snapshot-to results/ezhit_full_progress
+```
+
     python -m enzyme_miner.sequence_validation --global-prediction
 
 `rank` 使用已冻结的纤维二糖来源菌株候选池，以三项性质固定分权排序。导出文件同时记录候选来源、预测分数和与历史名单的重合，未测候选保持未标记。
