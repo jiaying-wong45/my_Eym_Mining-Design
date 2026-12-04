@@ -12,6 +12,7 @@ from difflib import SequenceMatcher
 from textwrap import wrap
 
 from .benchmarks import BENCHMARKS, fingerprint
+from .ncbi_candidates import checkpoint_name
 from .reactions import (
     ReactionAmbiguous, ReactionCatalogUnavailable, ReactionChainMismatch, ReactionNotFound, chain_equations, equation_parts,
     find_literature, find_reaction, separate_equations, split_reaction_arrows,
@@ -564,6 +565,16 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
         pattern = f"{prefix}_{step['id']}_ncbi"
         for path in sorted(RAW.glob(pattern + "*.fasta")):
             ncbi.update(verified_fasta(path))
+    ncbi_path = RAW / checkpoint_name(cache_key, step)
+    checkpoint = verified_snapshot(ncbi_path)
+    if checkpoint is None and cache_key != key:
+        ncbi_path = RAW / checkpoint_name(key, step)
+        checkpoint = verified_snapshot(ncbi_path)
+    supplemental = (checkpoint or {}).get("candidates", {})
+    ncbi.update({accession: row["sequence"] for accession, row in supplemental.items()})
+    links_by_uniprot = {}
+    for link in (checkpoint or {}).get("mappings", ()):
+        links_by_uniprot.setdefault(link["uniprot"], []).append(link)
     ncbi_versions = {}
     for versioned in ncbi:
         ncbi_versions.setdefault(versioned.partition(".")[0], []).append(versioned)
@@ -637,6 +648,8 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
                 "sequence_origin": sequence_origin,
                 "reviewed": row["reviewed"], "source_file": filename, "source": row["source"],
                 "ec": row["ec"], "reactions": row["reactions"], "pubmed": row["pubmed"],
+                "pfam": row["pfam"], "interpro": row["interpro"],
+                "ncbi_mappings": links_by_uniprot.get(accession, []),
                 "matched_annotations": {"exact_reaction": row["exact_reaction_annotation"], "name": row["name"]},
             }]
             if accession in by_id and by_id[accession]["sequence"] == sequence:
@@ -646,9 +659,52 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
                                  "ncbi_protein_ids": identifiers, "source_file": filename})
             else:
                 by_id[accession] = row
-    if catalogue:
+    ncbi_accessions = set()
+    for accession, record in supplemental.items():
+        sequence = record["sequence"]
+        channels = record["channels"]
+        links = [link for link in record["links"] if link["status"] != "conflicting_ncbi_sequence_for_version"]
+        reason = None
+        if record.get("archive_provider") == "pdb":
+            reason = "structural_chain_without_full_length_protein_record"
+        elif not channels and not links:
+            reason = "ncbi_no_verified_retrieval_evidence"
+        elif not seq_ok(sequence):
+            reason = "ncbi_sequence_quality"
+        elif species and record.get("organism") and species.casefold() not in record["organism"].casefold():
+            reason = "outside_requested_species"
+        elif species and not record.get("organism") and not any(link["uniprot"] in by_id for link in links):
+            reason = "ncbi_species_unverified"
+        if reason:
+            excluded.append({"accession": accession, "reason": reason, "source_file": ncbi_path.name})
+            continue
+        projected = {"primaryAccession": accession, "organism": {"scientificName": record.get("organism", "")},
+                     "sequence": {"value": sequence},
+                     "proteinDescription": {"recommendedName": {"fullName": {"value": record.get("name", "")}}}}
+        candidate = read_candidate(projected, step, directions, ncbi_path.name)
+        endpoint = f"https://www.ncbi.nlm.nih.gov/protein/{accession}"
+        origins = sorted({link["sequence_origin"] for link in links} | ({"NCBI Protein"} if channels else set()))
+        candidate.update(source=endpoint, reason="NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+                         ncbi=[accession], ncbi_exact_sequence=[accession], ncbi_channels=channels)
+        candidate["retrieval_evidence"] = [{
+            "accession": accession, "secondary_accessions": [], "ncbi_protein_ids": [accession],
+            "ncbi_exact_sequence": [accession], "sequence_origin": origins, "reviewed": None,
+            "source_file": ncbi_path.name, "source": endpoint, "channels": channels, "ncbi_mappings": links,
+            "uniparc_id": record.get("uniparc_id"),
+        }]
+        if accession in by_id:
+            if by_id[accession]["sequence"] == sequence:
+                by_id[accession]["retrieval_evidence"].extend(candidate["retrieval_evidence"])
+            else:
+                excluded.append({"accession": accession, "reason": "accession_sequence_conflict",
+                                 "source_file": ncbi_path.name})
+                continue
+        else:
+            by_id[accession] = candidate
+        ncbi_accessions.add(accession)
+    if catalogue or checkpoint is not None:
         groups = {}
-        for row in sorted(by_id.values(), key=base_order):
+        for row in sorted(by_id.values(), key=lambda row: (row["source_file"] == ncbi_path.name, base_order(row))):
             representative = groups.setdefault(row["sequence"], row)
             if representative is not row:
                 representative["retrieval_evidence"].extend(row["retrieval_evidence"])
@@ -664,6 +720,8 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
     else:
         rows = distinct(by_id.values(), threshold) if cluster else list(by_id.values())
     retrieval = catalogue[0].get("retrieval", {}) if catalogue else {}
+    official_sequences = {row["sequence"] for key, row in by_id.items() if key not in ncbi_accessions}
+    ncbi_added = len({by_id[key]["sequence"] for key in ncbi_accessions} - official_sequences)
     return rows, {
         **coverage, "ncbi_sequences": len(ncbi),
         "excluded_viral_records": sum(item["reason"] == "viral_lineage" for item in excluded),
@@ -678,6 +736,12 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
         "recovered_from_ncbi": mapped, "ncbi_exact_links": sum(len(row.get("ncbi_exact_sequence", ())) for row in rows),
         "ncbi_link_mismatches": mismatch,
         "ncbi_links_without_verified_sequence": unavailable, "excluded_records": excluded,
+        "ncbi_independent_channels": (checkpoint or {}).get("channels", {}),
+        "ncbi_search_complete": (checkpoint or {}).get("search_complete"),
+        "ncbi_accessions_admitted": len(ncbi_accessions), "ncbi_unique_sequences_added": ncbi_added,
+        "ncbi_mapping_statuses": dict(Counter(link["status"] for link in (checkpoint or {}).get("mappings", ()))),
+        "ncbi_sequence_archive_lookup": (checkpoint or {}).get("sequence_archive_lookup"),
+        "ncbi_evidence_file": ncbi_path.name if checkpoint is not None else None,
     }
 
 

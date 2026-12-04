@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 
 import numpy as np
 
-from .sources import RAW, UNIPROT, uniprot_search
+from .sources import ENZYME_TERMS, RAW, UNIPROT, name_clauses, uniprot_search
 
 UNIPROT_ID = re.compile(r"(?:[OPQ]\d[A-Z0-9]{3}\d|[A-NR-Z]\d(?:[A-Z][A-Z0-9]{2}\d){1,2})")
 NCBI_ID = re.compile(r"(?:[A-Z]{2}_\d+|[A-Z]{3}\d+)(?:\.\d+)?")
@@ -141,9 +141,18 @@ def accession_job(identifier):
     if len(identifier) > 120:
         raise ValueError("示例酶名称太长，请填写蛋白编号。")
     name_key = hashlib.sha256(identifier.casefold().encode("utf-8")).hexdigest()[:16]
-    name = f"seed_name_{name_key}.json"
-    escaped = identifier.replace("\\", "\\\\").replace('"', '\\"')
-    url = uniprot_search(f'reviewed:true AND protein_name:"{escaped}"', 6)
+    name = f"seed_name_{name_key}_catalogue.json"
+    explicit = re.fullmatch(r"(?:EC[ :]+)?((?:\d+\.){3}\d+)", identifier.strip(), re.I)
+    ecs = ([explicit[1]] if explicit else
+           [ec for ec, terms in ENZYME_TERMS.items() if identifier.casefold() in
+            {term.casefold() for term in terms["names"]}])
+    names = [identifier] if not explicit else []
+    for ec in ecs:
+        if ec in ENZYME_TERMS:
+            names.extend(ENZYME_TERMS[ec]["names"])
+    clauses = name_clauses(dict.fromkeys(names), dict.fromkeys(names))
+    clauses.extend(f"ec:{ec}" for ec in ecs)
+    url = uniprot_search(f"({' OR '.join(clauses)}) AND NOT taxonomy_id:10239", 500)
     return RAW / name, (name, [url], "UniProt CC BY 4.0")
 
 

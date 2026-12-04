@@ -10,11 +10,12 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 
 from .benchmarks import fingerprint
+from .ncbi_candidates import EUTILS, ncbi_request
 from .screening import read_panel
 from .screening_retrieval import COMPLETE_SNAPSHOT, TARGETS, WORK, audit, exclusion_reason, read_snapshot
-from .seeds import UNIPROT_ID
-from .sources import UNIPROT, digest, ncbi_protein_references, write_json
-from .uniprot_paging import request_page
+from .seeds import UNIPROT_ID, accession_job
+from .sources import RAW, UNIPROT, digest, fetch, ncbi_protein_references, uniprot_search, write_json
+from .uniprot_paging import collect_pages, json_records, request_page
 
 
 def get(url, cache):
@@ -88,6 +89,7 @@ def mapping_evidence(protein, cache):
                         "http_status": entry_status, "release": entry_release,
                         "same_sequence": record.get("sequence", {}).get("value") == sequence,
                         "current_sequence_length": record.get("sequence", {}).get("length"),
+                        "inactive_reason": record.get("inactiveReason"),
                         "secondary_accessions": record.get("secondaryAccessions", []),
                         "ncbi_proteins": ncbi_protein_references(record), "entry_type": record.get("entryType"),
                         "ec": sorted(ecs), "rhea": sorted(rheas)})
@@ -136,7 +138,9 @@ def miss_reason(old, current, before, after, mapping, releases_match):
         item["http_status"] not in {200, 404, 410} for item in mapping["uniprot"]
     ):
         return "identifier_mapping_not_resolved"
-    if any(entry["http_status"] == 200 for entry in mapping["uniprot"]):
+    if any(entry["http_status"] == 200 and entry["entry_type"] == "Inactive" for entry in mapping["uniprot"]):
+        return "historical_uniprotkb_accession_inactive"
+    if any(entry["http_status"] == 200 and entry["current_sequence_length"] for entry in mapping["uniprot"]):
         return "linked_current_uniprotkb_sequence_differs"
     if mapping["uniparc"]["exact_sequence_records"] or any(item.get("same_sequence") for item in mapping["ncbi"]):
         return "sequence_confirmed_outside_current_uniprotkb"
@@ -195,14 +199,171 @@ def compare(before_path, after_path, cache):
             "cases": cases}
 
 
+def name_search_audit():
+    from .pipeline import read_candidate, verified_snapshot
+
+    name = "ethyl acetate hydrolase"
+    seed_path, job = accession_job(name)
+    receipt = fetch(*job)
+    if not receipt["complete"]:
+        raise ValueError("Expanded name query did not complete")
+    expanded = verified_snapshot(seed_path)["results"]
+    old_url = uniprot_search(f'reviewed:true AND protein_name:"{name}"', 6)
+    legacy = collect_pages(old_url, RAW / "uniprot_pages", "application/json", json_records,
+                           lambda row: row["primaryAccession"])
+    if not legacy["complete"] or legacy["release"] != receipt["release"]:
+        raise ValueError("Name-query baseline is incomplete or at a different release")
+
+    def describe(records):
+        accepted = [row for entry in records if (row := read_candidate(entry, {"rhea": []}, {}, "name_query"))]
+        reviewed = sum("Swiss-Prot" in row.get("entryType", "") for row in records)
+        return {"downloaded": len(records), "reviewed": reviewed, "unreviewed": len(records) - reviewed,
+                "retained_accessions": len(accepted), "retained_sequences": len({row["sequence"] for row in accepted}),
+                "retained_different_primary_name": sum(row["name"].casefold() != name for row in accepted)}
+
+    return {"before": {"query_url": old_url, "database_matches": legacy["total"], **describe(legacy["records"][:6])},
+            "after": {"query_url": receipt["requested_url"], **describe(expanded)}, "release": receipt["release"]}
+
+
+def cds_disagreement(protein, mapping, cache):
+    nucleotide = next((item for item in mapping["ncbi"] if item["database"] == "NCBI Nucleotide"), None)
+    protein_record = next((item for item in mapping["ncbi"] if item["database"] == "NCBI Protein" and item["http_status"] == 200), None)
+    if not nucleotide or not protein_record or any(item.get("same_sequence") for item in mapping["ncbi"]):
+        return None
+    _, genbank, _ = get(nucleotide["url"], cache)
+    _, fasta, _ = get(protein_record["url"], cache)
+    reference = "".join(fasta.splitlines()[1:]).removesuffix("*")
+    lab = protein["sequence"]
+    translation = re.search(r'/translation="([^"]+)"', genbank)
+    translated = "".join(translation[1].split()) if translation else None
+    variants = ([{"position": offset, "assay": a, "ncbi": b} for offset, (a, b) in
+                 enumerate(zip(lab, reference, strict=True), 1) if a != b] if len(lab) == len(reference) else None)
+    return {"assay_length": len(lab), "ncbi_length": len(reference), "substitutions": variants,
+            "cds_translation_equals_ncbi_protein": translated == reference if translated else None,
+            "nucleotide": nucleotide["accession"], "protein": protein_record["accession"],
+            "nucleotide_url": nucleotide["url"], "protein_url": protein_record["url"]}
+
+
+def ncbi_index_audit(checks, channels):
+    accessions = sorted({row["accession"] for check in checks for row in check["identifier_evidence"]["ncbi"]
+                         if row["database"] == "NCBI Protein" and (row.get("same_sequence") or check["cds_disagreement"])})
+    selector = " OR ".join(f'"{accession}"[Accession]' for accession in accessions)
+    conditions = {"ncbi_index": f"({selector})"}
+    conditions.update({name: f'({record["query"]}) AND ({selector})' for name, record in channels.items()})
+    results = {}
+    for name, condition in conditions.items():
+        url = EUTILS + "esearch.fcgi?" + urlencode(
+            {"db": "protein", "term": condition, "retmode": "json", "idtype": "acc", "retmax": len(accessions) + 10,
+             "tool": "enzyme_miner"})
+        try:
+            raw = json.loads(ncbi_request(url, "application/json"))["esearchresult"]
+            results[name] = {"query": condition, "records": raw["idlist"], "matches": int(raw["count"]),
+                             "complete": len(raw["idlist"]) == int(raw["count"])}
+        except (OSError, ValueError, KeyError) as error:
+            results[name] = {"query": condition, "complete": False, "error": str(error)}
+    return results
+
+
+def mixed_pool_audit(path, cache, *, verify_workbook=False):
+    from .pipeline import verified_snapshot
+
+    pool = json.loads(path.read_bytes())
+    if pool["reaction"].casefold() not in {"rhea:58149", "rhea:58148"}:
+        raise ValueError("This historical audit expects the ethyl acetate hydrolysis reaction")
+    coverage = pool["coverage"]
+    if coverage["ncbi_search_complete"] is not True or not coverage["retrieval_complete"]:
+        raise ValueError("Publish a complete catalogue comparison only after both sources complete")
+    doc = verified_snapshot(RAW / coverage["ncbi_evidence_file"])
+    archive_records = doc.get("sequence_archive_records", {})
+    panel_name, query_id, _ = TARGETS["ethyl_acetate"]
+    panel, proteins = read_panel(panel_name)
+    if verify_workbook:
+        from .screening_panels import PANELS, WORKBOOK, build_esterase_panel
+
+        if build_esterase_panel(WORKBOOK) != json.loads(PANELS[panel_name].read_bytes()):
+            raise ValueError("Original supporting workbook did not rebuild the frozen panel")
+    query = next(row for row in panel["queries"] if row["id"] == query_id)
+    candidates = {row["sequence"]: row for row in pool["candidates"]}
+    if len(candidates) != len(pool["candidates"]):
+        raise ValueError("Candidate pool contains duplicate sequences")
+    positive_checks = []
+    versioned_candidates = {accession: row for row in pool["candidates"] for accession in row["ncbi_exact_sequence"]}
+    for accession, label in query["observations"].items():
+        if label != "detected":
+            continue
+        protein = proteins[accession]
+        mapping = mapping_evidence(protein, cache)
+        match = candidates.get(protein["sequence"])
+        comparison = cds_disagreement(protein, mapping, cache)
+        if comparison and (variant := versioned_candidates.get(comparison["protein"])):
+            comparison.update(retrieved_assay_disagreeing_variant=variant["accession"],
+                              predicted_properties=sorted(variant["performance"]))
+        positive_checks.append({"assay_accession": accession, "reported_source_accession": protein["source_accession"],
+                                "assay_sequence_sha256": fingerprint(protein["sequence"]),
+                                "identifier_evidence": mapping,
+                                "retrieved_candidate": match["accession"] if match else None,
+                                "retrieved_evidence": match["retrieval_evidence"] if match else [],
+                                "retrieved_archive": [archive_records[identifier] for identifier in sorted({
+                                    item["uniparc_id"] for item in match["retrieval_evidence"]
+                                    if item.get("uniparc_id") in archive_records})] if match else [],
+                                "predicted_properties": sorted(match["performance"]) if match else [],
+                                "cds_disagreement": comparison})
+    ncbi_candidates = [row for row in candidates.values() if row["source"].startswith("https://www.ncbi.nlm.nih.gov/protein/")]
+    channels = {}
+    for name, status in coverage["ncbi_independent_channels"].items():
+        retrieved = [row for row in candidates.values()
+                     if any(name in item.get("channels", ()) for item in row["retrieval_evidence"])]
+        channels[name] = {**status, "retained_unique_sequences": len(retrieved),
+                          "ncbi_unique_sequences": sum(row["source"].startswith("https://www.ncbi.nlm.nih.gov/protein/")
+                                                       for row in retrieved)}
+    statuses = coverage["ncbi_mapping_statuses"]
+    resolved = sum(statuses.get(key, 0) for key in ("same_sequence", "different_sequence", "uniprot_sequence_missing"))
+    different = [item for item in doc["mappings"] if item["status"] == "different_sequence"]
+    recovered = sum(row["retrieved_candidate"] is not None for row in positive_checks)
+    step = pool["resolved_step"]
+    baseline_terms = [*(f"ec:{ec}" for ec in dict.fromkeys([*step["lookup"], *step["ec"]])),
+                      *(f"rhea:{identifier}" for identifier in step["rhea"])]
+    before_url = uniprot_search(f"({' OR '.join(baseline_terms)}) AND NOT taxonomy_id:10239", 500)
+    before = collect_pages(before_url, RAW / "uniprot_pages", "application/json", json_records,
+                           lambda row: row["primaryAccession"])
+    if not before["complete"] or before["release"] != coverage["uniprot_release"]:
+        raise ValueError("Rhea and EC baseline is incomplete or uses a different release")
+    before_reviewed = sum("Swiss-Prot" in row.get("entryType", "") for row in before["records"])
+    return {"validation_type": "real_api_and_local_model_inference", "blind_pool_sha256": digest(path),
+            "target": pool["reaction"], "historical_assay_doi": panel["source"]["doi"],
+            "historical_assay_workbook_sha256": panel["source"]["workbook_mirror_sha256"],
+            "historical_panel_rebuilt_from_original_workbook": verify_workbook,
+            "uniprot_release": coverage["uniprot_release"], "uniprot_query_url": coverage["query_url"],
+            "old_production_uniprot": {"query_url": before_url, "reviewed": before_reviewed,
+                                       "unreviewed": before["total"] - before_reviewed, "downloaded": before["total"]},
+            "reviewed": coverage["reviewed"], "unreviewed": coverage["unreviewed"],
+            "uniprot_downloaded": coverage["downloaded"], "name_search": name_search_audit(),
+            "candidate_count": len(candidates), "ncbi_unique_sequences_added": coverage["ncbi_unique_sequences_added"],
+            "ncbi_archive_lookup": coverage["ncbi_sequence_archive_lookup"], "ncbi_channels": channels,
+            "post_freeze_ncbi_index_checks": ncbi_index_audit(positive_checks, channels),
+            "mapping": {"links": len(doc["mappings"]), "resolved": resolved, "status_counts": statuses,
+                        "different_sequence_records": different,
+                        "unresolved_records": [item for item in doc["mappings"] if not item["protein"]]},
+            "prediction": pool["prediction"], "ncbi_candidate_predictions": {
+                metric: sum(metric in row["performance"] for row in ncbi_candidates)
+                for metric in ("kcat", "tm", "solubility")},
+            "known_positives": len(positive_checks), "recovered_positives": recovered,
+            "recall": recovered / len(positive_checks), "known_positive_checks": positive_checks}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--before", type=Path, default=WORK / "uniprot_retrieval_snapshot.json")
     parser.add_argument("--after", type=Path, default=COMPLETE_SNAPSHOT)
     parser.add_argument("--cache", type=Path, default=WORK / "positive_mapping_cache")
-    parser.add_argument("--out", type=Path, default=WORK / "uniprot_retrieval_comparison.json")
+    parser.add_argument("--pool", type=Path, help="Audit a mixed production candidate pool frozen before viewing labels")
+    parser.add_argument("--verify-workbook", action="store_true", help="Rebuild the esterase panel from the primary supplement")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    write_json(args.out, compare(args.before, args.after, args.cache))
+    report = (mixed_pool_audit(args.pool, args.cache, verify_workbook=args.verify_workbook)
+              if args.pool else compare(args.before, args.after, args.cache))
+    path = args.out or WORK / ("ncbi_retrieval_validation.json" if args.pool else "uniprot_retrieval_comparison.json")
+    write_json(path, report)
 
 
 if __name__ == "__main__":

@@ -21,6 +21,19 @@ RAW = ROOT / "data" / "raw"
 NETWORK_CONFIG = ROOT / "data" / "network.local.json"
 CASES = json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf-8"))
 UNIPROT = "https://rest.uniprot.org/uniprotkb"
+ENZYME_TERMS = {
+    "3.1.1.113": {
+        "names": ("ethyl acetate hydrolase", "acetate esterase", "acetate ester hydrolase"),
+        "function": ("hydrolysis of ethyl acetate",),
+        "substrates": ("ethyl acetate",),
+        "related_names": ("carboxyl esterase", "carboxyl ester hydrolase"),
+    },
+    "3.2.1.21": {
+        "names": ("beta-glucosidase", "beta-D-glucoside glucohydrolase", "cellobiase"),
+        "function": ("cellobiose hydrolysis",),
+        "substrates": ("cellobiose",),
+    },
+}
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/"
 LITERATURE_ALTERNATIVES = "literature_glycerol_alternatives.fasta"
 RHEA_HEADERS = {
@@ -54,14 +67,35 @@ def uniprot_search(query, size):
     })
 
 
+def search_vocabulary(step):
+    ecs = tuple(dict.fromkeys(ec for ec in [*step.get("lookup", ()), *step.get("ec", ()), *step.get("related_ec", ())]
+                              if re.fullmatch(r"(?:\d+\.){3}[\d-]+", ec)))
+    values = {"names": list(step.get("terms", ())), "function": list(step.get("functional_keywords", ())),
+              "substrates": list(step.get("reaction_keywords", ())), "related_names": []}
+    values["names"].extend(step.get("synonyms", ()))
+    for ec in ecs:
+        for key, terms in ENZYME_TERMS.get(ec, {}).items():
+            values[key].extend(terms)
+    return ecs, {key: tuple(dict.fromkeys(term.strip() for term in terms if term.strip()))
+                 for key, terms in values.items()}
+
+
+def quoted_term(term):
+    return '"' + " ".join(term.replace('"', " ").replace("\\", " ").split()) + '"'
+
+
+def name_clauses(names, functions):
+    return [*(f"protein_name:{quoted_term(term)}" for term in names),
+            *(f"cc_function:{quoted_term(term)}" for term in functions)]
+
+
 def queries(step, size, species=""):
     if step["role"] == "chemical":
         return []
-    alternatives = [f"ec:{ec}" for ec in dict.fromkeys([*step.get("lookup", ()), *step.get("ec", ())])]
+    ecs, terms = search_vocabulary(step)
+    alternatives = [f"ec:{ec}" for ec in ecs]
     alternatives += [f"rhea:{rhea}" for rhea in [*step.get("rhea", ()), *step.get("related_rhea", ())]]
-    for term in step.get("terms", ()):
-        term = term.replace('"', " ").replace("\\", " ")
-        alternatives.append(f'protein_name:"{term}"')
+    alternatives.extend(name_clauses(terms["names"], terms["function"]))
     alternatives += [f"accession:{accession}" for accession in step.get("seed_homolog_accessions", ())]
     if not alternatives:
         return []
@@ -340,41 +374,9 @@ def catpred_urls(tree, path):
 
 
 def ncbi_protein_references(record):
-    proteins = []
-    for ref in record.get("uniProtKBCrossReferences", ()):
-        if ref.get("database") == "RefSeq":
-            proteins.append(ref.get("id", ""))
-        elif ref.get("database") == "EMBL":
-            proteins.extend(item["value"] for item in ref.get("properties", ()) if item.get("key") == "ProteinId")
-    return sorted({identifier for identifier in proteins
-                   if re.fullmatch(r"(?:[A-Z]{2}_\d+|[A-Z]{3}\d+)(?:\.\d+)?", identifier)})
+    from .ncbi_candidates import xref_links
 
-
-def ncbi_step_jobs(key, steps):
-    for step in steps:
-        path = RAW / f"{key}_{step['id']}_catalogue.json"
-        if not path.exists():
-            continue
-        records = json.loads(path.read_text(encoding="utf-8")).get("results", [])
-        missing = sorted({identifier for entry in records if not entry.get("sequence", {}).get("value")
-                          for identifier in ncbi_protein_references(entry)})
-        for start in range(0, len(missing), 80):
-            id_list = ",".join(missing[start:start + 80])
-            batch_key = hashlib.sha256(id_list.encode()).hexdigest()[:16]
-            request = urlencode({"db": "protein", "id": id_list,
-                                 "rettype": "fasta", "retmode": "text", "tool": "enzyme_miner"})
-            yield f"{key}_{step['id']}_ncbi_{batch_key}.fasta", [
-                "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?" + request,
-                "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?" + urlencode({
-                    "db": "protein", "id": id_list, "report": "fasta", "retmode": "text",
-                }),
-                f"https://www.ebi.ac.uk/Tools/dbfetch/dbfetch/refseqp/{id_list}/fasta",
-            ], "NCBI Protein RefSeq"
-
-
-def ncbi_jobs(case_keys):
-    for key in case_keys:
-        yield from ncbi_step_jobs(key, CASES[key]["steps"])
+    return sorted({identifier for _, identifier, _ in xref_links(record) if identifier})
 
 
 def literature_sequence_jobs(steps):
@@ -451,8 +453,14 @@ def run_download(args):
             for row in download_batch(model_table_jobs()):
                 report_download(row)
         if args.scope in {"ncbi", "all"}:
-            for row in download_batch(ncbi_jobs(args.case or CASES)):
-                report_download(row)
+            from .ncbi_candidates import sync_ncbi
+
+            for key in args.case or CASES:
+                for step in CASES[key]["steps"]:
+                    if step["role"] != "chemical":
+                        row = sync_ncbi(key, step)
+                        status = "complete" if row["search_complete"] else "incomplete"
+                        print(f"{key}/{step['id']} NCBI: {len(row['candidates'])} records ({status})", flush=True)
 
 
 def report_download(row):

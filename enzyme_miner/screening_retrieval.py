@@ -275,20 +275,58 @@ def rank_strain_pool(path, top):
     return {**result, "scope": "retrospective_strain_scoped_database_to_top_k"}
 
 
+def freeze_candidate_pool(reaction, path, *, offline=False, predict=False):
+    """Freeze the production candidate pool before reading any experimental labels."""
+    from .ncbi_candidates import sync_ncbi
+    from .pipeline import load_directions, resolve, retrieve, run
+    from .sources import fetch, queries
+
+    resolved = resolve(reaction)
+    key, (step,), _ = resolved
+    if not offline:
+        for label, url in queries(step, 500):
+            fetch(f"{key}_{step['id']}_{label}.json", [url], "UniProt CC BY 4.0")
+        sync_ncbi(key, step)
+    if predict:
+        result = run(reaction, 5, weights={"kcat": 1, "tm": 1, "solubility": 1}, exploratory_models=True,
+                     resolved=resolved, expression_host="Escherichia coli")
+        rows = result["candidate_pool"][step["id"]]
+        coverage = result["steps"][0]["query_rows"]
+        prediction = result["steps"][0]["performance_prediction"]
+    else:
+        rows, coverage = retrieve(key, step, load_directions(), 0.95, "")
+        prediction = None
+    output = {"reaction": reaction, "resolved_step": step, "coverage": coverage, "candidates": rows,
+              "prediction": prediction}
+    write_json(path, output)
+    return output
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("freeze", "audit", "rank"))
+    parser.add_argument("phase", choices=("freeze", "audit", "rank", "pool"))
     parser.add_argument("--snapshot", type=Path, default=COMPLETE_SNAPSHOT)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--top", type=int)
     parser.add_argument("--check-archive", action="store_true", help="Retrieve pre-publication UniSave versions of scoped matches")
     parser.add_argument("--refresh", action="store_true", help="Request fresh pages during freeze")
+    parser.add_argument("--reaction", help="Target reaction for the production candidate pool")
+    parser.add_argument("--offline", action="store_true", help="Use verified cached inputs for pool")
+    parser.add_argument("--predict", action="store_true", help="Run the existing three property models on the frozen pool")
     args = parser.parse_args()
     top = args.top if args.top is not None else (5 if args.phase == "rank" else 30)
     if top < 1:
         parser.error("--top must be positive")
     try:
-        if args.phase == "freeze":
+        if args.phase == "pool":
+            if not args.reaction or not args.out:
+                parser.error("pool requires --reaction and --out")
+            report = freeze_candidate_pool(args.reaction, args.out, offline=args.offline, predict=args.predict)
+            print(f"Production candidate pool: {len(report['candidates'])} -> {args.out}")
+            coverage = report["coverage"]
+            if not coverage["retrieval_complete"] or coverage["ncbi_search_complete"] is not True:
+                raise SystemExit(2)
+        elif args.phase == "freeze":
             complete = freeze(args.snapshot, refresh=args.refresh)
             print(f"UniProt snapshot ({'complete' if complete else 'incomplete'}) -> {args.snapshot}")
             if not complete:

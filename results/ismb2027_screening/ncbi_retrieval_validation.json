@@ -1,0 +1,1427 @@
+{
+  "validation_type": "real_api_and_local_model_inference",
+  "blind_pool_sha256": "9e386d9213a24dc5d6fc69ab606b394387a65757d3941bfd03f933c88f8092a7",
+  "target": "RHEA:58149",
+  "historical_assay_doi": "10.1021/acschembio.7b00996",
+  "historical_assay_workbook_sha256": "0962fe6628a628d8a4fcaee692099fd2b37d9f701a2801441bc286f2a68e726a",
+  "historical_panel_rebuilt_from_original_workbook": true,
+  "uniprot_release": "2026_04",
+  "uniprot_query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.1.1.113+OR+rhea%3A58148+OR+protein_name%3A%22ethyl+acetate+hydrolase%22+OR+protein_name%3A%22acetate+esterase%22+OR+protein_name%3A%22acetate+ester+hydrolase%22+OR+cc_function%3A%22hydrolysis+of+ethyl+acetate%22%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+  "old_production_uniprot": {
+    "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.1.1.113+OR+rhea%3A58148%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+    "reviewed": 12,
+    "unreviewed": 0,
+    "downloaded": 12
+  },
+  "reviewed": 15,
+  "unreviewed": 57,
+  "uniprot_downloaded": 72,
+  "name_search": {
+    "before": {
+      "query_url": "https://rest.uniprot.org/uniprotkb/search?query=reviewed%3Atrue+AND+protein_name%3A%22ethyl+acetate+hydrolase%22&format=json&size=6",
+      "database_matches": 2,
+      "downloaded": 2,
+      "reviewed": 2,
+      "unreviewed": 0,
+      "retained_accessions": 2,
+      "retained_sequences": 2,
+      "retained_different_primary_name": 0
+    },
+    "after": {
+      "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28protein_name%3A%22ethyl+acetate+hydrolase%22+OR+protein_name%3A%22acetate+esterase%22+OR+protein_name%3A%22acetate+ester+hydrolase%22+OR+cc_function%3A%22ethyl+acetate+hydrolase%22+OR+cc_function%3A%22acetate+esterase%22+OR+cc_function%3A%22acetate+ester+hydrolase%22+OR+ec%3A3.1.1.113%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+      "downloaded": 120,
+      "reviewed": 63,
+      "unreviewed": 57,
+      "retained_accessions": 115,
+      "retained_sequences": 108,
+      "retained_different_primary_name": 113
+    },
+    "release": "2026_04"
+  },
+  "candidate_count": 624,
+  "ncbi_unique_sequences_added": 556,
+  "ncbi_archive_lookup": {
+    "queries": 14,
+    "sequences_found": 621,
+    "failed_batches": []
+  },
+  "ncbi_channels": {
+    "reaction": {
+      "query": "(\"ethyl acetate\"[All Fields] OR \"Rhea:58148\"[All Fields]) NOT txid10239[Organism:exp]",
+      "database_matches": 231,
+      "downloaded": 231,
+      "complete": true,
+      "query_translation": "\"ethyl acetate\"[All Fields] NOT txid10239[Organism:exp]",
+      "retained_unique_sequences": 169,
+      "ncbi_unique_sequences": 157
+    },
+    "ec": {
+      "query": "(\"3.1.1.113\"[EC/RN Number]) NOT txid10239[Organism:exp]",
+      "database_matches": 18,
+      "downloaded": 18,
+      "complete": true,
+      "query_translation": "\"3.1.1.113\"[EC/RN Number] NOT txid10239[Organism:exp]",
+      "retained_unique_sequences": 17,
+      "ncbi_unique_sequences": 15
+    },
+    "name": {
+      "query": "(\"ethyl acetate hydrolase\"[Title] OR \"acetate esterase\"[Title] OR \"acetate ester hydrolase\"[Title]) NOT txid10239[Organism:exp]",
+      "database_matches": 294,
+      "downloaded": 294,
+      "complete": true,
+      "query_translation": "\"acetate esterase\"[Title] NOT txid10239[Organism:exp]",
+      "retained_unique_sequences": 213,
+      "ncbi_unique_sequences": 148
+    },
+    "related_function": {
+      "query": "(\"hydrolysis of ethyl acetate\"[All Fields] OR \"carboxyl esterase\"[Title] OR \"carboxyl ester hydrolase\"[Title]) NOT txid10239[Organism:exp]",
+      "database_matches": 3005,
+      "downloaded": 3005,
+      "complete": true,
+      "query_translation": "\"carboxyl esterase\"[Title] NOT txid10239[Organism:exp]",
+      "retained_unique_sequences": 248,
+      "ncbi_unique_sequences": 248
+    }
+  },
+  "post_freeze_ncbi_index_checks": {
+    "ncbi_index": {
+      "query": "(\"AJG38104.1\"[Accession] OR \"AKJ87214.1\"[Accession] OR \"AKJ87246.1\"[Accession] OR \"AMK51965.1\"[Accession] OR \"AMK51978.1\"[Accession] OR \"AMK51986.1\"[Accession] OR \"ATZ76201.1\"[Accession] OR \"ATZ76423.1\"[Accession])",
+      "records": [
+        "ATZ76423.1",
+        "ATZ76201.1",
+        "AMK51986.1",
+        "AMK51978.1",
+        "AMK51965.1",
+        "AKJ87246.1",
+        "AKJ87214.1",
+        "AJG38104.1"
+      ],
+      "matches": 8,
+      "complete": true
+    },
+    "reaction": {
+      "query": "((\"ethyl acetate\"[All Fields] OR \"Rhea:58148\"[All Fields]) NOT txid10239[Organism:exp]) AND (\"AJG38104.1\"[Accession] OR \"AKJ87214.1\"[Accession] OR \"AKJ87246.1\"[Accession] OR \"AMK51965.1\"[Accession] OR \"AMK51978.1\"[Accession] OR \"AMK51986.1\"[Accession] OR \"ATZ76201.1\"[Accession] OR \"ATZ76423.1\"[Accession])",
+      "records": [],
+      "matches": 0,
+      "complete": true
+    },
+    "ec": {
+      "query": "((\"3.1.1.113\"[EC/RN Number]) NOT txid10239[Organism:exp]) AND (\"AJG38104.1\"[Accession] OR \"AKJ87214.1\"[Accession] OR \"AKJ87246.1\"[Accession] OR \"AMK51965.1\"[Accession] OR \"AMK51978.1\"[Accession] OR \"AMK51986.1\"[Accession] OR \"ATZ76201.1\"[Accession] OR \"ATZ76423.1\"[Accession])",
+      "records": [],
+      "matches": 0,
+      "complete": true
+    },
+    "name": {
+      "query": "((\"ethyl acetate hydrolase\"[Title] OR \"acetate esterase\"[Title] OR \"acetate ester hydrolase\"[Title]) NOT txid10239[Organism:exp]) AND (\"AJG38104.1\"[Accession] OR \"AKJ87214.1\"[Accession] OR \"AKJ87246.1\"[Accession] OR \"AMK51965.1\"[Accession] OR \"AMK51978.1\"[Accession] OR \"AMK51986.1\"[Accession] OR \"ATZ76201.1\"[Accession] OR \"ATZ76423.1\"[Accession])",
+      "records": [],
+      "matches": 0,
+      "complete": true
+    },
+    "related_function": {
+      "query": "((\"hydrolysis of ethyl acetate\"[All Fields] OR \"carboxyl esterase\"[Title] OR \"carboxyl ester hydrolase\"[Title]) NOT txid10239[Organism:exp]) AND (\"AJG38104.1\"[Accession] OR \"AKJ87214.1\"[Accession] OR \"AKJ87246.1\"[Accession] OR \"AMK51965.1\"[Accession] OR \"AMK51978.1\"[Accession] OR \"AMK51986.1\"[Accession] OR \"ATZ76201.1\"[Accession] OR \"ATZ76423.1\"[Accession])",
+      "records": [
+        "AMK51986.1",
+        "AMK51978.1",
+        "AMK51965.1"
+      ],
+      "matches": 3,
+      "complete": true
+    }
+  },
+  "mapping": {
+    "links": 99,
+    "resolved": 99,
+    "status_counts": {
+      "same_sequence": 97,
+      "different_sequence": 2
+    },
+    "different_sequence_records": [
+      {
+        "uniprot": "A0A1E5RIW9",
+        "cross_reference_database": "EMBL",
+        "requested_protein": "OEJ86816.1",
+        "requested_nucleotide": "LPNN01000005",
+        "nucleotide": "LPNN01000005.1",
+        "protein": "OEJ86816.1",
+        "protein_fetch_issue": null,
+        "cds_fetch_issue": null,
+        "status": "different_sequence",
+        "sequence_origin": "NCBI Protein",
+        "uniprot_length": 348,
+        "ncbi_length": 348,
+        "difference": "equal_length_residue_difference",
+        "cds_comparison": "same_translation"
+      },
+      {
+        "uniprot": "Q6UEG5",
+        "cross_reference_database": "EMBL",
+        "requested_protein": "KJK60750.1",
+        "requested_nucleotide": "JZEE01000729",
+        "nucleotide": "JZEE01000729.1",
+        "protein": "KJK60750.1",
+        "protein_fetch_issue": null,
+        "cds_fetch_issue": null,
+        "status": "different_sequence",
+        "sequence_origin": "NCBI Protein",
+        "uniprot_length": 314,
+        "ncbi_length": 506,
+        "difference": "length_differs",
+        "cds_comparison": "same_translation"
+      }
+    ],
+    "unresolved_records": []
+  },
+  "prediction": {
+    "models": [
+      "kcat",
+      "tm",
+      "solubility"
+    ],
+    "missing_models": [],
+    "activity_context": {
+      "reactants": [
+        {
+          "name": "ethyl acetate",
+          "chebi": "CHEBI:27750",
+          "smiles": "CCOC(C)=O",
+          "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/27750/",
+          "variable_polymer": false,
+          "position": 0
+        },
+        {
+          "name": "water",
+          "chebi": "CHEBI:15377",
+          "smiles": "[H]O[H]",
+          "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/15377/",
+          "variable_polymer": false,
+          "position": 1
+        }
+      ],
+      "missing_reactants": [],
+      "reactant_issues": [],
+      "substrate": "CCOC(C)=O.[H]O[H]",
+      "conditions": [
+        null,
+        null
+      ]
+    },
+    "candidate_count": 624,
+    "missing_reasons": {},
+    "complete_scores": 624
+  },
+  "ncbi_candidate_predictions": {
+    "kcat": 556,
+    "tm": 556,
+    "solubility": 556
+  },
+  "known_positives": 8,
+  "recovered_positives": 2,
+  "recall": 0.25,
+  "known_positive_checks": [
+    {
+      "assay_accession": "EH4(67)",
+      "reported_source_accession": "KR107250",
+      "assay_sequence_sha256": "1bcdb21e347e673c6b3ac2a833c91cf8a72b9856c00714069884c2f733f5cf9f",
+      "identifier_evidence": {
+        "uniparc": {
+          "url": "https://rest.uniprot.org/uniparc/search?query=checksum%3AB5F546C0817DCD32C6AC1BE6C4C9311E&format=json&size=500",
+          "release": "2026_04",
+          "http_status": 200,
+          "exact_sequence_records": [
+            "UPI0009BC8607"
+          ],
+          "linked_uniprot_accessions": [
+            "A0A1S5QKF1.1"
+          ]
+        },
+        "uniprot": [
+          {
+            "requested": "A0A1S5QKF1",
+            "accession": "A0A1S5QKF1",
+            "url": "https://rest.uniprot.org/uniprotkb/A0A1S5QKF1.json",
+            "http_status": 200,
+            "release": "2026_04",
+            "same_sequence": false,
+            "current_sequence_length": null,
+            "inactive_reason": {
+              "inactiveReasonType": "DELETED",
+              "deletedReason": "Not part of a reference proteome"
+            },
+            "secondary_accessions": [],
+            "ncbi_proteins": [],
+            "entry_type": "Inactive",
+            "ec": [],
+            "rhea": []
+          }
+        ],
+        "ncbi": [
+          {
+            "database": "NCBI Nucleotide",
+            "accession": "KR107250",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=nuccore&id=KR107250&report=genbank&retmode=text",
+            "http_status": 200
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AMK51965.1",
+            "returned_identifier": "AMK51965.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AMK51965.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": true,
+            "returned_length": 342
+          }
+        ]
+      },
+      "retrieved_candidate": "AMK51965.1",
+      "retrieved_evidence": [
+        {
+          "accession": "AMK51965.1",
+          "secondary_accessions": [],
+          "ncbi_protein_ids": [
+            "AMK51965.1"
+          ],
+          "ncbi_exact_sequence": [
+            "AMK51965.1"
+          ],
+          "sequence_origin": [
+            "NCBI Protein"
+          ],
+          "reviewed": null,
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json",
+          "source": "https://www.ncbi.nlm.nih.gov/protein/AMK51965.1",
+          "channels": [
+            "related_function"
+          ],
+          "ncbi_mappings": [],
+          "uniparc_id": "UPI0009BC8607"
+        }
+      ],
+      "retrieved_archive": [
+        {
+          "uniparc_id": "UPI0009BC8607",
+          "linked_uniprot_accessions": [
+            "A0A1S5QKF1.1"
+          ],
+          "release": "2026_04"
+        }
+      ],
+      "predicted_properties": [
+        "kcat",
+        "solubility",
+        "tm"
+      ],
+      "cds_disagreement": null
+    },
+    {
+      "assay_accession": "EH5(67)",
+      "reported_source_accession": "KR107271",
+      "assay_sequence_sha256": "11894d3f850d66de481338bf74e4178a05d66a549ccab0bde169856506bb31b5",
+      "identifier_evidence": {
+        "uniparc": {
+          "url": "https://rest.uniprot.org/uniparc/search?query=checksum%3A62D8F29DD9D9E3969F53BBBC1DF18DD7&format=json&size=500",
+          "release": "2026_04",
+          "http_status": 200,
+          "exact_sequence_records": [
+            "UPI0009BC835E"
+          ],
+          "linked_uniprot_accessions": [
+            "A0A1S5QKG0.1"
+          ]
+        },
+        "uniprot": [
+          {
+            "requested": "A0A1S5QKG0",
+            "accession": "A0A1S5QKG0",
+            "url": "https://rest.uniprot.org/uniprotkb/A0A1S5QKG0.json",
+            "http_status": 200,
+            "release": "2026_04",
+            "same_sequence": false,
+            "current_sequence_length": null,
+            "inactive_reason": {
+              "inactiveReasonType": "DELETED",
+              "deletedReason": "Not part of a reference proteome"
+            },
+            "secondary_accessions": [],
+            "ncbi_proteins": [],
+            "entry_type": "Inactive",
+            "ec": [],
+            "rhea": []
+          }
+        ],
+        "ncbi": [
+          {
+            "database": "NCBI Nucleotide",
+            "accession": "KR107271",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=nuccore&id=KR107271&report=genbank&retmode=text",
+            "http_status": 200
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AMK51986.1",
+            "returned_identifier": "AMK51986.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AMK51986.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": true,
+            "returned_length": 313
+          }
+        ]
+      },
+      "retrieved_candidate": "AMK51986.1",
+      "retrieved_evidence": [
+        {
+          "accession": "AMK51986.1",
+          "secondary_accessions": [],
+          "ncbi_protein_ids": [
+            "AMK51986.1"
+          ],
+          "ncbi_exact_sequence": [
+            "AMK51986.1"
+          ],
+          "sequence_origin": [
+            "NCBI Protein"
+          ],
+          "reviewed": null,
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json",
+          "source": "https://www.ncbi.nlm.nih.gov/protein/AMK51986.1",
+          "channels": [
+            "related_function"
+          ],
+          "ncbi_mappings": [],
+          "uniparc_id": "UPI0009BC835E"
+        }
+      ],
+      "retrieved_archive": [
+        {
+          "uniparc_id": "UPI0009BC835E",
+          "linked_uniprot_accessions": [
+            "A0A1S5QKG0.1"
+          ],
+          "release": "2026_04"
+        }
+      ],
+      "predicted_properties": [
+        "kcat",
+        "solubility",
+        "tm"
+      ],
+      "cds_disagreement": null
+    },
+    {
+      "assay_accession": "EH6(66)",
+      "reported_source_accession": "KP347751",
+      "assay_sequence_sha256": "f5defee146920dc750219900f4e629e19bd09ede722c0408d475aca2262b8f97",
+      "identifier_evidence": {
+        "uniparc": {
+          "url": "https://rest.uniprot.org/uniparc/search?query=checksum%3AB1A1181F22B387B3F50605313C4A6536&format=json&size=500",
+          "release": "2026_04",
+          "http_status": 200,
+          "exact_sequence_records": [
+            "UPI000654C246"
+          ],
+          "linked_uniprot_accessions": [
+            "A0A0G3FJ64.1"
+          ]
+        },
+        "uniprot": [
+          {
+            "requested": "A0A0G3FJ64",
+            "accession": "A0A0G3FJ64",
+            "url": "https://rest.uniprot.org/uniprotkb/A0A0G3FJ64.json",
+            "http_status": 200,
+            "release": "2026_04",
+            "same_sequence": false,
+            "current_sequence_length": null,
+            "inactive_reason": {
+              "inactiveReasonType": "DELETED",
+              "deletedReason": "Not part of a reference proteome"
+            },
+            "secondary_accessions": [],
+            "ncbi_proteins": [],
+            "entry_type": "Inactive",
+            "ec": [],
+            "rhea": []
+          }
+        ],
+        "ncbi": [
+          {
+            "database": "NCBI Nucleotide",
+            "accession": "KP347751",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=nuccore&id=KP347751&report=genbank&retmode=text",
+            "http_status": 200
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AKJ87246.1",
+            "returned_identifier": "AKJ87246.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AKJ87246.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": true,
+            "returned_length": 312
+          }
+        ]
+      },
+      "retrieved_candidate": null,
+      "retrieved_evidence": [],
+      "retrieved_archive": [],
+      "predicted_properties": [],
+      "cds_disagreement": null
+    },
+    {
+      "assay_accession": "EH10(58)",
+      "reported_source_accession": "KP347719",
+      "assay_sequence_sha256": "66beb1cd96028fd9e489eec1872ac38ecf055fb8311e5555061ff4e013fc1875",
+      "identifier_evidence": {
+        "uniparc": {
+          "url": "https://rest.uniprot.org/uniparc/search?query=checksum%3A96618707EE3E535091BF290BCC64E173&format=json&size=500",
+          "release": "2026_04",
+          "http_status": 200,
+          "exact_sequence_records": [
+            "UPI0006553E85"
+          ],
+          "linked_uniprot_accessions": [
+            "A0A0G3FEG6.1"
+          ]
+        },
+        "uniprot": [
+          {
+            "requested": "A0A0G3FEG6",
+            "accession": "A0A0G3FEG6",
+            "url": "https://rest.uniprot.org/uniprotkb/A0A0G3FEG6.json",
+            "http_status": 200,
+            "release": "2026_04",
+            "same_sequence": false,
+            "current_sequence_length": null,
+            "inactive_reason": {
+              "inactiveReasonType": "DELETED",
+              "deletedReason": "Not part of a reference proteome"
+            },
+            "secondary_accessions": [],
+            "ncbi_proteins": [],
+            "entry_type": "Inactive",
+            "ec": [],
+            "rhea": []
+          }
+        ],
+        "ncbi": [
+          {
+            "database": "NCBI Nucleotide",
+            "accession": "KP347719",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=nuccore&id=KP347719&report=genbank&retmode=text",
+            "http_status": 200
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AKJ87214.1",
+            "returned_identifier": "AKJ87214.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AKJ87214.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": true,
+            "returned_length": 341
+          }
+        ]
+      },
+      "retrieved_candidate": null,
+      "retrieved_evidence": [],
+      "retrieved_archive": [],
+      "predicted_properties": [],
+      "cds_disagreement": null
+    },
+    {
+      "assay_accession": "EH12(51)",
+      "reported_source_accession": "KR107263",
+      "assay_sequence_sha256": "0b816ae6cb7cad054ec17ade2e48d185ff880ead05e84548932ba02aaa9d1f0f",
+      "identifier_evidence": {
+        "uniparc": {
+          "url": "https://rest.uniprot.org/uniparc/search?query=checksum%3A6684AE1922AB98F3E6199B4F982940B0&format=json&size=500",
+          "release": "2026_04",
+          "http_status": 200,
+          "exact_sequence_records": [],
+          "linked_uniprot_accessions": []
+        },
+        "uniprot": [],
+        "ncbi": [
+          {
+            "database": "NCBI Nucleotide",
+            "accession": "KR107263",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=nuccore&id=KR107263&report=genbank&retmode=text",
+            "http_status": 200
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AMK51978.1",
+            "returned_identifier": "AMK51978.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AMK51978.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 313
+          }
+        ]
+      },
+      "retrieved_candidate": null,
+      "retrieved_evidence": [],
+      "retrieved_archive": [],
+      "predicted_properties": [],
+      "cds_disagreement": {
+        "assay_length": 313,
+        "ncbi_length": 313,
+        "substitutions": [
+          {
+            "position": 224,
+            "assay": "T",
+            "ncbi": "A"
+          },
+          {
+            "position": 249,
+            "assay": "M",
+            "ncbi": "V"
+          }
+        ],
+        "cds_translation_equals_ncbi_protein": true,
+        "nucleotide": "KR107263",
+        "protein": "AMK51978.1",
+        "nucleotide_url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=nuccore&id=KR107263&report=genbank&retmode=text",
+        "protein_url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AMK51978.1&report=fasta&retmode=text",
+        "retrieved_assay_disagreeing_variant": "AMK51978.1",
+        "predicted_properties": [
+          "kcat",
+          "solubility",
+          "tm"
+        ]
+      }
+    },
+    {
+      "assay_accession": "EH20(37)",
+      "reported_source_accession": "KY010298",
+      "assay_sequence_sha256": "a1ab549d414cdc40fd643bdfd00919128b11ad1fc13592bb761621710b3658a3",
+      "identifier_evidence": {
+        "uniparc": {
+          "url": "https://rest.uniprot.org/uniparc/search?query=checksum%3AC77E445607FAFBD9543A00B6B1C858F0&format=json&size=500",
+          "release": "2026_04",
+          "http_status": 200,
+          "exact_sequence_records": [
+            "UPI00279F4924"
+          ],
+          "linked_uniprot_accessions": []
+        },
+        "uniprot": [],
+        "ncbi": [
+          {
+            "database": "NCBI Nucleotide",
+            "accession": "KY010298",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=nuccore&id=KY010298&report=genbank&retmode=text",
+            "http_status": 200
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76190.1",
+            "returned_identifier": "ATZ76190.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76190.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 397
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76191.1",
+            "returned_identifier": "ATZ76191.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76191.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 393
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76192.1",
+            "returned_identifier": "ATZ76192.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76192.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 208
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76193.1",
+            "returned_identifier": "ATZ76193.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76193.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 267
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76194.1",
+            "returned_identifier": "ATZ76194.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76194.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 349
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76195.1",
+            "returned_identifier": "ATZ76195.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76195.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 277
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76196.1",
+            "returned_identifier": "ATZ76196.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76196.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 981
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76197.1",
+            "returned_identifier": "ATZ76197.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76197.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 511
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76198.1",
+            "returned_identifier": "ATZ76198.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76198.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 300
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76199.1",
+            "returned_identifier": "ATZ76199.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76199.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 171
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76200.1",
+            "returned_identifier": "ATZ76200.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76200.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 537
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76201.1",
+            "returned_identifier": "ATZ76201.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76201.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": true,
+            "returned_length": 495
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76202.1",
+            "returned_identifier": "ATZ76202.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76202.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 428
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76203.1",
+            "returned_identifier": "ATZ76203.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76203.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 178
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76204.1",
+            "returned_identifier": "ATZ76204.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76204.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 127
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76205.1",
+            "returned_identifier": "ATZ76205.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76205.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 256
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76206.1",
+            "returned_identifier": "ATZ76206.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76206.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 599
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76207.1",
+            "returned_identifier": "ATZ76207.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76207.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 98
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76208.1",
+            "returned_identifier": "ATZ76208.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76208.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 203
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76209.1",
+            "returned_identifier": "ATZ76209.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76209.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 187
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76210.1",
+            "returned_identifier": "ATZ76210.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76210.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 412
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76211.1",
+            "returned_identifier": "ATZ76211.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76211.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 189
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76212.1",
+            "returned_identifier": "ATZ76212.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76212.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 221
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76213.1",
+            "returned_identifier": "ATZ76213.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76213.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 399
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76214.1",
+            "returned_identifier": "ATZ76214.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76214.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 452
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76215.1",
+            "returned_identifier": "ATZ76215.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76215.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 483
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76216.1",
+            "returned_identifier": "ATZ76216.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76216.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 113
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76217.1",
+            "returned_identifier": "ATZ76217.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76217.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 109
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76218.1",
+            "returned_identifier": "ATZ76218.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76218.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 180
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76219.1",
+            "returned_identifier": "ATZ76219.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76219.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 466
+          }
+        ]
+      },
+      "retrieved_candidate": null,
+      "retrieved_evidence": [],
+      "retrieved_archive": [],
+      "predicted_properties": [],
+      "cds_disagreement": null
+    },
+    {
+      "assay_accession": "EH23(34)",
+      "reported_source_accession": "KF831419",
+      "assay_sequence_sha256": "9bb6e4edd2f3061a6ce77462c51a0026bf2fb48cc85f36d26caacf193ef2f770",
+      "identifier_evidence": {
+        "uniparc": {
+          "url": "https://rest.uniprot.org/uniparc/search?query=checksum%3AF7979C43D42D49E2B46F2E80C035DF7C&format=json&size=500",
+          "release": "2026_04",
+          "http_status": 200,
+          "exact_sequence_records": [
+            "UPI0005AD208D"
+          ],
+          "linked_uniprot_accessions": [
+            "A0A0B5KQQ5.1",
+            "A0ACD6B8S9.1"
+          ]
+        },
+        "uniprot": [
+          {
+            "requested": "A0A0B5KQQ5",
+            "accession": "A0A0B5KQQ5",
+            "url": "https://rest.uniprot.org/uniprotkb/A0A0B5KQQ5.json",
+            "http_status": 200,
+            "release": "2026_04",
+            "same_sequence": false,
+            "current_sequence_length": null,
+            "inactive_reason": {
+              "inactiveReasonType": "DEMERGED",
+              "mergeDemergeTo": [
+                "A0ACD6B8S9"
+              ]
+            },
+            "secondary_accessions": [],
+            "ncbi_proteins": [],
+            "entry_type": "Inactive",
+            "ec": [],
+            "rhea": []
+          },
+          {
+            "requested": "A0ACD6B8S9",
+            "accession": "A0ACD6B8S9",
+            "url": "https://rest.uniprot.org/uniprotkb/A0ACD6B8S9.json",
+            "http_status": 200,
+            "release": "2026_04",
+            "same_sequence": false,
+            "current_sequence_length": null,
+            "inactive_reason": {
+              "inactiveReasonType": "DELETED",
+              "deletedReason": "Not part of a reference proteome"
+            },
+            "secondary_accessions": [],
+            "ncbi_proteins": [],
+            "entry_type": "Inactive",
+            "ec": [],
+            "rhea": []
+          }
+        ],
+        "ncbi": [
+          {
+            "database": "NCBI Nucleotide",
+            "accession": "KF831419",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=nuccore&id=KF831419&report=genbank&retmode=text",
+            "http_status": 200
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38088.1",
+            "returned_identifier": "AJG38088.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38088.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 217
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38089.1",
+            "returned_identifier": "AJG38089.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38089.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 613
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38090.1",
+            "returned_identifier": "AJG38090.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38090.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 125
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38091.1",
+            "returned_identifier": "AJG38091.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38091.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 182
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38092.1",
+            "returned_identifier": "AJG38092.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38092.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 69
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38093.1",
+            "returned_identifier": "AJG38093.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38093.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 102
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38094.1",
+            "returned_identifier": "AJG38094.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38094.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 142
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38095.1",
+            "returned_identifier": "AJG38095.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38095.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 231
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38096.1",
+            "returned_identifier": "AJG38096.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38096.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 172
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38097.1",
+            "returned_identifier": "AJG38097.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38097.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 124
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38098.1",
+            "returned_identifier": "AJG38098.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38098.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 1342
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38099.1",
+            "returned_identifier": "AJG38099.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38099.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 1390
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38100.1",
+            "returned_identifier": "AJG38100.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38100.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 124
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38101.1",
+            "returned_identifier": "AJG38101.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38101.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 156
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38102.1",
+            "returned_identifier": "AJG38102.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38102.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 700
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38103.1",
+            "returned_identifier": "AJG38103.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38103.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 394
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38104.1",
+            "returned_identifier": "AJG38104.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38104.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": true,
+            "returned_length": 348
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38105.1",
+            "returned_identifier": "AJG38105.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38105.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 172
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38106.1",
+            "returned_identifier": "AJG38106.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38106.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 563
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38107.1",
+            "returned_identifier": "AJG38107.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38107.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 408
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38108.1",
+            "returned_identifier": "AJG38108.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38108.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 360
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "AJG38109.1",
+            "returned_identifier": "AJG38109.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=AJG38109.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 340
+          }
+        ]
+      },
+      "retrieved_candidate": null,
+      "retrieved_evidence": [],
+      "retrieved_archive": [],
+      "predicted_properties": [],
+      "cds_disagreement": null
+    },
+    {
+      "assay_accession": "EH29(31)",
+      "reported_source_accession": "KY019260",
+      "assay_sequence_sha256": "e74d37b8500a3c976f1459eaf46c8ad6513a90d39f0cedc5b149418cab33a1a6",
+      "identifier_evidence": {
+        "uniparc": {
+          "url": "https://rest.uniprot.org/uniparc/search?query=checksum%3A3B9FBCE1E216F40B4E96CA9B5564737C&format=json&size=500",
+          "release": "2026_04",
+          "http_status": 200,
+          "exact_sequence_records": [
+            "UPI003D57755F"
+          ],
+          "linked_uniprot_accessions": []
+        },
+        "uniprot": [],
+        "ncbi": [
+          {
+            "database": "NCBI Nucleotide",
+            "accession": "KY019260",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=nuccore&id=KY019260&report=genbank&retmode=text",
+            "http_status": 200
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76422.1",
+            "returned_identifier": "ATZ76422.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76422.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 50
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76423.1",
+            "returned_identifier": "ATZ76423.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76423.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": true,
+            "returned_length": 313
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76424.1",
+            "returned_identifier": "ATZ76424.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76424.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 498
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76425.1",
+            "returned_identifier": "ATZ76425.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76425.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 233
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76426.1",
+            "returned_identifier": "ATZ76426.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76426.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 109
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76427.1",
+            "returned_identifier": "ATZ76427.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76427.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 80
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76428.1",
+            "returned_identifier": "ATZ76428.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76428.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 254
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76429.1",
+            "returned_identifier": "ATZ76429.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76429.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 450
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76430.1",
+            "returned_identifier": "ATZ76430.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76430.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 413
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76431.1",
+            "returned_identifier": "ATZ76431.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76431.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 508
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76432.1",
+            "returned_identifier": "ATZ76432.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76432.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 282
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76433.1",
+            "returned_identifier": "ATZ76433.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76433.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 138
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76434.1",
+            "returned_identifier": "ATZ76434.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76434.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 146
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76435.1",
+            "returned_identifier": "ATZ76435.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76435.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 130
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76436.1",
+            "returned_identifier": "ATZ76436.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76436.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 375
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76437.1",
+            "returned_identifier": "ATZ76437.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76437.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 389
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76438.1",
+            "returned_identifier": "ATZ76438.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76438.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 415
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76439.1",
+            "returned_identifier": "ATZ76439.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76439.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 91
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76440.1",
+            "returned_identifier": "ATZ76440.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76440.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 513
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76441.1",
+            "returned_identifier": "ATZ76441.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76441.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 326
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76442.1",
+            "returned_identifier": "ATZ76442.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76442.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 96
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76443.1",
+            "returned_identifier": "ATZ76443.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76443.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 258
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76444.1",
+            "returned_identifier": "ATZ76444.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76444.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 154
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76445.1",
+            "returned_identifier": "ATZ76445.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76445.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 359
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76446.1",
+            "returned_identifier": "ATZ76446.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76446.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 289
+          },
+          {
+            "database": "NCBI Protein",
+            "accession": "ATZ76447.1",
+            "returned_identifier": "ATZ76447.1",
+            "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?db=protein&id=ATZ76447.1&report=fasta&retmode=text",
+            "http_status": 200,
+            "same_sequence": false,
+            "returned_length": 846
+          }
+        ]
+      },
+      "retrieved_candidate": null,
+      "retrieved_evidence": [],
+      "retrieved_archive": [],
+      "predicted_properties": [],
+      "cds_disagreement": null
+    }
+  ]
+}

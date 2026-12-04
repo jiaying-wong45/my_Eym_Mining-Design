@@ -10,6 +10,7 @@ from .deepseek import summarize
 from .discovery import expand_analogy, publication_leads
 from .kegg import recover_reactions
 from .literature_review import pending_literature
+from .ncbi_candidates import sync_ncbi
 from .pipeline import (
     literature_proteins, load_directions, ncbi_fasta_description, read_candidate, read_json, resolve,
     resolve_curated, run, seq_ok, snapshot_key, step_source, unmatched_step, verified_fasta, verified_snapshot,
@@ -27,7 +28,7 @@ from .seeds import (
     submitted_sequence, uniref_seed_job,
 )
 from .sources import (
-    CASES, RAW, digest, fetch, literature_sequence_jobs, ncbi_step_jobs, queries, report_download, rhea_search_job,
+    CASES, RAW, digest, fetch, literature_sequence_jobs, queries, report_download, rhea_search_job,
     rhea_table_job, uniprot_search,
 )
 from .structures import StructureSearch
@@ -275,7 +276,7 @@ def read_exact_seed(identifier, registered, sync, record):
         if doc and "results" in doc:
             records = doc["results"]
             status = read_json(path.with_name(path.name + ".meta.json"), {})
-            if len(records) == 1 and status.get("total_hits") == 1:
+            if len(records) == 1 and status.get("total_hits") == 1 and status.get("complete", True):
                 doc = records[0]
             elif records:
                 options = "、".join(row["primaryAccession"] for row in records[:5])
@@ -847,14 +848,13 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                 record("fetch_uniprot", "error" if "errors" in row else "ok",
                        file=row["file"], cache_hit=row.get("cache_hit", False), complete=row.get("complete", False),
                        downloaded=row.get("downloaded"), database_matches=row.get("total_hits"), errors=row.get("errors"))
-            ncbi_jobs = [
-                job for (cache_key, _), (_, step) in sources.items()
-                for job in ncbi_step_jobs(cache_key, [step])
-            ]
-            for row in pool.map(lambda job: fetch(*job), ncbi_jobs):
-                report_download(row)
-                record("fetch_ncbi", "error" if "errors" in row else "ok",
-                       file=row["file"], cache_hit=row.get("cache_hit", False))
+        for (cache_key, _), (source_key, step) in sources.items():
+            if step["role"] == "chemical":
+                continue
+            row = sync_ncbi(cache_key, step, species if cache_key != source_key else "")
+            record("fetch_ncbi", "ok" if row["search_complete"] else "incomplete",
+                   step=step["id"], channels=row["channels"], candidates=len(row["candidates"]),
+                   mapping_records=len(row["mappings"]))
     result = run(
         reaction, limit if limit is not None else (inferred_limit if inferred_limit is not None else 30),
         threshold, species, requested,
@@ -876,6 +876,9 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                 )
             else:
                 step["candidate_source_issue"] = "暂未得到可核验的候选快照。请查看工具执行记录。"
+        if coverage.get("ncbi_search_complete") is False:
+            warning = "NCBI 部分检索通道尚未完成。各通道的下载量和错误记录可在本步检索证据中查看。"
+            step["candidate_source_issue"] = " ".join(filter(None, (step.get("candidate_source_issue"), warning)))
     record(
         "retrieve_and_rank", "ok", candidates=sum(len(step["candidates"]) for step in result["steps"]),
         missing_snapshots=[

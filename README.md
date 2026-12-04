@@ -135,6 +135,14 @@ EzHit 运行器复用作者的五个通用模型检查点、原版推理脚本�
 
 `retrieval_validation` 单独报告数据库匹配数、实际下载量、按序列去重后的候选和已知阳性召回。误差审计记录未命中的目录及编号证据。已下载快照及页面保存在 `results/ismb2027_screening`。[前后实测对照](results/ismb2027_screening/uniprot_retrieval_comparison.json)
 
+联网候选池同时保留 UniProt 和 NCBI 的来源。名称查询使用正式名称、同义名、功能注释和 EC。已有 UniProt 序列也按 RefSeq 或 GenBank 的交叉引用批量核验 NCBI 蛋白版本。需要时通过核酸记录的 CDS 核对翻译。序列不同的版本各自保留，精确相同的序列合并并保留可溯源的编号。NCBI 独立搜索按反应、EC、名称和相关功能冻结 Entrez History 并逐批核对下载量。UniParc 的精确序列交叉引用保存于同一份检索证据快照中。
+
+乙酸乙酯候选池预先冻结并运行现有预测，再用原始实验面板评估。完整的真实 API、逐阳性映射和性质预测统计见[乙酸乙酯实测审计](results/ismb2027_screening/ncbi_retrieval_validation.json)。单元测试使用模拟 API 和本地夹具。
+
+    python -m enzyme_miner.screening_retrieval pool --reaction RHEA:58149 --predict --out results/ismb2027_screening/ethyl_acetate_mixed_pool.json
+    python -m enzyme_miner.retrieval_validation --pool results/ismb2027_screening/ethyl_acetate_mixed_pool.json
+    python -m unittest discover -s tests -p test_ncbi_candidates.py
+
 `rank` 使用已冻结的纤维二糖来源菌株候选池，以三项性质固定分权排序。导出文件同时记录候选来源、预测分数和与历史名单的重合，未测候选保持未标记。
 
 固定性质排序的精确 Top-K 支持按剩余贡献上界省略无法改变前 K 名的模型调用。在同一批反应、同一表达宿主下，可复用每条序列的 Tm 和可溶性预测。kcat 仍按反应、底物和条件计算。实验输出逐反应核验前 K 名及报告分数，与重复全池评分对照。
