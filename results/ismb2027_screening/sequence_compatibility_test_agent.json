@@ -1,0 +1,32 @@
+{
+  "entry_point": "enzyme_miner.agent.execute",
+  "input": "RHEA:30680",
+  "species": "Cellulomonas fimi",
+  "online_retrieval": false,
+  "provider_snapshots": "locally verified",
+  "rdkit_installed": false,
+  "compatibility_modules_loaded": [],
+  "candidate_count": 21,
+  "uniprot_complete": true,
+  "ncbi_complete": true,
+  "prediction": {
+    "models": [
+      "kcat",
+      "solubility",
+      "tm"
+    ],
+    "complete_scores": 21,
+    "model_coverage": {
+      "kcat": {
+        "predicted": 21
+      },
+      "solubility": {
+        "predicted": 21
+      },
+      "tm": {
+        "predicted": 21
+      }
+    }
+  },
+  "wall_seconds": 6.649719900000491
+}

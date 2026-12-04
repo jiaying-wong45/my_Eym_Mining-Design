@@ -80,6 +80,6 @@ kcat 误差单位为 log10(s⁻¹)。可溶性独立测试集的最长序列为 
 
 ## 复跑
 
-使用工作区已有的冻结模型和测量文件运行 `python -m enzyme_miner.sequence_validation --global-prediction`，从冻结快照全量重算。传入 `--ezhit-dir data/tools/ezhit --ezhit-python data/tools/compatibility_env/Scripts/python.exe` 可重新执行三种 EzHit 试验。带 RDKit 的环境可用 `--ezhit-training-archive` 复核归档。最终测试共 138 项，135 项通过，3 项跳过。
+使用工作区已有的冻结模型和测量文件运行 `python -m enzyme_miner.sequence_validation --global-prediction`，从冻结快照全量重算。传入 `--ezhit-dir data/tools/ezhit --ezhit-python data/tools/compatibility_env/Scripts/python.exe` 可重新执行三种 EzHit 试验。带 RDKit 的环境可用 `--ezhit-training-archive` 复核归档。
 
-[完整分组结果和耗时](sequence_compatibility_validation.json) · [单元测试完整日志](sequence_closure_unittest.log)
+默认环境的原始收尾记录为 135 项通过、3 项跳过。补齐独立兼容性环境后，原三项均通过，完整套件达到 **138 项通过、0 项跳过、0 项失败**。[完整分组结果和耗时](sequence_compatibility_validation.json) · [独立兼容性测试报告](sequence_compatibility_test_report.md)

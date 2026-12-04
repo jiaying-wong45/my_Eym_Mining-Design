@@ -1,0 +1,8 @@
+test_candidates_preserve_a_fixed_roster_and_exclude_known_pairs (test_compatibility.CompatibilityDataTests.test_candidates_preserve_a_fixed_roster_and_exclude_known_pairs) ... ok
+test_pair_keeps_each_measurement_and_groups_distinct_conditions (test_compatibility.CompatibilityDataTests.test_pair_keeps_each_measurement_and_groups_distinct_conditions) ... ok
+test_stereoisomers_and_directions_remain_distinct (test_compatibility.CompatibilityDataTests.test_stereoisomers_and_directions_remain_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.031s
+
+OK
