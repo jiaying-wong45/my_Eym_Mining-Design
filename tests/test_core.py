@@ -58,7 +58,8 @@ class AgentTests(unittest.TestCase):
             self.assertIsNone(solubility_artifact(root, ""))
 
     def test_unusable_artifact_does_not_mask_next_model_for_requested_host(self):
-        rows = [{"sequence": "MACDEFGHI", "performance": {}}, {"sequence": "MWVTSRQPN", "performance": {}}]
+        rows = [{"sequence": "MACDEFGHI" * 4, "performance": {}},
+                {"sequence": "MWVTSRQPN" * 4, "performance": {}}]
         features = feature_matrix(rows, "solubility")
         classifier = ExtraTreesClassifier(n_estimators=2, random_state=1).fit(features, [0, 1])
         with TemporaryDirectory() as directory:

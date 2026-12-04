@@ -7,7 +7,7 @@ import re
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
 
-from ..pipeline import seq_ok
+from ..pipeline import measurement_sequence_ok
 from .chemistry import canonical_side, check_direction, passes_phase_one, text_side
 from .inputs import local_uniprot
 
@@ -75,7 +75,7 @@ def uniprot_pool(proteins, to_master):
     for source, entry in local_uniprot():
         sequence = entry.get("sequence", {}).get("value", "")
         reviewed = "Swiss-Prot" in entry.get("entryType", "")
-        if "Viruses" in entry.get("organism", {}).get("lineage", ()) or not seq_ok(sequence, max_length=3000):
+        if "Viruses" in entry.get("organism", {}).get("lineage", ()) or not measurement_sequence_ok(sequence, max_length=3000):
             continue
         sid, protein = add_protein(proteins, sequence)
         accession = entry["primaryAccession"]
@@ -153,7 +153,7 @@ def measured_pairs(input_rows, proteins, family_lookup, rhea_index, chebi_struct
         sequence = row["sequence"].strip().upper()
         raw_left, raw_right = (text_side(originals[name]) for name in ("raw_reactants", "raw_products"))
         value, log = (finite_number(row[name]) for name in ("value", "log10_value"))
-        sequence_ok = seq_ok(sequence, max_length=3000)
+        sequence_ok = measurement_sequence_ok(sequence, max_length=3000)
         is_positive = value is not None and value > 0 and log is not None
         left = canonical_side(originals["raw_reactants"])
         right = canonical_side(originals["raw_products"])

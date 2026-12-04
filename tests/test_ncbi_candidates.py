@@ -70,7 +70,7 @@ class NCBICandidateTests(unittest.TestCase):
             write_snapshot(Path(folder) / "fixture_reaction_catalogue.json",
                            {"results": [parent], "retrieval": {"complete": True, "total": 1}})
             write_snapshot(Path(folder) / "fixture_reaction_ncbi_retrieval.json", checkpoint)
-            rows, receipt = retrieve("fixture", STEP, {}, .95, "")
+            rows, receipt = retrieve("fixture", STEP, {}, "")
         by_sequence = {row["sequence"]: row for row in rows}
         self.assertEqual(len(rows), 3)
         self.assertFalse(by_sequence[SEQUENCE]["reviewed"])

@@ -12,6 +12,8 @@ from difflib import SequenceMatcher
 from textwrap import wrap
 
 from .benchmarks import BENCHMARKS, fingerprint
+from .domain_evidence import annotated_domains
+from .long_sequence import PROTEIN_RESIDUES, sequence_metadata, valid_protein_sequence
 from .ncbi_candidates import checkpoint_name, search_routes
 from .reactions import (
     ReactionAmbiguous, ReactionCatalogUnavailable, ReactionChainMismatch, ReactionNotFound, chain_equations, equation_parts,
@@ -33,7 +35,6 @@ ALIASES = {
     "nh3": "ammonium", "nh4(+)": "ammonium", "pi": "phosphate", "o2": "oxygen",
     "h2o2": "hydrogen peroxide", "uracil riboside": "uridine",
 }
-AA = frozenset("ACDEFGHIKLMNPQRSTVWYBXZJUO")
 CURRENCY = {"water", "atp", "adp", "amp", "phosphate", "diphosphate", "h(+)", "oxygen", "coa"}
 EVIDENCE_ORDER = {"A": 0, "B": 1, "C": 2}
 EXPERIMENTAL = "ECO:0000269"
@@ -190,13 +191,10 @@ def verified_snapshot(path):
     return read_json(path)
 
 
-# Keep pairwise alignment memory bounded while accepting full-length multidomain enzymes.
-MAX_MINING_SEQUENCE_LENGTH = 5000
-
-
-def seq_ok(sequence, fragment=False, *, max_length=MAX_MINING_SEQUENCE_LENGTH):
+def measurement_sequence_ok(sequence, *, max_length):
+    """The original input policy for the frozen property model datasets."""
     return (
-        not fragment and 35 <= len(sequence) <= max_length and set(sequence) <= AA
+        35 <= len(sequence) <= max_length and set(sequence) <= PROTEIN_RESIDUES
         and sum(sequence.count(aa) for aa in "BXZJUO") / len(sequence) <= 0.05
     )
 
@@ -210,9 +208,8 @@ def evidence_ids(items):
 def read_candidate(record, step, directions, origin):
     sequence = record.get("sequence", {}).get("value", "")
     description = record.get("proteinDescription", {})
-    flags = str(description.get("flag", "")).lower()
     organism = record.get("organism", {})
-    if "Viruses" in organism.get("lineage", ()) or not seq_ok(sequence, "fragment" in flags):
+    if "Viruses" in organism.get("lineage", ()) or not valid_protein_sequence(sequence):
         return None
     name_record = description.get("recommendedName") or next(iter(description.get("submissionNames", [])), {})
     name = name_record.get("fullName", {}).get("value", "")
@@ -286,7 +283,8 @@ def read_candidate(record, step, directions, origin):
         )
     return {
         "accession": accession, "name": name, "organism": organism.get("scientificName", ""),
-        "taxonomy_id": organism.get("taxonId"), "sequence": sequence, "length": len(sequence),
+        "taxonomy_id": organism.get("taxonId"), "sequence": sequence,
+        **sequence_metadata(sequence, flag=description.get("flag")),
         "gene_names": [name for gene in record.get("genes", ()) if (name := gene.get("geneName", {}).get("value"))],
         "lineage": organism.get("lineage", []),
         "reviewed": reviewed, "evidence": level, "reason": reason, "exact_reaction_annotation": exact_match,
@@ -299,6 +297,7 @@ def read_candidate(record, step, directions, origin):
         "source": f"https://www.uniprot.org/uniprotkb/{accession}/entry",
         "ncbi": ncbi_protein_references(record), "interpro": xrefs.get("InterPro", []),
         "pfam": xrefs.get("Pfam", []), "pdb": xrefs.get("PDB", []),
+        "domain_annotations": annotated_domains(record),
         "alphafold": xrefs.get("AlphaFoldDB", []),
         "structure_links": {
             "pdb": [f"https://www.rcsb.org/structure/{key}" for key in xrefs.get("PDB", [])],
@@ -401,7 +400,7 @@ def literature_proteins(step, species="", *, alternatives=False):
             continue
         sequence = (sequences if sequence_path == path else verified_fasta(sequence_path)).get(accession, "")
         organism = experiment["organism"]
-        if not seq_ok(sequence) or (species and species.casefold() not in organism.casefold()):
+        if not valid_protein_sequence(sequence) or (species and species.casefold() not in organism.casefold()):
             continue
         is_refseq = accession.startswith("WP_")
         candidates.append({
@@ -409,7 +408,8 @@ def literature_proteins(step, species="", *, alternatives=False):
             "evidence": experiment.get("evidence", "A"), "reason": experiment["evidence_note"],
             "exact_reaction_annotation": False,
             "ec": [], "family_ec": experiment["family_ec"], "lineage": [],
-            "sequence": sequence, "length": len(sequence), "source_file": sequence_path.name,
+            "sequence": sequence, **sequence_metadata(sequence, flag=experiment.get("sequence_flag")),
+            "source_file": sequence_path.name,
             "source": (f"https://www.uniprot.org/uniprotkb/{accession}/entry" if experiment.get("sequence_database") == "uniprot"
                        else f"https://www.ncbi.nlm.nih.gov/protein/{accession}"),
             "literature_source": f"https://doi.org/{experiment.get('doi', step['doi'])}",
@@ -615,7 +615,7 @@ def apply_measurements(rows, step_id, records, metrics):
         row["performance_evidence"] = candidates
 
 
-def retrieve(key, step, directions, threshold, species, *, cluster=True):
+def retrieve(key, step, directions, species):
     cache_key = snapshot_key(key, species)
     by_id = {}
     coverage = {}
@@ -677,7 +677,7 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
             elif species and species.casefold() not in organism.get("scientificName", "").casefold():
                 reason = "outside_requested_species"
             elif not sequence:
-                recovered = {ncbi[candidate] for candidate in returned if seq_ok(ncbi[candidate])}
+                recovered = {ncbi[candidate] for candidate in returned if valid_protein_sequence(ncbi[candidate])}
                 if len(recovered) == 1:
                     sequence, = recovered
                     record = {**record, "sequence": {"value": sequence}}
@@ -685,10 +685,8 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
                     mapped += 1
                 else:
                     reason = "ambiguous_ncbi_sequence" if len(recovered) > 1 else "sequence_unavailable"
-            if reason is None and "fragment" in str(record.get("proteinDescription", {}).get("flag", "")).lower():
-                reason = "fragment_annotated"
-            if reason is None and not seq_ok(sequence):
-                reason = "sequence_outside_length_range" if not 35 <= len(sequence) <= MAX_MINING_SEQUENCE_LENGTH else "invalid_or_ambiguous_residues"
+            if reason is None and not valid_protein_sequence(sequence):
+                reason = "invalid_residues"
             if reason:
                 excluded.append({"accession": accession, "reason": reason, "ncbi_protein_ids": identifiers,
                                  "source_file": filename})
@@ -706,9 +704,11 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
                 "accession": accession, "secondary_accessions": record.get("secondaryAccessions", []),
                 "ncbi_protein_ids": identifiers, "ncbi_exact_sequence": row["ncbi_exact_sequence"],
                 "sequence_origin": sequence_origin,
+                **sequence_metadata(sequence, flag=row["sequence_flag"], partial=row["fragment"]),
                 "reviewed": row["reviewed"], "source_file": filename, "source": row["source"],
                 "ec": row["ec"], "reactions": row["reactions"], "pubmed": row["pubmed"],
                 "pfam": row["pfam"], "interpro": row["interpro"],
+                "domain_annotations": row["domain_annotations"],
                 "query_batches": record.get("_retrieval_batches", [1]),
                 "ncbi_mappings": links_by_uniprot.get(accession, []),
                 "matched_annotations": {"exact_reaction": row["exact_reaction_annotation"], "name": row["name"]},
@@ -726,11 +726,9 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
         channels = record["channels"]
         links = [link for link in record["links"] if link["status"] != "conflicting_ncbi_sequence_for_version"]
         reason = None
-        if record.get("archive_provider") == "pdb":
-            reason = "structural_chain_without_full_length_protein_record"
-        elif not channels and not links:
+        if not channels and not links:
             reason = "ncbi_no_verified_retrieval_evidence"
-        elif not seq_ok(sequence):
+        elif not valid_protein_sequence(sequence):
             reason = "ncbi_sequence_quality"
         elif species and record.get("organism") and species.casefold() not in record["organism"].casefold():
             reason = "outside_requested_species"
@@ -743,6 +741,13 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
                      "sequence": {"value": sequence},
                      "proteinDescription": {"recommendedName": {"fullName": {"value": record.get("name", "")}}}}
         candidate = read_candidate(projected, step, directions, ncbi_path.name)
+        flag = record.get("sequence_flag") or ""
+        if not flag and re.search(r"\b(?:partial|fragment)\b(?:\s*[)\]])?\s*$", record.get("name", ""), re.I):
+            flag = "partial (NCBI definition)"
+        if not flag and record.get("archive_provider") == "pdb":
+            flag = "PDB chain without a completeness annotation"
+        metadata = sequence_metadata(sequence, flag=flag, partial=record.get("partial"))
+        candidate.update(metadata)
         endpoint = f"https://www.ncbi.nlm.nih.gov/protein/{accession}"
         origins = sorted({link["sequence_origin"] for link in links} | ({"NCBI Protein"} if channels else set()))
         candidate.update(source=endpoint, reason="NCBI 检索或数据库交叉引用支持，目标反应待验证。",
@@ -751,6 +756,7 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
             "accession": accession, "secondary_accessions": [], "ncbi_protein_ids": [accession],
             "ncbi_exact_sequence": [accession], "sequence_origin": origins, "reviewed": None,
             "source_file": ncbi_path.name, "source": endpoint, "channels": channels, "ncbi_mappings": links,
+            **metadata,
             "uniparc_id": record.get("uniparc_id"),
         }]
         if accession in by_id:
@@ -763,7 +769,7 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
         else:
             by_id[accession] = candidate
         ncbi_accessions.add(accession)
-    if catalogue or checkpoint is not None:
+    if by_id:
         groups = {}
         for row in sorted(by_id.values(), key=lambda row: (row["source_file"] == ncbi_path.name, base_order(row))):
             representative = groups.setdefault(row["sequence"], row)
@@ -778,8 +784,14 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
             row["uniprot_aliases"] = sorted({alias for item in evidence for alias in item["secondary_accessions"]})
             row["ncbi"] = sorted({name for item in evidence for name in item["ncbi_protein_ids"]})
             row["ncbi_exact_sequence"] = sorted({name for item in evidence for name in item["ncbi_exact_sequence"]})
+            statuses = {item["sequence_completeness"] for item in evidence}
+            row["sequence_completeness_sources"] = sorted(statuses)
+            if "complete" in statuses:
+                row.update(fragment=False, sequence_completeness="complete")
+            elif "fragment" in statuses:
+                row.update(fragment=True, sequence_completeness="fragment")
     else:
-        rows = distinct(by_id.values(), threshold) if cluster else list(by_id.values())
+        rows = []
     retrieval = catalogue[0].get("retrieval", {}) if catalogue else {}
     ncbi_search_complete = (checkpoint or {}).get("search_complete")
     ec_cache_mismatches = {}
@@ -813,6 +825,7 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
         "uniprot_overlap_accession_records": retrieval.get("overlap_accession_records", 0),
         "pages": retrieval.get("page_count", 0), "download_error": retrieval.get("error"),
         "retained_accessions": len(by_id), "deduplicated_candidates": len(rows),
+        "sequence_completeness_counts": dict(Counter(row["sequence_completeness"] for row in by_id.values())),
         "recovered_from_ncbi": mapped, "ncbi_exact_links": sum(len(row.get("ncbi_exact_sequence", ())) for row in rows),
         "ncbi_link_mismatches": mismatch,
         "ncbi_links_without_verified_sequence": unavailable, "excluded_records": excluded,
@@ -1046,6 +1059,7 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
             solubility_model = solubility_prediction_model(expression_host)
     model_info = {}
     ranked = {}
+    raw_pools = {}
     step_results = []
     for step_index, step in enumerate(steps):
         def advance(fraction, label):
@@ -1086,8 +1100,9 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
             source_key, source_step = step_source(key, step)
             if not mining:
                 advance(0.04, "按本步反应检索数据库参考酶")
-            rows, coverage = retrieve(source_key, source_step, directions, threshold, species, cluster=not mining)
+            rows, coverage = retrieve(source_key, source_step, directions, species)
             if mining:
+                raw_pools[step["id"]] = rows
                 alternatives = literature_proteins(step, species, alternatives=True) if step.get("alternatives") else []
                 if step.get("experiments"):
                     alternatives += literature_proteins(step, species)
@@ -1126,6 +1141,10 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
             prediction = {
                 "models": list(used), "missing_models": [metric for metric in weights if metric not in used],
                 "activity_context": activity, "candidate_count": len(rows), "missing_reasons": missing_reasons,
+                "model_coverage": {
+                    metric: dict(Counter(row.get("prediction_status", {}).get(metric, "missing") for row in rows))
+                    for metric in weights
+                },
             }
         ordered = score(rows, weights)
         if structural_search and not mining and step["role"] != "chemical":
@@ -1176,7 +1195,7 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
         "literature_observations": case["observations"],
         "literature_activity": read_json(BENCHMARKS / "ctp_table_1.json", []) if key == "ctp" else [],
         "compatibility": cascade(case, steps) if route_source == "curated_route" else None,
-        "candidate_pool": ranked,
+        "candidate_pool": ranked, "raw_candidate_pool": raw_pools,
         "benchmark": benchmark(key, steps, ranked, limit),
     }
 

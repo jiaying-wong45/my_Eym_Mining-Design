@@ -213,9 +213,9 @@ def cellobiose_summary(path, before):
     for name, block in snapshot.items():
         records = block["records"]
         entries.update(row["Entry"] for row in records)
-        accepted = merge_stage(pool, records, name)
+        accepted = merge_stage(pool, records, name, historical_quality_policy=True)
         exclusions = [{"accession": row["Entry"], "reason": reason} for row in records
-                      if (reason := exclusion_reason(row))]
+                      if (reason := exclusion_reason(row, historical_quality_policy=True))]
         channels[name] = {"query": block["query"], "database_matches": block["total"], "downloaded": len(records),
                           "pages": len(block["pages"]), "complete": block["complete"],
                           "accepted_records": accepted, "excluded_records": exclusions, "error": block["error"]}

@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import math
+import warnings
 import unicodedata
 from functools import lru_cache
 from pathlib import Path
@@ -22,7 +23,8 @@ from sklearn.model_selection import GroupShuffleSplit
 
 from .activity import activity_missing_message
 from .benchmarks import BENCHMARKS, fingerprint
-from .pipeline import read_json, seq_ok
+from .long_sequence import residue_batches
+from .pipeline import measurement_sequence_ok, read_json
 from .sources import RAW, ROOT, digest, write_json
 
 ALPHABET = "ACDEFGHIKLMNPQRSTVWY"
@@ -61,7 +63,7 @@ def measurements(name, kind, excluded):
     for row in csv_rows(RAW / name):
         sequence = (field(row, "sequence", "seq", "protein_sequence", "fasta") or "").upper().strip()
         accession = field(row, "uniprot", "proteinid", "accession") or ""
-        if not seq_ok(sequence, max_length=3000) or fingerprint(sequence) in excluded or accession in EXCLUDED_HT_ACCESSIONS:
+        if not measurement_sequence_ok(sequence, max_length=3000) or fingerprint(sequence) in excluded or accession in EXCLUDED_HT_ACCESSIONS:
             continue
         group = field(row, "sequence_40cluster", "cluster#", "partition") or fingerprint(sequence)
         conditions = []
@@ -151,6 +153,10 @@ def esm_embeddings(sequences, model_name, device):
     from transformers import AutoTokenizer, EsmModel
 
     unique = list(dict.fromkeys(sequences))
+    capped = sum(len(sequence) > 1022 for sequence in unique)
+    if capped:
+        warnings.warn(f"Legacy ESM2 training uses a 1022-residue prefix for {capped} unique sequences.",
+                      RuntimeWarning, stacklevel=2)
     embedder = EsmModel.from_pretrained(model_name, use_safetensors=True).eval().to(device)
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     output = {}
@@ -174,7 +180,7 @@ def feature_matrix(rows, kind, encoder="composition", esm_model=DEFAULT_ESM, dev
     sequences = [row["sequence"] for row in rows]
     sequence_hash = FeatureHasher(n_features=DIPEPTIDE_FEATURES, input_type="string", alternate_sign=False)
     dipeptides = sequence_hash.transform(ngrams(sequence, (2,)) for sequence in sequences).toarray()
-    lengths = np.array([len(sequence) - 1 for sequence in sequences])
+    lengths = np.array([max(1, len(sequence) - 1) for sequence in sequences])
     blocks = [np.array([composition(sequence) for sequence in sequences]), dipeptides / lengths[:, None]]
     if encoder == "esm2":
         blocks.append(esm_embeddings(sequences, esm_model, device))
@@ -364,6 +370,45 @@ def solubility_prediction_model(expression_host):
     return None
 
 
+def composition_eligibility(row):
+    if row.get("fragment") is True:
+        return "annotated_fragment"
+    sequence = row["sequence"]
+    if not 35 <= len(sequence) <= 3000:
+        return "outside_frozen_model_length_policy"
+    if not measurement_sequence_ok(sequence, max_length=3000):
+        return "outside_frozen_model_residue_policy"
+    return None
+
+
+def predict_composition(estimator, inputs, kind):
+    """Run the original CPU estimator in bounded batches and retry smaller batches on memory failure."""
+    def run(indexes):
+        try:
+            features = feature_matrix([inputs[index] for index in indexes], kind)
+            if kind == "solubility":
+                values = estimator.predict_proba(features)[:, list(estimator.classes_).index(1)]
+            else:
+                values = estimator.predict(features)
+            if len(values) != len(indexes):
+                raise ValueError("Unexpected prediction count")
+        except (MemoryError, RuntimeError) as error:
+            if len(indexes) > 1 and (isinstance(error, MemoryError) or "out of memory" in str(error).lower()):
+                half = len(indexes) // 2
+                yield from run(indexes[:half])
+                yield from run(indexes[half:])
+            else:
+                yield from ((index, None, type(error).__name__) for index in indexes)
+        except (ValueError, TypeError, ArithmeticError, AttributeError, IndexError) as error:
+            yield from ((index, None, type(error).__name__) for index in indexes)
+        else:
+            yield from ((index, value, None) for index, value in zip(indexes, values, strict=True))
+
+    sizes = [(index, len(row["sequence"])) for index, row in enumerate(inputs)]
+    for batch in residue_batches(sizes, max_tokens=128_000):
+        yield from run(batch)
+
+
 def predict_baselines(rows, weights, *, activity=None, expression_host=None, solubility_model=AUTO_SOLUBILITY_MODEL,
                       missing_reasons=None):
     reasons = missing_reasons if missing_reasons is not None else {}
@@ -374,6 +419,16 @@ def predict_baselines(rows, weights, *, activity=None, expression_host=None, sol
     base = ROOT / "results" / "models"
     used = {}
     for kind in metrics:
+        eligible = []
+        for row in rows:
+            if reason := composition_eligibility(row):
+                row.setdefault("prediction_status", {})[kind] = "unsupported_input"
+                row.setdefault("prediction_missing_reasons", {})[kind] = reason
+            else:
+                eligible.append(row)
+        if not eligible:
+            reasons[kind] = "本步候选均超出本地模型的输入适用范围"
+            continue
         if kind == "kcat" and not (activity or {}).get("substrate"):
             reasons[kind] = activity_missing_message(activity)
             continue
@@ -411,26 +466,11 @@ def predict_baselines(rows, weights, *, activity=None, expression_host=None, sol
                 "model_name": card["model_name"],
             }
         inputs = [{**row, "substrate": activity["substrate"], "conditions": activity["conditions"]}
-                  for row in rows] if kind == "kcat" else rows
-        try:
-            features = feature_matrix(inputs, kind)
-        except (ValueError, TypeError, ArithmeticError) as error:
-            reasons[kind] = f"无法将本步预测输入编码为模型特征（{type(error).__name__}）"
-            continue
-        try:
-            if kind == "solubility":
-                predicted = estimator.predict_proba(features)[:, list(estimator.classes_).index(1)]
-            else:
-                predicted = estimator.predict(features)
-            if len(predicted) != len(rows):
-                reasons[kind] = "模型返回的预测条数与本步候选数不一致"
-                continue
-        except (ValueError, TypeError, ArithmeticError, RuntimeError, AttributeError, IndexError) as error:
-            reasons[kind] = f"{card['model_name']} 推理失败（{type(error).__name__}）"
-            continue
+                  for row in eligible] if kind == "kcat" else eligible
         spread = card.get("validation_absolute_residual_p90")
         available = 0
-        for row, estimate in zip(rows, predicted, strict=True):
+        for index, estimate, error in predict_composition(estimator, inputs, kind):
+            row = eligible[index]
             value = numeric(estimate)
             if kind == "kcat" and value is not None:
                 try:
@@ -438,14 +478,17 @@ def predict_baselines(rows, weights, *, activity=None, expression_host=None, sol
                 except OverflowError:
                     value = None
             if value is None or not math.isfinite(value):
-                row.setdefault("prediction_missing_reasons", {})[kind] = "模型对该候选酶未返回可用数值"
+                row.setdefault("prediction_status", {})[kind] = "inference_failed"
+                row.setdefault("prediction_missing_reasons", {})[kind] = error or "non_finite_output"
                 continue
             available += 1
+            row.setdefault("prediction_status", {})[kind] = "predicted"
             row["performance"][kind] = value
             row.setdefault("performance_evidence", {})[kind] = {
                 "value": value, "origin": "exploratory_baseline", "endpoint": card["target"],
                 "model_sha256": card["artifact_sha256"], "case_calibration": None,
                 "external_validation_residual_p90": spread,
+                "sequence_input": "full_sequence",
                 **host_details,
             }
             if kind == "kcat":
@@ -459,6 +502,12 @@ def predict_baselines(rows, weights, *, activity=None, expression_host=None, sol
             "test_metrics": card.get("metrics", {}), "n_test": card.get("n_test"),
             **host_details,
         }
+    for row in rows:
+        for kind in metrics:
+            statuses = row.setdefault("prediction_status", {})
+            if kind not in statuses:
+                statuses[kind] = "missing_prerequisite"
+                row.setdefault("prediction_missing_reasons", {})[kind] = reasons.get(kind, "model_unavailable")
     return used
 
 

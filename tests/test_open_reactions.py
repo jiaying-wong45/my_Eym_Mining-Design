@@ -105,7 +105,9 @@ class OpenReactionTests(unittest.TestCase):
             seed = resolve_seed("A6N339", {}, False, lambda *args, **kwargs: None)
         self.assertEqual(seed["length"], 3800)
         record["proteinDescription"] = {"flag": "Fragment"}
-        self.assertIsNone(read_candidate(record, {"rhea": []}, {}, "fixture"))
+        fragment = read_candidate(record, {"rhea": []}, {}, "fixture")
+        self.assertEqual(fragment["sequence"], record["sequence"]["value"])
+        self.assertTrue(fragment["fragment"])
 
     def test_nucleotide_seed_uses_only_verified_matching_cds_annotations(self):
         rows = [">Feature gb|MG423617.1|\n", "1\t10\tgene\n", "\t\t\tprotein_id\tgb|ABC12345.1|\n",

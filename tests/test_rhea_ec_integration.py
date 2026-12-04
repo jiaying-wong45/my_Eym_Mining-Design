@@ -66,7 +66,7 @@ class RheaEcIntegrationTests(unittest.TestCase):
                 self.cache("fixture_reaction_ncbi_retrieval.json", {
                     "search_complete": True, "channels": {key: {"query": value} for key, value in routes.items()},
                 })
-                _, receipt = retrieve("fixture", step, {}, .95, "")
+                _, receipt = retrieve("fixture", step, {}, "")
                 self.assertEqual(receipt["retrieval_complete"], complete)
                 self.assertEqual(receipt["ncbi_search_complete"], complete)
                 self.assertEqual(set(receipt["ec_query_cache_mismatches"]), set() if complete else {"uniprot", "ncbi"})

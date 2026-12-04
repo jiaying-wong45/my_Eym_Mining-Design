@@ -1,0 +1,1715 @@
+{
+  "hardware": "CPU-only",
+  "prediction_devices": {
+    "composition": "CPU",
+    "ezhit_pilot": "CPU"
+  },
+  "length_bins": [
+    [
+      1,
+      34
+    ],
+    [
+      35,
+      500
+    ],
+    [
+      501,
+      1022
+    ],
+    [
+      1023,
+      1500
+    ],
+    [
+      1501,
+      3000
+    ],
+    [
+      3001,
+      5000
+    ],
+    [
+      5001,
+      null
+    ]
+  ],
+  "property_results": {
+    "kcat": {
+      "split": "CatPred 作者 40% 子集留出并移除冲突簇",
+      "source_sha256": {
+        "kcat.csv": "1b42e2523be7ae55959fc277d1873713812e8000090bf4512c100e66c827f949",
+        "kcat_ood40.csv": "67b548cd7a3cb3f2ed344702a7d0e1ffa5a54128c3cd02f224081023b619a74e"
+      },
+      "model_sha256": "381f04e6f35b9945fdf6aaafefc17bcd82413a96425a7e86b31d5e9380511288",
+      "archived_predictions_sha256": "2ae7ddee88b7eab685dc35e808f5ff441f6533141748a6a0ec13c26882b94768",
+      "max_absolute_delta_from_archived_prediction": 1.3322676295501878e-15,
+      "full_sequence": {
+        "wall_seconds": 0.13766739999937272,
+        "peak_gpu_bytes": null,
+        "bins": {
+          "1–34": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "35–500": {
+            "labels": 120,
+            "scored": 120,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 1.2549076575501146,
+              "rmse": 1.6331203296010859,
+              "pearson": 0.4194354036620908,
+              "spearman": 0.31997916490629114
+            }
+          },
+          "501–1022": {
+            "labels": 36,
+            "scored": 36,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 1.1902157991466495,
+              "rmse": 1.4752928265070322,
+              "pearson": 0.23690876213361234,
+              "spearman": 0.29178196855580785
+            }
+          },
+          "1023–1500": {
+            "labels": 2,
+            "scored": 2,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 0.18369317711438715,
+              "rmse": 0.2511056198718468,
+              "pearson": 1.0,
+              "spearman": 0.9999999999999999
+            }
+          },
+          "1501–3000": {
+            "labels": 2,
+            "scored": 2,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 1.8452819717546127,
+              "rmse": 2.09532049734617,
+              "pearson": 1.0,
+              "spearman": 0.9999999999999999
+            }
+          },
+          "3001–5000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "≥5001": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          }
+        }
+      },
+      "prefix_1022_sensitivity": {
+        "wall_seconds": 0.09896599999956379,
+        "peak_gpu_bytes": null,
+        "bins": {
+          "1–34": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "35–500": {
+            "labels": 120,
+            "scored": 120,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 1.2549076575501146,
+              "rmse": 1.6331203296010857,
+              "pearson": 0.41943540366209076,
+              "spearman": 0.31997916490629114
+            }
+          },
+          "501–1022": {
+            "labels": 36,
+            "scored": 36,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 1.1902157991466495,
+              "rmse": 1.4752928265070322,
+              "pearson": 0.2369087621336124,
+              "spearman": 0.29178196855580785
+            }
+          },
+          "1023–1500": {
+            "labels": 2,
+            "scored": 2,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 0.36284447574466405,
+              "rmse": 0.5048545715854242,
+              "pearson": -1.0,
+              "spearman": -0.9999999999999999
+            }
+          },
+          "1501–3000": {
+            "labels": 2,
+            "scored": 2,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 1.8231902925550476,
+              "rmse": 2.0901387701782634,
+              "pearson": 1.0,
+              "spearman": 0.9999999999999999
+            }
+          },
+          "3001–5000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "≥5001": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          }
+        }
+      },
+      "failed_test_records": []
+    },
+    "tm": {
+      "split": "TmProt 作者 ProMelt 25% 最大序列一致性划分",
+      "source_sha256": {
+        "test_promelt_seq.csv": "ef6ab8bf24305f12480a827079fc7b209edba0fcf8e56f079ad4103ded8a5da4",
+        "train_promelt_seq.csv": "801c6dcc39bf99ed4aa9951c0259afdcc9e9d2167e5c50e5c088d101a206949f"
+      },
+      "model_sha256": "b7a87cd16e1f89c1ad18b532285e18456585e2bb4277d96a5b9db0b3b867b7a0",
+      "archived_predictions_sha256": "e70f2b030af17288ea60647113c2fed29d268fa23644c5fedce70ff0c19fa4e0",
+      "max_absolute_delta_from_archived_prediction": 2.842170943040401e-14,
+      "full_sequence": {
+        "wall_seconds": 3.3607833000005485,
+        "peak_gpu_bytes": null,
+        "bins": {
+          "1–34": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "35–500": {
+            "labels": 4038,
+            "scored": 4038,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 5.5795340364080666,
+              "rmse": 7.440550217654807,
+              "pearson": 0.737103376263376,
+              "spearman": 0.4470429396380504
+            }
+          },
+          "501–1022": {
+            "labels": 1804,
+            "scored": 1804,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 4.330177487571601,
+              "rmse": 5.707671281745491,
+              "pearson": 0.7289274514292926,
+              "spearman": 0.41118256977259077
+            }
+          },
+          "1023–1500": {
+            "labels": 398,
+            "scored": 398,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 3.805393937337729,
+              "rmse": 5.0881711127103495,
+              "pearson": 0.5428761586251746,
+              "spearman": 0.3574446892306943
+            }
+          },
+          "1501–3000": {
+            "labels": 158,
+            "scored": 158,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 4.138916688119726,
+              "rmse": 5.756002469262881,
+              "pearson": 0.6445856311969327,
+              "spearman": 0.3444566651013802
+            }
+          },
+          "3001–5000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "≥5001": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          }
+        }
+      },
+      "prefix_1022_sensitivity": {
+        "wall_seconds": 3.299832400000014,
+        "peak_gpu_bytes": null,
+        "bins": {
+          "1–34": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "35–500": {
+            "labels": 4038,
+            "scored": 4038,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 5.5795340364080666,
+              "rmse": 7.440550217654807,
+              "pearson": 0.737103376263376,
+              "spearman": 0.4470429396380504
+            }
+          },
+          "501–1022": {
+            "labels": 1804,
+            "scored": 1804,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 4.3301774875716,
+              "rmse": 5.707671281745491,
+              "pearson": 0.7289274514292927,
+              "spearman": 0.41118256977259077
+            }
+          },
+          "1023–1500": {
+            "labels": 398,
+            "scored": 398,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 3.7983647869556108,
+              "rmse": 5.133193121297474,
+              "pearson": 0.5308899193186468,
+              "spearman": 0.35389155344558715
+            }
+          },
+          "1501–3000": {
+            "labels": 158,
+            "scored": 158,
+            "coverage": 1.0,
+            "metrics": {
+              "mae": 4.1770516014240515,
+              "rmse": 5.754326709985578,
+              "pearson": 0.6036281185133626,
+              "spearman": 0.2739185464196088
+            }
+          },
+          "3001–5000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "≥5001": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          }
+        }
+      },
+      "failed_test_records": []
+    },
+    "solubility": {
+      "split": "NetSolP 作者 PSI Biology 训练及独立 NESG 测试集",
+      "source_sha256": {
+        "NESG_testset.csv": "2e1add8a80bf4ef90efc600c8b5302e68f43c1339c922b8d003da8f405bb99fd",
+        "PSI_Biology_solubility_trainset.csv": "6c25f1fe86895276ccc8cf909033e9fe4e27fb47be09557d3cefaf37622f31dc"
+      },
+      "model_sha256": "73bd03ba82dde66db855955ea265d80529e0c3cb22ece8c02233073d4bf5def3",
+      "archived_predictions_sha256": "ec3c9fe79b6e38bdb268990942415fda1367070d78adc4c67ee23bde3ba7f937",
+      "max_absolute_delta_from_archived_prediction": 4.440892098500626e-16,
+      "full_sequence": {
+        "wall_seconds": 0.39459549999992305,
+        "peak_gpu_bytes": null,
+        "bins": {
+          "1–34": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "35–500": {
+            "labels": 1301,
+            "scored": 1301,
+            "coverage": 1.0,
+            "metrics": {
+              "auroc": 0.6640795661895094,
+              "auprc": 0.7757933827587524,
+              "brier": 0.21250852611890098
+            }
+          },
+          "501–1022": {
+            "labels": 22,
+            "scored": 22,
+            "coverage": 1.0,
+            "metrics": {
+              "auroc": 0.9238095238095239,
+              "auprc": 0.8010204081632653,
+              "brier": 0.28829774700126265
+            }
+          },
+          "1023–1500": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "1501–3000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "3001–5000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "≥5001": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          }
+        }
+      },
+      "prefix_1022_sensitivity": {
+        "wall_seconds": 0.3867175000004863,
+        "peak_gpu_bytes": null,
+        "bins": {
+          "1–34": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "35–500": {
+            "labels": 1301,
+            "scored": 1301,
+            "coverage": 1.0,
+            "metrics": {
+              "auroc": 0.6640937010099973,
+              "auprc": 0.7758075882165385,
+              "brier": 0.21250852611890098
+            }
+          },
+          "501–1022": {
+            "labels": 22,
+            "scored": 22,
+            "coverage": 1.0,
+            "metrics": {
+              "auroc": 0.9238095238095239,
+              "auprc": 0.8010204081632653,
+              "brier": 0.28829774700126265
+            }
+          },
+          "1023–1500": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "1501–3000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "3001–5000": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          },
+          "≥5001": {
+            "labels": 0,
+            "scored": 0,
+            "coverage": null,
+            "metrics": null
+          }
+        }
+      },
+      "failed_test_records": []
+    }
+  },
+  "panel_screening_kcat_only": {
+    "gao2014": {
+      "unique_proteins": 5,
+      "length_histogram": {
+        "35–500": 1,
+        "501–1022": 4
+      },
+      "queries": [
+        {
+          "query": "cellobiose_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 1,
+              "scored": 1,
+              "measured_positives": 1,
+              "top_k": {
+                "phenotyped": 1,
+                "detected": 1,
+                "assay_non_detections": 0,
+                "AUROC": null,
+                "AUPRC_AP": null,
+                "kcat_ndcg": null,
+                "MRR": 1.0,
+                "Hit@1": 1.0,
+                "Recall@1": 1.0,
+                "ExpectedActives@1": 1.0,
+                "Precision@1": 1.0
+              },
+              "wall_seconds": 0.028571600000759645
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 4,
+              "scored": 4,
+              "measured_positives": 1,
+              "top_k": {
+                "phenotyped": 4,
+                "detected": 1,
+                "assay_non_detections": 3,
+                "AUROC": 1.0,
+                "AUPRC_AP": 1.0,
+                "kcat_ndcg": null,
+                "MRR": 1.0,
+                "Hit@4": 1.0,
+                "Recall@4": 1.0,
+                "ExpectedActives@4": 1.0,
+                "Precision@4": 0.25
+              },
+              "wall_seconds": 0.030988200000138022
+            }
+          }
+        },
+        {
+          "query": "sophorose_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 1,
+              "scored": 1,
+              "measured_positives": 1,
+              "top_k": {
+                "phenotyped": 1,
+                "detected": 1,
+                "assay_non_detections": 0,
+                "AUROC": null,
+                "AUPRC_AP": null,
+                "kcat_ndcg": null,
+                "MRR": 1.0,
+                "Hit@1": 1.0,
+                "Recall@1": 1.0,
+                "ExpectedActives@1": 1.0,
+                "Precision@1": 1.0
+              },
+              "wall_seconds": 0.030573399999411777
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 4,
+              "scored": 4,
+              "measured_positives": 1,
+              "top_k": {
+                "phenotyped": 4,
+                "detected": 1,
+                "assay_non_detections": 3,
+                "AUROC": 1.0,
+                "AUPRC_AP": 1.0,
+                "kcat_ndcg": null,
+                "MRR": 1.0,
+                "Hit@4": 1.0,
+                "Recall@4": 1.0,
+                "ExpectedActives@4": 1.0,
+                "Precision@4": 0.25
+              },
+              "wall_seconds": 0.030836800000543008
+            }
+          }
+        },
+        {
+          "query": "laminaribiose_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 1,
+              "scored": 1,
+              "measured_positives": 1,
+              "top_k": {
+                "phenotyped": 1,
+                "detected": 1,
+                "assay_non_detections": 0,
+                "AUROC": null,
+                "AUPRC_AP": null,
+                "kcat_ndcg": null,
+                "MRR": 1.0,
+                "Hit@1": 1.0,
+                "Recall@1": 1.0,
+                "ExpectedActives@1": 1.0,
+                "Precision@1": 1.0
+              },
+              "wall_seconds": 0.029745200000434124
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 4,
+              "scored": 4,
+              "measured_positives": 1,
+              "top_k": {
+                "phenotyped": 4,
+                "detected": 1,
+                "assay_non_detections": 3,
+                "AUROC": 1.0,
+                "AUPRC_AP": 1.0,
+                "kcat_ndcg": null,
+                "MRR": 1.0,
+                "Hit@4": 1.0,
+                "Recall@4": 1.0,
+                "ExpectedActives@4": 1.0,
+                "Precision@4": 0.25
+              },
+              "wall_seconds": 0.030529200000273704
+            }
+          }
+        },
+        {
+          "query": "xylobiose_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 1,
+              "scored": 1,
+              "measured_positives": 0,
+              "top_k": {
+                "phenotyped": 1,
+                "detected": 0,
+                "assay_non_detections": 1,
+                "AUROC": null,
+                "AUPRC_AP": null,
+                "kcat_ndcg": null
+              },
+              "wall_seconds": 0.02918020000015531
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 4,
+              "scored": 4,
+              "measured_positives": 1,
+              "top_k": {
+                "phenotyped": 4,
+                "detected": 1,
+                "assay_non_detections": 3,
+                "AUROC": 0.33333333333333337,
+                "AUPRC_AP": 0.3333333333333333,
+                "kcat_ndcg": null,
+                "MRR": 0.3333333333333333,
+                "Hit@4": 1.0,
+                "Recall@4": 1.0,
+                "ExpectedActives@4": 1.0,
+                "Precision@4": 0.25
+              },
+              "wall_seconds": 0.03223089999937656
+            }
+          }
+        },
+        {
+          "query": "pnp_beta_glucoside_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 1,
+              "scored": 1,
+              "measured_positives": 1,
+              "top_k": {
+                "phenotyped": 1,
+                "detected": 1,
+                "assay_non_detections": 0,
+                "AUROC": null,
+                "AUPRC_AP": null,
+                "kcat_ndcg": null,
+                "MRR": 1.0,
+                "Hit@1": 1.0,
+                "Recall@1": 1.0,
+                "ExpectedActives@1": 1.0,
+                "Precision@1": 1.0
+              },
+              "wall_seconds": 0.029266399999869463
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 4,
+              "scored": 4,
+              "measured_positives": 3,
+              "top_k": {
+                "phenotyped": 4,
+                "detected": 3,
+                "assay_non_detections": 1,
+                "AUROC": 0.6666666666666666,
+                "AUPRC_AP": 0.9166666666666665,
+                "kcat_ndcg": null,
+                "MRR": 1.0,
+                "Hit@4": 1.0,
+                "Recall@4": 1.0,
+                "ExpectedActives@4": 3.0,
+                "Precision@4": 0.75
+              },
+              "wall_seconds": 0.031213799999932235
+            }
+          }
+        }
+      ]
+    },
+    "esterase2018": {
+      "unique_proteins": 124,
+      "length_histogram": {
+        "35–500": 116,
+        "501–1022": 8
+      },
+      "queries": [
+        {
+          "query": "hexyl_acetate_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 116,
+              "scored": 116,
+              "measured_positives": 27,
+              "top_k": {
+                "phenotyped": 116,
+                "detected": 27,
+                "assay_non_detections": 89,
+                "AUROC": 0.5168539325842696,
+                "AUPRC_AP": 0.25366172336506626,
+                "kcat_ndcg": null,
+                "MRR": 0.14285714285714285,
+                "Hit@5": 0.0,
+                "Recall@5": 0.0,
+                "ExpectedActives@5": 0.0,
+                "Precision@5": 0.0,
+                "assay_readout_ndcg": 0.0,
+                "top_k_mean_assay_readout": 0.0
+              },
+              "wall_seconds": 0.07138639999993757
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 8,
+              "scored": 8,
+              "measured_positives": 0,
+              "top_k": {
+                "phenotyped": 8,
+                "detected": 0,
+                "assay_non_detections": 8,
+                "AUROC": null,
+                "AUPRC_AP": null,
+                "kcat_ndcg": null,
+                "top_k_mean_assay_readout": 0.0
+              },
+              "wall_seconds": 0.033317800000077114
+            }
+          }
+        },
+        {
+          "query": "octyl_acetate_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 116,
+              "scored": 116,
+              "measured_positives": 26,
+              "top_k": {
+                "phenotyped": 116,
+                "detected": 26,
+                "assay_non_detections": 90,
+                "AUROC": 0.5038461538461538,
+                "AUPRC_AP": 0.2430615895040666,
+                "kcat_ndcg": null,
+                "MRR": 0.16666666666666666,
+                "Hit@5": 0.0,
+                "Recall@5": 0.0,
+                "ExpectedActives@5": 0.0,
+                "Precision@5": 0.0,
+                "assay_readout_ndcg": 0.0,
+                "top_k_mean_assay_readout": 0.0
+              },
+              "wall_seconds": 0.07516070000019681
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 8,
+              "scored": 8,
+              "measured_positives": 1,
+              "top_k": {
+                "phenotyped": 8,
+                "detected": 1,
+                "assay_non_detections": 7,
+                "AUROC": 0.7142857142857143,
+                "AUPRC_AP": 0.3333333333333333,
+                "kcat_ndcg": null,
+                "MRR": 0.3333333333333333,
+                "Hit@5": 1.0,
+                "Recall@5": 1.0,
+                "ExpectedActives@5": 1.0,
+                "Precision@5": 0.2,
+                "assay_readout_ndcg": 0.5,
+                "top_k_mean_assay_readout": 0.57046
+              },
+              "wall_seconds": 0.04455390000020998
+            }
+          }
+        },
+        {
+          "query": "ethyl_acetate_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 116,
+              "scored": 116,
+              "measured_positives": 8,
+              "top_k": {
+                "phenotyped": 116,
+                "detected": 8,
+                "assay_non_detections": 108,
+                "AUROC": 0.6342592592592592,
+                "AUPRC_AP": 0.11630035649123666,
+                "kcat_ndcg": null,
+                "MRR": 0.125,
+                "Hit@5": 0.0,
+                "Recall@5": 0.0,
+                "ExpectedActives@5": 0.0,
+                "Precision@5": 0.0,
+                "assay_readout_ndcg": 0.0,
+                "top_k_mean_assay_readout": 0.0
+              },
+              "wall_seconds": 0.07363579999946523
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 8,
+              "scored": 8,
+              "measured_positives": 0,
+              "top_k": {
+                "phenotyped": 8,
+                "detected": 0,
+                "assay_non_detections": 8,
+                "AUROC": null,
+                "AUPRC_AP": null,
+                "kcat_ndcg": null,
+                "top_k_mean_assay_readout": 0.0
+              },
+              "wall_seconds": 0.04552510000030452
+            }
+          }
+        },
+        {
+          "query": "propyl_acetate_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 116,
+              "scored": 116,
+              "measured_positives": 30,
+              "top_k": {
+                "phenotyped": 116,
+                "detected": 30,
+                "assay_non_detections": 86,
+                "AUROC": 0.6186046511627906,
+                "AUPRC_AP": 0.3716682511867455,
+                "kcat_ndcg": null,
+                "MRR": 0.5,
+                "Hit@5": 1.0,
+                "Recall@5": 0.1,
+                "ExpectedActives@5": 3.0,
+                "Precision@5": 0.6,
+                "assay_readout_ndcg": 0.36733737013766715,
+                "top_k_mean_assay_readout": 2475.81976
+              },
+              "wall_seconds": 0.07361630000013974
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 8,
+              "scored": 8,
+              "measured_positives": 1,
+              "top_k": {
+                "phenotyped": 8,
+                "detected": 1,
+                "assay_non_detections": 7,
+                "AUROC": 0.2857142857142857,
+                "AUPRC_AP": 0.16666666666666666,
+                "kcat_ndcg": null,
+                "MRR": 0.16666666666666666,
+                "Hit@5": 0.0,
+                "Recall@5": 0.0,
+                "ExpectedActives@5": 0.0,
+                "Precision@5": 0.0,
+                "assay_readout_ndcg": 0.0,
+                "top_k_mean_assay_readout": 0.0
+              },
+              "wall_seconds": 0.03503990000081103
+            }
+          }
+        },
+        {
+          "query": "butyl_acetate_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 116,
+              "scored": 116,
+              "measured_positives": 30,
+              "top_k": {
+                "phenotyped": 116,
+                "detected": 30,
+                "assay_non_detections": 86,
+                "AUROC": 0.6093023255813954,
+                "AUPRC_AP": 0.437225532053079,
+                "kcat_ndcg": null,
+                "MRR": 1.0,
+                "Hit@5": 1.0,
+                "Recall@5": 0.13333333333333333,
+                "ExpectedActives@5": 4.0,
+                "Precision@5": 0.8,
+                "assay_readout_ndcg": 0.12380033346620416,
+                "top_k_mean_assay_readout": 1294.5471000000002
+              },
+              "wall_seconds": 0.06217560000004596
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 8,
+              "scored": 8,
+              "measured_positives": 2,
+              "top_k": {
+                "phenotyped": 8,
+                "detected": 2,
+                "assay_non_detections": 6,
+                "AUROC": 0.33333333333333337,
+                "AUPRC_AP": 0.29166666666666663,
+                "kcat_ndcg": null,
+                "MRR": 0.3333333333333333,
+                "Hit@5": 1.0,
+                "Recall@5": 0.5,
+                "ExpectedActives@5": 1.0,
+                "Precision@5": 0.2,
+                "assay_readout_ndcg": 0.3182376621691411,
+                "top_k_mean_assay_readout": 45.4945
+              },
+              "wall_seconds": 0.03377120000004652
+            }
+          }
+        }
+      ]
+    },
+    "huang2015": {
+      "unique_proteins": 214,
+      "length_histogram": {
+        "35–500": 212,
+        "501–1022": 2
+      },
+      "queries": [
+        {
+          "query": "d_ribose_5_phosphate_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 212,
+              "scored": 212,
+              "measured_positives": 52,
+              "top_k": {
+                "phenotyped": 212,
+                "detected": 52,
+                "assay_non_detections": 160,
+                "AUROC": 0.5667067307692307,
+                "AUPRC_AP": 0.3219980651947653,
+                "kcat_ndcg": null,
+                "MRR": 0.5,
+                "Hit@5": 1.0,
+                "Recall@5": 0.057692307692307696,
+                "ExpectedActives@5": 3.0,
+                "Precision@5": 0.6,
+                "assay_readout_ndcg": 0.39389481327483233,
+                "top_k_mean_assay_readout": 0.23329999999999992
+              },
+              "wall_seconds": 0.10134770000058779
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 2,
+              "scored": 2,
+              "measured_positives": 0,
+              "top_k": {
+                "phenotyped": 2,
+                "detected": 0,
+                "assay_non_detections": 2,
+                "AUROC": null,
+                "AUPRC_AP": null,
+                "kcat_ndcg": null,
+                "assay_readout_ndcg": 1.0,
+                "top_k_mean_assay_readout": 0.014250000000000013
+              },
+              "wall_seconds": 0.02979570000024978
+            }
+          }
+        },
+        {
+          "query": "d_galactose_6_phosphate_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 212,
+              "scored": 212,
+              "measured_positives": 32,
+              "top_k": {
+                "phenotyped": 212,
+                "detected": 32,
+                "assay_non_detections": 180,
+                "AUROC": 0.5947916666666666,
+                "AUPRC_AP": 0.26917339264606205,
+                "kcat_ndcg": null,
+                "MRR": 1.0,
+                "Hit@5": 1.0,
+                "Recall@5": 0.0625,
+                "ExpectedActives@5": 2.0,
+                "Precision@5": 0.4,
+                "assay_readout_ndcg": 0.35639581020751504,
+                "top_k_mean_assay_readout": 0.14510000000000003
+              },
+              "wall_seconds": 0.10479369999939081
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 2,
+              "scored": 2,
+              "measured_positives": 0,
+              "top_k": {
+                "phenotyped": 2,
+                "detected": 0,
+                "assay_non_detections": 2,
+                "AUROC": null,
+                "AUPRC_AP": null,
+                "kcat_ndcg": null,
+                "assay_readout_ndcg": 1.0,
+                "top_k_mean_assay_readout": 0.05950000000000001
+              },
+              "wall_seconds": 0.02942339999935939
+            }
+          }
+        },
+        {
+          "query": "d_glucose_6_phosphate_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 212,
+              "scored": 212,
+              "measured_positives": 46,
+              "top_k": {
+                "phenotyped": 212,
+                "detected": 46,
+                "assay_non_detections": 166,
+                "AUROC": 0.5188580408590885,
+                "AUPRC_AP": 0.23106489521897752,
+                "kcat_ndcg": null,
+                "MRR": 0.16666666666666666,
+                "Hit@5": 0.0,
+                "Recall@5": 0.0,
+                "ExpectedActives@5": 0.0,
+                "Precision@5": 0.0,
+                "assay_readout_ndcg": 0.06375960555067668,
+                "top_k_mean_assay_readout": 0.035800000000000005
+              },
+              "wall_seconds": 0.10266750000027969
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 2,
+              "scored": 2,
+              "measured_positives": 0,
+              "top_k": {
+                "phenotyped": 2,
+                "detected": 0,
+                "assay_non_detections": 2,
+                "AUROC": null,
+                "AUPRC_AP": null,
+                "kcat_ndcg": null,
+                "assay_readout_ndcg": 0.668675928034068,
+                "top_k_mean_assay_readout": 0.0775
+              },
+              "wall_seconds": 0.03076839999994263
+            }
+          }
+        },
+        {
+          "query": "d_mannose_6_phosphate_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 212,
+              "scored": 212,
+              "measured_positives": 45,
+              "top_k": {
+                "phenotyped": 212,
+                "detected": 45,
+                "assay_non_detections": 167,
+                "AUROC": 0.5230871590153027,
+                "AUPRC_AP": 0.238927201492616,
+                "kcat_ndcg": null,
+                "MRR": 0.5,
+                "Hit@5": 1.0,
+                "Recall@5": 0.022222222222222223,
+                "ExpectedActives@5": 1.0,
+                "Precision@5": 0.2,
+                "assay_readout_ndcg": 0.23517729810979082,
+                "top_k_mean_assay_readout": 0.13739999999999997
+              },
+              "wall_seconds": 0.0964390999997704
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 2,
+              "scored": 2,
+              "measured_positives": 0,
+              "top_k": {
+                "phenotyped": 2,
+                "detected": 0,
+                "assay_non_detections": 2,
+                "AUROC": null,
+                "AUPRC_AP": null,
+                "kcat_ndcg": null,
+                "assay_readout_ndcg": 0.6309297535714573,
+                "top_k_mean_assay_readout": 0.066
+              },
+              "wall_seconds": 0.03100899999935791
+            }
+          }
+        },
+        {
+          "query": "d_fructose_6_phosphate_hydrolysis",
+          "by_length": {
+            "35–500": {
+              "eligible_labeled_pairs": 212,
+              "scored": 212,
+              "measured_positives": 52,
+              "top_k": {
+                "phenotyped": 212,
+                "detected": 52,
+                "assay_non_detections": 160,
+                "AUROC": 0.5743990384615385,
+                "AUPRC_AP": 0.30992236242918647,
+                "kcat_ndcg": null,
+                "MRR": 0.3333333333333333,
+                "Hit@5": 1.0,
+                "Recall@5": 0.019230769230769232,
+                "ExpectedActives@5": 1.0,
+                "Precision@5": 0.2,
+                "assay_readout_ndcg": 0.16097469540396195,
+                "top_k_mean_assay_readout": 0.127
+              },
+              "wall_seconds": 0.10191419999955542
+            },
+            "501–1022": {
+              "eligible_labeled_pairs": 2,
+              "scored": 2,
+              "measured_positives": 0,
+              "top_k": {
+                "phenotyped": 2,
+                "detected": 0,
+                "assay_non_detections": 2,
+                "AUROC": null,
+                "AUPRC_AP": null,
+                "kcat_ndcg": null,
+                "assay_readout_ndcg": 0.6842090196797764,
+                "top_k_mean_assay_readout": 0.07875000000000001
+              },
+              "wall_seconds": 0.030342000000018743
+            }
+          }
+        }
+      ]
+    }
+  },
+  "ezhit_pilot": {
+    "author": {
+      "provenance": {
+        "model": "EzHit general ensemble",
+        "revisions": {
+          "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+          "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+          "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+        },
+        "asset_sha256": {
+          "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+          "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+          "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+          "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+          "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+          "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+          "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+          "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+          "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+          "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+          "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+          "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+        },
+        "device": "cpu",
+        "encoder_dtype": "float32",
+        "max_tokens": 2200,
+        "cpu_fp32_linear": false,
+        "encoder_batch_checkpoints": false,
+        "encoder_disk_offload": true,
+        "sequence_mode": "author",
+        "encoder_input_limit": 1022,
+        "author_truncated_accessions": [
+          "Q02401"
+        ],
+        "window_overlap": null,
+        "formal_author_baseline": true,
+        "wall_seconds": 122.40786579999985,
+        "candidate_pairs": 6,
+        "calibrated_on_panel": false,
+        "training_overlap": "unverified"
+      },
+      "measured_pairs": [
+        {
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H7E6",
+          "length": 484,
+          "sequence_sha256": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+          "score": 0.00037556357,
+          "ensemble_sd": 0.0003948582,
+          "experimental_observation": "detected"
+        },
+        {
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H6T9",
+          "length": 760,
+          "sequence_sha256": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+          "score": 0.058809437,
+          "ensemble_sd": 0.07271783,
+          "experimental_observation": "not_detected"
+        },
+        {
+          "query_id": "pyridoxine_glucoside_hydrolysis",
+          "accession": "Q02401",
+          "length": 1928,
+          "sequence_sha256": "dc1ec440bb25b16cee956c8243a6410ab6dcdb94403ece27f2d718e07ecce2f5",
+          "score": 0.13760555,
+          "ensemble_sd": 0.15857026,
+          "experimental_observation": "detected_kcat"
+        }
+      ],
+      "gpu_peak_bytes": null
+    },
+    "full_sequence": {
+      "provenance": {
+        "model": "EzHit general ensemble",
+        "revisions": {
+          "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+          "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+          "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+        },
+        "asset_sha256": {
+          "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+          "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+          "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+          "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+          "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+          "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+          "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+          "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+          "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+          "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+          "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+          "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+        },
+        "device": "cpu",
+        "encoder_dtype": "float32",
+        "max_tokens": 2200,
+        "cpu_fp32_linear": false,
+        "encoder_batch_checkpoints": false,
+        "encoder_disk_offload": true,
+        "sequence_mode": "full_sequence",
+        "encoder_input_limit": 1928,
+        "author_truncated_accessions": [],
+        "window_overlap": null,
+        "formal_author_baseline": false,
+        "wall_seconds": 118.05891199999951,
+        "candidate_pairs": 6,
+        "calibrated_on_panel": false,
+        "training_overlap": "unverified"
+      },
+      "measured_pairs": [
+        {
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H7E6",
+          "length": 484,
+          "sequence_sha256": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+          "score": 0.00037556357,
+          "ensemble_sd": 0.0003948582,
+          "experimental_observation": "detected"
+        },
+        {
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H6T9",
+          "length": 760,
+          "sequence_sha256": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+          "score": 0.058809437,
+          "ensemble_sd": 0.07271783,
+          "experimental_observation": "not_detected"
+        },
+        {
+          "query_id": "pyridoxine_glucoside_hydrolysis",
+          "accession": "Q02401",
+          "length": 1928,
+          "sequence_sha256": "dc1ec440bb25b16cee956c8243a6410ab6dcdb94403ece27f2d718e07ecce2f5",
+          "score": 0.24950096,
+          "ensemble_sd": 0.27050328,
+          "experimental_observation": "detected_kcat"
+        }
+      ],
+      "gpu_peak_bytes": null
+    },
+    "window_reconstruction": {
+      "provenance": {
+        "model": "EzHit general ensemble",
+        "revisions": {
+          "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+          "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+          "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+        },
+        "asset_sha256": {
+          "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+          "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+          "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+          "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+          "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+          "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+          "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+          "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+          "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+          "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+          "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+          "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+        },
+        "device": "cpu",
+        "encoder_dtype": "float32",
+        "max_tokens": 2200,
+        "cpu_fp32_linear": false,
+        "encoder_batch_checkpoints": false,
+        "encoder_disk_offload": true,
+        "sequence_mode": "window_reconstruction",
+        "encoder_input_limit": 1928,
+        "author_truncated_accessions": [],
+        "window_overlap": 128,
+        "formal_author_baseline": false,
+        "wall_seconds": 132.67530999999963,
+        "candidate_pairs": 6,
+        "calibrated_on_panel": false,
+        "training_overlap": "unverified"
+      },
+      "measured_pairs": [
+        {
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H7E6",
+          "length": 484,
+          "sequence_sha256": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+          "score": 0.00037556357,
+          "ensemble_sd": 0.0003948582,
+          "experimental_observation": "detected"
+        },
+        {
+          "query_id": "cellobiose_hydrolysis",
+          "accession": "F4H6T9",
+          "length": 760,
+          "sequence_sha256": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+          "score": 0.058809437,
+          "ensemble_sd": 0.07271783,
+          "experimental_observation": "not_detected"
+        },
+        {
+          "query_id": "pyridoxine_glucoside_hydrolysis",
+          "accession": "Q02401",
+          "length": 1928,
+          "sequence_sha256": "dc1ec440bb25b16cee956c8243a6410ab6dcdb94403ece27f2d718e07ecce2f5",
+          "score": 0.3100412,
+          "ensemble_sd": 0.2311147,
+          "experimental_observation": "detected_kcat"
+        }
+      ],
+      "gpu_peak_bytes": null
+    }
+  },
+  "pfam_interpro_hmmer_pilot": {
+    "implementation": "PyHMMER 0.12.3",
+    "scan_wall_seconds": 0.0595208000004277,
+    "used_for_scoring": false,
+    "profiles": {
+      "PF00232": {
+        "sha256": "0946765f14a697478459bf082f9ef5234c8fa4dcc98cb4c2980454d8b12c51e7",
+        "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00232?annotation=hmm"
+      },
+      "PF00933": {
+        "sha256": "3d7b8d6309808610082c6bda13e9112ba96b0601a94b1e4bad64a7cea80c4916",
+        "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00933?annotation=hmm"
+      }
+    },
+    "measurements": [
+      {
+        "accession": "F4H7E6",
+        "length": 484,
+        "assay_observation": "detected",
+        "database_xrefs": [
+          {
+            "source": "InterPro",
+            "accession": "IPR033132"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR017853"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR001360"
+          },
+          {
+            "source": "Pfam",
+            "accession": "PF00232"
+          }
+        ],
+        "hits": [
+          {
+            "source": "Pfam/HMMER",
+            "profile": "PF00232.25",
+            "start": 9,
+            "end": 471,
+            "bitscore": 490.5224914550781,
+            "independent_evalue": 4.189685431845681e-151
+          }
+        ]
+      },
+      {
+        "accession": "F4H6T9",
+        "length": 760,
+        "assay_observation": "not_detected",
+        "database_xrefs": [],
+        "hits": [
+          {
+            "source": "Pfam/HMMER",
+            "profile": "PF00933.28",
+            "start": 25,
+            "end": 347,
+            "bitscore": 233.57066345214844,
+            "independent_evalue": 4.080477665189052e-73
+          }
+        ]
+      },
+      {
+        "accession": "F4H4T8",
+        "length": 758,
+        "assay_observation": "detected",
+        "database_xrefs": [
+          {
+            "source": "InterPro",
+            "accession": "IPR064410"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR051915"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR026891"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR017853"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR002772"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR036881"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR001764"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR036962"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR013783"
+          },
+          {
+            "source": "Pfam",
+            "accession": "PF14310"
+          },
+          {
+            "source": "Pfam",
+            "accession": "PF00933"
+          },
+          {
+            "source": "Pfam",
+            "accession": "PF01915"
+          }
+        ],
+        "hits": [
+          {
+            "source": "Pfam/HMMER",
+            "profile": "PF00933.28",
+            "start": 24,
+            "end": 328,
+            "bitscore": 218.02452087402344,
+            "independent_evalue": 2.2014432982843217e-68
+          }
+        ]
+      },
+      {
+        "accession": "F4H851",
+        "length": 842,
+        "assay_observation": "not_detected",
+        "database_xrefs": [],
+        "hits": [
+          {
+            "source": "Pfam/HMMER",
+            "profile": "PF00933.28",
+            "start": 42,
+            "end": 290,
+            "bitscore": 145.8701629638672,
+            "independent_evalue": 2.0199330094492656e-46
+          }
+        ]
+      },
+      {
+        "accession": "F4H1R5",
+        "length": 753,
+        "assay_observation": "not_detected",
+        "database_xrefs": [],
+        "hits": [
+          {
+            "source": "Pfam/HMMER",
+            "profile": "PF00933.28",
+            "start": 63,
+            "end": 288,
+            "bitscore": 152.11903381347656,
+            "independent_evalue": 2.5309343974424056e-48
+          }
+        ]
+      },
+      {
+        "accession": "F4GY55",
+        "length": 1745,
+        "assay_observation": "unmeasured",
+        "database_xrefs": [
+          {
+            "source": "InterPro",
+            "accession": "IPR032109"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR038081"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR003644"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR005087"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR051915"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR000421"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR008979"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR017853"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR002772"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR036881"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR001764"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR036962"
+          },
+          {
+            "source": "InterPro",
+            "accession": "IPR013783"
+          },
+          {
+            "source": "Pfam",
+            "accession": "PF16640"
+          },
+          {
+            "source": "Pfam",
+            "accession": "PF03160"
+          },
+          {
+            "source": "Pfam",
+            "accession": "PF03425"
+          },
+          {
+            "source": "Pfam",
+            "accession": "PF00754"
+          },
+          {
+            "source": "Pfam",
+            "accession": "PF00933"
+          },
+          {
+            "source": "Pfam",
+            "accession": "PF01915"
+          }
+        ],
+        "hits": [
+          {
+            "source": "Pfam/HMMER",
+            "profile": "PF00933.28",
+            "start": 847,
+            "end": 1180,
+            "bitscore": 212.963134765625,
+            "independent_evalue": 7.643852000943167e-67
+          }
+        ]
+      }
+    ]
+  },
+  "uniprot_large_sequence_fixture": {
+    "test": "Engineering fixture outside the reaction assay",
+    "accession": "Q8WZ42",
+    "query_url": "https://rest.uniprot.org/uniprotkb/search?query=accession%3AQ8WZ42&format=json&size=500",
+    "length": 34350,
+    "sequence_sha256": "9ac9f493ed92b65cc3c170bb4a20c9666f2de6cb99c223fe58d4027f1f24e8af",
+    "inference_status": "outside_frozen_model_length_policy",
+    "complete_query": true,
+    "catalogue_sha256": "573ddaafbb303b2a7df77ec334065ed4e9bd340226fda016a967e47c149d958c"
+  },
+  "global_candidate_pool": {
+    "scope": "",
+    "wall_seconds": 69.0138207,
+    "sequence_count": 49732,
+    "min_length": 15,
+    "max_length": 4882,
+    "records_excluded_under_previous_length_or_fragment_rule": 1716,
+    "under_35": 7,
+    "over_5000": 0,
+    "fragment": 1715,
+    "completeness_counts": {
+      "unreported": 48017,
+      "fragment": 1715
+    },
+    "eligibility_counts": {
+      "supported_by_input_policy": 47993,
+      "annotated_fragment": 1715,
+      "outside_frozen_model_residue_policy": 6,
+      "outside_frozen_model_length_policy": 18
+    },
+    "provider_coverage": {
+      "database_matches": 50338,
+      "downloaded": 50338,
+      "deduplicated_candidates": 49732,
+      "retrieval_complete": true,
+      "ncbi_search_complete": false,
+      "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.2.1.21+OR+rhea%3A30679%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500"
+    },
+    "prediction_executed": false,
+    "prediction": null,
+    "receipt_sha256": "59640c6256d71f77438c3954055cca70f15570fa9b32543e515c6158e1d9c4ca",
+    "audited_records": 1739
+  },
+  "scoped_candidate_pool": {
+    "scope": "Cellulomonas fimi",
+    "wall_seconds": 2.6140147000005527,
+    "sequence_count": 21,
+    "min_length": 477,
+    "max_length": 1745,
+    "records_excluded_under_previous_length_or_fragment_rule": 0,
+    "under_35": 0,
+    "over_5000": 0,
+    "fragment": 0,
+    "completeness_counts": {
+      "unreported": 21
+    },
+    "eligibility_counts": {
+      "supported_by_input_policy": 21
+    },
+    "provider_coverage": {
+      "database_matches": 9,
+      "downloaded": 9,
+      "deduplicated_candidates": 21,
+      "retrieval_complete": true,
+      "ncbi_search_complete": true,
+      "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.2.1.21+OR+rhea%3A30679%29+AND+organism_name%3A%22Cellulomonas+fimi%22+AND+NOT+taxonomy_id%3A10239&format=json&size=500"
+    },
+    "prediction_executed": true,
+    "prediction": {
+      "models": [
+        "kcat",
+        "solubility",
+        "tm"
+      ],
+      "missing_models": [],
+      "activity_context": {
+        "reactants": [
+          {
+            "name": "cellobiose",
+            "chebi": "CHEBI:17057",
+            "smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O",
+            "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/17057/",
+            "variable_polymer": false,
+            "position": 0
+          },
+          {
+            "name": "water",
+            "chebi": "CHEBI:15377",
+            "smiles": "[H]O[H]",
+            "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/15377/",
+            "variable_polymer": false,
+            "position": 1
+          }
+        ],
+        "missing_reactants": [],
+        "reactant_issues": [],
+        "substrate": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O.[H]O[H]",
+        "conditions": [
+          null,
+          null
+        ]
+      },
+      "candidate_count": 21,
+      "missing_reasons": {},
+      "model_coverage": {
+        "kcat": {
+          "predicted": 21
+        },
+        "solubility": {
+          "predicted": 21
+        },
+        "tm": {
+          "predicted": 21
+        }
+      },
+      "complete_scores": 21
+    },
+    "receipt_sha256": "85735369c7b268a90a03189e699d55710354e9f636b09e581719669c6d022266",
+    "audited_records": 21
+  }
+}

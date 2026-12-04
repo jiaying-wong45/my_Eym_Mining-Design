@@ -45,6 +45,42 @@ def resumable_forward(model, folder, torch, output_type):
     return run
 
 
+def window_forward(model, torch, output_type, *, width, overlap):
+    """Reconstruct the supplied ProtT5 residues before the original EzHit pooling."""
+    from enzyme_miner.long_sequence import reconstruct_residues
+
+    forward = model.forward
+
+    def run(*args, **kwargs):
+        if args or kwargs.keys() != {"input_ids", "attention_mask"}:
+            raise ValueError("Expected the pinned EzHit encoder input signature")
+        ids, mask = kwargs["input_ids"], kwargs["attention_mask"]
+        lengths = mask.sum(dim=1).tolist()
+        if all(length <= width + 1 for length in lengths):
+            return forward(**kwargs)
+        padded = torch.zeros((*ids.shape, model.config.d_model), dtype=torch.float32, device=ids.device)
+        for index, length in enumerate(lengths):
+            tokens = ids[index, :length]
+            if not bool(mask[index, :length].all()) or int(tokens[-1]) != model.config.eos_token_id:
+                raise ValueError("Expected right-padded ProtT5 input ending in EOS")
+            eos = None
+
+            def encode(chunk):
+                nonlocal eos
+                inputs = torch.cat((tokens[list(chunk)], tokens[-1:])).unsqueeze(0)
+                hidden = forward(input_ids=inputs, attention_mask=torch.ones_like(inputs)).last_hidden_state[0]
+                eos = hidden[-1].float()
+                return hidden[:-1].detach().cpu().float().numpy()
+
+            # The terminal window supplies EOS, which the author includes in masked mean pooling.
+            rebuilt = reconstruct_residues(range(length - 1), encode, width=width, overlap=overlap)
+            padded[index, :length - 1] = torch.from_numpy(rebuilt)
+            padded[index, length - 1] = eos
+        return output_type(last_hidden_state=padded)
+
+    return run
+
+
 def main():
     precision, cpu_fp32_linear, script, *arguments = sys.argv[1:]
     import torch
@@ -57,6 +93,7 @@ def main():
     cache = os.environ.get("ENZYME_MINER_EZHIT_CACHE")
     cache_input = os.environ.get("ENZYME_MINER_EZHIT_NAMESPACE")
     offload = os.environ.get("ENZYME_MINER_EZHIT_OFFLOAD")
+    overlap = os.environ.get("ENZYME_MINER_EZHIT_WINDOW_OVERLAP")
 
     def batch_done(_module, _inputs, _output):
         nonlocal completed
@@ -86,6 +123,8 @@ def main():
                        torch.get_num_interop_threads(), sys.platform)
             namespace = sha256(repr(runtime).encode("utf-8")).hexdigest()
             model.forward = resumable_forward(model, Path(cache) / namespace, torch, BaseModelOutput)
+        if overlap is not None:
+            model.forward = window_forward(model, torch, BaseModelOutput, width=1022, overlap=int(overlap))
         model.register_forward_hook(batch_done)
         return model
 

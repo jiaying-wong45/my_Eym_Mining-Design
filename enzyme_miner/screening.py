@@ -101,10 +101,15 @@ def audit_property_overlap(proteins):
 
 
 def official_scores(panel, proteins, model_dir, python, device, encoder_dtype, max_tokens, cpu_fp32_linear,
-                    *, encoder_cache=None, offload_encoder=False):
+                    *, encoder_cache=None, offload_encoder=False, sequence_mode="author", window_overlap=128):
     """Invoke the publisher's unmodified predictor on label-free input."""
     model_dir = model_dir.resolve()
     verify_assets(model_dir)
+    if sequence_mode not in {"author", "full_sequence", "window_reconstruction"}:
+        raise ValueError("Unknown EzHit sequence mode")
+    if sequence_mode == "window_reconstruction" and (encoder_dtype == "upstream" or not 0 < window_overlap < 1022):
+        raise ValueError("Window reconstruction requires the EzHit wrapper and a valid overlap")
+    length_limit = 1022 if sequence_mode == "author" else max(len(row["sequence"]) for row in proteins.values())
     length_order = sorted(proteins.values(), key=lambda row: (len(row["sequence"]), fingerprint(row["sequence"])))
     pairs = [(query["id"], protein["accession"], protein["sequence"], query["reaction_smiles"])
              for query in panel["queries"] for protein in length_order]
@@ -122,12 +127,16 @@ def official_scores(panel, proteins, model_dir, python, device, encoder_dtype, m
                    "--output_csv", str(output), "--prott5_model", str(model_dir / "prott5"),
                    "--ckpt_paths", *(str(model_dir / name) for name in CHECKPOINTS),
                    "--device", device, "--max_tokens", str(max_tokens), "--standardize_smiles",
-                   "--uncharge", "--filter_charged_single_atom"])
+                   "--max_len", str(length_limit), "--uncharge", "--filter_charged_single_atom"])
         started = perf_counter()
         environment = {**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}
         environment.pop("ENZYME_MINER_EZHIT_CACHE", None)
         environment.pop("ENZYME_MINER_EZHIT_NAMESPACE", None)
         environment.pop("ENZYME_MINER_EZHIT_OFFLOAD", None)
+        environment.pop("ENZYME_MINER_EZHIT_WINDOW_OVERLAP", None)
+        if sequence_mode == "window_reconstruction":
+            environment["ENZYME_MINER_EZHIT_WINDOW_OVERLAP"] = str(window_overlap)
+            environment["PYTHONPATH"] = str(ROOT)
         if offload_encoder:
             environment["ENZYME_MINER_EZHIT_OFFLOAD"] = str(Path(temp) / "encoder_weights")
         if encoder_cache:
@@ -138,7 +147,7 @@ def official_scores(panel, proteins, model_dir, python, device, encoder_dtype, m
             environment["ENZYME_MINER_EZHIT_CACHE"] = str(encoder_cache.resolve())
             environment["ENZYME_MINER_EZHIT_NAMESPACE"] = fingerprint(namespace)
         if (deps := model_dir / "deps").is_dir():
-            environment["PYTHONPATH"] = str(deps)
+            environment["PYTHONPATH"] = os.pathsep.join((str(deps), str(ROOT)))
         process = subprocess.run(command, cwd=model_dir, check=False, env=environment)
         elapsed = perf_counter() - started
         if process.returncode:
@@ -159,6 +168,11 @@ def official_scores(panel, proteins, model_dir, python, device, encoder_dtype, m
                     "device": device, "encoder_dtype": encoder_dtype, "max_tokens": max_tokens,
                     "cpu_fp32_linear": cpu_fp32_linear, "encoder_batch_checkpoints": bool(encoder_cache),
                     "encoder_disk_offload": offload_encoder,
+                    "sequence_mode": sequence_mode, "encoder_input_limit": length_limit,
+                    "author_truncated_accessions": [row["accession"] for row in length_order
+                                                    if sequence_mode == "author" and len(row["sequence"]) > length_limit],
+                    "window_overlap": window_overlap if sequence_mode == "window_reconstruction" else None,
+                    "formal_author_baseline": sequence_mode == "author",
                     "wall_seconds": elapsed, "candidate_pairs": len(pairs),
                     "calibrated_on_panel": False, "training_overlap": "unverified"}
 
@@ -166,6 +180,8 @@ def official_scores(panel, proteins, model_dir, python, device, encoder_dtype, m
 def reuse_specificity(path, panel_name, panel, proteins):
     report = json.loads(path.read_text(encoding="utf-8"))
     model = report["specificity_model"]
+    if model.get("sequence_mode", "author") != "author" or model.get("formal_author_baseline") is False:
+        raise ValueError("Experimental sequence modes cannot be reused as the author EzHit benchmark")
     if (report.get("panel") != panel_name or report["panel_sha256"] != digest(PANELS[panel_name])
             or model.get("revisions") != REVISIONS
             or model.get("asset_sha256") != {asset.name: asset.sha256 for asset in ASSETS}):

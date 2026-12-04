@@ -10,10 +10,11 @@ from .deepseek import summarize
 from .discovery import expand_analogy, publication_leads
 from .kegg import recover_reactions
 from .literature_review import pending_literature
+from .long_sequence import valid_protein_sequence
 from .ncbi_candidates import sync_ncbi
 from .pipeline import (
     ec_retrieval_plan, literature_proteins, load_directions, ncbi_fasta_description, read_candidate, read_json, resolve,
-    resolve_curated, run, seq_ok, snapshot_key, step_source, unmatched_step, verified_fasta, verified_snapshot,
+    resolve_curated, run, snapshot_key, step_source, unmatched_step, verified_fasta, verified_snapshot,
 )
 from .prediction_materials import apply_prediction_materials, prediction_material_requests
 from .reactions import (
@@ -305,7 +306,7 @@ def read_exact_seed(identifier, registered, sync, record):
         matches = [(key, sequence) for key, sequence in verified_fasta(path).items()
                    if key == accession or ("." not in accession and key.partition(".")[0] == accession
                                             and NCBI_ID.fullmatch(key) and "." in key)]
-        if len(matches) == 1 and seq_ok(matches[0][1]):
+        if len(matches) == 1 and valid_protein_sequence(matches[0][1]):
             versioned, sequence = matches[0]
             if accession != versioned:
                 record("resolve_protein_version", "ok", submitted=identifier, protein=versioned)
@@ -423,8 +424,8 @@ def seed_family_lookup(seeds, sync, record):
 
 
 def resolve_example_sequence(sequence, entry, known, sync, record):
-    if not seq_ok(sequence):
-        raise ValueError("蛋白序列格式或长度不符合要求，请提供完整的氨基酸序列。")
+    if not valid_protein_sequence(sequence):
+        raise ValueError("蛋白序列含无效字符，请提供氨基酸序列。")
     matches = {row["accession"]: row for row in known.values() if row.get("sequence") == sequence}
     if entry.startswith(">"):
         header = entry.splitlines()[0][1:].split()

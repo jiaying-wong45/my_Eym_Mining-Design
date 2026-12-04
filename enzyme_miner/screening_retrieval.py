@@ -13,7 +13,7 @@ from urllib.parse import urlencode
 
 from .benchmarks import fingerprint
 from .compatibility.inputs import pull
-from .pipeline import seq_ok
+from .long_sequence import valid_protein_sequence
 from .sources import ROOT, UNIPROT, digest, write_json
 from .uniprot_paging import collect_pages
 
@@ -79,18 +79,23 @@ def freeze(path, *, refresh=False):
     return complete
 
 
-def exclusion_reason(row):
-    if row.get("Fragment"):
+def exclusion_reason(row, *, historical_quality_policy=False):
+    if historical_quality_policy and row.get("Fragment"):
         return "fragment_annotated"
     if not row["Sequence"]:
         return "sequence_unavailable"
-    if not seq_ok(row["Sequence"]):
+    if not valid_protein_sequence(row["Sequence"]):
         return "sequence_quality"
+    if historical_quality_policy:
+        from .pipeline import measurement_sequence_ok
+
+        if not measurement_sequence_ok(row["Sequence"], max_length=5000):
+            return "sequence_quality"
     return None
 
 
-def merge_stage(pool, records, channel):
-    accepted = [row for row in records if exclusion_reason(row) is None]
+def merge_stage(pool, records, channel, *, historical_quality_policy=False):
+    accepted = [row for row in records if exclusion_reason(row, historical_quality_policy=historical_quality_policy) is None]
     accepted.sort(key=lambda row: (row["Reviewed"] != "reviewed", row["Entry"]))
     for row in accepted:
         key = fingerprint(row["Sequence"])
@@ -295,7 +300,7 @@ def freeze_candidate_pool(reaction, path, *, offline=False, predict=False):
         coverage = result["steps"][0]["query_rows"]
         prediction = result["steps"][0]["performance_prediction"]
     else:
-        rows, coverage = retrieve(key, step, load_directions(), 0.95, "")
+        rows, coverage = retrieve(key, step, load_directions(), "")
         prediction = None
     output = {"reaction": reaction, "resolved_step": step, "coverage": coverage, "candidates": rows,
               "prediction": prediction}
