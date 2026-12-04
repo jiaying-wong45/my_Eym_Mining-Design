@@ -40,7 +40,9 @@ def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(f".{path.name}.{uuid4().hex}.tmp")
     try:
-        temp.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        with temp.open("w", encoding="utf-8") as handle:
+            json.dump(value, handle, ensure_ascii=False, indent=2, allow_nan=False)
+            handle.write("\n")
         os.replace(temp, path)
     finally:
         temp.unlink(missing_ok=True)
@@ -55,7 +57,7 @@ def uniprot_search(query, size):
 def queries(step, size, species=""):
     if step["role"] == "chemical":
         return []
-    alternatives = [f"ec:{ec}" for ec in step.get("lookup", ())]
+    alternatives = [f"ec:{ec}" for ec in dict.fromkeys([*step.get("lookup", ()), *step.get("ec", ())])]
     alternatives += [f"rhea:{rhea}" for rhea in [*step.get("rhea", ()), *step.get("related_rhea", ())]]
     for term in step.get("terms", ()):
         term = term.replace('"', " ").replace("\\", " ")
@@ -69,10 +71,27 @@ def queries(step, size, species=""):
     if species:
         escaped = species.replace("\\", "\\\\").replace('"', '\\"')
         restriction = f' AND organism_name:"{escaped}"'
-    return [
-        ("reviewed", uniprot_search(f"reviewed:true AND ({clauses}){restriction}", size)),
-        ("unreviewed", uniprot_search(f"reviewed:false AND fragment:false AND ({clauses}){restriction}", size)),
-    ]
+    return [("catalogue", uniprot_search(f"({clauses}){restriction} AND NOT taxonomy_id:10239", size))]
+
+
+def fetch_catalogue(name, url, refresh):
+    from .uniprot_paging import collect_pages, json_records
+
+    path = RAW / name
+    result = collect_pages(url, RAW / "uniprot_pages", "application/json", json_records,
+                           lambda row: row["primaryAccession"], refresh=refresh)
+    records = result.pop("records")
+    coverage = {**result, "downloaded": len(records), "page_count": len(result["pages"])}
+    doc = {"results": records, "retrieval": coverage}
+    write_json(path, doc)
+    receipt = {"file": name, "requested_url": url, "bytes": path.stat().st_size, "sha256": digest(path),
+               "license": "UniProt CC BY 4.0", "release": coverage["release"], "total_hits": coverage["total"],
+               "downloaded": len(records), "complete": coverage["complete"], "page_count": coverage["page_count"],
+               "cache_hit": coverage["complete"] and coverage["cached_pages"] == coverage["page_count"]}
+    if not coverage["complete"]:
+        receipt["errors"] = [coverage["error"]]
+    write_json(path.with_name(path.name + ".meta.json"), receipt)
+    return receipt
 
 
 def valid(path, suffix, name=None):
@@ -140,6 +159,8 @@ def download_through_proxy(url, destination, accept, timeout, proxy):
 
 
 def fetch(name, urls, license_note, refresh=False, *, timeout=None):
+    if name.endswith("_catalogue.json") and len(urls) == 1 and urls[0].startswith(UNIPROT + "/search?"):
+        return fetch_catalogue(name, urls[0], refresh)
     RAW.mkdir(parents=True, exist_ok=True)
     path = RAW / name
     meta = RAW / (name + ".meta.json")
@@ -318,24 +339,31 @@ def catpred_urls(tree, path):
     ]
 
 
+def ncbi_protein_references(record):
+    proteins = []
+    for ref in record.get("uniProtKBCrossReferences", ()):
+        if ref.get("database") == "RefSeq":
+            proteins.append(ref.get("id", ""))
+        elif ref.get("database") == "EMBL":
+            proteins.extend(item["value"] for item in ref.get("properties", ()) if item.get("key") == "ProteinId")
+    return sorted({identifier for identifier in proteins
+                   if re.fullmatch(r"(?:[A-Z]{2}_\d+|[A-Z]{3}\d+)(?:\.\d+)?", identifier)})
+
+
 def ncbi_step_jobs(key, steps):
     for step in steps:
-        path = RAW / f"{key}_{step['id']}_reviewed.json"
+        path = RAW / f"{key}_{step['id']}_catalogue.json"
         if not path.exists():
             continue
-        refseq = []
-        for entry in json.loads(path.read_text(encoding="utf-8")).get("results", []):
-            refs = [
-                ref["id"] for ref in entry.get("uniProtKBCrossReferences", [])
-                if ref.get("database") == "RefSeq"
-            ]
-            if refs:
-                refseq.append(refs[0])
-        if refseq:
-            id_list = ",".join(dict.fromkeys(refseq[:12]))
+        records = json.loads(path.read_text(encoding="utf-8")).get("results", [])
+        missing = sorted({identifier for entry in records if not entry.get("sequence", {}).get("value")
+                          for identifier in ncbi_protein_references(entry)})
+        for start in range(0, len(missing), 80):
+            id_list = ",".join(missing[start:start + 80])
+            batch_key = hashlib.sha256(id_list.encode()).hexdigest()[:16]
             request = urlencode({"db": "protein", "id": id_list,
                                  "rettype": "fasta", "retmode": "text", "tool": "enzyme_miner"})
-            yield f"{key}_{step['id']}_ncbi.fasta", [
+            yield f"{key}_{step['id']}_ncbi_{batch_key}.fasta", [
                 "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?" + request,
                 "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?" + urlencode({
                     "db": "protein", "id": id_list, "report": "fasta", "retmode": "text",
@@ -440,6 +468,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("scope", choices=["reactions", "knowledge", "references", "models", "tables", "ncbi", "stability", "solubility", "all"])
     parser.add_argument("--case", action="append", choices=CASES)
-    parser.add_argument("--size", type=int, choices=range(1, 501), default=40, metavar="1..500")
+    parser.add_argument("--size", type=int, choices=range(1, 501), default=500, metavar="1..500",
+                        help="UniProt records per page; all pages are downloaded")
     parser.add_argument("--refresh", action="store_true")
     run_download(parser.parse_args())

@@ -838,14 +838,15 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             (f"{cache_key}_{step['id']}_{label}.json", [url], "UniProt CC BY 4.0")
             for (cache_key, _), (source_key, step) in sources.items()
             for label, url in queries(
-                step, 45, species.casefold() if cache_key != source_key else "",
+                step, 500, species.casefold() if cache_key != source_key else "",
             )
         ]
         with ThreadPoolExecutor(max_workers=3) as pool:
             for row in pool.map(lambda job: fetch(*job), jobs):
                 report_download(row)
                 record("fetch_uniprot", "error" if "errors" in row else "ok",
-                       file=row["file"], cache_hit=row.get("cache_hit", False))
+                       file=row["file"], cache_hit=row.get("cache_hit", False), complete=row.get("complete", False),
+                       downloaded=row.get("downloaded"), database_matches=row.get("total_hits"), errors=row.get("errors"))
             ncbi_jobs = [
                 job for (cache_key, _), (_, step) in sources.items()
                 for job in ncbi_step_jobs(cache_key, [step])
@@ -864,16 +865,22 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     )
     for step in result["steps"]:
         coverage = step["query_rows"]
-        if coverage and queries(step, 1) and all(coverage.get(name) is None for name in ("reviewed", "unreviewed")):
-            step["candidate_source_issue"] = (
-                "已开启联网，但本步候选数据库暂未返回可核验的数据。详见工具执行记录。" if sync else
-                "本地没有本步候选数据库快照，首次查询可开启联网。"
-            )
+        if coverage and queries(step, 1) and not coverage.get("retrieval_complete"):
+            if coverage.get("retrieval_status") == "legacy_snapshot":
+                step["candidate_source_issue"] = "当前使用旧版候选快照，尚未验证完整性。开启联网可下载全部分页。"
+            elif coverage.get("download_error"):
+                total = coverage.get("database_matches")
+                step["candidate_source_issue"] = (
+                    f"候选数据库检索未完成，已获取 {coverage['downloaded']} 条，数据库匹配 {total if total is not None else '未知'} 条。"
+                    "再次联网运行可从已缓存的分页继续。"
+                )
+            else:
+                step["candidate_source_issue"] = "暂未得到可核验的候选快照。请查看工具执行记录。"
     record(
         "retrieve_and_rank", "ok", candidates=sum(len(step["candidates"]) for step in result["steps"]),
         missing_snapshots=[
             step["id"] for step in result["steps"]
-            if any(value is None for value in step["query_rows"].values())
+            if step["query_rows"] and not step["query_rows"].get("retrieval_complete")
         ],
     )
     advance(90, "汇总各步的关键位点结构复核结果")

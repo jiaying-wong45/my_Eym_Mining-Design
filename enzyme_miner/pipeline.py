@@ -21,7 +21,7 @@ from .residues import (
     residue_priority, review_structure_sites, site_positions, sites_by_reference, verified_site_profile,
 )
 from .seeds import align_to_seeds, passes_homology
-from .sources import CASES, LITERATURE_ALTERNATIVES, RAW, digest, write_json
+from .sources import CASES, LITERATURE_ALTERNATIVES, RAW, digest, ncbi_protein_references, write_json
 from .structures import MIN_COVERAGE, reaction_references, structure_priority
 
 ALIASES = {
@@ -296,7 +296,7 @@ def read_candidate(record, step, directions, origin):
         "ec": sorted(ecs), "reactions": reactions, "pubmed": evidence_ids(matched_evidence + directed_evidence),
         "source_file": origin, "version": record.get("entryAudit", {}),
         "source": f"https://www.uniprot.org/uniprotkb/{accession}/entry",
-        "ncbi": xrefs.get("RefSeq", []), "interpro": xrefs.get("InterPro", []),
+        "ncbi": ncbi_protein_references(record), "interpro": xrefs.get("InterPro", []),
         "pfam": xrefs.get("Pfam", []), "pdb": xrefs.get("PDB", []),
         "alphafold": xrefs.get("AlphaFoldDB", []),
         "structure_links": {
@@ -338,7 +338,12 @@ def fasta_header(line):
         accession = accession.split("|")[1]
     elif "|" in accession:
         tokens = accession.split("|")
-        if len(tokens) >= 3 and tokens[2].isdigit() and re.fullmatch(r"[A-Z]{3}\d+\.\d+", tokens[1]):
+        source_id = next((value for tag, value in zip(tokens, tokens[1:])
+                          if tag in {"ref", "gb", "emb", "dbj"} and re.fullmatch(r"[A-Z][A-Z0-9_]+(?:\.\d+)?", value)),
+                         None)
+        if source_id:
+            accession = source_id
+        elif len(tokens) >= 3 and tokens[2].isdigit() and re.fullmatch(r"[A-Z]{3}\d+\.\d+", tokens[1]):
             accession = tokens[1]  # DDBJ translations identify the versioned protein after the CDS identifier.
     return accession, fields[1] if len(fields) > 1 else ""
 
@@ -553,12 +558,18 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
     cache_key = snapshot_key(key, species)
     by_id = {}
     coverage = {}
-    excluded_viral = 0
-    ncbi = load_fasta(RAW / f"{key}_{step['id']}_ncbi.fasta")
-    if cache_key != key:
-        ncbi.update(load_fasta(RAW / f"{cache_key}_{step['id']}_ncbi.fasta"))
+    excluded = []
+    ncbi = {}
+    for prefix in dict.fromkeys((key, cache_key)):
+        pattern = f"{prefix}_{step['id']}_ncbi"
+        for path in sorted(RAW.glob(pattern + "*.fasta")):
+            ncbi.update(verified_fasta(path))
+    ncbi_versions = {}
+    for versioned in ncbi:
+        ncbi_versions.setdefault(versioned.partition(".")[0], []).append(versioned)
     fallback_labels = []
-    for label in ("reviewed", "unreviewed"):
+    complete_docs = {}
+    for label in ("catalogue", "reviewed", "unreviewed"):
         path = RAW / f"{cache_key}_{step['id']}_{label}.json"
         doc = verified_snapshot(path)
         if doc is None and cache_key != key:
@@ -566,24 +577,107 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
             doc = verified_snapshot(path)
             if doc is not None:
                 fallback_labels.append(label)
-        coverage[label] = len(doc["results"]) if doc is not None else None
-        for record in (doc or {}).get("results", []):
-            if "Viruses" in record.get("organism", {}).get("lineage", ()):
-                excluded_viral += 1
-            row = read_candidate(record, step, directions, path.name)
-            if row and step.get("discovery_method") == "reaction_analogy":
-                if not row["related_reaction_ids"]:
-                    continue
+        if doc is not None:
+            complete_docs[label] = doc, path.name
+            if label == "catalogue":
+                break
+    catalogue = complete_docs.get("catalogue")
+    if catalogue:
+        entries = catalogue[0]["results"]
+        reviewed = sum("Swiss-Prot" in row.get("entryType", "") for row in entries)
+        coverage.update(reviewed=reviewed, unreviewed=len(entries) - reviewed)
+    else:
+        coverage.update({label: len(complete_docs[label][0]["results"]) if label in complete_docs else None
+                         for label in ("reviewed", "unreviewed")})
+    mapped, mismatch, unavailable = 0, 0, 0
+    for doc, filename in complete_docs.values():
+        for record in doc["results"]:
+            accession = record["primaryAccession"]
+            identifiers = ncbi_protein_references(record)
+            returned = {candidate for name in identifiers
+                        for candidate in ([name] if name in ncbi else
+                                          ncbi_versions.get(name, ()) if "." not in name else ())}
+            sequence = record.get("sequence", {}).get("value", "")
+            sequence_origin = "UniProtKB"
+            reason = None
+            organism = record.get("organism", {})
+            if "Viruses" in organism.get("lineage", ()):
+                reason = "viral_lineage"
+            elif species and species.casefold() not in organism.get("scientificName", "").casefold():
+                reason = "outside_requested_species"
+            elif not sequence:
+                recovered = {ncbi[candidate] for candidate in returned if seq_ok(ncbi[candidate])}
+                if len(recovered) == 1:
+                    sequence, = recovered
+                    record = {**record, "sequence": {"value": sequence}}
+                    sequence_origin = "NCBI Protein"
+                    mapped += 1
+                else:
+                    reason = "ambiguous_ncbi_sequence" if len(recovered) > 1 else "sequence_unavailable"
+            if reason is None and "fragment" in str(record.get("proteinDescription", {}).get("flag", "")).lower():
+                reason = "fragment_annotated"
+            if reason is None and not seq_ok(sequence):
+                reason = "sequence_outside_length_range" if not 35 <= len(sequence) <= MAX_MINING_SEQUENCE_LENGTH else "invalid_or_ambiguous_residues"
+            if reason:
+                excluded.append({"accession": accession, "reason": reason, "ncbi_protein_ids": identifiers,
+                                 "source_file": filename})
+                continue
+            row = read_candidate(record, step, directions, filename)
+            if step.get("discovery_method") == "reaction_analogy":
                 row["discovery_method"] = "reaction_analogy"
-            if row and (not species or species.casefold() in row["organism"].casefold()):
-                row["ncbi_exact_sequence"] = [
-                    accession for accession in row["ncbi"] if ncbi.get(accession) == row["sequence"]
-                ]
-                by_id.setdefault(row["accession"], row)
-    rows = distinct(by_id.values(), threshold) if cluster else list(by_id.values())
+            row["ncbi_exact_sequence"] = sorted(candidate for candidate in returned if ncbi[candidate] == sequence)
+            for identifier in identifiers:
+                resolved = [candidate for candidate in returned if candidate == identifier or
+                            ("." not in identifier and identifier == candidate.partition(".")[0])]
+                mismatch += bool(resolved) and not any(ncbi[candidate] == sequence for candidate in resolved)
+                unavailable += not resolved
+            row["retrieval_evidence"] = [{
+                "accession": accession, "secondary_accessions": record.get("secondaryAccessions", []),
+                "ncbi_protein_ids": identifiers, "ncbi_exact_sequence": row["ncbi_exact_sequence"],
+                "sequence_origin": sequence_origin,
+                "reviewed": row["reviewed"], "source_file": filename, "source": row["source"],
+                "ec": row["ec"], "reactions": row["reactions"], "pubmed": row["pubmed"],
+                "matched_annotations": {"exact_reaction": row["exact_reaction_annotation"], "name": row["name"]},
+            }]
+            if accession in by_id and by_id[accession]["sequence"] == sequence:
+                by_id[accession]["retrieval_evidence"].extend(row["retrieval_evidence"])
+            elif accession in by_id:
+                excluded.append({"accession": accession, "reason": "accession_sequence_conflict",
+                                 "ncbi_protein_ids": identifiers, "source_file": filename})
+            else:
+                by_id[accession] = row
+    if catalogue:
+        groups = {}
+        for row in sorted(by_id.values(), key=base_order):
+            representative = groups.setdefault(row["sequence"], row)
+            if representative is not row:
+                representative["retrieval_evidence"].extend(row["retrieval_evidence"])
+        rows = list(groups.values())
+        for row in rows:
+            evidence = row["retrieval_evidence"]
+            row["cluster_members"] = sorted({item["accession"] for item in evidence})
+            row["exact_sequence_accessions"] = sorted({identifier for item in evidence
+                                                        for identifier in [item["accession"], *item["ncbi_exact_sequence"]]})
+            row["uniprot_aliases"] = sorted({alias for item in evidence for alias in item["secondary_accessions"]})
+            row["ncbi"] = sorted({name for item in evidence for name in item["ncbi_protein_ids"]})
+            row["ncbi_exact_sequence"] = sorted({name for item in evidence for name in item["ncbi_exact_sequence"]})
+    else:
+        rows = distinct(by_id.values(), threshold) if cluster else list(by_id.values())
+    retrieval = catalogue[0].get("retrieval", {}) if catalogue else {}
     return rows, {
-        **coverage, "ncbi_sequences": len(ncbi), "excluded_viral_records": excluded_viral,
+        **coverage, "ncbi_sequences": len(ncbi),
+        "excluded_viral_records": sum(item["reason"] == "viral_lineage" for item in excluded),
         "species_fallback_to_global": fallback_labels,
+        "retrieval_complete": retrieval.get("complete", False),
+        "retrieval_status": ("complete" if retrieval.get("complete") else "incomplete") if catalogue else
+                            ("legacy_snapshot" if complete_docs else "unavailable"),
+        "database_matches": retrieval.get("total"), "downloaded": sum(len(doc["results"]) for doc, _ in complete_docs.values()),
+        "uniprot_release": retrieval.get("release"), "query_url": next(iter(retrieval.get("pages", ())), None),
+        "pages": retrieval.get("page_count", 0), "download_error": retrieval.get("error"),
+        "retained_accessions": len(by_id), "deduplicated_candidates": len(rows),
+        "recovered_from_ncbi": mapped, "ncbi_exact_links": sum(len(row.get("ncbi_exact_sequence", ())) for row in rows),
+        "ncbi_link_mismatches": mismatch,
+        "ncbi_links_without_verified_sequence": unavailable, "excluded_records": excluded,
     }
 
 

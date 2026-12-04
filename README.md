@@ -45,7 +45,7 @@ AlphaFold 3 仍无法提供可用结构时，智能体查询 SWISS-MODEL 公开�
 ## 数据和训练
 
     python -m pip install -r requirements.txt
-    python -m enzyme_miner.sources knowledge --size 45
+    python -m enzyme_miner.sources knowledge
     python -m enzyme_miner.sources ncbi
     python -m enzyme_miner.sources references
     python -m enzyme_miner.benchmarks
@@ -125,11 +125,15 @@ EzHit 运行器复用作者的五个通用模型检查点、原版推理脚本�
 
 ### 候选召回与精确 Top-K
 
-召回实验按 Rhea、EC 和允许的域家族扩展。先冻结 UniProt 查询结果，再凭精确序列与实验名单核对。报告包含数据库版本、固定页数上限、候选池召回和前 K 条召回。来源菌株限定的纤维二糖任务单独核对，可用 UniSave 查看论文发表前已存在的序列、EC 和 Pfam 注释。[UniProt 查询说明](https://www.uniprot.org/help/api_queries) · [UniSave 说明](https://www.uniprot.org/help/entry_history)
+智能体联网检索按 UniProt 返回的游标获取完整结果，直至累计唯一主编号达到同一版本的数据库匹配数。默认每页 500 条，已审核和未审核蛋白一起获取。已下载的页面本地缓存，遇到网络中断可重跑继续。对限流遵循 `Retry-After`。查询失败、页数不足或版本发生变化时显示检索未完成与已下载数量。旧版离线快照会标记完整性未经核验。结果按精确序列合并，保留各条记录的 UniProt 主编号、次级编号、NCBI 交叉引用、审核状态与反应证据。Top-K 仅控制筛选结果的展示数量。[UniProt 查询说明](https://www.uniprot.org/help/api_queries)
+
+召回实验先冻结 Rhea、EC 和既有域通道的完整 UniProt 查询，再凭精确序列和已有实验名单核对。已知阳性的 UniParc 校验和查询、GenBank CDS 与蛋白编号核对仅用于诊断。限定来源菌株的纤维二糖案例单独报告。原版研究快照仍可用 `--snapshot results/ismb2027_screening/uniprot_retrieval_snapshot.json` 复算。[UniSave 说明](https://www.uniprot.org/help/entry_history)
 
     python -m enzyme_miner.screening_retrieval freeze
-    python -m enzyme_miner.screening_retrieval audit --check-archive
+    python -m enzyme_miner.retrieval_validation
     python -m enzyme_miner.screening_retrieval rank --top 5
+
+`retrieval_validation` 单独报告数据库匹配数、实际下载量、按序列去重后的候选和已知阳性召回。误差审计记录未命中的目录及编号证据。已下载快照及页面保存在 `results/ismb2027_screening`。[前后实测对照](results/ismb2027_screening/uniprot_retrieval_comparison.json)
 
 `rank` 使用已冻结的纤维二糖来源菌株候选池，以三项性质固定分权排序。导出文件同时记录候选来源、预测分数和与历史名单的重合，未测候选保持未标记。
 
