@@ -1,0 +1,95 @@
+{
+  "channel": "homology",
+  "started_at_utc": "2026-12-04T13:52:55.027952+00:00",
+  "elapsed_seconds": 1.7986711000012292,
+  "candidate_count": 1,
+  "candidate_sha256": "a92969304c2e017df12d261cee7fca0277d7eeb197e55b5ce08d09a46d21bfb5",
+  "query": "30680",
+  "complete": true,
+  "status": "complete",
+  "seeds": {
+    "Q08638": {
+      "accession": "Q08638",
+      "publication": "https://portal.fis.tum.de/en/publications/purification-and-properties-of-recombinant-%CE%B2-glucosidase-of-the-h-2/",
+      "evidence": "Purified recombinant Thermotoga maritima BglA characterized on cellobiose. Study published in 1993.",
+      "sequence_sha256": "6c9c269337a9cf40f0f04b5e4232657f0ba691b449f2a2a494d9d57e3c154435",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/Q08638.json",
+        "sha256": "1578cffdea15a83ed5ecd58d312a7e4dcdd1a1e92f4027acb365d222c1e1ba8c",
+        "release": "2026_04"
+      },
+      "interpro": [
+        "IPR001360",
+        "IPR017736",
+        "IPR017853",
+        "IPR018120",
+        "IPR033132"
+      ]
+    }
+  },
+  "tools": {
+    "mmseqs": {
+      "version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+      "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+      "options": [
+        "--prefilter-mode",
+        "2",
+        "--max-seqs",
+        "3760",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--max-seq-len",
+        "2071",
+        "--alignment-mode",
+        "3",
+        "--min-seq-id",
+        "0.25",
+        "--cov-mode",
+        "0",
+        "-c",
+        "0.5",
+        "-e",
+        "1e-05",
+        "--threads",
+        "1",
+        "--format-output",
+        "query,target,pident,qcov,tcov,evalue,bits,alnlen,qstart,qend,tstart,tend"
+      ],
+      "output_sha256": "15e31c1cc816902fdaad43318451b1d93cdaae3ea0c7d9a01dd658909cf0d23a",
+      "log_sha256": "e8d5148b9b792096b45fcc05fcc0296c57262da7303b8acc0b97bc21a92dde04",
+      "alignments": 1
+    },
+    "hmmer": {
+      "pyhmmer_version": "0.12.3",
+      "thresholds": "Pfam gathering cutoffs",
+      "profiles": {
+        "PF00232": {
+          "hmm": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00232/?annotation=hmm",
+            "release": null,
+            "sha256": "0946765f14a697478459bf082f9ef5234c8fa4dcc98cb4c2980454d8b12c51e7"
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00232/",
+            "release": "111.0",
+            "sha256": "ae5f9ec96eed51de62eb685452709e7d80961b20af6055a94d65b526da008a7f"
+          },
+          "integrated_interpro": "IPR001360",
+          "name": {
+            "name": "Glycosyl hydrolase family 1",
+            "short": "Glyco_hydro_1"
+          },
+          "seeds": [
+            "Q08638"
+          ]
+        }
+      },
+      "log_sha256": "4c6bb07ba5123fc5fc73237f831625ae4722b38d67ea81427a6ea5bdc5391cf9",
+      "sequences_scanned": 3760
+    }
+  },
+  "errors": {},
+  "library_size": 3760
+}

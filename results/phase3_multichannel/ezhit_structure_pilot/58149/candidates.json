@@ -1,0 +1,27 @@
+[
+  {
+    "sequence_id": "515e129fcb13e7457093025ee62a13a4d79ba4519a650c685ee81f49f77a1b7d",
+    "accession": "F4H4S0",
+    "sequence": "MRTQLRRTLTTVATLVVTATLGIVAPSLAAASDVDPAATTTADGQAGTTATAGTSAEESDVTDPTTEPAEPTAVSAITAMWLWDNSVDPSVDGRGTGYAFATPEQLVAFAAEHGLQTVHVSAPWASDEGPVATWMTDALVALDAAGVDAGVLGGDAPWLANPALAVQWMTAATHDRPVTHVQLDVEPWTLPSWQADTHAASLQWLHMLDVVRAAMPAGVDLSVDAPWWLTTVANPEGPGTLFDAVLARVDRIGIVTFIDHAQGETGILAKSAAGVAAAEAAATPYTIGLETDAPAVAGGAEFTFYDDGAAVLEAEAQEVAVALAGHAWFRGIAVQHYEAWRDLIDRG",
+    "length": 347,
+    "records": [
+      {
+        "accession": "F4H4S0",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769301.1;",
+        "genbank": "CP002666;",
+        "length": 347,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.53824574,
+      "ensemble_std": 0.18600333,
+      "author_encoder_truncated": false
+    }
+  }
+]

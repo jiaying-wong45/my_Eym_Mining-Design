@@ -1,0 +1,104 @@
+You are using the default legacy behaviour of the <class 'transformers.models.t5.tokenization_t5.T5Tokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\accelerate\utils\modeling.py:1598: UserWarning: The following device_map keys do not match any submodules in the model: ['encoder.embed_tokens']
+  warnings.warn(
+Some parameters are on the meta device because they were offloaded to the disk and cpu.
+[Input] rows=64
+[Feature] encoding proteins...
+[ProtT5] rows=64 unique=32
+[ProtT5] dynamic batches=5, max_tokens=2200
+Traceback (most recent call last):
+  File "E:\agent_mei_wu_shishiyan\enzyme_miner\ezhit_worker.py", line 164, in <module>
+    main()
+    ~~~~^^
+  File "E:\agent_mei_wu_shishiyan\enzyme_miner\ezhit_worker.py", line 160, in main
+    runpy.run_path(script, run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 292, in run_path
+  File "<frozen runpy>", line 97, in _run_module_code
+  File "<frozen runpy>", line 87, in _run_code
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\predict.py", line 653, in <module>
+    main()
+    ~~~~^^
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\predict.py", line 606, in main
+    esm = encode_proteins_dynamic(
+        seqs,
+    ...<3 lines>...
+        max_tokens=args.max_tokens,
+    )
+  File "D:\software\python\Lib\site-packages\torch\utils\_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\predict.py", line 376, in encode_proteins_dynamic
+    outputs = model(**inputs)
+  File "D:\software\python\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\software\python\Lib\site-packages\torch\nn\modules\module.py", line 1893, in _call_impl
+    return inner()
+  File "D:\software\python\Lib\site-packages\torch\nn\modules\module.py", line 1841, in inner
+    result = forward_call(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\enzyme_miner\ezhit_worker.py", line 35, in run
+    output = forward(**kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\accelerate\hooks.py", line 175, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\transformers\models\t5\modeling_t5.py", line 1932, in forward
+    encoder_outputs = self.encoder(
+        input_ids=input_ids,
+    ...<5 lines>...
+        return_dict=return_dict,
+    )
+  File "D:\software\python\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\software\python\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\transformers\models\t5\modeling_t5.py", line 1100, in forward
+    layer_outputs = layer_module(
+        hidden_states,
+    ...<11 lines>...
+        cache_position=cache_position,
+    )
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\transformers\modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\software\python\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\software\python\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\accelerate\hooks.py", line 175, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\transformers\utils\deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\transformers\models\t5\modeling_t5.py", line 687, in forward
+    self_attention_outputs = self.layer[0](
+        hidden_states,
+    ...<6 lines>...
+        cache_position=cache_position,
+    )
+  File "D:\software\python\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\software\python\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\accelerate\hooks.py", line 175, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\transformers\utils\deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\transformers\models\t5\modeling_t5.py", line 603, in forward
+    attention_output = self.SelfAttention(
+        normed_hidden_states,
+    ...<6 lines>...
+        cache_position=cache_position,
+    )
+  File "D:\software\python\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\software\python\Lib\site-packages\torch\nn\modules\module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\accelerate\hooks.py", line 175, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\transformers\utils\deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\transformers\models\t5\modeling_t5.py", line 568, in forward
+    attn_output = torch.matmul(attn_weights, value_states)
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 45023232 bytes.

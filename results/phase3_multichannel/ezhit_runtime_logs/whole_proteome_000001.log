@@ -1,0 +1,38 @@
+You are using the default legacy behaviour of the <class 'transformers.models.t5.tokenization_t5.T5Tokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\accelerate\utils\modeling.py:1598: UserWarning: The following device_map keys do not match any submodules in the model: ['encoder.embed_tokens']
+  warnings.warn(
+Some parameters are on the meta device because they were offloaded to the disk and cpu.
+[Input] rows=64
+[Feature] encoding proteins...
+[ProtT5] rows=64 unique=32
+[ProtT5] dynamic batches=5, max_tokens=2200
+[ProtT5] encoded batch 1
+EZHIT_INPUT {"type": "encoder_batch", "residues": [1022, 539, 530]}
+[ProtT5] encoded batch 2
+EZHIT_INPUT {"type": "encoder_batch", "residues": [515, 471, 448, 447]}
+[ProtT5] encoded batch 3
+EZHIT_INPUT {"type": "encoder_batch", "residues": [439, 416, 407, 396, 353]}
+[ProtT5] encoded batch 4
+EZHIT_INPUT {"type": "encoder_batch", "residues": [351, 336, 325, 308, 286, 256, 251]}
+[ProtT5] encoded batch 5
+EZHIT_INPUT {"type": "encoder_batch", "residues": [244, 199, 180, 149, 149, 149, 138, 138, 132, 101, 85, 84, 54]}
+[Feature] encoding DRFP...
+[DRFP] rows=64 unique_rxn=2
+[Feature] encoding reactant Morgan FP...
+[Reactant FP] rows=64 unique_rxn=2
+[Model] resolving checkpoints...
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed40.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed41.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed42.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed43.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed44.pt | hidden=512
+[Predict] running ensemble inference...
+[Done] saved predictions to: C:\Users\Administrator\AppData\Local\Temp\enzhit-u7s4jk9v\scores.csv
+   query_id  ...  EZHit_ensemble_MI
+0     30680  ...           0.069691
+1     30680  ...           0.124539
+2     30680  ...           0.000274
+3     30680  ...           0.000584
+4     30680  ...           0.000031
+
+[5 rows x 7 columns]

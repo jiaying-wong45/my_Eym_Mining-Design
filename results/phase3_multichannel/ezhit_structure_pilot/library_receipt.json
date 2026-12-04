@@ -1,0 +1,18 @@
+{
+  "manifest_sha256": "9b6012b7893838e8fcf0fb1c6e19c5dd07de76376d1c5d8e2109a1b435af1710",
+  "complete": true,
+  "accessions": 3,
+  "distinct_sequences": 3,
+  "excluded": [],
+  "source": {
+    "query": "organism_id:590998 AND database:pdb",
+    "release": "2026_04",
+    "total": 3,
+    "complete": true,
+    "pages": [
+      "https://rest.uniprot.org/uniprotkb/search?query=organism_id%3A590998+AND+database%3Apdb&fields=accession%2Creviewed%2Corganism_id%2Cxref_pfam%2Csequence%2Ccc_catalytic_activity%2Cxref_refseq%2Cxref_embl%2Cfragment%2Cec%2Crhea&format=tsv&size=500"
+    ],
+    "cached_pages": 0,
+    "error": null
+  }
+}

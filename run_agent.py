@@ -76,13 +76,14 @@ def managed_python():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("web", "api", "cli", "check"), nargs="?", default="web")
+    parser.add_argument("mode", choices=("web", "api", "cli", "check", "mine"), nargs="?", default="web")
     parser.add_argument("options", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     commands = {
         "web": ["-m", "streamlit", "run", str(ROOT / "app.py"), "--server.address", "127.0.0.1"],
         "api": ["-m", "uvicorn", "enzyme_miner.api:app", "--host", "127.0.0.1", "--port", "8765"],
         "cli": ["-m", "enzyme_miner"],
+        "mine": ["-m", "enzyme_miner.multichannel"],
         "check": ["-c", "from importlib.metadata import version; "
                   "print('RDKit ' + version('rdkit') + ', DRFP ' + version('drfp'))"],
     }

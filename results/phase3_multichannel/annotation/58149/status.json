@@ -1,0 +1,205 @@
+{
+  "channel": "annotation",
+  "started_at_utc": "2026-12-04T13:55:22.818742+00:00",
+  "elapsed_seconds": 70.42600319999838,
+  "candidate_count": 638,
+  "candidate_sha256": "d74a96f02381f659ca9c709221286807bf2cdac8fb19370ee14fd455909e91c4",
+  "query": "58149",
+  "complete": true,
+  "status": "complete",
+  "step": {
+    "id": "reaction",
+    "label": "RHEA:58149",
+    "equation": "ethyl acetate + H2O => ethanol + acetate + H(+)",
+    "ec": [
+      "3.1.1.113"
+    ],
+    "rhea": [
+      58148
+    ],
+    "lookup": [],
+    "role": "core",
+    "stage": 1,
+    "rhea_match": "identifier",
+    "rhea_url": "https://www.rhea-db.org/rhea/58149",
+    "rhea_snapshot": "rhea-reactions.tsv",
+    "unprovided_participants": 0,
+    "required_rhea_directions": [
+      58149,
+      58151
+    ],
+    "opposite_rhea_id": 58150,
+    "ec_retrieval": {
+      "original_ec": [
+        "3.1.1.113"
+      ],
+      "original_lookup_ec": [],
+      "original_related_ec": [],
+      "rhea_mapped_ec": [
+        "3.1.1.113"
+      ],
+      "used_ec": [
+        "3.1.1.113"
+      ],
+      "sources": [
+        {
+          "rhea": 58148,
+          "ec": "3.1.1.113",
+          "mapping": "rhea_direct_ec",
+          "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+          "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7"
+        }
+      ],
+      "unavailable_sources": []
+    }
+  },
+  "species": "",
+  "provider_runs": {
+    "uniprot": {
+      "file": "rhea_58149_reaction_catalogue.json",
+      "requested_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.1.1.113+OR+rhea%3A58148+OR+protein_name%3A%22ethyl+acetate+hydrolase%22+OR+protein_name%3A%22acetate+esterase%22+OR+protein_name%3A%22acetate+ester+hydrolase%22+OR+cc_function%3A%22hydrolysis+of+ethyl+acetate%22%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+      "query_urls": [
+        "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.1.1.113+OR+rhea%3A58148+OR+protein_name%3A%22ethyl+acetate+hydrolase%22+OR+protein_name%3A%22acetate+esterase%22+OR+protein_name%3A%22acetate+ester+hydrolase%22+OR+cc_function%3A%22hydrolysis+of+ethyl+acetate%22%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500"
+      ],
+      "bytes": 979320,
+      "sha256": "3475929392689cdd9bbff7135373229dec25f6a209ad8f0defdd9c2801f5cffc",
+      "license": "UniProt CC BY 4.0",
+      "release": "2026_04",
+      "total_hits": 72,
+      "downloaded": 72,
+      "complete": true,
+      "page_count": 1,
+      "cache_hit": false
+    }
+  },
+  "coverage": {
+    "reviewed": 15,
+    "unreviewed": 57,
+    "ncbi_sequences": 3554,
+    "excluded_viral_records": 0,
+    "species_fallback_to_global": [],
+    "retrieval_complete": true,
+    "retrieval_status": "complete",
+    "database_matches": 72,
+    "downloaded": 72,
+    "uniprot_release": "2026_04",
+    "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.1.1.113+OR+rhea%3A58148+OR+protein_name%3A%22ethyl+acetate+hydrolase%22+OR+protein_name%3A%22acetate+esterase%22+OR+protein_name%3A%22acetate+ester+hydrolase%22+OR+cc_function%3A%22hydrolysis+of+ethyl+acetate%22%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+    "uniprot_query_batches": [
+      {
+        "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.1.1.113+OR+rhea%3A58148+OR+protein_name%3A%22ethyl+acetate+hydrolase%22+OR+protein_name%3A%22acetate+esterase%22+OR+protein_name%3A%22acetate+ester+hydrolase%22+OR+cc_function%3A%22hydrolysis+of+ethyl+acetate%22%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+        "downloaded": 72,
+        "release": "2026_04",
+        "total": 72,
+        "complete": true,
+        "error": null
+      }
+    ],
+    "uniprot_batch_downloaded": 72,
+    "uniprot_overlap_accession_records": 0,
+    "pages": 1,
+    "download_error": null,
+    "retained_accessions": 3626,
+    "deduplicated_candidates": 638,
+    "sequence_completeness_counts": {
+      "unreported": 3580,
+      "fragment": 46
+    },
+    "recovered_from_ncbi": 0,
+    "ncbi_exact_links": 3554,
+    "ncbi_link_mismatches": 2,
+    "ncbi_links_without_verified_sequence": 0,
+    "excluded_records": [],
+    "ncbi_independent_channels": {
+      "reaction": {
+        "query": "(\"ethyl acetate\"[All Fields] OR \"Rhea:58148\"[All Fields]) NOT txid10239[Organism:exp]",
+        "database_matches": 231,
+        "downloaded": 231,
+        "complete": true,
+        "query_translation": "\"ethyl acetate\"[All Fields] NOT txid10239[Organism:exp]",
+        "query_warnings": {
+          "phrasesignored": [],
+          "quotedphrasesnotfound": [
+            "\"Rhea:58148\"[All Fields]"
+          ],
+          "outputmessages": []
+        },
+        "query_translation_verified": true,
+        "zero_match_clauses": [
+          "\"Rhea:58148\"[All Fields]"
+        ],
+        "query_translation_status": "zero_match_clauses_confirmed"
+      },
+      "ec": {
+        "query": "(\"3.1.1.113\"[EC/RN Number]) NOT txid10239[Organism:exp]",
+        "database_matches": 18,
+        "downloaded": 18,
+        "complete": true,
+        "query_translation": "\"3.1.1.113\"[EC/RN Number] NOT txid10239[Organism:exp]",
+        "query_warnings": {},
+        "query_translation_verified": true,
+        "zero_match_clauses": [],
+        "query_translation_status": "equivalent"
+      },
+      "name": {
+        "query": "(\"ethyl acetate hydrolase\"[Title] OR \"acetate esterase\"[Title] OR \"acetate ester hydrolase\"[Title]) NOT txid10239[Organism:exp]",
+        "database_matches": 294,
+        "downloaded": 294,
+        "complete": true,
+        "query_translation": "\"acetate esterase\"[Title] NOT txid10239[Organism:exp]",
+        "query_warnings": {
+          "phrasesignored": [],
+          "quotedphrasesnotfound": [
+            "\"ethyl acetate hydrolase\"[Title]",
+            "\"acetate ester hydrolase\"[Title]"
+          ],
+          "outputmessages": []
+        },
+        "query_translation_verified": true,
+        "zero_match_clauses": [
+          "\"ethyl acetate hydrolase\"[Title]",
+          "\"acetate ester hydrolase\"[Title]"
+        ],
+        "query_translation_status": "zero_match_clauses_confirmed"
+      },
+      "related_function": {
+        "query": "(\"hydrolysis of ethyl acetate\"[All Fields] OR \"carboxyl esterase\"[Title] OR \"carboxyl ester hydrolase\"[Title]) NOT txid10239[Organism:exp]",
+        "database_matches": 3005,
+        "downloaded": 3005,
+        "complete": true,
+        "query_translation": "\"carboxyl esterase\"[Title] NOT txid10239[Organism:exp]",
+        "query_warnings": {
+          "phrasesignored": [],
+          "quotedphrasesnotfound": [
+            "\"hydrolysis of ethyl acetate\"[All Fields]",
+            "\"carboxyl ester hydrolase\"[Title]"
+          ],
+          "outputmessages": []
+        },
+        "query_translation_verified": true,
+        "zero_match_clauses": [
+          "\"hydrolysis of ethyl acetate\"[All Fields]",
+          "\"carboxyl ester hydrolase\"[Title]"
+        ],
+        "query_translation_status": "zero_match_clauses_confirmed"
+      }
+    },
+    "ncbi_search_complete": true,
+    "ec_query_cache_mismatches": {},
+    "ncbi_accessions_downloaded": 3554,
+    "ncbi_accessions_admitted": 3554,
+    "ncbi_unique_sequences_added": 566,
+    "ncbi_mapping_statuses": {
+      "same_sequence": 97,
+      "different_sequence": 2
+    },
+    "exclusion_counts": {},
+    "collapsed_accession_records": 2988,
+    "ncbi_sequence_archive_lookup": {
+      "queries": 14,
+      "sequences_found": 621,
+      "failed_batches": []
+    },
+    "ncbi_evidence_file": "rhea_58149_reaction_ncbi_retrieval.json"
+  },
+  "independent_seed_count": 0
+}

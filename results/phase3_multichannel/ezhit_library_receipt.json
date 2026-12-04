@@ -1,0 +1,25 @@
+{
+  "manifest_sha256": "4224d4906df2cc8b419cb546f0e15b560284ec62310533abb8876b1ce47ad5b0",
+  "complete": true,
+  "accessions": 3760,
+  "distinct_sequences": 3760,
+  "excluded": [],
+  "source": {
+    "query": "(organism_id:590998) AND NOT taxonomy_id:10239",
+    "release": "2026_04",
+    "total": 3760,
+    "complete": true,
+    "pages": [
+      "https://rest.uniprot.org/uniprotkb/search?query=%28organism_id%3A590998%29+AND+NOT+taxonomy_id%3A10239&fields=accession%2Creviewed%2Corganism_id%2Cxref_pfam%2Csequence%2Ccc_catalytic_activity%2Cxref_refseq%2Cxref_embl%2Cfragment%2Cec%2Crhea&format=tsv&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea&query=%28organism_id%3A590998%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=c9bacmxsqhkqgdirqsavlrmh8e469ysl4cvp3&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea&query=%28organism_id%3A590998%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=28m7xk8oeejl5mhevwp9e2z9y72to79el90hzso&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea&query=%28organism_id%3A590998%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=28ndf240hnvwz75qjp0rbo8i6ysrwa5erfypflh&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea&query=%28organism_id%3A590998%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=2a980kt2mw2stfh746nn6ttx6ag0jkk9zlyusz9&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea&query=%28organism_id%3A590998%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=2aadi2oeq5f4n05iryz4v003yv0ysr91ijd0she&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea&query=%28organism_id%3A590998%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=2bw83ldgvdm0h8gzcglxyg5goxc2kxluqz9le2g&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea&query=%28organism_id%3A590998%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=2bxdl38symycat5b08xfuzj8d73psh64hk0ddvc&size=500"
+    ],
+    "cached_pages": 0,
+    "error": null
+  }
+}

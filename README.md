@@ -171,6 +171,24 @@ EzHit 运行器复用作者的五个通用模型检查点、原版推理脚本�
 
 候选池保留完整的数据库序列、长度及片段证据。本地模型的逐候选预测状态和输入适用范围独立于检索结果；使用种子筛选时，`raw_candidate_pool` 额外保存种子筛选前的数据库候选。第二阶段报告包含冻结性质模型的分长度复跑、EzHit 长序列试验和 Pfam 结构域证据。[全长度候选与预测验收](results/ismb2027_screening/sequence_compatibility.md)
 
+### 第三阶段多通道检索
+
+`python run_agent.py mine` 使用主智能体管理的 Python 环境。每条通道独立运行，输出完整序列、候选证据和完成状态。检索阶段保留预测缺失记录，不进行联合排序。[第三阶段运行与验收报告](results/phase3_multichannel/README.md)
+
+```powershell
+$config = "experiments/phase3_hydrolysis.json"
+$out = "results/phase3_reproduction"
+python run_agent.py mine prepare --config $config --output $out
+python run_agent.py mine library --config $config --output $out
+python run_agent.py mine annotation --config $config --output $out
+python run_agent.py mine reaction_similarity --config $config --output $out
+python run_agent.py mine homology --config $config --output $out
+python run_agent.py mine ezhit --config $config --output $out
+python run_agent.py mine audit --config $config --output $out --library data/phase3/protein_library.json
+```
+
+以上配置以方向明确的 Rhea 反应号选择目标。可用 `--target 30680` 单独运行纤维二糖水解。MMseqs2 及 PyHMMER 可用 `--mmseqs`、`--hmmer-deps` 指定本地工具路径。EzHit 资产和推理环境沿用作者模型安装说明，`--ezhit` 和 `--ezhit-python` 可指定其他位置。在同一输出目录重复运行 EzHit 时会读取已校验的批次检查点。
+
     python -m enzyme_miner.sequence_validation --global-prediction
 
 `rank` 使用已冻结的纤维二糖来源菌株候选池，以三项性质固定分权排序。导出文件同时记录候选来源、预测分数和与历史名单的重合，未测候选保持未标记。

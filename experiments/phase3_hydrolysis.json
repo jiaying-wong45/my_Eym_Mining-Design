@@ -1,0 +1,42 @@
+{
+  "protein_library_query": "(organism_id:590998) AND NOT taxonomy_id:10239",
+  "reaction_index": {
+    "name": "Concrete Rhea reactions for sugar and simple acetate ester hydrolysis",
+    "rhea_masters": [10076, 30679, 33795, 58148, 60440, 70275]
+  },
+  "minimum_drfp_tanimoto": 0.30,
+  "minimum_ezhit_probability": 0.50,
+  "sequence_thresholds": {"identity": 0.25, "coverage": 0.50, "evalue": 0.00001, "threads": 1},
+  "threshold_status": "Predeclared engineering pilot settings, not calibrated for the final assay panels",
+  "targets": {
+    "30680": {
+      "annotation_species": "Cellulomonas fimi",
+      "similarity_protein_scope": "organism_id:590998",
+      "audit_case": "cellobiose",
+      "seeds": [
+        {
+          "accession": "Q08638",
+          "publication": "https://portal.fis.tum.de/en/publications/purification-and-properties-of-recombinant-%CE%B2-glucosidase-of-the-h-2/",
+          "evidence": "Purified recombinant Thermotoga maritima BglA characterized on cellobiose. Study published in 1993."
+        }
+      ]
+    },
+    "58149": {
+      "annotation_species": "",
+      "similarity_protein_scope": "",
+      "audit_case": "ethyl_acetate",
+      "seeds": [
+        {
+          "accession": "Q0MRG5",
+          "publication": "https://pubmed.ncbi.nlm.nih.gov/17351032/",
+          "evidence": "Purified MekB ethyl acetate activity reported in 2007."
+        },
+        {
+          "accession": "Q8KQK1",
+          "publication": "https://pubmed.ncbi.nlm.nih.gov/12039716/",
+          "evidence": "EstZ ethyl acetate hydrolysis reported in 2002."
+        }
+      ]
+    }
+  }
+}

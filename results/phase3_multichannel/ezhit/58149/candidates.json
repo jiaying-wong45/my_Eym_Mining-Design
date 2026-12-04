@@ -1,0 +1,402 @@
+[
+  {
+    "sequence_id": "016bcb78c23a6d58e41a61bd4e069e8d55737a8a009358c5900750b82bf8ad4a",
+    "accession": "F4H7N2",
+    "sequence": "MPRPHYPRAPRTNWKRAVVTSEAVQWRNRAGRQRRIERARISRVELVQTVPFLDRGMRGTDMAVDHHLVIGTTGGVLLRVRDTSTDGDTAMRARWSPLDVPTARINLPINRLKDARRRWPEAFWIVTAYPVLASALATVAFMYGLPRLL",
+    "length": 149,
+    "records": [
+      {
+        "accession": "F4H7N2",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "",
+        "genbank": "CP002666;",
+        "length": 149,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.76454115,
+      "ensemble_std": 0.07458605,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "018296aec1a4b1edabbea0b0c42b031bd7e536363e5345a4d7381f5dbf66a848",
+    "accession": "F4H8P1",
+    "sequence": "MGRLTASVPRRRRVAHGVATLGLASLLLGCGADPLAGLGGPGLRTRCAEGLPEPTGTAVHACNDGEGRGTFPVELKAGRYDLVVLCDGADDVTVVLDPVAPASEPAVAECSSGPDPSAVEIGTLTDDEVTELTLTQHGEGDIAFFIVRR",
+    "length": 149,
+    "records": [
+      {
+        "accession": "F4H8P1",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772075.1;",
+        "genbank": "CP002666;",
+        "length": 149,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.6764444,
+      "ensemble_std": 0.12162577,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "01c4de0d4ddd8a8f5d071a91d4490f920b8182aaf6a8daeb09fbcdbb888523c6",
+    "accession": "F4H050",
+    "sequence": "MTEENLARLEQELGLLLRRAHASQASLAREVHPDLEPSAYVLLGHIEATPGLRASDLASFIGVGRGTISRQLSRLGAIGLVSRRPDPDDFRGQLLDLTDEGRRRLASARAARREFLLRALADWSAQEIDALAERLDRLNEALAAARQHD",
+    "length": 149,
+    "records": [
+      {
+        "accession": "F4H050",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013770001.1;",
+        "genbank": "CP002666;",
+        "length": 149,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.51709294,
+      "ensemble_std": 0.13939479,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "01fe2ca76d30096e7bbc146f65ded2c7df5f8bbafb6c77516414125b5eefb5fa",
+    "accession": "F4H5Q8",
+    "sequence": "MDVLTDAFAWLNDPLNWTGRDGVLALTATHVLVSAQAVLLAAVVALPVGLWLGHRGRGATVGVVVANTTRALPTLALLTLLAASGMFGNPATVLACAVFAVPPLLSGAVTGLGDVDPHVRDAARGVGMSGARRLWTVEVPLAVPSLAAGLRTGAVQVLATVPLAALVGGTSLGTIVVTGFGTQRFGQALAGGLLVAALCLVAEGALALVQRLVTPAGLRSRERAARPAAGSPRRRRRPSPVATDAADRSNEPAAPR",
+    "length": 256,
+    "records": [
+      {
+        "accession": "F4H5Q8",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013770534.1;",
+        "genbank": "CP002666;",
+        "length": 256,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.6019425,
+      "ensemble_std": 0.18854856,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "005d5d796b5357b94dab4ac539c484018e69833dd7225eb2771b2dc18c9006fd",
+    "accession": "F4H4B7",
+    "sequence": "MTRRVDFALVAAAGVLWGTGGLAGAAAGDEGALPAVAVAAYRLLGGGVVLLVGALLLDRSGPARGSGLLGRVRALRPTRALVVRVTGTAVLAAAYQAAYFAAVERAGVATSTLVALGGAPVLVAAGTAVATRRAPSRRTVAAIVLALVGLLALVGTSGGSGPAPLAGAALALVSAASFAAMTGLGRREVPGASPAAVTGLAFTLGGILLAAVAPVLGGGLAAPADPDGWWLLGFLAVVPTAAAYGAYFTGLRSVPATTASLLALLEPLTASVGAVLLRDEPFGVGGVVGAVLLGAAVLTLRPRSGGTPTTMVGPGHAAGQPAAPTPRVPGASTRRE",
+    "length": 336,
+    "records": [
+      {
+        "accession": "F4H4B7",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771619.1;",
+        "genbank": "CP002666;",
+        "length": 336,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.57862586,
+      "ensemble_std": 0.22406368,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "004c583960601378b8a132a15660effcab5cac7884358b11767a1584042d14b7",
+    "accession": "F4GZH9",
+    "sequence": "MRRRIMPGAVLVAALTVPVAAPAAAVEPPPPGWQGPVCGTRTVIPLSVARDVDDSGLVVGHDQRSRAASWDSRTGTYRWYGGIDGGLSSEISAISGGGRVAGAAQVDGPTLDPAKAVRVEGPLPLRPVDRSLRTSDQVQDVNDANVVVGTSEIVGGQGATEAFVWTDRRHVLATPDPSYVLVHALSVNEAGWVLGSGYRLDARGVYHYQVLVWRPDRTVTVLPPLPDGGMFVAEHIDEQGGVIGHHLSPDWTNDALVTWSPTSGYTFVPSPGGDLQVIAADDRGGAVGTVIDPTTGSALPFLYRPDTGFRRLAEPGGALLRGVPYGMSEAGQVLLMTDQRPHLWTPTCPAG",
+    "length": 351,
+    "records": [
+      {
+        "accession": "F4GZH9",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769929.1;",
+        "genbank": "CP002666;",
+        "length": 351,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.7192082,
+      "ensemble_std": 0.109005645,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "00cb480a72c8c5a516a6b812052ba5ace37b8df91b49511fccc99985dc84a849",
+    "accession": "F4H0Y2",
+    "sequence": "MGAPAGPAAAAGLDRRLAVLLAMAMFVLVVDTSLMNVSISAVVRDLGTTVSGVQSAIALEALVSAAFILVGSKVGDLVGRKRAYVLGLLGYATGALAMTFAQSLTAIVVLWAVVGGLGASLLLPSMQSLVHGNFTGPAQKKVYALVGASASIAAAVGPLIGGFLTTYLSWRVAFALEAVVIAVVLSGIRRVRDVPYTGDRSVDVVGAVLSALAMGGIVLGVLVWQEGGEAVGALLAVGAVALVALVRWLLRRERTDRPVLIDPGLFRSPLFRVGVSQQMLQQIALGGAMIALPIFLQMVLEYDAMAAGLSLAPLSLSMFAVALLAGRRAGTRRPADLVLAGFALLVVGIAALLPVVPRATSGWALALPLVVAGSGLGLLVSQLNNYTLSPVSEERVSEAAGVNSAAGSFGLSFGLAVAGALMLGALAVGFTSQASASSVLDPEQQQQVARALEDDAQLMSNTQLAELLADEPPDVQDEIVRINTEVRPRALQVALLVPLAVGLAGVVGALRMRRLPDPRPGSAAEGAAFG",
+    "length": 530,
+    "records": [
+      {
+        "accession": "F4H0Y2",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771255.1;",
+        "genbank": "CP002666;",
+        "length": 530,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.50161827,
+      "ensemble_std": 0.22016464,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "03111c0371ef12936da15e19a8e2972103b670b3b10b255c1d87e800503899dd",
+    "accession": "F4H235",
+    "sequence": "MVVRPQWEWQFEGAAGVVLERPVSPVFTTQFDAEQWLGETWRALAGQGVRAVRLLHEGAQATPTLTLPAA",
+    "length": 70,
+    "records": [
+      {
+        "accession": "F4H235",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771358.1;",
+        "genbank": "CP002666;",
+        "length": 70,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.562353,
+      "ensemble_std": 0.22344708,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "03489520d06d680e1ec102d78b7ed2904f3af429b9e876cea9c42db49b277b30",
+    "accession": "F4H0E2",
+    "sequence": "MRPAPQLSLRGELTARMERHWLAGYVLLVLCLPSAMACARIPSFTGKGAVLVAGLALAFAGWVRLRCARRLERILDESRPLRVVPVDDRGDDVDRA",
+    "length": 96,
+    "records": [
+      {
+        "accession": "F4H0E2",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772335.1;",
+        "genbank": "CP002666;",
+        "length": 96,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.88031596,
+      "ensemble_std": 0.041552246,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "02680963a1152d47c95741e909bb38b126159f4bf4e26ee04b0ad0cfe55b5bbc",
+    "accession": "F4H0Y1",
+    "sequence": "MPGLIRGVARTAVVAGTASAVSGRVHHRQQQRWADQAGPGYEPAPQEAYAAPVAYAPPPPPPPAAAAPSPDMDAKIAQLKQLAELRDQGVLSPAEFEVQKAKLLGF",
+    "length": 106,
+    "records": [
+      {
+        "accession": "F4H0Y1",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771254.1;",
+        "genbank": "CP002666;",
+        "length": 106,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.5827957,
+      "ensemble_std": 0.131325,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "037a5921eb20c425893815108ee357a3b8670b50cde8174081f0e34ce1c70c76",
+    "accession": "F4GZ94",
+    "sequence": "MGQRRSAVREPVGRPPAGPGAVVVRGHAPMLAPSGTSPRGRVRGPWRPSVPWGLWTARALSARQEDAAGAAAGFEAGEEVVVDEEEDSAGFDDDEEDEELFDEDVVDDDRASFR",
+    "length": 114,
+    "records": [
+      {
+        "accession": "F4GZ94",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "",
+        "genbank": "CP002666;",
+        "length": 114,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.5197167,
+      "ensemble_std": 0.20501469,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "035cafba83b53d870dae279889cedf82f242070fa43217bdf471a4c46f6476ba",
+    "accession": "F4H0I3",
+    "sequence": "MIEISTSPTTTTLVITGDLDLAERDQFPEVAARVVGLRRQLLVIDMCGVTFMDSTGAAFLISLADASRKRGGATVLRGADARDLFVIEICGAMDLFRVDGDHRCAPAAAGPGLVEPDGAPAPH",
+    "length": 123,
+    "records": [
+      {
+        "accession": "F4H0I3",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772376.1;",
+        "genbank": "CP002666;",
+        "length": 123,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.62477005,
+      "ensemble_std": 0.14973111,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "021580357cbad49250e560aafc2c2e7b3182ab367d3c5f6c7266b67f63f04d2b",
+    "accession": "F4H6B2",
+    "sequence": "MPTITGPDFVALQVRDVDAAAHFYETRLGLRRAPTSPPHAVVFATTPIAFAVRAPLPGTDLASISPHPGAGVALWLRADDAQALHDELVAAGVVILTPPVDGPFGRTFTFADPDGYAVTIHDRG",
+    "length": 124,
+    "records": [
+      {
+        "accession": "F4H6B2",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769454.1;",
+        "genbank": "CP002666;",
+        "length": 124,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.57544553,
+      "ensemble_std": 0.18621208,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "029e87b29965aa8d2f5d775667ed4bb3923bac5db40baab2c1f1eb8b910d85c7",
+    "accession": "F4H0V9",
+    "sequence": "MRTRLLRPVVIGSAAVLAAGVATAATLTSRPVDGPDLAGLSFVSTHVDGHELVDGTYVVLAFQDDHLAATAGCNHLLGPATWDDGTLVTQSLATSMMACPPDLAAQDDWLGALLTERPTLTLTGTTLEVRSGGTTLVLEGADV",
+    "length": 143,
+    "records": [
+      {
+        "accession": "F4H0V9",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771232.1;",
+        "genbank": "CP002666;",
+        "length": 143,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.6770404,
+      "ensemble_std": 0.11831584,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "028b026036f75921dff26a801e86e6db3910bf0451cf75ff0be0d243f745e005",
+    "accession": "F4GZ59",
+    "sequence": "MSPDRRSAVVVGTFFVLAAVAAVAGLALYQPALSDPGYVLGAGADGQVLLGGLLEVVLAVSCLGTAVAVYPVLRRHAPAAAIGYVAGRLLEAAVICVGIVATLSLVTLRRERDAVGDDGALVAVGHGLVALHDWTFLLGPGLVIGLNSLLLAAAVHRAGLVPRWITVLGLVGGPLVLLSSTAVLFGLYAQVSPVAMAAAVPVAAWEMSLAVYLLVRGYRTVPTAGAGGPAGGRVATPSLVARPA",
+    "length": 244,
+    "records": [
+      {
+        "accession": "F4GZ59",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772201.1;",
+        "genbank": "CP002666;",
+        "length": 244,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.7648473,
+      "ensemble_std": 0.09333848,
+      "author_encoder_truncated": false
+    }
+  },
+  {
+    "sequence_id": "02d0422a8fb25d7240ceddcc3c747752fe7c83f584f433bc1d63f5ee5b3001ee",
+    "accession": "F4H7M7",
+    "sequence": "MSTTQATIPAATHHTARINGARIHYVTAGSTGTPVLLVHGFPETWWAFHNVIPLLAEAHRVVAVDLRGFGDSSTADDDHDSTTAARDLHGLIEHLGWGPVHVTTQDISGGTVFRLVATHPQDVLSLTAIEAGLAGFGLEGLADVTHGGSWHIGALAAAGIPELLFTGRERELLGRWAFPSMTAVAGSVTDADVDELARTYARPGGWRGAVGLYRSMLTEGEDLRALAKSRPLTVPVLAVGAGGGPFTSATLDQVTAGEVTAVQLEGVGHYAALEAPDALAAAILDFTAAVDAA",
+    "length": 293,
+    "records": [
+      {
+        "accession": "F4H7M7",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "",
+        "genbank": "CP002666;",
+        "length": 293,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.86162806,
+      "ensemble_std": 0.091494635,
+      "author_encoder_truncated": false
+    }
+  }
+]

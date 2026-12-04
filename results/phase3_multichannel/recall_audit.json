@@ -1,0 +1,173 @@
+{
+  "30680": {
+    "channels": {
+      "annotation": {
+        "candidate_sha256": "00950d188d4d138fd7c4f405abc72a7e23b780263eb5ada94b0a81439ab1ac32",
+        "status": "complete",
+        "complete": true,
+        "candidate_count": 21,
+        "known_positives": 2,
+        "known_positive_hits": 2,
+        "recall_lower_bound": 1.0,
+        "positive_accession_matches": {
+          "F4H7E6": "F4H7E6",
+          "F4H4T8": "F4H4T8"
+        }
+      },
+      "reaction_similarity": {
+        "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "status": "complete",
+        "complete": true,
+        "candidate_count": 0,
+        "known_positives": 2,
+        "known_positive_hits": 0,
+        "recall_lower_bound": 0.0,
+        "positive_accession_matches": {
+          "F4H7E6": null,
+          "F4H4T8": null
+        },
+        "candidate_sequences_absent_from_annotation_output": 0,
+        "positives_absent_from_annotation_output": [],
+        "annotation_baseline_complete": true
+      },
+      "homology": {
+        "candidate_sha256": "a92969304c2e017df12d261cee7fca0277d7eeb197e55b5ce08d09a46d21bfb5",
+        "status": "complete",
+        "complete": true,
+        "candidate_count": 1,
+        "known_positives": 2,
+        "known_positive_hits": 1,
+        "recall_lower_bound": 0.5,
+        "positive_accession_matches": {
+          "F4H7E6": "F4H7E6",
+          "F4H4T8": null
+        },
+        "seed_positive_exact_sequence_overlap": [],
+        "candidate_sequences_absent_from_annotation_output": 0,
+        "positives_absent_from_annotation_output": [],
+        "annotation_baseline_complete": true
+      },
+      "ezhit": {
+        "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "status": "incomplete",
+        "complete": false,
+        "candidate_count": 0,
+        "known_positives": 2,
+        "known_positive_hits": 0,
+        "recall_lower_bound": 0.0,
+        "positive_accession_matches": {
+          "F4H7E6": null,
+          "F4H4T8": null
+        },
+        "candidate_sequences_absent_from_annotation_output": 0,
+        "positives_absent_from_annotation_output": [],
+        "annotation_baseline_complete": true
+      }
+    },
+    "shared_homology_ezhit_library": {
+      "manifest_sha256": "4224d4906df2cc8b419cb546f0e15b560284ec62310533abb8876b1ce47ad5b0",
+      "complete": true,
+      "assay_positives_present": [
+        "F4H4T8",
+        "F4H7E6"
+      ],
+      "assay_positives": 2
+    }
+  },
+  "58149": {
+    "channels": {
+      "annotation": {
+        "candidate_sha256": "d74a96f02381f659ca9c709221286807bf2cdac8fb19370ee14fd455909e91c4",
+        "status": "complete",
+        "complete": true,
+        "candidate_count": 638,
+        "known_positives": 8,
+        "known_positive_hits": 2,
+        "recall_lower_bound": 0.25,
+        "positive_accession_matches": {
+          "EH4(67)": "AMK51965.1",
+          "EH5(67)": "AMK51986.1",
+          "EH6(66)": null,
+          "EH10(58)": null,
+          "EH12(51)": null,
+          "EH20(37)": null,
+          "EH23(34)": null,
+          "EH29(31)": null
+        }
+      },
+      "reaction_similarity": {
+        "candidate_sha256": "a0db942eeac43decc6d4c21f56a40e2d2d992faf11bc3804eec0612aec68b182",
+        "status": "complete",
+        "complete": true,
+        "candidate_count": 1,
+        "known_positives": 8,
+        "known_positive_hits": 0,
+        "recall_lower_bound": 0.0,
+        "positive_accession_matches": {
+          "EH4(67)": null,
+          "EH5(67)": null,
+          "EH6(66)": null,
+          "EH10(58)": null,
+          "EH12(51)": null,
+          "EH20(37)": null,
+          "EH23(34)": null,
+          "EH29(31)": null
+        },
+        "candidate_sequences_absent_from_annotation_output": 1,
+        "positives_absent_from_annotation_output": [],
+        "annotation_baseline_complete": true
+      },
+      "homology": {
+        "candidate_sha256": "afeaa84c9aee766ff0327f8622cb4aa5879ff3a8dc3a9a64f155036e8f71051e",
+        "status": "complete",
+        "complete": true,
+        "candidate_count": 32,
+        "known_positives": 8,
+        "known_positive_hits": 0,
+        "recall_lower_bound": 0.0,
+        "positive_accession_matches": {
+          "EH4(67)": null,
+          "EH5(67)": null,
+          "EH6(66)": null,
+          "EH10(58)": null,
+          "EH12(51)": null,
+          "EH20(37)": null,
+          "EH23(34)": null,
+          "EH29(31)": null
+        },
+        "seed_positive_exact_sequence_overlap": [],
+        "candidate_sequences_absent_from_annotation_output": 32,
+        "positives_absent_from_annotation_output": [],
+        "annotation_baseline_complete": true
+      },
+      "ezhit": {
+        "candidate_sha256": "67f04f778a4929916f0bac140c9f94880a294bb432007872577b4c6c9e021b7d",
+        "status": "incomplete",
+        "complete": false,
+        "candidate_count": 16,
+        "known_positives": 8,
+        "known_positive_hits": 0,
+        "recall_lower_bound": 0.0,
+        "positive_accession_matches": {
+          "EH4(67)": null,
+          "EH5(67)": null,
+          "EH6(66)": null,
+          "EH10(58)": null,
+          "EH12(51)": null,
+          "EH20(37)": null,
+          "EH23(34)": null,
+          "EH29(31)": null
+        },
+        "candidate_sequences_absent_from_annotation_output": 16,
+        "positives_absent_from_annotation_output": [],
+        "annotation_baseline_complete": true
+      }
+    },
+    "shared_homology_ezhit_library": {
+      "manifest_sha256": "4224d4906df2cc8b419cb546f0e15b560284ec62310533abb8876b1ce47ad5b0",
+      "complete": true,
+      "assay_positives_present": [],
+      "assay_positives": 8
+    }
+  }
+}

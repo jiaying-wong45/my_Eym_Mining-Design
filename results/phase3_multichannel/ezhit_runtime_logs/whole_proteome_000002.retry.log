@@ -1,0 +1,50 @@
+You are using the default legacy behaviour of the <class 'transformers.models.t5.tokenization_t5.T5Tokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\accelerate\utils\modeling.py:1598: UserWarning: The following device_map keys do not match any submodules in the model: ['encoder.embed_tokens']
+  warnings.warn(
+Some parameters are on the meta device because they were offloaded to the disk and cpu.
+[Input] rows=64
+[Feature] encoding proteins...
+[ProtT5] rows=64 unique=32
+[ProtT5] dynamic batches=11, max_tokens=1024
+[ProtT5] encoded batch 1
+EZHIT_INPUT {"type": "encoder_batch", "residues": [915]}
+[ProtT5] encoded batch 2
+EZHIT_INPUT {"type": "encoder_batch", "residues": [631]}
+[ProtT5] encoded batch 3
+EZHIT_INPUT {"type": "encoder_batch", "residues": [583]}
+[ProtT5] encoded batch 4
+EZHIT_INPUT {"type": "encoder_batch", "residues": [543, 417]}
+[ProtT5] encoded batch 5
+EZHIT_INPUT {"type": "encoder_batch", "residues": [409, 389]}
+[ProtT5] encoded batch 6
+EZHIT_INPUT {"type": "encoder_batch", "residues": [389, 387]}
+[ProtT5] encoded batch 7
+EZHIT_INPUT {"type": "encoder_batch", "residues": [305, 293, 251]}
+[ProtT5] encoded batch 8
+EZHIT_INPUT {"type": "encoder_batch", "residues": [246, 244, 240, 239]}
+[ProtT5] encoded batch 9
+EZHIT_INPUT {"type": "encoder_batch", "residues": [220, 201, 158, 143, 139, 133]}
+[ProtT5] encoded batch 10
+EZHIT_INPUT {"type": "encoder_batch", "residues": [126, 124, 123, 118, 114, 113, 110, 106]}
+[ProtT5] encoded batch 11
+EZHIT_INPUT {"type": "encoder_batch", "residues": [96, 70]}
+[Feature] encoding DRFP...
+[DRFP] rows=64 unique_rxn=2
+[Feature] encoding reactant Morgan FP...
+[Reactant FP] rows=64 unique_rxn=2
+[Model] resolving checkpoints...
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed40.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed41.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed42.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed43.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed44.pt | hidden=512
+[Predict] running ensemble inference...
+[Done] saved predictions to: C:\Users\Administrator\AppData\Local\Temp\enzhit-psa588jz\scores.csv
+   query_id  ...  EZHit_ensemble_MI
+0     30680  ...           0.246327
+1     30680  ...           0.121423
+2     30680  ...           0.007810
+3     30680  ...           0.106492
+4     30680  ...           0.015968
+
+[5 rows x 7 columns]

@@ -1,0 +1,37 @@
+{
+  "chemical_controls": {
+    "propyl_butyrate_hydrolysis": "CCCC(=O)OCCC.O>>CCCC(=O)O.CCCO",
+    "butyl_butyrate_hydrolysis": "CCCC(=O)OCCCC.O>>CCCC(=O)O.CCCCO",
+    "isopropyl_butyrate_hydrolysis": "CCCC(=O)OC(C)C.O>>CCCC(=O)O.CC(C)O",
+    "unrelated_oxidation": "CCCO>>CCC=O",
+    "reversed_development_hydrolysis": "CCCC(=O)O.CCCO>>CCCC(=O)OCCC.O"
+  },
+  "metrics_against_propyl_butyrate": {
+    "propyl_butyrate_hydrolysis": {
+      "drfp_tanimoto": 1.0,
+      "forward": 1.0,
+      "reverse": 0.34615384615384615
+    },
+    "butyl_butyrate_hydrolysis": {
+      "drfp_tanimoto": 0.7727272727272727,
+      "forward": 0.7445652173913043,
+      "reverse": 0.3158866995073892
+    },
+    "isopropyl_butyrate_hydrolysis": {
+      "drfp_tanimoto": 0.38461538461538464,
+      "forward": 0.575,
+      "reverse": 0.3333333333333333
+    },
+    "unrelated_oxidation": {
+      "drfp_tanimoto": 0.13793103448275862,
+      "forward": 0.20887445887445888,
+      "reverse": 0.3333333333333333
+    },
+    "reversed_development_hydrolysis": {
+      "drfp_tanimoto": 1.0,
+      "forward": 0.34615384615384615,
+      "reverse": 1.0
+    }
+  },
+  "minimum_tanimoto": 0.3
+}

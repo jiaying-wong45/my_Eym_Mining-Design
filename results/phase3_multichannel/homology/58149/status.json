@@ -1,0 +1,130 @@
+{
+  "channel": "homology",
+  "started_at_utc": "2026-12-04T13:52:56.840832+00:00",
+  "elapsed_seconds": 1.9313480999990134,
+  "candidate_count": 32,
+  "candidate_sha256": "afeaa84c9aee766ff0327f8622cb4aa5879ff3a8dc3a9a64f155036e8f71051e",
+  "query": "58149",
+  "complete": true,
+  "status": "complete",
+  "seeds": {
+    "Q0MRG5": {
+      "accession": "Q0MRG5",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/17351032/",
+      "evidence": "Purified MekB ethyl acetate activity reported in 2007.",
+      "sequence_sha256": "dfb3caba7dac078ae0275f05d50f30435f69377eabe7841a6ca8b60ebb147903",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/Q0MRG5.json",
+        "sha256": "d73b7d0e71bc28414977670bcdb8e50e46348576926b73d5e6946ac00972803d",
+        "release": "2026_04"
+      },
+      "interpro": [
+        "IPR000073",
+        "IPR008220",
+        "IPR029058"
+      ]
+    },
+    "Q8KQK1": {
+      "accession": "Q8KQK1",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/12039716/",
+      "evidence": "EstZ ethyl acetate hydrolysis reported in 2002.",
+      "sequence_sha256": "8c16a71f938927e815c522006ce24fce1684f6627670b23d1852a7ab1bcd1127",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/Q8KQK1.json",
+        "sha256": "faf59bccb093d888b8f49becfa0960cd037a4ab973d6d473fba7adbed27d7bbd",
+        "release": "2026_04"
+      },
+      "interpro": [
+        "IPR002168",
+        "IPR013094",
+        "IPR029058",
+        "IPR050300"
+      ]
+    }
+  },
+  "tools": {
+    "mmseqs": {
+      "version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+      "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+      "options": [
+        "--prefilter-mode",
+        "2",
+        "--max-seqs",
+        "3760",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--max-seq-len",
+        "2071",
+        "--alignment-mode",
+        "3",
+        "--min-seq-id",
+        "0.25",
+        "--cov-mode",
+        "0",
+        "-c",
+        "0.5",
+        "-e",
+        "1e-05",
+        "--threads",
+        "1",
+        "--format-output",
+        "query,target,pident,qcov,tcov,evalue,bits,alnlen,qstart,qend,tstart,tend"
+      ],
+      "output_sha256": "564a2a628f8a8ac305b42f180b539875642e4bacf468301ee7492eeb5a0b96d2",
+      "log_sha256": "cf29ad34565525ff47f00878e7ce9a4647173857c3f4180974be0a71ccd6c70b",
+      "alignments": 1
+    },
+    "hmmer": {
+      "pyhmmer_version": "0.12.3",
+      "thresholds": "Pfam gathering cutoffs",
+      "profiles": {
+        "PF00561": {
+          "hmm": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00561/?annotation=hmm",
+            "release": null,
+            "sha256": "5dc3d983d49f13654bca0d345fe4887b1fb9ec7bef4094739943c0741a651060"
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00561/",
+            "release": "111.0",
+            "sha256": "9c5d06cf8ab409f126cba0be7bbff04feb92a5dd4728945c191452a9ad924de5"
+          },
+          "integrated_interpro": "IPR000073",
+          "name": {
+            "name": "alpha/beta hydrolase fold",
+            "short": "Abhydrolase_1"
+          },
+          "seeds": [
+            "Q0MRG5"
+          ]
+        },
+        "PF07859": {
+          "hmm": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF07859/?annotation=hmm",
+            "release": null,
+            "sha256": "4aad8e2c0dadb00697e19029b1336aa07356aea76183dc8dad3c7669c14566ae"
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF07859/",
+            "release": "111.0",
+            "sha256": "59895f00238044231e6dcda432bb1b98bdd55abc2ff161845d791e7626f2d35e"
+          },
+          "integrated_interpro": "IPR013094",
+          "name": {
+            "name": "alpha/beta hydrolase fold",
+            "short": "Abhydrolase_3"
+          },
+          "seeds": [
+            "Q8KQK1"
+          ]
+        }
+      },
+      "log_sha256": "c4f7c5328b7f949b3d61eab6ecb578606416849614ee3ab46fea1c428ccaa8b1",
+      "sequences_scanned": 3760
+    }
+  },
+  "errors": {},
+  "library_size": 3760
+}

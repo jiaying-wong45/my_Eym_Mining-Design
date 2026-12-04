@@ -1,0 +1,32 @@
+You are using the default legacy behaviour of the <class 'transformers.models.t5.tokenization_t5.T5Tokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+E:\agent_mei_wu_shishiyan\data\tools\ezhit\deps\accelerate\utils\modeling.py:1598: UserWarning: The following device_map keys do not match any submodules in the model: ['encoder.embed_tokens']
+  warnings.warn(
+Some parameters are on the meta device because they were offloaded to the disk and cpu.
+[Input] rows=6
+[Feature] encoding proteins...
+[ProtT5] rows=6 unique=3
+[ProtT5] dynamic batches=2, max_tokens=2200
+[ProtT5] encoded batch 1
+EZHIT_INPUT {"type": "encoder_batch", "residues": [1022, 872]}
+[ProtT5] encoded batch 2
+EZHIT_INPUT {"type": "encoder_batch", "residues": [347]}
+[Feature] encoding DRFP...
+[DRFP] rows=6 unique_rxn=2
+[Feature] encoding reactant Morgan FP...
+[Reactant FP] rows=6 unique_rxn=2
+[Model] resolving checkpoints...
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed40.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed41.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed42.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed43.pt | hidden=512
+[Model] loaded E:\agent_mei_wu_shishiyan\data\tools\ezhit\checkpoints\binarycls_best_val_seed44.pt | hidden=512
+[Predict] running ensemble inference...
+[Done] saved predictions to: C:\Users\Administrator\AppData\Local\Temp\enzhit-9jn60nxt\scores.csv
+   query_id  ...  EZHit_ensemble_MI
+0     30680  ...           0.164246
+1     30680  ...           0.002256
+2     30680  ...           0.012024
+3     58149  ...           0.057292
+4     58149  ...           0.036994
+
+[5 rows x 7 columns]

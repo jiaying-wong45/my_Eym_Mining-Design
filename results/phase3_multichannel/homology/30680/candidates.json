@@ -1,0 +1,54 @@
+[
+  {
+    "sequence_id": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+    "accession": "F4H7E6",
+    "sequence": "MTTTRPSGRQFSDDFLWGSATASYQIEGAHDEGGRGPSIWDTFSRTPGKVLNGDTGDVAVDHYHRVPEDVEIMKSLGLQAYRFSIAWPRIQPTGSGEFNQAGLDFYSDLVDRLIAAGIKPVATLYHWDLPQPLEDEGGWANRATAYRFAEYARKLAEVLGKRVDLWTTLNEPWCSAFLGYASGVHAPGVTDPVKALRAVHHLNLAHGLAGRAIREVLGENAPVSITLNLHVTRAADDSADSVEAKRRIDTIANEVFLGPLLDGEYPKEVFADTAHLTDWSFVEPGDLELIRIPLTVLGVNYYSTGRVKKGSAAGADPGKPGPDGHRASEHSSWVGADEVEWLPQPGPHTAMGWNIEPDGLVDLLLELRDRYPSQPLAITENGAAFYDTVSEDGRVHDPERVGYLHDHVDAVGEAIDKGADVRAYFVWSLLDNFEWAYGYDRRFGIVRVDYDTHERIVKDSGLWYRELVRTRTIAPAEDAATYQP",
+    "length": 484,
+    "records": [
+      {
+        "accession": "F4H7E6",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771933.1;",
+        "genbank": "CP002666;",
+        "length": 484,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q08638",
+        "identity": 0.469,
+        "query_coverage": 0.98,
+        "target_coverage": 0.952,
+        "evalue": 8.155e-131,
+        "bitscore": 419.0,
+        "alignment_length": 461,
+        "query_start": 4,
+        "query_end": 440,
+        "target_start": 9,
+        "target_end": 469
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00232.25",
+        "start": 9,
+        "end": 471,
+        "bitscore": 490.5224914550781,
+        "independent_evalue": 2.0948427159228405e-151,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00232",
+        "seed_accessions": [
+          "Q08638"
+        ],
+        "interpro": "IPR001360"
+      }
+    ]
+  }
+]
