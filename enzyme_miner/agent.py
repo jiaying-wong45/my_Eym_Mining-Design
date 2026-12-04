@@ -12,7 +12,7 @@ from .kegg import recover_reactions
 from .literature_review import pending_literature
 from .ncbi_candidates import sync_ncbi
 from .pipeline import (
-    literature_proteins, load_directions, ncbi_fasta_description, read_candidate, read_json, resolve,
+    ec_retrieval_plan, literature_proteins, load_directions, ncbi_fasta_description, read_candidate, read_json, resolve,
     resolve_curated, run, seq_ok, snapshot_key, step_source, unmatched_step, verified_fasta, verified_snapshot,
 )
 from .prediction_materials import apply_prediction_materials, prediction_material_requests
@@ -840,6 +840,13 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             if site_references:
                 collect_literature(step, site_references, "case")
     pause_for_literature(steps)
+    for step in steps:
+        if step["role"] == "chemical" or step.get("resolution_error"):
+            continue
+        ec_plan = ec_retrieval_plan(step, sync=sync)
+        step["ec_retrieval"] = ec_plan
+        status = "mapped" if ec_plan["rhea_mapped_ec"] else "original_only" if ec_plan["used_ec"] else "unmapped"
+        record("resolve_retrieval_ec", status, step=step["id"], **ec_plan)
     if sync:
         advance(19, "获取 UniProt、NCBI 候选与缓存记录")
         sources = {}
@@ -874,7 +881,9 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     for step in result["steps"]:
         coverage = step["query_rows"]
         if coverage and queries(step, 1) and not coverage.get("retrieval_complete"):
-            if coverage.get("retrieval_status") == "legacy_snapshot":
+            if "uniprot" in coverage.get("ec_query_cache_mismatches", {}):
+                step["candidate_source_issue"] = "当前 UniProt 缓存不覆盖本次 EC 查询。联网运行可更新候选。"
+            elif coverage.get("retrieval_status") == "legacy_snapshot":
                 step["candidate_source_issue"] = "当前使用旧版候选快照，尚未验证完整性。开启联网可下载全部分页。"
             elif coverage.get("download_error"):
                 total = coverage.get("database_matches")

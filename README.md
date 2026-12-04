@@ -149,6 +149,11 @@ EzHit 运行器复用作者的五个通用模型检查点、原版推理脚本�
     python -m enzyme_miner.retrieval_acceptance run-cellobiose
     python -m enzyme_miner.retrieval_acceptance audit
 
+主智能体在请求 UniProt 和 NCBI 前合并已有 EC 与 Rhea 映射 EC。Rhea 的直接映射优先，缺少直接映射时，沿 Rhea 发布的 KEGG 反应交叉引用读取 EC。每步的 `ec_retrieval` 保存原始值、实际查询值及来源。第一阶段验收报告的 `rhea_ec_main_flow_integration` 记录新增回归，查询范围与下载完成状态随每次运行保存。
+
+    python -m enzyme_miner.retrieval_acceptance run-ec-integration --refresh
+    python -m enzyme_miner.retrieval_acceptance audit-ec-integration
+
 `rank` 使用已冻结的纤维二糖来源菌株候选池，以三项性质固定分权排序。导出文件同时记录候选来源、预测分数和与历史名单的重合，未测候选保持未标记。
 
 固定性质排序的精确 Top-K 支持按剩余贡献上界省略无法改变前 K 名的模型调用。在同一批反应、同一表达宿主下，可复用每条序列的 Tm 和可溶性预测。kcat 仍按反应、底物和条件计算。实验输出逐反应核验前 K 名及报告分数，与重复全池评分对照。

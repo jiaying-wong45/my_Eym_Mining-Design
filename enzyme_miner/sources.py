@@ -43,6 +43,8 @@ RHEA_HEADERS = {
     "rhea-reactions.tsv": {"Reaction identifier", "Equation", "EC number", "ChEBI identifier", "ChEBI name"},
     "rhea-directions.tsv": {"RHEA_ID_MASTER", "RHEA_ID_LR", "RHEA_ID_RL", "RHEA_ID_BI"},
     "rhea2uniprot_sprot.tsv": {"RHEA_ID", "DIRECTION", "MASTER_ID", "ID"},
+    "rhea2ec.tsv": {"RHEA_ID", "DIRECTION", "MASTER_ID", "ID"},
+    "rhea2kegg_reaction.tsv": {"RHEA_ID", "DIRECTION", "MASTER_ID", "ID"},
     "chebi_pH7_3_mapping.tsv": {"CHEBI", "CHEBI_PH7_3", "ORIGIN"},
 }
 
@@ -79,8 +81,10 @@ def search_vocabulary(step):
     for ec in ecs:
         for key, terms in ENZYME_TERMS.get(ec, {}).items():
             values[key].extend(terms)
-    return ecs, {key: tuple(dict.fromkeys(term.strip() for term in terms if term.strip()))
-                 for key, terms in values.items()}
+    mapped = step.get("ec_retrieval", {}).get("rhea_mapped_ec", ())
+    effective_ecs = tuple(dict.fromkeys([*ecs, *mapped]))
+    return effective_ecs, {key: tuple(dict.fromkeys(term.strip() for term in terms if term.strip()))
+                           for key, terms in values.items()}
 
 
 def quoted_term(term):

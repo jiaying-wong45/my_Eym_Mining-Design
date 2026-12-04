@@ -8876,5 +8876,1304 @@
       "cds_disagreement": null
     }
   ],
-  "archived_post_freeze_ncbi_audit_sha256": "26e67366ff45367370e590257e77b6f4bcb7bbd7fc48b35c6d1477169171bd81"
+  "archived_post_freeze_ncbi_audit_sha256": "26e67366ff45367370e590257e77b6f4bcb7bbd7fc48b35c6d1477169171bd81",
+  "rhea_ec_main_flow_integration": {
+    "protocol": "Only reaction identifiers and the declared species filter were supplied to retrieval. Assay observations were compared by exact sequence after the candidates were frozen. Structure, literature lookup and exploratory property prediction were disabled.",
+    "cellobiose_rhea_only_species_control": {
+      "entry_point": "enzyme_miner.agent.execute",
+      "online_retrieval": true,
+      "seed_accessions": [],
+      "fresh_provider_search": false,
+      "structure_and_summary_services_disabled": true,
+      "raw_run_sha256": "272f90479e0ae06fbd5b55df40bb6479d5d10362146298787db771d507163a7c",
+      "reaction": "RHEA:30680",
+      "species_filter": "Cellulomonas fimi",
+      "rhea": [
+        30679
+      ],
+      "ec_from_resolver": [],
+      "ec_retrieval": {
+        "original_ec": [],
+        "original_lookup_ec": [],
+        "original_related_ec": [],
+        "rhea_mapped_ec": [],
+        "used_ec": [],
+        "sources": [],
+        "unavailable_sources": []
+      },
+      "coverage": {
+        "reviewed": 0,
+        "unreviewed": 0,
+        "ncbi_sequences": 0,
+        "excluded_viral_records": 0,
+        "species_fallback_to_global": [],
+        "retrieval_complete": true,
+        "retrieval_status": "complete",
+        "database_matches": 0,
+        "downloaded": 0,
+        "uniprot_release": "2026_04",
+        "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28rhea%3A30679%29+AND+organism_name%3A%22Cellulomonas+fimi%22+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+        "uniprot_query_batches": [
+          {
+            "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28rhea%3A30679%29+AND+organism_name%3A%22Cellulomonas+fimi%22+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+            "downloaded": 0,
+            "release": "2026_04",
+            "total": 0,
+            "complete": true,
+            "error": null
+          }
+        ],
+        "uniprot_batch_downloaded": 0,
+        "uniprot_overlap_accession_records": 0,
+        "pages": 1,
+        "download_error": null,
+        "retained_accessions": 0,
+        "deduplicated_candidates": 0,
+        "recovered_from_ncbi": 0,
+        "ncbi_exact_links": 0,
+        "ncbi_link_mismatches": 0,
+        "ncbi_links_without_verified_sequence": 0,
+        "ncbi_independent_channels": {
+          "reaction": {
+            "query": "(\"Rhea:30679\"[All Fields]) AND \"Cellulomonas fimi\"[Organism] NOT txid10239[Organism:exp]",
+            "database_matches": 0,
+            "downloaded": 0,
+            "complete": true,
+            "query_translation": "(\"Rhea:30679\"[All Fields]) AND \"Cellulomonas fimi\"[Organism] NOT txid10239[Organism:exp]",
+            "query_warnings": {
+              "phrasesignored": [],
+              "quotedphrasesnotfound": [
+                "\"Rhea:30679\"[All Fields]"
+              ],
+              "outputmessages": [
+                "No items found."
+              ]
+            },
+            "query_translation_verified": true,
+            "zero_match_clauses": [],
+            "query_translation_status": "equivalent"
+          }
+        },
+        "ncbi_search_complete": true,
+        "ec_query_cache_mismatches": {},
+        "ncbi_accessions_downloaded": 0,
+        "ncbi_accessions_admitted": 0,
+        "ncbi_unique_sequences_added": 0,
+        "ncbi_mapping_statuses": {},
+        "exclusion_counts": {},
+        "collapsed_accession_records": 0,
+        "ncbi_sequence_archive_lookup": {
+          "queries": 0,
+          "sequences_found": 0,
+          "failed_batches": []
+        },
+        "ncbi_evidence_file": "rhea_30680_pre_ec_acceptance_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "excluded_by_source": {}
+      },
+      "candidate_count": 0,
+      "candidate_sequence_sources": {},
+      "excluded_accessions": [],
+      "ncbi_evidence_sha256": "3be5d42d5a55dd92f30057baf38aef325b5b48e00b7788ceab4a626c70c6ec6c",
+      "ncbi_mapping_exceptions": [],
+      "displayed_top_k": 0,
+      "known_positive_candidates": {
+        "F4H7E6": null,
+        "F4H4T8": null
+      },
+      "positive_hits": 0,
+      "known_positives": 2,
+      "complete_property_scores": null,
+      "ncbi_predicted_candidates": 0,
+      "trace": [
+        {
+          "tool": "resolve_reaction",
+          "status": "ok",
+          "route": "rhea_match",
+          "steps": [
+            "reaction"
+          ]
+        },
+        {
+          "tool": "resolve_retrieval_ec",
+          "status": "unmapped",
+          "step": "reaction",
+          "original_ec": [],
+          "original_lookup_ec": [],
+          "original_related_ec": [],
+          "rhea_mapped_ec": [],
+          "used_ec": [],
+          "sources": [],
+          "unavailable_sources": []
+        },
+        {
+          "tool": "fetch_uniprot",
+          "status": "ok",
+          "file": "rhea_30680_pre_ec_acceptance_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+          "cache_hit": false,
+          "complete": true,
+          "downloaded": 0,
+          "database_matches": 0,
+          "errors": null
+        },
+        {
+          "tool": "fetch_ncbi",
+          "status": "ok",
+          "step": "reaction",
+          "channels": {
+            "reaction": {
+              "query": "(\"Rhea:30679\"[All Fields]) AND \"Cellulomonas fimi\"[Organism] NOT txid10239[Organism:exp]",
+              "database_matches": 0,
+              "downloaded": 0,
+              "complete": true,
+              "query_translation": "(\"Rhea:30679\"[All Fields]) AND \"Cellulomonas fimi\"[Organism] NOT txid10239[Organism:exp]",
+              "query_warnings": {
+                "phrasesignored": [],
+                "quotedphrasesnotfound": [
+                  "\"Rhea:30679\"[All Fields]"
+                ],
+                "outputmessages": [
+                  "No items found."
+                ]
+              },
+              "query_translation_verified": true,
+              "zero_match_clauses": [],
+              "query_translation_status": "equivalent"
+            }
+          },
+          "candidates": 0,
+          "mapping_records": 0
+        },
+        {
+          "tool": "retrieve_and_rank",
+          "status": "ok",
+          "candidates": 0,
+          "missing_snapshots": []
+        }
+      ]
+    },
+    "cellobiose_with_mapped_ec_species": {
+      "entry_point": "enzyme_miner.agent.execute",
+      "online_retrieval": true,
+      "seed_accessions": [],
+      "fresh_provider_search": true,
+      "structure_and_summary_services_disabled": true,
+      "raw_run_sha256": "2695f556668662fc4599165b45e1a3956b1e3e4f720bc6173022e6f88efc2217",
+      "reaction": "RHEA:30680",
+      "species_filter": "Cellulomonas fimi",
+      "rhea": [
+        30679
+      ],
+      "ec_from_resolver": [],
+      "ec_retrieval": {
+        "original_ec": [],
+        "original_lookup_ec": [],
+        "original_related_ec": [],
+        "rhea_mapped_ec": [
+          "3.2.1.21"
+        ],
+        "used_ec": [
+          "3.2.1.21"
+        ],
+        "sources": [
+          {
+            "rhea": 30679,
+            "ec": "3.2.1.21",
+            "mapping": "rhea_curated_kegg_reaction_ec",
+            "kegg_reaction": "R00026",
+            "kegg_url": "https://rest.kegg.jp/get/R00026",
+            "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2kegg_reaction.tsv",
+            "sha256": "cc55b0becf2b2eff63f28ae9117fd50a06dafd5eaa0730e25a0afd9423fe8214"
+          }
+        ],
+        "unavailable_sources": []
+      },
+      "coverage": {
+        "reviewed": 1,
+        "unreviewed": 8,
+        "ncbi_sequences": 36,
+        "excluded_viral_records": 0,
+        "species_fallback_to_global": [],
+        "retrieval_complete": true,
+        "retrieval_status": "complete",
+        "database_matches": 9,
+        "downloaded": 9,
+        "uniprot_release": "2026_04",
+        "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.2.1.21+OR+rhea%3A30679%29+AND+organism_name%3A%22Cellulomonas+fimi%22+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+        "uniprot_query_batches": [
+          {
+            "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.2.1.21+OR+rhea%3A30679%29+AND+organism_name%3A%22Cellulomonas+fimi%22+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+            "downloaded": 9,
+            "release": "2026_04",
+            "total": 9,
+            "complete": true,
+            "error": null
+          }
+        ],
+        "uniprot_batch_downloaded": 9,
+        "uniprot_overlap_accession_records": 0,
+        "pages": 1,
+        "download_error": null,
+        "retained_accessions": 42,
+        "deduplicated_candidates": 21,
+        "recovered_from_ncbi": 0,
+        "ncbi_exact_links": 33,
+        "ncbi_link_mismatches": 0,
+        "ncbi_links_without_verified_sequence": 0,
+        "ncbi_independent_channels": {
+          "reaction": {
+            "query": "(\"Rhea:30679\"[All Fields]) AND \"Cellulomonas fimi\"[Organism] NOT txid10239[Organism:exp]",
+            "database_matches": 0,
+            "downloaded": 0,
+            "complete": true,
+            "query_translation": "(\"Rhea:30679\"[All Fields]) AND \"Cellulomonas fimi\"[Organism] NOT txid10239[Organism:exp]",
+            "query_warnings": {
+              "phrasesignored": [],
+              "quotedphrasesnotfound": [
+                "\"Rhea:30679\"[All Fields]"
+              ],
+              "outputmessages": [
+                "No items found."
+              ]
+            },
+            "query_translation_verified": true,
+            "zero_match_clauses": [],
+            "query_translation_status": "equivalent"
+          },
+          "ec": {
+            "query": "(\"3.2.1.21\"[EC/RN Number]) AND \"Cellulomonas fimi\"[Organism] NOT txid10239[Organism:exp]",
+            "database_matches": 21,
+            "downloaded": 21,
+            "complete": true,
+            "query_translation": "\"3.2.1.21\"[EC/RN Number] AND \"Cellulomonas fimi\"[Organism] NOT txid10239[Organism:exp]",
+            "query_warnings": {},
+            "query_translation_verified": true,
+            "zero_match_clauses": [],
+            "query_translation_status": "equivalent"
+          }
+        },
+        "ncbi_search_complete": true,
+        "ec_query_cache_mismatches": {},
+        "ncbi_accessions_downloaded": 34,
+        "ncbi_accessions_admitted": 33,
+        "ncbi_unique_sequences_added": 12,
+        "ncbi_mapping_statuses": {
+          "same_sequence": 15
+        },
+        "exclusion_counts": {
+          "ncbi_species_unverified": 1
+        },
+        "collapsed_accession_records": 21,
+        "ncbi_sequence_archive_lookup": {
+          "queries": 1,
+          "sequences_found": 21,
+          "failed_batches": []
+        },
+        "ncbi_evidence_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "excluded_by_source": {
+          "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json": 1
+        }
+      },
+      "candidate_count": 21,
+      "candidate_sequence_sources": {
+        "UniProt": 9,
+        "NCBI": 12
+      },
+      "excluded_accessions": [
+        {
+          "accession": "Q7WUL3.1",
+          "reason": "ncbi_species_unverified",
+          "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json"
+        }
+      ],
+      "ncbi_evidence_sha256": "fc76a8302c7a061ed0f3025b6244bf7841627b9932c22ef5e0b045656826168d",
+      "ncbi_mapping_exceptions": [],
+      "displayed_top_k": 5,
+      "known_positive_candidates": {
+        "F4H7E6": "F4H7E6",
+        "F4H4T8": "F4H4T8"
+      },
+      "positive_hits": 2,
+      "known_positives": 2,
+      "complete_property_scores": null,
+      "ncbi_predicted_candidates": 0,
+      "trace": [
+        {
+          "tool": "resolve_reaction",
+          "status": "ok",
+          "route": "rhea_match",
+          "steps": [
+            "reaction"
+          ]
+        },
+        {
+          "tool": "resolve_retrieval_ec",
+          "status": "mapped",
+          "step": "reaction",
+          "original_ec": [],
+          "original_lookup_ec": [],
+          "original_related_ec": [],
+          "rhea_mapped_ec": [
+            "3.2.1.21"
+          ],
+          "used_ec": [
+            "3.2.1.21"
+          ],
+          "sources": [
+            {
+              "rhea": 30679,
+              "ec": "3.2.1.21",
+              "mapping": "rhea_curated_kegg_reaction_ec",
+              "kegg_reaction": "R00026",
+              "kegg_url": "https://rest.kegg.jp/get/R00026",
+              "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2kegg_reaction.tsv",
+              "sha256": "cc55b0becf2b2eff63f28ae9117fd50a06dafd5eaa0730e25a0afd9423fe8214"
+            }
+          ],
+          "unavailable_sources": []
+        },
+        {
+          "tool": "fetch_uniprot",
+          "status": "ok",
+          "file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+          "cache_hit": false,
+          "complete": true,
+          "downloaded": 9,
+          "database_matches": 9,
+          "errors": null
+        },
+        {
+          "tool": "fetch_ncbi",
+          "status": "ok",
+          "step": "reaction",
+          "channels": {
+            "reaction": {
+              "query": "(\"Rhea:30679\"[All Fields]) AND \"Cellulomonas fimi\"[Organism] NOT txid10239[Organism:exp]",
+              "database_matches": 0,
+              "downloaded": 0,
+              "complete": true,
+              "query_translation": "(\"Rhea:30679\"[All Fields]) AND \"Cellulomonas fimi\"[Organism] NOT txid10239[Organism:exp]",
+              "query_warnings": {
+                "phrasesignored": [],
+                "quotedphrasesnotfound": [
+                  "\"Rhea:30679\"[All Fields]"
+                ],
+                "outputmessages": [
+                  "No items found."
+                ]
+              },
+              "query_translation_verified": true,
+              "zero_match_clauses": [],
+              "query_translation_status": "equivalent"
+            },
+            "ec": {
+              "query": "(\"3.2.1.21\"[EC/RN Number]) AND \"Cellulomonas fimi\"[Organism] NOT txid10239[Organism:exp]",
+              "database_matches": 21,
+              "downloaded": 21,
+              "complete": true,
+              "query_translation": "\"3.2.1.21\"[EC/RN Number] AND \"Cellulomonas fimi\"[Organism] NOT txid10239[Organism:exp]",
+              "query_warnings": {},
+              "query_translation_verified": true,
+              "zero_match_clauses": [],
+              "query_translation_status": "equivalent"
+            }
+          },
+          "candidates": 34,
+          "mapping_records": 15
+        },
+        {
+          "tool": "retrieve_and_rank",
+          "status": "ok",
+          "candidates": 5,
+          "missing_snapshots": []
+        }
+      ]
+    },
+    "ethyl_acetate_after": {
+      "entry_point": "enzyme_miner.agent.execute",
+      "online_retrieval": true,
+      "seed_accessions": [],
+      "fresh_provider_search": true,
+      "structure_and_summary_services_disabled": true,
+      "raw_run_sha256": "7eb5d9f05cfebeb5d45795927811b0d3e64e979c684488378aaa1f86d3ebd6ee",
+      "reaction": "RHEA:58149",
+      "species_filter": "",
+      "rhea": [
+        58148
+      ],
+      "ec_from_resolver": [
+        "3.1.1.113"
+      ],
+      "ec_retrieval": {
+        "original_ec": [
+          "3.1.1.113"
+        ],
+        "original_lookup_ec": [],
+        "original_related_ec": [],
+        "rhea_mapped_ec": [
+          "3.1.1.113"
+        ],
+        "used_ec": [
+          "3.1.1.113"
+        ],
+        "sources": [
+          {
+            "rhea": 58148,
+            "ec": "3.1.1.113",
+            "mapping": "rhea_direct_ec",
+            "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+            "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7"
+          }
+        ],
+        "unavailable_sources": []
+      },
+      "coverage": {
+        "reviewed": 15,
+        "unreviewed": 57,
+        "ncbi_sequences": 3554,
+        "excluded_viral_records": 0,
+        "species_fallback_to_global": [],
+        "retrieval_complete": true,
+        "retrieval_status": "complete",
+        "database_matches": 72,
+        "downloaded": 72,
+        "uniprot_release": "2026_04",
+        "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.1.1.113+OR+rhea%3A58148+OR+protein_name%3A%22ethyl+acetate+hydrolase%22+OR+protein_name%3A%22acetate+esterase%22+OR+protein_name%3A%22acetate+ester+hydrolase%22+OR+cc_function%3A%22hydrolysis+of+ethyl+acetate%22%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+        "uniprot_query_batches": [
+          {
+            "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.1.1.113+OR+rhea%3A58148+OR+protein_name%3A%22ethyl+acetate+hydrolase%22+OR+protein_name%3A%22acetate+esterase%22+OR+protein_name%3A%22acetate+ester+hydrolase%22+OR+cc_function%3A%22hydrolysis+of+ethyl+acetate%22%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+            "downloaded": 72,
+            "release": "2026_04",
+            "total": 72,
+            "complete": true,
+            "error": null
+          }
+        ],
+        "uniprot_batch_downloaded": 72,
+        "uniprot_overlap_accession_records": 0,
+        "pages": 1,
+        "download_error": null,
+        "retained_accessions": 3565,
+        "deduplicated_candidates": 624,
+        "recovered_from_ncbi": 0,
+        "ncbi_exact_links": 3497,
+        "ncbi_link_mismatches": 2,
+        "ncbi_links_without_verified_sequence": 0,
+        "ncbi_independent_channels": {
+          "reaction": {
+            "query": "(\"ethyl acetate\"[All Fields] OR \"Rhea:58148\"[All Fields]) NOT txid10239[Organism:exp]",
+            "database_matches": 231,
+            "downloaded": 231,
+            "complete": true,
+            "query_translation": "\"ethyl acetate\"[All Fields] NOT txid10239[Organism:exp]",
+            "query_warnings": {
+              "phrasesignored": [],
+              "quotedphrasesnotfound": [
+                "\"Rhea:58148\"[All Fields]"
+              ],
+              "outputmessages": []
+            },
+            "query_translation_verified": true,
+            "zero_match_clauses": [
+              "\"Rhea:58148\"[All Fields]"
+            ],
+            "query_translation_status": "zero_match_clauses_confirmed"
+          },
+          "ec": {
+            "query": "(\"3.1.1.113\"[EC/RN Number]) NOT txid10239[Organism:exp]",
+            "database_matches": 18,
+            "downloaded": 18,
+            "complete": true,
+            "query_translation": "\"3.1.1.113\"[EC/RN Number] NOT txid10239[Organism:exp]",
+            "query_warnings": {},
+            "query_translation_verified": true,
+            "zero_match_clauses": [],
+            "query_translation_status": "equivalent"
+          },
+          "name": {
+            "query": "(\"ethyl acetate hydrolase\"[Title] OR \"acetate esterase\"[Title] OR \"acetate ester hydrolase\"[Title]) NOT txid10239[Organism:exp]",
+            "database_matches": 294,
+            "downloaded": 294,
+            "complete": true,
+            "query_translation": "\"acetate esterase\"[Title] NOT txid10239[Organism:exp]",
+            "query_warnings": {
+              "phrasesignored": [],
+              "quotedphrasesnotfound": [
+                "\"ethyl acetate hydrolase\"[Title]",
+                "\"acetate ester hydrolase\"[Title]"
+              ],
+              "outputmessages": []
+            },
+            "query_translation_verified": true,
+            "zero_match_clauses": [
+              "\"ethyl acetate hydrolase\"[Title]",
+              "\"acetate ester hydrolase\"[Title]"
+            ],
+            "query_translation_status": "zero_match_clauses_confirmed"
+          },
+          "related_function": {
+            "query": "(\"hydrolysis of ethyl acetate\"[All Fields] OR \"carboxyl esterase\"[Title] OR \"carboxyl ester hydrolase\"[Title]) NOT txid10239[Organism:exp]",
+            "database_matches": 3005,
+            "downloaded": 3005,
+            "complete": true,
+            "query_translation": "\"carboxyl esterase\"[Title] NOT txid10239[Organism:exp]",
+            "query_warnings": {
+              "phrasesignored": [],
+              "quotedphrasesnotfound": [
+                "\"hydrolysis of ethyl acetate\"[All Fields]",
+                "\"carboxyl ester hydrolase\"[Title]"
+              ],
+              "outputmessages": []
+            },
+            "query_translation_verified": true,
+            "zero_match_clauses": [
+              "\"hydrolysis of ethyl acetate\"[All Fields]",
+              "\"carboxyl ester hydrolase\"[Title]"
+            ],
+            "query_translation_status": "zero_match_clauses_confirmed"
+          }
+        },
+        "ncbi_search_complete": true,
+        "ec_query_cache_mismatches": {},
+        "ncbi_accessions_downloaded": 3554,
+        "ncbi_accessions_admitted": 3497,
+        "ncbi_unique_sequences_added": 556,
+        "ncbi_mapping_statuses": {
+          "same_sequence": 97,
+          "different_sequence": 2
+        },
+        "exclusion_counts": {
+          "fragment_annotated": 4,
+          "structural_chain_without_full_length_protein_record": 55,
+          "ncbi_sequence_quality": 2
+        },
+        "collapsed_accession_records": 2941,
+        "ncbi_sequence_archive_lookup": {
+          "queries": 14,
+          "sequences_found": 621,
+          "failed_batches": []
+        },
+        "ncbi_evidence_file": "rhea_58149_reaction_ncbi_retrieval.json",
+        "excluded_by_source": {
+          "rhea_58149_reaction_catalogue.json": 4,
+          "rhea_58149_reaction_ncbi_retrieval.json": 57
+        }
+      },
+      "candidate_count": 624,
+      "candidate_sequence_sources": {
+        "UniProt": 68,
+        "NCBI": 556
+      },
+      "excluded_accessions": [
+        {
+          "accession": "A0A291P0U4",
+          "reason": "fragment_annotated",
+          "ncbi_protein_ids": [
+            "ATJ44494.1"
+          ],
+          "source_file": "rhea_58149_reaction_catalogue.json"
+        },
+        {
+          "accession": "A0A8T9KSW2",
+          "reason": "fragment_annotated",
+          "ncbi_protein_ids": [
+            "UOL66548.1"
+          ],
+          "source_file": "rhea_58149_reaction_catalogue.json"
+        },
+        {
+          "accession": "A0A8T9C2U2",
+          "reason": "fragment_annotated",
+          "ncbi_protein_ids": [
+            "TVY78308.1"
+          ],
+          "source_file": "rhea_58149_reaction_catalogue.json"
+        },
+        {
+          "accession": "A0A8H6RUD0",
+          "reason": "fragment_annotated",
+          "ncbi_protein_ids": [
+            "KAF7197047.1"
+          ],
+          "source_file": "rhea_58149_reaction_catalogue.json"
+        },
+        {
+          "accession": "9QGH_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "9QGH_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "9QC2_D",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "9QC2_C",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "9QC2_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "9QC2_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "9GNF_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "9GNF_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "9GH9_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "9GH9_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "3HEA_F",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "3HEA_E",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "3HEA_D",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "3HEA_C",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "3HEA_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "3HEA_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "5X6S_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "5X6S_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAH_C",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAH_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAH_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "3HI4_F",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "3HI4_E",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "3HI4_D",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "3HI4_C",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "3HI4_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "3HI4_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAJ_L",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAJ_K",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAJ_J",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAJ_I",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAJ_H",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAJ_G",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAJ_F",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAJ_E",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAJ_D",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAJ_C",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAJ_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YAJ_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YA8_C",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YA8_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YA8_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YA4_C",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YA4_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "1YA4_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "5MII_D",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "5MII_C",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "5MII_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "5MII_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "5MIF_D",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "5MIF_C",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "5MIF_B",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "5MIF_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "4CCW_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "COY30377.1",
+          "reason": "ncbi_sequence_quality",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "5D8M_A",
+          "reason": "structural_chain_without_full_length_protein_record",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        },
+        {
+          "accession": "CMM02572.1",
+          "reason": "ncbi_sequence_quality",
+          "source_file": "rhea_58149_reaction_ncbi_retrieval.json"
+        }
+      ],
+      "ncbi_evidence_sha256": "b8bf4fff0eede5431d13dcf54f91f317cf6bb303217c202149d2b7bae699c785",
+      "ncbi_mapping_exceptions": [
+        {
+          "uniprot": "A0A1E5RIW9",
+          "cross_reference_database": "EMBL",
+          "requested_protein": "OEJ86816.1",
+          "requested_nucleotide": "LPNN01000005",
+          "nucleotide": "LPNN01000005.1",
+          "protein": "OEJ86816.1",
+          "protein_fetch_issue": null,
+          "cds_fetch_issue": null,
+          "status": "different_sequence",
+          "sequence_origin": "NCBI Protein",
+          "uniprot_length": 348,
+          "ncbi_length": 348,
+          "difference": "equal_length_residue_difference",
+          "cds_comparison": "same_translation"
+        },
+        {
+          "uniprot": "Q6UEG5",
+          "cross_reference_database": "EMBL",
+          "requested_protein": "KJK60750.1",
+          "requested_nucleotide": "JZEE01000729",
+          "nucleotide": "JZEE01000729.1",
+          "protein": "KJK60750.1",
+          "protein_fetch_issue": null,
+          "cds_fetch_issue": null,
+          "status": "different_sequence",
+          "sequence_origin": "NCBI Protein",
+          "uniprot_length": 314,
+          "ncbi_length": 506,
+          "difference": "length_differs",
+          "cds_comparison": "same_translation"
+        }
+      ],
+      "displayed_top_k": 5,
+      "known_positive_candidates": {
+        "EH4(67)": "AMK51965.1",
+        "EH5(67)": "AMK51986.1",
+        "EH6(66)": null,
+        "EH10(58)": null,
+        "EH12(51)": null,
+        "EH20(37)": null,
+        "EH23(34)": null,
+        "EH29(31)": null
+      },
+      "positive_hits": 2,
+      "known_positives": 8,
+      "complete_property_scores": null,
+      "ncbi_predicted_candidates": 0,
+      "trace": [
+        {
+          "tool": "resolve_reaction",
+          "status": "ok",
+          "route": "rhea_match",
+          "steps": [
+            "reaction"
+          ]
+        },
+        {
+          "tool": "resolve_retrieval_ec",
+          "status": "mapped",
+          "step": "reaction",
+          "original_ec": [
+            "3.1.1.113"
+          ],
+          "original_lookup_ec": [],
+          "original_related_ec": [],
+          "rhea_mapped_ec": [
+            "3.1.1.113"
+          ],
+          "used_ec": [
+            "3.1.1.113"
+          ],
+          "sources": [
+            {
+              "rhea": 58148,
+              "ec": "3.1.1.113",
+              "mapping": "rhea_direct_ec",
+              "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+              "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7"
+            }
+          ],
+          "unavailable_sources": []
+        },
+        {
+          "tool": "fetch_uniprot",
+          "status": "ok",
+          "file": "rhea_58149_reaction_catalogue.json",
+          "cache_hit": false,
+          "complete": true,
+          "downloaded": 72,
+          "database_matches": 72,
+          "errors": null
+        },
+        {
+          "tool": "fetch_ncbi",
+          "status": "ok",
+          "step": "reaction",
+          "channels": {
+            "reaction": {
+              "query": "(\"ethyl acetate\"[All Fields] OR \"Rhea:58148\"[All Fields]) NOT txid10239[Organism:exp]",
+              "database_matches": 231,
+              "downloaded": 231,
+              "complete": true,
+              "query_translation": "\"ethyl acetate\"[All Fields] NOT txid10239[Organism:exp]",
+              "query_warnings": {
+                "phrasesignored": [],
+                "quotedphrasesnotfound": [
+                  "\"Rhea:58148\"[All Fields]"
+                ],
+                "outputmessages": []
+              },
+              "query_translation_verified": true,
+              "zero_match_clauses": [
+                "\"Rhea:58148\"[All Fields]"
+              ],
+              "query_translation_status": "zero_match_clauses_confirmed"
+            },
+            "ec": {
+              "query": "(\"3.1.1.113\"[EC/RN Number]) NOT txid10239[Organism:exp]",
+              "database_matches": 18,
+              "downloaded": 18,
+              "complete": true,
+              "query_translation": "\"3.1.1.113\"[EC/RN Number] NOT txid10239[Organism:exp]",
+              "query_warnings": {},
+              "query_translation_verified": true,
+              "zero_match_clauses": [],
+              "query_translation_status": "equivalent"
+            },
+            "name": {
+              "query": "(\"ethyl acetate hydrolase\"[Title] OR \"acetate esterase\"[Title] OR \"acetate ester hydrolase\"[Title]) NOT txid10239[Organism:exp]",
+              "database_matches": 294,
+              "downloaded": 294,
+              "complete": true,
+              "query_translation": "\"acetate esterase\"[Title] NOT txid10239[Organism:exp]",
+              "query_warnings": {
+                "phrasesignored": [],
+                "quotedphrasesnotfound": [
+                  "\"ethyl acetate hydrolase\"[Title]",
+                  "\"acetate ester hydrolase\"[Title]"
+                ],
+                "outputmessages": []
+              },
+              "query_translation_verified": true,
+              "zero_match_clauses": [
+                "\"ethyl acetate hydrolase\"[Title]",
+                "\"acetate ester hydrolase\"[Title]"
+              ],
+              "query_translation_status": "zero_match_clauses_confirmed"
+            },
+            "related_function": {
+              "query": "(\"hydrolysis of ethyl acetate\"[All Fields] OR \"carboxyl esterase\"[Title] OR \"carboxyl ester hydrolase\"[Title]) NOT txid10239[Organism:exp]",
+              "database_matches": 3005,
+              "downloaded": 3005,
+              "complete": true,
+              "query_translation": "\"carboxyl esterase\"[Title] NOT txid10239[Organism:exp]",
+              "query_warnings": {
+                "phrasesignored": [],
+                "quotedphrasesnotfound": [
+                  "\"hydrolysis of ethyl acetate\"[All Fields]",
+                  "\"carboxyl ester hydrolase\"[Title]"
+                ],
+                "outputmessages": []
+              },
+              "query_translation_verified": true,
+              "zero_match_clauses": [
+                "\"hydrolysis of ethyl acetate\"[All Fields]",
+                "\"carboxyl ester hydrolase\"[Title]"
+              ],
+              "query_translation_status": "zero_match_clauses_confirmed"
+            }
+          },
+          "candidates": 3554,
+          "mapping_records": 99
+        },
+        {
+          "tool": "retrieve_and_rank",
+          "status": "ok",
+          "candidates": 5,
+          "missing_snapshots": []
+        }
+      ]
+    },
+    "ethyl_acetate_queries_unchanged": true,
+    "cellobiose_global_ncbi_ec_count_probe": {
+      "request_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=protein&term=%28%223.2.1.21%22%5BEC%2FRN+Number%5D%29+NOT+txid10239%5BOrganism%3Aexp%5D&retmode=json&retmax=0&usehistory=n&tool=enzyme_miner",
+      "query": "(\"3.2.1.21\"[EC/RN Number]) NOT txid10239[Organism:exp]",
+      "database_matches": 239860,
+      "sequence_download_complete": false,
+      "query_translation": "\"3.2.1.21\"[EC/RN Number] NOT txid10239[Organism:exp]",
+      "query_warnings": {},
+      "query_translation_verified": true,
+      "zero_match_clauses": [],
+      "query_translation_status": "equivalent"
+    },
+    "cellobiose_global_agent": {
+      "entry_point": "enzyme_miner.agent.execute",
+      "mode": "Global cache replay after live UniProt acquisition",
+      "species_filter": "",
+      "seed_accessions": [],
+      "ec_retrieval": {
+        "original_ec": [],
+        "original_lookup_ec": [],
+        "original_related_ec": [],
+        "rhea_mapped_ec": [
+          "3.2.1.21"
+        ],
+        "used_ec": [
+          "3.2.1.21"
+        ],
+        "sources": [
+          {
+            "rhea": 30679,
+            "ec": "3.2.1.21",
+            "mapping": "rhea_curated_kegg_reaction_ec",
+            "kegg_reaction": "R00026",
+            "kegg_url": "https://rest.kegg.jp/get/R00026",
+            "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2kegg_reaction.tsv",
+            "sha256": "cc55b0becf2b2eff63f28ae9117fd50a06dafd5eaa0730e25a0afd9423fe8214"
+          }
+        ],
+        "unavailable_sources": []
+      },
+      "uniprot_receipt": {
+        "file": "rhea_30680_reaction_catalogue.json",
+        "requested_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.2.1.21+OR+rhea%3A30679%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+        "query_urls": [
+          "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.2.1.21+OR+rhea%3A30679%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500"
+        ],
+        "bytes": 989497562,
+        "sha256": "fa6ef5082249e13a2387a923b8eae7de790ea954e5e8f7ae87c721b62d384248",
+        "license": "UniProt CC BY 4.0",
+        "release": "2026_04",
+        "total_hits": 50338,
+        "downloaded": 50338,
+        "complete": true,
+        "page_count": 101,
+        "cache_hit": false
+      },
+      "coverage": {
+        "reviewed": 224,
+        "unreviewed": 50114,
+        "ncbi_sequences": 104,
+        "excluded_viral_records": 0,
+        "species_fallback_to_global": [],
+        "retrieval_complete": true,
+        "retrieval_status": "complete",
+        "database_matches": 50338,
+        "downloaded": 50338,
+        "uniprot_release": "2026_04",
+        "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.2.1.21+OR+rhea%3A30679%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+        "uniprot_query_batches": [
+          {
+            "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.2.1.21+OR+rhea%3A30679%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+            "downloaded": 50338,
+            "release": "2026_04",
+            "total": 50338,
+            "complete": true,
+            "error": null
+          }
+        ],
+        "uniprot_batch_downloaded": 50338,
+        "uniprot_overlap_accession_records": 0,
+        "pages": 101,
+        "download_error": null,
+        "retained_accessions": 48710,
+        "deduplicated_candidates": 48016,
+        "recovered_from_ncbi": 0,
+        "ncbi_exact_links": 104,
+        "ncbi_link_mismatches": 11,
+        "ncbi_links_without_verified_sequence": 74409,
+        "ncbi_independent_channels": {
+          "reaction": {
+            "query": "(\"Rhea:30679\"[All Fields]) NOT txid10239[Organism:exp]",
+            "database_matches": 0,
+            "downloaded": 0,
+            "complete": true,
+            "query_translation": "(\"Rhea:30679\"[All Fields]) NOT txid10239[Organism:exp]",
+            "query_warnings": {
+              "phrasesignored": [],
+              "quotedphrasesnotfound": [
+                "\"Rhea:30679\"[All Fields]"
+              ],
+              "outputmessages": [
+                "No items found."
+              ]
+            },
+            "query_translation_verified": true,
+            "zero_match_clauses": [],
+            "query_translation_status": "equivalent"
+          }
+        },
+        "ncbi_search_complete": false,
+        "ec_query_cache_mismatches": {
+          "ncbi": {
+            "expected": "(\"3.2.1.21\"[EC/RN Number]) NOT txid10239[Organism:exp]",
+            "cached": null
+          }
+        },
+        "ncbi_accessions_downloaded": 104,
+        "ncbi_accessions_admitted": 104,
+        "ncbi_unique_sequences_added": 13,
+        "ncbi_mapping_statuses": {
+          "different_sequence": 27,
+          "same_sequence": 93,
+          "matching_cds_not_found": 46
+        },
+        "exclusion_counts": {
+          "fragment_annotated": 1725,
+          "invalid_or_ambiguous_residues": 6,
+          "sequence_outside_length_range": 1
+        },
+        "collapsed_accession_records": 694,
+        "ncbi_sequence_archive_lookup": {
+          "queries": 3,
+          "sequences_found": 97,
+          "failed_batches": []
+        },
+        "ncbi_evidence_file": "rhea_30680_reaction_ncbi_retrieval.json"
+      },
+      "trace": [
+        {
+          "tool": "resolve_reaction",
+          "status": "ok",
+          "route": "rhea_match",
+          "steps": [
+            "reaction"
+          ]
+        },
+        {
+          "tool": "resolve_retrieval_ec",
+          "status": "mapped",
+          "step": "reaction",
+          "original_ec": [],
+          "original_lookup_ec": [],
+          "original_related_ec": [],
+          "rhea_mapped_ec": [
+            "3.2.1.21"
+          ],
+          "used_ec": [
+            "3.2.1.21"
+          ],
+          "sources": [
+            {
+              "rhea": 30679,
+              "ec": "3.2.1.21",
+              "mapping": "rhea_curated_kegg_reaction_ec",
+              "kegg_reaction": "R00026",
+              "kegg_url": "https://rest.kegg.jp/get/R00026",
+              "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2kegg_reaction.tsv",
+              "sha256": "cc55b0becf2b2eff63f28ae9117fd50a06dafd5eaa0730e25a0afd9423fe8214"
+            }
+          ],
+          "unavailable_sources": []
+        },
+        {
+          "tool": "retrieve_and_rank",
+          "status": "ok",
+          "candidates": 5,
+          "missing_snapshots": []
+        }
+      ],
+      "raw_run_sha256": "509ff1f51f4126488299d02655ecdbf0c4e2d631caaa9aa79e2852e57e5c747f",
+      "candidate_count": 48016,
+      "known_positive_candidates": {
+        "F4H7E6": "F4H7E6",
+        "F4H4T8": "F4H4T8"
+      },
+      "known_positives": 2,
+      "positive_hits": 2
+    },
+    "acceptance_date": "2026-12-04",
+    "simulated_regression_suite": {
+      "command": "python -m unittest discover -s tests",
+      "total": 132,
+      "passed": 129,
+      "skipped": 3,
+      "failed": 0,
+      "log_sha256": "b73075b9018b32a3052c298b0aab5cfd0533895a86dd9cae42c45bee876fab8f"
+    },
+    "cellobiose_species_control_method": "Replay the pre-fix Rhea-only provider queries via agent.execute with the same species restriction and a separate cache key.",
+    "global_ncbi_scope_limit": "The mapped EC clause was verified by live Entrez ESearch. Its 239860 matching records were not fully downloaded. The global agent replay used the prior Rhea-only NCBI cache, marked incomplete for the current query.",
+    "raw_run_files_relative_to_report": [
+      "cellobiose_agent_acceptance.local.json",
+      "ethyl_acetate_agent_acceptance.local.json",
+      "cellobiose_rhea_only_strain_agent_acceptance.local.json",
+      "cellobiose_mapped_strain_agent_acceptance.local.json",
+      "cellobiose_mapped_global_agent_acceptance.local.json",
+      "ethyl_acetate_mapped_agent_acceptance.local.json",
+      "cellobiose_global_ncbi_ec_count.local.json",
+      "rhea_ec_unittest.local.log"
+    ]
+  }
 }

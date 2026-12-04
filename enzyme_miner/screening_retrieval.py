@@ -278,11 +278,12 @@ def rank_strain_pool(path, top):
 def freeze_candidate_pool(reaction, path, *, offline=False, predict=False):
     """Freeze the production candidate pool before reading any experimental labels."""
     from .ncbi_candidates import sync_ncbi
-    from .pipeline import load_directions, resolve, retrieve, run
+    from .pipeline import ec_retrieval_plan, load_directions, resolve, retrieve, run
     from .sources import candidate_catalogue_job, fetch
 
     resolved = resolve(reaction)
     key, (step,), _ = resolved
+    step["ec_retrieval"] = ec_retrieval_plan(step, sync=not offline)
     if not offline:
         if job := candidate_catalogue_job(key, step):
             fetch(*job)

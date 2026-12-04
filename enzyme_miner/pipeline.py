@@ -12,7 +12,7 @@ from difflib import SequenceMatcher
 from textwrap import wrap
 
 from .benchmarks import BENCHMARKS, fingerprint
-from .ncbi_candidates import checkpoint_name
+from .ncbi_candidates import checkpoint_name, search_routes
 from .reactions import (
     ReactionAmbiguous, ReactionCatalogUnavailable, ReactionChainMismatch, ReactionNotFound, chain_equations, equation_parts,
     find_literature, find_reaction, separate_equations, split_reaction_arrows,
@@ -22,7 +22,7 @@ from .residues import (
     residue_priority, review_structure_sites, site_positions, sites_by_reference, verified_site_profile,
 )
 from .seeds import align_to_seeds, passes_homology
-from .sources import CASES, LITERATURE_ALTERNATIVES, RAW, digest, ncbi_protein_references, write_json
+from .sources import CASES, LITERATURE_ALTERNATIVES, RAW, digest, ncbi_protein_references, queries, write_json
 from .structures import MIN_COVERAGE, reaction_references, structure_priority
 
 ALIASES = {
@@ -424,16 +424,66 @@ def literature_proteins(step, species="", *, alternatives=False):
     return candidates
 
 
+def ec_retrieval_plan(step, *, sync=False):
+    """Resolve ECs from Rhea and its curated reaction cross-references."""
+    from .sources import fetch, rhea_table_job, valid
+
+    ec_format = r"(?:\d+\.){3}[\d-]+"
+    directions = load_directions() if step.get("rhea") else {}
+    masters = {str(directions.get(int(value), int(value))) for value in step.get("rhea", ())}
+    evidence = []
+    unavailable = []
+
+    def rows(filename):
+        path = RAW / filename
+        metadata_path = path.with_name(filename + ".meta.json")
+        metadata = read_json(metadata_path, {})
+        if sync and (not valid(path, ".tsv", filename) or metadata.get("sha256") != digest(path)):
+            fetch(*rhea_table_job(filename), timeout=25)
+            metadata = read_json(metadata_path, {})
+        if not valid(path, ".tsv", filename) or metadata.get("sha256") != digest(path):
+            unavailable.append(filename)
+            return [], {}
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            result = [row for row in csv.DictReader(handle, delimiter="\t") if row["MASTER_ID"] in masters]
+        return result, {"url": metadata.get("requested_url"), "sha256": metadata["sha256"]}
+
+    if masters:
+        direct, direct_source = rows("rhea2ec.tsv")
+        seen = set()
+        for row in direct:
+            key = row["MASTER_ID"], row["ID"]
+            if key not in seen and re.fullmatch(ec_format, row["ID"]):
+                evidence.append({"rhea": int(row["MASTER_ID"]), "ec": row["ID"],
+                                 "mapping": "rhea_direct_ec", **direct_source})
+                seen.add(key)
+        missing = masters - {value for value, _ in seen}
+        if missing:
+            from .kegg import API, reaction_records
+
+            links, link_source = rows("rhea2kegg_reaction.tsv")
+            references = {(row["MASTER_ID"], row["ID"]) for row in links
+                          if row["MASTER_ID"] in missing and re.fullmatch(r"R\d{5}", row["ID"])}
+            records = dict(reaction_records(sorted({identifier for _, identifier in references}), sync))
+            for master, identifier in sorted(references):
+                if identifier not in records:
+                    unavailable.append(f"KEGG:{identifier}")
+                    continue
+                evidence.extend({"rhea": int(master), "ec": ec, "mapping": "rhea_curated_kegg_reaction_ec",
+                                 "kegg_reaction": identifier, "kegg_url": API + "get/" + identifier, **link_source}
+                                for ec in records[identifier].get("ENZYME", "").split() if re.fullmatch(ec_format, ec))
+    original = {key: list(step.get(key, ())) for key in ("ec", "lookup", "related_ec")}
+    original_codes = [ec for key in ("lookup", "ec", "related_ec") for ec in original[key]
+                      if re.fullmatch(ec_format, ec)]
+    mapped = sorted({entry["ec"] for entry in evidence})
+    return {"original_ec": original["ec"], "original_lookup_ec": original["lookup"],
+            "original_related_ec": original["related_ec"], "rhea_mapped_ec": mapped,
+            "used_ec": list(dict.fromkeys([*original_codes, *mapped])), "sources": evidence,
+            "unavailable_sources": unavailable}
+
+
 def mapped_ec(step):
-    path = RAW / "rhea2ec.tsv"
-    if not path.exists() or not step["rhea"]:
-        return step["ec"]
-    masters = {str(value) for value in step["rhea"]}
-    with path.open(encoding="utf-8") as handle:
-        return sorted(set(step["ec"]) | {
-            row["ID"] for row in csv.DictReader(handle, delimiter="\t")
-            if row["MASTER_ID"] in masters
-        })
+    return (step.get("ec_retrieval") or ec_retrieval_plan(step))["used_ec"]
 
 
 def sequence_similarity(left, right, threshold):
@@ -731,6 +781,21 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
     else:
         rows = distinct(by_id.values(), threshold) if cluster else list(by_id.values())
     retrieval = catalogue[0].get("retrieval", {}) if catalogue else {}
+    ncbi_search_complete = (checkpoint or {}).get("search_complete")
+    ec_cache_mismatches = {}
+    if step.get("ec_retrieval", {}).get("rhea_mapped_ec"):
+        if catalogue:
+            expected_urls = [url for _, url in queries(step, 500, species if cache_key != key and not fallback_labels else "")]
+            actual_urls = [row["query_url"] for row in retrieval.get("channels", ())]
+            if expected_urls != actual_urls:
+                ec_cache_mismatches["uniprot"] = {"expected": expected_urls, "cached": actual_urls}
+        if checkpoint is not None:
+            expected_queries = search_routes(step, species if cache_key != key and ncbi_path.name == checkpoint_name(cache_key, step) else "")
+            actual_queries = {name: row.get("query") for name, row in checkpoint.get("channels", {}).items()}
+            if "ec" in expected_queries and expected_queries["ec"] != actual_queries.get("ec"):
+                ec_cache_mismatches["ncbi"] = {"expected": expected_queries["ec"], "cached": actual_queries.get("ec")}
+                ncbi_search_complete = False
+    retrieval_complete = retrieval.get("complete", False) and "uniprot" not in ec_cache_mismatches
     official_sequences = {row["sequence"] for row in by_id.values() if row["source_file"] != ncbi_path.name}
     ncbi_added = len({by_id[key]["sequence"] for key in ncbi_accessions} - official_sequences)
     uniprot_downloaded = sum(len(doc["results"]) for doc, _ in complete_docs.values())
@@ -738,8 +803,8 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
         **coverage, "ncbi_sequences": len(ncbi),
         "excluded_viral_records": sum(item["reason"] == "viral_lineage" for item in excluded),
         "species_fallback_to_global": fallback_labels,
-        "retrieval_complete": retrieval.get("complete", False),
-        "retrieval_status": ("complete" if retrieval.get("complete") else "incomplete") if catalogue else
+        "retrieval_complete": retrieval_complete,
+        "retrieval_status": ("complete" if retrieval_complete else "incomplete") if catalogue else
                             ("legacy_snapshot" if complete_docs else "unavailable"),
         "database_matches": retrieval.get("total"), "downloaded": uniprot_downloaded,
         "uniprot_release": retrieval.get("release"), "query_url": next(iter(retrieval.get("pages", ())), None),
@@ -752,7 +817,8 @@ def retrieve(key, step, directions, threshold, species, *, cluster=True):
         "ncbi_link_mismatches": mismatch,
         "ncbi_links_without_verified_sequence": unavailable, "excluded_records": excluded,
         "ncbi_independent_channels": (checkpoint or {}).get("channels", {}),
-        "ncbi_search_complete": (checkpoint or {}).get("search_complete"),
+        "ncbi_search_complete": ncbi_search_complete,
+        "ec_query_cache_mismatches": ec_cache_mismatches,
         "ncbi_accessions_downloaded": len(supplemental),
         "ncbi_accessions_admitted": len(ncbi_accessions), "ncbi_unique_sequences_added": ncbi_added,
         "ncbi_mapping_statuses": dict(Counter(link["status"] for link in (checkpoint or {}).get("mappings", ()))),

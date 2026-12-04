@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import Counter
+from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
@@ -12,6 +13,10 @@ from .sources import RAW, digest, write_json
 
 CASES = {"cellobiose": ("RHEA:30680", "gao2014", "cellobiose_hydrolysis"),
          "ethyl_acetate": ("RHEA:58149", "esterase2018", "ethyl_acetate_hydrolysis")}
+EC_RUNS = {
+    "cellobiose": ("Cellulomonas fimi", "cellobiose_mapped_strain_agent_acceptance.local.json"),
+    "ethyl_acetate": ("", "ethyl_acetate_mapped_agent_acceptance.local.json"),
+}
 
 
 def read(path):
@@ -21,12 +26,13 @@ def read(path):
 def run_agent(work, *, refresh=False):
     from .agent import execute
     from .ncbi_candidates import sync_ncbi
-    from .pipeline import resolve
+    from .pipeline import ec_retrieval_plan, resolve
     from .sources import candidate_catalogue_job, fetch
 
     for case, (reaction, _, _) in CASES.items():
         if refresh:
             key, (step,), _ = resolve(reaction)
+            step["ec_retrieval"] = ec_retrieval_plan(step, sync=True)
             if job := candidate_catalogue_job(key, step):
                 fetch(*job, refresh=True)
             sync_ncbi(key, step, refresh_search=True)
@@ -41,6 +47,22 @@ def run_agent(work, *, refresh=False):
         path = work / f"{case}_agent_acceptance.local.json"
         write_json(path, result)
         print(f"{reaction} frozen through agent.execute -> {path}", flush=True)
+
+
+def run_ec_integration(work, *, refresh=False):
+    from .agent import execute, fetch, sync_ncbi
+
+    for case, (species, filename) in EC_RUNS.items():
+        path = work / filename
+        with patch("enzyme_miner.agent.StructureSearch", return_value=None), \
+                patch("enzyme_miner.agent.summarize", return_value=None), \
+                patch("enzyme_miner.agent.fetch", wraps=partial(fetch, refresh=refresh)), \
+                patch("enzyme_miner.agent.sync_ncbi", wraps=partial(sync_ncbi, refresh_search=refresh)):
+            result = execute(CASES[case][0], species=species, limit=5, sync=True,
+                             skip_literature=True, sync_literature=False)
+        result["acceptance_fresh_search"] = refresh
+        write_json(path, result)
+        print(f"{CASES[case][0]} frozen through agent.execute -> {path}", flush=True)
 
 
 def run_cellobiose(work):
@@ -113,7 +135,8 @@ def agent_summary(path, case):
         "entry_point": "enzyme_miner.agent.execute", "online_retrieval": True, "seed_accessions": [],
         "fresh_provider_search": result.get("acceptance_fresh_search", False),
         "structure_and_summary_services_disabled": True, "raw_run_sha256": digest(path),
-        "reaction": CASES[case][0], "rhea": step["rhea"], "ec_from_resolver": step["ec"],
+        "reaction": CASES[case][0], "species_filter": result["species_filter"],
+        "rhea": step["rhea"], "ec_from_resolver": step["ec"], "ec_retrieval": step.get("ec_retrieval"),
         "coverage": counts, "candidate_count": len(candidates), "candidate_sequence_sources": dict(source_counts),
         "excluded_accessions": coverage["excluded_records"],
         "ncbi_evidence_sha256": digest(evidence_path),
@@ -126,8 +149,54 @@ def agent_summary(path, case):
             set(("kcat", "tm", "solubility")) <= row["performance"].keys()
             and row["source"].startswith("https://www.ncbi.nlm.nih.gov/protein/") for row in candidates),
         "trace": [event for event in result["tool_trace"] if event["tool"] in
-                  {"resolve_reaction", "fetch_uniprot", "fetch_ncbi", "retrieve_and_rank", "predict_performance"}],
+                  {"resolve_reaction", "resolve_retrieval_ec", "fetch_uniprot", "fetch_ncbi",
+                   "retrieve_and_rank", "predict_performance"}],
     }
+
+
+def audit_ec_integration(work):
+    from .benchmarks import fingerprint
+
+    cellobiose, ester = (
+        agent_summary(work / filename, case) for case, (_, filename) in EC_RUNS.items()
+    )
+    for run in (cellobiose, ester):
+        if not (run["coverage"]["retrieval_complete"] and run["coverage"]["ncbi_search_complete"]):
+            raise ValueError(f"Provider retrieval is incomplete for {run['reaction']}")
+    original = read(work / "retrieval_engineering_acceptance.json")["main_agent_runs"]
+    prior_ester = original["ethyl_acetate"]["coverage"]
+    current_ester = ester["coverage"]
+    unchanged = (
+        prior_ester["query_url"] == current_ester["query_url"]
+        and {key: val["query"] for key, val in prior_ester["ncbi_independent_channels"].items()}
+        == {key: val["query"] for key, val in current_ester["ncbi_independent_channels"].items()}
+    )
+    control_path = work / "cellobiose_rhea_only_strain_agent_acceptance.local.json"
+    summary = {
+        "protocol": "Only reaction identifiers and the declared species filter were supplied to retrieval. "
+                    "Assay observations were compared by exact sequence after the candidates were frozen. "
+                    "Structure, literature lookup and exploratory property prediction were disabled.",
+        "cellobiose_rhea_only_species_control": agent_summary(control_path, "cellobiose") if control_path.exists() else None,
+        "cellobiose_with_mapped_ec_species": cellobiose,
+        "ethyl_acetate_after": ester,
+        "ethyl_acetate_queries_unchanged": unchanged,
+    }
+    count_path = work / "cellobiose_global_ncbi_ec_count.local.json"
+    if count_path.exists():
+        summary["cellobiose_global_ncbi_ec_count_probe"] = read(count_path)
+    global_path = work / "cellobiose_mapped_global_agent_acceptance.local.json"
+    if global_path.exists():
+        evidence = read(global_path)
+        hashes = evidence.pop("candidate_sequence_hashes")
+        evidence["coverage"].pop("excluded_records")
+        matches = {accession: hashes.get(fingerprint(protein["sequence"]))
+                   for accession, protein in positives_for("cellobiose").items()}
+        summary["cellobiose_global_agent"] = {
+            **evidence, "raw_run_sha256": digest(global_path), "candidate_count": len(hashes),
+            "known_positive_candidates": matches, "known_positives": len(matches),
+            "positive_hits": sum(accession is not None for accession in matches.values()),
+        }
+    return summary
 
 
 def cellobiose_summary(path, before):
@@ -202,7 +271,7 @@ def audit(work, fresh_cellobiose):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("run-agent", "run-cellobiose", "audit"))
+    parser.add_argument("phase", choices=("run-agent", "run-cellobiose", "audit", "run-ec-integration", "audit-ec-integration"))
     parser.add_argument("--work", default=WORK, type=Path)
     parser.add_argument("--cellobiose-snapshot", type=Path)
     parser.add_argument("--out", type=Path)
@@ -212,6 +281,14 @@ def main():
         run_agent(args.work, refresh=args.refresh)
     elif args.phase == "run-cellobiose":
         run_cellobiose(args.work)
+    elif args.phase == "run-ec-integration":
+        run_ec_integration(args.work, refresh=args.refresh)
+    elif args.phase == "audit-ec-integration":
+        report = args.work / "retrieval_engineering_acceptance.json"
+        result = read(report)
+        section = result.get("rhea_ec_main_flow_integration", {})
+        result["rhea_ec_main_flow_integration"] = {**section, **audit_ec_integration(args.work)}
+        write_json(args.out or report, result)
     else:
         path = args.cellobiose_snapshot or args.work / "cellobiose_engineering_fresh.local.json"
         output = args.out or args.work / "retrieval_engineering_acceptance.json"
