@@ -1,0 +1,22 @@
+{
+  "pre_restart_rows_verified_unchanged": 4559,
+  "new_cuda_rows": 9513,
+  "source_counts": {
+    "legacy_encoder_batch_without_fusion": 14,
+    "legacy_identical_inputs": 187,
+    "native_full_fp32": 13871
+  },
+  "verified_full_length_proteins": 14072,
+  "verified_fusion_rows": 28144,
+  "verified_independent_checkpoint_rows": 140720,
+  "received_library_sha256": "b9fcc67051931a526e10ee14b5b4a88ef13cd046b61eb46d516d44c6c799f1b4",
+  "sqlite_integrity_check": "ok",
+  "sqlite_backup_sha256": "c43e01ef6af38b41ece508b98e3eee08c06c9cd4d8433aa84d23a611a14d15fb",
+  "matched_snapshots": {
+    "fusion.tsv": "b6e3d9b655fa57c8de0550f1757eb4414746790a36402356da52b147123560ae",
+    "checkpoints.tsv": "65cdd126b1c8c2645c119d5357d9937a4f38aa723ada7ea0b57064b2739d722f",
+    "per_protein.tsv": "06b056822456ca20a9dc4b4d2b10f904c39e26aac3904790984a4c018e213680",
+    "legacy_fusion.tsv": "6afece2d81a12f1d04f7e7b36d02f080b7253b4e04f16aa7dc8436210818f69f",
+    "batches.json": "94edc14149a09d39ca92faadcbd16b607fcc7115167ebb662b4411c0a5eb3735"
+  }
+}
