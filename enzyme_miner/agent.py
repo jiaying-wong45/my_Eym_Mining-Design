@@ -696,7 +696,30 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             measurements=None, assay=None, exploratory_models=False, seed_examples="", expression_host=None,
             reaction_choices=None, require_reaction_choices=False, *, sync_literature=True,
             require_literature=False, submitted_literature=None, skip_literature=False,
-            require_prediction_review=False):
+            require_prediction_review=False, workflow="auto"):
+    if workflow not in {"auto", "multichannel", "analysis"}:
+        raise ValueError("未知工作流。请选择 auto、multichannel 或 analysis。")
+    if workflow != "analysis" and (workflow == "multichannel" or not reaction_choices):
+        from .multichannel import execute_multichannel
+
+        retrieval_trace = []
+
+        def record_retrieval(tool, state, **details):
+            event = {"tool": tool, "status": state, **details}
+            retrieval_trace.append(event)
+            if emit:
+                emit(event)
+
+        def resolve_target(reaction):
+            if workflow == "multichannel":
+                return resolve_with_refresh(reaction, sync, record_retrieval)
+            return resolve(reaction)
+
+        report = execute_multichannel(request, species, sync, resolve_target, record_retrieval,
+                                      strict=workflow == "multichannel")
+        if report is not None:
+            record_retrieval("run_progress", "working", progress=100, message="四通道结果已汇总")
+            return {**report, "trace": retrieval_trace}
     reaction, inferred_weights, inferred_limit = interpret(request)
     references = examples(request, seed_examples)
     requested = weights if weights is not None else (inferred_weights or None)

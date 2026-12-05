@@ -83,6 +83,7 @@ def list_searches(username):
                         WHEN result IS NULL AND json_type(options, '$.pending_prediction') = 'array'
                              THEN 'awaiting_prediction'
                         WHEN result IS NULL THEN 'unsaved'
+                        WHEN json_extract(result, '$.multichannel.complete') = 1 THEN 'completed'
                         WHEN json_extract(result, '$.combination_ranking.count') > 0 THEN 'completed'
                         WHEN EXISTS (
                             SELECT 1 FROM json_each(search_runs.result, '$.candidate_pool')

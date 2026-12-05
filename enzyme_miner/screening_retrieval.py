@@ -58,11 +58,11 @@ def tsv_records(body):
     return rows
 
 
-def fetch_channel(expression, cache=WORK / "uniprot_pages", *, refresh=False):
+def fetch_channel(expression, cache=WORK / "uniprot_pages", *, refresh=False, online=True):
     query = f"({expression}) AND NOT taxonomy_id:10239"
     url = UNIPROT + "/search?" + urlencode({"query": query, "fields": FIELDS, "format": "tsv", "size": PAGE_SIZE})
     return {"query": query, **collect_pages(url, cache, "text/tab-separated-values", tsv_records,
-                                          lambda row: row["Entry"], refresh=refresh)}
+                                          lambda row: row["Entry"], refresh=refresh, online=online)}
 
 
 def freeze(path, *, refresh=False):

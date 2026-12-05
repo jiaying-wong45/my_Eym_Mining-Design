@@ -17,11 +17,14 @@ def read_full_scores(directory, *, allow_incomplete=False):
     database = directory / "scores.sqlite3"
     database_sha = digest(database)
     expected_features = {"standardize_smiles": True, "uncharge": True, "filter_charged_single_atom": True}
+    feature_versions = model.get("feature_versions")
     if ((not allow_incomplete and (not status["complete"] or not status["database_complete"]
                                    or status["failed"] or status["pending"]))
             or database_sha != verification["sqlite_backup_sha256"]
             or model["assets"] != {asset.name: asset.sha256 for asset in ASSETS}
             or model["revisions"] != REVISIONS or model["checkpoints"] != list(CHECKPOINTS)
+            or (feature_versions is not None and (feature_versions.get("recipe") != "native_full_fp32_author_reaction_v1"
+                                                  or not feature_versions.get("rdkit") or not feature_versions.get("drfp")))
             or model["reaction_features"] != expected_features or model["precision"] != "float32"
             or model["encoder"] != "native_full_sequence_no_truncation"):
         raise ValueError("EzHit score bundle does not match the verified full-length model contract")
@@ -43,16 +46,22 @@ def read_full_scores(directory, *, allow_incomplete=False):
     return rows, queries, {"database_sha256": database_sha, "contract_sha256": contract_hash,
                            "source_library_sha256": model["library_sha256"], "assets": model["assets"],
                            "revisions": model["revisions"], "reaction_features": model["reaction_features"],
+                           "feature_versions": feature_versions,
                            "checkpoints": list(CHECKPOINTS), "precision": model["precision"],
                            "original_author_input_limit_aa": 1022, "source_bundle_proteins": len(rows)}
 
 
-def reuse_full_scores(library, query, output, bundle, cache, minimum, *, allow_incomplete=False):
+def reuse_full_scores(library, query, output, bundle, cache, minimum, *, allow_incomplete=False,
+                      expected_library_hash=None, require_feature_versions=False):
     if not 0 <= minimum <= 1:
         raise ValueError("The EzHit retrieval threshold must be between 0 and 1")
     if "rows" not in cache:
         cache["rows"], cache["queries"], cache["provenance"] = read_full_scores(bundle, allow_incomplete=allow_incomplete)
     rows, queries = cache["rows"], cache["queries"]
+    if expected_library_hash and cache["provenance"]["source_library_sha256"] != expected_library_hash:
+        raise ValueError("EzHit archive was generated for a different frozen protein library")
+    if require_feature_versions and not cache["provenance"].get("feature_versions"):
+        raise ValueError("A new EzHit run must identify its managed reaction feature versions")
     identifier = query["id"]
     if query["reaction_smiles"] != queries.get(identifier):
         raise ValueError("EzHit reaction input differs from the verified scoring run")

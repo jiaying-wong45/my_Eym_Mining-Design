@@ -6,6 +6,7 @@ from contextlib import closing, contextmanager
 import csv
 import gzip
 from hashlib import sha256
+from importlib.metadata import version
 from importlib.util import module_from_spec, spec_from_file_location
 from itertools import batched
 import json
@@ -361,6 +362,9 @@ def run(args):
                 "precision": "float32", "encoder": "native_full_sequence_no_truncation",
                 "reaction_features": {"standardize_smiles": True, "uncharge": True, "filter_charged_single_atom": True},
                 "transformers": transformers.__version__, "torch": str(torch.__version__).split("+", 1)[0]}
+    if getattr(args, "agent_contract", False):
+        contract["feature_versions"] = {"recipe": "native_full_fp32_author_reaction_v1",
+                                        "rdkit": version("rdkit"), "drfp": version("drfp")}
     with exclusive(args.output / "writer.lock"):
         write_json(args.output / "run_config.json", {**contract, "revisions": REVISIONS, "device": args.device,
                                                    "torch_runtime": str(torch.__version__), "threads": args.threads,
@@ -412,6 +416,7 @@ def main():
     parser.add_argument("--max-tokens", type=int, default=1600)
     parser.add_argument("--recover-only", action="store_true")
     parser.add_argument("--seal", action="store_true", help="Verify the closed SQLite bundle for read-only retrieval.")
+    parser.add_argument("--agent-contract", action="store_true", help="Record managed reaction feature versions.")
     run(parser.parse_args())
 
 

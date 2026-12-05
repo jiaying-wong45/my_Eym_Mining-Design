@@ -6,12 +6,20 @@ from pathlib import Path
 from .agent import execute
 from .pipeline import save
 from .report import make_report
-from .sources import CASES, ROOT
+from .sources import CASES, ROOT, write_json
+
+
+def show_progress(event):
+    if event["tool"] == "ezhit" and event["status"] == "monitor":
+        print(f"CCI monitor URL: {event['url']}", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description="公开数据酶证据分析")
     parser.add_argument("reaction", nargs="?", default="all", help="all、案例名称或反应式")
+    parser.add_argument("--workflow", choices=("auto", "multichannel", "analysis"), default="auto")
+    parser.add_argument("--substrate", action="append", default=[], help="底物名称，可重复提供")
+    parser.add_argument("--product", action="append", default=[], help="产物名称，可重复提供")
     parser.add_argument("--top", type=int)
     parser.add_argument("--similarity", type=float, default=0.95)
     parser.add_argument("--species", default="")
@@ -25,6 +33,10 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "results")
     args = parser.parse_args()
     try:
+        if args.substrate or args.product:
+            if args.reaction != "all" or not (args.substrate and args.product):
+                parser.error("使用 --substrate 和 --product 时，请同时提供底物和产物，并省略反应位置参数。")
+            args.reaction = " + ".join(args.substrate) + " -> " + " + ".join(args.product)
         weights = dict((key, float(value)) for key, value in (item.split("=", 1) for item in args.weight))
         reactions = list(CASES) if args.reaction == "all" else [args.reaction]
         results = []
@@ -33,15 +45,24 @@ def main():
                 reaction, args.top, args.similarity, args.species, weights or None, args.sync,
                 measurements=args.measurements, assay=args.assay,
                 exploratory_models=args.exploratory_models, seed_examples=args.seeds, expression_host=args.expression_host,
-                sync_literature=args.sync,
+                sync_literature=args.sync, workflow=args.workflow, emit=show_progress,
             )
             run_name = result["case"]
+            if result.get("workflow") == "multichannel":
+                mining = result["multichannel"]
+                run_name += f"_{mining['run_id'][:12]}"
+                write_json(args.out / run_name / "result.json", result)
+                statuses = ", ".join(f"{channel}={row['status']} ({row['candidate_count']})"
+                                     for channel, row in mining["channels"].items())
+                print(f"{run_name}: {statuses}; union={mining['union_count']}", flush=True)
+                continue
             if result["route_source"] == "catalog_match":
                 run_name += "_" + result["steps"][0]["id"]
             save(result, args.out / run_name)
             results.append(result)
             print(f"{run_name}: {sum(len(step['candidates']) for step in result['steps'])} candidate rows", flush=True)
-        make_report(results, args.out)
+        if results:
+            make_report(results, args.out)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
 

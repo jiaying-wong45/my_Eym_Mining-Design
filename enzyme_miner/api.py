@@ -1,5 +1,7 @@
 """Local ASGI service for the enzyme mining workflow."""
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
@@ -14,7 +16,10 @@ from .sources import CASES
 class ResearchRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    request: str = Field(min_length=1, max_length=1000)
+    request: str | None = Field(default=None, min_length=1, max_length=1000)
+    substrates: list[str] | None = Field(default=None, min_length=1, max_length=20)
+    products: list[str] | None = Field(default=None, min_length=1, max_length=20)
+    workflow: Literal["auto", "multichannel", "analysis"] = "auto"
     limit: int | None = Field(default=None, ge=1, le=30)
     similarity: float = Field(default=0.95, ge=0.8, le=1.0)
     species: str = Field(default="", max_length=140)
@@ -22,6 +27,15 @@ class ResearchRequest(BaseModel):
     weights: dict[str, float] | None = None
     sync: bool = False
     exploratory_models: bool = False
+
+    def reaction_input(self):
+        if self.request is not None and self.substrates is None and self.products is None:
+            return self.request
+        if self.request is None and self.substrates and self.products:
+            if not all(term.strip() for term in (*self.substrates, *self.products)):
+                raise ValueError("底物或产物名称不能为空。")
+            return " + ".join(self.substrates) + " -> " + " + ".join(self.products)
+        raise ValueError("请填写反应名称或反应式，或同时提供底物和产物。")
 
 
 async def catalog(_request):
@@ -38,9 +52,9 @@ async def research(http: Request):
             return JSONResponse({"error": "请求体超出大小上限。"}, status_code=413)
         query = ResearchRequest.model_validate_json(body)
         result = await run_in_threadpool(
-            execute, query.request, query.limit, query.similarity, query.species, query.weights,
+            execute, query.reaction_input(), query.limit, query.similarity, query.species, query.weights,
             sync=query.sync, seed_examples=query.seed_examples, exploratory_models=query.exploratory_models,
-            sync_literature=query.sync,
+            sync_literature=query.sync, workflow=query.workflow,
         )
     except (ValidationError, ValueError) as error:
         return JSONResponse({"error": str(error)}, status_code=422)

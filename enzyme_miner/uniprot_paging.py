@@ -102,7 +102,7 @@ def write_page(path, value):
         temporary.unlink(missing_ok=True)
 
 
-def collect_pages(first_url, cache, accept, parse, key, *, request=request_page, refresh=False):
+def collect_pages(first_url, cache, accept, parse, key, *, request=request_page, refresh=False, online=True):
     cache.mkdir(parents=True, exist_ok=True)
     records, pages, seen = [], [], set()
     release = total = None
@@ -122,6 +122,8 @@ def collect_pages(first_url, cache, accept, parse, key, *, request=request_page,
                 except (OSError, ValueError, EOFError):
                     pass
             if saved is None:
+                if not online:
+                    raise OSError("Verified UniProt page is unavailable in the local cache")
                 body, headers = request(url, accept)
                 link = NEXT.search(headers.get("Link", ""))
                 page = {"url": url, "release": headers.get("x-uniprot-release"),
@@ -156,7 +158,7 @@ def collect_pages(first_url, cache, accept, parse, key, *, request=request_page,
             raise ValueError("UniProt stopped before the reported record count")
     except (OSError, HTTPException, EOFError, KeyError, TypeError, ValueError) as exc:
         expired = isinstance(exc, HTTPError) and exc.code in {400, 410} and url != first_url
-        if cached_pages and not refresh and (expired or isinstance(exc, CatalogueChanged)):
+        if online and cached_pages and not refresh and (expired or isinstance(exc, CatalogueChanged)):
             return collect_pages(first_url, cache, accept, parse, key, request=request, refresh=True)
         error = {"url": url or (pages[-1] if pages else first_url), "reason": str(exc)}
     return {"release": release, "total": total, "complete": error is None, "pages": pages, "records": records,

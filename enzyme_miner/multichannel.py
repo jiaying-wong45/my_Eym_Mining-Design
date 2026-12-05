@@ -8,8 +8,12 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
+import sqlite3
 import subprocess
+import sys
 from time import perf_counter
+from uuid import uuid4
 
 from .benchmarks import fingerprint
 from .compatibility.inputs import CHEBI_SDF, provenance, pull, read_json, restore_chebi
@@ -22,11 +26,232 @@ FULL_SINGLE = ROOT / "results" / "ezhit_full_library"
 FULL_MULTI = ROOT / "results" / "ezhit_full_multispecies"
 MULTI_LIBRARY = ROOT / "experiments" / "phase3_multispecies_protein_library.json.gz"
 DRFP_INDEX = ROOT / "results" / "phase3_closeout" / "drfp" / "reaction_index.json"
+AGENT_CONFIG = ROOT / "experiments" / "phase3_multispecies_hydrolysis.json"
+AGENT_WORK = ROOT / "data" / "agent_multichannel"
+REACTION_NAMES = {"纤维二糖水解": "30680", "cellobiose hydrolysis": "30680", "乙酸乙酯水解": "58149",
+                  "乙酸甲酯水解": "60441", "d-来苏糖异构化": "14202", "来苏糖异构化": "14202"}
+CHANNEL_ERRORS = (ImportError, OSError, ValueError, KeyError, sqlite3.Error, subprocess.SubprocessError)
 
 
 def drfp_path(args):
     return args.drfp_index or (DRFP_INDEX if DRFP_INDEX.is_file() else
                               ROOT / "results" / "phase3_integration" / "drfp" / "reaction_index.json")
+
+
+def agent_options(output, online):
+    """Share the managed tools and frozen source scope across the user entry points."""
+    win = os.name == "nt"
+    tools = ROOT / "data" / "tools"
+    mmseqs = tools / "compatibility_mmseqs2_20" / "mmseqs" / "bin" / "mmseqs.exe"
+    return argparse.Namespace(
+        output=output, channel="all", sources=ROOT / "data" / "phase3_multispecies", online=online, refresh=False,
+        drfp_index=None, library=None, legacy_drfp=False, strict_library=True, ezhit_mode="verified-full",
+        ezhit_results=None, ezhit_inputs=None, prepare_declared_references=True, rebuild_index=False,
+        mmseqs=Path(os.environ.get("ENZYME_MINER_MMSEQS", shutil.which("mmseqs") or mmseqs)),
+        hmmer_deps=tools / "sequence_audit_sources" / "deps",
+        ezhit=Path(os.environ.get("ENZYME_MINER_EZHIT_MODEL", tools / "ezhit")),
+        ezhit_python=Path(os.environ.get("ENZYME_MINER_EZHIT_PYTHON", tools / "compatibility_env" /
+                                ("Scripts/python.exe" if win else "bin/python"))),
+        device=os.environ.get("ENZYME_MINER_EZHIT_DEVICE", "cpu"), score_cache=AGENT_WORK / "ezhit_checkpoints",
+    )
+
+
+def catalogue_name(index, text):
+    term = " ".join(text.casefold().split())
+    if term in REACTION_NAMES:
+        return REACTION_NAMES[term]
+    matches = set()
+    for row in index["reactions"]:
+        sides = row["equation"].casefold().split(" = ", 1)
+        if len(sides) != 2:
+            continue
+        left = sides[0 if row["direction"] == "LR" else 1]
+        substrates = [name.strip() for name in left.split(" + ") if name.strip() != "h2o"]
+        if len(substrates) != 1:
+            continue
+        substrate = substrates[0]
+        process = "isomerization" if row["family"] == "commodity_sugar_isomerization" else "hydrolysis"
+        if term in {f"{substrate} {process}", f"{process} of {substrate}"}:
+            matches.add(str(row["rhea"]))
+    if len(matches) > 1:
+        raise ValueError("反应名称对应多个方向或反应，请填写底物和产物，或使用有向 Rhea 编号。")
+    return next(iter(matches), None)
+
+
+def plan_agent_target(request, species, index, inventory, config, resolver, *, strict):
+    """Prepare an exact reaction identity independently of fingerprint and model availability."""
+    from .drfp_index import resolve_query
+    from .reactions import ReactionCatalogUnavailable, ReactionNotFound
+
+    text = request.strip()
+    if not text:
+        raise ValueError("请输入反应名称、底物与产物或完整反应 SMILES。")
+    is_smiles = bool(re.fullmatch(r"[^\s>]*>[^\s>]*>[^\s>]*", text))
+    alias = catalogue_name(index, text) if not is_smiles else None
+    rhea = re.fullmatch(r"(?:RHEA:)?(\d+)", alias or text, re.I)
+    annotation_plan, chemistry, structure_issue, annotation_issue = None, None, None, None
+    identifier = rhea[1] if rhea else None
+    if not is_smiles and not identifier:
+        try:
+            plan = resolver(text)
+        except (ReactionNotFound, ReactionCatalogUnavailable, ValueError) as error:
+            annotation_issue = str(error) or "Rhea 中未找到该反应。"
+        else:
+            if len(plan[1]) == 1 and plan[1][0].get("rhea"):
+                step = plan[1][0]
+                identifier = (step.get("rhea_url") or str(step["rhea"][0])).rsplit("/", 1)[-1]
+                annotation_plan = plan
+            else:
+                annotation_issue = "请输入一条具有唯一 Rhea 映射的反应。"
+    if is_smiles or identifier:
+        try:
+            chemistry = resolve_query(index, text if is_smiles else f"RHEA:{identifier}")
+        except ValueError as error:
+            master = (annotation_plan[1][0]["rhea"][0] if annotation_plan else identifier)
+            if master is not None and str(master) not in inventory and not is_smiles:
+                try:
+                    annotation_plan = annotation_plan or resolver(f"RHEA:{identifier}")
+                    master = annotation_plan[1][0]["rhea"][0]
+                except (KeyError, ValueError, IndexError):
+                    pass
+            disposition = inventory.get(str(master), {})
+            reasons = {"missing_or_generic_structure": "部分反应物或产物缺少可解析的具体 ChEBI 结构。",
+                       "missing_unique_chebi_or_stoichiometry": "缺少唯一的 ChEBI 对应项或可重建的化学计量。",
+                       "missing_parsed_reaction_or_directions": "Rhea 快照缺少完整反应或反应方向。",
+                       "missing_complete_reaction": "需要同时提供底物和产物 SMILES。",
+                       "invalid_or_generic_reaction_component": "部分 SMILES 无效或表示通用结构。"}
+            structure_issue = reasons.get(disposition.get("reason") or str(error), "该反应超出当前已验证的化学检索范围。")
+            if participants := disposition.get("participants"):
+                structure_issue += " " + "、".join(participants)
+    row = chemistry["record"] if chemistry else None
+    if (row and identifier in {str(row["master"]), str(row["bidirectional"])}
+            and any(candidate["rhea"] == row["opposite"] for candidate in index["reactions"])):
+        structure_issue = "该 Rhea 记录包含两个方向，请提供有向编号或按顺序填写底物和产物。"
+        chemistry = row = None
+    if chemistry and ((is_smiles and chemistry["hydrolysis_orientation_applied"])
+                      or (row and identifier == str(row["opposite"]))):
+        if row:
+            identifier = str(row["opposite"])
+        structure_issue = "当前索引仅提供该反应的相反方向，无法验证所请求方向的模型输入。"
+        chemistry = row = None
+    if not chemistry and not (strict or rhea or is_smiles):
+        return None
+    if row:
+        exact = str(row["rhea"])
+        annotation_plan = None
+        identifier = exact
+    if identifier and annotation_plan is None:
+        try:
+            annotation_plan = resolver(f"RHEA:{identifier}")
+        except (ReactionNotFound, ReactionCatalogUnavailable, ValueError) as error:
+            annotation_issue = str(error)
+    if not annotation_plan:
+        annotation_issue = annotation_issue or "未获得唯一的 Rhea 反应记录。"
+    key = identifier or "smiles_" + fingerprint((chemistry or {}).get("reaction_smiles", text))[:24]
+    blocked = {}
+    if not chemistry:
+        for name in ("reaction_similarity", "homology", "ezhit"):
+            blocked[name] = structure_issue or "缺少可核验的完整反应结构。"
+    elif not row:
+        blocked["homology"] = "未找到具有明确方向的 Rhea 记录，无法选择独立参考酶。"
+    if annotation_issue:
+        blocked["annotation"] = annotation_issue
+    step = annotation_plan[1][0] if annotation_plan else {}
+    declared = config["targets"].get(key, {})
+    structures = None
+    if chemistry:
+        from .chemistry import structure_evidence
+
+        reactants, products = chemistry["source_reaction_smiles"].split(">>", 1)
+        structures = {"substrates": [structure_evidence(component) for component in reactants.split(".")],
+                      "products": [structure_evidence(component) for component in products.split(".")]}
+    return key, {**declared, "dynamic": not declared,
+                 "requested_input": text, "reaction_record": row, "annotation_plan": annotation_plan,
+                 "annotation_species": species, "blocked_channels": blocked,
+                 "similarity_protein_scope": declared.get("similarity_protein_scope", config["protein_library_query"]),
+                 "index_query": text if is_smiles else f"RHEA:{identifier}",
+                 "reaction_smiles": (chemistry or {}).get("source_reaction_smiles"),
+                 "reaction": {"input": text, "equation": step.get("equation"), "rhea_direction": identifier,
+                              "rhea_masters": step.get("rhea", []), "ec": step.get("ec", []),
+                              "smiles": (chemistry or {}).get("source_reaction_smiles"),
+                              "normalized_smiles": (chemistry or {}).get("reaction_smiles"),
+                              "direction": row.get("direction") if row else None, "structures": structures,
+                              "structure_issue": structure_issue, "source": step.get("rhea_url")}}
+
+
+def matching_taxon(record, species):
+    name = record.get("organism", "").casefold().strip()
+    return name == species or name.startswith(species + " ") or str(record.get("taxonomy_id")) == species
+
+
+def execute_multichannel(request, species, online, resolver, emit, *, strict=False):
+    """Dispatch the same retrieval path used by `mine all` and return independent materialized results."""
+    run_id = uuid4().hex
+    options = agent_options(AGENT_WORK / "runs" / run_id, online)
+    options.report = emit
+    config = read_json(AGENT_CONFIG)
+    index_path = drfp_path(options)
+    if not index_path.is_file() and not strict:
+        return None
+    index = read_json(index_path) if index_path.is_file() else {"schema": 0, "reactions": []}
+    inventory_file = index_path.with_name("inventory.json")
+    inventory = read_json(inventory_file) if inventory_file.is_file() else {}
+    planned = plan_agent_target(request, species, index, inventory, config, resolver, strict=strict)
+    if planned is None:
+        return None
+    key, target = planned
+    manifest = dispatch(options, config, {key: target}, options.output, emit=emit)
+    requested_species = species.casefold().strip()
+    taxon_ids = set()
+    if requested_species:
+        from .ezhit_full_worker import read_library
+
+        try:
+            library, _ = read_library(MULTI_LIBRARY)
+        except CHANNEL_ERRORS:
+            pass
+        else:
+            taxon_ids = {str(alias["taxonomy_id"]) for row in library["proteins"].values() for alias in row["records"]
+                         if alias.get("taxonomy_id") and matching_taxon(alias, requested_species)}
+    results, merged = {}, {}
+    for channel, summary in manifest["channels"].items():
+        detail = summary["targets"][key]
+        rows = read_json(options.output / detail["candidate_file"]) if "candidate_file" in detail else []
+        receipt = read_json(options.output / detail["status_file"]) if "status_file" in detail else {}
+        initial_count = len(rows)
+        if requested_species and channel != "annotation":
+            rows = [row for row in rows if any(matching_taxon(record, requested_species) or
+                                               str(record.get("taxonomy_id")) in taxon_ids
+                                               for record in row.get("records", ()))]
+            path = options.output / channel / key / "species_candidates.json"
+            write_json(path, rows)
+            detail = {**detail, "unfiltered_candidate_file": detail.get("candidate_file"),
+                      "candidate_file": path.relative_to(options.output).as_posix(), "candidate_sha256": digest(path)}
+        results[channel] = {**receipt, **detail, "candidate_count": len(rows),
+                            "candidates": rows, "seconds": summary["seconds"], "unfiltered_candidate_count": initial_count}
+        for row in rows:
+            sequence = row["sequence"]
+            item = merged.setdefault(row["sequence_id"], {
+                "sequence_id": row["sequence_id"], "accession": row["accession"], "sequence": sequence,
+                "length": len(sequence), "channels": [], "accessions": [],
+            })
+            item["channels"].append(channel)
+            item["accessions"] = sorted(set(item["accessions"]) | {row["accession"]} |
+                                         {alias["accession"] for alias in row.get("records", ())} |
+                                         set(row.get("exact_sequence_accessions", ())))
+    reaction = target["reaction"]
+    if ec := results["annotation"].get("step", {}).get("ec_retrieval"):
+        reaction["ec_retrieval"] = ec
+        reaction["ec"] = ec["used_ec"]
+    union = list(merged.values())
+    mining = {"run_id": run_id, "artifact_directory": str(options.output.relative_to(ROOT)), "complete": manifest["complete"],
+              "reaction": reaction, "channels": results, "union": union, "union_count": len(union),
+              "species_filter": species}
+    write_json(options.output / "union.json", union)
+    write_json(options.output / "reaction.json", reaction)
+    return {"workflow": "multichannel", "case": f"mining_{key}", "target_reaction": request,
+            "steps": [{"id": "reaction", "label": reaction.get("equation") or request, "candidates": union}],
+            "candidate_pool": {"reaction": union}, "combination_ranking": {"count": 0}, "multichannel": mining}
 
 
 def select_targets(args, config):
@@ -64,7 +289,7 @@ def select_targets(args, config):
     return chosen
 
 
-def independently_cited_seeds(record, source, *, refresh):
+def independently_cited_seeds(record, source, *, refresh, online=True):
     """Use citations attached to this exact Rhea match, independently of assay data."""
     from .mining_similarity import catalytic_annotation
     from .screening_retrieval import fetch_channel
@@ -73,9 +298,9 @@ def independently_cited_seeds(record, source, *, refresh):
         raise ValueError("No unique Rhea record with independently cited reference sequences")
     directions = {record["rhea"], record["bidirectional"]}
     expression = " OR ".join(f"rhea:{identifier}" for identifier in sorted(directions | {record['master']}))
-    response = fetch_channel(expression, source / "reference_pages", refresh=refresh)
+    response = fetch_channel(expression, source / "reference_pages", refresh=refresh, online=online)
     if not response["complete"]:
-        raise ValueError("Independent UniProt reference search is incomplete")
+        raise ValueError(f"Independent UniProt reference search is incomplete: {response.get('error')}")
     references = []
     for row in response["records"]:
         ids = {int(part) for part in re.findall(r"\d+", row["Rhea ID"])}
@@ -92,38 +317,77 @@ def independently_cited_seeds(record, source, *, refresh):
 
 def score_new_reaction(args, library, library_path, library_hash, query, output, minimum):
     """Use the full-length scorer only for a new input with no verified run."""
+    from .ezhit_full_worker import exclusive
+    from .ezhit_remote import configured_profile, run_cci
     from .mining_ezhit_cache import reuse_full_scores
+    from .screening_assets import ASSETS, REVISIONS
 
-    signature = fingerprint(json.dumps([library_hash, query], sort_keys=True))
-    bundle = output.parents[1] / "ezhit_checkpoints" / signature
+    signature = fingerprint(json.dumps([library_hash, query, REVISIONS, {asset.name: asset.sha256 for asset in ASSETS},
+                                        "native_full_fp32_author_reaction_v1"], sort_keys=True))
+    bundle = getattr(args, "score_cache", output.parents[1] / "ezhit_checkpoints") / signature
     bundle.mkdir(parents=True, exist_ok=True)
-    status_path = bundle / "status.json"
-    before = read_json(status_path)["full_length_scored"] if status_path.is_file() else 0
-    if before == len(library["proteins"]) and (bundle / "resume_validation.json").is_file():
-        return reuse_full_scores(library, query, output, bundle, {}, minimum, allow_incomplete=True)
-    query_path = bundle / "queries.json"
-    write_json(query_path, [query])
+    profile = configured_profile() if getattr(args, "strict_library", False) else None
+    remote_result = bundle / "cci_result"
+    marker = "resume_validation.json"
+    if (remote_result / marker).is_file():
+        result_dir = remote_result
+    elif (bundle / marker).is_file() and (not profile or read_json(bundle / "status.json")["complete"]):
+        result_dir = bundle
+    else:
+        result_dir = remote_result if profile else bundle
+    status_path = result_dir / "status.json"
+    seal = result_dir / marker
+    monitor = bundle / "monitor.html" if profile or result_dir == remote_result else None
+    log = bundle / "inference.log"
+    locked = False
+    try:
+        with exclusive(bundle / "request.lock"):
+            locked = True
+            before = read_json(status_path)["full_length_scored"] if status_path.is_file() else 0
+            executed = before != len(library["proteins"]) or not seal.is_file()
+            if executed:
+                if not profile and (bundle / "cci_job.json").is_file() and not seal.is_file():
+                    return unavailable("已有此反应的 CCI 任务记录，需要恢复 CCI 配置后继续跟踪原任务。")
+                query_path = bundle / "queries.json"
+                write_json(query_path, [query])
+                if profile:
+                    returncode, _, _ = run_cci(profile, bundle, library_path, query_path, log, getattr(args, "report", None))
+                else:
+                    returncode = run_local_ezhit(args, library_path, query_path, bundle, log)
+                if returncode != 0 and not seal.is_file():
+                    return {**unavailable(f"EzHit 运行未完成（退出码 {returncode}）。详见 {log}"),
+                            "status": "incomplete", "prediction_attempted": True,
+                            "library_sequences": len(library["proteins"]), "monitor": str(monitor) if monitor else None}
+            result = reuse_full_scores(library, query, output, result_dir, {}, minimum, allow_incomplete=True,
+                                       expected_library_hash=library_hash, require_feature_versions=True)
+            final = read_json(status_path)
+    except (BlockingIOError, PermissionError):
+        if locked:
+            raise
+        return {**unavailable("同一反应、蛋白库和模型的 EzHit 任务正在运行。"), "status": "running",
+                "monitor": str(monitor) if monitor else None}
+    new = max(0, final["full_length_scored"] - before)
+    return {**result, "prediction_executed": new > 0, "prediction_reused": result["evaluated"] - new,
+            "predictions_computed_this_run": new, "worker_status": str(status_path),
+            "inference_log": str(log), "monitor": str(monitor) if monitor else None,
+            "worker_terminal_failures": final["failed"], "device": final["config"]["device"]}
+
+
+def run_local_ezhit(args, library_path, query_path, bundle, log):
+    if not args.ezhit_python.is_file():
+        raise ValueError("本机缺少项目管理的 EzHit 模型环境，也没有配置 CCI 模型环境。")
     command = [str(args.ezhit_python.resolve()), "-u", "-m", "enzyme_miner.ezhit_full_worker",
                "--library", str(library_path.resolve()), "--query-file", str(query_path),
                "--model", str(args.ezhit.resolve()), "--output", str(bundle), "--dependencies",
-               str(ROOT / "data" / "tools" / "sequence_audit_sources" / "deps"), "--device", args.device, "--seal"]
+               str(ROOT / "data" / "tools" / "sequence_audit_sources" / "deps"), "--device", args.device, "--seal",
+               "--agent-contract"]
     weight_cache = args.ezhit / "prott5_cpu_float32"
     if weight_cache.is_dir():
         command.extend(("--weight-cache", str(weight_cache.resolve())))
-    log = bundle / "inference.log"
     environment = {**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}
     with log.open("ab") as stream:
-        process = subprocess.run(command, cwd=ROOT, env=environment, stdout=stream, stderr=subprocess.STDOUT, check=False)
-    if process.returncode != 0:
-        return {"status": "incomplete", "complete": False, "candidates": [], "prediction_executed": False,
-                "prediction_attempted": True, "library_sequences": len(library["proteins"]),
-                "error": f"Full-length EzHit worker exited with {process.returncode}. See {log}"}
-    result = reuse_full_scores(library, query, output, bundle, {}, minimum, allow_incomplete=True)
-    final = read_json(status_path)
-    new = max(0, final["full_length_scored"] - before)
-    return {**result, "prediction_executed": new > 0, "prediction_reused": result["evaluated"] - new,
-            "predictions_computed_this_run": new, "worker_status": str(status_path.relative_to(output.parents[1])),
-            "inference_log": str(log.relative_to(output.parents[1])), "worker_terminal_failures": final["failed"]}
+        return subprocess.run(command, cwd=ROOT, env=environment, stdout=stream, stderr=subprocess.STDOUT,
+                              check=False).returncode
 
 
 def default_library(args, config, source):
@@ -136,25 +400,26 @@ def default_library(args, config, source):
     return source / "protein_library.json"
 
 
-def annotation_retrieval(reaction, species, *, refresh=False):
+def annotation_retrieval(reaction, species, *, refresh=False, online=True, resolved=None):
     from .ncbi_candidates import sync_ncbi
     from .pipeline import ec_retrieval_plan, load_directions, resolve, retrieve, snapshot_key
     from .sources import candidate_catalogue_job, fetch
 
-    key, (step,), _ = resolve(reaction)
+    key, (original,), _ = resolved or resolve(reaction)
+    step = dict(original)
     cache_key = snapshot_key(key, species)
     catalogue_cached = (RAW / f"{cache_key}_{step['id']}_catalogue.json").is_file()
-    step["ec_retrieval"] = ec_retrieval_plan(step, sync=refresh or not catalogue_cached)
+    step["ec_retrieval"] = ec_retrieval_plan(step, sync=online and (refresh or not catalogue_cached))
     used = {ec for ec in step["ec_retrieval"]["used_ec"] if all(field.isdigit() for field in ec.split("."))}
     directions = load_directions()
     provider_runs = {}
-    rows, coverage = retrieve(key, step, directions, species) if catalogue_cached and not refresh else ([], {})
-    fetch_uniprot = not coverage.get("retrieval_complete")
-    fetch_ncbi = not coverage.get("ncbi_search_complete")
-    if fetch_uniprot:
+    rows, coverage = retrieve(key, step, directions, species)
+    fetch_uniprot = refresh or not coverage.get("retrieval_complete")
+    fetch_ncbi = refresh or not coverage.get("ncbi_search_complete")
+    if online and fetch_uniprot:
         if job := candidate_catalogue_job(cache_key, step, species=species):
             provider_runs["uniprot"] = fetch(*job, refresh=refresh)
-    if fetch_uniprot or fetch_ncbi:
+    if online and (fetch_uniprot or fetch_ncbi):
         sync_ncbi(cache_key, step, species, refresh_search=refresh)
         rows, coverage = retrieve(key, step, directions, species)
     for row in rows:
@@ -172,8 +437,9 @@ def annotation_retrieval(reaction, species, *, refresh=False):
             if evidence.get("ncbi_mappings"):
                 types.append("sequence_cross_reference")
             evidence["match_types"] = types or ["related_annotation_query_match"]
-    complete = coverage["retrieval_complete"] and coverage["ncbi_search_complete"] is True
-    return {"complete": complete, "status": "complete" if complete else "incomplete",
+    complete = coverage.get("retrieval_complete") is True and coverage.get("ncbi_search_complete") is True
+    explanation = None if complete else ("候选快照尚未完整下载。" if online else "本地快照未覆盖本次完整检索。")
+    return {"complete": complete, "status": "complete" if complete else "incomplete", "error": explanation,
             "step": step, "species": species, "provider_runs": provider_runs, "coverage": coverage,
             "candidates": rows, "independent_seed_count": 0}
 
@@ -182,7 +448,7 @@ def store_channel(work, channel, query, run):
     started, elapsed = datetime.now(timezone.utc).isoformat(), perf_counter()
     try:
         result = run()
-    except (ImportError, OSError, ValueError, KeyError) as error:
+    except CHANNEL_ERRORS as error:
         result = {"status": "failed", "complete": False, "error": str(error), "candidates": []}
     output = work / channel / query
     output.mkdir(parents=True, exist_ok=True)
@@ -192,6 +458,10 @@ def store_channel(work, channel, query, run):
         "channel": channel, "started_at_utc": started, "elapsed_seconds": perf_counter() - elapsed,
         "candidate_count": len(hits), "candidate_sha256": digest(output / "candidates.json"), "query": query, **result})
     print(channel, query, result["status"], len(hits), flush=True)
+
+
+def unavailable(reason):
+    return {"status": "unavailable", "complete": False, "error": reason, "candidates": []}
 
 
 def audit(work, cases, library_path=None):
@@ -259,8 +529,10 @@ def audit(work, cases, library_path=None):
     write_json(work / "recall_audit.json", report)
 
 
-def download(path, url):
+def download(path, url, *, online=True):
     if not path.exists():
+        if not online:
+            raise ValueError(f"本地缺少可核验的参考酶或家族文件 {path.name}")
         try:
             raw, headers = pull(url)
         except OSError as error:
@@ -275,18 +547,18 @@ def download(path, url):
     return provenance(path)
 
 
-def prepare_references(entries, source):
+def prepare_references(entries, source, *, online=True):
     from .mining_homology import read_seeds
 
     source.mkdir(parents=True, exist_ok=True)
     for entry in entries:
         accession = entry["accession"]
-        download(source / f"{accession}.json", f"https://rest.uniprot.org/uniprotkb/{accession}.json")
+        download(source / f"{accession}.json", f"https://rest.uniprot.org/uniprotkb/{accession}.json", online=online)
     seeds, profiles = read_seeds(entries, source)
     for name in profiles:
         api = f"https://www.ebi.ac.uk/interpro/api/entry/pfam/{name}/"
-        download(source / f"{name}.json", api)
-        download(source / f"{name}.hmm", api + "?annotation=hmm")
+        download(source / f"{name}.json", api, online=online)
+        download(source / f"{name}.hmm", api + "?annotation=hmm", online=online)
     return seeds, profiles
 
 
@@ -313,6 +585,7 @@ def prepare(source, chebi, cases):
 
 def run_channel(args, config, cases=None):
     work, source = args.output.resolve(), args.sources.resolve()
+    online = getattr(args, "online", True)
     if cases is None:
         cases = select_targets(args, config)
     work.mkdir(parents=True, exist_ok=True)
@@ -338,13 +611,23 @@ def run_channel(args, config, cases=None):
         write_json(source / "protein_library.json", library)
         write_json(work / "library_receipt.json", manifest_receipt(source / "protein_library.json", library))
         return
+    active = {}
+    for key, target in cases.items():
+        if reason := target.get("blocked_channels", {}).get(args.channel):
+            store_channel(work, args.channel, key, lambda: unavailable(reason))
+        else:
+            active[key] = target
+    cases = active
+    if not cases:
+        return
     if args.channel == "annotation":
         for key, target in cases.items():
             def search():
                 if target.get("dynamic") and target["reaction_record"] is None:
                     return {"status": "unresolved_rhea", "complete": False, "candidates": [],
                             "error": "No unique Rhea match for the input structures"}
-                return annotation_retrieval(f"RHEA:{key}", target["annotation_species"], refresh=args.refresh)
+                return annotation_retrieval(f"RHEA:{key}", target["annotation_species"], refresh=args.refresh,
+                                            online=online, resolved=target.get("annotation_plan"))
 
             store_channel(work, args.channel, key, search)
         return
@@ -365,8 +648,9 @@ def run_channel(args, config, cases=None):
             def search():
                 output = work / "ezhit" / key
                 minimum = config["minimum_ezhit_probability"]
-                if not target.get("dynamic"):
-                    return reuse_full_scores(library, input_queries[key], output, bundle, cache, minimum)
+                if key in input_queries and not target.get("dynamic"):
+                    return reuse_full_scores(library, input_queries[key], output, bundle, cache, minimum,
+                                             expected_library_hash=library_hash if getattr(args, "strict_library", False) else None)
                 query = {"id": key, "reaction_smiles": target["reaction_smiles"]}
                 if args.ezhit_results:
                     return reuse_full_scores(library, query, output, bundle, cache, minimum)
@@ -387,9 +671,11 @@ def run_channel(args, config, cases=None):
                 inputs = {"master": matched["query_rhea_master"], "reaction_smiles": matched["query_smiles"]}
                 adapted = {**index, "complete": True, "excluded": [], "versions": index["tools"]}
                 result = reaction_retrieval(inputs, adapted, config["minimum_drfp_tanimoto"], source / "reaction_pages",
-                                            protein_scope=target["similarity_protein_scope"], refresh=args.refresh)
+                                            protein_scope=target["similarity_protein_scope"], refresh=args.refresh, online=online)
+                reasons = sorted({row["error"]["reason"] for row in result.get("queries", ()) if row.get("error")})
                 return {**result, "index_sha256": index_sha, "index_reactions": len(index["reactions"]),
-                        "source_coverage": index["coverage"], "sources": index["source_files"]}
+                        "source_coverage": index["coverage"], "sources": index["source_files"],
+                        "error": "；".join(reasons) if reasons else None}
 
             store_channel(work, "reaction_similarity", key, search)
         return
@@ -430,16 +716,19 @@ def run_channel(args, config, cases=None):
                 reference_query = None
                 if target.get("dynamic"):
                     entries, reference_query = independently_cited_seeds(target["reaction_record"], source,
-                                                                         refresh=args.refresh)
+                                                                         refresh=args.refresh, online=online)
                     if not entries:
                         return {"status": "no_cited_reference", "complete": False, "candidates": [],
                                 "reference_query": reference_query}
-                    seeds, profiles = prepare_references(entries, source)
+                    seeds, profiles = prepare_references(entries, source, online=online)
                 else:
-                    seeds, profiles = read_seeds(target["seeds"], source)
+                    seeds, profiles = (prepare_references(target["seeds"], source, online=online)
+                                       if getattr(args, "prepare_declared_references", False)
+                                       else read_seeds(target["seeds"], source))
                 result = homology_retrieval(seeds, profiles, library, args.mmseqs, source, work / args.channel / key,
                                             hmmer_deps=args.hmmer_deps, **config["sequence_thresholds"])
-                return {**result, "reference_query": reference_query}
+                return {**result, "reference_query": reference_query,
+                        "error": "；".join(f"{tool} {error}" for tool, error in result["errors"].items()) or None}
 
             store_channel(work, args.channel, key, search)
     else:
@@ -450,18 +739,20 @@ def run_channel(args, config, cases=None):
                         minimum=config["minimum_ezhit_probability"], batch_size=args.batch_size, device=args.device)
 
 
-def dispatch(args, config, cases, output):
+def dispatch(args, config, cases, output, emit=None):
     """Keep independent channel artifacts even when a later channel cannot complete."""
     started = datetime.now(timezone.utc).isoformat()
     summaries = {}
     for channel in CHANNELS:
+        if emit:
+            emit(channel, "running", candidate_count=0)
         child = copy(args)
         child.channel = channel
         before = perf_counter()
         error = None
         try:
             run_channel(child, config, cases)
-        except (ImportError, OSError, ValueError, KeyError) as exception:
+        except CHANNEL_ERRORS as exception:
             error = str(exception)
         targets = {}
         for key in cases:
@@ -472,20 +763,39 @@ def dispatch(args, config, cases, output):
                 continue
             receipt = read_json(status_path)
             candidates = folder / "candidates.json"
+            candidate_hash = digest(candidates) if candidates.is_file() else None
+            if candidate_hash is None or candidate_hash != receipt.get("candidate_sha256"):
+                targets[key] = {"complete": False, "status": "failed", "error": "Candidate file checksum mismatch"}
+                continue
             targets[key] = {"status": receipt["status"], "complete": receipt["complete"],
                             "candidate_count": receipt["candidate_count"],
                             "candidate_file": str(candidates.relative_to(output).as_posix()),
-                            "candidate_sha256": digest(candidates), "error": receipt.get("error"),
+                            "candidate_sha256": candidate_hash, "error": receipt.get("error"),
                             "status_file": str(status_path.relative_to(output).as_posix())}
         summaries[channel] = {"seconds": perf_counter() - before, "targets": targets}
-        write_json(output / "run_manifest.json", {
+        manifest = {
             "started_at_utc": started, "complete": len(summaries) == len(CHANNELS) and all(
                 detail["complete"] for result in summaries.values() for detail in result["targets"].values()),
             "targets": {key: target.get("requested_input", f"RHEA:{key}") for key, target in cases.items()},
-            "channels": summaries})
+            "channels": summaries}
+        write_json(output / "run_manifest.json", manifest)
+        if emit:
+            for key, detail in targets.items():
+                emit(channel, detail["status"], target=key, candidate_count=detail.get("candidate_count", 0))
+    return manifest
 
 
 def main():
+    if sys.argv[1:] == ["--check-runtime"]:
+        from importlib.metadata import version
+        from .ezhit_remote import configured_profile
+
+        options = agent_options(AGENT_WORK, False)
+        print(json.dumps({"rdkit": version("rdkit"), "drfp": version("drfp"), "mmseqs_available": options.mmseqs.is_file(),
+                          "hmmer_bundle_available": options.hmmer_deps.is_dir(), "ezhit_archive": FULL_MULTI.is_dir(),
+                          "ezhit_runtime_available": options.ezhit_python.is_file(),
+                          "ezhit_cci_configured": configured_profile() is not None}, indent=2))
+        return
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("channel", choices=("prepare", "library", *CHANNELS, "all", "audit"))
     parser.add_argument("--config", required=True, type=Path)

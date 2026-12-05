@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from hashlib import file_digest, sha256
 from html import escape
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -13,6 +14,7 @@ import shlex
 import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
+from threading import Thread
 import time
 
 if __package__:
@@ -181,6 +183,46 @@ pre {{ white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.5 ui-monospace,
     temporary.replace(page)
 
 
+@contextmanager
+def serve_monitor(page):
+    """Expose only this job's generated monitor on the local loopback interface."""
+    class MonitorHandler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path != "/":
+                self.send_error(404)
+                return
+            try:
+                payload = page.read_bytes()
+            except OSError:
+                self.send_error(503, "CCI monitor is being updated")
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+
+        def log_message(self, format, *args):
+            pass
+
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", 0), MonitorHandler)
+    except OSError as error:
+        print(f"CCI monitor HTTP unavailable: {error}. The local HTML file is still available.", flush=True)
+        yield
+        return
+    with server:
+        monitor = Thread(target=server.serve_forever, daemon=True)
+        monitor.start()
+        print(f"CCI monitor URL: http://127.0.0.1:{server.server_port}/", flush=True)
+        try:
+            yield
+        finally:
+            server.shutdown()
+            monitor.join()
+
+
 def remote_update(host, where):
     observed = ssh(host, f"""cd {where} || exit 1
 printf '__STATE__\\n'; if test -s exit; then cat exit; else echo running; fi
@@ -346,8 +388,11 @@ def main():
             require_ssh_alias(args.host)
             page.parent.mkdir(parents=True, exist_ok=True)
             print(f"CCI monitor: {page}", flush=True)
-            process_remote(args.host, remote, folder, output, target, page)
-            finish_publication(root, target, folder, task, spec, page)
+            if not page.is_file():
+                render_monitor(page, "正在恢复 CCI 作业")
+            with serve_monitor(page):
+                process_remote(args.host, remote, folder, output, target, page)
+                finish_publication(root, target, folder, task, spec, page)
             return
         if state.get("route") == "local":
             parser.error("A local worker was already started for this job. Check it before retrying.")
@@ -376,14 +421,15 @@ def main():
         page.parent.mkdir(parents=True, exist_ok=True)
         render_monitor(page, "正在上传 CCI 输入", gpu=gpu)
         print(f"CCI monitor: {page}", flush=True)
-        try:
-            prepare(args.host, remote, folder, inputs, spec["remote"], output)
-        except (OSError, ValueError, subprocess.SubprocessError) as error:
-            render_monitor(page, "CCI 输入上传失败", detail=str(error), finished=True, gpu=gpu)
-            raise
-        save_state(folder, route="cci", complete=False, monitor=str(page))
-        process_remote(args.host, remote, folder, output, target, page)
-        finish_publication(root, target, folder, task, spec, page)
+        with serve_monitor(page):
+            try:
+                prepare(args.host, remote, folder, inputs, spec["remote"], output)
+            except (OSError, ValueError, subprocess.SubprocessError) as error:
+                render_monitor(page, "CCI 输入上传失败", detail=str(error), finished=True, gpu=gpu)
+                raise
+            save_state(folder, route="cci", complete=False, monitor=str(page))
+            process_remote(args.host, remote, folder, output, target, page)
+            finish_publication(root, target, folder, task, spec, page)
 
 
 if __name__ == "__main__":

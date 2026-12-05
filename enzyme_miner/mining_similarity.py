@@ -151,7 +151,7 @@ def catalytic_annotation(text, match):
     return relevant
 
 
-def reaction_retrieval(query, index, minimum, cache, *, protein_scope="", refresh=False):
+def reaction_retrieval(query, index, minimum, cache, *, protein_scope="", refresh=False, online=True):
     """Get all UniProt links for similar reactions, preserving unknown direction evidence."""
     if not 0 <= minimum <= 1:
         raise ValueError("DRFP similarity must be between 0 and 1")
@@ -166,7 +166,7 @@ def reaction_retrieval(query, index, minimum, cache, *, protein_scope="", refres
         expression = "(" + " OR ".join(f"rhea:{identifier}" for identifier in sorted(direction_ids | {match["master"]})) + ")"
         if protein_scope:
             expression += f" AND ({protein_scope})"
-        source = fetch_channel(expression, cache, refresh=refresh)
+        source = fetch_channel(expression, cache, refresh=refresh, online=online)
         rows, receipt = source["records"], {key: value for key, value in source.items() if key != "records"}
         queries.append({**receipt, "rhea": match["rhea"], "downloaded": len(rows)})
         accepted, evidence = [], {}

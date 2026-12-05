@@ -37,6 +37,10 @@ PAGE_TITLE = "Eym-Mining&Design Agent"
 ASSETS = Path(__file__).parent / "assets"
 RESULTS = ASSETS.parent / "results"
 VIEWS = {"task": "挖酶任务", "results": "候选结果", "design": "突变设计", "evidence": "证据与日志", "history": "历史记录"}
+MINING_CHANNELS = {"annotation": "精确注释（Rhea / UniProt / NCBI）", "reaction_similarity": "相似反应（DRFP）",
+                   "homology": "序列与家族（MMseqs2 / HMMER）", "ezhit": "模型检索（EzHit）"}
+MINING_STATUS = {"complete": "已完成", "incomplete": "部分完成", "failed": "失败", "unavailable": "无法运行",
+                 "running": "运行中", "no_cited_reference": "缺少带引文的参考酶", "unresolved_rhea": "Rhea 未匹配"}
 
 TASK_EXAMPLES = (
     ("葡萄糖磷酸化", "D-glucose + ATP → D-glucose 6-phosphate + ADP", "P04807"),
@@ -455,14 +459,16 @@ def show_task_settings():
     settings, context = st.columns((3, 2), gap="medium")
     with settings, st.container(border=True, key="reaction_workspace"):
         st.subheader("反应与筛选条件")
-        request = st.text_area(
-            "反应式", height=96, key="task_request", persist_state="session",
-        )
+        request = st.text_area("目标反应", height=96, key="task_request", persist_state="session")
         st.caption(
             "- **简式**可填 `底物 → 产物`，多步反应依次写出中间产物。\n"
             "- **完整反应式**按反应顺序每行填一条，程序会识别相邻两步共有的中间体。\n"
-            "- **化合物名称**支持中文全称、英文全称和 ChEBI 编号。"
+            "- **化合物名称**支持中文全称、英文全称和 ChEBI 编号。\n"
+            "- **四通道检索**也支持常见反应名称、Rhea 编号或完整反应 SMILES。"
         )
+        workflows = {"auto": "自动", "multichannel": "四通道候选检索", "analysis": "性质预测与排序"}
+        workflow = st.selectbox("工作流", tuple(workflows), format_func=workflows.__getitem__, key="task_workflow",
+                                help="自动模式在已有化学索引覆盖的反应上运行四个通道。")
         examples = st.text_area(
             "示例酶（可选）", height=88, key="task_examples", persist_state="session",
             placeholder="例如 P04807、WP_132585145.1，或粘贴氨基酸序列",
@@ -557,7 +563,7 @@ def show_task_settings():
         "request": request, "species": species,
         "weights": {metric: 2 if metric in emphasis else 1 for metric in PREDICTION_LABELS},
         "sync": sync, "seed_examples": examples, "exploratory_models": True,
-        "expression_host": expression_host,
+        "expression_host": expression_host, "workflow": workflow,
     }, custom_species and not species
 
 
@@ -576,6 +582,44 @@ def show_reference_mappings(events):
                 st.caption(f"{event['submitted']} → {event['label']} · {event['accession']} · {event['basis']}")
             else:
                 st.warning(f"{event['submitted']} · {event['message']}")
+
+
+def show_multichannel(mining):
+    reaction = mining["reaction"]
+    if reaction.get("equation"):
+        st.subheader(reaction["equation"])
+    identity = [f"RHEA:{reaction['rhea_direction']}"] if reaction.get("rhea_direction") else []
+    identity.extend(f"EC {number}" for number in reaction["ec"])
+    if identity:
+        st.caption(" · ".join(identity))
+    if reaction.get("smiles"):
+        with st.expander("查看完整反应 SMILES"):
+            st.code(reaction["smiles"], language=None)
+    if reaction.get("structure_issue"):
+        st.warning(reaction["structure_issue"])
+    channels = mining["channels"]
+    st.dataframe([
+        {"通道": MINING_CHANNELS[name], "状态": MINING_STATUS.get(row["status"], row["status"]),
+         "候选": row["candidate_count"], "说明": row.get("error") or ""}
+        for name, row in channels.items()
+    ], hide_index=True, alt="四条检索通道的状态、候选数及原因")
+    ezhit = channels["ezhit"]
+    if "evaluated" in ezhit:
+        st.caption(f"EzHit 已评分 {ezhit['evaluated']:,} 条，复用 {ezhit.get('prediction_reused', 0):,} 条。")
+    if species := mining.get("species_filter"):
+        st.caption(f"所示候选按来源物种 {species} 筛选。")
+    st.subheader(f"候选并集 · {mining['union_count']:,} 条")
+    selected = st.selectbox("查看候选来源", ("union", *channels), key="mining_selected_channel",
+                            format_func=lambda key: "全部通道" if key == "union" else MINING_CHANNELS[key])
+    rows = mining["union"] if selected == "union" else channels[selected]["candidates"]
+    if rows:
+        st.dataframe([{"蛋白编号": row["accession"], "序列长度": row.get("length", len(row["sequence"])),
+                       "检索通道": "、".join(MINING_CHANNELS[name] for name in row.get("channels", [selected]))}
+                      for row in rows], hide_index=True, alt="所选通道的蛋白编号及全长序列长度")
+        st.download_button("下载候选及证据", data=json.dumps(rows, ensure_ascii=False),
+                           file_name=f"{selected}_candidates.json", mime="application/json")
+    else:
+        st.caption("该范围没有可显示的候选。")
 
 
 def show_result_summary(result, options):
@@ -804,7 +848,10 @@ def show_search_history(username, run_number):
             st.info("这次检索的提交信息已保存，暂无分析结果。")
         return
     count = sum(map(len, previous["candidate_pool"].values()))
-    st.caption(f"{count:,} 条候选 · {previous['combination_ranking']['count']:,} 条排序结果")
+    if previous.get("workflow") == "multichannel":
+        st.caption(f"四通道检索 · {count:,} 条候选")
+    else:
+        st.caption(f"{count:,} 条候选 · {previous['combination_ranking']['count']:,} 条排序结果")
     if any(step.get("resolution_error") and step.get("reaction_ambiguous") for step in previous["steps"]):
         if st.button("重新解析并选择反应路径"):
             st.session_state.reaction_retry_options = options
@@ -989,6 +1036,11 @@ def analyze_task(options, materials, *, prediction_checkpoint=None, prediction_s
         def update_progress(event):
             if event["tool"] == "run_progress":
                 progress_bar.progress(event["progress"], text=event["message"])
+            elif event["tool"] in MINING_CHANNELS and event["status"] == "running":
+                position = tuple(MINING_CHANNELS).index(event["tool"])
+                progress_bar.progress(position * 25, text=f"正在运行{MINING_CHANNELS[event['tool']]}")
+            elif event["tool"] == "ezhit" and event["status"] == "monitor":
+                st.link_button("打开 CCI 实时进度", event["url"])
             elif event["tool"] in {"resolve_nucleotide_seed", "resolve_protein_version",
                                    "resolve_protein_completion", "resolve_seed_crossref"}:
                 mappings.append(event)
@@ -1014,7 +1066,10 @@ def analyze_task(options, materials, *, prediction_checkpoint=None, prediction_s
         except (ValueError, OSError) as error:
             running.update(label="分析失败", state="error", expanded=False)
             return None, str(error) or type(error).__name__, mappings, None
-        label = "分析完成" if completed["combination_ranking"]["count"] else "本次检索未生成排序结果"
+        if completed.get("workflow") == "multichannel":
+            label = "四通道检索完成" if completed["multichannel"]["complete"] else "已保存可用的检索结果"
+        else:
+            label = "分析完成" if completed["combination_ranking"]["count"] else "本次检索未生成排序结果"
         running.update(label=label, state="complete")
         return completed, None, mappings, None
 
@@ -1053,7 +1108,10 @@ with st.sidebar:
                 st.badge(label, color="orange")
                 st.caption(followup["options"]["request"])
             elif result:
-                if result["combination_ranking"]["count"]:
+                if result.get("workflow") == "multichannel":
+                    complete = result["multichannel"]["complete"]
+                    st.badge("四通道检索完成" if complete else "部分通道完成", color="green" if complete else "orange")
+                elif result["combination_ranking"]["count"]:
                     st.badge("分析完成", icon=":material/check_circle:", color="green")
                 else:
                     st.badge("尚无排序结果", color="gray")
@@ -1204,7 +1262,12 @@ else:
         st.button("前往挖酶任务", on_click=set_view, args=("task",))
     else:
         st.caption(result["target_reaction"])
-        if view == "results":
+        if result.get("workflow") == "multichannel":
+            if view in {"results", "evidence"}:
+                show_multichannel(result["multichannel"])
+            else:
+                st.info("本次工作流的结果是候选检索与来源证据。")
+        elif view == "results":
             show_result_summary(result, result_options)
             if papers := pending_literature(result["steps"]):
                 with st.expander(f"可补充的文献（{len(papers)} 篇）", expanded=True):

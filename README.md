@@ -202,9 +202,21 @@ python run_agent.py drfp query RHEA:30680 --index results/drfp_expansion/reactio
 
 用一次目标输入调度彼此独立的四条通道。统一清单记录每条通道的结果路径、校验值和运行状态。预设反应的 EzHit 通道读取与反应输入及蛋白全长哈希匹配的已核验分数。已验证的工业反应范围可以通过 `--target` 输入新 Rhea 编号或完整反应 SMILES。新反应可使用全长 EzHit 运行器处理缓存缺失，实际验收状态见报告。使用原版长度处理需显式指定 `--ezhit-mode author`。[第三阶段验收和复跑命令](results/phase3_closeout/README.md)
 
+### 主智能体四通道入口
+
+网页的「自动」工作流会为已验证化学范围内的单步反应运行四个通道。「四通道候选检索」选项会明确报告各通道缺少的资源或结构。结果包括反应方向、EC、独立通道候选及不经排序的序列并集。完整缓存按反应、冻结库、模型和检查点验证后复用。新反应提交到配置好的 CCI，或使用项目管理的 EzHit 运行环境。
+
+```powershell
+python run_agent.py cli '乙酸乙酯水解' --workflow multichannel --sync
+python run_agent.py cli 'CCOC(C)=O.O>>CC(=O)O.CCO' --workflow multichannel --sync
+python run_agent.py api
+```
+
+`POST /research` 接受 `{"request":"RHEA:58149","workflow":"multichannel","sync":true}`，也可用 `substrates` 和 `products` 两个名称列表替代 `request`。`sync` 控制公共来源的联网补查。使用 `python run_agent.py check` 检查已配置的工具与运行环境。
+
 ### CCI 远程 GPU
 
-运行 `python tools/cci_job.py --check-connection` 检查 SSH 别名与单张 GPU。随后用 `python tools/cci_job.py <任务清单.json>` 提交任务或恢复跟踪。Codex 中这两条命令均通过平台审批的执行入口读取现有 SSH 配置并连接 CCI。
+运行 `python tools/cci_job.py --check-connection` 检查 SSH 别名与单张 GPU。随后用 `python tools/cci_job.py <任务清单.json>` 提交任务或恢复跟踪。上传前会主动给出本机浏览器可打开的实时监控 URL。网页入口会在运行区显示监控链接，CLI 会将链接打印到终端。任务结束后可以打开保留的 `monitor.html`。Codex 中这两条命令均通过平台审批的执行入口读取现有 SSH 配置并连接 CCI。
 
 `CCI_SSH_AUTHORIZATION_REQUIRED` 表示当前进程无法加载 SSH 别名，或 SSH 认证及主机密钥校验出错。恢复访问权限后可用原清单重试。`CCI_UNREACHABLE` 表示启动阶段的远程连接失败，确认尚未提交远端任务并告知用户后才使用 `--local-after-notice`。已提交的任务沿用原任务状态，重连时继续跟踪、校验和回传。
 

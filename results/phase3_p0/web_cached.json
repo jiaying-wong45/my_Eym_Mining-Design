@@ -1,0 +1,79 @@
+{
+  "entrypoint": "web",
+  "complete": true,
+  "reaction": {
+    "input": "乙酸乙酯水解",
+    "equation": "ethyl acetate + H2O => ethanol + acetate + H(+)",
+    "rhea_direction": "58149",
+    "rhea_masters": [
+      58148
+    ],
+    "ec": [
+      "3.1.1.113"
+    ],
+    "smiles": "CCOC(C)=O.O>>CC(=O)[O-].CCO.[H+]",
+    "normalized_smiles": "CCOC(C)=O.O>>CC(=O)O.CCO",
+    "structure_issue": null,
+    "source": "https://www.rhea-db.org/rhea/58149",
+    "ec_retrieval": {
+      "original_ec": [
+        "3.1.1.113"
+      ],
+      "original_lookup_ec": [],
+      "original_related_ec": [],
+      "rhea_mapped_ec": [
+        "3.1.1.113"
+      ],
+      "used_ec": [
+        "3.1.1.113"
+      ],
+      "sources": [
+        {
+          "rhea": 58148,
+          "ec": "3.1.1.113",
+          "mapping": "rhea_direct_ec",
+          "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+          "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7"
+        }
+      ],
+      "unavailable_sources": []
+    }
+  },
+  "run_id": "da76c57195d142f28a1a7dd233d10f72",
+  "artifact_directory": "data\\agent_multichannel\\runs\\da76c57195d142f28a1a7dd233d10f72",
+  "channels": {
+    "annotation": {
+      "status": "complete",
+      "candidate_count": 638,
+      "candidate_sha256": "d74a96f02381f659ca9c709221286807bf2cdac8fb19370ee14fd455909e91c4",
+      "evaluated": null,
+      "prediction_reused": null,
+      "prediction_executed": null
+    },
+    "reaction_similarity": {
+      "status": "complete",
+      "candidate_count": 1,
+      "candidate_sha256": "f5e5d5178e29976caa6d9369ac2b391263b86380b15e473a676aff8e7681b5fd",
+      "evaluated": null,
+      "prediction_reused": null,
+      "prediction_executed": null
+    },
+    "homology": {
+      "status": "complete",
+      "candidate_count": 76,
+      "candidate_sha256": "8ba63c37e53ef036056e997600ce2c1c97ffd407ecc1809ab52232fca3994c0f",
+      "evaluated": null,
+      "prediction_reused": null,
+      "prediction_executed": null
+    },
+    "ezhit": {
+      "status": "complete",
+      "candidate_count": 2146,
+      "candidate_sha256": "791ee496316077c0257abed67a96d603dc63d4b4204427c02cf848562501f9b0",
+      "evaluated": 14072,
+      "prediction_reused": 14072,
+      "prediction_executed": false
+    }
+  },
+  "union_count": 2791
+}

@@ -8,7 +8,8 @@ from unittest.mock import patch
 
 from enzyme_miner.compatibility.inputs import read_json
 from enzyme_miner.mining_ezhit_cache import reuse_full_scores
-from enzyme_miner.multichannel import dispatch, independently_cited_seeds, select_targets, store_channel
+from enzyme_miner.multichannel import (dispatch, independently_cited_seeds, plan_agent_target,
+                                       select_targets, store_channel)
 
 
 class PhaseThreeIntegrationTests(unittest.TestCase):
@@ -74,3 +75,42 @@ class PhaseThreeIntegrationTests(unittest.TestCase):
             seeds, receipt = independently_cited_seeds(record, Path("cache"), refresh=False)
         self.assertEqual([row["accession"] for row in seeds], ["example_a"])
         self.assertTrue(receipt["complete"])
+
+    def test_agent_uses_exact_rhea_and_preserves_direction_for_smiles(self):
+        index, config = self.agent_reaction_fixture()
+        key, target = plan_agent_target("CCOC(C)=O.O>>CC(=O)O.CCO", "", index, {}, config,
+                                        self.resolver, strict=False)
+        self.assertEqual(key, "58149")
+        self.assertEqual(target["reaction"]["direction"], "LR")
+        self.assertEqual(target["reaction"]["structures"]["products"][0]["parser"], "RDKit")
+        self.assertEqual(target["blocked_channels"], {})
+
+    def test_agent_never_uses_forward_scores_for_reverse_hydrolysis(self):
+        index, config = self.agent_reaction_fixture()
+        key, target = plan_agent_target("RHEA:58150", "", index, {}, config, self.resolver, strict=True)
+        self.assertEqual(key, "58150")
+        self.assertEqual(set(target["blocked_channels"]), {"reaction_similarity", "homology", "ezhit"})
+        self.assertIsNone(target["reaction_smiles"])
+        self.assertIn("相反方向", target["blocked_channels"]["ezhit"])
+
+    def test_agent_reports_missing_rhea_structures_without_hiding_annotation(self):
+        index, config = self.agent_reaction_fixture()
+        index["reactions"].clear()
+        inventory = {"58148": {"reason": "missing_or_generic_structure", "participants": ["CHEBI:1"]}}
+        _, target = plan_agent_target("RHEA:58149", "", index, inventory, config, self.resolver, strict=True)
+        self.assertNotIn("annotation", target["blocked_channels"])
+        self.assertIn("CHEBI:1", target["blocked_channels"]["reaction_similarity"])
+
+    @staticmethod
+    def resolver(identifier):
+        return "rhea", [{"equation": "ethyl acetate + H2O = ethanol + acetate", "rhea": [58148],
+                        "rhea_url": "https://www.rhea-db.org/rhea/" + identifier.split(":")[-1],
+                        "ec": ["3.1.1.113"]}], "catalog_match"
+
+    @staticmethod
+    def agent_reaction_fixture():
+        row = {"master": 58148, "rhea": 58149, "opposite": 58150, "bidirectional": 58151, "direction": "LR",
+               "equation": "ethyl acetate + H2O = ethanol + acetate", "family": "short_chain_ester",
+               "reaction_smiles": "CCOC(C)=O.O>>CC(=O)O.CCO", "source_reaction_smiles": "CCOC(C)=O.O>>CC(=O)O.CCO"}
+        index = {"schema": 2, "scope": "industrial_hydrolysis_and_commodity_sugar_isomerization", "reactions": [row]}
+        return index, {"targets": {"58149": {"seeds": []}}, "protein_library_query": "organism_id:590998"}

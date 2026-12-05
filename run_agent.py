@@ -86,8 +86,7 @@ def main():
         "mine": ["-m", "enzyme_miner.multichannel"],
         "ezhit-full": ["-m", "enzyme_miner.ezhit_full"],
         "drfp": ["-m", "enzyme_miner.drfp_index"],
-        "check": ["-c", "from importlib.metadata import version; "
-                  "print('RDKit ' + version('rdkit') + ', DRFP ' + version('drfp'))"],
+        "check": ["-m", "enzyme_miner.multichannel", "--check-runtime"],
     }
     try:
         return subprocess.run([managed_python(), *commands[args.mode], *args.options], cwd=ROOT).returncode
