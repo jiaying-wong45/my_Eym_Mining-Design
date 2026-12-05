@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from enzyme_miner.compatibility.inputs import read_json
 from enzyme_miner.mining_ezhit_cache import reuse_full_scores
-from enzyme_miner.multichannel import (dispatch, independently_cited_seeds, plan_agent_target,
+from enzyme_miner.multichannel import (dispatch, independently_cited_seeds, plan_agent_target, run_channel,
                                        select_targets, store_channel)
 
 
@@ -100,6 +100,14 @@ class PhaseThreeIntegrationTests(unittest.TestCase):
         _, target = plan_agent_target("RHEA:58149", "", index, inventory, config, self.resolver, strict=True)
         self.assertNotIn("annotation", target["blocked_channels"])
         self.assertIn("CHEBI:1", target["blocked_channels"]["reaction_similarity"])
+
+        with TemporaryDirectory() as folder, patch("enzyme_miner.multichannel.annotation_retrieval") as retrieve:
+            output = Path(folder)
+            args = SimpleNamespace(channel="annotation", sources=output, output=output, refresh=False, online=False)
+            retrieve.return_value = {"status": "complete", "complete": True, "candidates": []}
+            run_channel(args, config, {"58149": target})
+            self.assertEqual(retrieve.call_args.kwargs["resolved"], target["annotation_plan"])
+            self.assertTrue(read_json(output / "annotation" / "58149" / "status.json")["complete"])
 
     @staticmethod
     def resolver(identifier):

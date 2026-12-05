@@ -276,6 +276,31 @@ def prepare(host, remote, folder, inputs, command, output):
         timeout=300)
 
 
+def extract_result(package, output, target):
+    """Stage only the contents of the declared output directory before installing it."""
+    prefix = PurePosixPath(output)
+
+    def strip_output_prefix(member, destination):
+        name = PurePosixPath(member.name)
+        if not name.is_relative_to(prefix) or ".." in name.parts or not (member.isdir() or member.isfile()):
+            raise ValueError(f"Unexpected entry in CCI result archive: {member.name}")
+        if name == prefix:
+            if not member.isdir():
+                raise ValueError("CCI result archive must contain an output directory")
+            return None
+        return tarfile.data_filter(member.replace(name=name.relative_to(prefix).as_posix()), destination)
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".cci-result-", dir=target.parent) as temp:
+        staging = Path(temp) / "result"
+        staging.mkdir()
+        with tarfile.open(package) as archive:
+            if not any(PurePosixPath(member.name) == prefix and member.isdir() for member in archive.getmembers()):
+                raise ValueError("CCI result archive is missing the declared output directory")
+            archive.extractall(staging, filter=strip_output_prefix)
+        staging.rename(target)
+
+
 def process_remote(host, remote, folder, output, target, page):
     where = shlex.quote(remote)
     sent = False
@@ -325,11 +350,7 @@ def process_remote(host, remote, folder, output, target, page):
             print("CCI completed. Waiting to retry result download.", flush=True)
             render_monitor(page, "计算完成，等待重新下载", **view)
             time.sleep(15)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix=".cci-result-", dir=target.parent) as temp:
-        with tarfile.open(package) as archive:
-            archive.extractall(temp, filter="data")
-        project_path(Path(temp).resolve(), output).rename(target)
+    extract_result(package, output, target)
     save_state(folder, route="cci", complete=True, sha256=expected, monitor=str(page), monitor_view=view)
     render_monitor(page, "已回传并校验", detail=str(target), finished=True, **view)
     print(f"Downloaded and verified: {target}", flush=True)

@@ -623,7 +623,7 @@ def run_channel(args, config, cases=None):
     if args.channel == "annotation":
         for key, target in cases.items():
             def search():
-                if target.get("dynamic") and target["reaction_record"] is None:
+                if target.get("dynamic") and target["reaction_record"] is None and not target.get("annotation_plan"):
                     return {"status": "unresolved_rhea", "complete": False, "candidates": [],
                             "error": "No unique Rhea match for the input structures"}
                 return annotation_retrieval(f"RHEA:{key}", target["annotation_species"], refresh=args.refresh,

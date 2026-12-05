@@ -1,0 +1,107 @@
+[
+  {
+    "input": "RHEA:58150",
+    "reaction": {
+      "input": "RHEA:58150",
+      "equation": "ethanol + acetate + H(+) => ethyl acetate + H2O",
+      "rhea_direction": "58150",
+      "rhea_masters": [
+        58148
+      ],
+      "ec": [
+        "3.1.1.113"
+      ],
+      "smiles": null,
+      "normalized_smiles": null,
+      "direction": null,
+      "structures": null,
+      "structure_issue": "当前索引仅提供该反应的相反方向，无法验证所请求方向的模型输入。",
+      "source": "https://www.rhea-db.org/rhea/58150",
+      "ec_retrieval": {
+        "original_ec": [
+          "3.1.1.113"
+        ],
+        "original_lookup_ec": [],
+        "original_related_ec": [],
+        "rhea_mapped_ec": [
+          "3.1.1.113"
+        ],
+        "used_ec": [
+          "3.1.1.113"
+        ],
+        "sources": [
+          {
+            "rhea": 58148,
+            "ec": "3.1.1.113",
+            "mapping": "rhea_direct_ec",
+            "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+            "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7"
+          }
+        ],
+        "unavailable_sources": []
+      }
+    },
+    "complete": false,
+    "channels": {
+      "annotation": {
+        "status": "incomplete",
+        "candidate_count": 0,
+        "error": "本地快照未覆盖本次完整检索。"
+      },
+      "reaction_similarity": {
+        "status": "unavailable",
+        "candidate_count": 0,
+        "error": "当前索引仅提供该反应的相反方向，无法验证所请求方向的模型输入。"
+      },
+      "homology": {
+        "status": "unavailable",
+        "candidate_count": 0,
+        "error": "当前索引仅提供该反应的相反方向，无法验证所请求方向的模型输入。"
+      },
+      "ezhit": {
+        "status": "unavailable",
+        "candidate_count": 0,
+        "error": "当前索引仅提供该反应的相反方向，无法验证所请求方向的模型输入。"
+      }
+    }
+  },
+  {
+    "input": "CCO>>",
+    "reaction": {
+      "input": "CCO>>",
+      "equation": null,
+      "rhea_direction": null,
+      "rhea_masters": [],
+      "ec": [],
+      "smiles": null,
+      "normalized_smiles": null,
+      "direction": null,
+      "structures": null,
+      "structure_issue": "需要同时提供底物和产物 SMILES。",
+      "source": null
+    },
+    "complete": false,
+    "channels": {
+      "annotation": {
+        "status": "unavailable",
+        "candidate_count": 0,
+        "error": "未获得唯一的 Rhea 反应记录。"
+      },
+      "reaction_similarity": {
+        "status": "unavailable",
+        "candidate_count": 0,
+        "error": "需要同时提供底物和产物 SMILES。"
+      },
+      "homology": {
+        "status": "unavailable",
+        "candidate_count": 0,
+        "error": "需要同时提供底物和产物 SMILES。"
+      },
+      "ezhit": {
+        "status": "unavailable",
+        "candidate_count": 0,
+        "error": "需要同时提供底物和产物 SMILES。"
+      }
+    }
+  }
+]

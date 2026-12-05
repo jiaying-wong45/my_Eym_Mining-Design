@@ -63,19 +63,51 @@ def receipt(result, entrypoint):
             "union_count": mining["union_count"]}
 
 
+def new_cci_receipt(result, bundle):
+    from enzyme_miner.compatibility.inputs import read_json
+    from enzyme_miner.ezhit_full_worker import read_library
+    from enzyme_miner.mining_ezhit_cache import read_full_scores
+    from enzyme_miner.multichannel import MULTI_LIBRARY
+    from enzyme_miner.screening_assets import CHECKPOINTS
+
+    mining = result["multichannel"]
+    ezhit = mining["channels"]["ezhit"]
+    status = read_json(bundle / "status.json")
+    query = ezhit["reaction_input"]
+    library, library_sha = read_library(MULTI_LIBRARY)
+    rows, queries, provenance = read_full_scores(bundle)
+    if (not mining["complete"] or status["score_sources"].get("native_full_fp32") != len(rows) or
+            status["config"]["device"] != "cuda:0" or len(rows) != ezhit["evaluated"] or
+            queries != {query["id"]: query["reaction_smiles"]} or provenance["source_library_sha256"] != library_sha or
+            rows.keys() != library["proteins"].keys() or not provenance["feature_versions"] or
+            any(row["encoded_length"] != library["proteins"][key]["length"] or row.get("device") != "cuda:0"
+                for key, row in rows.items())):
+        raise ValueError("The generated EzHit archive is inconsistent with the new-reaction run")
+    return {"entrypoint": "cli", "complete": True, "run_id": mining["run_id"], "reaction": mining["reaction"],
+            "channels": {name: {field: row.get(field) for field in ("status", "candidate_count", "candidate_sha256")}
+                         for name, row in mining["channels"].items()}, "union_count": mining["union_count"],
+            "ezhit": {"scored": len(rows), "missing": status["pending"], "failed": status["failed"],
+                      "replayed_from_cache": ezhit["prediction_reused"],
+                      "checkpoints_per_protein": len(CHECKPOINTS), "checkpoint_outputs": len(rows) * len(CHECKPOINTS),
+                      "model_device": status["config"]["device"], "provenance": provenance}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("entrypoint", choices=("web", "api", "cli"))
+    parser.add_argument("entrypoint", choices=("web", "api", "cli", "cci-new"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--result", type=Path, help="CLI result.json to verify")
+    parser.add_argument("--scores", type=Path, help="Completed score bundle for cci-new")
     args = parser.parse_args()
-    if args.entrypoint == "cli":
+    if args.entrypoint in {"cli", "cci-new"}:
         if not args.result:
             parser.error("Pass the CLI result.json using --result")
         result = json.loads(args.result.read_text(encoding="utf-8"))
     else:
         result = via_web() if args.entrypoint == "web" else asyncio.run(via_api())
-    checked = receipt(result, args.entrypoint)
+    if args.entrypoint == "cci-new" and not args.scores:
+        parser.error("Pass the verified CCI score bundle using --scores")
+    checked = new_cci_receipt(result, args.scores) if args.entrypoint == "cci-new" else receipt(result, args.entrypoint)
     write_json(args.output, checked)
     print(json.dumps({"entrypoint": checked["entrypoint"], "status": checked["complete"],
                       "union": checked["union_count"]}), flush=True)

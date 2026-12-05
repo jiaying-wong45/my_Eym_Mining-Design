@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tarfile
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -54,6 +55,20 @@ class CciConnectionTests(unittest.TestCase):
         settings = subprocess.CompletedProcess([], 0, stdout=f"hostname {cci_job.HOST}\nproxyjump bastion\n")
         with patch.object(cci_job.subprocess, "run", return_value=settings):
             cci_job.require_ssh_alias(cci_job.HOST)
+
+    def test_result_extraction_does_not_duplicate_a_long_output_prefix(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "remote_result"
+            source.mkdir()
+            (source / "status.json").write_text('{"complete": true}', encoding="utf-8")
+            prefix = f"data/{'r' * 80}/{'s' * 70}/cci_result"
+            package = root / "result.tar.gz"
+            with tarfile.open(package, "w:gz") as archive:
+                archive.add(source, arcname=prefix)
+            target = root / ("t" * 105) / "cci_result"
+            cci_job.extract_result(package, prefix, target)
+            self.assertEqual((target / "status.json").read_bytes(), (source / "status.json").read_bytes())
 
     @staticmethod
     def write_spec(root):
