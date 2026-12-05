@@ -1,0 +1,20 @@
+{
+  "complete": true,
+  "profiles": 53275,
+  "proteins": 18050,
+  "domains": 31886,
+  "pfam_version": "39.0",
+  "pfam_url": "https://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz",
+  "pfam_md5": "743b20dde4c846dfd67ef30913a4c7b3",
+  "pfam_sha256": "277356d1ceeba7ed3fc554bfe0ad58fdd87e52c26c1cf490cc90610dbc098f0e",
+  "library_sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+  "pyhmmer_version": "0.12.3",
+  "threads": 20,
+  "thresholds": "Pfam gathering cutoffs",
+  "evidence_type": "family_domain",
+  "wall_seconds": 416.9283201545477,
+  "files_sha256": {
+    "domains.jsonl.gz": "10b36ab883901afa331189f2f7523656e46feddb0f90845fc87db0eb15899048",
+    "batches.json": "0aee06189ec8da79b7f663fea14f5a206edfd82b8c96286cce29173587807556"
+  }
+}
