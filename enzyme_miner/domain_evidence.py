@@ -35,6 +35,10 @@ def scan_pfam(candidates, profile_paths):
         grouped[query] = [
             {"source": "Pfam/HMMER", "profile": str(hit.accession, "ascii") if isinstance(hit.accession, bytes) else hit.accession,
              "start": domain.alignment.target_from, "end": domain.alignment.target_to,
+             "profile_start": domain.alignment.hmm_from, "profile_end": domain.alignment.hmm_to,
+             "profile_coverage": (domain.alignment.hmm_to - domain.alignment.hmm_from + 1) / domain.alignment.hmm_length,
+             "protein_coverage": (domain.alignment.target_to - domain.alignment.target_from + 1)
+                                 / domain.alignment.target_length,
              "bitscore": domain.score, "independent_evalue": domain.i_evalue}
             for hit in hits if hit.included for domain in hit.domains if domain.included
         ]

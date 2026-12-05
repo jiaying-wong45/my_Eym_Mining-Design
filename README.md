@@ -198,6 +198,14 @@ python run_agent.py drfp build --fetch --output results/drfp_expansion
 python run_agent.py drfp query RHEA:30680 --index results/drfp_expansion/reaction_index.json --output results/drfp_expansion/cellobiose.json
 ```
 
+### 第三阶段多物种运行
+
+用一次目标输入调度彼此独立的四条通道。统一清单记录每条通道的结果路径、校验值和运行状态。默认 EzHit 通道只读取与反应输入及蛋白全长哈希匹配的已核验分数。使用原版长度处理需显式指定 `--ezhit-mode author`。[多物种验收和复跑命令](results/phase3_integration/README.md)
+
+```powershell
+python run_agent.py mine all --target RHEA:30680 --config experiments/phase3_multispecies_hydrolysis.json --sources data/phase3_multispecies --library experiments/phase3_multispecies_protein_library.json.gz --output results/new_multispecies_run
+```
+
 ### EzHit 全长评分
 
 `python run_agent.py ezhit-full` 使用锁定的 3,760 条蛋白和两项水解反应，调用独立的 EzHit 推理环境。运行器保存每个检查点的 logit、概率和作者的融合分数，按蛋白写入可续跑数据库。已经过验证的全长结果直接复用。发布版附带可校验的蛋白库与反应输入，并沿用上面的作者资产安装步骤。[全长评分运行记录与资源数据](results/ezhit_full_library/README.md)

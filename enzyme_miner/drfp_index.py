@@ -31,6 +31,7 @@ SOURCES = {CATALOGUE: rhea_search_job(CATALOGUE)[1][0],
 ESTER = Chem.MolFromSmarts("[CX3](=[OX1])[OX2][#6]")
 ACID = Chem.MolFromSmarts("[CX3](=[OX1])[OX2H1,O-]")
 ALCOHOL = Chem.MolFromSmarts("[CX4][OX2H1]")
+LACTONE = Chem.MolFromSmarts("[CX3;R](=[OX1])[OX2;R]")
 UNCHARGER = rdMolStandardize.Uncharger()
 SCOPE = "carbohydrate_and_short_chain_aliphatic_ester_hydrolysis"
 
@@ -101,16 +102,29 @@ def classify_hydrolysis(left, right):
         return None
     substrate = [term for term in left if term not in {"O", "[H+]"}]
     products = [term for term in right if term not in {"O", "[H+]"}]
-    if len(substrate) != 1 or len(products) < 2:
+    if len(substrate) != 1 or not products:
         return None
     items = [component(term) for term in substrate + products]
     if any(item is None for item in items):
         return None
     if sum(c for _, c, _ in items[1:]) != items[0][1]:
         return None
-    if (items[0][0].GetRingInfo().NumRings() and all(glycan_component(*item) for item in items)
+    def sugar_product(item):
+        mol, carbon, oxygen = item
+        return glycan_component(*item) or (carbon <= 6 and oxygen == 1 and not mol.GetRingInfo().NumRings()
+                                           and mol.HasSubstructMatch(ALCOHOL))
+
+    if (len(products) >= 2 and items[0][0].GetRingInfo().NumRings() and glycan_component(*items[0])
+            and all(sugar_product(item) for item in items[1:])
             and all(c < items[0][1] for _, c, _ in items[1:])):
         return "carbohydrate"
+    if len(items) == 2:
+        (original, carbon, oxygen), (product, _, product_oxygen) = items
+        if (3 <= carbon <= 8 and 2 <= oxygen <= 6 and product_oxygen == oxygen + 1
+                and original.GetRingInfo().NumRings() == 1 and original.HasSubstructMatch(LACTONE)
+                and not product.GetRingInfo().NumRings() and product.HasSubstructMatch(ACID)
+                and product.HasSubstructMatch(ALCOHOL)):
+            return "aliphatic_lactone"
     if (len(items) == 3 and max(c for _, c, _ in items) <= 12
             and all(not mol.GetRingInfo().NumRings() and not any(atom.GetIsAromatic() for atom in mol.GetAtoms())
                     for mol, _, _ in items)
@@ -148,7 +162,7 @@ def chemical_sides(slots, structures):
 def fingerprint_smiles(left, right, family):
     """Normalize paired ester-hydrolysis carboxylate and hydron without changing stereo."""
     sides = [list(left), list(right)]
-    if family == "short_chain_ester":
+    if family in {"short_chain_ester", "aliphatic_lactone"}:
         for side in sides:
             for position, smiles in enumerate(side):
                 if "[H+]" not in side or smiles == "[H+]":
@@ -243,7 +257,8 @@ def build_index(work):
         "indexed_with_ec": sum(bool(row["ec"]) for row in reactions),
         "indexed_with_protein_annotation": sum(bool(row["protein_annotations"]) for row in reactions),
     }
-    return {"schema": 2, "scope": SCOPE, "built_at_utc": now(), "build_seconds": perf_counter() - started,
+    return {"schema": 2, "scope": SCOPE, "rules_version": 2,
+            "built_at_utc": now(), "build_seconds": perf_counter() - started,
             "tools": {name: version(name) for name in ("drfp", "rdkit")},
             "source_files": sources, "coverage": coverage, "reactions": reactions}, dispositions
 

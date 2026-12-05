@@ -1,0 +1,41 @@
+{
+  "library_unique_sequences": 14072,
+  "library_accessions": 20136,
+  "library_content_sha256": "b9fcc67051931a526e10ee14b5b4a88ef13cd046b61eb46d516d44c6c799f1b4",
+  "library_archive_sha256": "19c0fd6568c569809b9b2da4caa76f2e578ee856303ec26141596a7c08fe4437",
+  "homology": {
+    "30680": {
+      "distinct_candidates": 17,
+      "by_evidence_type": {
+        "MMseqs2": 12,
+        "Pfam/HMMER": 35
+      },
+      "profiles": 4
+    },
+    "58149": {
+      "distinct_candidates": 76,
+      "by_evidence_type": {
+        "MMseqs2": 1,
+        "Pfam/HMMER": 77
+      },
+      "profiles": 2
+    }
+  },
+  "four_channel_manifest_sha256": "9586e184169babb7814287f5acef4b8faabf3447c85c893fde9679ca39d9e906",
+  "full_length_cds_verified": true,
+  "tests_passed": 158,
+  "multispecies_ezhit_progress": {
+    "as_of_utc": "2026-12-05T07:20:08+00:00",
+    "scored": 3766,
+    "total": 14072,
+    "reused_existing": 3760,
+    "new_scores": 6,
+    "failed": 0,
+    "batch_events": {
+      "scored": 6,
+      "running": 1
+    },
+    "complete": false
+  },
+  "benchmark_sha256": "b9513d2f64e94e6ba2075e1eb2ac48ec5dd902696e50b49abf90aed8818cd400"
+}

@@ -1,0 +1,19 @@
+{
+  "reused_unique_proteins": 3760,
+  "reused_independent_outputs": 37600,
+  "verified_reaction_protein_scores": 7520,
+  "reactions": {
+    "30680": {
+      "coverage": 3760,
+      "predictions_executed": false,
+      "selection_count": 1,
+      "scores_sha256": "488768dfc18f361e9aead542be93a9d72aee7c335520e7169a9ab3b3082cb1be"
+    },
+    "58149": {
+      "coverage": 3760,
+      "predictions_executed": false,
+      "selection_count": 853,
+      "scores_sha256": "1151471996dcc3f94638d23e6963b56aad3a81d311fb5de2dd50a8b27c8780b8"
+    }
+  }
+}

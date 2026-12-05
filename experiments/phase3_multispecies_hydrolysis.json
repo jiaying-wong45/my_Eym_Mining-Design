@@ -1,0 +1,55 @@
+{
+  "enriched_proteome": true,
+  "protein_library_query": "(organism_id:590998 OR proteome:UP000001570 OR proteome:UP000002311)",
+  "refseq_assemblies": [
+    {"assembly": "GCF_000146045.2_R64", "taxonomy_id": "559292", "organism": "Saccharomyces cerevisiae S288c"}
+  ],
+  "reaction_index": {
+    "name": "Original concrete Rhea reaction pilot",
+    "rhea_masters": [10076, 30679, 33795, 58148, 60440, 70275]
+  },
+  "minimum_drfp_tanimoto": 0.30,
+  "minimum_ezhit_probability": 0.50,
+  "sequence_thresholds": {"identity": 0.25, "coverage": 0.50, "evalue": 0.00001, "threads": 1},
+  "threshold_status": "Uncalibrated pilot settings fixed before review of the assay labels",
+  "targets": {
+    "30680": {
+      "annotation_species": "Cellulomonas fimi",
+      "similarity_protein_scope": "organism_id:590998 OR proteome:UP000001570 OR proteome:UP000002311",
+      "audit_case": "cellobiose",
+      "seeds": [
+        {
+          "accession": "Q08638",
+          "publication": "https://portal.fis.tum.de/en/publications/purification-and-properties-of-recombinant-%CE%B2-glucosidase-of-the-h-2/",
+          "evidence": "Purified recombinant Thermotoga maritima BglA characterized on cellobiose in 1993.",
+          "reference_reaction": "Cellobiose hydrolysis"
+        },
+        {
+          "accession": "Q12715",
+          "publication": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2847552/",
+          "evidence": "Purified Trichoderma reesei BGL1, with cellobiose kinetics reported in 2010.",
+          "reference_reaction": "Cellobiose hydrolysis"
+        }
+      ]
+    },
+    "58149": {
+      "annotation_species": "",
+      "similarity_protein_scope": "organism_id:590998 OR proteome:UP000001570 OR proteome:UP000002311",
+      "audit_case": "ethyl_acetate",
+      "seeds": [
+        {
+          "accession": "Q0MRG5",
+          "publication": "https://pubmed.ncbi.nlm.nih.gov/17351032/",
+          "evidence": "Purified MekB ethyl acetate activity reported in 2007.",
+          "reference_reaction": "Ethyl acetate hydrolysis"
+        },
+        {
+          "accession": "Q8KQK1",
+          "publication": "https://pubmed.ncbi.nlm.nih.gov/12039716/",
+          "evidence": "EstZ ethyl acetate hydrolysis reported in 2002.",
+          "reference_reaction": "Ethyl acetate hydrolysis"
+        }
+      ]
+    }
+  }
+}

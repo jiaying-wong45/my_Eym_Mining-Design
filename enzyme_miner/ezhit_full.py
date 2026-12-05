@@ -54,6 +54,8 @@ def main():
     parser.add_argument("--dependencies", type=Path, default=tools / "sequence_audit_sources" / "deps")
     legacy = data / "ezhit"
     parser.add_argument("--legacy", type=Path, default=legacy if (legacy / "checkpoints").is_dir() else None)
+    parser.add_argument("--reuse-full", type=Path, help="Reuse sequence-matched scores from a verified full run.")
+    parser.add_argument("--weight-cache", type=Path, help="Reuse verified on-disk FP32 model weights.")
     parser.add_argument("--legacy-python", type=Path, default=tools / "compatibility_env" / executable)
     parser.add_argument("--output", type=Path, default=data / "ezhit_full")
     parser.add_argument("--device", default="cpu")
@@ -68,11 +70,15 @@ def main():
     options = ["-u", "-X", "faulthandler", "-m", "enzyme_miner.ezhit_full_worker"]
     for name in ("library", "query_file", "model", "dependencies", "legacy_python", "output"):
         options.extend(("--" + name.replace("_", "-"), str(getattr(args, name).resolve())))
-    if args.legacy:
+    if args.reuse_full:
+        options.extend(("--reuse-full", str(args.reuse_full.resolve())))
+    elif args.legacy:
         options.extend(("--legacy", str(args.legacy.resolve())))
     options.extend(("--device", args.device, "--threads", str(args.threads), "--max-tokens", str(args.max_tokens)))
     if args.recover_only:
         options.append("--recover-only")
+    if args.weight_cache:
+        options.extend(("--weight-cache", str(args.weight_cache.resolve())))
     environment = {**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
                    "OMP_NUM_THREADS": str(args.threads), "MKL_NUM_THREADS": str(args.threads)}
     try:

@@ -1,0 +1,4037 @@
+[
+  {
+    "accession": "Q7WUL3",
+    "name": "Beta-N-acetylglucosaminidase/beta-glucosidase",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": 1708,
+    "sequence": "MIDLTAAPFSLDDDGIAWVRTTLAEMGEDEKLGQLFCLITYTSDPEYLGYLTRGLHVGGVMLRTMTAADAAATVTTLQSTATVPLLISANLEGGASQTVQEATHVGSNMALAATGSTDHVRRAATVIGREARALGINWAFTPVVDIDLNFRNPITNTRTFGADAATVAAMGAEYVEAIQAQGLAASAKHFPGDGVDERDQHLLASVNTMSVEEWDDSFGVVYRAAIAAGVKTVMVGHIMLPAYSRALRPGVADRDILPGVVAEELLNDLLRDRLGFNGLVVSDSTTMAGLASVLPRSQAVPRVIAAGCDMFLFTKNLDEDFGYMRAGIRDGVITPERLDEAVTRILALKASLGLHRGTNLPAQGAAGVLADPDHSATAREVAASSITLVKEEPGVLPITRERYPRVLVYDLQNGGSPIGQGARAGAVEQFVDALVEAGHDVTRFEPGGGWEGMAAPTTDVTERHDLVLYLANLSTRSNQTVVRIEWAEPMGANVPAYVHSVPTVFVSFENPYHLFDVPRVRTLINTYGSSPVVLETLLAALQGKAPFAGSSPVDAFCGQWDTHL",
+    "length": 564,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [
+      "nag3"
+    ],
+    "lineage": [
+      "Bacteria",
+      "Bacillati",
+      "Actinomycetota",
+      "Actinomycetes",
+      "Micrococcales",
+      "Cellulomonadaceae",
+      "Cellulomonas"
+    ],
+    "reviewed": true,
+    "evidence": "B",
+    "reason": "人工审核的匹配反应注释或近缘反应实验依据",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [
+      "3.2.1.21",
+      "3.2.1.52"
+    ],
+    "reactions": [
+      {
+        "equation": "Hydrolysis of terminal non-reducing N-acetyl-D-hexosamine residues in N-acetyl-beta-D-hexosaminides.",
+        "rhea": [],
+        "rhea_master": [],
+        "ec": "3.2.1.52",
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000269",
+            "source": "PubMed",
+            "id": "16762038"
+          }
+        ],
+        "physiological_rhea": []
+      },
+      {
+        "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+        "rhea": [],
+        "rhea_master": [],
+        "ec": "3.2.1.21",
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000269",
+            "source": "PubMed",
+            "id": "16762038"
+          }
+        ],
+        "physiological_rhea": []
+      }
+    ],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+    "version": {
+      "firstPublicDate": "2006-10-17",
+      "lastAnnotationUpdateDate": "2026-11-04",
+      "lastSequenceUpdateDate": "2003-10-01",
+      "entryVersion": 62,
+      "sequenceVersion": 1
+    },
+    "source": "https://www.uniprot.org/uniprotkb/Q7WUL3/entry",
+    "ncbi": [
+      "AAQ05801.1",
+      "VEH35252.1",
+      "WP_013772128.1"
+    ],
+    "interpro": [
+      "IPR017853",
+      "IPR019800",
+      "IPR036881",
+      "IPR001764",
+      "IPR036962",
+      "IPR050226"
+    ],
+    "pfam": [
+      "PF00933"
+    ],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [
+      "Q7WUL3"
+    ],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": [
+        "https://alphafold.ebi.ac.uk/entry/Q7WUL3"
+      ]
+    },
+    "active_sites": [
+      {
+        "type": "Active site",
+        "location": {
+          "start": {
+            "value": 283,
+            "modifier": "EXACT"
+          },
+          "end": {
+            "value": 283,
+            "modifier": "EXACT"
+          }
+        },
+        "description": "Nucleophile",
+        "evidences": [
+          {
+            "evidenceCode": "ECO:0000250"
+          }
+        ]
+      }
+    ],
+    "experimental_site_annotations": [],
+    "conditions": [
+      {
+        "commentType": "BIOPHYSICOCHEMICAL PROPERTIES",
+        "kineticParameters": {
+          "michaelisConstants": [
+            {
+              "constant": 2.7,
+              "unit": "mM",
+              "substrate": "4'-nitrophenyl beta-N-acetyl-D-glucosaminide",
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "16762038"
+                }
+              ]
+            }
+          ],
+          "note": {
+            "texts": [
+              {
+                "value": "The catalytic efficiencies against 4'-nitrophenyl beta-N-acetyl-D-glucosaminide and 4'-nitrophenyl beta-D-glucopyranoside are similar."
+              }
+            ]
+          }
+        },
+        "phDependence": {
+          "texts": [
+            {
+              "evidences": [
+                {
+                  "evidenceCode": "ECO:0000269",
+                  "source": "PubMed",
+                  "id": "16762038"
+                }
+              ],
+              "value": "Optimum pH is 7.3 with 4'-nitrophenyl beta-D-glucopyranoside as substrate. Precipitates below pH 6 and stable from pH 6.8 to 8.4."
+            }
+          ]
+        }
+      }
+    ],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "AAQ05801.1",
+      "VEH35252.1",
+      "WP_013772128.1"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "Q7WUL3",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "AAQ05801.1",
+          "WP_013772128.1"
+        ],
+        "ncbi_exact_sequence": [
+          "AAQ05801.1",
+          "WP_013772128.1"
+        ],
+        "sequence_origin": "UniProtKB",
+        "length": 564,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "reviewed": true,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+        "source": "https://www.uniprot.org/uniprotkb/Q7WUL3/entry",
+        "ec": [
+          "3.2.1.21",
+          "3.2.1.52"
+        ],
+        "reactions": [
+          {
+            "equation": "Hydrolysis of terminal non-reducing N-acetyl-D-hexosamine residues in N-acetyl-beta-D-hexosaminides.",
+            "rhea": [],
+            "rhea_master": [],
+            "ec": "3.2.1.52",
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000269",
+                "source": "PubMed",
+                "id": "16762038"
+              }
+            ],
+            "physiological_rhea": []
+          },
+          {
+            "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+            "rhea": [],
+            "rhea_master": [],
+            "ec": "3.2.1.21",
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000269",
+                "source": "PubMed",
+                "id": "16762038"
+              }
+            ],
+            "physiological_rhea": []
+          }
+        ],
+        "pubmed": [],
+        "pfam": [
+          "PF00933"
+        ],
+        "interpro": [
+          "IPR017853",
+          "IPR019800",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR050226"
+        ],
+        "domain_annotations": [],
+        "query_batches": [
+          1
+        ],
+        "ncbi_mappings": [
+          {
+            "uniprot": "Q7WUL3",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "AAQ05801.1",
+            "requested_nucleotide": "AF478460",
+            "nucleotide": null,
+            "protein": "AAQ05801.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          },
+          {
+            "uniprot": "Q7WUL3",
+            "cross_reference_database": "RefSeq",
+            "requested_protein": "WP_013772128.1",
+            "requested_nucleotide": "NZ_JABELZ010000023.1",
+            "nucleotide": null,
+            "protein": "WP_013772128.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "matched_annotations": {
+          "exact_reaction": false,
+          "name": "Beta-N-acetylglucosaminidase/beta-glucosidase"
+        },
+        "match_types": [
+          "full_ec_annotation",
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "AAQ05801.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "AAQ05801.1"
+        ],
+        "ncbi_exact_sequence": [
+          "AAQ05801.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/AAQ05801.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "Q7WUL3",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "AAQ05801.1",
+            "requested_nucleotide": "AF478460",
+            "nucleotide": null,
+            "protein": "AAQ05801.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 564,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00001B5818",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "VEH35252.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "VEH35252.1"
+        ],
+        "ncbi_exact_sequence": [
+          "VEH35252.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/VEH35252.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 564,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00001B5818",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      },
+      {
+        "accession": "WP_013772128.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_013772128.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_013772128.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_013772128.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "Q7WUL3",
+            "cross_reference_database": "RefSeq",
+            "requested_protein": "WP_013772128.1",
+            "requested_nucleotide": "NZ_JABELZ010000023.1",
+            "nucleotide": null,
+            "protein": "WP_013772128.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 564,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00001B5818",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "AAQ05801.1",
+      "Q7WUL3",
+      "VEH35252.1",
+      "WP_013772128.1"
+    ],
+    "exact_sequence_accessions": [
+      "AAQ05801.1",
+      "Q7WUL3",
+      "VEH35252.1",
+      "WP_013772128.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "b7843c8de86b54369efc704ca5822f2a8797ae439955c93cbe74a7d90bed022d"
+  },
+  {
+    "accession": "A0A7Y0LWG2",
+    "name": "Beta-glucosidase",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": 1708,
+    "sequence": "MTNHTQVDATQAVHFPPGFLWGAATAAFQIEGAAHEDGRRDSIWDTFSRVPGAVADAHHGDVACDHYHRMPEDVALMADLHLASYRFSTSWARVRPDGGAVNPLGLDFYSRLVDELLTRGIAPWVTLYHWDLPQALEDRGGWTNRDTAYRFAEYAVTMHEALGDRVDVWTTLNEPWCSAFLGYTAGVHAPGRQSREDGLAAAHHLLLGHGLAVQELRSRAPQASLGITLNLTVADPLDPTDPRDVEAARRIDGQFNRIFLDPLLRGAYPADVLDDVAPYGLLSHVKDGDLAVVSTPIDALGVNYYHGEAVSHRPPPAGHSGQAPVRRPTSSPFPAAHDAHSHPRGLPVTGMGWEVQPEGLTRLLLRLQEEYTGPAGVALYVTENGAAYDDVPDADGYVQDDDRLAFVDAHLRAVHDAVAHGVDVRGYFAWSLLDNFEWAWGYHQRFGIVRVDYDTQVRTPKASARWYSSVAQTNAVPPRDQRA",
+    "length": 483,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [
+      "Bacteria",
+      "Bacillati",
+      "Actinomycetota",
+      "Actinomycetes",
+      "Micrococcales",
+      "Cellulomonadaceae",
+      "Cellulomonas"
+    ],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "Rhea 检索结果，需核验反应注释与方向",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [
+      "3.2.1.21"
+    ],
+    "reactions": [
+      {
+        "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+        "rhea": [],
+        "rhea_master": [],
+        "ec": "3.2.1.21",
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "ARBA",
+            "id": "ARBA00000448"
+          },
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "RuleBase",
+            "id": "RU361175"
+          }
+        ],
+        "physiological_rhea": []
+      }
+    ],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+    "version": {
+      "firstPublicDate": "2021-06-02",
+      "lastAnnotationUpdateDate": "2026-09-02",
+      "lastSequenceUpdateDate": "2021-06-02",
+      "entryVersion": 19,
+      "sequenceVersion": 1
+    },
+    "source": "https://www.uniprot.org/uniprotkb/A0A7Y0LWG2/entry",
+    "ncbi": [
+      "NMR19146.1",
+      "WP_169323157.1"
+    ],
+    "interpro": [
+      "IPR033132",
+      "IPR017853",
+      "IPR001360",
+      "IPR018120",
+      "IPR017736"
+    ],
+    "pfam": [
+      "PF00232"
+    ],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [
+      "A0A7Y0LWG2"
+    ],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": [
+        "https://alphafold.ebi.ac.uk/entry/A0A7Y0LWG2"
+      ]
+    },
+    "active_sites": [
+      {
+        "type": "Active site",
+        "location": {
+          "start": {
+            "value": 174,
+            "modifier": "EXACT"
+          },
+          "end": {
+            "value": 174,
+            "modifier": "EXACT"
+          }
+        },
+        "description": "Proton donor",
+        "evidences": [
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "PIRSR",
+            "id": "PIRSR617736-1"
+          }
+        ]
+      },
+      {
+        "type": "Active site",
+        "location": {
+          "start": {
+            "value": 383,
+            "modifier": "EXACT"
+          },
+          "end": {
+            "value": 383,
+            "modifier": "EXACT"
+          }
+        },
+        "description": "Nucleophile",
+        "evidences": [
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "PIRSR",
+            "id": "PIRSR617736-1"
+          },
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "PROSITE-ProRule",
+            "id": "PRU10055"
+          }
+        ]
+      }
+    ],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "NMR19146.1",
+      "WP_169323157.1"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "A0A7Y0LWG2",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "NMR19146.1",
+          "WP_169323157.1"
+        ],
+        "ncbi_exact_sequence": [
+          "NMR19146.1",
+          "WP_169323157.1"
+        ],
+        "sequence_origin": "UniProtKB",
+        "length": 483,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "reviewed": false,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+        "source": "https://www.uniprot.org/uniprotkb/A0A7Y0LWG2/entry",
+        "ec": [
+          "3.2.1.21"
+        ],
+        "reactions": [
+          {
+            "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+            "rhea": [],
+            "rhea_master": [],
+            "ec": "3.2.1.21",
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000256",
+                "source": "ARBA",
+                "id": "ARBA00000448"
+              },
+              {
+                "evidenceCode": "ECO:0000256",
+                "source": "RuleBase",
+                "id": "RU361175"
+              }
+            ],
+            "physiological_rhea": []
+          }
+        ],
+        "pubmed": [],
+        "pfam": [
+          "PF00232"
+        ],
+        "interpro": [
+          "IPR033132",
+          "IPR017853",
+          "IPR001360",
+          "IPR018120",
+          "IPR017736"
+        ],
+        "domain_annotations": [],
+        "query_batches": [
+          1
+        ],
+        "ncbi_mappings": [
+          {
+            "uniprot": "A0A7Y0LWG2",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "NMR19146.1",
+            "requested_nucleotide": "JABCJJ010000002",
+            "nucleotide": null,
+            "protein": "NMR19146.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          },
+          {
+            "uniprot": "A0A7Y0LWG2",
+            "cross_reference_database": "RefSeq",
+            "requested_protein": "WP_169323157.1",
+            "requested_nucleotide": "NZ_JABCJJ010000002.1",
+            "nucleotide": null,
+            "protein": "WP_169323157.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "matched_annotations": {
+          "exact_reaction": false,
+          "name": "Beta-glucosidase"
+        },
+        "match_types": [
+          "full_ec_annotation",
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "NMR19146.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "NMR19146.1"
+        ],
+        "ncbi_exact_sequence": [
+          "NMR19146.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/NMR19146.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "A0A7Y0LWG2",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "NMR19146.1",
+            "requested_nucleotide": "JABCJJ010000002",
+            "nucleotide": null,
+            "protein": "NMR19146.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 483,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI0014615458",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "WP_169323157.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_169323157.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_169323157.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_169323157.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [
+          {
+            "uniprot": "A0A7Y0LWG2",
+            "cross_reference_database": "RefSeq",
+            "requested_protein": "WP_169323157.1",
+            "requested_nucleotide": "NZ_JABCJJ010000002.1",
+            "nucleotide": null,
+            "protein": "WP_169323157.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 483,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI0014615458",
+        "match_types": [
+          "protein_index_ec_match",
+          "sequence_cross_reference"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "A0A7Y0LWG2",
+      "NMR19146.1",
+      "WP_169323157.1"
+    ],
+    "exact_sequence_accessions": [
+      "A0A7Y0LWG2",
+      "NMR19146.1",
+      "WP_169323157.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "8283f701f8a81af578010e23fcfdba02a78d6d2d7b87c213217812997b1066dd"
+  },
+  {
+    "accession": "A0A7Y0LXP2",
+    "name": "Beta-glucosidase",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": 1708,
+    "sequence": "MGRAVTPSRSFPDTFVWGSATAAYQIEGAASEGGRGPSIWDTFSHTPGRTLNGDTGDVAVDHYHRWRDDLAHMRAIGLRAYRFSVSWSRVQPGGSGKFNAEGLAFYSALVDALVEARIQPVVTLYHWDLPQELEDEGGWANRETAVRFGAYAERMARELGNRVTVWTTFNEPWCSAYLGYASGVHAPGRTDDAAALAAVHHLNLAHGLAARAIRGVLGDDARLSITLNLHVVRPDDPTSAADLDAVRRIDAVGNRAFLGPLLDGAYPDDLLADTAHVSDWSFVHDGDLATIRVPIDVLGVNYYSTNRVRHHAGEGERVQADGHGDSAASPWVGADDVDFLTQPGPYTAMGWNIDPNGMTELLVGLRERYPDQPLMVTENGAAFTDEVTPDGRVHDPQRVAYLHDHLAAVGSAIDAGADVRGYFVWSLLDNFEWGYGYERRFGIIHVDYGTQVRTWKDSAYWYRELLRTGSVPPVELARELA",
+    "length": 481,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [
+      "Bacteria",
+      "Bacillati",
+      "Actinomycetota",
+      "Actinomycetes",
+      "Micrococcales",
+      "Cellulomonadaceae",
+      "Cellulomonas"
+    ],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "Rhea 检索结果，需核验反应注释与方向",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [
+      "3.2.1.21"
+    ],
+    "reactions": [
+      {
+        "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+        "rhea": [],
+        "rhea_master": [],
+        "ec": "3.2.1.21",
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "ARBA",
+            "id": "ARBA00000448"
+          },
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "RuleBase",
+            "id": "RU361175"
+          }
+        ],
+        "physiological_rhea": []
+      }
+    ],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+    "version": {
+      "firstPublicDate": "2021-06-02",
+      "lastAnnotationUpdateDate": "2026-09-02",
+      "lastSequenceUpdateDate": "2021-06-02",
+      "entryVersion": 18,
+      "sequenceVersion": 1
+    },
+    "source": "https://www.uniprot.org/uniprotkb/A0A7Y0LXP2/entry",
+    "ncbi": [
+      "NMR19960.1"
+    ],
+    "interpro": [
+      "IPR033132",
+      "IPR017853",
+      "IPR001360",
+      "IPR017736"
+    ],
+    "pfam": [
+      "PF00232"
+    ],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [
+      "A0A7Y0LXP2"
+    ],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": [
+        "https://alphafold.ebi.ac.uk/entry/A0A7Y0LXP2"
+      ]
+    },
+    "active_sites": [
+      {
+        "type": "Active site",
+        "location": {
+          "start": {
+            "value": 171,
+            "modifier": "EXACT"
+          },
+          "end": {
+            "value": 171,
+            "modifier": "EXACT"
+          }
+        },
+        "description": "Proton donor",
+        "evidences": [
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "PIRSR",
+            "id": "PIRSR617736-1"
+          }
+        ]
+      },
+      {
+        "type": "Active site",
+        "location": {
+          "start": {
+            "value": 378,
+            "modifier": "EXACT"
+          },
+          "end": {
+            "value": 378,
+            "modifier": "EXACT"
+          }
+        },
+        "description": "Nucleophile",
+        "evidences": [
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "PIRSR",
+            "id": "PIRSR617736-1"
+          }
+        ]
+      }
+    ],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "NMR19960.1"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "A0A7Y0LXP2",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "NMR19960.1"
+        ],
+        "ncbi_exact_sequence": [
+          "NMR19960.1"
+        ],
+        "sequence_origin": "UniProtKB",
+        "length": 481,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "reviewed": false,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+        "source": "https://www.uniprot.org/uniprotkb/A0A7Y0LXP2/entry",
+        "ec": [
+          "3.2.1.21"
+        ],
+        "reactions": [
+          {
+            "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+            "rhea": [],
+            "rhea_master": [],
+            "ec": "3.2.1.21",
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000256",
+                "source": "ARBA",
+                "id": "ARBA00000448"
+              },
+              {
+                "evidenceCode": "ECO:0000256",
+                "source": "RuleBase",
+                "id": "RU361175"
+              }
+            ],
+            "physiological_rhea": []
+          }
+        ],
+        "pubmed": [],
+        "pfam": [
+          "PF00232"
+        ],
+        "interpro": [
+          "IPR033132",
+          "IPR017853",
+          "IPR001360",
+          "IPR017736"
+        ],
+        "domain_annotations": [],
+        "query_batches": [
+          1
+        ],
+        "ncbi_mappings": [
+          {
+            "uniprot": "A0A7Y0LXP2",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "NMR19960.1",
+            "requested_nucleotide": "JABCJJ010000007",
+            "nucleotide": null,
+            "protein": "NMR19960.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "matched_annotations": {
+          "exact_reaction": false,
+          "name": "Beta-glucosidase"
+        },
+        "match_types": [
+          "full_ec_annotation",
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "NMR19960.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "NMR19960.1"
+        ],
+        "ncbi_exact_sequence": [
+          "NMR19960.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/NMR19960.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "A0A7Y0LXP2",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "NMR19960.1",
+            "requested_nucleotide": "JABCJJ010000007",
+            "nucleotide": null,
+            "protein": "NMR19960.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 481,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI0014615DB2",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "A0A7Y0LXP2",
+      "NMR19960.1"
+    ],
+    "exact_sequence_accessions": [
+      "A0A7Y0LXP2",
+      "NMR19960.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "eefce29bc93fc8970d1748ab062c19b0d2d5c69373e2902a6a43b40d2cc86445"
+  },
+  {
+    "accession": "A0A7Y0LZD0",
+    "name": "beta-glucosidase",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": 1708,
+    "sequence": "MTLEEKVGQLHQVANPDPVRDADALAAGAFGTCIVASGEHAGNVRDAGTQAEAVDALQRAAVETSRLGIPLLVARDVIHGHRTVFPIPLGQAASFDADLVRECARVAAREATADGVRWTFAPMLDVAQDPRWGRVAESWGEDAWLASHLGAAAVQGFQGGPDGGNLAAPEAMASCAKHYVGYGLAQGGRDYAEVDVGPVTLHNRHLRPFRAAVEAGVATVMSAFHTLDATPMTAHVPLLRDHLKGDLGFAGPVVSDWDAVGELLHHGLAADLGEAARLAIRAGVDIDMVTGAYSAHLADLVRSGVVETALVDDAVTRVLGLKLRLGLFEAPYTDPARAAAVHLTPEHRALARRAAASAVVLLRNDGVLPLGVAGVAEAAEWAGAGAVPRRLHVTGPFATADGELFGTWTLDGRAEDAVTIADAFRERFAGTSTEVTVDDGRFVDATLVAARAADVVVACVGEHPMRSGEANSVTSVELPPGQTEVLEALARVSRHLVVVVLTGRPLALERLEHLGSALALVFHPGVEGGHGVVDVLTGDVVPSGRLPASLPWTTGQVPLHHDHLPTGRPLDPDGPVGRYRDHRDTPQYPFGFGLGYGAVVYDGLSLSAGTLRPGEVVRASARLTNLGERRVVETAQLYARAHVAPVSRPVGELAGARRVELAPGETTVVTFDVDHHLLARRDATGRERCDPGPFTIRVAPHAGAGVTARLDVVGPSGEPDGARRPAPGGGGAT",
+    "length": 733,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [
+      "Bacteria",
+      "Bacillati",
+      "Actinomycetota",
+      "Actinomycetes",
+      "Micrococcales",
+      "Cellulomonadaceae",
+      "Cellulomonas"
+    ],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "Rhea 检索结果，需核验反应注释与方向",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [
+      "3.2.1.21"
+    ],
+    "reactions": [
+      {
+        "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+        "rhea": [],
+        "rhea_master": [],
+        "ec": "3.2.1.21",
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "ARBA",
+            "id": "ARBA00000448"
+          }
+        ],
+        "physiological_rhea": []
+      }
+    ],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+    "version": {
+      "firstPublicDate": "2021-06-02",
+      "lastAnnotationUpdateDate": "2026-09-02",
+      "lastSequenceUpdateDate": "2021-06-02",
+      "entryVersion": 16,
+      "sequenceVersion": 1
+    },
+    "source": "https://www.uniprot.org/uniprotkb/A0A7Y0LZD0/entry",
+    "ncbi": [
+      "NMR20690.1"
+    ],
+    "interpro": [
+      "IPR051915",
+      "IPR026891",
+      "IPR017853",
+      "IPR002772",
+      "IPR036881",
+      "IPR001764",
+      "IPR036962",
+      "IPR013783"
+    ],
+    "pfam": [
+      "PF14310",
+      "PF00933",
+      "PF01915"
+    ],
+    "pdb": [],
+    "domain_annotations": [
+      {
+        "source": "UniProtKB",
+        "type": "Domain",
+        "description": "Fibronectin type III-like",
+        "location": {
+          "start": {
+            "value": 633,
+            "modifier": "EXACT"
+          },
+          "end": {
+            "value": 702,
+            "modifier": "EXACT"
+          }
+        },
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000259",
+            "source": "SMART",
+            "id": "SM01217"
+          }
+        ]
+      }
+    ],
+    "alphafold": [
+      "A0A7Y0LZD0"
+    ],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": [
+        "https://alphafold.ebi.ac.uk/entry/A0A7Y0LZD0"
+      ]
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "NMR20690.1"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "A0A7Y0LZD0",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "NMR20690.1"
+        ],
+        "ncbi_exact_sequence": [
+          "NMR20690.1"
+        ],
+        "sequence_origin": "UniProtKB",
+        "length": 733,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "reviewed": false,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+        "source": "https://www.uniprot.org/uniprotkb/A0A7Y0LZD0/entry",
+        "ec": [
+          "3.2.1.21"
+        ],
+        "reactions": [
+          {
+            "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+            "rhea": [],
+            "rhea_master": [],
+            "ec": "3.2.1.21",
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000256",
+                "source": "ARBA",
+                "id": "ARBA00000448"
+              }
+            ],
+            "physiological_rhea": []
+          }
+        ],
+        "pubmed": [],
+        "pfam": [
+          "PF14310",
+          "PF00933",
+          "PF01915"
+        ],
+        "interpro": [
+          "IPR051915",
+          "IPR026891",
+          "IPR017853",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783"
+        ],
+        "domain_annotations": [
+          {
+            "source": "UniProtKB",
+            "type": "Domain",
+            "description": "Fibronectin type III-like",
+            "location": {
+              "start": {
+                "value": 633,
+                "modifier": "EXACT"
+              },
+              "end": {
+                "value": 702,
+                "modifier": "EXACT"
+              }
+            },
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000259",
+                "source": "SMART",
+                "id": "SM01217"
+              }
+            ]
+          }
+        ],
+        "query_batches": [
+          1
+        ],
+        "ncbi_mappings": [
+          {
+            "uniprot": "A0A7Y0LZD0",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "NMR20690.1",
+            "requested_nucleotide": "JABCJJ010000015",
+            "nucleotide": null,
+            "protein": "NMR20690.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "matched_annotations": {
+          "exact_reaction": false,
+          "name": "beta-glucosidase"
+        },
+        "match_types": [
+          "full_ec_annotation",
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "NMR20690.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "NMR20690.1"
+        ],
+        "ncbi_exact_sequence": [
+          "NMR20690.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/NMR20690.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "A0A7Y0LZD0",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "NMR20690.1",
+            "requested_nucleotide": "JABCJJ010000015",
+            "nucleotide": null,
+            "protein": "NMR20690.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 733,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI0014614B5B",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "A0A7Y0LZD0",
+      "NMR20690.1"
+    ],
+    "exact_sequence_accessions": [
+      "A0A7Y0LZD0",
+      "NMR20690.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "6b585370e2aec93f59e4bcb5f30e424ec53463fd807a4c88c213311af3ed5892"
+  },
+  {
+    "accession": "A0A7Y0QH04",
+    "name": "beta-glucosidase",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": 1708,
+    "sequence": "MRNVQRSRKRALVGLAVAIPLAVAMAGGAVAAPPGFAGGKDKDRPQPGGDIVQVESRVKPIIERGKRQYRDLNANGKVDTYENWRVKTGQRVKDLVRQMTLEEKAGLMLVDTLNAECRDGKRGVAGENAAQFINQEFMHRFIFRNTVTSPDQAVCGQPGGGFSASTSVTPAEAASFMNEVQELAEGTRLGIPALFKSNARNHIDPDAREGINESAGAMTAFPKEAGIAAAALGEQASTAGEATTGDMSVVEDFAEVMGDEWRSIGLRGMYGYMADLSTEPRWYRTHETFTENADLNANIMRTLVQTLQGPEVDPRTGTSLSPESDVALTMKHFPGGGSQELGLDPHYAFGKTQVYPGGGFGDSLKPFEAAIDAGVSAIMPYYGVPVDLEYDGVAYDEVGFAFSDQTINGLLREQLGFRGYVNSDTGIIEDRAWGLEEATVPERVAAAINSGTDALSGFNDVQVIIDLVEQGLVTEERVDRAAERLLTPMFQMGLFDDPYVDEDVATATVGNEANRAVGMDVQRKSLVLLQNEETPEGATLPIPDGSSVYLLGDFNEETVAEYGYDLTNGNTEDPAARPSAAGYDRVVISITAGVNRAVTRTYASDDPATGLNPEYTNPIVLDGVAGLDGQSPYGEADACVSYGAEECTDDRLGFGGSFPWETSMLDFTGMAESQSWQITPSLDTIKQVMAEADDPSKVVLHVYFRQPYVLDEASGLRDAGAIVAGFGVSDTALFDVLSGKVAPQGRMPFALAGTRKAIEEQYSDLPGYDETTDGALFPFGHGLTY",
+    "length": 785,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [
+      "Bacteria",
+      "Bacillati",
+      "Actinomycetota",
+      "Actinomycetes",
+      "Micrococcales",
+      "Cellulomonadaceae",
+      "Cellulomonas"
+    ],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "Rhea 检索结果，需核验反应注释与方向",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [
+      "3.2.1.21"
+    ],
+    "reactions": [
+      {
+        "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+        "rhea": [],
+        "rhea_master": [],
+        "ec": "3.2.1.21",
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "ARBA",
+            "id": "ARBA00000448"
+          }
+        ],
+        "physiological_rhea": []
+      }
+    ],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+    "version": {
+      "firstPublicDate": "2021-06-02",
+      "lastAnnotationUpdateDate": "2026-09-02",
+      "lastSequenceUpdateDate": "2021-06-02",
+      "entryVersion": 18,
+      "sequenceVersion": 1
+    },
+    "source": "https://www.uniprot.org/uniprotkb/A0A7Y0QH04/entry",
+    "ncbi": [
+      "NMR18662.1",
+      "WP_169322597.1"
+    ],
+    "interpro": [
+      "IPR051915",
+      "IPR017853",
+      "IPR002772",
+      "IPR036881",
+      "IPR001764",
+      "IPR036962"
+    ],
+    "pfam": [
+      "PF00933",
+      "PF01915"
+    ],
+    "pdb": [],
+    "domain_annotations": [
+      {
+        "source": "UniProtKB",
+        "type": "Domain",
+        "description": "Glycoside hydrolase family 3 N-terminal",
+        "location": {
+          "start": {
+            "value": 171,
+            "modifier": "EXACT"
+          },
+          "end": {
+            "value": 487,
+            "modifier": "EXACT"
+          }
+        },
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000259",
+            "source": "Pfam",
+            "id": "PF00933"
+          }
+        ]
+      },
+      {
+        "source": "UniProtKB",
+        "type": "Domain",
+        "description": "Glycoside hydrolase family 3 C-terminal",
+        "location": {
+          "start": {
+            "value": 526,
+            "modifier": "EXACT"
+          },
+          "end": {
+            "value": 785,
+            "modifier": "EXACT"
+          }
+        },
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000259",
+            "source": "Pfam",
+            "id": "PF01915"
+          }
+        ]
+      }
+    ],
+    "alphafold": [
+      "A0A7Y0QH04"
+    ],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": [
+        "https://alphafold.ebi.ac.uk/entry/A0A7Y0QH04"
+      ]
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "NMR18662.1",
+      "WP_169322597.1"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "A0A7Y0QH04",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "NMR18662.1",
+          "WP_169322597.1"
+        ],
+        "ncbi_exact_sequence": [
+          "NMR18662.1",
+          "WP_169322597.1"
+        ],
+        "sequence_origin": "UniProtKB",
+        "length": 785,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "reviewed": false,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+        "source": "https://www.uniprot.org/uniprotkb/A0A7Y0QH04/entry",
+        "ec": [
+          "3.2.1.21"
+        ],
+        "reactions": [
+          {
+            "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+            "rhea": [],
+            "rhea_master": [],
+            "ec": "3.2.1.21",
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000256",
+                "source": "ARBA",
+                "id": "ARBA00000448"
+              }
+            ],
+            "physiological_rhea": []
+          }
+        ],
+        "pubmed": [],
+        "pfam": [
+          "PF00933",
+          "PF01915"
+        ],
+        "interpro": [
+          "IPR051915",
+          "IPR017853",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962"
+        ],
+        "domain_annotations": [
+          {
+            "source": "UniProtKB",
+            "type": "Domain",
+            "description": "Glycoside hydrolase family 3 N-terminal",
+            "location": {
+              "start": {
+                "value": 171,
+                "modifier": "EXACT"
+              },
+              "end": {
+                "value": 487,
+                "modifier": "EXACT"
+              }
+            },
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000259",
+                "source": "Pfam",
+                "id": "PF00933"
+              }
+            ]
+          },
+          {
+            "source": "UniProtKB",
+            "type": "Domain",
+            "description": "Glycoside hydrolase family 3 C-terminal",
+            "location": {
+              "start": {
+                "value": 526,
+                "modifier": "EXACT"
+              },
+              "end": {
+                "value": 785,
+                "modifier": "EXACT"
+              }
+            },
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000259",
+                "source": "Pfam",
+                "id": "PF01915"
+              }
+            ]
+          }
+        ],
+        "query_batches": [
+          1
+        ],
+        "ncbi_mappings": [
+          {
+            "uniprot": "A0A7Y0QH04",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "NMR18662.1",
+            "requested_nucleotide": "JABCJJ010000001",
+            "nucleotide": null,
+            "protein": "NMR18662.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          },
+          {
+            "uniprot": "A0A7Y0QH04",
+            "cross_reference_database": "RefSeq",
+            "requested_protein": "WP_169322597.1",
+            "requested_nucleotide": "NZ_JABCJJ010000001.1",
+            "nucleotide": null,
+            "protein": "WP_169322597.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "matched_annotations": {
+          "exact_reaction": false,
+          "name": "beta-glucosidase"
+        },
+        "match_types": [
+          "full_ec_annotation",
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "NMR18662.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "NMR18662.1"
+        ],
+        "ncbi_exact_sequence": [
+          "NMR18662.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/NMR18662.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "A0A7Y0QH04",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "NMR18662.1",
+            "requested_nucleotide": "JABCJJ010000001",
+            "nucleotide": null,
+            "protein": "NMR18662.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 785,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00146153B4",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "WP_169322597.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_169322597.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_169322597.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_169322597.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "A0A7Y0QH04",
+            "cross_reference_database": "RefSeq",
+            "requested_protein": "WP_169322597.1",
+            "requested_nucleotide": "NZ_JABCJJ010000001.1",
+            "nucleotide": null,
+            "protein": "WP_169322597.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 785,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00146153B4",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "A0A7Y0QH04",
+      "NMR18662.1",
+      "WP_169322597.1"
+    ],
+    "exact_sequence_accessions": [
+      "A0A7Y0QH04",
+      "NMR18662.1",
+      "WP_169322597.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "153cae6a8d7bbe37f2ace5d0b997a0a0a57308eca8fbe38934374f051ce5c0a6"
+  },
+  {
+    "accession": "F4GY55",
+    "name": "beta-glucosidase",
+    "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+    "taxonomy_id": 590998,
+    "sequence": "MLRARPTLLRRTRTTAGSPPDRHRPGVAALTALALTVPLALAAAAPAAASATATLPEAPAPATASSAPAAAPEAAPAAAGDLARTGTATASQHQADGDGTFPPDAAIDGDPATRWASGNGPDADVEFTAWLQVDLGATASVDRVALAWEAAYAKAYRVQVATAAPQDPASWTTVHTETAGDGGTDDVTLPTPADARYVRIQMDARTSFDWDAPTLHWYGYSLFALEVYGTPGAVATAFGTSGVRVPAGQTAQVPVVLAAPVAQDTTVRVASTGGTAVPGTDFTAVDETLTFPAGATTATVDVVTTDHGPLAPVRTVVLELTEPGDGLVLGGRTTATVTITPHGALPDVGAVTVLDDYEDGVPAGYTTWGSGAPVTPVLSTTTTDRPGAPAGSHALVATVGGPAGPGDWFGLTHDLPPTDWSDHDGFTFWFLGTGGGGLLRYELKSGGQLFETSVVDDTAGWRRVNVAFASLRLKNDPGSDARFDPTASTGWAITLTDLGAGAWQLDDLGLYDRVTTVEDAEGDVPLAEPGSTVGLFTWGSSGAQVSLGVTQQDREGGPADNHVLSGAYLVPSGGWGGFSQNLAAPQDWSSFRGIRLLWYASQDTRPASPTAGDDIKVELKDGGPDGEHSELWATTFKDNWSPDGSRWKLVELPFDQFTLGGYQPGDAQTRNGTLDLTSAWGYALTFVPGTANPVRWAVDDVQLYGSAVPAPTAEVAPAQDVVLVDPGATARVPVVLTTTDGAPLPADVTVQVATTDGSAQAGTHYDTVTTTLTFPAGTASGATQDVEVVTHATATRDDARTLGVTLTATGAAVAGSPRVVLNAVGAPYLDADLPTAERVEDLLGRMTLAEKVGQMTQAERLGLQSPTQIGTLGLGSVLSGGGSVPADNTAEGWADMVDGFQREALATRLQVPIVYGVDAVHGHNNVVGATVFPHNSGLGAARDAGLVERVQRATAAEVRATGVPWTFAPCLCVTRDERWGRSYESFGEDPALVTAMARAAVTGLQGDDPADLSGPDEVLATAKHWVGDGGTTYVPELAGSGYPIDQGVTHVASLEELRRLHVDPYVPAIDAGVGSVMPSYSAVAVGAGEPLRMHEHAALNTDLLKGELGFDGFLISDWEGVDKLPGGTYAQKAARAVNAGLDMAMAPYNFGTFITATTANVESGVVSQERVDDAARRILTQKFALGLFEQPFADRTLADAVGSAEHRTVAREAAAASQVLLKDDGVLPLAKDAHVYVAGSNADDLGNQMGGWSISWQGGSGDTTTGTSILEGIRAVAPDATITYSKDASAPVGDATVGVVVVGETPYAEGVGDVGNNGKSLSLSAADRAAIDTVCGAVECVVLVVAGRPQLVTDRLDAVDALVASWLPGTEGAGVADVLFGDRPFTGRLPVSWPATAEQVPVNVGDDAYAPLFAYGWGLRTDAQRGRLTAAVDALPAGEARDAVQAVLDADVWAGSALDPAAHAVAVPLLADAAAALDGTDATAAAAAGLVVSVLRDLAQAAVEAGGAGLPADAVALTADAEHLLMAGSAGQAAELLAKVAGVPTTAPVASTTTLTMPAATLFGRPVTAKVRVTADGVTPQGTVEIRVDGTAVATATLAPRGRDAAVAEVALPADLAVGRHSVVAAYGGASATDPLVAASQSAPRTLSVAKARPEVGTAGTDWTVGRDDDKTVEVQVDGVAGVTPTGTVTVWLNGRPTATGTLDDAGRAVVTLPRTTRTSLVLVTYAGDGTYLSALALPRLLVVR",
+    "length": 1745,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [
+      "Bacteria",
+      "Bacillati",
+      "Actinomycetota",
+      "Actinomycetes",
+      "Micrococcales",
+      "Cellulomonadaceae",
+      "Cellulomonas"
+    ],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "Rhea 检索结果，需核验反应注释与方向",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [
+      "3.2.1.21"
+    ],
+    "reactions": [
+      {
+        "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+        "rhea": [],
+        "rhea_master": [],
+        "ec": "3.2.1.21",
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "ARBA",
+            "id": "ARBA00000448"
+          }
+        ],
+        "physiological_rhea": []
+      }
+    ],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+    "version": {
+      "firstPublicDate": "2011-06-28",
+      "lastAnnotationUpdateDate": "2026-11-04",
+      "lastSequenceUpdateDate": "2011-06-28",
+      "entryVersion": 64,
+      "sequenceVersion": 1
+    },
+    "source": "https://www.uniprot.org/uniprotkb/F4GY55/entry",
+    "ncbi": [
+      "AEE44723.1",
+      "VEH27113.1",
+      "WP_013769752.1"
+    ],
+    "interpro": [
+      "IPR032109",
+      "IPR038081",
+      "IPR003644",
+      "IPR005087",
+      "IPR051915",
+      "IPR000421",
+      "IPR008979",
+      "IPR017853",
+      "IPR002772",
+      "IPR036881",
+      "IPR001764",
+      "IPR036962",
+      "IPR013783"
+    ],
+    "pfam": [
+      "PF16640",
+      "PF03160",
+      "PF03425",
+      "PF00754",
+      "PF00933",
+      "PF01915"
+    ],
+    "pdb": [],
+    "domain_annotations": [
+      {
+        "source": "UniProtKB",
+        "type": "Domain",
+        "description": "F5/8 type C",
+        "location": {
+          "start": {
+            "value": 69,
+            "modifier": "EXACT"
+          },
+          "end": {
+            "value": 230,
+            "modifier": "EXACT"
+          }
+        },
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000259",
+            "source": "PROSITE",
+            "id": "PS50022"
+          }
+        ]
+      }
+    ],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "AEE44723.1",
+      "VEH27113.1",
+      "WP_013769752.1"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "F4GY55",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "AEE44723.1",
+          "WP_013769752.1"
+        ],
+        "ncbi_exact_sequence": [
+          "AEE44723.1",
+          "WP_013769752.1"
+        ],
+        "sequence_origin": "UniProtKB",
+        "length": 1745,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "reviewed": false,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+        "source": "https://www.uniprot.org/uniprotkb/F4GY55/entry",
+        "ec": [
+          "3.2.1.21"
+        ],
+        "reactions": [
+          {
+            "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+            "rhea": [],
+            "rhea_master": [],
+            "ec": "3.2.1.21",
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000256",
+                "source": "ARBA",
+                "id": "ARBA00000448"
+              }
+            ],
+            "physiological_rhea": []
+          }
+        ],
+        "pubmed": [],
+        "pfam": [
+          "PF16640",
+          "PF03160",
+          "PF03425",
+          "PF00754",
+          "PF00933",
+          "PF01915"
+        ],
+        "interpro": [
+          "IPR032109",
+          "IPR038081",
+          "IPR003644",
+          "IPR005087",
+          "IPR051915",
+          "IPR000421",
+          "IPR008979",
+          "IPR017853",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783"
+        ],
+        "domain_annotations": [
+          {
+            "source": "UniProtKB",
+            "type": "Domain",
+            "description": "F5/8 type C",
+            "location": {
+              "start": {
+                "value": 69,
+                "modifier": "EXACT"
+              },
+              "end": {
+                "value": 230,
+                "modifier": "EXACT"
+              }
+            },
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000259",
+                "source": "PROSITE",
+                "id": "PS50022"
+              }
+            ]
+          }
+        ],
+        "query_batches": [
+          1
+        ],
+        "ncbi_mappings": [
+          {
+            "uniprot": "F4GY55",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "AEE44723.1",
+            "requested_nucleotide": "CP002666",
+            "nucleotide": null,
+            "protein": "AEE44723.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          },
+          {
+            "uniprot": "F4GY55",
+            "cross_reference_database": "RefSeq",
+            "requested_protein": "WP_013769752.1",
+            "requested_nucleotide": "NC_015514.1",
+            "nucleotide": null,
+            "protein": "WP_013769752.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "matched_annotations": {
+          "exact_reaction": false,
+          "name": "beta-glucosidase"
+        },
+        "match_types": [
+          "full_ec_annotation",
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "AEE44723.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "AEE44723.1"
+        ],
+        "ncbi_exact_sequence": [
+          "AEE44723.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/AEE44723.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "F4GY55",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "AEE44723.1",
+            "requested_nucleotide": "CP002666",
+            "nucleotide": null,
+            "protein": "AEE44723.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 1745,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BD8CE",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "VEH27113.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "VEH27113.1"
+        ],
+        "ncbi_exact_sequence": [
+          "VEH27113.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/VEH27113.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 1745,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BD8CE",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      },
+      {
+        "accession": "WP_013769752.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_013769752.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_013769752.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_013769752.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "F4GY55",
+            "cross_reference_database": "RefSeq",
+            "requested_protein": "WP_013769752.1",
+            "requested_nucleotide": "NC_015514.1",
+            "nucleotide": null,
+            "protein": "WP_013769752.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 1745,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BD8CE",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "AEE44723.1",
+      "F4GY55",
+      "VEH27113.1",
+      "WP_013769752.1"
+    ],
+    "exact_sequence_accessions": [
+      "AEE44723.1",
+      "F4GY55",
+      "VEH27113.1",
+      "WP_013769752.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "95abe1f189e0e15eba7a96cd04acfaa8cb33710bf2d37c0c1f1c85cd1d44ff90"
+  },
+  {
+    "accession": "F4H2G4",
+    "name": "Exo-alpha-(1->6)-L-arabinopyranosidase",
+    "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+    "taxonomy_id": 590998,
+    "sequence": "MTAPTATPAGPAPAPEGPPMTVTDTTAPTTDEAIRARVEDLLSRMTLDEKAGQLTQYFAFDLPPGEAAVGDLPQKPGEVDDALASGGAGSLLFVNDAARTNRLQRQAVDGSRHGIPVLFGYDVIHGLRTILPVPIALAASWDPETIERGQAVAAREARAVGIHWTFAPMVDIARDPRWGRIVEGAGEDPYLGSAVAAAQVRGFQGGRIGTPERVIAGPKHFAGYGAAIGGRDYDEVDLSDQQLRNVYLPPFKAAVDAGAGNIMTAYMPLNGVPATANAWLLKDVLRDEWGFDGFLVSDANAVRNLVTHGYAADLPDAAVRAVEVGLDLEMAISDPAYAHLPEAVESGAVSIEAVDACVRRILEVKVRLGLFEEPYVDEDRAAAVLADPAHRQVAREAAQRSAVLLRNDGRLLPLDPDALGSVAVIGPLADSKRDTLGPWVFDDDLDETVTILDGLRARLGDTTDVRYAPGVRPAQRTFPSMFEMFPGNATPDPEDFDDEAELARAVELARTSDVAVLVVGEWQGMIGEAASRSSLELPGRQLELLQAVAATGTPVVLLVMNGRPLDLRWAAQHVPAILDVWYPGTQGGTAVADLLVGDVAPGGKLPFTWPRTVGQVPMIYSHTTSFEPQNQGRRYWDEESTPLFPFGFGLGYGEFTYSDLRLDAETIPLDGSLTASVTVTNAGQHDGDEVVQLYVHQRHGSAARPVRELKGFQRIHLAAGESRTVELTIGPDELRYWSAAARGFVVDATTFDVGIGGDSTVPLTASFTTTA",
+    "length": 771,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [
+      "Bacteria",
+      "Bacillati",
+      "Actinomycetota",
+      "Actinomycetes",
+      "Micrococcales",
+      "Cellulomonadaceae",
+      "Cellulomonas"
+    ],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "Rhea 检索结果，需核验反应注释与方向",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [
+      "3.2.1.21"
+    ],
+    "reactions": [
+      {
+        "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+        "rhea": [],
+        "rhea_master": [],
+        "ec": "3.2.1.21",
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "ARBA",
+            "id": "ARBA00000448"
+          }
+        ],
+        "physiological_rhea": []
+      }
+    ],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+    "version": {
+      "firstPublicDate": "2011-06-28",
+      "lastAnnotationUpdateDate": "2026-11-04",
+      "lastSequenceUpdateDate": "2011-06-28",
+      "entryVersion": 63,
+      "sequenceVersion": 1
+    },
+    "source": "https://www.uniprot.org/uniprotkb/F4H2G4/entry",
+    "ncbi": [
+      "AEE47584.1",
+      "VEH36584.1"
+    ],
+    "interpro": [
+      "IPR051915",
+      "IPR026891",
+      "IPR017853",
+      "IPR019800",
+      "IPR002772",
+      "IPR036881",
+      "IPR001764",
+      "IPR036962",
+      "IPR013783"
+    ],
+    "pfam": [
+      "PF14310",
+      "PF00933",
+      "PF01915"
+    ],
+    "pdb": [],
+    "domain_annotations": [
+      {
+        "source": "UniProtKB",
+        "type": "Domain",
+        "description": "Fibronectin type III-like",
+        "location": {
+          "start": {
+            "value": 689,
+            "modifier": "EXACT"
+          },
+          "end": {
+            "value": 759,
+            "modifier": "EXACT"
+          }
+        },
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000259",
+            "source": "SMART",
+            "id": "SM01217"
+          }
+        ]
+      }
+    ],
+    "alphafold": [
+      "F4H2G4"
+    ],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": [
+        "https://alphafold.ebi.ac.uk/entry/F4H2G4"
+      ]
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "AEE47584.1",
+      "VEH36584.1"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "F4H2G4",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "AEE47584.1"
+        ],
+        "ncbi_exact_sequence": [
+          "AEE47584.1"
+        ],
+        "sequence_origin": "UniProtKB",
+        "length": 771,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "reviewed": false,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+        "source": "https://www.uniprot.org/uniprotkb/F4H2G4/entry",
+        "ec": [
+          "3.2.1.21"
+        ],
+        "reactions": [
+          {
+            "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+            "rhea": [],
+            "rhea_master": [],
+            "ec": "3.2.1.21",
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000256",
+                "source": "ARBA",
+                "id": "ARBA00000448"
+              }
+            ],
+            "physiological_rhea": []
+          }
+        ],
+        "pubmed": [],
+        "pfam": [
+          "PF14310",
+          "PF00933",
+          "PF01915"
+        ],
+        "interpro": [
+          "IPR051915",
+          "IPR026891",
+          "IPR017853",
+          "IPR019800",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783"
+        ],
+        "domain_annotations": [
+          {
+            "source": "UniProtKB",
+            "type": "Domain",
+            "description": "Fibronectin type III-like",
+            "location": {
+              "start": {
+                "value": 689,
+                "modifier": "EXACT"
+              },
+              "end": {
+                "value": 759,
+                "modifier": "EXACT"
+              }
+            },
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000259",
+                "source": "SMART",
+                "id": "SM01217"
+              }
+            ]
+          }
+        ],
+        "query_batches": [
+          1
+        ],
+        "ncbi_mappings": [
+          {
+            "uniprot": "F4H2G4",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "AEE47584.1",
+            "requested_nucleotide": "CP002666",
+            "nucleotide": null,
+            "protein": "AEE47584.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "matched_annotations": {
+          "exact_reaction": false,
+          "name": "Exo-alpha-(1->6)-L-arabinopyranosidase"
+        },
+        "match_types": [
+          "full_ec_annotation",
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "AEE47584.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "AEE47584.1"
+        ],
+        "ncbi_exact_sequence": [
+          "AEE47584.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/AEE47584.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "F4H2G4",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "AEE47584.1",
+            "requested_nucleotide": "CP002666",
+            "nucleotide": null,
+            "protein": "AEE47584.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 771,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BE2C3",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "VEH36584.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "VEH36584.1"
+        ],
+        "ncbi_exact_sequence": [
+          "VEH36584.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/VEH36584.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 771,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BE2C3",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "AEE47584.1",
+      "F4H2G4",
+      "VEH36584.1"
+    ],
+    "exact_sequence_accessions": [
+      "AEE47584.1",
+      "F4H2G4",
+      "VEH36584.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "ff1558b6285c5a6b5afb5cec74205f61494162e0693ec4ebd44a183bf502b143"
+  },
+  {
+    "accession": "F4H4T8",
+    "name": "beta-glucosidase",
+    "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+    "taxonomy_id": 590998,
+    "sequence": "MPHPYQDPALPVAERVADLVGRMTLPEKVGQMMQLDARGDVRGLVEDMHVGSILHASPEHLAEAHDLVARTRLQIPLLVGEDCIHGHSFFHGATIYPTQLGMAASWDRTLAERVARATAVEVAATGIHWTFSPVLCITRDLRWGRVDETFGEDPFLIGELASAMVAGYQGQGLHDPTAILATAKHFAGYSETQGGRDASEADISHRKLRSWFLPPFERVAREGCRTFMLGYQSTDGVPVTINEWLLSDVLRGEWGYTGTLITDWDNVGRMVWEQHIQPDHAHAAAAAVTAGNDMVMTTPQFFAGAQEAVAAGMLDEAAIDAAVARVLALKFELGLFEDPRRPDPARQAVVVASPEHTALNVEVARRSLVLLTNDGTLPLAGGLTADTSGRALPADRPRRVAVVGPNADDPDTTLGDWAGNSGQADWLPDGHPRDMVSTVLDGLRTHVPADWTVTHARGAEILTLEPDPAGAFFPDGQPRPPVVVPAEVDDAQIAEAVAAAQDADYVVAVVGDRIELVGEGRSTATLDLLGGQVALLDALEATGTPLVVVVVASKPLVLPPSAHRAAAILWAANPGMRGGQAVAEVLLGLVEPTGRLPISFAAHVGQQPTYYNQIPGQHGDRYADLTQRQPFAFGEGLSYTTVEYRDLRVLTPALDASGTVRAQVTVQNTGDRPTRETVQVYLHDVVTSATWAEKELKAYRLVDLAPGESVVVDLTLPVADCTIVDRHGRRVVEPGDFDLLVGPSSRDEVLLRGRFTVA",
+    "length": 758,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [
+      "Bacteria",
+      "Bacillati",
+      "Actinomycetota",
+      "Actinomycetes",
+      "Micrococcales",
+      "Cellulomonadaceae",
+      "Cellulomonas"
+    ],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "Rhea 检索结果，需核验反应注释与方向",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [
+      "3.2.1.21"
+    ],
+    "reactions": [
+      {
+        "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+        "rhea": [],
+        "rhea_master": [],
+        "ec": "3.2.1.21",
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000256",
+            "source": "ARBA",
+            "id": "ARBA00000448"
+          }
+        ],
+        "physiological_rhea": []
+      }
+    ],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+    "version": {
+      "firstPublicDate": "2011-06-28",
+      "lastAnnotationUpdateDate": "2026-11-04",
+      "lastSequenceUpdateDate": "2011-06-28",
+      "entryVersion": 61,
+      "sequenceVersion": 1
+    },
+    "source": "https://www.uniprot.org/uniprotkb/F4H4T8/entry",
+    "ncbi": [
+      "AEE44289.1",
+      "VEH26052.1",
+      "WP_013769319.1"
+    ],
+    "interpro": [
+      "IPR064410",
+      "IPR051915",
+      "IPR026891",
+      "IPR017853",
+      "IPR002772",
+      "IPR036881",
+      "IPR001764",
+      "IPR036962",
+      "IPR013783"
+    ],
+    "pfam": [
+      "PF14310",
+      "PF00933",
+      "PF01915"
+    ],
+    "pdb": [],
+    "domain_annotations": [
+      {
+        "source": "UniProtKB",
+        "type": "Domain",
+        "description": "Fibronectin type III-like",
+        "location": {
+          "start": {
+            "value": 676,
+            "modifier": "EXACT"
+          },
+          "end": {
+            "value": 745,
+            "modifier": "EXACT"
+          }
+        },
+        "evidence": [
+          {
+            "evidenceCode": "ECO:0000259",
+            "source": "SMART",
+            "id": "SM01217"
+          }
+        ]
+      }
+    ],
+    "alphafold": [
+      "F4H4T8"
+    ],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": [
+        "https://alphafold.ebi.ac.uk/entry/F4H4T8"
+      ]
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "AEE44289.1",
+      "VEH26052.1",
+      "WP_013769319.1"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "F4H4T8",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "AEE44289.1",
+          "WP_013769319.1"
+        ],
+        "ncbi_exact_sequence": [
+          "AEE44289.1",
+          "WP_013769319.1"
+        ],
+        "sequence_origin": "UniProtKB",
+        "length": 758,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "reviewed": false,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+        "source": "https://www.uniprot.org/uniprotkb/F4H4T8/entry",
+        "ec": [
+          "3.2.1.21"
+        ],
+        "reactions": [
+          {
+            "equation": "Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.",
+            "rhea": [],
+            "rhea_master": [],
+            "ec": "3.2.1.21",
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000256",
+                "source": "ARBA",
+                "id": "ARBA00000448"
+              }
+            ],
+            "physiological_rhea": []
+          }
+        ],
+        "pubmed": [],
+        "pfam": [
+          "PF14310",
+          "PF00933",
+          "PF01915"
+        ],
+        "interpro": [
+          "IPR064410",
+          "IPR051915",
+          "IPR026891",
+          "IPR017853",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783"
+        ],
+        "domain_annotations": [
+          {
+            "source": "UniProtKB",
+            "type": "Domain",
+            "description": "Fibronectin type III-like",
+            "location": {
+              "start": {
+                "value": 676,
+                "modifier": "EXACT"
+              },
+              "end": {
+                "value": 745,
+                "modifier": "EXACT"
+              }
+            },
+            "evidence": [
+              {
+                "evidenceCode": "ECO:0000259",
+                "source": "SMART",
+                "id": "SM01217"
+              }
+            ]
+          }
+        ],
+        "query_batches": [
+          1
+        ],
+        "ncbi_mappings": [
+          {
+            "uniprot": "F4H4T8",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "AEE44289.1",
+            "requested_nucleotide": "CP002666",
+            "nucleotide": null,
+            "protein": "AEE44289.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          },
+          {
+            "uniprot": "F4H4T8",
+            "cross_reference_database": "RefSeq",
+            "requested_protein": "WP_013769319.1",
+            "requested_nucleotide": "NC_015514.1",
+            "nucleotide": null,
+            "protein": "WP_013769319.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "matched_annotations": {
+          "exact_reaction": false,
+          "name": "beta-glucosidase"
+        },
+        "match_types": [
+          "full_ec_annotation",
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "AEE44289.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "AEE44289.1"
+        ],
+        "ncbi_exact_sequence": [
+          "AEE44289.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/AEE44289.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "F4H4T8",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "AEE44289.1",
+            "requested_nucleotide": "CP002666",
+            "nucleotide": null,
+            "protein": "AEE44289.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 758,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BDA1E",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "VEH26052.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "VEH26052.1"
+        ],
+        "ncbi_exact_sequence": [
+          "VEH26052.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/VEH26052.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 758,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BDA1E",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      },
+      {
+        "accession": "WP_013769319.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_013769319.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_013769319.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_013769319.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "F4H4T8",
+            "cross_reference_database": "RefSeq",
+            "requested_protein": "WP_013769319.1",
+            "requested_nucleotide": "NC_015514.1",
+            "nucleotide": null,
+            "protein": "WP_013769319.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 758,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BDA1E",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "AEE44289.1",
+      "F4H4T8",
+      "VEH26052.1",
+      "WP_013769319.1"
+    ],
+    "exact_sequence_accessions": [
+      "AEE44289.1",
+      "F4H4T8",
+      "VEH26052.1",
+      "WP_013769319.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+  },
+  {
+    "accession": "F4H7E6",
+    "name": "Beta-galactosidase",
+    "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+    "taxonomy_id": 590998,
+    "sequence": "MTTTRPSGRQFSDDFLWGSATASYQIEGAHDEGGRGPSIWDTFSRTPGKVLNGDTGDVAVDHYHRVPEDVEIMKSLGLQAYRFSIAWPRIQPTGSGEFNQAGLDFYSDLVDRLIAAGIKPVATLYHWDLPQPLEDEGGWANRATAYRFAEYARKLAEVLGKRVDLWTTLNEPWCSAFLGYASGVHAPGVTDPVKALRAVHHLNLAHGLAGRAIREVLGENAPVSITLNLHVTRAADDSADSVEAKRRIDTIANEVFLGPLLDGEYPKEVFADTAHLTDWSFVEPGDLELIRIPLTVLGVNYYSTGRVKKGSAAGADPGKPGPDGHRASEHSSWVGADEVEWLPQPGPHTAMGWNIEPDGLVDLLLELRDRYPSQPLAITENGAAFYDTVSEDGRVHDPERVGYLHDHVDAVGEAIDKGADVRAYFVWSLLDNFEWAYGYDRRFGIVRVDYDTHERIVKDSGLWYRELVRTRTIAPAEDAATYQP",
+    "length": 484,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [
+      "Bacteria",
+      "Bacillati",
+      "Actinomycetota",
+      "Actinomycetes",
+      "Micrococcales",
+      "Cellulomonadaceae",
+      "Cellulomonas"
+    ],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "Rhea 检索结果，需核验反应注释与方向",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [
+      "3.2.1.21"
+    ],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+    "version": {
+      "firstPublicDate": "2011-06-28",
+      "lastAnnotationUpdateDate": "2026-11-04",
+      "lastSequenceUpdateDate": "2011-06-28",
+      "entryVersion": 65,
+      "sequenceVersion": 1
+    },
+    "source": "https://www.uniprot.org/uniprotkb/F4H7E6/entry",
+    "ncbi": [
+      "AEE46907.1",
+      "VEH34528.1",
+      "WP_013771933.1"
+    ],
+    "interpro": [
+      "IPR033132",
+      "IPR017853",
+      "IPR001360"
+    ],
+    "pfam": [
+      "PF00232"
+    ],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [
+      "F4H7E6"
+    ],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": [
+        "https://alphafold.ebi.ac.uk/entry/F4H7E6"
+      ]
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "AEE46907.1",
+      "VEH34528.1",
+      "WP_013771933.1"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "F4H7E6",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "AEE46907.1",
+          "WP_013771933.1"
+        ],
+        "ncbi_exact_sequence": [
+          "AEE46907.1",
+          "WP_013771933.1"
+        ],
+        "sequence_origin": "UniProtKB",
+        "length": 484,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "reviewed": false,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_catalogue.json",
+        "source": "https://www.uniprot.org/uniprotkb/F4H7E6/entry",
+        "ec": [
+          "3.2.1.21"
+        ],
+        "reactions": [],
+        "pubmed": [],
+        "pfam": [
+          "PF00232"
+        ],
+        "interpro": [
+          "IPR033132",
+          "IPR017853",
+          "IPR001360"
+        ],
+        "domain_annotations": [],
+        "query_batches": [
+          1
+        ],
+        "ncbi_mappings": [
+          {
+            "uniprot": "F4H7E6",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "AEE46907.1",
+            "requested_nucleotide": "CP002666",
+            "nucleotide": null,
+            "protein": "AEE46907.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          },
+          {
+            "uniprot": "F4H7E6",
+            "cross_reference_database": "RefSeq",
+            "requested_protein": "WP_013771933.1",
+            "requested_nucleotide": "NC_015514.1",
+            "nucleotide": null,
+            "protein": "WP_013771933.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "matched_annotations": {
+          "exact_reaction": false,
+          "name": "Beta-galactosidase"
+        },
+        "match_types": [
+          "full_ec_annotation",
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "AEE46907.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "AEE46907.1"
+        ],
+        "ncbi_exact_sequence": [
+          "AEE46907.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/AEE46907.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [
+          {
+            "uniprot": "F4H7E6",
+            "cross_reference_database": "EMBL",
+            "requested_protein": "AEE46907.1",
+            "requested_nucleotide": "CP002666",
+            "nucleotide": null,
+            "protein": "AEE46907.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 484,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BE192",
+        "match_types": [
+          "protein_index_ec_match",
+          "sequence_cross_reference"
+        ]
+      },
+      {
+        "accession": "VEH34528.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "VEH34528.1"
+        ],
+        "ncbi_exact_sequence": [
+          "VEH34528.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/VEH34528.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 484,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BE192",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      },
+      {
+        "accession": "WP_013771933.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_013771933.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_013771933.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_013771933.1",
+        "channels": [],
+        "ncbi_mappings": [
+          {
+            "uniprot": "F4H7E6",
+            "cross_reference_database": "RefSeq",
+            "requested_protein": "WP_013771933.1",
+            "requested_nucleotide": "NC_015514.1",
+            "nucleotide": null,
+            "protein": "WP_013771933.1",
+            "protein_fetch_issue": null,
+            "cds_fetch_issue": null,
+            "status": "same_sequence",
+            "sequence_origin": "NCBI Protein"
+          }
+        ],
+        "length": 484,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BE192",
+        "match_types": [
+          "sequence_cross_reference"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "AEE46907.1",
+      "F4H7E6",
+      "VEH34528.1",
+      "WP_013771933.1"
+    ],
+    "exact_sequence_accessions": [
+      "AEE46907.1",
+      "F4H7E6",
+      "VEH34528.1",
+      "WP_013771933.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d"
+  },
+  {
+    "accession": "VEH26769.1",
+    "name": "Thermostable beta-glucosidase B",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": null,
+    "sequence": "MSTQTPRTTQADEAALLAALTTEEKVRLVVGAGLWSTTAVPRIGLRAMHLSDGPAGVRGVTDDPTETAASFPAPSALAATWDRDLADEVGALFAAEARRHGVDVVLAPQVNLQRTPVGGRHFECYSEDPLLTGEIAVHVVRSAQDRGVGMCVKHFVANDSETERTTYVSRVDERTLREVYLAPFERLVREARAWSVMGAYSGVDDGTTAAPVLEHRPLLTGVLKDEWGFDGVVVSDWVATNTVEDAAHGGLDLQMPGPDGPWGDGLLDAVRDGRVSGQTLDDKVLRVLRLAGRVGALDGVEPAGERRADVADVDVRAVLRRLVGRSMVVLRDTDHGLPAAPGDVRRVALLGPNAVSPFVQGGGSAYVRPERSATPADALAAAFAGAEVDVHAGAVSRMLPPQLDLAARCTDPDGQAGALVELLDADGTVLDARTTTSWGGWLRDVRADAVTVRLRTTVRLDEPGRHEVGVGTVGRHLVAIGGRVVSRGDRVVGAEVILDSSVNQPVPTTVVLDVTEPTTVEVDAHVQAVHPVGYASFARAELVHRTPGTTPDELLADAVAAAAAADLAVVVVGTNEEIESEGYDRTSLALPGTQDQLVKEVVAANPRTVVVVNAGAPVLLPWLDETPCVVWGWLGGQEWPEALADVLTGATEPSGRLPWTLPAHEDDVPVPDAVPVGGVVDYHEGVHVGYRSWLRLGRTPAAPFGHGLGWTTWDHEHAEVAARTGDGDLLVDVTVVNTGTRAGREVVQVYVEPPTGTGEDRPVRWLGGFAVVHAGPGGRATTRVHVRADALRTWDIESHGWVTPAGTYTLRVGRSSGDLRLSIDVDVPSSPAHPSAPAAGTP",
+    "length": 842,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+    "version": {},
+    "source": "https://www.ncbi.nlm.nih.gov/protein/VEH26769.1",
+    "ncbi": [
+      "VEH26769.1"
+    ],
+    "interpro": [],
+    "pfam": [],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "VEH26769.1"
+    ],
+    "ncbi_channels": [
+      "ec"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "VEH26769.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "VEH26769.1"
+        ],
+        "ncbi_exact_sequence": [
+          "VEH26769.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/VEH26769.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 842,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BE00C",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "VEH26769.1"
+    ],
+    "exact_sequence_accessions": [
+      "VEH26769.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df"
+  },
+  {
+    "accession": "VEH31959.1",
+    "name": "Thermostable beta-glucosidase B",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": null,
+    "sequence": "MSSRPPRRARTRLAVALATTAVVATAVPAAAAEPDLDREAEIAAELRPQSFPPVWWWDESEDDTERARDLLRRMTLDEKVDMMHGELNNYYGFYNGPIPRLGIPALTMADGPAGVRIANPDVNEQQATQLPAPIALAATWDRALAQQYGDVAGDEAFRTGHNVLLAPAVDIARVAQAGRAFEALGEDPLLSGTMGAGVIRGIQQHPVVADIKHYNVYTQETNRLSGGNAVVDERTLQEVYTRPFAIGVEEGRPGSAMCAFNKVNGVYACESDELLNQVLKTQLDFEGWVMSDYGATHSTVPAVLGGLDQEMPGNLTPEVGPGTCFFCGPLLDAVRSGQVPVSRIDDAVLRILRPMFGLGLFDHPPVIQPLPEQEHGEFARAVAERAIVLLKNDDAALPLTGAVGSIAVIGADADVVVAGGGSSLVRPTATVSPLQGIQERVGAGVQVTHVAGSDPVTSAALVPGPDPIPSDFLTSALGDGAGLRAEYFATDDFTGDTIADRTDPYAAINAGFFLFEGFNAQSPHFPPQTRDMGASIRWTGQLTAPVTGSYELAVTTTGTAVVYLDGEPVLTTPLGGAATPTTTTASVDLVAGVARDLRVEFVNAGPGGTDAGAVFQLGWTTPDGVVAPQASAAADAARSAQAAVVVVRDYSSEGGDKPDLDLPNGQVELIRQVAAANPRTVVVLTTGGAVQTSEWEDGVPAVVQSWFGGQEQGRAIARVLFGDANPSGRLPVTFPVDEESTPLSSEAQYPGAGLDQQFSEGIYVGYRGYEELGIEPQYPFGHGLSYTTFDYRNLRTTITNGAGSGDGPRLEVRVAVRNTGAVAGTETVQVYVGNLPTRRVETAPRVLAGWETVSLAPGERKQVTVTLSPESVSYWDVDRDRWQTPTGNVPVYVGSSSGDIRLQGTLRLGGNALLR",
+    "length": 915,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+    "version": {},
+    "source": "https://www.ncbi.nlm.nih.gov/protein/VEH31959.1",
+    "ncbi": [
+      "VEH31959.1",
+      "WP_013771207.1"
+    ],
+    "interpro": [],
+    "pfam": [],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "VEH31959.1",
+      "WP_013771207.1"
+    ],
+    "ncbi_channels": [
+      "ec"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "VEH31959.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "VEH31959.1"
+        ],
+        "ncbi_exact_sequence": [
+          "VEH31959.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/VEH31959.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 915,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BDFC8",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      },
+      {
+        "accession": "WP_013771207.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_013771207.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_013771207.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_013771207.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 915,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BDFC8",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "VEH31959.1",
+      "WP_013771207.1"
+    ],
+    "exact_sequence_accessions": [
+      "VEH31959.1",
+      "WP_013771207.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "2224a6ccb43745057a6570319641a9dd5d655162caa83117feceee5af32ff3bd"
+  },
+  {
+    "accession": "VEH34360.1",
+    "name": "Periplasmic beta-glucosidase precursor",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": null,
+    "sequence": "MTDLKLSGAVEADQRVQDLVERMTLEEKLAQIVGFWEKSDGEAVAPLQGEFTVERTLDEASRHGLGHLTRVYGTRPVDPASRARWLWAFQRRLVRETRMGIPALVHEECLTGLSAWRAATFPTPLAWGASFDPELVTQMGAAIGGSMRALGVHQGLAPVLDVIRDPRWGRVDECIGEDPYLVGTVGTSYVRGLQSTGVHATLKHFVGYSASQSGRNFGPVHAGPREVADVLLPPFEMAVRDGGVRSVMSSYTELDGIPTASDPSILTGILRDRWGFDGTVVADYFGVAFLQLLHHVAGDLGEAAGLALAAGVDIELPAGDAYLEPLAEAVRDGKVDEALVDRAVTRALLQKAELGLLDATFDDEPPTDVELDTPEHRRIALRLAEESVVLLSNDGTLPLRQGVRVAVIGPNADRPEAMFGCYSFVNHVLPHHPEVGVGIEVPTLRQALAAELGSASVLSARGCAVDDDDRSGFDDAVRVATEADVAVLVLGDHAGLFGRGTVGEGCDRDDLELPGVQRELAEAVLATGKPVVLVLLTGRPYAVGWAVERCAAVVQSFFPGEEGGPALAGVLSGRVNPSGRLPVSLPRSAGAQPYTYLHPALGGDGDVTNLSTRPVLPFGHGLSYTTFTHTDLAVEPITTTDGPLVVTVRVTNTGERGGDDVVQLYGRDVVASVTRPVAQLLGYQRVHLERGQTAVVELVVPAARLAFTDRTGERVVEPGDLELWVGPSCAERETQTRVTLTGGVHRITADDARWTSSVVR",
+    "length": 760,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+    "version": {},
+    "source": "https://www.ncbi.nlm.nih.gov/protein/VEH34360.1",
+    "ncbi": [
+      "VEH34360.1"
+    ],
+    "interpro": [],
+    "pfam": [],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "VEH34360.1"
+    ],
+    "ncbi_channels": [
+      "ec"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "VEH34360.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "VEH34360.1"
+        ],
+        "ncbi_exact_sequence": [
+          "VEH34360.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/VEH34360.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 760,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BD7F7",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "VEH34360.1"
+    ],
+    "exact_sequence_accessions": [
+      "VEH34360.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68"
+  },
+  {
+    "accession": "VEH34552.1",
+    "name": "Periplasmic beta-glucosidase precursor",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": null,
+    "sequence": "MADDVQPLPPYRDTALPLAERARDLLGRLELAEKVAFLHQRVPAVPRLGLAEFRTGTEALHGVAWLGTATTFPQPVGLAATWDTELVREVGEAVGTEVRAKHAQDPTVSLNVWAPVVNPLRHPAWGRNEEGWSEDPHLTATLATAYARGLRGDHPVYWRTVPTLKHLLAYGNETDRAVTSAQLPPRALHEYELPAFLGPVAAGVVGAVMPSYNLVNGRPTHVSGELIDALRDAAPGSLLFVSDAGAPTNLVTAERYHADHTTAAAAAIRAGVDSFTDHDADSSVSIARITAALDAGLLDEADVDRAVLRQLELRLATGELDPDLDPWAGIGAEALDAPGHRELARRASAAGVVILENDGVLPLREGTRVAVVGPHADQVCTDWYSGTPPYTVTIAQALAERYGAGHVTVVDGADRVALRSTTTGRYVRPADDGVLVADATTAAEDTHVDLTSWGEGIRTLRACRTGLLWSGSRWILHADASRVGGWVVQESFRVHDNGDDTVSVQHVGSGRWLVVQRDGGVLVADAPTPQQAERFTVRTVHAGHERAAAAARDADVVVLAVGNDPHLLGRETEDRPGLTLPLPQAELTRTVLDTGTPTVLAVVSSYPYVLGDLGDAAAAVVWSAHAGQELGHGLVDVLSGDVEPAGRLAQSWPADESHAGDLLCYDVVSGGLTYWYAPHAARWPFGHGRSYASVEYLGLTLDAPDGDAVASSTVTARVIVQNTGARPADEVVQLYAAAPGHRLPVPHRRLVAHRRVRLEPGETAEVTLDVAVQDLAVWDVTSASFVVEPGGYELHAGSSSGDLPLVADLKVAGAPVPPRTLLDGWVRAVDHDERHDVRLVPRDLDAGTAVAVAPGARSGWVLLRDVDLHGVHGVELTVGRTEPGPASVHVEVLEGRRWERVATAAVPDGGRWEWHDVAVAPAVALPTWGATDVRLVLAGPVRVGEVRGTRAG",
+    "length": 952,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+    "version": {},
+    "source": "https://www.ncbi.nlm.nih.gov/protein/VEH34552.1",
+    "ncbi": [
+      "VEH34552.1"
+    ],
+    "interpro": [],
+    "pfam": [],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "VEH34552.1"
+    ],
+    "ncbi_channels": [
+      "ec"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "VEH34552.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "VEH34552.1"
+        ],
+        "ncbi_exact_sequence": [
+          "VEH34552.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/VEH34552.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 952,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BE19A",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "VEH34552.1"
+    ],
+    "exact_sequence_accessions": [
+      "VEH34552.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "8095e9b0db5b77f25d885a84ad1b832d36add0ea038dbeb42f03f16634646fbf"
+  },
+  {
+    "accession": "VEH36083.1",
+    "name": "Periplasmic beta-glucosidase precursor",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": null,
+    "sequence": "MTDAPTPAWRDEALSADERADALVAAMTLDEKVSQLVGLWVGADASGAGVAPHQAEMTADGLGWSEVIADGLGQLTRPFGSAPVDPVAGARSLAASQAEIAAANRFGIPALVHEECLAGFAAWKATAYPVPLSWGASFDPELVERMAGRIGATMRAAGVHQGLAPVLDVTRDYRWGRTEETIGEDPYLVATVGTAYVRGLEQAGVVATLKHFAGYSASRAGRNLAPVSIGPRELADVILPPFEMAVREGGARSVMHSYAELDGVPSAADRRLLTTLLRDTWGFDGTLVADYFGIRFLHTLHGVAADDAHAATLALTAGVDVELPSVHCYGTPLRAALARGDVDEALVDRALRRVLRQKAELGLLDAGWDPLPADVDGLTLDDDEGRDLALRLARESVVLVTNPHAALPLAPGARVAVVGPLADDPYAMLGCYSFPAHVGVHHPDHAIGIDIPTVLGALRDAGVATTTARGCDVTDADRSGFTEAVEQARAADVVLAVVGDRAGLFGRGTSGEGCDATDLRLPGVQADLVRALLDTGTPVVLLLLTGRPYALGDLATRAAAVVQAFFPGQRGGQALAEVLTGAVSPSGRLPVSLPADPSGQPGTYLSQPLGRRTQVSDVDPTPAYAFGHGLSYASFDWDARLVGGPDWAVDGEALVEVDVTNTSTTAGADVVQLYLHDPVAQVTRPVVRLVGYGRVALAPGERARLTFTVPADVTAFTGLHGTRVVEPGDVELRVARSSADVHTTLAARLVGAERTVDHTRHLVTHVTVTSDAPEVVPA",
+    "length": 778,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+    "version": {},
+    "source": "https://www.ncbi.nlm.nih.gov/protein/VEH36083.1",
+    "ncbi": [
+      "VEH36083.1"
+    ],
+    "interpro": [],
+    "pfam": [],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "VEH36083.1"
+    ],
+    "ncbi_channels": [
+      "ec"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "VEH36083.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "VEH36083.1"
+        ],
+        "ncbi_exact_sequence": [
+          "VEH36083.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/VEH36083.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 778,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BE13E",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "VEH36083.1"
+    ],
+    "exact_sequence_accessions": [
+      "VEH36083.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "08b662239a2bbc1e3fcba90c8c70706328a5b8031a06f4bc7f1ba8031a1ca307"
+  },
+  {
+    "accession": "VEH36348.1",
+    "name": "Thermostable beta-glucosidase B",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": null,
+    "sequence": "MPHAPFDVERVLSALSLEEKASLTSGSDFWHTTGVERLDVPPVMVTDGPHGLRKQAQDADHLGLGSSVPATCFPTAAALGSTWDVDLVRRVGEALGRETRANDVAVLLGPGVNIKRTPLCGRNFEYVSEDPVVAGDLGAALVAGIQSQGVGTSLKHFAANNQETDRMRVSADVDERTLREIYLPAFERVVTKAQPWTVMCAYNKINGTYASEHHWLLTEVLRDEWGFEGLVVSDWGAVHDRVASLAAGLDLQMPAAGPRPDQEVVDAVRAGRLDEAVLDAAVRRVLHLVRRALPAVTGADAFDVDAHHALAREAAAAGAVLLKNDAVDGAPLLPLAGAEGLLVVGEFARTPRYQGAGSSQVNPTRLDDALGALRSATGLDVPFEPGFTISGGPTGDDDALRAAAVEAARAAGTVVVFLGLPGPDESEGYDRPRLGLPDNQVALLDAVADVNPRVVVVLANGSAVSLPWRDRAAAVLETWLGGQAGGAAVADLLLGSVAPSGRLAETVPHRLEDTPAFGSFPGEAGHVRYGEGVLVGYRWYDTRGVDVAYPFGHGLTYTTFRYGDVTAEVTGEGADVRVDVRATVANTGGRPGAEVVQVYVRDPEASVLRPAHELKAFAKVALEPGEQRTVAFTLTARDLAYWHPGLRRWAVEGGTFVVEVGASSRDVRGTATVEVVGEPLWGELTAWSTIEEWLAHPVGGPLLSEVLGGDDVPQLDEATAAMLAQTPARVFASFGLAPLTVEDLDALVEKARA",
+    "length": 753,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+    "version": {},
+    "source": "https://www.ncbi.nlm.nih.gov/protein/VEH36348.1",
+    "ncbi": [
+      "VEH36348.1"
+    ],
+    "interpro": [],
+    "pfam": [],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "VEH36348.1"
+    ],
+    "ncbi_channels": [
+      "ec"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "VEH36348.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "VEH36348.1"
+        ],
+        "ncbi_exact_sequence": [
+          "VEH36348.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/VEH36348.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 753,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00020BE1FC",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "VEH36348.1"
+    ],
+    "exact_sequence_accessions": [
+      "VEH36348.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77"
+  },
+  {
+    "accession": "WP_041553602.1",
+    "name": "beta-glucosidase BglX",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": null,
+    "sequence": "MTVTDTTAPTTDEAIRARVEDLLSRMTLDEKAGQLTQYFAFDLPPGEAAVGDLPQKPGEVDDALASGGAGSLLFVNDAARTNRLQRQAVDGSRHGIPVLFGYDVIHGLRTILPVPIALAASWDPETIERGQAVAAREARAVGIHWTFAPMVDIARDPRWGRIVEGAGEDPYLGSAVAAAQVRGFQGGRIGTPERVIAGPKHFAGYGAAIGGRDYDEVDLSDQQLRNVYLPPFKAAVDAGAGNIMTAYMPLNGVPATANAWLLKDVLRDEWGFDGFLVSDANAVRNLVTHGYAADLPDAAVRAVEVGLDLEMAISDPAYAHLPEAVESGAVSIEAVDACVRRILEVKVRLGLFEEPYVDEDRAAAVLADPAHRQVAREAAQRSAVLLRNDGRLLPLDPDALGSVAVIGPLADSKRDTLGPWVFDDDLDETVTILDGLRARLGDTTDVRYAPGVRPAQRTFPSMFEMFPGNATPDPEDFDDEAELARAVELARTSDVAVLVVGEWQGMIGEAASRSSLELPGRQLELLQAVAATGTPVVLLVMNGRPLDLRWAAQHVPAILDVWYPGTQGGTAVADLLVGDVAPGGKLPFTWPRTVGQVPMIYSHTTSFEPQNQGRRYWDEESTPLFPFGFGLGYGEFTYSDLRLDAETIPLDGSLTASVTVTNAGQHDGDEVVQLYVHQRHGSAARPVRELKGFQRIHLAAGESRTVELTIGPDELRYWSAAARGFVVDATTFDVGIGGDSTVPLTASFTTTA",
+    "length": 752,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+    "version": {},
+    "source": "https://www.ncbi.nlm.nih.gov/protein/WP_041553602.1",
+    "ncbi": [
+      "WP_041553602.1"
+    ],
+    "interpro": [],
+    "pfam": [],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "WP_041553602.1"
+    ],
+    "ncbi_channels": [
+      "ec"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "WP_041553602.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_041553602.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_041553602.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_041553602.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 752,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI0002E3D415",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "WP_041553602.1"
+    ],
+    "exact_sequence_accessions": [
+      "WP_041553602.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "9c5a1f6a853febe6df3a1feca2b31714919ce3cbedbf9de7db6ce5d1eae9362d"
+  },
+  {
+    "accession": "WP_272726027.1",
+    "name": "GH1 family beta-glucosidase",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": null,
+    "sequence": "MPDRTVRRTTSASALPVSRRDVLRLGGGALALGALAACTPDAGTPSPGASATPTWTPPASPMRLPDGFVLGAATSAFQVEGSTTADGRGRSIWDTFAAQPGNVRGGATGDPAADHYRRWEQDVDLMAELGLDGYRFSVAWPRIQPTGSGPVNPAGVDFYRRLVDRLLERGIEPAVTLYHWDLPQPLQDRGGWAARDTASRFADYAALVFDALPDVTGPWLTINEPKTTAYVGYGSGYHAPGIRDVDQMVAAVHHQLLGHGLAVRAFRASGASGRVGIALNLQPVYPAGEGAHEAAVRADAVENRLFLDPVLRGAYPDDALGDLPGQIPADPAVLDALVQDGDLATTSEPLDVLAIQYYGVTGVDSSGQNVQLYPTSDAPWQQIHPEGMYETLVRVRDDYPTAPALVVTENGIPDRTPDGTTDDAERVEFLRAHLQQVARAADDGVDVQAYYAWSLLDNFEWAEGLDQRWGLVHVDFATQERTPKASARWYAGVVAQRAVPPA",
+    "length": 502,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+    "version": {},
+    "source": "https://www.ncbi.nlm.nih.gov/protein/WP_272726027.1",
+    "ncbi": [
+      "WP_272726027.1"
+    ],
+    "interpro": [],
+    "pfam": [],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "WP_272726027.1"
+    ],
+    "ncbi_channels": [
+      "ec"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "WP_272726027.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_272726027.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_272726027.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_272726027.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 502,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI00234DC3C1",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "WP_272726027.1"
+    ],
+    "exact_sequence_accessions": [
+      "WP_272726027.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "104ba4d401a1c96814b00ff5c5d34cb4cfc2242b9d9619f4d86ba857fdd4fbcd"
+  },
+  {
+    "accession": "WP_273651948.1",
+    "name": "GH1 family beta-glucosidase",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": null,
+    "sequence": "MTTTRPSGRQFSDDFLWGSATASYQIEGAHDADGRGPSIWDTFSRTPGKVLNGDTGDVAVDHYHRVAQDVEIMQGLGLQAYRFSIAWPRIQPTGSGEFNQAGLDFYSDLVDRLIAAGIKPVVTLYHWDLPQPLEDEGGWANRETAYRFADYARKLAEVLGDRIHLWTTLNEPWCSAFLGYASGVHAPGVTDDVASLKAVHHLNLGHGLAGRAIREVLGEDAPISITLNLHVTRAATDSADDVEAKRRIDTIANEVFLGPLLDGEYPKEVFADTAHLTDWSFVQEGDLELIRIPLTVLGVNYYSTGRVQKGSGVRLAPGTPGPDGHRVSEHSPWVGAESVEWLPQPGPHTAMGWNQEPQGLVDLLLELRDRYPSQPLAITENGAAFYDTVSEDGRVHDAERVAYLHDHIDAVGEAIEKGADVRGYFVWSLLDNFEWAYGYDRRFGVVRVDYDTQERIVKDSGLWYRELLRTRTIAPAEWAAAIQP",
+    "length": 484,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+    "version": {},
+    "source": "https://www.ncbi.nlm.nih.gov/protein/WP_273651948.1",
+    "ncbi": [
+      "WP_273651948.1"
+    ],
+    "interpro": [],
+    "pfam": [],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "WP_273651948.1"
+    ],
+    "ncbi_channels": [
+      "ec"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "WP_273651948.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_273651948.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_273651948.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_273651948.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 484,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI0023589FA2",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "WP_273651948.1"
+    ],
+    "exact_sequence_accessions": [
+      "WP_273651948.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "9069513395092a3a2628406601886e4c885ab7147c30fb7f0ca3fa0dfc399b72"
+  },
+  {
+    "accession": "WP_273652121.1",
+    "name": "GH1 family beta-glucosidase",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": null,
+    "sequence": "MPDSTVRRTTWAASRPVSRRDVLRLGGGALAIGALAACTPGGDASPSPGASGTPSWTPPAEPMRLPDGFVLGAATSAFQVEGSTTADGRGASIWDTFAAQPGNVRGGATGDPAADHYRRWEQDVDLMTGLGLDGYRFSVAWPRIQPTGSGPVNRAGVDFYRRLVDRLLERGVEPAVTLYHWDLPQPLQDRGGWAARDTAARFADYAAVVFDALRDVPGPWLTINEPKTTAYVGYGSGYHAPGVSDVDQMIAAVHHQLLGHGLAVEAFRASGASGRVGIALNLQPVYAAGPGAQDAAVRADAVENRLFLDPVLRGTYPDDAIGDEPGQIRADPGVLDALVQDGDLATVSAPLDVLAIQYYGVTGVDVSGQNVQLYPTSDAPWQQLHPEGMYETLVRVRDDYPGVPPLVITENGIPDRTSEGTTDDAERVEFLRAHLQQVARAVDAGVDVRAYYAWSLLDNFEWAEGLDQRWGLVHVDFETQERTPKNSARWYADVVAQRAVPPA",
+    "length": 503,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+    "version": {},
+    "source": "https://www.ncbi.nlm.nih.gov/protein/WP_273652121.1",
+    "ncbi": [
+      "WP_273652121.1"
+    ],
+    "interpro": [],
+    "pfam": [],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "WP_273652121.1"
+    ],
+    "ncbi_channels": [
+      "ec"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "WP_273652121.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_273652121.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_273652121.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_273652121.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 503,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI0023598FBF",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "WP_273652121.1"
+    ],
+    "exact_sequence_accessions": [
+      "WP_273652121.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "ef1cc59eb804db38f7e0d64225c9c8beac5b3be01eefc204bb4c296ca622a09a"
+  },
+  {
+    "accession": "WP_273653304.1",
+    "name": "beta-glucosidase BglX",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": null,
+    "sequence": "MTVTDTTRATDESAIRARVDELLADMTIEEKAGQLTQYFAFDLPEGEAAVSDLPQKPGEVDDALACGGAGSLLFVNEAARTNRLQRQAVEGSRHGIPALFGYDVIHGLRTILPVPIALAASWDPDTIERGQAVAAREARAVGIHWTFAPMVDIARDPRWGRIVEGAGEDPYLGSAVAAAQVRGFQGECLGTPERVVAGPKHFAGYGAAIGGRDYDEVDLSDQQLRNVYLPPFKAAVDAGAGNIMTAYMPLNGVPATANEWLLKNVLRDEWGFDGFLVSDANAVRNLTTHGYAADLADAAARAASVGLDLEMAISDPAYAHLPQAVADGRVSIEAVDACVRRILEVKLRLGLFDDPFVDEDRAREVLADPAHRQVAREAAQRSAVLLRNEGHLLPLQADALSSVAVVGPLADSKRDTLGPWVFDYDLDETVTVLDGLRARLGDTADVRYAPGVRPAQRTFPSMFEMFPGNATPDPENFDDEAELARAVEVARSSDVAVVVVGEWQGMIGEAASRSSLELPGRQLELLQAVAATGTPVVLLVMNGRPLDLRWAAENVPAILDVWYPGTQGGTAVADLLLGDVAPGGKLPFSWPRTVGQVPMIYSHTTSFEPQNQGRRYWDEESTPLFPFGFGLGYGEFAYDDLRLDTETLPRDGRLTASVTVTNTGAHDGDEVVQLYLHQRHGRAARPVRELKGFRRVHLAAGESQTVTFEVGPDELRYWSAAARDWVVDVTTFDVGIGGDSTVPLTASFTTTA",
+    "length": 752,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+    "version": {},
+    "source": "https://www.ncbi.nlm.nih.gov/protein/WP_273653304.1",
+    "ncbi": [
+      "WP_273653304.1"
+    ],
+    "interpro": [],
+    "pfam": [],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "WP_273653304.1"
+    ],
+    "ncbi_channels": [
+      "ec"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "WP_273653304.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_273653304.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_273653304.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_273653304.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 752,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI0023598A81",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "WP_273653304.1"
+    ],
+    "exact_sequence_accessions": [
+      "WP_273653304.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "eec95e7811b3e9e38aa1f3e0724b676f835c767c5dfe3c1119bbd54e167242e9"
+  },
+  {
+    "accession": "WP_311836148.1",
+    "name": "GH1 family beta-glucosidase",
+    "organism": "Cellulomonas fimi",
+    "taxonomy_id": null,
+    "sequence": "MTPSRSFPDTFVWGSATAAYQIEGAASEGGRGPSIWDTFSHTPGRTLNGDTGDVAVDHYHRWRDDLAHMRAIGLRAYRFSVSWSRVQPGGSGKFNAEGLAFYSALVDALVEARIQPVVTLYHWDLPQELEDEGGWANRETAVRFGAYAERMARELGNRVTVWTTFNEPWCSAYLGYASGVHAPGRTDDAAALAAVHHLNLAHGLAARAIRGVLGDDARLSITLNLHVVRPDDPTSAADLDAVRRIDAVGNRAFLGPLLDGAYPDDLLADTAHVSDWSFVHDGDLATIRVPIDVLGVNYYSTNRVRHHAGEGERVQADGHGDSAASPWVGADDVDFLTQPGPYTAMGWNIDPNGMTELLVGLRERYPDQPLMVTENGAAFTDEVTPDGRVHDPQRVAYLHDHLAAVGSAIDAGADVRGYFVWSLLDNFEWGYGYERRFGIIHVDYGTQVRTWKDSAYWYRELLRTGSVPPVELARELA",
+    "length": 477,
+    "sequence_flag": null,
+    "fragment": null,
+    "sequence_completeness": "unreported",
+    "gene_names": [],
+    "lineage": [],
+    "reviewed": false,
+    "evidence": "C",
+    "reason": "NCBI 检索或数据库交叉引用支持，目标反应待验证。",
+    "exact_reaction_annotation": false,
+    "opposite_direction_only": false,
+    "related_reaction_ids": [],
+    "ec": [],
+    "reactions": [],
+    "pubmed": [],
+    "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+    "version": {},
+    "source": "https://www.ncbi.nlm.nih.gov/protein/WP_311836148.1",
+    "ncbi": [
+      "WP_311836148.1"
+    ],
+    "interpro": [],
+    "pfam": [],
+    "pdb": [],
+    "domain_annotations": [],
+    "alphafold": [],
+    "structure_links": {
+      "pdb": [],
+      "alphafold": []
+    },
+    "active_sites": [],
+    "experimental_site_annotations": [],
+    "conditions": [],
+    "performance": {},
+    "ncbi_exact_sequence": [
+      "WP_311836148.1"
+    ],
+    "ncbi_channels": [
+      "ec"
+    ],
+    "retrieval_evidence": [
+      {
+        "accession": "WP_311836148.1",
+        "secondary_accessions": [],
+        "ncbi_protein_ids": [
+          "WP_311836148.1"
+        ],
+        "ncbi_exact_sequence": [
+          "WP_311836148.1"
+        ],
+        "sequence_origin": [
+          "NCBI Protein"
+        ],
+        "reviewed": null,
+        "source_file": "rhea_30680_organism_b9cc035b3e343dbc_reaction_ncbi_retrieval.json",
+        "source": "https://www.ncbi.nlm.nih.gov/protein/WP_311836148.1",
+        "channels": [
+          "ec"
+        ],
+        "ncbi_mappings": [],
+        "length": 477,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported",
+        "uniparc_id": "UPI002892B8AE",
+        "match_types": [
+          "protein_index_ec_match"
+        ]
+      }
+    ],
+    "cluster_members": [
+      "WP_311836148.1"
+    ],
+    "exact_sequence_accessions": [
+      "WP_311836148.1"
+    ],
+    "uniprot_aliases": [],
+    "sequence_completeness_sources": [
+      "unreported"
+    ],
+    "sequence_id": "a93c699d8a8e0a2bca2e374fa486fdddd416447a83b2724cb90eaf34cc9345d9"
+  }
+]

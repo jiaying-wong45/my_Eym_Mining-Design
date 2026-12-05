@@ -1,0 +1,4606 @@
+{
+  "scope": "independent candidate management regression, outside enzyme discovery benchmark",
+  "accession": "Q8WZ42",
+  "sequence_sha256": "9ac9f493ed92b65cc3c170bb4a20c9666f2de6cb99c223fe58d4027f1f24e8af",
+  "length": 34350,
+  "retained": true,
+  "fragment": null,
+  "sequence_version": 4,
+  "source": {
+    "file": "sequence_length_validation_fixture_catalogue.json",
+    "requested_url": "https://rest.uniprot.org/uniprotkb/search?query=accession%3AQ8WZ42&format=json&size=500",
+    "query_urls": [
+      "https://rest.uniprot.org/uniprotkb/search?query=accession%3AQ8WZ42&format=json&size=500"
+    ],
+    "bytes": 1047158,
+    "sha256": "573ddaafbb303b2a7df77ec334065ed4e9bd340226fda016a967e47c149d958c",
+    "license": "UniProt CC BY 4.0",
+    "release": "2026_04",
+    "total_hits": 1,
+    "downloaded": 1,
+    "complete": true,
+    "page_count": 1,
+    "cache_hit": false
+  },
+  "refseq_cds": {
+    "transcript": "NM_001256850.1",
+    "protein": "NP_001243779.1",
+    "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?id=NM_001256850.1&db=nuccore&report=genbank&retmode=text",
+    "translation_verified": true,
+    "source_sha256": "7f1ed1f69d2ff1e8547b4eee6150bb7a740ad63807a46282c68bba3de0706d56",
+    "cds_length_aa": 34350,
+    "translation_sha256": "9ac9f493ed92b65cc3c170bb4a20c9666f2de6cb99c223fe58d4027f1f24e8af"
+  },
+  "domain_and_repeat_annotation_counts": {
+    "Domain": 285,
+    "Repeat": 38
+  },
+  "domain_coordinates": [
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 6,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 96,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 1"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 104,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 192,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 2"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 417,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 462,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Z-repeat 1"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 466,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 511,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Z-repeat 2"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 512,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 554,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Z-repeat 3"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 555,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 600,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Z-repeat 4"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 601,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 646,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Z-repeat 5"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 647,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 691,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Z-repeat 6"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 692,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 740,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Z-repeat 7"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 943,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 1031,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 3"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 1082,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 1172,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 4"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 1291,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 1382,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 5"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 1457,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 1546,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 6"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 1556,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 1646,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 7"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 1703,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 1793,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 8"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 1841,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 1928,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 9"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 2078,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 2167,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 10"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 2171,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 2262,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 11"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 2264,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 2354,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 12"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 2353,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 2443,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 13"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 2430,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 2529,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 14"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 2620,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 2703,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 15"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 2880,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 2965,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 16"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 2968,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 3050,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 17"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 3058,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 3141,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 18"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 3239,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 3327,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 19"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 3344,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 3432,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 20"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 3503,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 3586,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 21"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 3621,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 3712,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 22"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 4289,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 4376,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 23"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 4383,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 4471,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 24"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 4478,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 4566,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 25"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 4571,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 4659,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 26"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 4664,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 4753,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 27"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 4758,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 4846,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 28"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 4851,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 4936,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 29"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 4943,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 5032,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 30"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 5040,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 5128,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 31"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 5133,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 5221,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 32"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 5225,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 5314,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 33"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 5320,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 5408,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 34"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 5413,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 5501,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 35"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 5505,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 5594,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 36"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 5602,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 5690,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 37"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 5695,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 5783,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 38"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 5788,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 5877,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 39"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 5882,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 5970,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 40"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 5975,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 6063,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 41"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 6067,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 6156,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 42"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 6164,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 6252,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 43"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 6257,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 6347,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 44"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 6350,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 6440,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 45"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 6444,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 6534,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 46"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 6537,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 6626,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 47"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 6630,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 6721,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 48"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 6727,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 6815,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 49"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 6820,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 6908,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 50"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 6912,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 7001,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 51"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 7005,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 7093,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 52"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 7102,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 7190,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 53"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 7198,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 7286,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 54"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 7291,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 7380,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 55"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 7385,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 7473,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 56"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 7478,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 7567,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 57"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 7571,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 7662,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 58"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 7668,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 7756,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 59"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 7761,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 7849,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 60"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 7853,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 7942,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 61"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 7946,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 8035,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 62"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 8042,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 8133,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 63"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 8138,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 8229,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 64"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 8232,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 8321,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 65"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 8326,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 8414,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 66"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 8419,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 8508,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 67"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 8512,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 8603,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 68"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 8609,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 8697,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 69"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 8702,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 8790,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 70"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 8794,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 8883,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 71"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 8888,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 8976,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 72"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 8984,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 9074,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 73"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 9079,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 9168,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 74"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 9176,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 9265,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 75"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 9272,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 9361,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 76"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 9366,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 9470,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 77"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 9660,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 9755,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 78"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 9760,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 9851,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 79"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10216,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10242,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 1"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10244,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10270,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 2"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10272,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10298,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 3"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10300,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10326,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 4"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10327,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10353,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 5"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10355,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10381,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 6"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10508,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10534,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 7"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10536,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10562,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 8"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10592,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10618,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 9"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10878,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10904,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 10"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10906,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10930,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 11"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10932,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10958,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 12"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10960,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 10986,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 13"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 10987,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11014,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 14"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11363,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11396,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 15"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11397,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11421,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 16"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11453,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11479,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 17"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11481,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11507,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 18"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11509,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11535,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 19"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11537,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11563,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 20"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11565,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11591,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 21"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11657,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11683,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 22"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11703,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11729,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 23"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11745,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11771,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 24"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11775,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11801,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 25"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11836,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11862,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 26"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11864,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11890,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 27"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11893,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11919,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 28"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11929,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11955,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 29"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11966,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 11992,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 30"
+    },
+    {
+      "type": "Repeat",
+      "location": {
+        "start": {
+          "value": 11996,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 12022,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "PEVK 31"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 12041,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 12133,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 80"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 12138,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 12222,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 81"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 12233,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 12318,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 82"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 12499,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 12584,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 83"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 12590,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 12672,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 84"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 12766,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 12850,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 85"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 12945,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 13032,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 86"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 13120,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 13206,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 87"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 13210,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 13295,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 88"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 13299,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 13384,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 89"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 13388,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 13478,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 90"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 13479,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 13562,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 91"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 13565,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 13655,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 92"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 13659,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 13748,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 93"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 13749,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 13833,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 94"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 13927,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 14012,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 95"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 14019,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 14114,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 1"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 14120,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 14215,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 2"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 14221,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 14316,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 3"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 14417,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 14513,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 4"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 14517,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 14614,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 5"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 14615,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 14708,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 96"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 14713,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 14806,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 6"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 14812,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 14907,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 7"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 14913,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 15007,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 8"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 15010,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 15107,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 9"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 15113,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 15207,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 10"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 15214,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 15310,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 11"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 15314,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 15402,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 97"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 15409,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 15503,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 12"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 15509,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 15604,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 13"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 15608,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 15724,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 98"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 15731,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 15826,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 14"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 15832,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 15926,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 15"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 15929,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 16025,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 16"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 16029,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 16119,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 99"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 16126,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 16218,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 17"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 16224,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 16318,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 18"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 16322,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 16420,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 100"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 16427,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 16522,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 19"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 16528,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 16628,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 20"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 16634,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 16734,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 21"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 16727,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 16834,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 101"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 16841,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 16934,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 22"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 16941,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 17041,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 23"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 17044,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 17139,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 102"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 17147,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 17240,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 24"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 17246,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 17345,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 25"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 17348,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 17445,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 26"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 17449,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 17536,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 103"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 17545,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 17640,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 27"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 17646,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 17741,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 28"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 17745,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 17834,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 104"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 17842,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 17935,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 29"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 17941,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 18036,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 30"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 18042,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 18139,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 31"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 18143,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 18228,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 105"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 18239,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 18333,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 32"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 18339,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 18431,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 33"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 18435,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 18526,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 106"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 18533,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 18632,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 34"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 18633,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 18727,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 35"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 18733,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 18829,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 36"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 18833,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 18924,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 107"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 18931,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 19025,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 37"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 19030,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 19124,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 38"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 19128,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 19219,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 108"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 19226,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 19321,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 39"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 19325,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 19420,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 40"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 19426,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 19527,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 41"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 19531,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 19617,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 109"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 19628,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 19722,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 42"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 19728,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 19823,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 43"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 19826,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 19914,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 110"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 19921,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 20017,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 44"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 20018,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 20116,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 45"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 20119,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 20217,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 46"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 20220,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 20311,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 111"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 20318,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 20411,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 47"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 20417,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 20512,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 48"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 20518,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 20613,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 49"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 20716,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 20813,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 50"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 20814,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 20908,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 51"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 20893,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 20996,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 112"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 21006,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 21101,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 52"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 21105,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 21200,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 53"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 21203,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 21299,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 54"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 21303,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 21395,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 113"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 21402,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 21495,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 55"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 21501,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 21596,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 56"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 21602,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 21697,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 57"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 21701,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 21793,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 114"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 21797,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 21891,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 58"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 21894,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 21986,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 59"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 21990,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 22083,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 115"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 22088,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 22182,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 60"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 22188,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 22283,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 61"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 22286,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 22382,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 62"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 22386,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 22477,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 116"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 22484,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 22578,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 63"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 22584,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 22679,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 64"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 22685,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 22781,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 65"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 22785,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 22874,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 117"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 22881,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 22976,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 66"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 22978,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 23071,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 67"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 23075,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 23163,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 118"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 23170,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 23264,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 68"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 23270,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 23364,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 69"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 23368,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 23463,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 70"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 23468,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 23555,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 119"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 23566,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 23660,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 71"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 23666,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 23761,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 72"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 23767,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 23863,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 73"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 23867,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 23954,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 120"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 23963,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 24057,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 74"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 24060,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 24153,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 75"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 24157,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 24241,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 121"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 24252,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 24346,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 76"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 24352,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 24446,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 77"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 24450,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 24546,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 78"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 24550,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 24641,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 122"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 24648,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 24742,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 79"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 24748,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 24843,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 80"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 24849,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 24945,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 81"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 24949,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 25038,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 123"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 25045,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 25139,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 82"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 25142,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 25235,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 83"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 25239,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 25325,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 124"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 25335,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 25428,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 84"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 25434,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 25529,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 85"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 25532,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 25627,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 86"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 25632,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 25722,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 125"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 25731,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 25825,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 87"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 25831,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 25926,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 88"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 25932,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 26028,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 89"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 26032,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 26121,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 126"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 26128,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 26222,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 90"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 26225,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 26318,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 91"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 26322,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 26410,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 127"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 26417,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 26510,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 92"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 26516,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 26611,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 93"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 26614,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 26710,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 94"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 26714,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 26801,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 128"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 26812,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 26906,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 95"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 26912,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 27007,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 96"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 27013,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 27107,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 97"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 27101,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 27196,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 129"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 27205,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 27296,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 98"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 27302,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 27392,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 99"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 27499,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 27593,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 100"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 27599,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 27694,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 101"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 27697,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 27793,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 102"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 27797,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 27888,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 130"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 27895,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 27989,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 103"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 27995,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 28090,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 104"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 28096,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 28192,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 105"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 28196,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 28286,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 131"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 28295,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 28389,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 106"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 28392,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 28484,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 107"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 28488,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 28577,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 132"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 28583,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 28680,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 108"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 28686,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 28781,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 109"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 28784,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 28879,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 110"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 28882,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 28974,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 133"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 28979,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 29071,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 111"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 29081,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 29177,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 112"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 29180,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 29278,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 113"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 29282,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 29367,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 134"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 29378,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 29473,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 114"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 29475,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 29568,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 115"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 29568,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 29663,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 135"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 29670,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 29764,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 116"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 29770,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 29865,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 117"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 29868,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 29967,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 118"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 29971,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 30059,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 136"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 30070,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 30163,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 119"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 30169,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 30265,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 120"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 30271,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 30367,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 121"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 30371,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 30460,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 137"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 30467,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 30561,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 122"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 30564,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 30658,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 123"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 30663,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 30754,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 138"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 30761,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 30855,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 124"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 30861,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 30956,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 125"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 30962,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 31058,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 126"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 31061,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 31150,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 139"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 31158,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 31254,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 127"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 31258,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 31354,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 128"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 31360,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 31455,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 129"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 31460,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 31548,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 140"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 31653,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 31748,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 130"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 31754,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 31849,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 131"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 31855,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 31945,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 141"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 31955,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 32046,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 142"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 32051,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 32144,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Fibronectin type-III 132"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 32178,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 32432,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Protein kinase"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 32496,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 32584,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 143"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 32617,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 32710,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 144"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 32722,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 32811,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 145"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 33301,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 33391,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 146"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 33488,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 33576,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 147"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 33645,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 33732,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 148"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 33779,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 33867,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 149"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 33963,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 34052,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 150"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 34061,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 34149,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 151"
+    },
+    {
+      "type": "Domain",
+      "location": {
+        "start": {
+          "value": 34256,
+          "modifier": "EXACT"
+        },
+        "end": {
+          "value": 34344,
+          "modifier": "EXACT"
+        }
+      },
+      "description": "Ig-like 152"
+    }
+  ],
+  "pfam": [
+    "PF00041",
+    "PF07679",
+    "PF00069",
+    "PF02818",
+    "PF18362",
+    "PF09042"
+  ],
+  "interpro": [
+    "IPR003961",
+    "IPR036116",
+    "IPR007110",
+    "IPR036179",
+    "IPR013783",
+    "IPR013098",
+    "IPR003599",
+    "IPR003598",
+    "IPR013106",
+    "IPR064674",
+    "IPR011009",
+    "IPR040849",
+    "IPR004168",
+    "IPR000719",
+    "IPR015129",
+    "IPR008266"
+  ],
+  "model_status": {
+    "composition_inputs_accepted": true,
+    "length_risks_by_model": {
+      "kcat": [
+        "length_outside_training_range"
+      ],
+      "Tm": [
+        "length_outside_training_range"
+      ],
+      "solubility": [
+        "length_outside_training_range"
+      ]
+    },
+    "ezhit_author_truncation_at_aa": 1022,
+    "ezhit_full_length_score": "not_computed",
+    "ezhit_completed_library_max_length_aa": 2070,
+    "predictions_for_this_fixture": "not_requested"
+  }
+}

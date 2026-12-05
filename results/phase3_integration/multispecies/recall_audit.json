@@ -1,0 +1,195 @@
+{
+  "30680": {
+    "channels": {
+      "annotation": {
+        "candidate_sha256": "00950d188d4d138fd7c4f405abc72a7e23b780263eb5ada94b0a81439ab1ac32",
+        "status": "complete",
+        "complete": true,
+        "candidate_count": 21,
+        "known_positives": 2,
+        "known_positive_hits": 2,
+        "recall_lower_bound": 1.0,
+        "positive_accession_matches": {
+          "F4H7E6": "F4H7E6",
+          "F4H4T8": "F4H4T8"
+        },
+        "known_positives_in_frozen_library": 2,
+        "positives_recalled_within_frozen_library": [
+          "F4H4T8",
+          "F4H7E6"
+        ]
+      },
+      "reaction_similarity": {
+        "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "status": "complete",
+        "complete": true,
+        "candidate_count": 0,
+        "known_positives": 2,
+        "known_positive_hits": 0,
+        "recall_lower_bound": 0.0,
+        "positive_accession_matches": {
+          "F4H7E6": null,
+          "F4H4T8": null
+        },
+        "candidate_sequences_absent_from_annotation_output": 0,
+        "positives_absent_from_annotation_output": [],
+        "annotation_baseline_complete": true,
+        "known_positives_in_frozen_library": 2,
+        "positives_recalled_within_frozen_library": []
+      },
+      "homology": {
+        "candidate_sha256": "95975660fd83ae7fd5c3fedced876cd1e3d73458c76038be253dca1edbbb2589",
+        "status": "complete",
+        "complete": true,
+        "candidate_count": 17,
+        "known_positives": 2,
+        "known_positive_hits": 2,
+        "recall_lower_bound": 1.0,
+        "positive_accession_matches": {
+          "F4H7E6": "F4H7E6",
+          "F4H4T8": "F4H4T8"
+        },
+        "seed_positive_exact_sequence_overlap": [],
+        "candidate_sequences_absent_from_annotation_output": 6,
+        "positives_absent_from_annotation_output": [],
+        "annotation_baseline_complete": true,
+        "known_positives_in_frozen_library": 2,
+        "positives_recalled_within_frozen_library": [
+          "F4H4T8",
+          "F4H7E6"
+        ]
+      },
+      "ezhit": {
+        "candidate_sha256": "d8c81b63560b2b8860322915211afa0fa882641ef3b32342a1d88c1d5449a4f8",
+        "status": "incomplete",
+        "complete": false,
+        "candidate_count": 1,
+        "known_positives": 2,
+        "known_positive_hits": 0,
+        "recall_lower_bound": 0.0,
+        "positive_accession_matches": {
+          "F4H7E6": null,
+          "F4H4T8": null
+        },
+        "candidate_sequences_absent_from_annotation_output": 1,
+        "positives_absent_from_annotation_output": [],
+        "annotation_baseline_complete": true,
+        "known_positives_in_frozen_library": 2,
+        "positives_recalled_within_frozen_library": []
+      }
+    },
+    "shared_homology_ezhit_library": {
+      "manifest_sha256": "19c0fd6568c569809b9b2da4caa76f2e578ee856303ec26141596a7c08fe4437",
+      "complete": true,
+      "assay_positives_present": [
+        "F4H4T8",
+        "F4H7E6"
+      ],
+      "assay_positives": 2
+    }
+  },
+  "58149": {
+    "channels": {
+      "annotation": {
+        "candidate_sha256": "d74a96f02381f659ca9c709221286807bf2cdac8fb19370ee14fd455909e91c4",
+        "status": "complete",
+        "complete": true,
+        "candidate_count": 638,
+        "known_positives": 8,
+        "known_positive_hits": 2,
+        "recall_lower_bound": 0.25,
+        "positive_accession_matches": {
+          "EH4(67)": "AMK51965.1",
+          "EH5(67)": "AMK51986.1",
+          "EH6(66)": null,
+          "EH10(58)": null,
+          "EH12(51)": null,
+          "EH20(37)": null,
+          "EH23(34)": null,
+          "EH29(31)": null
+        },
+        "known_positives_in_frozen_library": 0,
+        "positives_recalled_within_frozen_library": []
+      },
+      "reaction_similarity": {
+        "candidate_sha256": "f5e5d5178e29976caa6d9369ac2b391263b86380b15e473a676aff8e7681b5fd",
+        "status": "complete",
+        "complete": true,
+        "candidate_count": 1,
+        "known_positives": 8,
+        "known_positive_hits": 0,
+        "recall_lower_bound": 0.0,
+        "positive_accession_matches": {
+          "EH4(67)": null,
+          "EH5(67)": null,
+          "EH6(66)": null,
+          "EH10(58)": null,
+          "EH12(51)": null,
+          "EH20(37)": null,
+          "EH23(34)": null,
+          "EH29(31)": null
+        },
+        "candidate_sequences_absent_from_annotation_output": 1,
+        "positives_absent_from_annotation_output": [],
+        "annotation_baseline_complete": true,
+        "known_positives_in_frozen_library": 0,
+        "positives_recalled_within_frozen_library": []
+      },
+      "homology": {
+        "candidate_sha256": "8ba63c37e53ef036056e997600ce2c1c97ffd407ecc1809ab52232fca3994c0f",
+        "status": "complete",
+        "complete": true,
+        "candidate_count": 76,
+        "known_positives": 8,
+        "known_positive_hits": 0,
+        "recall_lower_bound": 0.0,
+        "positive_accession_matches": {
+          "EH4(67)": null,
+          "EH5(67)": null,
+          "EH6(66)": null,
+          "EH10(58)": null,
+          "EH12(51)": null,
+          "EH20(37)": null,
+          "EH23(34)": null,
+          "EH29(31)": null
+        },
+        "seed_positive_exact_sequence_overlap": [],
+        "candidate_sequences_absent_from_annotation_output": 74,
+        "positives_absent_from_annotation_output": [],
+        "annotation_baseline_complete": true,
+        "known_positives_in_frozen_library": 0,
+        "positives_recalled_within_frozen_library": []
+      },
+      "ezhit": {
+        "candidate_sha256": "5ed72cebce78e0607de2f61de97b6a4d1ef61694ea39f6cab19a5b020a468407",
+        "status": "incomplete",
+        "complete": false,
+        "candidate_count": 853,
+        "known_positives": 8,
+        "known_positive_hits": 0,
+        "recall_lower_bound": 0.0,
+        "positive_accession_matches": {
+          "EH4(67)": null,
+          "EH5(67)": null,
+          "EH6(66)": null,
+          "EH10(58)": null,
+          "EH12(51)": null,
+          "EH20(37)": null,
+          "EH23(34)": null,
+          "EH29(31)": null
+        },
+        "candidate_sequences_absent_from_annotation_output": 853,
+        "positives_absent_from_annotation_output": [],
+        "annotation_baseline_complete": true,
+        "known_positives_in_frozen_library": 0,
+        "positives_recalled_within_frozen_library": []
+      }
+    },
+    "shared_homology_ezhit_library": {
+      "manifest_sha256": "19c0fd6568c569809b9b2da4caa76f2e578ee856303ec26141596a7c08fe4437",
+      "complete": true,
+      "assay_positives_present": [],
+      "assay_positives": 8
+    }
+  }
+}

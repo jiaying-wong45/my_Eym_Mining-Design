@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from enzyme_miner.drfp_index import build_index, fingerprint_smiles, query_index
+from enzyme_miner.drfp_index import build_index, classify_hydrolysis, fingerprint_smiles, query_index
 from enzyme_miner.mining_similarity import catalytic_annotation
 from enzyme_miner.sources import digest, write_json
 
@@ -79,3 +79,6 @@ class ExpandedDrfpTests(unittest.TestCase):
                 "CATALYTIC ACTIVITY: Xref=Rhea:RHEA:202; Evidence={ECO:0000269|PubMed:200};")
         selected = catalytic_annotation(text, {"master": 200, "rhea": 202, "bidirectional": 203})
         self.assertEqual([row["experimental_pubmed_for_source_reaction"] for row in selected], [[], ["200"]])
+
+    def test_aliphatic_lactone_hydrolysis_extends_index_scope(self):
+        self.assertEqual(classify_hydrolysis(["O", "O=C1CCCO1"], ["O=C(O)CCCO"]), "aliphatic_lactone")

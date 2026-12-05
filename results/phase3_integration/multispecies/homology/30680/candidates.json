@@ -1,0 +1,1621 @@
+[
+  {
+    "sequence_id": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+    "accession": "F4H7E6",
+    "sequence": "MTTTRPSGRQFSDDFLWGSATASYQIEGAHDEGGRGPSIWDTFSRTPGKVLNGDTGDVAVDHYHRVPEDVEIMKSLGLQAYRFSIAWPRIQPTGSGEFNQAGLDFYSDLVDRLIAAGIKPVATLYHWDLPQPLEDEGGWANRATAYRFAEYARKLAEVLGKRVDLWTTLNEPWCSAFLGYASGVHAPGVTDPVKALRAVHHLNLAHGLAGRAIREVLGENAPVSITLNLHVTRAADDSADSVEAKRRIDTIANEVFLGPLLDGEYPKEVFADTAHLTDWSFVEPGDLELIRIPLTVLGVNYYSTGRVKKGSAAGADPGKPGPDGHRASEHSSWVGADEVEWLPQPGPHTAMGWNIEPDGLVDLLLELRDRYPSQPLAITENGAAFYDTVSEDGRVHDPERVGYLHDHVDAVGEAIDKGADVRAYFVWSLLDNFEWAYGYDRRFGIVRVDYDTHERIVKDSGLWYRELVRTRTIAPAEDAATYQP",
+    "length": 484,
+    "records": [
+      {
+        "accession": "F4H7E6",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771933.1;",
+        "genbank": "CP002666;",
+        "length": 484,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Beta-galactosidase (EC 3.2.1.21)",
+        "pfam": [
+          "PF00232",
+          ""
+        ],
+        "interpro": [
+          "IPR033132",
+          "IPR017853",
+          "IPR001360",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.2.1.21",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "65",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q08638",
+        "reference_reaction": "Cellobiose hydrolysis",
+        "identity": 0.469,
+        "query_coverage": 0.98,
+        "target_coverage": 0.952,
+        "evalue": 3.488e-130,
+        "bitscore": 419.0,
+        "alignment_length": 461,
+        "query_start": 4,
+        "query_end": 440,
+        "target_start": 9,
+        "target_end": 469
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00232.25",
+        "start": 9,
+        "end": 471,
+        "profile_start": 3,
+        "profile_end": 455,
+        "profile_coverage": 0.9912472647702407,
+        "protein_coverage": 0.9566115702479339,
+        "bitscore": 490.5224914550781,
+        "independent_evalue": 8.379370863691362e-151,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00232",
+        "seed_accessions": [
+          "Q08638"
+        ],
+        "interpro": "IPR001360"
+      }
+    ]
+  },
+  {
+    "sequence_id": "4ad084d846c6050314e72c50b29d6db0284015ea1b77f2cdd5eb697901fe3cd8",
+    "accession": "P42403",
+    "sequence": "MIHQHPESFPKHFLWGSASAAYQIEGAWNEDGKGPSVWDVFTKIPGKTFKGTNGEIAVDHYHRFKEDVALMAEMGLKAYRFSVSWPRVFPKGKGEINEAGLAFYDSLIDELLSHHIEPVLTLYHWDLPQALMDEYGGFESRNIIEDFNHYCITLYKRFGDRVKYWVTLNEQNYNFNHGFITAMHPPGVKDRKRFYEANHIAFLANAKAIESFREYVPEGKIGPSFAYSPAYPLSSHPEDILAFENAEEFTNNWWLDMYCWGTYPQIPFRCLEKQGWAPTIEAGDMDLLAKGKPDFVGVNYYQTITYERNPLDGVSEGKMNTTGQKGTNQETGIPGVFKTKKNPHLTTSNWDWTIDPIGLRIGLRRITSRYQLPVFITENGLGEFDKVEDGTVQDDYRIDYLRSHLEQCRQAISDGVDLIGYCSWSFTDLLSWLNGYQKRYGFVYVNRDEESTSDLKRLKKKSFYWYQDVIKTNGESL",
+    "length": 477,
+    "records": [
+      {
+        "accession": "P42403",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_388223.1;WP_003246242.1;",
+        "genbank": "D30762;D50453;AL009126;M21672;",
+        "length": 477,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Aryl-phospho-beta-D-glucosidase BglC (EC 3.2.1.86) (6-phospho-beta-glucosidase)",
+        "pfam": [
+          "PF00232",
+          ""
+        ],
+        "interpro": [
+          "IPR033132",
+          "IPR017853",
+          "IPR001360",
+          "IPR018120",
+          ""
+        ],
+        "rhea": "RHEA:10772",
+        "ec": "3.2.1.86",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=6-phospho-beta-D-glucosyl-(1->4)-D-glucose + H2O = D-glucose 6-phosphate + D-glucose; Xref=Rhea:RHEA:10772, ChEBI:CHEBI:4167, ChEBI:CHEBI:15377, ChEBI:CHEBI:58312, ChEBI:CHEBI:61548; EC=3.2.1.86;",
+        "sequence_version": "1",
+        "entry_version": "143",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q08638",
+        "reference_reaction": "Cellobiose hydrolysis",
+        "identity": 0.401,
+        "query_coverage": 0.993,
+        "target_coverage": 0.987,
+        "evalue": 7.656e-98,
+        "bitscore": 325.0,
+        "alignment_length": 471,
+        "query_start": 1,
+        "query_end": 443,
+        "target_start": 4,
+        "target_end": 474
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00232.25",
+        "start": 7,
+        "end": 474,
+        "profile_start": 3,
+        "profile_end": 456,
+        "profile_coverage": 0.9934354485776805,
+        "protein_coverage": 0.9811320754716981,
+        "bitscore": 658.8796997070312,
+        "independent_evalue": 7.123990768149338e-202,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00232",
+        "seed_accessions": [
+          "Q08638"
+        ],
+        "interpro": "IPR001360"
+      }
+    ]
+  },
+  {
+    "sequence_id": "b45bf3ea9a5906ef0758265159bc7dccc4a825b6f929d0c49ebe59047fcb02eb",
+    "accession": "O05508",
+    "sequence": "MAHTEQYRFPKDFWWGSSASATQMEGAADRDGKGQNIWDYWFEKEPHRFFDHVGPADTSQFYDNYKEDIRLMKELGHNSFRMSISWSRLIPNGTGEINDKAADFYNNVIDELIANGIEPFVNLFHFDMPMALQKIGGWVNRETVDAYENYARTCFRLFGGRVKKWFTHNEPIVPVEGGYLYDFHYPNKVDFKEAVQVGFHTMLSSARAIQAYREMKQDGKIGIILNLTPSYPRSSHPADVKAGEIADAFFNRSFLDPSVKGEFPKELVDILKHEGFMPDYNAEDLDIIKKNTVDLLGVNYYQPRRVKAKEHLPNPDAPFLPDRYFDPYVMPGRKMNPHRGWEIYEKGVYDILINLKENYGNIECFISENGMGVEGEERFRDEQGIIQDDYRIEFIKEHLKWIHRAIQEGSNVKGYHLWTFMDNWSWTNAYKNRYGFVSVNLEKDGERTVKKSGKWFKEVAEHSGF",
+    "length": 465,
+    "records": [
+      {
+        "accession": "O05508",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_388465.1;WP_003243625.1;",
+        "genbank": "D88802;AL009126;",
+        "length": 465,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "6-phospho-beta-glucosidase GmuD (EC 3.2.1.86) (Aryl-phospho-beta-D-glucosidase BglD) (Glucomannan utilization protein D)",
+        "pfam": [
+          "PF00232",
+          ""
+        ],
+        "interpro": [
+          "IPR017853",
+          "IPR001360",
+          "IPR018120",
+          ""
+        ],
+        "rhea": "RHEA:10772",
+        "ec": "3.2.1.86",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=6-phospho-beta-D-glucosyl-(1->4)-D-glucose + H2O = D-glucose 6-phosphate + D-glucose; Xref=Rhea:RHEA:10772, ChEBI:CHEBI:4167, ChEBI:CHEBI:15377, ChEBI:CHEBI:58312, ChEBI:CHEBI:61548; EC=3.2.1.86;",
+        "sequence_version": "1",
+        "entry_version": "135",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q08638",
+        "reference_reaction": "Cellobiose hydrolysis",
+        "identity": 0.369,
+        "query_coverage": 0.987,
+        "target_coverage": 0.985,
+        "evalue": 8.891e-94,
+        "bitscore": 314.0,
+        "alignment_length": 458,
+        "query_start": 5,
+        "query_end": 444,
+        "target_start": 8,
+        "target_end": 465
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00232.25",
+        "start": 7,
+        "end": 464,
+        "profile_start": 3,
+        "profile_end": 456,
+        "profile_coverage": 0.9934354485776805,
+        "protein_coverage": 0.9849462365591398,
+        "bitscore": 464.1480712890625,
+        "independent_evalue": 8.390476846417076e-143,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00232",
+        "seed_accessions": [
+          "Q08638"
+        ],
+        "interpro": "IPR001360"
+      }
+    ]
+  },
+  {
+    "sequence_id": "34b0bb9af03740636ba36144c830bf7b9020e609f670d4f3c6e486755162b2e4",
+    "accession": "P40740",
+    "sequence": "MSSNEKRFPEGFLWGGAVAANQVEGAYNEGGKGLSTADVSPNGIMSPFDESMTSLNLYHNGIDFYHRYKEDIALFAEMGFKAFRTSIAWTRIFPNGDEEEPNEEGLRFYDDLFDELLKHHIEPVVTISHYEMPLGLVKNYGGWKNRKVIEFYERYAKTVFKRYQHKVKYWMTFNEINVVLHAPFTGGGLVFEEGENKLNAMYQAAHHQFVASALAVKAGHDIIPDSKIGCMIAATTTYPMTSKPEDVFAAMENERKTLFFSDVQARGAYPGYMKRYLAENNIEIEMAEGDEELLKEHTVDYIGFSYYMSMAASTDPEELAKSGGNLLGGVKNPYLKSSEWGWQIDPKGLRITLNTLYDRYQKPLFIVENGLGAVDKVEEDGTIQDDYRINYLRDHLIEAREAIADGVELIGYTSWGPIDLVSASTAEMKKRYGFIYVDRDNEGNGTFNRIKKKSFNWYQQVIATNGESL",
+    "length": 469,
+    "records": [
+      {
+        "accession": "P40740",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_391805.2;WP_003243232.1;",
+        "genbank": "Z34526;D31856;D29985;AL009126;",
+        "length": 469,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Aryl-phospho-beta-D-glucosidase BglH (EC 3.2.1.86) (6-phospho-beta-glucosidase)",
+        "pfam": [
+          "PF00232",
+          ""
+        ],
+        "interpro": [
+          "IPR033132",
+          "IPR017853",
+          "IPR001360",
+          "IPR018120",
+          ""
+        ],
+        "rhea": "RHEA:10772",
+        "ec": "3.2.1.86",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=6-phospho-beta-D-glucosyl-(1->4)-D-glucose + H2O = D-glucose 6-phosphate + D-glucose; Xref=Rhea:RHEA:10772, ChEBI:CHEBI:4167, ChEBI:CHEBI:15377, ChEBI:CHEBI:58312, ChEBI:CHEBI:61548; EC=3.2.1.86;",
+        "sequence_version": "2",
+        "entry_version": "153",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q08638",
+        "reference_reaction": "Cellobiose hydrolysis",
+        "identity": 0.34299999999999997,
+        "query_coverage": 0.991,
+        "target_coverage": 0.987,
+        "evalue": 1.284e-69,
+        "bitscore": 243.0,
+        "alignment_length": 463,
+        "query_start": 2,
+        "query_end": 443,
+        "target_start": 4,
+        "target_end": 466
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00232.25",
+        "start": 5,
+        "end": 466,
+        "profile_start": 2,
+        "profile_end": 456,
+        "profile_coverage": 0.9956236323851203,
+        "protein_coverage": 0.9850746268656716,
+        "bitscore": 507.9322814941406,
+        "independent_evalue": 4.385519011859043e-156,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00232",
+        "seed_accessions": [
+          "Q08638"
+        ],
+        "interpro": "IPR001360"
+      }
+    ]
+  },
+  {
+    "sequence_id": "445f57dd725245695833eeb95e471e4f76750f8af40685fd5c23b4baf0ac94e2",
+    "accession": "P42973",
+    "sequence": "MGNMPKDFLWGGALAAHQFEGGWNQGGKGPSVVDVMTAGAHGVPRKITDTIEENEFYPNHEAIDFYHRYKEDIALFAEMGLKCLRTSIGWSRIFPKGDEAEPNEAGLQFYDDVFDELLKHGIEPVITLSHFEMPLHLAREYGGFRNRKVVDFFVNFAEACFTRYKDKVKYWMTFNEINNQMDVNNPLFLWTNSGVVVGENENAKEVMYQTAHHELVASALAVAKGKDINPEFQIGAMVSHVPIYPFSSNPEDVMLAEEEMRQRYFFPDVQVRGYYPSYALKEFEREGYNITFEDGDDEILRNGTVDYLGFSYYMSTTVKSDVKNDNTGDIVNGGLPNGVENPYITSSDWGWAIDPTGLRYTLNRFYDRYQIPLFIVENGFGAVDTLEEDGKVHDPERIQYLKSHIEALKKAVTYDGVDLIGYTPWGIIDIVSFTTGEMKKRYGMIYVDRDNEGNGSMKRYKKDSFEWYKNVIQTNGEEL",
+    "length": 479,
+    "records": [
+      {
+        "accession": "P42973",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_391891.1;WP_003226994.1;",
+        "genbank": "L19710;D78193;AL009126;",
+        "length": 479,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Aryl-phospho-beta-D-glucosidase BglA (EC 3.2.1.86) (6-phospho-beta-glucosidase)",
+        "pfam": [
+          "PF00232",
+          ""
+        ],
+        "interpro": [
+          "IPR033132",
+          "IPR017853",
+          "IPR001360",
+          "IPR018120",
+          ""
+        ],
+        "rhea": "RHEA:10772",
+        "ec": "3.2.1.86",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=6-phospho-beta-D-glucosyl-(1->4)-D-glucose + H2O = D-glucose 6-phosphate + D-glucose; Xref=Rhea:RHEA:10772, ChEBI:CHEBI:4167, ChEBI:CHEBI:15377, ChEBI:CHEBI:58312, ChEBI:CHEBI:61548; EC=3.2.1.86;",
+        "sequence_version": "1",
+        "entry_version": "144",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q08638",
+        "reference_reaction": "Cellobiose hydrolysis",
+        "identity": 0.327,
+        "query_coverage": 0.989,
+        "target_coverage": 0.994,
+        "evalue": 1.614e-64,
+        "bitscore": 228.0,
+        "alignment_length": 476,
+        "query_start": 5,
+        "query_end": 445,
+        "target_start": 3,
+        "target_end": 478
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00232.25",
+        "start": 3,
+        "end": 476,
+        "profile_start": 4,
+        "profile_end": 456,
+        "profile_coverage": 0.9912472647702407,
+        "protein_coverage": 0.9895615866388309,
+        "bitscore": 463.0476989746094,
+        "independent_evalue": 1.8095900469027265e-142,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00232",
+        "seed_accessions": [
+          "Q08638"
+        ],
+        "interpro": "IPR001360"
+      }
+    ]
+  },
+  {
+    "sequence_id": "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+    "accession": "F4H1R5",
+    "sequence": "MPHAPFDVERVLSALSLEEKASLTSGSDFWHTTGVERLDVPPVMVTDGPHGLRKQAQDADHLGLGSSVPATCFPTAAALGSTWDVDLVRRVGEALGRETRANDVAVLLGPGVNIKRTPLCGRNFEYVSEDPVVAGDLGAALVAGIQSQGVGTSLKHFAANNQETDRMRVSADVDERTLREIYLPAFERVVTKAQPWTVMCAYNKINGTYASEHHWLLTEVLRDEWGFEGLVVSDWGAVHDRVASLAAGLDLQMPAAGPRPDQEVVDAVRAGRLDEAVLDAAVRRVLHLVRRALPAVTGADAFDVDAHHALAREAAAAGAVLLKNDAVDGAPLLPLAGAEGLLVVGEFARTPRYQGAGSSQVNPTRLDDALGALRSATGLDVPFEPGFTISGGPTGDDDALRAAAVEAARAAGTVVVFLGLPGPDESEGYDRPRLGLPDNQVALLDAVADVNPRVVVVLANGSAVSLPWRDRAAAVLETWLGGQAGGAAVADLLLGSVAPSGRLAETVPHRLEDTPAFGSFPGEAGHVRYGEGVLVGYRWYDTRGVDVAYPFGHGLTYTTFRYGDVTAEVTGEGADVRVDVRATVANTGGRPGAEVVQVYVRDPEASVLRPAHELKAFAKVALEPGEQRTVAFTLTARDLAYWHPGLRRWAVEGGTFVVEVGASSRDVRGTATVEVVGEPLWGELTAWSTIEEWLAHPVGGPLLSEVLGGDDVPQLDEATAAMLAQTPARVFASFGLAPLTVEDLDALVEKARA",
+    "length": 753,
+    "records": [
+      {
+        "accession": "F4H1R5",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772509.1;",
+        "genbank": "CP002666;",
+        "length": 753,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Exo-alpha-(1->6)-L-arabinopyranosidase",
+        "pfam": [
+          "PF14310",
+          "PF00933",
+          "PF01915",
+          ""
+        ],
+        "interpro": [
+          "IPR050288",
+          "IPR026891",
+          "IPR017853",
+          "IPR019800",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "66",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q12715",
+        "reference_reaction": "Cellobiose hydrolysis",
+        "identity": 0.321,
+        "query_coverage": 0.933,
+        "target_coverage": 0.883,
+        "evalue": 4.03e-87,
+        "bitscore": 305.0,
+        "alignment_length": 694,
+        "query_start": 50,
+        "query_end": 743,
+        "target_start": 11,
+        "target_end": 675
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00933.28",
+        "start": 63,
+        "end": 288,
+        "profile_start": 74,
+        "profile_end": 316,
+        "profile_coverage": 0.7689873417721519,
+        "protein_coverage": 0.300132802124834,
+        "bitscore": 152.11903381347656,
+        "independent_evalue": 5.061868794884811e-48,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00933",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR001764"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF01915.29",
+        "start": 319,
+        "end": 557,
+        "profile_start": 1,
+        "profile_end": 200,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.31739707835325365,
+        "bitscore": 155.11911010742188,
+        "independent_evalue": 4.552440431804417e-49,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF01915",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR002772"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF14310.14",
+        "start": 594,
+        "end": 664,
+        "profile_start": 1,
+        "profile_end": 71,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.09428950863213811,
+        "bitscore": 97.90181732177734,
+        "independent_evalue": 5.991394896015091e-32,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF14310",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR026891"
+      }
+    ]
+  },
+  {
+    "sequence_id": "2224a6ccb43745057a6570319641a9dd5d655162caa83117feceee5af32ff3bd",
+    "accession": "F4H0T4",
+    "sequence": "MSSRPPRRARTRLAVALATTAVVATAVPAAAAEPDLDREAEIAAELRPQSFPPVWWWDESEDDTERARDLLRRMTLDEKVDMMHGELNNYYGFYNGPIPRLGIPALTMADGPAGVRIANPDVNEQQATQLPAPIALAATWDRALAQQYGDVAGDEAFRTGHNVLLAPAVDIARVAQAGRAFEALGEDPLLSGTMGAGVIRGIQQHPVVADIKHYNVYTQETNRLSGGNAVVDERTLQEVYTRPFAIGVEEGRPGSAMCAFNKVNGVYACESDELLNQVLKTQLDFEGWVMSDYGATHSTVPAVLGGLDQEMPGNLTPEVGPGTCFFCGPLLDAVRSGQVPVSRIDDAVLRILRPMFGLGLFDHPPVIQPLPEQEHGEFARAVAERAIVLLKNDDAALPLTGAVGSIAVIGADADVVVAGGGSSLVRPTATVSPLQGIQERVGAGVQVTHVAGSDPVTSAALVPGPDPIPSDFLTSALGDGAGLRAEYFATDDFTGDTIADRTDPYAAINAGFFLFEGFNAQSPHFPPQTRDMGASIRWTGQLTAPVTGSYELAVTTTGTAVVYLDGEPVLTTPLGGAATPTTTTASVDLVAGVARDLRVEFVNAGPGGTDAGAVFQLGWTTPDGVVAPQASAAADAARSAQAAVVVVRDYSSEGGDKPDLDLPNGQVELIRQVAAANPRTVVVLTTGGAVQTSEWEDGVPAVVQSWFGGQEQGRAIARVLFGDANPSGRLPVTFPVDEESTPLSSEAQYPGAGLDQQFSEGIYVGYRGYEELGIEPQYPFGHGLSYTTFDYRNLRTTITNGAGSGDGPRLEVRVAVRNTGAVAGTETVQVYVGNLPTRRVETAPRVLAGWETVSLAPGERKQVTVTLSPESVSYWDVDRDRWQTPTGNVPVYVGSSSGDIRLQGTLRLGGNALLR",
+    "length": 915,
+    "records": [
+      {
+        "accession": "F4H0T4",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771207.1;",
+        "genbank": "CP002666;",
+        "length": 915,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Glycoside hydrolase family 3 domain protein",
+        "pfam": [
+          "PF14310",
+          "PF00933",
+          "PF01915",
+          "PF07691",
+          ""
+        ],
+        "interpro": [
+          "IPR050288",
+          "IPR026891",
+          "IPR017853",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783",
+          "IPR037524",
+          "IPR011658",
+          "IPR006311",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "68",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q12715",
+        "reference_reaction": "Cellobiose hydrolysis",
+        "identity": 0.298,
+        "query_coverage": 0.937,
+        "target_coverage": 0.92,
+        "evalue": 2.771e-77,
+        "bitscore": 276.0,
+        "alignment_length": 842,
+        "query_start": 45,
+        "query_end": 741,
+        "target_start": 65,
+        "target_end": 906
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00933.28",
+        "start": 100,
+        "end": 353,
+        "profile_start": 60,
+        "profile_end": 315,
+        "profile_coverage": 0.810126582278481,
+        "protein_coverage": 0.27759562841530055,
+        "bitscore": 118.18207550048828,
+        "independent_evalue": 1.0818742217554585e-37,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00933",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR001764"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF01915.29",
+        "start": 387,
+        "end": 766,
+        "profile_start": 1,
+        "profile_end": 200,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.41530054644808745,
+        "bitscore": 194.98480224609375,
+        "independent_evalue": 2.79384655509231e-61,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF01915",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR002772"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF14310.14",
+        "start": 826,
+        "end": 897,
+        "profile_start": 1,
+        "profile_end": 71,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.07868852459016394,
+        "bitscore": 71.99675750732422,
+        "independent_evalue": 7.301856204057025e-24,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF14310",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR026891"
+      }
+    ]
+  },
+  {
+    "sequence_id": "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+    "accession": "F4H851",
+    "sequence": "MSTQTPRTTQADEAALLAALTTEEKVRLVVGAGLWSTTAVPRIGLRAMHLSDGPAGVRGVTDDPTETAASFPAPSALAATWDRDLADEVGALFAAEARRHGVDVVLAPQVNLQRTPVGGRHFECYSEDPLLTGEIAVHVVRSAQDRGVGMCVKHFVANDSETERTTYVSRVDERTLREVYLAPFERLVREARAWSVMGAYSGVDDGTTAAPVLEHRPLLTGVLKDEWGFDGVVVSDWVATNTVEDAAHGGLDLQMPGPDGPWGDGLLDAVRDGRVSGQTLDDKVLRVLRLAGRVGALDGVEPAGERRADVADVDVRAVLRRLVGRSMVVLRDTDHGLPAAPGDVRRVALLGPNAVSPFVQGGGSAYVRPERSATPADALAAAFAGAEVDVHAGAVSRMLPPQLDLAARCTDPDGQAGALVELLDADGTVLDARTTTSWGGWLRDVRADAVTVRLRTTVRLDEPGRHEVGVGTVGRHLVAIGGRVVSRGDRVVGAEVILDSSVNQPVPTTVVLDVTEPTTVEVDAHVQAVHPVGYASFARAELVHRTPGTTPDELLADAVAAAAAADLAVVVVGTNEEIESEGYDRTSLALPGTQDQLVKEVVAANPRTVVVVNAGAPVLLPWLDETPCVVWGWLGGQEWPEALADVLTGATEPSGRLPWTLPAHEDDVPVPDAVPVGGVVDYHEGVHVGYRSWLRLGRTPAAPFGHGLGWTTWDHEHAEVAARTGDGDLLVDVTVVNTGTRAGREVVQVYVEPPTGTGEDRPVRWLGGFAVVHAGPGGRATTRVHVRADALRTWDIESHGWVTPAGTYTLRVGRSSGDLRLSIDVDVPSSPAHPSAPAAGTP",
+    "length": 842,
+    "records": [
+      {
+        "accession": "F4H851",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769637.1;",
+        "genbank": "CP002666;",
+        "length": 842,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Glycoside hydrolase family 3 domain protein",
+        "pfam": [
+          "PF14310",
+          "PF00933",
+          "PF01915",
+          ""
+        ],
+        "interpro": [
+          "IPR064507",
+          "IPR050288",
+          "IPR026891",
+          "IPR017853",
+          "IPR019800",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "67",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q12715",
+        "reference_reaction": "Cellobiose hydrolysis",
+        "identity": 0.27699999999999997,
+        "query_coverage": 0.942,
+        "target_coverage": 0.971,
+        "evalue": 1.051e-59,
+        "bitscore": 222.0,
+        "alignment_length": 818,
+        "query_start": 38,
+        "query_end": 738,
+        "target_start": 5,
+        "target_end": 822
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00933.28",
+        "start": 42,
+        "end": 290,
+        "profile_start": 60,
+        "profile_end": 316,
+        "profile_coverage": 0.8132911392405063,
+        "protein_coverage": 0.29572446555819476,
+        "bitscore": 145.8701629638672,
+        "independent_evalue": 4.039866018898531e-46,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00933",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR001764"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF01915.29",
+        "start": 327,
+        "end": 690,
+        "profile_start": 1,
+        "profile_end": 200,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.4323040380047506,
+        "bitscore": 161.9895477294922,
+        "independent_evalue": 3.577880486537337e-51,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF01915",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR002772"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF14310.14",
+        "start": 745,
+        "end": 816,
+        "profile_start": 1,
+        "profile_end": 71,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.0855106888361045,
+        "bitscore": 68.88758850097656,
+        "independent_evalue": 6.82208746039118e-23,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF14310",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR026891"
+      }
+    ]
+  },
+  {
+    "sequence_id": "ff1558b6285c5a6b5afb5cec74205f61494162e0693ec4ebd44a183bf502b143",
+    "accession": "F4H2G4",
+    "sequence": "MTAPTATPAGPAPAPEGPPMTVTDTTAPTTDEAIRARVEDLLSRMTLDEKAGQLTQYFAFDLPPGEAAVGDLPQKPGEVDDALASGGAGSLLFVNDAARTNRLQRQAVDGSRHGIPVLFGYDVIHGLRTILPVPIALAASWDPETIERGQAVAAREARAVGIHWTFAPMVDIARDPRWGRIVEGAGEDPYLGSAVAAAQVRGFQGGRIGTPERVIAGPKHFAGYGAAIGGRDYDEVDLSDQQLRNVYLPPFKAAVDAGAGNIMTAYMPLNGVPATANAWLLKDVLRDEWGFDGFLVSDANAVRNLVTHGYAADLPDAAVRAVEVGLDLEMAISDPAYAHLPEAVESGAVSIEAVDACVRRILEVKVRLGLFEEPYVDEDRAAAVLADPAHRQVAREAAQRSAVLLRNDGRLLPLDPDALGSVAVIGPLADSKRDTLGPWVFDDDLDETVTILDGLRARLGDTTDVRYAPGVRPAQRTFPSMFEMFPGNATPDPEDFDDEAELARAVELARTSDVAVLVVGEWQGMIGEAASRSSLELPGRQLELLQAVAATGTPVVLLVMNGRPLDLRWAAQHVPAILDVWYPGTQGGTAVADLLVGDVAPGGKLPFTWPRTVGQVPMIYSHTTSFEPQNQGRRYWDEESTPLFPFGFGLGYGEFTYSDLRLDAETIPLDGSLTASVTVTNAGQHDGDEVVQLYVHQRHGSAARPVRELKGFQRIHLAAGESRTVELTIGPDELRYWSAAARGFVVDATTFDVGIGGDSTVPLTASFTTTA",
+    "length": 771,
+    "records": [
+      {
+        "accession": "F4H2G4",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "",
+        "genbank": "CP002666;",
+        "length": 771,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Exo-alpha-(1->6)-L-arabinopyranosidase (EC 3.2.1.21)",
+        "pfam": [
+          "PF14310",
+          "PF00933",
+          "PF01915",
+          ""
+        ],
+        "interpro": [
+          "IPR051915",
+          "IPR026891",
+          "IPR017853",
+          "IPR019800",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.2.1.21",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.; EC=3.2.1.21; Evidence={ECO:0000256|ARBA:ARBA00000448};",
+        "sequence_version": "1",
+        "entry_version": "63",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q12715",
+        "reference_reaction": "Cellobiose hydrolysis",
+        "identity": 0.27699999999999997,
+        "query_coverage": 0.878,
+        "target_coverage": 0.843,
+        "evalue": 7.988e-47,
+        "bitscore": 182.0,
+        "alignment_length": 653,
+        "query_start": 80,
+        "query_end": 732,
+        "target_start": 110,
+        "target_end": 759
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00933.28",
+        "start": 46,
+        "end": 364,
+        "profile_start": 1,
+        "profile_end": 316,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.41374837872892345,
+        "bitscore": 237.00558471679688,
+        "independent_evalue": 7.348624409498328e-74,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00933",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR001764"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF01915.29",
+        "start": 402,
+        "end": 652,
+        "profile_start": 1,
+        "profile_end": 200,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.32555123216601817,
+        "bitscore": 190.93101501464844,
+        "independent_evalue": 4.875257856806237e-60,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF01915",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR002772"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF14310.14",
+        "start": 689,
+        "end": 759,
+        "profile_start": 1,
+        "profile_end": 71,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.09208819714656291,
+        "bitscore": 79.16155242919922,
+        "independent_evalue": 4.2368379941981373e-26,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF14310",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR026891"
+      }
+    ]
+  },
+  {
+    "sequence_id": "08b662239a2bbc1e3fcba90c8c70706328a5b8031a06f4bc7f1ba8031a1ca307",
+    "accession": "F4H120",
+    "sequence": "MTDAPTPAWRDEALSADERADALVAAMTLDEKVSQLVGLWVGADASGAGVAPHQAEMTADGLGWSEVIADGLGQLTRPFGSAPVDPVAGARSLAASQAEIAAANRFGIPALVHEECLAGFAAWKATAYPVPLSWGASFDPELVERMAGRIGATMRAAGVHQGLAPVLDVTRDYRWGRTEETIGEDPYLVATVGTAYVRGLEQAGVVATLKHFAGYSASRAGRNLAPVSIGPRELADVILPPFEMAVREGGARSVMHSYAELDGVPSAADRRLLTTLLRDTWGFDGTLVADYFGIRFLHTLHGVAADDAHAATLALTAGVDVELPSVHCYGTPLRAALARGDVDEALVDRALRRVLRQKAELGLLDAGWDPLPADVDGLTLDDDEGRDLALRLARESVVLVTNPHAALPLAPGARVAVVGPLADDPYAMLGCYSFPAHVGVHHPDHAIGIDIPTVLGALRDAGVATTTARGCDVTDADRSGFTEAVEQARAADVVLAVVGDRAGLFGRGTSGEGCDATDLRLPGVQADLVRALLDTGTPVVLLLLTGRPYALGDLATRAAAVVQAFFPGQRGGQALAEVLTGAVSPSGRLPVSLPADPSGQPGTYLSQPLGRRTQVSDVDPTPAYAFGHGLSYASFDWDARLVGGPDWAVDGEALVEVDVTNTSTTAGADVVQLYLHDPVAQVTRPVVRLVGYGRVALAPGERARLTFTVPADVTAFTGLHGTRVVEPGDVELRVARSSADVHTTLAARLVGAERTVDHTRHLVTHVTVTSDAPEVVPA",
+    "length": 778,
+    "records": [
+      {
+        "accession": "F4H120",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772413.1;",
+        "genbank": "CP002666;",
+        "length": 778,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Glycoside hydrolase family 3 domain protein",
+        "pfam": [
+          "PF14310",
+          "PF00933",
+          "PF01915",
+          ""
+        ],
+        "interpro": [
+          "IPR044993",
+          "IPR026891",
+          "IPR017853",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783",
+          "IPR064408",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "63",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q12715",
+        "reference_reaction": "Cellobiose hydrolysis",
+        "identity": 0.254,
+        "query_coverage": 0.888,
+        "target_coverage": 0.828,
+        "evalue": 6.96e-40,
+        "bitscore": 160.0,
+        "alignment_length": 661,
+        "query_start": 78,
+        "query_end": 738,
+        "target_start": 101,
+        "target_end": 744
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00933.28",
+        "start": 28,
+        "end": 356,
+        "profile_start": 1,
+        "profile_end": 315,
+        "profile_coverage": 0.9968354430379747,
+        "protein_coverage": 0.42287917737789205,
+        "bitscore": 225.36859130859375,
+        "independent_evalue": 2.5604731776661905e-70,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00933",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR001764"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF01915.29",
+        "start": 397,
+        "end": 632,
+        "profile_start": 1,
+        "profile_end": 200,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.3033419023136247,
+        "bitscore": 153.29774475097656,
+        "independent_evalue": 1.6450624973578852e-48,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF01915",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR002772"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF14310.14",
+        "start": 669,
+        "end": 738,
+        "profile_start": 1,
+        "profile_end": 71,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.08997429305912596,
+        "bitscore": 71.60916900634766,
+        "independent_evalue": 9.647474826463774e-24,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF14310",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR026891"
+      }
+    ]
+  },
+  {
+    "sequence_id": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+    "accession": "F4H6T9",
+    "sequence": "MTDLKLSGAVEADQRVQDLVERMTLEEKLAQIVGFWEKSDGEAVAPLQGEFTVERTLDEASRHGLGHLTRVYGTRPVDPASRARWLWAFQRRLVRETRMGIPALVHEECLTGLSAWRAATFPTPLAWGASFDPELVTQMGAAIGGSMRALGVHQGLAPVLDVIRDPRWGRVDECIGEDPYLVGTVGTSYVRGLQSTGVHATLKHFVGYSASQSGRNFGPVHAGPREVADVLLPPFEMAVRDGGVRSVMSSYTELDGIPTASDPSILTGILRDRWGFDGTVVADYFGVAFLQLLHHVAGDLGEAAGLALAAGVDIELPAGDAYLEPLAEAVRDGKVDEALVDRAVTRALLQKAELGLLDATFDDEPPTDVELDTPEHRRIALRLAEESVVLLSNDGTLPLRQGVRVAVIGPNADRPEAMFGCYSFVNHVLPHHPEVGVGIEVPTLRQALAAELGSASVLSARGCAVDDDDRSGFDDAVRVATEADVAVLVLGDHAGLFGRGTVGEGCDRDDLELPGVQRELAEAVLATGKPVVLVLLTGRPYAVGWAVERCAAVVQSFFPGEEGGPALAGVLSGRVNPSGRLPVSLPRSAGAQPYTYLHPALGGDGDVTNLSTRPVLPFGHGLSYTTFTHTDLAVEPITTTDGPLVVTVRVTNTGERGGDDVVQLYGRDVVASVTRPVAQLLGYQRVHLERGQTAVVELVVPAARLAFTDRTGERVVEPGDLELWVGPSCAERETQTRVTLTGGVHRITADDARWTSSVVR",
+    "length": 760,
+    "records": [
+      {
+        "accession": "F4H6T9",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771876.1;",
+        "genbank": "CP002666;",
+        "length": 760,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Glycoside hydrolase family 3 domain protein",
+        "pfam": [
+          "PF14310",
+          "PF00933",
+          "PF01915",
+          ""
+        ],
+        "interpro": [
+          "IPR044993",
+          "IPR026891",
+          "IPR017853",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783",
+          "IPR064408",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "58",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q12715",
+        "reference_reaction": "Cellobiose hydrolysis",
+        "identity": 0.263,
+        "query_coverage": 0.875,
+        "target_coverage": 0.832,
+        "evalue": 6.168e-37,
+        "bitscore": 150.0,
+        "alignment_length": 651,
+        "query_start": 81,
+        "query_end": 731,
+        "target_start": 97,
+        "target_end": 728
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00933.28",
+        "start": 25,
+        "end": 347,
+        "profile_start": 2,
+        "profile_end": 313,
+        "profile_coverage": 0.9873417721518988,
+        "protein_coverage": 0.425,
+        "bitscore": 233.57066345214844,
+        "independent_evalue": 8.160955330378104e-73,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00933",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR001764"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF01915.29",
+        "start": 388,
+        "end": 624,
+        "profile_start": 1,
+        "profile_end": 200,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.3118421052631579,
+        "bitscore": 164.42713928222656,
+        "independent_evalue": 6.410905456963773e-52,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF01915",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR002772"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF14310.14",
+        "start": 660,
+        "end": 728,
+        "profile_start": 1,
+        "profile_end": 70,
+        "profile_coverage": 0.9859154929577465,
+        "protein_coverage": 0.09078947368421053,
+        "bitscore": 73.9945068359375,
+        "independent_evalue": 1.7372547809225376e-24,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF14310",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR026891"
+      }
+    ]
+  },
+  {
+    "sequence_id": "8095e9b0db5b77f25d885a84ad1b832d36add0ea038dbeb42f03f16634646fbf",
+    "accession": "F4H7F4",
+    "sequence": "MADDVQPLPPYRDTALPLAERARDLLGRLELAEKVAFLHQRVPAVPRLGLAEFRTGTEALHGVAWLGTATTFPQPVGLAATWDTELVREVGEAVGTEVRAKHAQDPTVSLNVWAPVVNPLRHPAWGRNEEGWSEDPHLTATLATAYARGLRGDHPVYWRTVPTLKHLLAYGNETDRAVTSAQLPPRALHEYELPAFLGPVAAGVVGAVMPSYNLVNGRPTHVSGELIDALRDAAPGSLLFVSDAGAPTNLVTAERYHADHTTAAAAAIRAGVDSFTDHDADSSVSIARITAALDAGLLDEADVDRAVLRQLELRLATGELDPDLDPWAGIGAEALDAPGHRELARRASAAGVVILENDGVLPLREGTRVAVVGPHADQVCTDWYSGTPPYTVTIAQALAERYGAGHVTVVDGADRVALRSTTTGRYVRPADDGVLVADATTAAEDTHVDLTSWGEGIRTLRACRTGLLWSGSRWILHADASRVGGWVVQESFRVHDNGDDTVSVQHVGSGRWLVVQRDGGVLVADAPTPQQAERFTVRTVHAGHERAAAAARDADVVVLAVGNDPHLLGRETEDRPGLTLPLPQAELTRTVLDTGTPTVLAVVSSYPYVLGDLGDAAAAVVWSAHAGQELGHGLVDVLSGDVEPAGRLAQSWPADESHAGDLLCYDVVSGGLTYWYAPHAARWPFGHGRSYASVEYLGLTLDAPDGDAVASSTVTARVIVQNTGARPADEVVQLYAAAPGHRLPVPHRRLVAHRRVRLEPGETAEVTLDVAVQDLAVWDVTSASFVVEPGGYELHAGSSSGDLPLVADLKVAGAPVPPRTLLDGWVRAVDHDERHDVRLVPRDLDAGTAVAVAPGARSGWVLLRDVDLHGVHGVELTVGRTEPGPASVHVEVLEGRRWERVATAAVPDGGRWEWHDVAVAPAVALPTWGATDVRLVLAGPVRVGEVRGTRAG",
+    "length": 952,
+    "records": [
+      {
+        "accession": "F4H7F4",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771941.1;",
+        "genbank": "CP002666;",
+        "length": 952,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Glycoside hydrolase family 3 domain protein",
+        "pfam": [
+          "PF14310",
+          "PF00933",
+          "PF01915",
+          ""
+        ],
+        "interpro": [
+          "IPR008999",
+          "IPR044993",
+          "IPR026891",
+          "IPR017853",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "61",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q12715",
+        "reference_reaction": "Cellobiose hydrolysis",
+        "identity": 0.255,
+        "query_coverage": 0.872,
+        "target_coverage": 0.789,
+        "evalue": 1.721e-34,
+        "bitscore": 142.0,
+        "alignment_length": 751,
+        "query_start": 96,
+        "query_end": 744,
+        "target_start": 62,
+        "target_end": 812
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00933.28",
+        "start": 56,
+        "end": 310,
+        "profile_start": 68,
+        "profile_end": 313,
+        "profile_coverage": 0.7784810126582279,
+        "protein_coverage": 0.26785714285714285,
+        "bitscore": 115.39208984375,
+        "independent_evalue": 7.64546079799509e-37,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00933",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR001764"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF01915.29",
+        "start": 352,
+        "end": 691,
+        "profile_start": 1,
+        "profile_end": 200,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.35714285714285715,
+        "bitscore": 140.72021484375,
+        "independent_evalue": 1.172336182072612e-44,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF01915",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR002772"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF14310.14",
+        "start": 730,
+        "end": 800,
+        "profile_start": 1,
+        "profile_end": 71,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.07457983193277311,
+        "bitscore": 78.00112915039062,
+        "independent_evalue": 9.755553140806457e-26,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF14310",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR026891"
+      }
+    ]
+  },
+  {
+    "sequence_id": "2ad2b8963626a6d71b902a66308e5cbb204afc0e9d9cc2e292367b39e5adbf7b",
+    "accession": "P40406",
+    "sequence": "MRPVFPLILSAVLFLSCFFGARQTEASASKRAIDANQIVNRMSLDEKLGQMLMPDFRNWQKEGESSPQALTKMNDEVASLVKKYQFGGIILFAENVKTTKQTVQLTDDYQKASPKIPLMLSIDQEGGIVTRLGEGTNFPGNMALGAARSRINAYQTGSIIGKELSALGINTDFSPVVDINNNPDNPVIGVRSFSSNRELTSRLGLYTMKGLQRQDIASALKHFPGHGDTDVDSHYGLPLVSHGQERLREVELYPFQKAIDAGADMVMTAHVQFPAFDDTTYKSKLDGSDILVPATLSKKVMTGLLRQEMGFNGVIVTDALNMKAIADHFGQEEAVVMAVKAGVDIALMPASVTSLKEEQKFARVIQALKEAVKNGDIPEQQINNSVERIISLKIKRGMYPARNSDSTKEKIAKAKKIVGSKQHLKAEKKLAEKAVTVLKNEQHTLPFKPKKGSRILIVAPYEEQTASIEQTIHDLIKRKKIKPVSLSKMNFASQVFKTEHEKQVKEADYIITGSYVVKNDPVVNDGVIDDTISDSSKWATVFPRAVMKAALQHNKPFVLMSLRNPYDAANFEEAKALIAVYGFKGYANGRYLQPNIPAGVMAIFGQAKPKGTLPVDIPSVTKPGNTLYPLGYGLNIKTGRPL",
+    "length": 642,
+    "records": [
+      {
+        "accession": "P40406",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_388047.1;WP_003234975.1;",
+        "genbank": "L19954;AB002150;AL009126;",
+        "length": 642,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Beta-hexosaminidase (EC 3.2.1.52) (Beta-N-acetylhexosaminidase) (N-acetyl-beta-glucosaminidase) (N-acetylglucosaminidase) (ORF1)",
+        "pfam": [
+          "PF00933",
+          "PF01915",
+          ""
+        ],
+        "interpro": [
+          "IPR017853",
+          "IPR019800",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR050226",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.2.1.52",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=Hydrolysis of terminal non-reducing N-acetyl-D-hexosamine residues in N-acetyl-beta-D-hexosaminides.; EC=3.2.1.52; Evidence={ECO:0000269|PubMed:20400549, ECO:0000269|PubMed:20826810};",
+        "sequence_version": "1",
+        "entry_version": "157",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00933.28",
+        "start": 44,
+        "end": 392,
+        "profile_start": 2,
+        "profile_end": 316,
+        "profile_coverage": 0.9968354430379747,
+        "protein_coverage": 0.543613707165109,
+        "bitscore": 413.1376953125,
+        "independent_evalue": 1.7964539310652383e-127,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00933",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR001764"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF01915.29",
+        "start": 436,
+        "end": 635,
+        "profile_start": 2,
+        "profile_end": 199,
+        "profile_coverage": 0.99,
+        "protein_coverage": 0.3115264797507788,
+        "bitscore": 71.0009765625,
+        "independent_evalue": 2.667588801104874e-23,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF01915",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR002772"
+      }
+    ]
+  },
+  {
+    "sequence_id": "95abe1f189e0e15eba7a96cd04acfaa8cb33710bf2d37c0c1f1c85cd1d44ff90",
+    "accession": "F4GY55",
+    "sequence": "MLRARPTLLRRTRTTAGSPPDRHRPGVAALTALALTVPLALAAAAPAAASATATLPEAPAPATASSAPAAAPEAAPAAAGDLARTGTATASQHQADGDGTFPPDAAIDGDPATRWASGNGPDADVEFTAWLQVDLGATASVDRVALAWEAAYAKAYRVQVATAAPQDPASWTTVHTETAGDGGTDDVTLPTPADARYVRIQMDARTSFDWDAPTLHWYGYSLFALEVYGTPGAVATAFGTSGVRVPAGQTAQVPVVLAAPVAQDTTVRVASTGGTAVPGTDFTAVDETLTFPAGATTATVDVVTTDHGPLAPVRTVVLELTEPGDGLVLGGRTTATVTITPHGALPDVGAVTVLDDYEDGVPAGYTTWGSGAPVTPVLSTTTTDRPGAPAGSHALVATVGGPAGPGDWFGLTHDLPPTDWSDHDGFTFWFLGTGGGGLLRYELKSGGQLFETSVVDDTAGWRRVNVAFASLRLKNDPGSDARFDPTASTGWAITLTDLGAGAWQLDDLGLYDRVTTVEDAEGDVPLAEPGSTVGLFTWGSSGAQVSLGVTQQDREGGPADNHVLSGAYLVPSGGWGGFSQNLAAPQDWSSFRGIRLLWYASQDTRPASPTAGDDIKVELKDGGPDGEHSELWATTFKDNWSPDGSRWKLVELPFDQFTLGGYQPGDAQTRNGTLDLTSAWGYALTFVPGTANPVRWAVDDVQLYGSAVPAPTAEVAPAQDVVLVDPGATARVPVVLTTTDGAPLPADVTVQVATTDGSAQAGTHYDTVTTTLTFPAGTASGATQDVEVVTHATATRDDARTLGVTLTATGAAVAGSPRVVLNAVGAPYLDADLPTAERVEDLLGRMTLAEKVGQMTQAERLGLQSPTQIGTLGLGSVLSGGGSVPADNTAEGWADMVDGFQREALATRLQVPIVYGVDAVHGHNNVVGATVFPHNSGLGAARDAGLVERVQRATAAEVRATGVPWTFAPCLCVTRDERWGRSYESFGEDPALVTAMARAAVTGLQGDDPADLSGPDEVLATAKHWVGDGGTTYVPELAGSGYPIDQGVTHVASLEELRRLHVDPYVPAIDAGVGSVMPSYSAVAVGAGEPLRMHEHAALNTDLLKGELGFDGFLISDWEGVDKLPGGTYAQKAARAVNAGLDMAMAPYNFGTFITATTANVESGVVSQERVDDAARRILTQKFALGLFEQPFADRTLADAVGSAEHRTVAREAAAASQVLLKDDGVLPLAKDAHVYVAGSNADDLGNQMGGWSISWQGGSGDTTTGTSILEGIRAVAPDATITYSKDASAPVGDATVGVVVVGETPYAEGVGDVGNNGKSLSLSAADRAAIDTVCGAVECVVLVVAGRPQLVTDRLDAVDALVASWLPGTEGAGVADVLFGDRPFTGRLPVSWPATAEQVPVNVGDDAYAPLFAYGWGLRTDAQRGRLTAAVDALPAGEARDAVQAVLDADVWAGSALDPAAHAVAVPLLADAAAALDGTDATAAAAAGLVVSVLRDLAQAAVEAGGAGLPADAVALTADAEHLLMAGSAGQAAELLAKVAGVPTTAPVASTTTLTMPAATLFGRPVTAKVRVTADGVTPQGTVEIRVDGTAVATATLAPRGRDAAVAEVALPADLAVGRHSVVAAYGGASATDPLVAASQSAPRTLSVAKARPEVGTAGTDWTVGRDDDKTVEVQVDGVAGVTPTGTVTVWLNGRPTATGTLDDAGRAVVTLPRTTRTSLVLVTYAGDGTYLSALALPRLLVVR",
+    "length": 1745,
+    "records": [
+      {
+        "accession": "F4GY55",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769752.1;",
+        "genbank": "CP002666;",
+        "length": 1745,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "beta-glucosidase (EC 3.2.1.21)",
+        "pfam": [
+          "PF16640",
+          "PF03160",
+          "PF03425",
+          "PF00754",
+          "PF00933",
+          "PF01915",
+          ""
+        ],
+        "interpro": [
+          "IPR032109",
+          "IPR038081",
+          "IPR003644",
+          "IPR005087",
+          "IPR051915",
+          "IPR000421",
+          "IPR008979",
+          "IPR017853",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.2.1.21",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.; EC=3.2.1.21; Evidence={ECO:0000256|ARBA:ARBA00000448};",
+        "sequence_version": "1",
+        "entry_version": "64",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00933.28",
+        "start": 847,
+        "end": 1180,
+        "profile_start": 1,
+        "profile_end": 315,
+        "profile_coverage": 0.9968354430379747,
+        "protein_coverage": 0.19140401146131805,
+        "bitscore": 212.963134765625,
+        "independent_evalue": 1.5287704001886334e-66,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00933",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR001764"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF01915.29",
+        "start": 1219,
+        "end": 1419,
+        "profile_start": 2,
+        "profile_end": 198,
+        "profile_coverage": 0.985,
+        "protein_coverage": 0.1151862464183381,
+        "bitscore": 118.27131652832031,
+        "independent_evalue": 8.82702426254191e-38,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF01915",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR002772"
+      }
+    ]
+  },
+  {
+    "sequence_id": "b7843c8de86b54369efc704ca5822f2a8797ae439955c93cbe74a7d90bed022d",
+    "accession": "F4GYI5",
+    "sequence": "MIDLTAAPFSLDDDGIAWVRTTLAEMGEDEKLGQLFCLITYTSDPEYLGYLTRGLHVGGVMLRTMTAADAAATVTTLQSTATVPLLISANLEGGASQTVQEATHVGSNMALAATGSTDHVRRAATVIGREARALGINWAFTPVVDIDLNFRNPITNTRTFGADAATVAAMGAEYVEAIQAQGLAASAKHFPGDGVDERDQHLLASVNTMSVEEWDDSFGVVYRAAIAAGVKTVMVGHIMLPAYSRALRPGVADRDILPGVVAEELLNDLLRDRLGFNGLVVSDSTTMAGLASVLPRSQAVPRVIAAGCDMFLFTKNLDEDFGYMRAGIRDGVITPERLDEAVTRILALKASLGLHRGTNLPAQGAAGVLADPDHSATAREVAASSITLVKEEPGVLPITRERYPRVLVYDLQNGGSPIGQGARAGAVEQFVDALVEAGHDVTRFEPGGGWEGMAAPTTDVTERHDLVLYLANLSTRSNQTVVRIEWAEPMGANVPAYVHSVPTVFVSFENPYHLFDVPRVRTLINTYGSSPVVLETLLAALQGKAPFAGSSPVDAFCGQWDTHL",
+    "length": 564,
+    "records": [
+      {
+        "accession": "F4GYI5",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772128.1;",
+        "genbank": "CP002666;",
+        "length": 564,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "beta-N-acetylhexosaminidase (EC 3.2.1.52)",
+        "pfam": [
+          "PF00933",
+          ""
+        ],
+        "interpro": [
+          "IPR017853",
+          "IPR019800",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR050226",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.2.1.52",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=Hydrolysis of terminal non-reducing N-acetyl-D-hexosamine residues in N-acetyl-beta-D-hexosaminides.; EC=3.2.1.52; Evidence={ECO:0000256|ARBA:ARBA00001231};",
+        "sequence_version": "1",
+        "entry_version": "62",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00933.28",
+        "start": 29,
+        "end": 347,
+        "profile_start": 3,
+        "profile_end": 315,
+        "profile_coverage": 0.990506329113924,
+        "protein_coverage": 0.5656028368794326,
+        "bitscore": 220.02548217773438,
+        "independent_evalue": 1.083120976359791e-68,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00933",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR001764"
+      }
+    ]
+  },
+  {
+    "sequence_id": "77c10ff07bbc7f1e9b7a239579a67ee2b874084ba40bf5ba115e5bbb0a38ca1c",
+    "accession": "F4H4M9",
+    "sequence": "MSAVLCLGAGSAVAVSVGDDAPPEAAPATPAADDARAAAPRPTPSPTPSCTPAPVEQQAAAVLVVGLPGVTRADDPLAVEVTGLGVGGVFLAEGNVASADQVSALTQGLRSRSARPLLVTTDEESGRVALVREIVGPGPSPRRMAARETPEQVRARAAATGERLAEIGVDVDLAPVLDLDDGPWAGVIGDRSFSADPERAARYGLAFAAGLDDAGVVPTVKHFPGHGRSTVDSHTRSSVVDATLEHLTATDLLPFQRAVDAGAPVVMLNHLQYAALDPDLPASLSPRAYALLRDMGFEGVAITDSVGMGAVNLRWDFPEAAVRAVGAGADAVLATDGAQAVRMRDALVEAVRSGRLPSERLAEAAARVTALAGGDPVAMSCREVALPAFAPPDPAPSPTVTPAAP",
+    "length": 405,
+    "records": [
+      {
+        "accession": "F4H4M9",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "",
+        "genbank": "CP002666;",
+        "length": 405,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Glycoside hydrolase family 3 domain protein",
+        "pfam": [
+          "PF00933",
+          ""
+        ],
+        "interpro": [
+          "IPR017853",
+          "IPR001764",
+          "IPR036962",
+          "IPR050226",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "61",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00933.28",
+        "start": 77,
+        "end": 370,
+        "profile_start": 20,
+        "profile_end": 315,
+        "profile_coverage": 0.9367088607594937,
+        "protein_coverage": 0.725925925925926,
+        "bitscore": 233.33505249023438,
+        "independent_evalue": 9.626251392173384e-73,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00933",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR001764"
+      }
+    ]
+  },
+  {
+    "sequence_id": "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+    "accession": "F4H4T8",
+    "sequence": "MPHPYQDPALPVAERVADLVGRMTLPEKVGQMMQLDARGDVRGLVEDMHVGSILHASPEHLAEAHDLVARTRLQIPLLVGEDCIHGHSFFHGATIYPTQLGMAASWDRTLAERVARATAVEVAATGIHWTFSPVLCITRDLRWGRVDETFGEDPFLIGELASAMVAGYQGQGLHDPTAILATAKHFAGYSETQGGRDASEADISHRKLRSWFLPPFERVAREGCRTFMLGYQSTDGVPVTINEWLLSDVLRGEWGYTGTLITDWDNVGRMVWEQHIQPDHAHAAAAAVTAGNDMVMTTPQFFAGAQEAVAAGMLDEAAIDAAVARVLALKFELGLFEDPRRPDPARQAVVVASPEHTALNVEVARRSLVLLTNDGTLPLAGGLTADTSGRALPADRPRRVAVVGPNADDPDTTLGDWAGNSGQADWLPDGHPRDMVSTVLDGLRTHVPADWTVTHARGAEILTLEPDPAGAFFPDGQPRPPVVVPAEVDDAQIAEAVAAAQDADYVVAVVGDRIELVGEGRSTATLDLLGGQVALLDALEATGTPLVVVVVASKPLVLPPSAHRAAAILWAANPGMRGGQAVAEVLLGLVEPTGRLPISFAAHVGQQPTYYNQIPGQHGDRYADLTQRQPFAFGEGLSYTTVEYRDLRVLTPALDASGTVRAQVTVQNTGDRPTRETVQVYLHDVVTSATWAEKELKAYRLVDLAPGESVVVDLTLPVADCTIVDRHGRRVVEPGDFDLLVGPSSRDEVLLRGRFTVA",
+    "length": 758,
+    "records": [
+      {
+        "accession": "F4H4T8",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769319.1;",
+        "genbank": "CP002666;",
+        "length": 758,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "beta-glucosidase (EC 3.2.1.21)",
+        "pfam": [
+          "PF14310",
+          "PF00933",
+          "PF01915",
+          ""
+        ],
+        "interpro": [
+          "IPR064410",
+          "IPR051915",
+          "IPR026891",
+          "IPR017853",
+          "IPR002772",
+          "IPR036881",
+          "IPR001764",
+          "IPR036962",
+          "IPR013783",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.2.1.21",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=Hydrolysis of terminal, non-reducing beta-D-glucosyl residues with release of beta-D-glucose.; EC=3.2.1.21; Evidence={ECO:0000256|ARBA:ARBA00000448};",
+        "sequence_version": "1",
+        "entry_version": "61",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00933.28",
+        "start": 24,
+        "end": 328,
+        "profile_start": 1,
+        "profile_end": 315,
+        "profile_coverage": 0.9968354430379747,
+        "protein_coverage": 0.4023746701846966,
+        "bitscore": 218.02452087402344,
+        "independent_evalue": 4.402886596568643e-68,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00933",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR001764"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF01915.29",
+        "start": 368,
+        "end": 639,
+        "profile_start": 1,
+        "profile_end": 200,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.35883905013192613,
+        "bitscore": 147.1195831298828,
+        "independent_evalue": 1.2845062159118604e-46,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF01915",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR002772"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF14310.14",
+        "start": 676,
+        "end": 745,
+        "profile_start": 1,
+        "profile_end": 71,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.09234828496042216,
+        "bitscore": 69.81954956054688,
+        "independent_evalue": 3.4915523402131915e-23,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF14310",
+        "seed_accessions": [
+          "Q12715"
+        ],
+        "interpro": "IPR026891"
+      }
+    ]
+  }
+]

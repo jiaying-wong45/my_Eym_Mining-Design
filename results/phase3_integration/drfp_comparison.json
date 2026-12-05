@@ -1,0 +1,124 @@
+{
+  "30680": {
+    "6": {
+      "matched_reactions": 1,
+      "candidate_sequences": 0,
+      "added_compared_with_previous": 0,
+      "matches": [
+        {
+          "rhea": 10077,
+          "drfp": 0.6933333333333334
+        }
+      ],
+      "known_positives_recalled": [],
+      "known_positives": 2
+    },
+    "41": {
+      "matched_reactions": 5,
+      "candidate_sequences": 0,
+      "added_compared_with_previous": 0,
+      "matches": [
+        {
+          "rhea": 10077,
+          "drfp": 0.6933333333333334
+        },
+        {
+          "rhea": 68797,
+          "drfp": 0.5769230769230769
+        },
+        {
+          "rhea": 68805,
+          "drfp": 0.4810126582278481
+        },
+        {
+          "rhea": 69612,
+          "drfp": 0.42718446601941745
+        },
+        {
+          "rhea": 78724,
+          "drfp": 0.34234234234234234
+        }
+      ],
+      "known_positives_recalled": [],
+      "known_positives": 2
+    },
+    "60": {
+      "matched_reactions": 5,
+      "candidate_sequences": 0,
+      "added_compared_with_previous": 0,
+      "matches": [
+        {
+          "rhea": 10077,
+          "drfp": 0.6933333333333334
+        },
+        {
+          "rhea": 68797,
+          "drfp": 0.5769230769230769
+        },
+        {
+          "rhea": 68805,
+          "drfp": 0.4810126582278481
+        },
+        {
+          "rhea": 69612,
+          "drfp": 0.42718446601941745
+        },
+        {
+          "rhea": 78724,
+          "drfp": 0.34234234234234234
+        }
+      ],
+      "known_positives_recalled": [],
+      "known_positives": 2
+    }
+  },
+  "58149": {
+    "6": {
+      "matched_reactions": 1,
+      "candidate_sequences": 1,
+      "added_compared_with_previous": 1,
+      "matches": [
+        {
+          "rhea": 60441,
+          "drfp": 0.6086956521739131
+        }
+      ],
+      "known_positives_recalled": [],
+      "known_positives": 8
+    },
+    "41": {
+      "matched_reactions": 2,
+      "candidate_sequences": 3,
+      "added_compared_with_previous": 2,
+      "matches": [
+        {
+          "rhea": 60437,
+          "drfp": 0.47368421052631576
+        },
+        {
+          "rhea": 60441,
+          "drfp": 0.4
+        }
+      ],
+      "known_positives_recalled": [],
+      "known_positives": 8
+    },
+    "60": {
+      "matched_reactions": 2,
+      "candidate_sequences": 3,
+      "added_compared_with_previous": 0,
+      "matches": [
+        {
+          "rhea": 60437,
+          "drfp": 0.47368421052631576
+        },
+        {
+          "rhea": 60441,
+          "drfp": 0.4
+        }
+      ],
+      "known_positives_recalled": [],
+      "known_positives": 8
+    }
+  }
+}

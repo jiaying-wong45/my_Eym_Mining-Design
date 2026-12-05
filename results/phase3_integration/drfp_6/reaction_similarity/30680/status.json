@@ -1,0 +1,72 @@
+{
+  "channel": "reaction_similarity",
+  "started_at_utc": "2026-12-05T06:52:01.113750+00:00",
+  "elapsed_seconds": 0.058226599999670725,
+  "candidate_count": 0,
+  "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+  "query": "30680",
+  "complete": true,
+  "status": "complete",
+  "query_smiles": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+  "minimum_drfp_tanimoto": 0.3,
+  "matched_reactions": [
+    {
+      "master": 10076,
+      "rhea": 10077,
+      "direction": "LR",
+      "equation": "lactose + H2O = beta-D-galactose + D-glucose",
+      "ec": "EC:3.2.1.108",
+      "reaction_smiles": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@H]1O",
+      "opposite": 10078,
+      "bidirectional": 10079,
+      "source": "https://www.rhea-db.org/rhea/10077",
+      "reviewed_archive_links": [
+        "P09848",
+        "P09849",
+        "Q02401",
+        "W5PLZ6"
+      ],
+      "reviewed_archive_undirected_links": [
+        "P09848",
+        "P09849",
+        "Q02401",
+        "W5PLZ6"
+      ],
+      "drfp_tanimoto": 0.6933333333333334,
+      "forward_side_similarity": 0.9460028050490883,
+      "reverse_side_similarity": 0.5
+    }
+  ],
+  "queries": [
+    {
+      "query": "((rhea:10076 OR rhea:10077 OR rhea:10079) AND (organism_id:590998)) AND NOT taxonomy_id:10239",
+      "release": "2026_04",
+      "total": 0,
+      "complete": true,
+      "pages": [
+        "https://rest.uniprot.org/uniprotkb/search?query=%28%28rhea%3A10076+OR+rhea%3A10077+OR+rhea%3A10079%29+AND+%28organism_id%3A590998%29%29+AND+NOT+taxonomy_id%3A10239&fields=accession%2Creviewed%2Corganism_id%2Cxref_pfam%2Csequence%2Ccc_catalytic_activity%2Cxref_refseq%2Cxref_embl%2Cfragment%2Cec%2Crhea&format=tsv&size=500"
+      ],
+      "cached_pages": 1,
+      "error": null,
+      "rhea": 10077,
+      "downloaded": 0
+    }
+  ],
+  "excluded": [],
+  "index_scope": {
+    "name": "Concrete Rhea reactions for sugar and simple acetate ester hydrolysis",
+    "rhea_masters": [
+      10076,
+      30679,
+      33795,
+      58148,
+      60440,
+      70275
+    ]
+  },
+  "index_exclusions": [],
+  "versions": {
+    "rdkit": "2026.9.2",
+    "drfp": "0.3.7"
+  }
+}

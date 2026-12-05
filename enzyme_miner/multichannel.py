@@ -1,6 +1,7 @@
 """Run or audit independent candidate retrieval channels through the managed agent."""
 
 import argparse
+from copy import copy
 import gzip
 from datetime import datetime, timezone
 import json
@@ -9,7 +10,7 @@ from time import perf_counter
 
 from .benchmarks import fingerprint
 from .compatibility.inputs import CHEBI_SDF, provenance, pull, read_json, restore_chebi
-from .mining_library import freeze_uniprot_library, manifest_receipt, verify_library
+from .mining_library import freeze_uniprot_library, manifest_receipt
 from .sources import RAW, ROOT, digest, write_json
 
 
@@ -91,7 +92,9 @@ def audit(work, cases, library_path=None):
             frozen[query][channel] = (status, snapshot, read_json(candidate_path))
     from .retrieval_acceptance import positives_for
 
-    library = verify_library(read_json(library_path)) if library_path is not None else None
+    from .ezhit_full_worker import read_library
+
+    library = read_library(library_path)[0] if library_path is not None else None
     report = {}
     for query, items in frozen.items():
         positives = positives_for(cases[query]["audit_case"])
@@ -127,6 +130,10 @@ def audit(work, cases, library_path=None):
                 "assay_positives_present": sorted(accession for accession, row in positives.items()
                                                   if fingerprint(row["sequence"]) in library["proteins"]),
                 "assay_positives": len(positives)}
+            presence = set(report[query]["shared_homology_ezhit_library"]["assay_positives_present"])
+            for channel, item in channels.items():
+                item["known_positives_in_frozen_library"] = len(presence)
+                item["positives_recalled_within_frozen_library"] = sorted(positive_sets[channel] & presence)
     write_json(work / "recall_audit.json", report)
 
 
@@ -174,6 +181,9 @@ def run_channel(args, config):
     if not cases or (args.target and set(cases) != set(args.target)):
         raise ValueError("Target must be declared in the input manifest")
     work.mkdir(parents=True, exist_ok=True)
+    if args.channel == "all":
+        dispatch(args, config, cases, work)
+        return
     if args.channel == "audit":
         audit(work, cases, args.library)
         return
@@ -181,8 +191,13 @@ def run_channel(args, config):
         prepare(source, args.chebi, cases)
         return
     if args.channel == "library":
-        library = freeze_uniprot_library(config["protein_library_query"], source / "proteome_pages",
-                                         refresh=args.refresh)
+        if config.get("enriched_proteome"):
+            from .mining_multispecies import freeze_multispecies
+
+            library = freeze_multispecies(config, source, refresh=args.refresh)
+        else:
+            library = freeze_uniprot_library(config["protein_library_query"], source / "proteome_pages",
+                                             refresh=args.refresh)
         source.mkdir(parents=True, exist_ok=True)
         write_json(source / "protein_library.json", library)
         write_json(work / "library_receipt.json", manifest_receipt(source / "protein_library.json", library))
@@ -191,6 +206,41 @@ def run_channel(args, config):
         for key, target in cases.items():
             store_channel(work, args.channel, key,
                           lambda: annotation_retrieval(f"RHEA:{key}", target["annotation_species"], refresh=args.refresh))
+        return
+    if args.channel == "ezhit" and args.ezhit_mode == "verified-full":
+        from .ezhit_full_worker import read_library
+        from .mining_ezhit_cache import reuse_full_scores
+
+        lib_path = args.library or ROOT / "experiments" / "ezhit_full_protein_library.json.gz"
+        library, library_hash = read_library(lib_path)
+        receipt = manifest_receipt(lib_path, library)
+        write_json(work / "ezhit_library_receipt.json", {**receipt, "library_content_sha256": library_hash})
+        inputs = args.ezhit_inputs or ROOT / "experiments" / "ezhit_full_hydrolysis_inputs.json"
+        input_queries = {row["id"]: row for row in read_json(inputs)}
+        cache = {}
+        for key in cases:
+            store_channel(work, "ezhit", key, lambda: reuse_full_scores(
+                library, input_queries[key], work / "ezhit" / key, args.ezhit_results, cache,
+                config["minimum_ezhit_probability"]))
+        return
+    if args.channel == "reaction_similarity" and not args.legacy_drfp:
+        from .drfp_index import query_index
+        from .mining_similarity import reaction_retrieval
+
+        index_path = args.drfp_index or ROOT / "results" / "phase3_integration" / "drfp" / "reaction_index.json"
+        index = read_json(index_path)
+        index_sha = digest(index_path)
+        for key, target in cases.items():
+            def search():
+                matched = query_index(index, f"RHEA:{key}", config["minimum_drfp_tanimoto"])
+                inputs = {"master": matched["query_rhea_master"], "reaction_smiles": matched["query_smiles"]}
+                adapted = {**index, "complete": True, "excluded": [], "versions": index["tools"]}
+                result = reaction_retrieval(inputs, adapted, config["minimum_drfp_tanimoto"], source / "reaction_pages",
+                                            protein_scope=target["similarity_protein_scope"], refresh=args.refresh)
+                return {**result, "index_sha256": index_sha, "index_reactions": len(index["reactions"]),
+                        "source_coverage": index["coverage"], "sources": index["source_files"]}
+
+            store_channel(work, "reaction_similarity", key, search)
         return
     if args.channel in {"reaction_similarity", "ezhit"}:
         from .mining_similarity import build_reaction_index, reaction_retrieval
@@ -215,9 +265,12 @@ def run_channel(args, config):
             return
         if missing := cases.keys() - indexed.keys():
             raise ValueError(f"Missing full Rhea structures for EzHit: {', '.join(sorted(missing))}")
+    from .ezhit_full_worker import read_library
+
     lib_path = args.library or source / "protein_library.json"
-    library = verify_library(read_json(lib_path))
-    write_json(work / f"{args.channel}_library_receipt.json", manifest_receipt(lib_path, library))
+    library, library_hash = read_library(lib_path)
+    write_json(work / f"{args.channel}_library_receipt.json",
+               {**manifest_receipt(lib_path, library), "library_content_sha256": library_hash})
     if args.channel == "homology":
         from .mining_homology import homology_retrieval, read_seeds
 
@@ -236,9 +289,43 @@ def run_channel(args, config):
                         minimum=config["minimum_ezhit_probability"], batch_size=args.batch_size, device=args.device)
 
 
+def dispatch(args, config, cases, output):
+    """Keep independent channel artifacts even when a later channel cannot complete."""
+    started = datetime.now(timezone.utc).isoformat()
+    summaries = {}
+    for channel in CHANNELS:
+        child = copy(args)
+        child.channel = channel
+        before = perf_counter()
+        error = None
+        try:
+            run_channel(child, config)
+        except (ImportError, OSError, ValueError, KeyError) as exception:
+            error = str(exception)
+        targets = {}
+        for key in cases:
+            folder = output / channel / key
+            status_path = folder / "status.json"
+            if not status_path.is_file() or error is not None:
+                targets[key] = {"complete": False, "status": "failed", "error": error or "missing channel result"}
+                continue
+            receipt = read_json(status_path)
+            candidates = folder / "candidates.json"
+            targets[key] = {"status": receipt["status"], "complete": receipt["complete"],
+                            "candidate_count": receipt["candidate_count"],
+                            "candidate_file": str(candidates.relative_to(output).as_posix()),
+                            "candidate_sha256": digest(candidates), "error": receipt.get("error"),
+                            "status_file": str(status_path.relative_to(output).as_posix())}
+        summaries[channel] = {"seconds": perf_counter() - before, "targets": targets}
+        write_json(output / "run_manifest.json", {
+            "started_at_utc": started, "complete": len(summaries) == len(CHANNELS) and all(
+                detail["complete"] for result in summaries.values() for detail in result["targets"].values()),
+            "channels": summaries})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("channel", choices=("prepare", "library", *CHANNELS, "audit"))
+    parser.add_argument("channel", choices=("prepare", "library", *CHANNELS, "all", "audit"))
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--target", action="append", help="Directional Rhea number, as declared in the manifest.")
     parser.add_argument("--sources", type=Path, default=ROOT / "data" / "phase3")
@@ -249,12 +336,19 @@ def main():
     hmmer_deps = ROOT / "data/tools/sequence_audit_sources/deps"
     parser.add_argument("--hmmer-deps", type=Path, default=hmmer_deps if hmmer_deps.is_dir() else None)
     parser.add_argument("--ezhit", type=Path, default=ROOT / "data/tools/ezhit")
+    parser.add_argument("--ezhit-mode", choices=("verified-full", "author"), default="verified-full")
+    parser.add_argument("--ezhit-results", type=Path, default=ROOT / "results" / "ezhit_full_library")
+    parser.add_argument("--ezhit-inputs", type=Path)
     parser.add_argument("--ezhit-python", type=Path, default=ROOT / "data/tools/compatibility_env/Scripts/python.exe")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--rebuild-index", action="store_true")
+    parser.add_argument("--legacy-drfp", action="store_true", help="Use the original six-reaction pilot index.")
+    parser.add_argument("--drfp-index", type=Path, help="Query a specific verified expanded DRFP index.")
     args = parser.parse_args()
+    if args.target:
+        args.target = [key.strip().upper().removeprefix("RHEA:") for key in args.target]
     try:
         run_channel(args, read_json(args.config))
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:

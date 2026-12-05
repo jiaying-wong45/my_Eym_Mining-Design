@@ -1,0 +1,198 @@
+{
+  "channel": "reaction_similarity",
+  "started_at_utc": "2026-12-05T07:11:16.025926+00:00",
+  "elapsed_seconds": 3.9427604000002248,
+  "candidate_count": 1,
+  "candidate_sha256": "f5e5d5178e29976caa6d9369ac2b391263b86380b15e473a676aff8e7681b5fd",
+  "query": "58149",
+  "complete": true,
+  "status": "complete",
+  "query_smiles": "CCOC(C)=O.O>>CC(=O)O.CCO",
+  "minimum_drfp_tanimoto": 0.3,
+  "matched_reactions": [
+    {
+      "master": 60436,
+      "rhea": 60437,
+      "direction": "LR",
+      "bidirectional": 60439,
+      "opposite": 60438,
+      "equation": "3-methylbutyl acetate + H2O = 3-methylbutan-1-ol + acetate + H(+)",
+      "source_reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+      "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)O.CC(C)CCO",
+      "family": "short_chain_ester",
+      "ec_in_equation": [
+        "3.1.1.112"
+      ],
+      "source": "https://www.rhea-db.org/rhea/60437",
+      "ec_cross_references": [
+        {
+          "ec": "3.1.1.112",
+          "direction_codes": [
+            "UN"
+          ]
+        }
+      ],
+      "ec": [
+        "3.1.1.112"
+      ],
+      "protein_annotations": [
+        {
+          "accession": "O74648",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified"
+        },
+        {
+          "accession": "P41734",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified"
+        }
+      ],
+      "drfp_tanimoto": 0.47368421052631576,
+      "forward_side_similarity": 0.46600877192982454,
+      "reverse_side_similarity": 0.2353846153846154
+    },
+    {
+      "master": 60440,
+      "rhea": 60441,
+      "direction": "LR",
+      "bidirectional": 60443,
+      "opposite": 60442,
+      "equation": "methyl acetate + H2O = methanol + acetate + H(+)",
+      "source_reaction_smiles": "COC(C)=O.O>>CC(=O)[O-].CO.[H+]",
+      "reaction_smiles": "COC(C)=O.O>>CC(=O)O.CO",
+      "family": "short_chain_ester",
+      "ec_in_equation": [
+        "3.1.1.114"
+      ],
+      "source": "https://www.rhea-db.org/rhea/60441",
+      "ec_cross_references": [
+        {
+          "ec": "3.1.1.114",
+          "direction_codes": [
+            "UN"
+          ]
+        }
+      ],
+      "ec": [
+        "3.1.1.114"
+      ],
+      "protein_annotations": [
+        {
+          "accession": "A1IHE7",
+          "direction_codes": [
+            "LR",
+            "UN"
+          ],
+          "direction_support": "explicit"
+        }
+      ],
+      "drfp_tanimoto": 0.4,
+      "forward_side_similarity": 0.5138888888888888,
+      "reverse_side_similarity": 0.28594771241830064
+    }
+  ],
+  "queries": [
+    {
+      "query": "((rhea:60436 OR rhea:60437 OR rhea:60439) AND (organism_id:590998 OR proteome:UP000001570 OR proteome:UP000002311)) AND NOT taxonomy_id:10239",
+      "release": "2026_04",
+      "total": 1,
+      "complete": true,
+      "pages": [
+        "https://rest.uniprot.org/uniprotkb/search?query=%28%28rhea%3A60436+OR+rhea%3A60437+OR+rhea%3A60439%29+AND+%28organism_id%3A590998+OR+proteome%3AUP000001570+OR+proteome%3AUP000002311%29%29+AND+NOT+taxonomy_id%3A10239&fields=accession%2Creviewed%2Corganism_id%2Cxref_pfam%2Csequence%2Ccc_catalytic_activity%2Cxref_refseq%2Cxref_embl%2Cfragment%2Cec%2Crhea&format=tsv&size=500"
+      ],
+      "cached_pages": 0,
+      "error": null,
+      "rhea": 60437,
+      "downloaded": 1
+    },
+    {
+      "query": "((rhea:60440 OR rhea:60441 OR rhea:60443) AND (organism_id:590998 OR proteome:UP000001570 OR proteome:UP000002311)) AND NOT taxonomy_id:10239",
+      "release": "2026_04",
+      "total": 0,
+      "complete": true,
+      "pages": [
+        "https://rest.uniprot.org/uniprotkb/search?query=%28%28rhea%3A60440+OR+rhea%3A60441+OR+rhea%3A60443%29+AND+%28organism_id%3A590998+OR+proteome%3AUP000001570+OR+proteome%3AUP000002311%29%29+AND+NOT+taxonomy_id%3A10239&fields=accession%2Creviewed%2Corganism_id%2Cxref_pfam%2Csequence%2Ccc_catalytic_activity%2Cxref_refseq%2Cxref_embl%2Cfragment%2Cec%2Crhea&format=tsv&size=500"
+      ],
+      "cached_pages": 0,
+      "error": null,
+      "rhea": 60441,
+      "downloaded": 0
+    }
+  ],
+  "excluded": [],
+  "index_scope": "carbohydrate_and_short_chain_aliphatic_ester_hydrolysis",
+  "index_exclusions": [],
+  "versions": {
+    "drfp": "0.3.7",
+    "rdkit": "2026.9.2"
+  },
+  "index_sha256": "330c0e892141f161d381392393b06b02e0b0dcb54606e20fbf12301693d66a30",
+  "index_reactions": 60,
+  "source_coverage": {
+    "catalogue_masters": 19005,
+    "direction_table_masters": 19005,
+    "catalogue_missing_in_directions": 0,
+    "directions_missing_in_catalogue": 0,
+    "released_chebi_structures": 14601,
+    "by_disposition": {
+      "outside_carbohydrate_or_short_ester_scope": 5141,
+      "no_net_water": 10693,
+      "missing_or_generic_structure": 1361,
+      "fingerprinted": 60,
+      "missing_unique_chebi_or_stoichiometry": 1746,
+      "missing_parsed_reaction_or_directions": 4
+    },
+    "indexed_by_family": {
+      "carbohydrate": 39,
+      "aliphatic_lactone": 18,
+      "short_chain_ester": 3
+    },
+    "indexed_with_ec": 35,
+    "indexed_with_protein_annotation": 47
+  },
+  "sources": {
+    "rhea-reactions.tsv": {
+      "url": "https://www.rhea-db.org/rhea?query=&columns=rhea-id,equation,ec,chebi-id,chebi&format=tsv",
+      "bytes": 5200996,
+      "sha256": "27990d42d00d30d029e986c8773234ecae541dd5253929936ca6f4a81395ea18",
+      "retrieved_utc": "2026-12-05T06:09:33.111138+00:00",
+      "last_modified": null,
+      "provider_total": null
+    },
+    "rhea-directions.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv",
+      "bytes": 456168,
+      "sha256": "daeb374f4327c38808006613ca8bbef56d048f907a09ab9c55038baba2cf94f9",
+      "retrieved_utc": "2026-12-05T06:09:15.436395+00:00",
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "provider_total": null
+    },
+    "rhea-chebi-smiles.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea-chebi-smiles.tsv",
+      "sha256": "7576f26464c3755c47154ae99340a86d417066b312519c5ba3ec0f095bdd877a",
+      "bytes": 1346886,
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "retrieved_utc": "2026-12-05T06:09:36.374995+00:00"
+    },
+    "rhea2ec.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+      "bytes": 195998,
+      "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7",
+      "retrieved_utc": "2026-12-05T06:09:17.146005+00:00",
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "provider_total": null
+    },
+    "rhea2uniprot_sprot.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2uniprot_sprot.tsv",
+      "bytes": 8921353,
+      "sha256": "2f15e14aeb1a8b98e9e6a9bb654e244999e59063cd77bf04eed8965d7191d1c7",
+      "retrieved_utc": "2026-12-05T06:09:43.274660+00:00",
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "provider_total": null
+    }
+  }
+}

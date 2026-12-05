@@ -11,8 +11,9 @@ from tempfile import TemporaryDirectory
 from .benchmarks import fingerprint
 from .compatibility.inputs import provenance, read_json
 from .domain_evidence import scan_pfam
+from .ezhit_full_worker import exclusive
 from .long_sequence import valid_protein_sequence
-from .sources import digest
+from .sources import digest, write_json
 
 
 ALIGNMENT_FIELDS = "query,target,pident,qcov,tcov,evalue,bits,alnlen,qstart,qend,tstart,tend"
@@ -47,6 +48,34 @@ def write_fasta(path, records):
             handle.write(f">{identifier}\n{sequence}\n")
 
 
+def sequence_database(executable, candidates, folder, engine_sha):
+    """Reuse a persistent MMseqs2 sequence database for the identical frozen library."""
+    key = fingerprint("copied-protein-database\n" + engine_sha + "\n" + "\n".join(sorted(candidates)))
+    db = (folder / key).resolve()
+    db.mkdir(parents=True, exist_ok=True)
+    report, log = db / "receipt.json", db / "createdb.log"
+    with exclusive(db / "writer.lock"):
+        if report.exists():
+            saved = read_json(report)
+            if all((db / path).is_file() and digest(db / path) == sha for path, sha in saved["files_sha256"].items()):
+                return db / "target_db", {**saved, "cache_hit": True}
+            raise ValueError(f"Invalid persistent MMseqs2 database at {db}")
+        fasta = db / "target.fasta"
+        write_fasta(fasta, {seq_id: candidates[seq_id]["sequence"] for seq_id in sorted(candidates)})
+        command = [executable, "createdb", fasta.name, "target_db", "--createdb-mode", "0", "--shuffle", "0",
+                   "--dbtype", "1", "--threads", "1"]
+        with log.open("wb") as stream:
+            subprocess.run(command, cwd=db, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        artifacts = [fasta, *sorted(db.glob("target_db*"))]
+        if not (db / "target_db.dbtype").is_file():
+            raise ValueError("MMseqs2 did not create a complete protein sequence database")
+        saved = {"sequence_count": len(candidates), "database_signature": key,
+                 "executable_sha256": engine_sha, "files_sha256": {path.name: digest(path) for path in artifacts},
+                 "log_sha256": digest(log)}
+        write_json(report, saved)
+    return db / "target_db", {**saved, "cache_hit": False}
+
+
 def search_sequences(seeds, library, executable, work, *, identity, coverage, evalue, threads):
     """Align against the whole manifest. File batching is independent of hit count."""
     if not 0 <= identity <= 1 or not 0 <= coverage <= 1 or evalue <= 0 or threads < 1:
@@ -56,12 +85,13 @@ def search_sequences(seeds, library, executable, work, *, identity, coverage, ev
     candidates = library["proteins"]
     matches = defaultdict(list)
     work.mkdir(parents=True, exist_ok=True)
+    engine_sha = digest(executable)
+    target, database = sequence_database(executable, candidates, work.parent.parent / "mmseqs_databases", engine_sha)
     output, log = work / "mmseqs.tsv", work / "mmseqs.log"
     with TemporaryDirectory(dir=work, prefix="mmseqs-") as directory:
         base = Path(directory).resolve()
-        query, target = base / "query.fasta", base / "target.fasta"
+        query = base / "query.fasta"
         write_fasta(query, {key: row["sequence"] for key, row in seeds.items()})
-        write_fasta(target, {key: row["sequence"] for key, row in candidates.items()})
         maximum_length = max(len(row["sequence"]) for row in (*seeds.values(), *candidates.values()))
         options = ["--prefilter-mode", "2", "--max-seqs", str(len(candidates)),
                    "--createdb-mode", "1", "--shuffle", "0",
@@ -69,7 +99,7 @@ def search_sequences(seeds, library, executable, work, *, identity, coverage, ev
                    "--min-seq-id", str(identity), "--cov-mode", "0", "-c", str(coverage),
                    "-e", str(evalue), "--threads", str(threads), "--format-output", ALIGNMENT_FIELDS]
         with log.open("wb") as handle:
-            process = subprocess.run([executable, "easy-search", query.name, target.name, "matches.tsv", "tmp",
+            process = subprocess.run([executable, "easy-search", query.name, str(target), "matches.tsv", "tmp",
                                       *options], cwd=base, stdout=handle, stderr=subprocess.STDOUT, check=False)
         if process.returncode:
             raise ValueError(f"MMseqs2 exited with {process.returncode}. See {log}")
@@ -79,14 +109,15 @@ def search_sequences(seeds, library, executable, work, *, identity, coverage, ev
             seed, target = row["query"], row["target"]
             if seed not in seeds or target not in candidates:
                 raise ValueError("MMseqs2 reported an unexpected sequence")
-            evidence = {"type": "MMseqs2", "seed": seed, "identity": float(row["pident"]) / 100,
+            evidence = {"type": "MMseqs2", "seed": seed, "reference_reaction": seeds[seed].get("reference_reaction"),
+                        "identity": float(row["pident"]) / 100,
                         "query_coverage": float(row["qcov"]), "target_coverage": float(row["tcov"]),
                         "evalue": float(row["evalue"]), "bitscore": float(row["bits"]),
                         "alignment_length": int(row["alnlen"]),
                         "query_start": int(row["qstart"]), "query_end": int(row["qend"]),
                         "target_start": int(row["tstart"]), "target_end": int(row["tend"])}
             matches[target].append(evidence)
-    return matches, {"version": engine, "executable_sha256": digest(executable), "options": options,
+    return matches, {"version": engine, "executable_sha256": engine_sha, "options": options, "sequence_database": database,
                      "output_sha256": digest(output), "log_sha256": digest(log), "alignments": sum(map(len, matches.values()))}
 
 
@@ -120,7 +151,7 @@ def search_domains(library, profiles, source, work, *, hmmer_deps=None):
             handle.write(f"{type(error).__name__}: {error}\n")
             raise
         for identifier, domains in called.items():
-            for hit in domains:
+            for hit in sorted(domains, key=lambda item: (item["start"], item["end"], item["profile"])):
                 name = hit["profile"].split(".")[0]
                 matches[identifier].append({**hit, "type": "Pfam/HMMER", "pfam_accession": name,
                                             "seed_accessions": profiles[name], "interpro": integration[name]})

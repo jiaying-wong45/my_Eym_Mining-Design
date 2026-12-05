@@ -1,0 +1,52 @@
+[
+  {
+    "sequence_id": "528f314c22c0dacfc3eb87ef1126079bc62645e8eacc7634b3a7dec6024e8f7c",
+    "accession": "F4H4P0",
+    "sequence": "MSHEREGRRRPDLPSIVRVVTIALAVTALVKELRTPADERQWHGKVVGFVPYEFRLPTFERVRARLWDPEAEHVLGPKVFGVGWTVNVGRVVALGRERVASGD",
+    "length": 103,
+    "records": [
+      {
+        "accession": "F4H4P0",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769271.1;",
+        "genbank": "CP002666;",
+        "length": 103,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "evidence": {
+      "probability": 0.5069281458854675,
+      "ensemble_std": 0.33045026659965515,
+      "ensemble_mi": 0.20650693774223328,
+      "checkpoint_outputs": {
+        "checkpoints/binarycls_best_val_seed40.pt": {
+          "logit": 0.4033573865890503,
+          "probability": 0.5994940400123596
+        },
+        "checkpoints/binarycls_best_val_seed41.pt": {
+          "logit": 0.3199951648712158,
+          "probability": 0.5793230533599854
+        },
+        "checkpoints/binarycls_best_val_seed42.pt": {
+          "logit": -1.8090786933898926,
+          "probability": 0.1407495141029358
+        },
+        "checkpoints/binarycls_best_val_seed43.pt": {
+          "logit": -1.1470186710357666,
+          "probability": 0.24103406071662903
+        },
+        "checkpoints/binarycls_best_val_seed44.pt": {
+          "logit": 3.62490177154541,
+          "probability": 0.974040150642395
+        }
+      },
+      "encoded_length": 103,
+      "score_source": "native_full_fp32",
+      "author_encoder_truncated": false
+    }
+  }
+]

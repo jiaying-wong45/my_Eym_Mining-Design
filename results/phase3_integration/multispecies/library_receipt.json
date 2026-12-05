@@ -1,0 +1,74 @@
+{
+  "manifest_sha256": "b9fcc67051931a526e10ee14b5b4a88ef13cd046b61eb46d516d44c6c799f1b4",
+  "complete": true,
+  "accessions": 20136,
+  "distinct_sequences": 14072,
+  "excluded": [],
+  "source": {
+    "query": "(organism_id:590998 OR proteome:UP000001570 OR proteome:UP000002311)",
+    "release": "2026_04",
+    "total": 20136,
+    "complete": true,
+    "pages": [
+      "https://rest.uniprot.org/uniprotkb/search?query=%28organism_id%3A590998+OR+proteome%3AUP000001570+OR+proteome%3AUP000002311%29&fields=accession%2Creviewed%2Corganism_id%2Cxref_pfam%2Csequence%2Ccc_catalytic_activity%2Cxref_refseq%2Cxref_embl%2Cfragment%2Cec%2Crhea%2Corganism_name%2Cprotein_name%2Cxref_interpro%2Csequence_version%2Cversion&format=tsv&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=c9bacmxsqhkqgdwk104jtqnsmqoctrx97puuv&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=28m7xk8oeejl5mhhibd08l3ii7hf6qtab7um7i2&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=28ndf240hnvwz75t63oi66cqqz7dg21koiper03&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2a980kt2mw2stfh9qlb7bm3bde5z3zegg6pf585&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2aadi2oeq5f4n05ledldwk0w2mky1agpb5xlpiv&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2bw83ldgvdm0h8h1yv6ctksgfg0i8z3iwk20ylt&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2bxdl38symycat5dmnhur61oo7qgiaad5gf4ewo&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2dj86lxv3v5851gu6asie2db268us2426a64k8o&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2dkdo3t774hjym55u2y11z3igj67jef6ss5b702&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2f689mi9ccofsugmekiwk8lbkw99df290o3dx14&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2f7dr4dlfm0rmf4y1givq09yb9ewofoc3f92nn8&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2gt8cn2nku7ngngely2ny4rp6klkoyewz1ju8fn&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2gudu4xzo3jza84q9q3b715nrdh1sa02ny4tqif&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2ig8fnn1tbqv4gg6sn95i74t71xkutwq59yfvw1&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2ihdx5idwl36y14igip3uw70lfzyo9vthesomex&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2k38io7g1ta2s9fz10aba8gctri14612smhfsxg&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2k4e062s52melu4aosfqpyprurz5ycdyanlqzw5&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2lq8loruaatag2fr503r2z8o24k1q2lk45yoho8&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=2lre36n6dk5m9n42svhv4pjc9iefwhcjprg53lj&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=fxa0enycnfflwcma8ymrc7fo6rgmbztm3pfy18qf&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=fxa1k5g7zioy866ykg2arvdyuxbtiz9x8s95rsq9&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=fxbneqyx1nx540fa0zcrveummoxf38c9zba3ass1&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=fxbok8gsdr6hftzyaeiohif3130ovigju6ntoh2w&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=fxdaetzhfweobo89qz0bajuybpo9zzadlt4dbs4x&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=fxdbkbhcrzo0nhsy2msmshg7jyfzy7d9lxekhbg0&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=fxexex01u4w7jc19j7a9liw2ul3l2o73dhz430vm&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=fxeykehx685jv5lxuv2l3ghc2tvb0w9zdm9b8dgx&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea,organism_name,protein_name,xref_interpro,sequence_version,version&query=%28organism_id%3A590998%20OR%20proteome%3AUP000001570%20OR%20proteome%3AUP000002311%29&cursor=fxgkf00m8ddqqzu9bfk7whx7dgiw5d3t56tutsvu&size=500"
+    ],
+    "cached_pages": 0,
+    "error": null,
+    "providers": {
+      "UniProtKB": {
+        "query": "(organism_id:590998 OR proteome:UP000001570 OR proteome:UP000002311)",
+        "release": "2026_04",
+        "downloaded": 14115,
+        "provider_total": 14115,
+        "complete": true,
+        "pages": 29,
+        "cache_pages": 0
+      },
+      "RefSeq": [
+        {
+          "sha256": "43b97707ae1a08a4b30c200aba6e5c39be47c674321b096478065a2400b1494e",
+          "provider_md5": "ead80d943dc55bc55731be41620fb641",
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/146/045/GCF_000146045.2_R64/GCF_000146045.2_R64_protein.faa.gz",
+          "annotation_last_modified": "Sat, 11 Jul 2026 00:51:46 GMT",
+          "retrieved_at_utc": "2026-12-05T06:57:32+00:00",
+          "assembly": "GCF_000146045.2_R64",
+          "taxonomy_id": "559292",
+          "organism": "Saccharomyces cerevisiae S288c",
+          "complete": true,
+          "downloaded": 6021,
+          "merged_exact_sequence": 5997
+        }
+      ]
+    },
+    "frozen_at_utc": "2026-12-05T06:57:32+00:00",
+    "uniref50_90": "not_materialized"
+  }
+}

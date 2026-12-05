@@ -1,0 +1,48 @@
+"""Regression checks for verified EzHit reuse and independent channel dispatch."""
+
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from enzyme_miner.compatibility.inputs import read_json
+from enzyme_miner.mining_ezhit_cache import reuse_full_scores
+from enzyme_miner.multichannel import dispatch, store_channel
+
+
+class PhaseThreeIntegrationTests(unittest.TestCase):
+    def test_ezhit_reuses_matching_rows_and_exposes_unscored_proteins(self):
+        library = {"complete": True, "proteins": {
+            "known": {"length": 3, "sequence_id": "known"},
+            "new": {"length": 5, "sequence_id": "new"}}}
+        score = {"ensemble": 0.9, "std": 0.1, "mi": 0.01, "members": {"head": {"logit": 2.0, "probability": 0.9}}}
+        cache = {"queries": {"30680": "verified"}, "provenance": {},
+                 "rows": {"known": {"encoded_length": 3, "source": "native", "scores": {"30680": score}}}}
+        with TemporaryDirectory() as folder:
+            output = Path(folder)
+            result = reuse_full_scores(library, {"id": "30680", "reaction_smiles": "verified"},
+                                       output, output, cache, 0.5)
+            self.assertFalse(result["complete"])
+            self.assertEqual(result["evaluated"], 1)
+            self.assertEqual(result["unscored_sequence_ids"], ["new"])
+            self.assertEqual(read_json(output / "scores.json")["known"]["checkpoint_outputs"], score["members"])
+            with self.assertRaisesRegex(ValueError, "reaction input differs"):
+                reuse_full_scores(library, {"id": "30680", "reaction_smiles": "changed"}, output, output, cache, 0.5)
+
+    def test_failed_channel_does_not_override_other_channel_receipts(self):
+        with TemporaryDirectory() as folder:
+            output = Path(folder)
+
+            def fake_channel(args, _config):
+                if args.channel == "reaction_similarity":
+                    raise ValueError("missing index")
+                store_channel(output, args.channel, "30680",
+                              lambda: {"status": "complete", "complete": True, "candidates": []})
+
+            with patch("enzyme_miner.multichannel.run_channel", side_effect=fake_channel):
+                dispatch(SimpleNamespace(channel="all"), {}, {"30680": {}}, output)
+            report = read_json(output / "run_manifest.json")
+            self.assertFalse(report["complete"])
+            self.assertEqual(report["channels"]["reaction_similarity"]["targets"]["30680"]["status"], "failed")
+            self.assertTrue(report["channels"]["ezhit"]["targets"]["30680"]["complete"])

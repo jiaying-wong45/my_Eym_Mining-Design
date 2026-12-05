@@ -1,0 +1,66 @@
+{
+  "channel": "reaction_similarity",
+  "started_at_utc": "2026-12-05T06:52:01.174181+00:00",
+  "elapsed_seconds": 0.022462699999778124,
+  "candidate_count": 1,
+  "candidate_sha256": "78572bd0c617765efccdd197fa3359000e20d7183d8f5447989e8539c4e13172",
+  "query": "58149",
+  "complete": true,
+  "status": "complete",
+  "query_smiles": "CCOC(C)=O.O>>CC(=O)[O-].CCO.[H+]",
+  "minimum_drfp_tanimoto": 0.3,
+  "matched_reactions": [
+    {
+      "master": 60440,
+      "rhea": 60441,
+      "direction": "LR",
+      "equation": "methyl acetate + H2O = methanol + acetate + H(+)",
+      "ec": "EC:3.1.1.114",
+      "reaction_smiles": "COC(C)=O.O>>CC(=O)[O-].CO.[H+]",
+      "opposite": 60442,
+      "bidirectional": 60443,
+      "source": "https://www.rhea-db.org/rhea/60441",
+      "reviewed_archive_links": [
+        "A1IHE7"
+      ],
+      "reviewed_archive_undirected_links": [
+        "A1IHE7"
+      ],
+      "drfp_tanimoto": 0.6086956521739131,
+      "forward_side_similarity": 0.5436507936507937,
+      "reverse_side_similarity": 0.256578947368421
+    }
+  ],
+  "queries": [
+    {
+      "query": "((rhea:60440 OR rhea:60441 OR rhea:60443)) AND NOT taxonomy_id:10239",
+      "release": "2026_04",
+      "total": 1,
+      "complete": true,
+      "pages": [
+        "https://rest.uniprot.org/uniprotkb/search?query=%28%28rhea%3A60440+OR+rhea%3A60441+OR+rhea%3A60443%29%29+AND+NOT+taxonomy_id%3A10239&fields=accession%2Creviewed%2Corganism_id%2Cxref_pfam%2Csequence%2Ccc_catalytic_activity%2Cxref_refseq%2Cxref_embl%2Cfragment%2Cec%2Crhea&format=tsv&size=500"
+      ],
+      "cached_pages": 1,
+      "error": null,
+      "rhea": 60441,
+      "downloaded": 1
+    }
+  ],
+  "excluded": [],
+  "index_scope": {
+    "name": "Concrete Rhea reactions for sugar and simple acetate ester hydrolysis",
+    "rhea_masters": [
+      10076,
+      30679,
+      33795,
+      58148,
+      60440,
+      70275
+    ]
+  },
+  "index_exclusions": [],
+  "versions": {
+    "rdkit": "2026.9.2",
+    "drfp": "0.3.7"
+  }
+}

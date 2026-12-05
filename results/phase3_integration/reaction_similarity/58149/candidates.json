@@ -1,0 +1,156 @@
+[
+  {
+    "sequence_id": "74e68b3e1fb9bb430edeab47a4f57a22eb6efea40849311a0c6833a21d51fd1b",
+    "accession": "P41734",
+    "sequence": "MDYEKFLLFGDSITEFAFNTRPIEDGKDQYALGAALVNEYTRKMDILQRGFKGYTSRWALKILPEILKHESNIVMATIFLGANDACSAGPQSVPLPEFIDNIRQMVSLMKSYHIRPIIIGPGLVDREKWEKEKSEEIALGYFRTNENFAIYSDALAKLANEEKVPFVALNKAFQQEGGDAWQQLLTDGLHFSGKGYKIFHDELLKVIETFYPQYHPKNMQYKLKDWRDVLDDGSNIMS",
+    "length": 238,
+    "records": [
+      {
+        "accession": "P41734",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_014769.3;",
+        "genbank": "X82930;X94335;X92662;X90518;Z75034;AY557754;BK006948;",
+        "length": 238,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source_rhea": 60437,
+        "rhea_master": 60436,
+        "direction_support": "unspecified",
+        "protein_rhea_ids": [
+          60436
+        ],
+        "drfp_tanimoto": 0.47368421052631576,
+        "forward_side_similarity": 0.46600877192982454,
+        "reverse_side_similarity": 0.2353846153846154,
+        "accession": "P41734",
+        "reaction_source": "https://www.rhea-db.org/rhea/60437",
+        "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)O.CC(C)CCO",
+        "catalytic_annotations": [
+          {
+            "rhea_ids": [
+              60436
+            ],
+            "evidence": [
+              "ECO:0000269|PubMed:10855721",
+              "ECO:0000269|PubMed:21069734",
+              "ECO:0000269|Ref.2"
+            ],
+            "experimental_pubmed_for_source_reaction": [
+              "10855721",
+              "21069734"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "sequence_id": "0d585d5c86dc99d69314636e0ea63a9239f848e6bce515e2f67a56fbfb27be21",
+    "accession": "O74648",
+    "sequence": "MSDSQDKNYISFEKTEIGQIVSEAPAEKYVSFQKKYFNRLTIIGDSITQKGFTPGGYCAELMNFYQRRLRVDVWGFSGYTSRHVLRYLPEIPLEIDSTKLLIVFLGTNDCQLTETGYMCPVDEFKNNLLALTRPFPHSKIIIVSPGICTKDICFKREQEPYVIAASETVNTLNKSKANSAGLINLYEITKSYPTPELLFTDGLHFSSLGYSLLFNEIVATISKAWPELLPNNLPLQFPHWSEILFT",
+    "length": 246,
+    "records": [
+      {
+        "accession": "O74648",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "284812",
+        "refseq": "NP_588453.1;",
+        "genbank": "AB017605;CU329672;",
+        "length": 246,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source_rhea": 60437,
+        "rhea_master": 60436,
+        "direction_support": "unspecified",
+        "protein_rhea_ids": [
+          60436
+        ],
+        "drfp_tanimoto": 0.47368421052631576,
+        "forward_side_similarity": 0.46600877192982454,
+        "reverse_side_similarity": 0.2353846153846154,
+        "accession": "O74648",
+        "reaction_source": "https://www.rhea-db.org/rhea/60437",
+        "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)O.CC(C)CCO",
+        "catalytic_annotations": [
+          {
+            "rhea_ids": [
+              60436
+            ],
+            "evidence": [
+              "ECO:0000250|UniProtKB:P41734"
+            ],
+            "experimental_pubmed_for_source_reaction": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "sequence_id": "f5e94680272a32dcf6f91c046d4fe796378e14cb7aec3905219b00ed6477a5a5",
+    "accession": "A1IHE7",
+    "sequence": "MTSTFSSLDVSAFTSAADRILAEAVTGDARVPGVVAMVTDRDRTVYSGAAGQRSLGGSAPMTTDDVFAIFSTTKAITATAALQLVEEGLLDLDAPASTYAPAIGTLQVIEGFDDAGEPILRAPKSVPTTRQLLTHTGGFGYDFFDEIYNRLAEEKGQPSVTTASRAALMTPLLFDPGERWQYGTNIDWVGQVVEGLRGKRLGEVFAERIFAPLGIENMSFILREDFRSHLTEIHARNADGSLTPMGLELPSPPEVDFGGHGLYGTVGEYMKFIRMWLNDGVGEGGRVLKAETVEMALRNHLGDLPVTMLPGVIPSLSNDAEFFPGQSKSWSLPFMINNETAPTGRPAGAQGWAGLANLFYWIDRQNGYGGYWATQILPFGDPTSFTKYMEFETAFYDALKS",
+    "length": 401,
+    "records": [
+      {
+        "accession": "A1IHE7",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "235467",
+        "refseq": "",
+        "genbank": "AB252677;",
+        "length": 401,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source_rhea": 60441,
+        "rhea_master": 60440,
+        "direction_support": "unspecified",
+        "protein_rhea_ids": [
+          60440
+        ],
+        "drfp_tanimoto": 0.4,
+        "forward_side_similarity": 0.5138888888888888,
+        "reverse_side_similarity": 0.28594771241830064,
+        "accession": "A1IHE7",
+        "reaction_source": "https://www.rhea-db.org/rhea/60441",
+        "reaction_smiles": "COC(C)=O.O>>CC(=O)O.CO",
+        "catalytic_annotations": [
+          {
+            "rhea_ids": [
+              60440
+            ],
+            "evidence": [
+              "ECO:0000269|PubMed:17071761"
+            ],
+            "experimental_pubmed_for_source_reaction": [
+              "17071761"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

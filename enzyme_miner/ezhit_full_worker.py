@@ -7,6 +7,7 @@ import csv
 import gzip
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
+from itertools import batched
 import json
 import os
 from pathlib import Path
@@ -111,6 +112,10 @@ def windows_commit_available():
     return status.commit_free if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)) else None
 
 
+def attention_bytes(width):
+    return 3 * 32 * width * width * 4 + width * 16384 * 4
+
+
 def dynamic_batches(keys, proteins, max_tokens, memory, previous_limit=None, *, priority=()):
     """Pack similarly sized proteins by padded tokens and estimated eager attention memory."""
     pending = sorted(keys, key=lambda key: (-proteins[key]["length"], key))
@@ -129,11 +134,14 @@ def dynamic_batches(keys, proteins, max_tokens, memory, previous_limit=None, *, 
             budget = min(budget, previous_limit[0])
         number += 1
         if long and (long[0] in first or number % 8 == 1 or not regular):
-            yield [long.popleft()], int(budget)
-            continue
+            feasible = next((key for key in long if attention_bytes(proteins[key]["length"] + 1) <= usable), None)
+            if feasible is not None or not regular:
+                selected = feasible or long[0]
+                long.remove(selected)
+                yield [selected], int(budget)
+                continue
         width = proteins[regular[0]]["length"] + 1
-        estimated_per_protein = 3 * 32 * width * width * 4 + width * 16384 * 4
-        size = max(1, min(16, budget // width, usable // estimated_per_protein))
+        size = max(1, min(16, budget // width, usable // attention_bytes(width)))
         yield [regular.popleft() for _ in range(min(size, len(regular)))], int(budget)
 
 
@@ -212,7 +220,7 @@ def score_batches(args, store, proteins, run_head, author, torch, psutil, librar
     if (args.output / "request_stop").exists():
         print("A stop marker is present; startup validation finished.", flush=True)
         return
-    encoder = FullEncoder(author, args.model, args.output / "fp32", result_sha, device)
+    encoder = FullEncoder(author, args.model, args.weight_cache or args.output / "fp32", result_sha, device)
     print(f"Native {device} FP32 encoder mapped {encoder.cache_receipt}", flush=True)
     previous_limit = [None]
 
@@ -330,6 +338,21 @@ def run(args):
         store = ScoreStore(args.output / "scores.sqlite3", contract, {key: item["length"] for key, item in proteins.items()})
         try:
             store.mark_interrupted()
+            if args.reuse_full is not None:
+                from .mining_ezhit_cache import read_full_scores
+
+                known, inputs, receipt = read_full_scores(args.reuse_full)
+                if inputs != {query["id"]: query["reaction_smiles"] for query in args.queries}:
+                    raise ValueError("The verified source run used different target reaction inputs")
+                completed, _ = store.completed()
+                compatible = sorted(key for key in known.keys() & proteins.keys()
+                                    if known[key]["encoded_length"] == proteins[key]["length"])
+                for keys in batched((key for key in compatible if key not in completed), 256):
+                    store.save({key: {**known[key], "reused_full_score_database_sha256": receipt["database_sha256"]}
+                                for key in keys})
+                write_json(args.output / "cross_library_reuse.json", {
+                    "source": receipt, "matching_complete_sequences": len(compatible),
+                    "new_inserts": len(set(compatible) - completed), "target_library_sha256": library_hash})
             author = author_module(args.model)
             run_head = predictor(author, args.model, args.queries, torch)
             if args.legacy is not None:
@@ -350,6 +373,8 @@ def main():
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--legacy", type=Path)
     parser.add_argument("--legacy-python", type=Path)
+    parser.add_argument("--reuse-full", type=Path)
+    parser.add_argument("--weight-cache", type=Path)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--threads", type=int, default=6)
     parser.add_argument("--max-tokens", type=int, default=1600)

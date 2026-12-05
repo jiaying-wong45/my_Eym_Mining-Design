@@ -1,0 +1,194 @@
+{
+  "frozen_multispecies_sha256": "b9fcc67051931a526e10ee14b5b4a88ef13cd046b61eb46d516d44c6c799f1b4",
+  "frozen_multispecies_sequences": 14072,
+  "targets": {
+    "30680": {
+      "assay": "cellobiose",
+      "known_positives": 2,
+      "positives_naturally_present": 2,
+      "assay_accessions_absent_from_library": [],
+      "open_retrieval": {
+        "status": "engineering_audit_only",
+        "methods": {
+          "R0-Fixed": {
+            "status": "complete",
+            "provider_candidates": 21,
+            "in_library_candidates": 11,
+            "seconds": 2.2201241000002483,
+            "known_positive_hits_in_library": [
+              "F4H4T8",
+              "F4H7E6"
+            ],
+            "unique_in_library_candidates": 0
+          },
+          "R1": {
+            "status": "complete",
+            "provider_candidates": 0,
+            "in_library_candidates": 0,
+            "seconds": 10.379583599999933,
+            "known_positive_hits_in_library": [],
+            "unique_in_library_candidates": 0
+          },
+          "R2": {
+            "status": "complete",
+            "provider_candidates": 17,
+            "in_library_candidates": 17,
+            "seconds": 2.809784699999909,
+            "known_positive_hits_in_library": [
+              "F4H4T8",
+              "F4H7E6"
+            ],
+            "unique_in_library_candidates": 6
+          },
+          "R3-cache-subset": {
+            "status": "incomplete",
+            "provider_candidates": 1,
+            "in_library_candidates": 1,
+            "seconds": 0.8069223000002239,
+            "known_positive_hits_in_library": [],
+            "unique_in_library_candidates": 1
+          },
+          "R6": {
+            "status": "candidate_set_audit",
+            "in_library_candidates": 18,
+            "known_positive_hits_in_library": [
+              "F4H4T8",
+              "F4H7E6"
+            ]
+          },
+          "R0": {
+            "status": "not_run_in_shared_scope"
+          },
+          "R3": {
+            "status": "not_run_in_shared_scope"
+          },
+          "R4": {
+            "status": "not_run_in_shared_scope"
+          },
+          "R5": {
+            "status": "not_run_in_shared_scope"
+          }
+        },
+        "rank_metrics": null,
+        "candidate_pool_unified_reranking": false
+      },
+      "fixed_rank": {
+        "run": "R3-full",
+        "sequence_mode": "native_full_sequence_no_truncation",
+        "library_sha256": "4224d4906df2cc8b419cb546f0e15b560284ec62310533abb8876b1ce47ad5b0",
+        "library_sequences": 3760,
+        "known_positives": 2,
+        "positives_present": 2,
+        "assay_accessions_absent_from_library": [],
+        "predictions_executed_here": false,
+        "threshold_applied": false,
+        "status": "evaluated_fixed_single_strain",
+        "positive_ranks": [
+          1361,
+          2222
+        ],
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0
+        },
+        "mrr": 0.0007347538574577516
+      }
+    },
+    "58149": {
+      "assay": "ethyl_acetate",
+      "known_positives": 8,
+      "positives_naturally_present": 0,
+      "assay_accessions_absent_from_library": [
+        "EH10(58)",
+        "EH12(51)",
+        "EH20(37)",
+        "EH23(34)",
+        "EH29(31)",
+        "EH4(67)",
+        "EH5(67)",
+        "EH6(66)"
+      ],
+      "open_retrieval": {
+        "status": "engineering_audit_only",
+        "methods": {
+          "R0-Fixed": {
+            "status": "complete",
+            "provider_candidates": 638,
+            "in_library_candidates": 4,
+            "seconds": 0.46479290000024776,
+            "known_positive_hits_in_library": [],
+            "unique_in_library_candidates": 2
+          },
+          "R1": {
+            "status": "complete",
+            "provider_candidates": 1,
+            "in_library_candidates": 1,
+            "seconds": 3.9427604000002248,
+            "known_positive_hits_in_library": [],
+            "unique_in_library_candidates": 1
+          },
+          "R2": {
+            "status": "complete",
+            "provider_candidates": 76,
+            "in_library_candidates": 76,
+            "seconds": 2.696009700000104,
+            "known_positive_hits_in_library": [],
+            "unique_in_library_candidates": 45
+          },
+          "R3-cache-subset": {
+            "status": "incomplete",
+            "provider_candidates": 853,
+            "in_library_candidates": 853,
+            "seconds": 0.47233219999998255,
+            "known_positive_hits_in_library": [],
+            "unique_in_library_candidates": 824
+          },
+          "R6": {
+            "status": "candidate_set_audit",
+            "in_library_candidates": 903,
+            "known_positive_hits_in_library": []
+          },
+          "R0": {
+            "status": "not_run_in_shared_scope"
+          },
+          "R3": {
+            "status": "not_run_in_shared_scope"
+          },
+          "R4": {
+            "status": "not_run_in_shared_scope"
+          },
+          "R5": {
+            "status": "not_run_in_shared_scope"
+          }
+        },
+        "rank_metrics": null,
+        "candidate_pool_unified_reranking": false
+      },
+      "fixed_rank": {
+        "run": "R3-full",
+        "sequence_mode": "native_full_sequence_no_truncation",
+        "library_sha256": "4224d4906df2cc8b419cb546f0e15b560284ec62310533abb8876b1ce47ad5b0",
+        "library_sequences": 3760,
+        "known_positives": 8,
+        "positives_present": 0,
+        "assay_accessions_absent_from_library": [
+          "EH12(51)",
+          "EH5(67)",
+          "EH4(67)",
+          "EH10(58)",
+          "EH23(34)",
+          "EH20(37)",
+          "EH29(31)",
+          "EH6(66)"
+        ],
+        "predictions_executed_here": false,
+        "threshold_applied": false,
+        "status": "not_evaluable_positive_absent",
+        "recall_at_k": null,
+        "mrr": null
+      }
+    }
+  }
+}
