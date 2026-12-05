@@ -1,0 +1,482 @@
+{
+  "input": "RHEA:58149",
+  "query_smiles": "CCOC(C)=O.O>>CC(=O)O.CCO",
+  "hydrolysis_orientation_applied": false,
+  "query_rhea_master": 58148,
+  "index_scope": "carbohydrate_and_short_chain_aliphatic_ester_hydrolysis",
+  "searched_master_reactions": 41,
+  "minimum_drfp_tanimoto": 0.3,
+  "search_seconds": 0.0301792000000205,
+  "association_source": {
+    "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2uniprot_sprot.tsv",
+    "bytes": 8921353,
+    "sha256": "2f15e14aeb1a8b98e9e6a9bb654e244999e59063cd77bf04eed8965d7191d1c7",
+    "retrieved_utc": "2026-12-05T06:09:43.274660+00:00",
+    "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+    "provider_total": null
+  },
+  "ec_source": {
+    "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+    "bytes": 195998,
+    "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7",
+    "retrieved_utc": "2026-12-05T06:09:17.146005+00:00",
+    "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+    "provider_total": null
+  },
+  "matched_reactions": [
+    {
+      "master": 60436,
+      "rhea": 60437,
+      "direction": "LR",
+      "bidirectional": 60439,
+      "opposite": 60438,
+      "equation": "3-methylbutyl acetate + H2O = 3-methylbutan-1-ol + acetate + H(+)",
+      "source_reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+      "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)O.CC(C)CCO",
+      "family": "short_chain_ester",
+      "ec_in_equation": [
+        "3.1.1.112"
+      ],
+      "source": "https://www.rhea-db.org/rhea/60437",
+      "ec_cross_references": [
+        {
+          "ec": "3.1.1.112",
+          "direction_codes": [
+            "UN"
+          ]
+        }
+      ],
+      "ec": [
+        "3.1.1.112"
+      ],
+      "drfp_tanimoto": 0.47368421052631576,
+      "forward_side_similarity": 0.46600877192982454,
+      "reverse_side_similarity": 0.2353846153846154,
+      "proteins": [
+        {
+          "accession": "O74648",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/O74648/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "P41734",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/P41734/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ],
+      "annotation_count": 2
+    },
+    {
+      "master": 60440,
+      "rhea": 60441,
+      "direction": "LR",
+      "bidirectional": 60443,
+      "opposite": 60442,
+      "equation": "methyl acetate + H2O = methanol + acetate + H(+)",
+      "source_reaction_smiles": "COC(C)=O.O>>CC(=O)[O-].CO.[H+]",
+      "reaction_smiles": "COC(C)=O.O>>CC(=O)O.CO",
+      "family": "short_chain_ester",
+      "ec_in_equation": [
+        "3.1.1.114"
+      ],
+      "source": "https://www.rhea-db.org/rhea/60441",
+      "ec_cross_references": [
+        {
+          "ec": "3.1.1.114",
+          "direction_codes": [
+            "UN"
+          ]
+        }
+      ],
+      "ec": [
+        "3.1.1.114"
+      ],
+      "drfp_tanimoto": 0.4,
+      "forward_side_similarity": 0.5138888888888888,
+      "reverse_side_similarity": 0.28594771241830064,
+      "proteins": [
+        {
+          "accession": "A1IHE7",
+          "direction_codes": [
+            "LR",
+            "UN"
+          ],
+          "direction_support": "explicit",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A1IHE7/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ],
+      "annotation_count": 1
+    }
+  ],
+  "proteins": [
+    {
+      "accession": "O74648",
+      "protein_url": "https://www.uniprot.org/uniprotkb/O74648/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 60437,
+          "rhea_source": "https://www.rhea-db.org/rhea/60437",
+          "ec": [
+            "3.1.1.112"
+          ],
+          "drfp_tanimoto": 0.47368421052631576,
+          "accession": "O74648",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/O74648/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "P41734",
+      "protein_url": "https://www.uniprot.org/uniprotkb/P41734/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 60437,
+          "rhea_source": "https://www.rhea-db.org/rhea/60437",
+          "ec": [
+            "3.1.1.112"
+          ],
+          "drfp_tanimoto": 0.47368421052631576,
+          "accession": "P41734",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/P41734/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "A1IHE7",
+      "protein_url": "https://www.uniprot.org/uniprotkb/A1IHE7/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 60441,
+          "rhea_source": "https://www.rhea-db.org/rhea/60441",
+          "ec": [
+            "3.1.1.114"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "A1IHE7",
+          "direction_codes": [
+            "LR",
+            "UN"
+          ],
+          "direction_support": "explicit",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A1IHE7/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    }
+  ],
+  "index_sha256": "1ba3743b37556b5704e44e637c5e94f983637a3bfc81c3947dbc8a9be76873dd",
+  "live_uniprot": {
+    "complete": true,
+    "status": "complete",
+    "query_smiles": "CCOC(C)=O.O>>CC(=O)O.CCO",
+    "minimum_drfp_tanimoto": 0.3,
+    "matched_reactions": [
+      {
+        "master": 60436,
+        "rhea": 60437,
+        "direction": "LR",
+        "bidirectional": 60439,
+        "opposite": 60438,
+        "equation": "3-methylbutyl acetate + H2O = 3-methylbutan-1-ol + acetate + H(+)",
+        "source_reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+        "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)O.CC(C)CCO",
+        "family": "short_chain_ester",
+        "ec_in_equation": [
+          "3.1.1.112"
+        ],
+        "source": "https://www.rhea-db.org/rhea/60437",
+        "ec_cross_references": [
+          {
+            "ec": "3.1.1.112",
+            "direction_codes": [
+              "UN"
+            ]
+          }
+        ],
+        "ec": [
+          "3.1.1.112"
+        ],
+        "protein_annotations": [
+          {
+            "accession": "O74648",
+            "direction_codes": [
+              "UN"
+            ],
+            "direction_support": "unspecified"
+          },
+          {
+            "accession": "P41734",
+            "direction_codes": [
+              "UN"
+            ],
+            "direction_support": "unspecified"
+          }
+        ],
+        "drfp_tanimoto": 0.47368421052631576,
+        "forward_side_similarity": 0.46600877192982454,
+        "reverse_side_similarity": 0.2353846153846154
+      },
+      {
+        "master": 60440,
+        "rhea": 60441,
+        "direction": "LR",
+        "bidirectional": 60443,
+        "opposite": 60442,
+        "equation": "methyl acetate + H2O = methanol + acetate + H(+)",
+        "source_reaction_smiles": "COC(C)=O.O>>CC(=O)[O-].CO.[H+]",
+        "reaction_smiles": "COC(C)=O.O>>CC(=O)O.CO",
+        "family": "short_chain_ester",
+        "ec_in_equation": [
+          "3.1.1.114"
+        ],
+        "source": "https://www.rhea-db.org/rhea/60441",
+        "ec_cross_references": [
+          {
+            "ec": "3.1.1.114",
+            "direction_codes": [
+              "UN"
+            ]
+          }
+        ],
+        "ec": [
+          "3.1.1.114"
+        ],
+        "protein_annotations": [
+          {
+            "accession": "A1IHE7",
+            "direction_codes": [
+              "LR",
+              "UN"
+            ],
+            "direction_support": "explicit"
+          }
+        ],
+        "drfp_tanimoto": 0.4,
+        "forward_side_similarity": 0.5138888888888888,
+        "reverse_side_similarity": 0.28594771241830064
+      }
+    ],
+    "queries": [
+      {
+        "query": "((rhea:60436 OR rhea:60437 OR rhea:60439)) AND NOT taxonomy_id:10239",
+        "release": "2026_04",
+        "total": 2,
+        "complete": true,
+        "pages": [
+          "https://rest.uniprot.org/uniprotkb/search?query=%28%28rhea%3A60436+OR+rhea%3A60437+OR+rhea%3A60439%29%29+AND+NOT+taxonomy_id%3A10239&fields=accession%2Creviewed%2Corganism_id%2Cxref_pfam%2Csequence%2Ccc_catalytic_activity%2Cxref_refseq%2Cxref_embl%2Cfragment%2Cec%2Crhea&format=tsv&size=500"
+        ],
+        "cached_pages": 1,
+        "error": null,
+        "rhea": 60437,
+        "downloaded": 2
+      },
+      {
+        "query": "((rhea:60440 OR rhea:60441 OR rhea:60443)) AND NOT taxonomy_id:10239",
+        "release": "2026_04",
+        "total": 1,
+        "complete": true,
+        "pages": [
+          "https://rest.uniprot.org/uniprotkb/search?query=%28%28rhea%3A60440+OR+rhea%3A60441+OR+rhea%3A60443%29%29+AND+NOT+taxonomy_id%3A10239&fields=accession%2Creviewed%2Corganism_id%2Cxref_pfam%2Csequence%2Ccc_catalytic_activity%2Cxref_refseq%2Cxref_embl%2Cfragment%2Cec%2Crhea&format=tsv&size=500"
+        ],
+        "cached_pages": 1,
+        "error": null,
+        "rhea": 60441,
+        "downloaded": 1
+      }
+    ],
+    "excluded": [],
+    "candidates": [
+      {
+        "sequence_id": "74e68b3e1fb9bb430edeab47a4f57a22eb6efea40849311a0c6833a21d51fd1b",
+        "accession": "P41734",
+        "sequence": "MDYEKFLLFGDSITEFAFNTRPIEDGKDQYALGAALVNEYTRKMDILQRGFKGYTSRWALKILPEILKHESNIVMATIFLGANDACSAGPQSVPLPEFIDNIRQMVSLMKSYHIRPIIIGPGLVDREKWEKEKSEEIALGYFRTNENFAIYSDALAKLANEEKVPFVALNKAFQQEGGDAWQQLLTDGLHFSGKGYKIFHDELLKVIETFYPQYHPKNMQYKLKDWRDVLDDGSNIMS",
+        "length": 238,
+        "records": [
+          {
+            "accession": "P41734",
+            "database": "UniProtKB",
+            "reviewed": true,
+            "taxonomy_id": "559292",
+            "refseq": "NP_014769.3;",
+            "genbank": "X82930;X94335;X92662;X90518;Z75034;AY557754;BK006948;",
+            "length": 238,
+            "sequence_flag": null,
+            "fragment": false,
+            "sequence_completeness": "complete"
+          }
+        ],
+        "sequence_completeness": "complete",
+        "fragment": false,
+        "evidence": [
+          {
+            "source_rhea": 60437,
+            "rhea_master": 60436,
+            "direction_support": "unspecified",
+            "protein_rhea_ids": [
+              60436
+            ],
+            "drfp_tanimoto": 0.47368421052631576,
+            "forward_side_similarity": 0.46600877192982454,
+            "reverse_side_similarity": 0.2353846153846154,
+            "accession": "P41734",
+            "reaction_source": "https://www.rhea-db.org/rhea/60437",
+            "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)O.CC(C)CCO",
+            "catalytic_annotations": [
+              {
+                "rhea_ids": [
+                  60436
+                ],
+                "evidence": [
+                  "ECO:0000269|PubMed:10855721",
+                  "ECO:0000269|PubMed:21069734",
+                  "ECO:0000269|Ref.2"
+                ],
+                "experimental_pubmed_for_source_reaction": [
+                  "10855721",
+                  "21069734"
+                ]
+              }
+            ],
+            "association_evidence": "uniprotkb_rhea_annotation",
+            "experimental_support": "cited_for_source_reaction"
+          }
+        ]
+      },
+      {
+        "sequence_id": "0d585d5c86dc99d69314636e0ea63a9239f848e6bce515e2f67a56fbfb27be21",
+        "accession": "O74648",
+        "sequence": "MSDSQDKNYISFEKTEIGQIVSEAPAEKYVSFQKKYFNRLTIIGDSITQKGFTPGGYCAELMNFYQRRLRVDVWGFSGYTSRHVLRYLPEIPLEIDSTKLLIVFLGTNDCQLTETGYMCPVDEFKNNLLALTRPFPHSKIIIVSPGICTKDICFKREQEPYVIAASETVNTLNKSKANSAGLINLYEITKSYPTPELLFTDGLHFSSLGYSLLFNEIVATISKAWPELLPNNLPLQFPHWSEILFT",
+        "length": 246,
+        "records": [
+          {
+            "accession": "O74648",
+            "database": "UniProtKB",
+            "reviewed": true,
+            "taxonomy_id": "284812",
+            "refseq": "NP_588453.1;",
+            "genbank": "AB017605;CU329672;",
+            "length": 246,
+            "sequence_flag": null,
+            "fragment": false,
+            "sequence_completeness": "complete"
+          }
+        ],
+        "sequence_completeness": "complete",
+        "fragment": false,
+        "evidence": [
+          {
+            "source_rhea": 60437,
+            "rhea_master": 60436,
+            "direction_support": "unspecified",
+            "protein_rhea_ids": [
+              60436
+            ],
+            "drfp_tanimoto": 0.47368421052631576,
+            "forward_side_similarity": 0.46600877192982454,
+            "reverse_side_similarity": 0.2353846153846154,
+            "accession": "O74648",
+            "reaction_source": "https://www.rhea-db.org/rhea/60437",
+            "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)O.CC(C)CCO",
+            "catalytic_annotations": [
+              {
+                "rhea_ids": [
+                  60436
+                ],
+                "evidence": [
+                  "ECO:0000250|UniProtKB:P41734"
+                ],
+                "experimental_pubmed_for_source_reaction": []
+              }
+            ],
+            "association_evidence": "uniprotkb_rhea_annotation",
+            "experimental_support": "no_direct_pubmed_in_matching_annotation"
+          }
+        ]
+      },
+      {
+        "sequence_id": "f5e94680272a32dcf6f91c046d4fe796378e14cb7aec3905219b00ed6477a5a5",
+        "accession": "A1IHE7",
+        "sequence": "MTSTFSSLDVSAFTSAADRILAEAVTGDARVPGVVAMVTDRDRTVYSGAAGQRSLGGSAPMTTDDVFAIFSTTKAITATAALQLVEEGLLDLDAPASTYAPAIGTLQVIEGFDDAGEPILRAPKSVPTTRQLLTHTGGFGYDFFDEIYNRLAEEKGQPSVTTASRAALMTPLLFDPGERWQYGTNIDWVGQVVEGLRGKRLGEVFAERIFAPLGIENMSFILREDFRSHLTEIHARNADGSLTPMGLELPSPPEVDFGGHGLYGTVGEYMKFIRMWLNDGVGEGGRVLKAETVEMALRNHLGDLPVTMLPGVIPSLSNDAEFFPGQSKSWSLPFMINNETAPTGRPAGAQGWAGLANLFYWIDRQNGYGGYWATQILPFGDPTSFTKYMEFETAFYDALKS",
+        "length": 401,
+        "records": [
+          {
+            "accession": "A1IHE7",
+            "database": "UniProtKB",
+            "reviewed": true,
+            "taxonomy_id": "235467",
+            "refseq": "",
+            "genbank": "AB252677;",
+            "length": 401,
+            "sequence_flag": null,
+            "fragment": false,
+            "sequence_completeness": "complete"
+          }
+        ],
+        "sequence_completeness": "complete",
+        "fragment": false,
+        "evidence": [
+          {
+            "source_rhea": 60441,
+            "rhea_master": 60440,
+            "direction_support": "unspecified",
+            "protein_rhea_ids": [
+              60440
+            ],
+            "drfp_tanimoto": 0.4,
+            "forward_side_similarity": 0.5138888888888888,
+            "reverse_side_similarity": 0.28594771241830064,
+            "accession": "A1IHE7",
+            "reaction_source": "https://www.rhea-db.org/rhea/60441",
+            "reaction_smiles": "COC(C)=O.O>>CC(=O)O.CO",
+            "catalytic_annotations": [
+              {
+                "rhea_ids": [
+                  60440
+                ],
+                "evidence": [
+                  "ECO:0000269|PubMed:17071761"
+                ],
+                "experimental_pubmed_for_source_reaction": [
+                  "17071761"
+                ]
+              }
+            ],
+            "association_evidence": "uniprotkb_rhea_annotation",
+            "experimental_support": "cited_for_source_reaction"
+          }
+        ]
+      }
+    ],
+    "index_scope": "carbohydrate_and_short_chain_aliphatic_ester_hydrolysis",
+    "index_exclusions": [],
+    "versions": {
+      "drfp": "0.3.7",
+      "rdkit": "2026.9.2"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "source_checksums_verified": true,
+  "rhea_master_numbers_reconciled": true,
+  "previous_scope_masters": 6,
+  "previous_scope_masters_in_new_index": 6,
+  "equivalent_neutral_and_rhea_id_same_results": true,
+  "queries": {
+    "cellobiose": {
+      "sha256": "fa7fc7938d9dde1423f4e2f32206fa116e52534037677e65d7d9f8154f22396d",
+      "similar_reactions": 5,
+      "unique_archival_accessions": 13,
+      "live_unique_sequences": 419,
+      "live_provider_records": {
+        "reviewed": 13,
+        "unreviewed": 409
+      },
+      "live_associations_with_matching_experimental_pubmed": 9
+    },
+    "ethyl_acetate": {
+      "sha256": "7581ecf28f5fd748c2d067d8922f4dc04c8e881bbf1b5f66e134c524f707a5fa",
+      "similar_reactions": 2,
+      "unique_archival_accessions": 3,
+      "live_unique_sequences": 3,
+      "live_provider_records": {
+        "reviewed": 3,
+        "unreviewed": 0
+      },
+      "live_associations_with_matching_experimental_pubmed": 2
+    },
+    "ethyl_acetate_smiles": {
+      "sha256": "37d5c14fda86c70f3aafd6d77bd78900dd424cbf0cc55b4115e00fed5ea8f00a",
+      "similar_reactions": 2,
+      "unique_archival_accessions": 3
+    }
+  },
+  "tests_passed": 155
+}

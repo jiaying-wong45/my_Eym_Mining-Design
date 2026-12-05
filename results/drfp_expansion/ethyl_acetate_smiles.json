@@ -1,0 +1,193 @@
+{
+  "input": "CCOC(C)=O.O>>CCO.CC(=O)O",
+  "query_smiles": "CCOC(C)=O.O>>CC(=O)O.CCO",
+  "hydrolysis_orientation_applied": false,
+  "query_rhea_master": 58148,
+  "index_scope": "carbohydrate_and_short_chain_aliphatic_ester_hydrolysis",
+  "searched_master_reactions": 41,
+  "minimum_drfp_tanimoto": 0.3,
+  "search_seconds": 0.02893890000018473,
+  "association_source": {
+    "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2uniprot_sprot.tsv",
+    "bytes": 8921353,
+    "sha256": "2f15e14aeb1a8b98e9e6a9bb654e244999e59063cd77bf04eed8965d7191d1c7",
+    "retrieved_utc": "2026-12-05T06:09:43.274660+00:00",
+    "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+    "provider_total": null
+  },
+  "ec_source": {
+    "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+    "bytes": 195998,
+    "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7",
+    "retrieved_utc": "2026-12-05T06:09:17.146005+00:00",
+    "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+    "provider_total": null
+  },
+  "matched_reactions": [
+    {
+      "master": 60436,
+      "rhea": 60437,
+      "direction": "LR",
+      "bidirectional": 60439,
+      "opposite": 60438,
+      "equation": "3-methylbutyl acetate + H2O = 3-methylbutan-1-ol + acetate + H(+)",
+      "source_reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+      "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)O.CC(C)CCO",
+      "family": "short_chain_ester",
+      "ec_in_equation": [
+        "3.1.1.112"
+      ],
+      "source": "https://www.rhea-db.org/rhea/60437",
+      "ec_cross_references": [
+        {
+          "ec": "3.1.1.112",
+          "direction_codes": [
+            "UN"
+          ]
+        }
+      ],
+      "ec": [
+        "3.1.1.112"
+      ],
+      "drfp_tanimoto": 0.47368421052631576,
+      "forward_side_similarity": 0.46600877192982454,
+      "reverse_side_similarity": 0.2353846153846154,
+      "proteins": [
+        {
+          "accession": "O74648",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/O74648/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "P41734",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/P41734/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ],
+      "annotation_count": 2
+    },
+    {
+      "master": 60440,
+      "rhea": 60441,
+      "direction": "LR",
+      "bidirectional": 60443,
+      "opposite": 60442,
+      "equation": "methyl acetate + H2O = methanol + acetate + H(+)",
+      "source_reaction_smiles": "COC(C)=O.O>>CC(=O)[O-].CO.[H+]",
+      "reaction_smiles": "COC(C)=O.O>>CC(=O)O.CO",
+      "family": "short_chain_ester",
+      "ec_in_equation": [
+        "3.1.1.114"
+      ],
+      "source": "https://www.rhea-db.org/rhea/60441",
+      "ec_cross_references": [
+        {
+          "ec": "3.1.1.114",
+          "direction_codes": [
+            "UN"
+          ]
+        }
+      ],
+      "ec": [
+        "3.1.1.114"
+      ],
+      "drfp_tanimoto": 0.4,
+      "forward_side_similarity": 0.5138888888888888,
+      "reverse_side_similarity": 0.28594771241830064,
+      "proteins": [
+        {
+          "accession": "A1IHE7",
+          "direction_codes": [
+            "LR",
+            "UN"
+          ],
+          "direction_support": "explicit",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A1IHE7/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ],
+      "annotation_count": 1
+    }
+  ],
+  "proteins": [
+    {
+      "accession": "O74648",
+      "protein_url": "https://www.uniprot.org/uniprotkb/O74648/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 60437,
+          "rhea_source": "https://www.rhea-db.org/rhea/60437",
+          "ec": [
+            "3.1.1.112"
+          ],
+          "drfp_tanimoto": 0.47368421052631576,
+          "accession": "O74648",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/O74648/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "P41734",
+      "protein_url": "https://www.uniprot.org/uniprotkb/P41734/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 60437,
+          "rhea_source": "https://www.rhea-db.org/rhea/60437",
+          "ec": [
+            "3.1.1.112"
+          ],
+          "drfp_tanimoto": 0.47368421052631576,
+          "accession": "P41734",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/P41734/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "A1IHE7",
+      "protein_url": "https://www.uniprot.org/uniprotkb/A1IHE7/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 60441,
+          "rhea_source": "https://www.rhea-db.org/rhea/60441",
+          "ec": [
+            "3.1.1.114"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "A1IHE7",
+          "direction_codes": [
+            "LR",
+            "UN"
+          ],
+          "direction_support": "explicit",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A1IHE7/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    }
+  ],
+  "index_sha256": "1ba3743b37556b5704e44e637c5e94f983637a3bfc81c3947dbc8a9be76873dd"
+}

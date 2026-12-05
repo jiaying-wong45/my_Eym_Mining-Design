@@ -76,7 +76,7 @@ def managed_python():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("web", "api", "cli", "check", "mine", "ezhit-full"), nargs="?", default="web")
+    parser.add_argument("mode", choices=("web", "api", "cli", "check", "mine", "ezhit-full", "drfp"), nargs="?", default="web")
     parser.add_argument("options", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     commands = {
@@ -85,6 +85,7 @@ def main():
         "cli": ["-m", "enzyme_miner"],
         "mine": ["-m", "enzyme_miner.multichannel"],
         "ezhit-full": ["-m", "enzyme_miner.ezhit_full"],
+        "drfp": ["-m", "enzyme_miner.drfp_index"],
         "check": ["-c", "from importlib.metadata import version; "
                   "print('RDKit ' + version('rdkit') + ', DRFP ' + version('drfp'))"],
     }

@@ -189,6 +189,15 @@ python run_agent.py mine audit --config $config --output $out --library data/pha
 
 以上配置以方向明确的 Rhea 反应号选择目标。可用 `--target 30680` 单独运行纤维二糖水解。MMseqs2 及 PyHMMER 可用 `--mmseqs`、`--hmmer-deps` 指定本地工具路径。EzHit 资产和推理环境沿用作者模型安装说明，`--ezhit` 和 `--ezhit-python` 可指定其他位置。在同一输出目录重复运行 EzHit 时会读取已校验的批次检查点。
 
+### 扩展 DRFP 索引
+
+`drfp` 入口记录整版 Rhea 的反应覆盖，并查询具有完整结构的糖类和短链脂肪族酯水解反应。离线结果包含 DRFP 相似度、方向、EC 和 Swiss-Prot 蛋白注释来源。可用 `--live-uniprot` 补查 UniProtKB 及关联文献证据。[覆盖审计与查询结果](results/drfp_expansion/README.md)
+
+```powershell
+python run_agent.py drfp build --fetch --output results/drfp_expansion
+python run_agent.py drfp query RHEA:30680 --index results/drfp_expansion/reaction_index.json --output results/drfp_expansion/cellobiose.json
+```
+
 ### EzHit 全长评分
 
 `python run_agent.py ezhit-full` 使用锁定的 3,760 条蛋白和两项水解反应，调用独立的 EzHit 推理环境。运行器保存每个检查点的 logit、概率和作者的融合分数，按蛋白写入可续跑数据库。已经过验证的全长结果直接复用。发布版附带可校验的蛋白库与反应输入，并沿用上面的作者资产安装步骤。[全长评分运行记录与资源数据](results/ezhit_full_library/README.md)

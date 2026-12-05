@@ -132,6 +132,25 @@ def build_reaction_index(scope, catalogue, directions_path, sdf, reviewed_links=
             "versions": {name: version(name) for name in ("rdkit", "drfp")}}
 
 
+def catalytic_annotation(text, match):
+    """Preserve cited UniProt blocks for the matched source reaction."""
+    accepted = {match["master"], match["rhea"], match["bidirectional"]}
+    relevant = []
+    for block in re.split(r"CATALYTIC ACTIVITY:\s*", text)[1:]:
+        base = block.split("PhysiologicalDirection=", 1)[0]
+        identifiers = {int(value) for value in re.findall(r"Rhea:RHEA:(\d+)", base)}
+        if identifiers.isdisjoint(accepted):
+            continue
+        values = re.findall(r"Evidence=\{([^{}]+)\}", base)
+        evidence = sorted({item.strip() for value in values for item in value.split(",") if item.strip()})
+        publications = sorted({publication for item in evidence
+                               if (matched := re.fullmatch(r"ECO:0000269\|PubMed:(\d+)", item))
+                               for publication in [matched[1]]})
+        relevant.append({"rhea_ids": sorted(identifiers), "evidence": evidence,
+                         "experimental_pubmed_for_source_reaction": publications})
+    return relevant
+
+
 def reaction_retrieval(query, index, minimum, cache, *, protein_scope="", refresh=False):
     """Get all UniProt links for similar reactions, preserving unknown direction evidence."""
     if not 0 <= minimum <= 1:
@@ -163,7 +182,8 @@ def reaction_retrieval(query, index, minimum, cache, *, protein_scope="", refres
                                    "protein_rhea_ids": sorted(identifiers), "drfp_tanimoto": match["drfp_tanimoto"],
                                    "forward_side_similarity": match["forward_side_similarity"],
                                    "reverse_side_similarity": match["reverse_side_similarity"], "accession": accession,
-                                   "reaction_source": match["source"], "reaction_smiles": match["reaction_smiles"]}
+                                   "reaction_source": match["source"], "reaction_smiles": match["reaction_smiles"],
+                                   "catalytic_annotations": catalytic_annotation(row["Catalytic activity"], match)}
         library = library_from_uniprot({**source, "records": accepted})
         excluded.extend({"rhea": match["rhea"], **item} for item in library["excluded"])
         for key, protein in library["proteins"].items():
