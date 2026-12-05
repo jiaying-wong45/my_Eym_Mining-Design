@@ -11,15 +11,21 @@
     }
   ],
   "source_counts": {
-    "legacy_identical_inputs": 187,
-    "native_full_fp32": 26,
-    "legacy_encoder_batch_without_fusion": 14
+    "native_full_fp32": 3559,
+    "legacy_encoder_batch_without_fusion": 14,
+    "legacy_identical_inputs": 187
   },
+  "verified_full_length_proteins": 3760,
+  "verified_fusion_rows": 7520,
+  "verified_independent_checkpoint_rows": 37600,
+  "received_library_sha256": "4224d4906df2cc8b419cb546f0e15b560284ec62310533abb8876b1ce47ad5b0",
+  "sqlite_integrity_check": "ok",
+  "sqlite_backup_sha256": "9aae26ef4488b3c003a1221e20c0874503375c36b8825d6113a22b91ca7476ee",
   "matched_snapshots": {
-    "fusion.tsv": "d6afc8bdfbef516887f2467d7cd2c610125dcca4a0e60a093a9f859827c18982",
-    "checkpoints.tsv": "ae65ccd2181255f128e5245616c5534e669798df51ff7645e79844cb0bf7ceec",
-    "per_protein.tsv": "3ee8b5b9c050561bc8851e1c9e022bf02311e5aaa19bb30a81362d3e136f12aa",
+    "fusion.tsv": "4d11a6fde0207bb117a9d21d17d89d18f641cf92de0fdbc5d71f0e178675206c",
+    "checkpoints.tsv": "1d7927f5633e01a0b91b2f30350286816707c2545b560d83fe37be15121f4462",
+    "per_protein.tsv": "6a908c4911a18841237c99a2289b52af231141a9e76927ef35e23931df5885c5",
     "legacy_fusion.tsv": "f3effa000981e7bbd5db618c192b65c7a0069455c6b54a4c09790cde2fdd1ded",
-    "batches.json": "20ef46639164175acf188d8f8f16478602882f4637dba4da409621943f95567b"
+    "batches.json": "066ad18c52a72fcd4d188bc863e716079cbd67f0eaa745e09b35bae753ba45dc"
   }
 }

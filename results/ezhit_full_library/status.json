@@ -1,11 +1,11 @@
 {
-  "status": "incomplete",
-  "complete": false,
+  "status": "complete",
+  "complete": true,
   "database_complete": true,
   "proteins": 3760,
-  "full_length_scored": 227,
-  "coverage": 0.06037234042553191,
-  "pending": 3533,
+  "full_length_scored": 3760,
+  "coverage": 1.0,
+  "pending": 0,
   "failed": 0,
   "queries": [
     {
@@ -25,10 +25,10 @@
     "checkpoints/binarycls_best_val_seed44.pt"
   ],
   "legacy_fusion_proteins": 192,
-  "checkpoint_rows": 2270,
-  "attempts": 26,
+  "checkpoint_rows": 37600,
+  "attempts": 793,
   "score_sources": {
-    "native_full_fp32": 26,
+    "native_full_fp32": 3559,
     "legacy_encoder_batch_without_fusion": 14,
     "legacy_identical_inputs": 187
   },
@@ -86,10 +86,10 @@
     "initial_token_budget": 3000
   },
   "files_sha256": {
-    "fusion.tsv": "d6afc8bdfbef516887f2467d7cd2c610125dcca4a0e60a093a9f859827c18982",
-    "checkpoints.tsv": "ae65ccd2181255f128e5245616c5534e669798df51ff7645e79844cb0bf7ceec",
-    "per_protein.tsv": "3ee8b5b9c050561bc8851e1c9e022bf02311e5aaa19bb30a81362d3e136f12aa",
+    "fusion.tsv": "4d11a6fde0207bb117a9d21d17d89d18f641cf92de0fdbc5d71f0e178675206c",
+    "checkpoints.tsv": "1d7927f5633e01a0b91b2f30350286816707c2545b560d83fe37be15121f4462",
+    "per_protein.tsv": "6a908c4911a18841237c99a2289b52af231141a9e76927ef35e23931df5885c5",
     "legacy_fusion.tsv": "f3effa000981e7bbd5db618c192b65c7a0069455c6b54a4c09790cde2fdd1ded",
-    "batches.json": "20ef46639164175acf188d8f8f16478602882f4637dba4da409621943f95567b"
+    "batches.json": "066ad18c52a72fcd4d188bc863e716079cbd67f0eaa745e09b35bae753ba45dc"
   }
 }

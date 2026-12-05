@@ -1,10 +1,16 @@
 {
-  "snapshot_complete": false,
-  "successful_native_batches": 24,
+  "snapshot_complete": true,
+  "native_attempt_started_at": "2026-12-04T22:34:47+08:00",
+  "result_finalized_at": "2026-12-05T03:07:30+08:00",
+  "elapsed_native_window_seconds": 16362.833242,
+  "batch_status_counts": {
+    "interrupted": 1,
+    "scored": 792
+  },
   "sampled_process_peak_rss_gib": 6.431465148925781,
-  "observed_padded_tokens_per_second": 54.22925433733432,
-  "pending_raw_sequence_tokens_with_eos": 1177522,
-  "cpu_hours_linear_projection": 6.031605052316911,
+  "successful_native_compute_seconds": 16027.995838099952,
+  "maximum_residue_count": 2070,
+  "longer_than_1022_completed": 69,
   "gpu_tested": false,
-  "interrupted_batches": 1
+  "pending_raw_sequence_tokens_with_eos": 0
 }
