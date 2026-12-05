@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "release": "39.0",
+  "bytes": 658389433,
+  "sha256": "277356d1ceeba7ed3fc554bfe0ad58fdd87e52c26c1cf490cc90610dbc098f0e",
+  "provider_md5": "743b20dde4c846dfd67ef30913a4c7b3",
+  "url": "https://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz"
+}

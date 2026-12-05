@@ -14,7 +14,7 @@
 
 MMseqs2 在扩展库上创建了持久化索引。修正预建索引的预过滤模式后，两个独立工程对照均找回索引中的全长精确序列。D-来苏糖和纤维二糖分别记录 3 条和 12 条合格的参考酶比对。与六个已有 Pfam 模型的家族证据合并后，两项任务分别得到 2 条和 20 条不同序列。结果保留比对一致性、双侧覆盖率、E-value、Bitscore、参考酶来源和家族证据。[工程对照](mmseqs_technical_receipt.json) · [D-来苏糖](expanded_homology/homology/14202/status.json) · [纤维二糖](expanded_homology/homology/30680/status.json) · [MMseqs2 官方文档](https://github.com/soedinglab/MMseqs2)
 
-完整 Pfam-A 39.0 归档的官方范围为 53,275 个 profile。完整扫描仍在等待全量归档下载及官方校验。验收需同时覆盖 53,275 个 profile 和全部 18,050 条序列。[Pfam 版本目录](https://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/)
+Pfam-A 39.0 的 157 个下载分片已全部合并，共 658,389,433 字节，与官方发布的 MD5 一致。全库扫描的验收需同时覆盖 53,275 个 profile 和全部 18,050 条序列，结果以扫描收据为准。[完整下载收据](pfam_transfer_receipt.json) · [Pfam 版本目录](https://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/)
 
 ## 三入口与回归
 
