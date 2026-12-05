@@ -1,0 +1,146 @@
+{
+  "channel": "annotation",
+  "started_at_utc": "2026-12-05T14:44:43.045920+00:00",
+  "elapsed_seconds": 2.391290699997626,
+  "candidate_count": 3265,
+  "candidate_sha256": "29bfec4b16ea94edae1d352944d71e24436efc0694adf467942fb185d0b357f4",
+  "query": "14202",
+  "complete": true,
+  "status": "complete",
+  "error": null,
+  "step": {
+    "id": "reaction",
+    "label": "RHEA:14202",
+    "equation": "D-lyxose => D-xylulose",
+    "ec": [
+      "5.3.1.15"
+    ],
+    "rhea": [
+      14201
+    ],
+    "lookup": [],
+    "role": "core",
+    "stage": 1,
+    "rhea_match": "identifier",
+    "rhea_url": "https://www.rhea-db.org/rhea/14202",
+    "rhea_snapshot": "rhea-reactions.tsv",
+    "unprovided_participants": 0,
+    "required_rhea_directions": [
+      14202,
+      14204
+    ],
+    "opposite_rhea_id": 14203,
+    "ec_retrieval": {
+      "original_ec": [
+        "5.3.1.15"
+      ],
+      "original_lookup_ec": [],
+      "original_related_ec": [],
+      "rhea_mapped_ec": [
+        "5.3.1.15"
+      ],
+      "used_ec": [
+        "5.3.1.15"
+      ],
+      "sources": [
+        {
+          "rhea": 14201,
+          "ec": "5.3.1.15",
+          "mapping": "rhea_direct_ec",
+          "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+          "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7"
+        }
+      ],
+      "unavailable_sources": []
+    }
+  },
+  "species": "",
+  "provider_runs": {},
+  "coverage": {
+    "reviewed": 8,
+    "unreviewed": 1435,
+    "ncbi_sequences": 5504,
+    "excluded_viral_records": 0,
+    "species_fallback_to_global": [],
+    "retrieval_complete": true,
+    "retrieval_status": "complete",
+    "database_matches": 1443,
+    "downloaded": 1443,
+    "uniprot_release": "2026_04",
+    "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A5.3.1.15+OR+rhea%3A14201%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+    "uniprot_query_batches": [
+      {
+        "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A5.3.1.15+OR+rhea%3A14201%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+        "downloaded": 1443,
+        "release": "2026_04",
+        "total": 1443,
+        "complete": true,
+        "error": null
+      }
+    ],
+    "uniprot_batch_downloaded": 1443,
+    "uniprot_overlap_accession_records": 0,
+    "pages": 3,
+    "download_error": null,
+    "retained_accessions": 6947,
+    "deduplicated_candidates": 3265,
+    "sequence_completeness_counts": {
+      "unreported": 6920,
+      "fragment": 27
+    },
+    "recovered_from_ncbi": 0,
+    "ncbi_exact_links": 5504,
+    "ncbi_link_mismatches": 0,
+    "ncbi_links_without_verified_sequence": 0,
+    "excluded_records": [],
+    "ncbi_independent_channels": {
+      "reaction": {
+        "query": "(\"Rhea:14201\"[All Fields]) NOT txid10239[Organism:exp]",
+        "database_matches": 0,
+        "downloaded": 0,
+        "complete": true,
+        "query_translation": "(\"Rhea:14201\"[All Fields]) NOT txid10239[Organism:exp]",
+        "query_warnings": {
+          "phrasesignored": [],
+          "quotedphrasesnotfound": [
+            "\"Rhea:14201\"[All Fields]"
+          ],
+          "outputmessages": [
+            "No items found."
+          ]
+        },
+        "query_translation_verified": true,
+        "zero_match_clauses": [],
+        "query_translation_status": "equivalent"
+      },
+      "ec": {
+        "query": "(\"5.3.1.15\"[EC/RN Number]) NOT txid10239[Organism:exp]",
+        "database_matches": 2920,
+        "downloaded": 2920,
+        "complete": true,
+        "query_translation": "\"5.3.1.15\"[EC/RN Number] NOT txid10239[Organism:exp]",
+        "query_warnings": {},
+        "query_translation_verified": true,
+        "zero_match_clauses": [],
+        "query_translation_status": "equivalent"
+      }
+    },
+    "ncbi_search_complete": true,
+    "ec_query_cache_mismatches": {},
+    "ncbi_accessions_downloaded": 5504,
+    "ncbi_accessions_admitted": 5504,
+    "ncbi_unique_sequences_added": 1851,
+    "ncbi_mapping_statuses": {
+      "same_sequence": 2787
+    },
+    "exclusion_counts": {},
+    "collapsed_accession_records": 3682,
+    "ncbi_sequence_archive_lookup": {
+      "queries": 73,
+      "sequences_found": 3215,
+      "failed_batches": []
+    },
+    "ncbi_evidence_file": "rhea_14202_reaction_ncbi_retrieval.json"
+  },
+  "independent_seed_count": 0
+}

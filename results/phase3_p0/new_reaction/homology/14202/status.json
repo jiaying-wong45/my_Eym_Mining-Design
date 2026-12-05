@@ -1,0 +1,294 @@
+{
+  "channel": "homology",
+  "started_at_utc": "2026-12-05T14:44:46.106873+00:00",
+  "elapsed_seconds": 2.690217200000916,
+  "candidate_count": 2,
+  "candidate_sha256": "85b7758f780b9911111383ebe864d4beb59a487408fe35cb105c732267b8d461",
+  "query": "14202",
+  "complete": true,
+  "status": "complete",
+  "seeds": {
+    "A0A6M7H989": {
+      "accession": "A0A6M7H989",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/20615418/",
+      "publications": [
+        "https://pubmed.ncbi.nlm.nih.gov/20615418/"
+      ],
+      "reference_reaction": "RHEA:14202",
+      "catalytic_annotations": [
+        {
+          "rhea_ids": [
+            14201
+          ],
+          "evidence": [
+            "ECO:0000269|PubMed:20615418"
+          ],
+          "experimental_pubmed_for_source_reaction": [
+            "20615418"
+          ]
+        }
+      ],
+      "sequence_sha256": "cec5588878e8a71a0d0626e959b1a52ee82bf804f67a0c8e5c8cc4de8dfb13b2",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/A0A6M7H989.json",
+        "sha256": "44b7895bf5ff55413119b1da1b3a93340066ebf8e92aeba82e7ad26b58c6fc92",
+        "release": "2026_04"
+      },
+      "interpro": [
+        "IPR010864",
+        "IPR011051",
+        "IPR014710",
+        "IPR047581"
+      ]
+    },
+    "A3E7Z6": {
+      "accession": "A3E7Z6",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/17189362/",
+      "publications": [
+        "https://pubmed.ncbi.nlm.nih.gov/17189362/"
+      ],
+      "reference_reaction": "RHEA:14202",
+      "catalytic_annotations": [
+        {
+          "rhea_ids": [
+            14201
+          ],
+          "evidence": [
+            "ECO:0000269|PubMed:17189362"
+          ],
+          "experimental_pubmed_for_source_reaction": [
+            "17189362"
+          ]
+        }
+      ],
+      "sequence_sha256": "a5573530ce86e615bdd2df457be5e4df8413bc57c42364281fb0126a7724d28e",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/A3E7Z6.json",
+        "sha256": "d922e4ed55b33df136ab601d79ab72d584c2595416cf30676f48e58516c91161",
+        "release": "2026_04"
+      },
+      "interpro": [
+        "IPR010864",
+        "IPR011051",
+        "IPR014710"
+      ]
+    },
+    "A0A256XLS3": {
+      "accession": "A0A256XLS3",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/34422783/",
+      "publications": [
+        "https://pubmed.ncbi.nlm.nih.gov/34422783/"
+      ],
+      "reference_reaction": "RHEA:14202",
+      "catalytic_annotations": [
+        {
+          "rhea_ids": [
+            14201
+          ],
+          "evidence": [
+            "ECO:0000269|PubMed:34422783"
+          ],
+          "experimental_pubmed_for_source_reaction": [
+            "34422783"
+          ]
+        }
+      ],
+      "sequence_sha256": "b10891b876977314d9aad92b1fd089e938f817606c6bb77b0e1100a06c51128b",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/A0A256XLS3.json",
+        "sha256": "40562d00c655f834405e17f7c88cc3fa7c611af12afe0e727699b6db39991985",
+        "release": "2026_04"
+      },
+      "interpro": [
+        "IPR010864",
+        "IPR011051",
+        "IPR014710"
+      ]
+    },
+    "F2JVT6": {
+      "accession": "F2JVT6",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/29107017/",
+      "publications": [
+        "https://pubmed.ncbi.nlm.nih.gov/29107017/"
+      ],
+      "reference_reaction": "RHEA:14202",
+      "catalytic_annotations": [
+        {
+          "rhea_ids": [
+            14201
+          ],
+          "evidence": [
+            "ECO:0000269|PubMed:29107017"
+          ],
+          "experimental_pubmed_for_source_reaction": [
+            "29107017"
+          ]
+        }
+      ],
+      "sequence_sha256": "252937c6e1ca4a9d00f62545291ecd14391c0538ecac6a8a8de73ceb5b8955ed",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/F2JVT6.json",
+        "sha256": "47055083ef805307968a5ae892e16fc0da627ee5b7beae9ab46d6101c4285669",
+        "release": "2026_04"
+      },
+      "interpro": [
+        "IPR008928",
+        "IPR010819",
+        "IPR012341",
+        "IPR034116"
+      ]
+    },
+    "D5MTT1": {
+      "accession": "D5MTT1",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/20695994/",
+      "publications": [
+        "https://pubmed.ncbi.nlm.nih.gov/20695994/"
+      ],
+      "reference_reaction": "RHEA:14202",
+      "catalytic_annotations": [
+        {
+          "rhea_ids": [
+            14201
+          ],
+          "evidence": [
+            "ECO:0000269|PubMed:20695994"
+          ],
+          "experimental_pubmed_for_source_reaction": [
+            "20695994"
+          ]
+        }
+      ],
+      "sequence_sha256": "8b865bdad42e0cd247c041509a89fb9a542634cd0b2f2b808f61034e1372467f",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/D5MTT1.json",
+        "sha256": "1c1af3b44859eb8fa8f6396551f80c0fbd47591d32ebcbd8311956ff341f141c",
+        "release": "2026_04"
+      },
+      "interpro": [
+        "IPR010864",
+        "IPR014710",
+        "IPR047581"
+      ]
+    }
+  },
+  "tools": {
+    "mmseqs": {
+      "version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+      "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+      "options": [
+        "--prefilter-mode",
+        "2",
+        "--max-seqs",
+        "14072",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--max-seq-len",
+        "5489",
+        "--alignment-mode",
+        "3",
+        "--min-seq-id",
+        "0.25",
+        "--cov-mode",
+        "0",
+        "-c",
+        "0.5",
+        "-e",
+        "1e-05",
+        "--threads",
+        "1",
+        "--format-output",
+        "query,target,pident,qcov,tcov,evalue,bits,alnlen,qstart,qend,tstart,tend"
+      ],
+      "sequence_database": {
+        "sequence_count": 14072,
+        "database_signature": "801306b779c08540a4c15e0a74a14c77f521cb98b6adadd6f675205a626bdece",
+        "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+        "files_sha256": {
+          "target.fasta": "2be563beaf72631448050a2b3a5d77b75b806995707b27b2707a91db169935b9",
+          "target_db": "17bf3166bcc7a7f5964d4cf81e2843fa585c8dfa42f40db88d267c47baa69b00",
+          "target_db.dbtype": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "target_db.index": "fe5a6f275e861a8ba3a0cce95971a142ad374170d27eac54dec981414d40d366",
+          "target_db.lookup": "0c1087a797932ff8779a718588bcb04520c5d610f45bb6196c1a66cc5600f6f3",
+          "target_db.source": "2c59acd625679786be7fbec8b5b1791c25a36991ef0e770a2ad701ea52d135dc",
+          "target_db_h": "01657f4ef5621ac933e669f0e9f0123daefbfa61aa88bc3db02efb247f061e7b",
+          "target_db_h.dbtype": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+          "target_db_h.index": "3df379a7e4d2e5e831f6d5febc73373bfba2c34046f918f1700752b0c826d7a5"
+        },
+        "log_sha256": "1518bc84845a046f8dca8621691c65ce3c4b9f2e2ce66aab70a07d2b27d124bb",
+        "cache_hit": false
+      },
+      "output_sha256": "f89c632484aff72a66b002b4af200101746217c7ea3a86ed07972d9803555d4f",
+      "log_sha256": "58116b75160b03ba905e398322c86f2a28ceb30d6db697502e1b6336449f7b0f",
+      "alignments": 3
+    },
+    "hmmer": {
+      "pyhmmer_version": "0.12.3",
+      "thresholds": "Pfam gathering cutoffs",
+      "profiles": {
+        "PF07221": {
+          "hmm": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF07221/?annotation=hmm",
+            "sha256": "caf6a1ae72d7b1898d8991ef569dfcc5077f11e33349859bc3635f437f8b3827",
+            "release": null
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF07221/",
+            "sha256": "9f9358bc31e1bc3eb8b4e174acb1874a17795f4e199ce78552478d234e300d6e",
+            "release": "111.0"
+          },
+          "integrated_interpro": "IPR010819",
+          "name": {
+            "name": "N-acylglucosamine 2-epimerase (GlcNAc 2-epimerase)",
+            "short": "GlcNAc_2-epim"
+          },
+          "seeds": [
+            "F2JVT6"
+          ]
+        },
+        "PF07385": {
+          "hmm": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF07385/?annotation=hmm",
+            "sha256": "e0577ad3ea465106202076d1ec5e056552f806df6cbb82c7a33d1efb50782dee",
+            "release": null
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF07385/",
+            "sha256": "defe52ad8e54761ad7c4580c94f340490cc7eb4f352b58aa979a91b0b87bbb8d",
+            "release": "111.0"
+          },
+          "integrated_interpro": "IPR010864",
+          "name": {
+            "name": "D-lyxose isomerase",
+            "short": "Lyx_isomer"
+          },
+          "seeds": [
+            "A0A6M7H989",
+            "A3E7Z6",
+            "A0A256XLS3",
+            "D5MTT1"
+          ]
+        }
+      },
+      "log_sha256": "62c4f287c756e28773e8753bf297dd671751905add53ab7046ab7e4649eb8ad3",
+      "sequences_scanned": 14072
+    }
+  },
+  "errors": {},
+  "library_size": 14072,
+  "reference_query": {
+    "query": "(rhea:14201 OR rhea:14202 OR rhea:14204) AND NOT taxonomy_id:10239",
+    "release": "2026_04",
+    "total": 1433,
+    "complete": true,
+    "pages": [
+      "https://rest.uniprot.org/uniprotkb/search?query=%28rhea%3A14201+OR+rhea%3A14202+OR+rhea%3A14204%29+AND+NOT+taxonomy_id%3A10239&fields=accession%2Creviewed%2Corganism_id%2Cxref_pfam%2Csequence%2Ccc_catalytic_activity%2Cxref_refseq%2Cxref_embl%2Cfragment%2Cec%2Crhea&format=tsv&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea&query=%28rhea%3A14201%20OR%20rhea%3A14202%20OR%20rhea%3A14204%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1bq1yslaqtbf8zs0kroeyhlis681cubf1h8jm86nr0xdgr44zh&size=500",
+      "https://rest.uniprot.org/uniprotkb/search?format=tsv&fields=accession,reviewed,organism_id,xref_pfam,sequence,cc_catalytic_activity,xref_refseq,xref_embl,fragment,ec,rhea&query=%28rhea%3A14201%20OR%20rhea%3A14202%20OR%20rhea%3A14204%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=8puhckgb359720xpdxxvqb12qngftp358cc0cwqpvx0l274qhx9&size=500"
+    ],
+    "cached_pages": 3,
+    "error": null
+  },
+  "error": null
+}
