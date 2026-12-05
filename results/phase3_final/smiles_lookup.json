@@ -1,0 +1,127 @@
+{
+  "schema": "rhea_directional_structures_v1",
+  "query_smiles": "CCC(C)O.O=O>>CCC(C)=O.OO",
+  "query_rhea": null,
+  "matched_reactions": [
+    {
+      "master": 79327,
+      "rhea": 79328,
+      "direction": "LR",
+      "bidirectional": 79330,
+      "opposite": 79329,
+      "equation": "butan-2-ol + 2 Fe(III)-[cytochrome c] = butan-2-one + 2 Fe(II)-[cytochrome c] + 2 H(+)",
+      "reaction_smiles": "CCC(C)O.[Fe+3].[Fe+3]>>CCC(C)=O.[Fe+2].[Fe+2].[H+].[H+]",
+      "reactant_stoichiometry": [
+        [
+          35687,
+          1
+        ],
+        [
+          29034,
+          2
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          28398,
+          1
+        ],
+        [
+          29033,
+          2
+        ],
+        [
+          15378,
+          2
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/79328",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.782608695652174,
+      "forward_side_similarity": 0.7692307692307693,
+      "reverse_side_similarity": 0.24269005847953215
+    },
+    {
+      "master": 62196,
+      "rhea": 62197,
+      "direction": "LR",
+      "bidirectional": 62199,
+      "opposite": 62198,
+      "equation": "propan-2-ol + 2 Fe(III)-[cytochrome c] = acetone + 2 Fe(II)-[cytochrome c] + 2 H(+)",
+      "reaction_smiles": "CC(C)O.[Fe+3].[Fe+3]>>CC(C)=O.[Fe+2].[Fe+2].[H+].[H+]",
+      "reactant_stoichiometry": [
+        [
+          17824,
+          1
+        ],
+        [
+          29034,
+          2
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          15347,
+          1
+        ],
+        [
+          29033,
+          2
+        ],
+        [
+          15378,
+          2
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/62197",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.34782608695652173,
+      "forward_side_similarity": 0.35714285714285715,
+      "reverse_side_similarity": 0.15073529411764708
+    }
+  ],
+  "searched_directional_records": 26250,
+  "threshold": 0.3,
+  "structure_only": true,
+  "sources": {
+    "rhea-reactions.tsv": {
+      "url": "https://www.rhea-db.org/rhea?query=&columns=rhea-id,equation,ec,chebi-id,chebi&format=tsv",
+      "bytes": 5200996,
+      "sha256": "27990d42d00d30d029e986c8773234ecae541dd5253929936ca6f4a81395ea18",
+      "retrieved_utc": "2026-12-05T06:09:33.111138+00:00",
+      "last_modified": null,
+      "provider_total": null
+    },
+    "rhea-directions.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv",
+      "bytes": 456168,
+      "sha256": "daeb374f4327c38808006613ca8bbef56d048f907a09ab9c55038baba2cf94f9",
+      "retrieved_utc": "2026-12-05T06:09:15.436395+00:00",
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "provider_total": null
+    },
+    "rhea-chebi-smiles.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea-chebi-smiles.tsv",
+      "sha256": "7576f26464c3755c47154ae99340a86d417066b312519c5ba3ec0f095bdd877a",
+      "bytes": 1346886,
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "retrieved_utc": "2026-12-05T06:09:36.374995+00:00"
+    },
+    "rhea2ec.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+      "bytes": 195998,
+      "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7",
+      "retrieved_utc": "2026-12-05T06:09:17.146005+00:00",
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "provider_total": null
+    }
+  }
+}

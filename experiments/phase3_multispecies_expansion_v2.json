@@ -1,0 +1,8 @@
+{
+  "version": "phase3-industrial-four-species-v2",
+  "protein_library_query": "organism_id:196627",
+  "refseq_assemblies": [
+    {"assembly": "GCF_000011325.1_ASM1132v1", "taxonomy_id": "196627", "organism": "Corynebacterium glutamicum ATCC 13032"}
+  ],
+  "uniref_taxonomy": [196627]
+}

@@ -18,6 +18,7 @@ from uuid import uuid4
 from .benchmarks import fingerprint
 from .compatibility.inputs import CHEBI_SDF, provenance, pull, read_json, restore_chebi
 from .mining_library import freeze_uniprot_library, manifest_receipt
+from .mining_union import candidate_union
 from .sources import RAW, ROOT, digest, write_json
 
 
@@ -184,6 +185,28 @@ def matching_taxon(record, species):
     return name == species or name.startswith(species + " ") or str(record.get("taxonomy_id")) == species
 
 
+def structural_retrieval(target, threshold):
+    from .drfp_catalogue import DEFAULT, read_catalogue, search_catalogue
+
+    if not DEFAULT.is_file():
+        return
+    missing = "reaction_similarity" in target["blocked_channels"]
+    raw = target["requested_input"]
+    is_smiles = raw.count(">") == 2
+    if not missing and not (is_smiles and target["reaction_record"] is None):
+        return
+    query = raw if is_smiles else target["index_query"]
+    try:
+        lookup = search_catalogue(read_catalogue(DEFAULT), query, threshold)
+    except ValueError:
+        return
+    target["structural_lookup"] = lookup
+    if missing:
+        target["blocked_channels"].pop("reaction_similarity")
+        target["structure_only"] = True
+        target["reaction"]["normalized_smiles"] = lookup["query_smiles"]
+
+
 def execute_multichannel(request, species, online, resolver, emit, *, strict=False):
     """Dispatch the same retrieval path used by `mine all` and return independent materialized results."""
     run_id = uuid4().hex
@@ -200,6 +223,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     if planned is None:
         return None
     key, target = planned
+    structural_retrieval(target, config["minimum_drfp_tanimoto"])
     manifest = dispatch(options, config, {key: target}, options.output, emit=emit)
     requested_species = species.casefold().strip()
     taxon_ids = set()
@@ -213,7 +237,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         else:
             taxon_ids = {str(alias["taxonomy_id"]) for row in library["proteins"].values() for alias in row["records"]
                          if alias.get("taxonomy_id") and matching_taxon(alias, requested_species)}
-    results, merged = {}, {}
+    results = {}
     for channel, summary in manifest["channels"].items():
         detail = summary["targets"][key]
         rows = read_json(options.output / detail["candidate_file"]) if "candidate_file" in detail else []
@@ -229,21 +253,11 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                       "candidate_file": path.relative_to(options.output).as_posix(), "candidate_sha256": digest(path)}
         results[channel] = {**receipt, **detail, "candidate_count": len(rows),
                             "candidates": rows, "seconds": summary["seconds"], "unfiltered_candidate_count": initial_count}
-        for row in rows:
-            sequence = row["sequence"]
-            item = merged.setdefault(row["sequence_id"], {
-                "sequence_id": row["sequence_id"], "accession": row["accession"], "sequence": sequence,
-                "length": len(sequence), "channels": [], "accessions": [],
-            })
-            item["channels"].append(channel)
-            item["accessions"] = sorted(set(item["accessions"]) | {row["accession"]} |
-                                         {alias["accession"] for alias in row.get("records", ())} |
-                                         set(row.get("exact_sequence_accessions", ())))
     reaction = target["reaction"]
     if ec := results["annotation"].get("step", {}).get("ec_retrieval"):
         reaction["ec_retrieval"] = ec
         reaction["ec"] = ec["used_ec"]
-    union = list(merged.values())
+    union = candidate_union(results)
     mining = {"run_id": run_id, "artifact_directory": str(options.output.relative_to(ROOT)), "complete": manifest["complete"],
               "reaction": reaction, "channels": results, "union": union, "union_count": len(union),
               "species_filter": species}
@@ -346,6 +360,8 @@ def score_new_reaction(args, library, library_path, library_hash, query, output,
             before = read_json(status_path)["full_length_scored"] if status_path.is_file() else 0
             executed = before != len(library["proteins"]) or not seal.is_file()
             if executed:
+                if os.environ.get("ENZYME_MINER_EZHIT_CACHE_ONLY") == "1":
+                    return unavailable("缓存验收模式下未找到该反应与蛋白库的完整 EzHit 评分。")
                 if not profile and (bundle / "cci_job.json").is_file() and not seal.is_file():
                     return unavailable("已有此反应的 CCI 任务记录，需要恢复 CCI 配置后继续跟踪原任务。")
                 query_path = bundle / "queries.json"
@@ -590,7 +606,21 @@ def run_channel(args, config, cases=None):
         cases = select_targets(args, config)
     work.mkdir(parents=True, exist_ok=True)
     if args.channel == "all":
-        dispatch(args, config, cases, work)
+        manifest = dispatch(args, config, cases, work)
+        receipts = {}
+        for key in cases:
+            channels = {}
+            for channel, run in manifest["channels"].items():
+                detail = run["targets"][key]
+                status = read_json(work / detail["status_file"]) if "status_file" in detail else detail
+                rows = read_json(work / detail["candidate_file"]) if "candidate_file" in detail else []
+                channels[channel] = {**status, "candidates": rows}
+            dest = work / "unions" / f"{key}.json"
+            union = candidate_union(channels)
+            write_json(dest, union)
+            receipts[key] = {"candidate_count": len(union), "file": dest.relative_to(work).as_posix(),
+                             "sha256": digest(dest)}
+        write_json(work / "union_manifest.json", receipts)
         return
     if args.channel == "audit":
         library = default_library(args, config, source) if args.library or config.get("enriched_proteome") else None
@@ -667,12 +697,18 @@ def run_channel(args, config, cases=None):
         index_sha = digest(index_path)
         for key, target in cases.items():
             def search():
+                if target.get("structure_only"):
+                    return {"complete": True, "status": "complete", "candidates": [],
+                            "structural_lookup": target["structural_lookup"],
+                            "association_status": "structural_similarity_only"}
                 matched = query_index(index, target.get("index_query", f"RHEA:{key}"), config["minimum_drfp_tanimoto"])
                 inputs = {"master": matched["query_rhea_master"], "reaction_smiles": matched["query_smiles"]}
                 adapted = {**index, "complete": True, "excluded": [], "versions": index["tools"]}
                 result = reaction_retrieval(inputs, adapted, config["minimum_drfp_tanimoto"], source / "reaction_pages",
                                             protein_scope=target["similarity_protein_scope"], refresh=args.refresh, online=online)
                 reasons = sorted({row["error"]["reason"] for row in result.get("queries", ()) if row.get("error")})
+                if "structural_lookup" in target:
+                    result["structural_lookup"] = target["structural_lookup"]
                 return {**result, "index_sha256": index_sha, "index_reactions": len(index["reactions"]),
                         "source_coverage": index["coverage"], "sources": index["source_files"],
                         "error": "；".join(reasons) if reasons else None}
@@ -726,7 +762,8 @@ def run_channel(args, config, cases=None):
                                        if getattr(args, "prepare_declared_references", False)
                                        else read_seeds(target["seeds"], source))
                 result = homology_retrieval(seeds, profiles, library, args.mmseqs, source, work / args.channel / key,
-                                            hmmer_deps=args.hmmer_deps, **config["sequence_thresholds"])
+                                            hmmer_deps=args.hmmer_deps, indexed=getattr(args, "mmseqs_index", False),
+                                            **config["sequence_thresholds"])
                 return {**result, "reference_query": reference_query,
                         "error": "；".join(f"{tool} {error}" for tool, error in result["errors"].items()) or None}
 
@@ -803,6 +840,7 @@ def main():
     parser.add_argument("--sources", type=Path, default=ROOT / "data" / "phase3")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--library", type=Path)
+    parser.add_argument("--mmseqs-index", action="store_true", help="Build the persistent prefilter index for the selected library.")
     parser.add_argument("--chebi", type=Path, default=ROOT / "data" / "compatibility_stage2" / "sources" / CHEBI_SDF)
     parser.add_argument("--mmseqs", type=Path, default=ROOT / "data/tools/compatibility_mmseqs2_20/mmseqs/bin/mmseqs.exe")
     hmmer_deps = ROOT / "data/tools/sequence_audit_sources/deps"

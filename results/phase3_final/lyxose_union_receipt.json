@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "union_candidates": 3514,
+  "sha256": "deefb5958e7481a1942797338380d66e15e9056aef44afc494aaffab50fd506a",
+  "with_model_evidence": 248,
+  "with_uniprot_source": 1663,
+  "with_refseq_source": 3252,
+  "nonevaluated_activity": true
+}

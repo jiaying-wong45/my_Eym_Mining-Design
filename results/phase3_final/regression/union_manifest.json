@@ -1,0 +1,12 @@
+{
+  "30680": {
+    "candidate_count": 28,
+    "file": "unions/30680.json",
+    "sha256": "02ac315dd6632d8c4078596519ef333ed5629bf0060a7ba43da555162f64741f"
+  },
+  "58149": {
+    "candidate_count": 2791,
+    "file": "unions/58149.json",
+    "sha256": "13943cc356c02e294cff77e1d9e5a781d45283c778e2a30002a4be1d7802c042"
+  }
+}

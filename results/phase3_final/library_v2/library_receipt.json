@@ -1,0 +1,18 @@
+{
+  "new_distinct_sequences": 3978,
+  "accessions_with_multiple_sequences": [],
+  "complete": true,
+  "version": "phase3-industrial-four-species-v2",
+  "parent_sha256": "b9fcc67051931a526e10ee14b5b4a88ef13cd046b61eb46d516d44c6c799f1b4",
+  "parent_sequences": 14072,
+  "distinct_sequences": 18050,
+  "records": 29736,
+  "library_sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+  "gzip_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+  "taxonomy_ids": [
+    "196627",
+    "224308",
+    "559292",
+    "590998"
+  ]
+}

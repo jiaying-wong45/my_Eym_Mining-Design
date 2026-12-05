@@ -48,9 +48,10 @@ def write_fasta(path, records):
             handle.write(f">{identifier}\n{sequence}\n")
 
 
-def sequence_database(executable, candidates, folder, engine_sha):
+def sequence_database(executable, candidates, folder, engine_sha, *, indexed=False, threads=1):
     """Reuse a persistent MMseqs2 sequence database for the identical frozen library."""
-    key = fingerprint("copied-protein-database\n" + engine_sha + "\n" + "\n".join(sorted(candidates)))
+    kind = "indexed-protein-database-v1" if indexed else "copied-protein-database"
+    key = fingerprint(kind + "\n" + engine_sha + "\n" + "\n".join(sorted(candidates)))
     db = (folder / key).resolve()
     db.mkdir(parents=True, exist_ok=True)
     report, log = db / "receipt.json", db / "createdb.log"
@@ -66,17 +67,28 @@ def sequence_database(executable, candidates, folder, engine_sha):
                    "--dbtype", "1", "--threads", "1"]
         with log.open("wb") as stream:
             subprocess.run(command, cwd=db, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        index_log = db / "createindex.log"
+        if indexed:
+            maximum = max(len(row["sequence"]) for row in candidates.values()) + 1
+            with index_log.open("wb") as stream, TemporaryDirectory(dir=db, prefix="index-") as interim:
+                subprocess.run([executable, "createindex", "target_db", Path(interim).name, "--search-type", "1",
+                                "--max-seq-len", str(maximum), "--threads", str(threads), "--split-memory-limit", "2G"],
+                               cwd=db, stdout=stream, stderr=subprocess.STDOUT, check=True)
+            if not any(db.glob("target_db.idx*")):
+                raise ValueError("MMseqs2 index files are missing")
         artifacts = [fasta, *sorted(db.glob("target_db*"))]
         if not (db / "target_db.dbtype").is_file():
             raise ValueError("MMseqs2 did not create a complete protein sequence database")
-        saved = {"sequence_count": len(candidates), "database_signature": key,
+        saved = {"sequence_count": len(candidates), "database_signature": key, "indexed": indexed,
                  "executable_sha256": engine_sha, "files_sha256": {path.name: digest(path) for path in artifacts},
                  "log_sha256": digest(log)}
+        if indexed:
+            saved["index_log_sha256"] = digest(index_log)
         write_json(report, saved)
     return db / "target_db", {**saved, "cache_hit": False}
 
 
-def search_sequences(seeds, library, executable, work, *, identity, coverage, evalue, threads):
+def search_sequences(seeds, library, executable, work, *, identity, coverage, evalue, threads, indexed=False):
     """Align against the whole manifest. File batching is independent of hit count."""
     if not 0 <= identity <= 1 or not 0 <= coverage <= 1 or evalue <= 0 or threads < 1:
         raise ValueError("Invalid sequence matching thresholds")
@@ -86,14 +98,16 @@ def search_sequences(seeds, library, executable, work, *, identity, coverage, ev
     matches = defaultdict(list)
     work.mkdir(parents=True, exist_ok=True)
     engine_sha = digest(executable)
-    target, database = sequence_database(executable, candidates, work.parent.parent / "mmseqs_databases", engine_sha)
+    target, database = sequence_database(executable, candidates, work.parent.parent / "mmseqs_databases", engine_sha,
+                                         indexed=indexed, threads=threads)
     output, log = work / "mmseqs.tsv", work / "mmseqs.log"
     with TemporaryDirectory(dir=work, prefix="mmseqs-") as directory:
         base = Path(directory).resolve()
         query = base / "query.fasta"
         write_fasta(query, {key: row["sequence"] for key, row in seeds.items()})
         maximum_length = max(len(row["sequence"]) for row in (*seeds.values(), *candidates.values()))
-        options = ["--prefilter-mode", "2", "--max-seqs", str(len(candidates)),
+        # The stored k-mer index requires the k-mer prefilter to retrieve the complete hit list.
+        options = ["--prefilter-mode", "0" if indexed else "2", "--max-seqs", str(len(candidates)),
                    "--createdb-mode", "1", "--shuffle", "0",
                    "--max-seq-len", str(maximum_length + 1), "--alignment-mode", "3",
                    "--min-seq-id", str(identity), "--cov-mode", "0", "-c", str(coverage),
@@ -110,6 +124,7 @@ def search_sequences(seeds, library, executable, work, *, identity, coverage, ev
             if seed not in seeds or target not in candidates:
                 raise ValueError("MMseqs2 reported an unexpected sequence")
             evidence = {"type": "MMseqs2", "seed": seed, "reference_reaction": seeds[seed].get("reference_reaction"),
+                        "reference_publication": seeds[seed].get("publication"),
                         "identity": float(row["pident"]) / 100,
                         "query_coverage": float(row["qcov"]), "target_coverage": float(row["tcov"]),
                         "evalue": float(row["evalue"]), "bitscore": float(row["bits"]),
@@ -161,12 +176,12 @@ def search_domains(library, profiles, source, work, *, hmmer_deps=None):
 
 
 def homology_retrieval(seeds, profiles, library, executable, sources, work, *,
-                       identity, coverage, evalue, threads, hmmer_deps=None):
+                       identity, coverage, evalue, threads, hmmer_deps=None, indexed=False):
     """Run both search engines independently, even if one fails."""
     receipts, errors, found = {}, {}, defaultdict(list)
     operations = {
         "mmseqs": lambda: search_sequences(seeds, library, executable, work, identity=identity,
-                                           coverage=coverage, evalue=evalue, threads=threads),
+                                           coverage=coverage, evalue=evalue, threads=threads, indexed=indexed),
         "hmmer": lambda: search_domains(library, profiles, sources, work, hmmer_deps=hmmer_deps),
     }
     for name, run in operations.items():

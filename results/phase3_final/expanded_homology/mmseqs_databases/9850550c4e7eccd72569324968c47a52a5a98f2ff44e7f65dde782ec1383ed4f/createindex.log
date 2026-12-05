@@ -1,0 +1,134 @@
+createindex target_db index-rfb94rwd --search-type 1 --max-seq-len 5489 --threads 1 --split-memory-limit 2G 
+
+MMseqs Version:                    	ae60ef6964f3de689139bcfe290d9fad18f70b06
+Seed substitution matrix           	aa:VTML80.out,nucl:nucleotide.out
+k-mer length                       	0
+Alphabet size                      	aa:21,nucl:5
+Compositional bias                 	1
+Compositional bias scale           	1
+Max sequence length                	5489
+Max results per query              	300
+Mask residues                      	1
+Mask residues probability          	0.9
+Mask lower case residues           	0
+Mask lower letter repeating N times	0
+Spaced k-mers                      	1
+Spaced k-mer pattern               	
+Sensitivity                        	7.5
+k-score                            	seq:0,prof:0
+Check compatible                   	0
+Search type                        	1
+Split database                     	0
+Split memory limit                 	2G
+Index subset                       	0
+Verbosity                          	3
+Threads                            	1
+Min codons in orf                  	30
+Max codons in length               	32734
+Max orf gaps                       	2147483647
+Contig start mode                  	2
+Contig end mode                    	2
+Orf start mode                     	1
+Forward frames                     	1,2,3
+Reverse frames                     	1,2,3
+Translation table                  	1
+Translate orf                      	0
+Use all table starts               	false
+Offset of numeric ids              	0
+Create lookup                      	0
+Compressed                         	0
+Overlap between sequences          	0
+Sequence split mode                	1
+Header split mode                  	0
+Translation mode                   	0
+Strand selection                   	1
+Remove temporary files             	false
+
+createindex target_db index-rfb94rwd --search-type 1 --max-seq-len 5489 --threads 1 --split-memory-limit 2G 
+
+MMseqs Version:                    	ae60ef6964f3de689139bcfe290d9fad18f70b06
+Seed substitution matrix           	aa:VTML80.out,nucl:nucleotide.out
+k-mer length                       	0
+Alphabet size                      	aa:21,nucl:5
+Compositional bias                 	1
+Compositional bias scale           	1
+Max sequence length                	5489
+Max results per query              	300
+Mask residues                      	1
+Mask residues probability          	0.9
+Mask lower case residues           	0
+Mask lower letter repeating N times	0
+Spaced k-mers                      	1
+Spaced k-mer pattern               	
+Sensitivity                        	7.5
+k-score                            	seq:0,prof:0
+Check compatible                   	0
+Search type                        	1
+Split database                     	0
+Split memory limit                 	2G
+Index subset                       	0
+Verbosity                          	3
+Threads                            	1
+Min codons in orf                  	30
+Max codons in length               	32734
+Max orf gaps                       	2147483647
+Contig start mode                  	2
+Contig end mode                    	2
+Orf start mode                     	1
+Forward frames                     	1,2,3
+Reverse frames                     	1,2,3
+Translation table                  	1
+Translate orf                      	0
+Use all table starts               	false
+Offset of numeric ids              	0
+Create lookup                      	0
+Compressed                         	0
+Overlap between sequences          	0
+Sequence split mode                	1
+Header split mode                  	0
+Translation mode                   	0
+Strand selection                   	1
+Remove temporary files             	false
+
+indexdb target_db target_db --seed-sub-mat 'aa:VTML80.out,nucl:nucleotide.out' -k 0 --alph-size aa:21,nucl:5 --comp-bias-corr 1 --comp-bias-corr-scale 1 --max-seq-len 5489 --max-seqs 300 --mask 1 --mask-prob 0.9 --mask-lower-case 0 --mask-n-repeat 0 --spaced-kmer-mode 1 -s 7.5 --k-score seq:0,prof:0 --check-compatible 0 --search-type 1 --split 0 --split-memory-limit 2G --index-subset 0 -v 3 --threads 1 
+
+Estimated memory consumption: 1G
+Write VERSION (0)
+Write META (1)
+Write SCOREMATRIXNAME (2)
+Write GENERATOR (22)
+Write DBR1INDEX (5)
+Write DBR1DATA (6)
+Write HDR1INDEX (18)
+Write HDR1DATA (19)
+Write SCOREMATRIX3MER (4)
+Write SCOREMATRIX2MER (3)
+Index table: counting k-mers
+[=================================================================] 18.05K 1s 9ms
+Index table: Masked residues: 82896
+Index table: fill
+[=================================================================] 18.05K 1s 518ms
+Index statistics
+Entries:          6391476
+DB size:          524 MB
+Avg k-mer size:   0.099867
+Top 10 k-mers
+    GPGGTL	93
+    SAAVKE	71
+    NGYQMM	71
+    VPNHSP	71
+    HGAATS	71
+    LALYST	71
+    QQTPSA	69
+    VTKVNQ	66
+    TKNQTT	66
+    PQAVPQ	62
+Write ENTRIES (9)
+Write ENTRIESOFFSETS (10)
+Write ENTRIESNUM (12)
+Write SEQCOUNT (13)
+Write SEQINDEXDATASIZE (15)
+Write SEQINDEXSEQOFFSET (16)
+Write SEQINDEXDATA (14)
+Time for merging to target_db.idx: 0h 0m 0s 20ms
+Time for processing: 0h 0m 5s 927ms

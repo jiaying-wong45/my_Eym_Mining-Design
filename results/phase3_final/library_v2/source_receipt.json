@@ -1,0 +1,67 @@
+{
+  "complete": true,
+  "proteomes": {
+    "UniProtKB": {
+      "query": "organism_id:196627",
+      "release": "2026_04",
+      "downloaded": 3099,
+      "provider_total": 3099,
+      "complete": true,
+      "pages": 7,
+      "cache_pages": 0
+    },
+    "RefSeq": [
+      {
+        "sha256": "d6572996deac904a01c67bd0c67bdec47484b8c6e62ce5fdff2df9fdb2f9ac6a",
+        "provider_md5": "863fb0f30cf16b11f085617e7122a434",
+        "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/325/GCF_000011325.1_ASM1132v1/GCF_000011325.1_ASM1132v1_protein.faa.gz",
+        "annotation_last_modified": "Thu, 12 Jun 2025 21:22:50 GMT",
+        "retrieved_at_utc": "2026-12-05T15:46:48+00:00",
+        "assembly": "GCF_000011325.1_ASM1132v1",
+        "taxonomy_id": "196627",
+        "organism": "Corynebacterium glutamicum ATCC 13032",
+        "complete": true,
+        "downloaded": 2941,
+        "merged_exact_sequence": 2062
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "release": "2026_04",
+      "total": 2389,
+      "complete": true,
+      "pages": [
+        "https://rest.uniprot.org/uniref/search?query=%28identity%3A0.9%29+AND+%28taxonomy_id%3A196627%29&format=json&size=500",
+        "https://rest.uniprot.org/uniref/search?format=json&query=%28identity%3A0.9%29%20AND%20%28taxonomy_id%3A196627%29&cursor=2m5uz6ucqdxy83gt1xsite5q2esw24yvca2ono5ejrlmx8lbjjkllhkt&size=500",
+        "https://rest.uniprot.org/uniref/search?format=json&query=%28identity%3A0.9%29%20AND%20%28taxonomy_id%3A196627%29&cursor=h78tevk471ezvnzltkaf1r400zij1tt38gra1k9qvf1u1lp7jwfzzuszh&size=500",
+        "https://rest.uniprot.org/uniref/search?format=json&query=%28identity%3A0.9%29%20AND%20%28taxonomy_id%3A196627%29&cursor=h7ho2v6u1pi48spjpcvkj2p3u58iknb0dj6bm9e9s6z7me6jkxdzwx7p9&size=500",
+        "https://rest.uniprot.org/uniref/search?format=json&query=%28identity%3A0.9%29%20AND%20%28taxonomy_id%3A196627%29&cursor=hju14r2hew97cs2zu80otwj16vwkvr02j22jii4z1jtqxfssj6ukx7jul&size=500"
+      ],
+      "cached_pages": 0,
+      "error": null,
+      "query": "(identity:0.9) AND (taxonomy_id:196627)",
+      "database": "UniRef90",
+      "downloaded": 2389,
+      "included": 2389,
+      "excluded_representatives": []
+    },
+    {
+      "release": "2026_04",
+      "total": 1171,
+      "complete": true,
+      "pages": [
+        "https://rest.uniprot.org/uniref/search?query=%28identity%3A0.5%29+AND+%28taxonomy_id%3A196627%29&format=json&size=500",
+        "https://rest.uniprot.org/uniref/search?format=json&query=%28identity%3A0.5%29%20AND%20%28taxonomy_id%3A196627%29&cursor=2m5uz6ucqdxy83xr3ts4nha32nznm4rydfhq77szysydnpr1s0gjwldp&size=500",
+        "https://rest.uniprot.org/uniref/search?format=json&query=%28identity%3A0.5%29%20AND%20%28taxonomy_id%3A196627%29&cursor=h78tevk471ezvo02rm6f4n6v9ricvuczx3ac7ofc9fal20ar8l2n1yfr1&size=500"
+      ],
+      "cached_pages": 0,
+      "error": null,
+      "query": "(identity:0.5) AND (taxonomy_id:196627)",
+      "database": "UniRef50",
+      "downloaded": 1171,
+      "included": 1171,
+      "excluded_representatives": []
+    }
+  ]
+}

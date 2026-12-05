@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from enzyme_miner.drfp_index import build_index, classify_hydrolysis, fingerprint_smiles, query_index
+from enzyme_miner.drfp_catalogue import build_catalogue, search_catalogue
 from enzyme_miner.mining_similarity import catalytic_annotation
 from enzyme_miner.sources import digest, write_json
 
@@ -85,3 +86,19 @@ class ExpandedDrfpTests(unittest.TestCase):
 
     def test_aliphatic_lactone_hydrolysis_extends_index_scope(self):
         self.assertEqual(classify_hydrolysis(["O", "O=C1CCCO1"], ["O=C(O)CCCO"]), "aliphatic_lactone")
+
+    def test_structure_catalogue_retains_both_directions_outside_legacy_chemistry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            industrial, _ = self.setup_index(work)
+            catalogue, inventory = build_catalogue(work, industrial)
+        self.assertEqual(inventory[300]["reason"], "fingerprinted")
+        self.assertEqual(inventory[400]["reason"], "missing_or_generic_structure")
+        oxidations = [row for row in catalogue["reactions"] if row["master"] == 300]
+        self.assertEqual({row["rhea"] for row in oxidations}, {301, 302})
+        self.assertEqual(oxidations[0]["reactant_stoichiometry"], oxidations[1]["product_stoichiometry"])
+        self.assertEqual(oxidations[0]["reactants"], oxidations[1]["products"])
+        self.assertFalse(oxidations[0]["protein_annotations"])
+        output = search_catalogue(catalogue, "CCCO>>CCC=O", 0.30)
+        self.assertTrue(output["structure_only"])
+        self.assertIsNone(output["query_rhea"])

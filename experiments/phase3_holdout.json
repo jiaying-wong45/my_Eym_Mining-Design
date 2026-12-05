@@ -1,0 +1,7 @@
+{
+  "target": "RHEA:10441",
+  "description": "D-glucono-1,5-lactone hydrolysis",
+  "selection": "A food-processing-relevant lactone hydrolysis outside the original six pilot masters and the three previously exercised agent targets.",
+  "thresholds": "Reuse the previously frozen pilot settings. No holdout-driven threshold selection.",
+  "scope": "Independent retrieval and provenance validation without measured activity labels. Record EzHit availability separately."
+}

@@ -1,0 +1,23 @@
+createdb target.fasta target_db --createdb-mode 0 --shuffle 0 --dbtype 1 --threads 1 
+
+MMseqs Version:                    	ae60ef6964f3de689139bcfe290d9fad18f70b06
+Database type                      	1
+Shuffle input database             	false
+Createdb mode                      	0
+Write lookup file                  	1
+Offset of numeric ids              	0
+Threads                            	1
+Compressed                         	0
+Mask residues                      	0
+Mask residues probability          	0.9
+Mask lower case residues           	0
+Mask lower letter repeating N times	0
+Use GPU                            	0
+Verbosity                          	3
+
+Converting sequences
+[=
+Time for merging to target_db_h: 0h 0m 0s 20ms
+Time for merging to target_db: 0h 0m 0s 11ms
+Database type: Aminoacid
+Time for processing: 0h 0m 0s 118ms

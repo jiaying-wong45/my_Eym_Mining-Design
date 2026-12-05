@@ -1,0 +1,101 @@
+{
+  "entrypoint": "api",
+  "complete": true,
+  "reaction": {
+    "input": "D-lyxose -> D-xylulose",
+    "equation": "D-lyxose => D-xylulose",
+    "rhea_direction": "14202",
+    "rhea_masters": [
+      14201
+    ],
+    "ec": [
+      "5.3.1.15"
+    ],
+    "smiles": "O=C[C@@H](O)[C@@H](O)[C@H](O)CO>>O=C(CO)[C@@H](O)[C@H](O)CO",
+    "normalized_smiles": "O=C[C@@H](O)[C@@H](O)[C@H](O)CO>>O=C(CO)[C@@H](O)[C@H](O)CO",
+    "direction": "LR",
+    "structures": {
+      "substrates": [
+        {
+          "canonical_smiles": "O=C[C@@H](O)[C@@H](O)[C@H](O)CO",
+          "stereochemistry_specified": 3,
+          "stereochemistry_unspecified": 0,
+          "parser": "RDKit",
+          "parser_version": "2026.09.2"
+        }
+      ],
+      "products": [
+        {
+          "canonical_smiles": "O=C(CO)[C@@H](O)[C@H](O)CO",
+          "stereochemistry_specified": 2,
+          "stereochemistry_unspecified": 0,
+          "parser": "RDKit",
+          "parser_version": "2026.09.2"
+        }
+      ]
+    },
+    "structure_issue": null,
+    "source": "https://www.rhea-db.org/rhea/14202",
+    "ec_retrieval": {
+      "original_ec": [
+        "5.3.1.15"
+      ],
+      "original_lookup_ec": [],
+      "original_related_ec": [],
+      "rhea_mapped_ec": [
+        "5.3.1.15"
+      ],
+      "used_ec": [
+        "5.3.1.15"
+      ],
+      "sources": [
+        {
+          "rhea": 14201,
+          "ec": "5.3.1.15",
+          "mapping": "rhea_direct_ec",
+          "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+          "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7"
+        }
+      ],
+      "unavailable_sources": []
+    }
+  },
+  "run_id": "8dfd92b2494f457da8eb87da878c1564",
+  "artifact_directory": "data\\agent_multichannel\\runs\\8dfd92b2494f457da8eb87da878c1564",
+  "channels": {
+    "annotation": {
+      "status": "complete",
+      "candidate_count": 3265,
+      "candidate_sha256": "29bfec4b16ea94edae1d352944d71e24436efc0694adf467942fb185d0b357f4",
+      "evaluated": null,
+      "prediction_reused": null,
+      "prediction_executed": null
+    },
+    "reaction_similarity": {
+      "status": "complete",
+      "candidate_count": 0,
+      "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "evaluated": null,
+      "prediction_reused": null,
+      "prediction_executed": null
+    },
+    "homology": {
+      "status": "complete",
+      "candidate_count": 2,
+      "candidate_sha256": "85b7758f780b9911111383ebe864d4beb59a487408fe35cb105c732267b8d461",
+      "evaluated": null,
+      "prediction_reused": null,
+      "prediction_executed": null
+    },
+    "ezhit": {
+      "status": "complete",
+      "candidate_count": 248,
+      "candidate_sha256": "a59bb54611c53c2251013d19b926f91d8209cf32ae7a4043864982457ef40830",
+      "evaluated": 14072,
+      "prediction_reused": 14072,
+      "prediction_executed": false
+    }
+  },
+  "union_count": 3514,
+  "union_with_provenance": 3514
+}

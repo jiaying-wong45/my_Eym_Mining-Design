@@ -1,0 +1,61 @@
+{
+  "input": "RHEA:10441",
+  "actual_main_agent_run": "cc5c09dd677d44959dc43763f7fd98be",
+  "result_bytes": 267071831,
+  "result_sha256": "a4d19ffefb948e084cccfb7a3b2523ee91083aa56c724410c74773dae0d04166",
+  "complete": false,
+  "union_count": 5950,
+  "reaction": {
+    "equation": "D-glucono-1,5-lactone + H2O => D-gluconate + H(+)",
+    "ec": [
+      "3.1.1.17"
+    ],
+    "rhea_direction": "10441",
+    "rhea_masters": [
+      10440
+    ],
+    "normalized_smiles": "O.O=C1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O>>O=C(O)[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO"
+  },
+  "channels": {
+    "annotation": {
+      "channel": "annotation",
+      "candidate_count": 5949,
+      "candidate_sha256": "e9e9533f5c8bc481ed892ee52f46f511a628a4002c2821f6b3972aed5f9872a4",
+      "complete": true,
+      "status": "complete",
+      "query": "10441",
+      "error": null,
+      "elapsed_seconds": 1150.4588172000003
+    },
+    "reaction_similarity": {
+      "channel": "reaction_similarity",
+      "candidate_count": 0,
+      "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "complete": true,
+      "status": "complete",
+      "query": "10441",
+      "error": null,
+      "elapsed_seconds": 0.05758110000169836
+    },
+    "homology": {
+      "channel": "homology",
+      "candidate_count": 2,
+      "candidate_sha256": "fe96a7c6e4da5b9e6f314e682b7644e5bf465f1629e2810969769679efee8a86",
+      "complete": true,
+      "status": "complete",
+      "query": "10441",
+      "error": null,
+      "elapsed_seconds": 2.7939365999991423
+    },
+    "ezhit": {
+      "channel": "ezhit",
+      "candidate_count": 0,
+      "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "complete": false,
+      "status": "unavailable",
+      "query": "10441",
+      "error": "缓存验收模式下未找到该反应与蛋白库的完整 EzHit 评分。",
+      "elapsed_seconds": 0.005174999998416752
+    }
+  }
+}

@@ -5,14 +5,16 @@ from datetime import datetime, timezone
 import gzip
 import hashlib
 import re
+import shutil
 from urllib.parse import urlencode
+from urllib.request import build_opener, ProxyHandler, Request
 
 from .benchmarks import fingerprint
 from .compatibility.inputs import provenance, pull
 from .long_sequence import sequence_metadata, valid_protein_sequence
 from .mining_library import library_from_uniprot, verify_library
 from .screening_retrieval import FIELDS, PAGE_SIZE, TSV_FIELDS
-from .sources import UNIPROT, digest, write_json
+from .sources import UNIPROT, digest, https_proxy, write_json
 from .uniprot_paging import collect_pages
 
 
@@ -30,6 +32,40 @@ def parse_uniprot(body):
     return rows
 
 
+def fetch_refseq_fasta(url, path, expected_md5):
+    partial = path.with_suffix(path.suffix + ".part")
+
+    def verified():
+        if not partial.is_file():
+            return False
+        with partial.open("rb") as handle:
+            return hashlib.file_digest(handle, lambda: hashlib.md5(usedforsecurity=False)).hexdigest() == expected_md5
+
+    if not verified():
+        offset = partial.stat().st_size if partial.is_file() else 0
+        headers = {"Range": f"bytes={offset}-"} if offset else {}
+        proxy = https_proxy()
+        opener = build_opener(ProxyHandler({"https": proxy})) if proxy else build_opener()
+        with opener.open(Request(url, headers=headers), timeout=30) as response:
+            if response.status == 206:
+                if not response.headers.get("Content-Range", "").startswith(f"bytes {offset}-"):
+                    raise ValueError("RefSeq returned a different resume offset")
+                mode = "ab"
+            elif response.status == 200:
+                mode = "wb"
+            else:
+                raise ValueError(f"Unexpected RefSeq transfer status {response.status}")
+            with partial.open(mode) as handle:
+                shutil.copyfileobj(response, handle)
+            modified = response.headers.get("Last-Modified")
+    else:
+        modified = None
+    if not verified():
+        raise ValueError("RefSeq FASTA differs from the official assembly checksum. Partial bytes were retained.")
+    partial.replace(path)
+    return modified
+
+
 def refseq_archive(assembly, work):
     name = assembly["assembly"]
     if not re.fullmatch(r"GCF_\d{9}\.\d+_[\w.-]+", name):
@@ -43,13 +79,10 @@ def refseq_archive(assembly, work):
         manifest, _ = pull(f"{prefix}/md5checksums.txt")
         checksums = dict(line.split(maxsplit=1)[::-1] for line in manifest.decode().splitlines() if line.strip())
         expected = checksums["./" + filename]
-        payload, headers = pull(url)
-        if hashlib.md5(payload, usedforsecurity=False).hexdigest() != expected:
-            raise ValueError("RefSeq protein FASTA differs from the official assembly checksum")
-        path.write_bytes(payload)
+        modified = fetch_refseq_fasta(url, path, expected)
         write_json(path.with_name(filename + ".meta.json"), {
             "sha256": digest(path), "provider_md5": expected, "url": url,
-            "annotation_last_modified": headers.get("Last-Modified"),
+            "annotation_last_modified": modified,
             "retrieved_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), **assembly,
         })
     receipt = provenance(path)

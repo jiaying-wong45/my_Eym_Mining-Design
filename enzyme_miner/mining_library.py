@@ -45,8 +45,8 @@ def library_from_uniprot(source):
 
 
 def verify_library(library):
-    accessions = [alias["accession"] for row in library["proteins"].values() for alias in row["records"]]
-    accessions.extend(row["accession"] for row in library["excluded"])
+    accessions = [alias.get("record_id", alias["accession"]) for row in library["proteins"].values() for alias in row["records"]]
+    accessions.extend(row.get("record_id", row["accession"]) for row in library["excluded"])
     counts = len(set(accessions))
     if (library["schema"] != 1 or counts != library["accessions"] or
             counts != len(accessions) or (library["complete"] and

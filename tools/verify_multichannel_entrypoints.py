@@ -10,11 +10,11 @@ from unittest.mock import patch
 from enzyme_miner.sources import ROOT, write_json
 
 
-async def via_api():
+async def via_api(rhea="58149"):
     from enzyme_miner.api import app
 
-    body = json.dumps({"substrates": ["ethyl acetate", "H2O"], "products": ["ethanol", "acetate"],
-                       "sync": True}).encode()
+    left, right = (["D-lyxose"], ["D-xylulose"]) if rhea == "14202" else (["ethyl acetate", "H2O"], ["ethanol", "acetate"])
+    body = json.dumps({"substrates": left, "products": right, "sync": False}).encode()
     messages = []
 
     async def receive():
@@ -32,12 +32,12 @@ async def via_api():
     return result
 
 
-def via_web():
+def via_web(rhea="58149"):
     from streamlit.testing.v1 import AppTest
 
     with TemporaryDirectory() as folder, patch("enzyme_miner.history.HISTORY_DB", Path(folder) / "history.sqlite3"):
         page = AppTest.from_file(str(ROOT / "app.py"), default_timeout=300).run()
-        page.text_area(key="task_request").set_value("乙酸乙酯水解")
+        page.text_area(key="task_request").set_value("D-来苏糖异构化" if rhea == "14202" else "乙酸乙酯水解")
         next(control for control in page.button if control.label == "运行分析").click().run()
     if page.exception or page.error:
         raise ValueError([element.value for element in [*page.exception, *page.error]])
@@ -46,11 +46,11 @@ def via_web():
     return page.session_state["mining_result"]
 
 
-def receipt(result, entrypoint):
+def receipt(result, entrypoint, rhea="58149"):
     mining = result["multichannel"]
     channels = mining["channels"]
     ezhit = channels["ezhit"]
-    if (result["workflow"] != "multichannel" or mining["reaction"]["rhea_direction"] != "58149" or
+    if (result["workflow"] != "multichannel" or mining["reaction"]["rhea_direction"] != rhea or
             ezhit.get("evaluated") != 14072 or ezhit.get("prediction_reused") != 14072 or
             ezhit.get("prediction_executed") or len(ezhit["score_provenance"]["checkpoints"]) != 5 or
             not mining["complete"] or len(channels) != 4):
@@ -60,7 +60,8 @@ def receipt(result, entrypoint):
             "run_id": mining["run_id"], "artifact_directory": mining["artifact_directory"],
             "channels": {name: {field: row.get(field) for field in ("status", "candidate_count", "candidate_sha256",
                          "evaluated", "prediction_reused", "prediction_executed")} for name, row in channels.items()},
-            "union_count": mining["union_count"]}
+            "union_count": mining["union_count"], "union_with_provenance": sum(
+                bool(row.get("source_records") and row.get("channel_evidence")) for row in mining["union"])}
 
 
 def new_cci_receipt(result, bundle):
@@ -98,16 +99,18 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--result", type=Path, help="CLI result.json to verify")
     parser.add_argument("--scores", type=Path, help="Completed score bundle for cci-new")
+    parser.add_argument("--rhea", choices=("58149", "14202"), default="58149")
     args = parser.parse_args()
     if args.entrypoint in {"cli", "cci-new"}:
         if not args.result:
             parser.error("Pass the CLI result.json using --result")
         result = json.loads(args.result.read_text(encoding="utf-8"))
     else:
-        result = via_web() if args.entrypoint == "web" else asyncio.run(via_api())
+        result = via_web(args.rhea) if args.entrypoint == "web" else asyncio.run(via_api(args.rhea))
     if args.entrypoint == "cci-new" and not args.scores:
         parser.error("Pass the verified CCI score bundle using --scores")
-    checked = new_cci_receipt(result, args.scores) if args.entrypoint == "cci-new" else receipt(result, args.entrypoint)
+    checked = (new_cci_receipt(result, args.scores) if args.entrypoint == "cci-new"
+               else receipt(result, args.entrypoint, args.rhea))
     write_json(args.output, checked)
     print(json.dumps({"entrypoint": checked["entrypoint"], "status": checked["complete"],
                       "union": checked["union_count"]}), flush=True)

@@ -1,0 +1,175 @@
+[
+  {
+    "accession": "P96578",
+    "fragment": false,
+    "length": 167,
+    "records": [
+      {
+        "accession": "P96578",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=D-lyxose = D-xylulose; Xref=Rhea:RHEA:14201, ChEBI:CHEBI:16789, ChEBI:CHEBI:17140; EC=5.3.1.15; Evidence={ECO:0000250|UniProtKB:A3E7Z6};",
+        "database": "UniProtKB",
+        "database_release": "2026_04",
+        "ec": "5.3.1.15",
+        "entry_version": "121",
+        "fragment": false,
+        "genbank": "AB001488;AL009126;",
+        "interpro": [
+          "IPR010864",
+          "IPR014710",
+          "IPR011051",
+          ""
+        ],
+        "length": 167,
+        "organism": "Bacillus subtilis (strain 168)",
+        "pfam": [
+          "PF07385",
+          ""
+        ],
+        "protein_name": "Probable D-lyxose ketol-isomerase (EC 5.3.1.15) (D-lyxose isomerase)",
+        "record_id": "42de2a5021007621feb3850b3a5e508ddebe06009466433eb43d41ef6cd171ea",
+        "refseq": "WP_003234400.1;",
+        "reviewed": true,
+        "rhea": "RHEA:14201",
+        "sequence_completeness": "complete",
+        "sequence_flag": null,
+        "sequence_version": "1",
+        "taxonomy_id": "224308"
+      }
+    ],
+    "sequence": "MGITKEEVNSYYQKAGIVLTDEEVDQIQLMDYGLGKERKVGLQLFVYVNTDRYCSKELVLFPGQTCPEHRHPPVDGQEGKQETFRCRYGKVYLYVEGEKTPLPKVLPPQEDREHYTVWHEIELEPGGQYTIPPNTKHWFQAGEEGAVVTEMSSTSTDKHDIFTDPRI",
+    "sequence_completeness": "complete",
+    "sequence_id": "8e3b794c4a9de02c2cc8feda61f70e47da88656940726dd1f186ef8fd9280348",
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "A3E7Z6",
+        "reference_reaction": "RHEA:14202",
+        "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/17189362/",
+        "identity": 0.585,
+        "query_coverage": 0.901,
+        "target_coverage": 0.982,
+        "evalue": 9.694e-65,
+        "bitscore": 216.0,
+        "alignment_length": 164,
+        "query_start": 9,
+        "query_end": 172,
+        "target_start": 4,
+        "target_end": 167
+      },
+      {
+        "type": "MMseqs2",
+        "seed": "A0A256XLS3",
+        "reference_reaction": "RHEA:14202",
+        "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/34422783/",
+        "identity": 0.612,
+        "query_coverage": 0.861,
+        "target_coverage": 0.928,
+        "evalue": 3.79e-66,
+        "bitscore": 220.0,
+        "alignment_length": 155,
+        "query_start": 19,
+        "query_end": 173,
+        "target_start": 13,
+        "target_end": 167
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF07385.20",
+        "start": 30,
+        "end": 160,
+        "profile_start": 55,
+        "profile_end": 194,
+        "profile_coverage": 0.6334841628959276,
+        "protein_coverage": 0.7844311377245509,
+        "bitscore": 22.90283966064453,
+        "independent_evalue": 4.5420106668074865e-09,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF07385",
+        "seed_accessions": [
+          "A0A6M7H989",
+          "A3E7Z6",
+          "A0A256XLS3",
+          "D5MTT1"
+        ],
+        "interpro": "IPR010864"
+      }
+    ]
+  },
+  {
+    "accession": "F4H3N9",
+    "fragment": false,
+    "length": 410,
+    "records": [
+      {
+        "accession": "F4H3N9",
+        "catalytic_activity": "",
+        "database": "UniProtKB",
+        "database_release": "2026_04",
+        "ec": "",
+        "entry_version": "54",
+        "fragment": false,
+        "genbank": "CP002666;",
+        "interpro": [
+          "IPR008928",
+          "IPR012341",
+          "IPR010819",
+          ""
+        ],
+        "length": 410,
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "pfam": [
+          "PF07221",
+          ""
+        ],
+        "protein_name": "N-acylglucosamine 2-epimerase",
+        "record_id": "25079a86d1c1b9ab92fe0a76baad885f73580310cfd20beb751459c3739bb3c7",
+        "refseq": "WP_013772728.1;",
+        "reviewed": false,
+        "rhea": "",
+        "sequence_completeness": "complete",
+        "sequence_flag": null,
+        "sequence_version": "1",
+        "taxonomy_id": "590998"
+      }
+    ],
+    "sequence": "MSWLTTPAHARWLEGETDRLLDFGRASALPGGGFARQDDEGRPVDGPLELWIACRMTHVYAIGHLLGRPGSAALVDHGLAALRGVFHDDEHGGWFAEVERDGTPRDTDKAAYPHAFVVLAASSATAAGRPGARELLDEALAVSEQRFWDDAAGMAVEQWDRTFTDLDAYRGVNANMHTVEAYLAAADVTGHRVWLDRAVRIVERVVHGFARGNSWRIPEHFDSAWTADLEYNVDTPAHPFRPYGATIGHWFEWARLTLHARAAITARGDVAPAWMLDDAVALFDAGVREGWDVDGAPGFVYTVDWSGRPVVRERMHWVAAEAVAAAATLHAATGEQRFDDLYTLWWEYVGAHHLDREGGSWWHELGTDNTVSRTVWAGKADLYHAVQATLVPRLPLAPVIVPALAAGLLD",
+    "sequence_completeness": "complete",
+    "sequence_id": "df54f5062d5fbc346c2233b8bcb91bd91bc7c31a7607926805d832e7ca7e2e4f",
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "F2JVT6",
+        "reference_reaction": "RHEA:14202",
+        "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/29107017/",
+        "identity": 0.322,
+        "query_coverage": 0.774,
+        "target_coverage": 0.761,
+        "evalue": 1.93e-36,
+        "bitscore": 143.0,
+        "alignment_length": 312,
+        "query_start": 80,
+        "query_end": 384,
+        "target_start": 77,
+        "target_end": 388
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF07221.18",
+        "start": 32,
+        "end": 388,
+        "profile_start": 1,
+        "profile_end": 347,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.8707317073170732,
+        "bitscore": 384.8639221191406,
+        "independent_evalue": 4.115516989118162e-119,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF07221",
+        "seed_accessions": [
+          "F2JVT6"
+        ],
+        "interpro": "IPR010819"
+      }
+    ]
+  }
+]
