@@ -22,6 +22,7 @@ CHEBI:30089\tCC(=O)[O-]
 CHEBI:15378\t[H+]
 CHEBI:17790\tCO
 CHEBI:77700\tCOC(C)=O
+CHEBI:15343\tCC=O
 """
 
 
@@ -49,6 +50,8 @@ class ExpandedDrfpTests(unittest.TestCase):
             index, inventory = self.setup_index(Path(directory))
         self.assertEqual(index["coverage"]["catalogue_masters"], 4)
         self.assertEqual(inventory[300]["reason"], "no_net_water")
+        self.assertTrue(inventory[300]["complete_structure"])
+        self.assertEqual(index["coverage"]["masters_with_standardizable_participants"], 3)
         self.assertEqual(inventory[400]["participants"], ["CHEBI:9"])
         output = query_index(index, "RHEA:101", 0.30)
         hit, = output["matched_reactions"]

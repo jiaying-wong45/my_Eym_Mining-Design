@@ -1,0 +1,214 @@
+{
+  "open_library_source_sha256": "b9fcc67051931a526e10ee14b5b4a88ef13cd046b61eb46d516d44c6c799f1b4",
+  "open_library_sequences": 14072,
+  "historical_roster_sha256": "bce60b39eb95a3c4fdeed63e5c586a7197f712e3667720137c26a7e719f07211",
+  "panels": {
+    "gao2014": {
+      "fixed_roster_sequences": 5,
+      "sequences_in_open_library": 5,
+      "queries": {
+        "cellobiose_hydrolysis": {
+          "fixed_roster_observations": {
+            "detected": 2,
+            "not_detected": 3
+          },
+          "open_library_observations": {
+            "not_detected": 3,
+            "detected": 2
+          },
+          "open_library_positive_ids": [
+            "F4H4T8",
+            "F4H7E6"
+          ]
+        },
+        "sophorose_hydrolysis": {
+          "fixed_roster_observations": {
+            "detected": 2,
+            "not_detected": 3
+          },
+          "open_library_observations": {
+            "not_detected": 3,
+            "detected": 2
+          },
+          "open_library_positive_ids": [
+            "F4H4T8",
+            "F4H7E6"
+          ]
+        },
+        "laminaribiose_hydrolysis": {
+          "fixed_roster_observations": {
+            "detected": 2,
+            "not_detected": 3
+          },
+          "open_library_observations": {
+            "not_detected": 3,
+            "detected": 2
+          },
+          "open_library_positive_ids": [
+            "F4H4T8",
+            "F4H7E6"
+          ]
+        },
+        "xylobiose_hydrolysis": {
+          "fixed_roster_observations": {
+            "not_detected": 4,
+            "detected": 1
+          },
+          "open_library_observations": {
+            "not_detected": 4,
+            "detected": 1
+          },
+          "open_library_positive_ids": [
+            "F4H6T9"
+          ]
+        },
+        "pnp_beta_glucoside_hydrolysis": {
+          "fixed_roster_observations": {
+            "detected": 4,
+            "not_detected": 1
+          },
+          "open_library_observations": {
+            "detected": 4,
+            "not_detected": 1
+          },
+          "open_library_positive_ids": [
+            "F4H1R5",
+            "F4H4T8",
+            "F4H7E6",
+            "F4H851"
+          ]
+        }
+      }
+    },
+    "esterase2018": {
+      "fixed_roster_sequences": 124,
+      "sequences_in_open_library": 0,
+      "queries": {
+        "hexyl_acetate_hydrolysis": {
+          "fixed_roster_observations": {
+            "detected": 27,
+            "not_detected": 97
+          },
+          "open_library_observations": {},
+          "open_library_positive_ids": []
+        },
+        "octyl_acetate_hydrolysis": {
+          "fixed_roster_observations": {
+            "detected": 27,
+            "not_detected": 97
+          },
+          "open_library_observations": {},
+          "open_library_positive_ids": []
+        },
+        "ethyl_acetate_hydrolysis": {
+          "fixed_roster_observations": {
+            "not_detected": 116,
+            "detected": 8
+          },
+          "open_library_observations": {},
+          "open_library_positive_ids": []
+        },
+        "propyl_acetate_hydrolysis": {
+          "fixed_roster_observations": {
+            "detected": 31,
+            "not_detected": 93
+          },
+          "open_library_observations": {},
+          "open_library_positive_ids": []
+        },
+        "butyl_acetate_hydrolysis": {
+          "fixed_roster_observations": {
+            "detected": 32,
+            "not_detected": 92
+          },
+          "open_library_observations": {},
+          "open_library_positive_ids": []
+        }
+      }
+    },
+    "huang2015": {
+      "fixed_roster_sequences": 214,
+      "sequences_in_open_library": 8,
+      "queries": {
+        "d_ribose_5_phosphate_hydrolysis": {
+          "fixed_roster_observations": {
+            "not_detected": 162,
+            "detected": 52
+          },
+          "open_library_observations": {
+            "detected": 4,
+            "not_detected": 4
+          },
+          "open_library_positive_ids": [
+            "O06480",
+            "O07565",
+            "P42962",
+            "P96741"
+          ]
+        },
+        "d_galactose_6_phosphate_hydrolysis": {
+          "fixed_roster_observations": {
+            "not_detected": 182,
+            "detected": 32
+          },
+          "open_library_observations": {
+            "not_detected": 6,
+            "detected": 2
+          },
+          "open_library_positive_ids": [
+            "P42962",
+            "P96741"
+          ]
+        },
+        "d_glucose_6_phosphate_hydrolysis": {
+          "fixed_roster_observations": {
+            "not_detected": 168,
+            "detected": 46
+          },
+          "open_library_observations": {
+            "detected": 4,
+            "not_detected": 4
+          },
+          "open_library_positive_ids": [
+            "O06480",
+            "O07565",
+            "P42962",
+            "P96741"
+          ]
+        },
+        "d_mannose_6_phosphate_hydrolysis": {
+          "fixed_roster_observations": {
+            "not_detected": 169,
+            "detected": 45
+          },
+          "open_library_observations": {
+            "detected": 4,
+            "not_detected": 4
+          },
+          "open_library_positive_ids": [
+            "O06480",
+            "O07565",
+            "P42962",
+            "P96741"
+          ]
+        },
+        "d_fructose_6_phosphate_hydrolysis": {
+          "fixed_roster_observations": {
+            "not_detected": 162,
+            "detected": 52
+          },
+          "open_library_observations": {
+            "detected": 4,
+            "not_detected": 4
+          },
+          "open_library_positive_ids": [
+            "O06480",
+            "O07565",
+            "P42962",
+            "P96741"
+          ]
+        }
+      }
+    }
+  }
+}

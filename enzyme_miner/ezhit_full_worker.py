@@ -2,7 +2,7 @@
 
 import argparse
 from collections import deque
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import csv
 import gzip
 from hashlib import sha256
@@ -11,6 +11,7 @@ from itertools import batched
 import json
 import os
 from pathlib import Path
+import sqlite3
 import sys
 from time import perf_counter
 from uuid import uuid4
@@ -198,12 +199,40 @@ def export(output, store, proteins, queries, library_complete):
     print(f"EzHit full-length coverage {len(rows)}/{len(proteins)}; terminal failures {len(blocked)}", flush=True)
 
 
+def seal_scores(output):
+    """Seal a closed SQLite checkpoint for read-only channel reuse."""
+    database = output / "scores.sqlite3"
+    if database.with_name(database.name + "-wal").exists():
+        raise ValueError("Close the scores database before creating its verification receipt")
+    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)) as reader:
+        if reader.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+            raise ValueError("EzHit SQLite integrity check failed")
+    from .mining_ezhit_cache import read_full_scores
+
+    receipt = output / "resume_validation.json"
+    write_json(receipt, {"sqlite_integrity_check": "ok", "sqlite_backup_sha256": digest(database)})
+    try:
+        read_full_scores(output, allow_incomplete=True)
+    except (OSError, ValueError, KeyError, sqlite3.Error):
+        receipt.unlink(missing_ok=True)
+        raise
+
+
+def progress(completed, total):
+    if destination := os.environ.get("CCI_PROGRESS_FILE"):
+        path = Path(destination)
+        temporary = path.with_suffix(".tmp")
+        write_json(temporary, {"completed": completed, "total": total})
+        temporary.replace(path)
+
+
 def score_batches(args, store, proteins, run_head, author, torch, psutil, library_complete):
     import gc
     import threading
     from .ezhit_full_encoder import FullEncoder
 
     completed, invalid = store.completed()
+    progress(len(completed), len(proteins))
     print(f"Validated completed records: {len(completed)}; corrupt records rescheduled: {len(invalid)}", flush=True)
     if args.recover_only:
         export(args.output, store, proteins, args.queries, library_complete)
@@ -271,6 +300,7 @@ def score_batches(args, store, proteins, run_head, author, torch, psutil, librar
             status, failure = "failed_singleton", (keys[0], error)
         store.finish_attempt(ticket, {**detail, "status": status, "seconds": elapsed, "memory_after": after,
                                       "sampled_peak": peak, "error": error}, failure)
+        progress(store.db.execute("SELECT count(*) FROM scores").fetchone()[0], len(proteins))
         print(f"Batch {ticket} {status} aa-tokens={detail['padded_tokens']} at {elapsed:.2f}s"
               f" peak RSS={peak['rss'] / MiB:.1f} MiB", flush=True)
         if error is not None:
@@ -365,6 +395,8 @@ def run(args):
             score_batches(args, store, proteins, run_head, author, torch, psutil, manifest["complete"])
         finally:
             store.close()
+        if args.seal:
+            seal_scores(args.output)
 
 
 def main():
@@ -379,6 +411,7 @@ def main():
     parser.add_argument("--threads", type=int, default=6)
     parser.add_argument("--max-tokens", type=int, default=1600)
     parser.add_argument("--recover-only", action="store_true")
+    parser.add_argument("--seal", action="store_true", help="Verify the closed SQLite bundle for read-only retrieval.")
     run(parser.parse_args())
 
 

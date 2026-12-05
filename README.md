@@ -200,7 +200,7 @@ python run_agent.py drfp query RHEA:30680 --index results/drfp_expansion/reactio
 
 ### 第三阶段多物种运行
 
-用一次目标输入调度彼此独立的四条通道。统一清单记录每条通道的结果路径、校验值和运行状态。默认 EzHit 通道只读取与反应输入及蛋白全长哈希匹配的已核验分数。使用原版长度处理需显式指定 `--ezhit-mode author`。[多物种验收和复跑命令](results/phase3_integration/README.md)
+用一次目标输入调度彼此独立的四条通道。统一清单记录每条通道的结果路径、校验值和运行状态。预设反应的 EzHit 通道读取与反应输入及蛋白全长哈希匹配的已核验分数。已验证的工业反应范围可以通过 `--target` 输入新 Rhea 编号或完整反应 SMILES。新反应可使用全长 EzHit 运行器处理缓存缺失，实际验收状态见报告。使用原版长度处理需显式指定 `--ezhit-mode author`。[第三阶段验收和复跑命令](results/phase3_closeout/README.md)
 
 ### CCI 远程 GPU
 

@@ -1,0 +1,4957 @@
+[
+  {
+    "sequence_id": "4f8541614a0f0f3335ee9993a2d7abb3ae1b89d5227a53713ea007a3c119dd58",
+    "accession": "F4GY23",
+    "sequence": "MTPSPPPADRGPRPGDRAGGAGDGDAPVPGGGDAPVPPPVPQPDEVPVPEETFTVAPSRTRARTLASRVPLPERPPVPASAAWREGDPVGRRRFADLGPFALESGGRLPAVRLAYETWGTLNEDGTNAVLVLHALTGDSHVTGDAGPGHPTPGWWQSMVGPGAPIDTDEWFVVAPNVLGGCQGSTGPASTAPDGQLWGGRFPLLTVRDQVAAEIRLADLLGIDSWALVIGASMGGLRVLEWAVTAPERVRSLAAIATAAQTSGDQIAGFHTQLAAIRADPNYRDGDYYDAPDGHGPHVGLGIARQIAHQTYRSAFELDERFGRIPQGAEDPLEGGRFAVQSYLDHHGDKLVRRFDANSYVVLTRTMITHDLGRDRGGVAAALAQVTARALVVAVDSDRLFPPAQSERVAAGIPGAGPVATIHSDYGHDGFLIEEDQVGRVVAQFLADEVRAR",
+    "length": 452,
+    "records": [
+      {
+        "accession": "F4GY23",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "",
+        "genbank": "CP002666;",
+        "length": 452,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Homoserine O-acetyltransferase (HAT) (EC 2.3.1.31) (Homoserine transacetylase) (HTA)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR008220",
+          ""
+        ],
+        "rhea": "RHEA:13701",
+        "ec": "2.3.1.31",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-homoserine + acetyl-CoA = O-acetyl-L-homoserine + CoA; Xref=Rhea:RHEA:13701, ChEBI:CHEBI:57287, ChEBI:CHEBI:57288, ChEBI:CHEBI:57476, ChEBI:CHEBI:57716; EC=2.3.1.31; Evidence={ECO:0000256|HAMAP-Rule:MF_00296};",
+        "sequence_version": "1",
+        "entry_version": "75",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "type": "MMseqs2",
+        "seed": "Q0MRG5",
+        "reference_reaction": "Ethyl acetate hydrolysis",
+        "identity": 0.28300000000000003,
+        "query_coverage": 0.802,
+        "target_coverage": 0.675,
+        "evalue": 4.734e-22,
+        "bitscore": 98.0,
+        "alignment_length": 305,
+        "query_start": 17,
+        "query_end": 296,
+        "target_start": 96,
+        "target_end": 400
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 127,
+        "end": 420,
+        "profile_start": 1,
+        "profile_end": 233,
+        "profile_coverage": 0.9510204081632653,
+        "protein_coverage": 0.6504424778761062,
+        "bitscore": 70.31314086914062,
+        "independent_evalue": 2.0783968374675904e-23,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "e486e7375d3a307e53c5dd9faa559ddc9353f9fb3f3ff09f76979fc7d21eb6d5",
+    "accession": "Q79F14",
+    "sequence": "MKKVLMAFIICLSLILSVLAAPPSGAKAESVHNPVVLVHGISGASYNFFAIKNYLISQGWQSNKLYAIDFYDKTGNNLNNGPQLASYVDRVLKETGAKKVDIVAHSMGGANTLYYIKYLGGGNKIQNVVTLGGANGLVSSTALPGTDPNQKILYTSIYSLNDQIVINSLSRLQGARNIQLYGIGHIGLLSNSQVNGYIKEGLNGGGLNTN",
+    "length": 210,
+    "records": [
+      {
+        "accession": "Q79F14",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_388716.1;WP_003243184.1;",
+        "genbank": "D78508;AL009126;",
+        "length": 210,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Extracellular esterase EstB (EC 3.1.1.3) (Extracellular esterase LipB) (Lipase B) (Triacylglycerol lipase)",
+        "pfam": [
+          "PF01674",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR002918",
+          ""
+        ],
+        "rhea": "RHEA:12044",
+        "ec": "3.1.1.3",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=a triacylglycerol + H2O = a diacylglycerol + a fatty acid + H(+); Xref=Rhea:RHEA:12044, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17855, ChEBI:CHEBI:18035, ChEBI:CHEBI:28868; EC=3.1.1.3; Evidence={ECO:0000269|PubMed:11029590};",
+        "sequence_version": "1",
+        "entry_version": "121",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 33,
+        "end": 139,
+        "profile_start": 1,
+        "profile_end": 103,
+        "profile_coverage": 0.4204081632653061,
+        "protein_coverage": 0.5095238095238095,
+        "bitscore": 38.367652893066406,
+        "independent_evalue": 1.1816801899386945e-13,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "8a9ea05c5d2953b5b143b591bea6014aec631be96a4842b274fb3e91ee4907d7",
+    "accession": "P37957",
+    "sequence": "MKFVKRRIIALVTILMLSVTSLFALQPSAKAAEHNPVVMVHGIGGASFNFAGIKSYLVSQGWSRDKLYAVDFWDKTGTNYNNGPVLSRFVQKVLDETGAKKVDIVAHSMGGANTLYYIKNLDGGNKVANVVTLGGANRLTTGKALPGTDPNQKILYTSIYSSADMIVMNYLSRLDGARNVQIHGVGHIGLLYSSQVNSLIKEGLNGGGQNTN",
+    "length": 212,
+    "records": [
+      {
+        "accession": "P37957",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_388152.1;WP_003246250.1;",
+        "genbank": "M74010;AB000617;DQ250714;AL009126;",
+        "length": 212,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Lipase EstA (Lipase A) (EC 3.1.1.3) (Triacylglycerol lipase)",
+        "pfam": [
+          "PF01674",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR002918",
+          ""
+        ],
+        "rhea": "RHEA:12044",
+        "ec": "3.1.1.3",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=a triacylglycerol + H2O = a diacylglycerol + a fatty acid + H(+); Xref=Rhea:RHEA:12044, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17855, ChEBI:CHEBI:18035, ChEBI:CHEBI:28868; EC=3.1.1.3; Evidence={ECO:0000269|PubMed:11029590, ECO:0000269|PubMed:8396026};",
+        "sequence_version": "2",
+        "entry_version": "161",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 35,
+        "end": 139,
+        "profile_start": 1,
+        "profile_end": 103,
+        "profile_coverage": 0.4204081632653061,
+        "protein_coverage": 0.49528301886792453,
+        "bitscore": 38.52392578125,
+        "independent_evalue": 1.058719636835091e-13,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "ca2be11a36f8ae8e008fd7ed701b78262a1060238c12ce333dd55379c427d4be",
+    "accession": "P28321",
+    "sequence": "MAPYPYKVQTTVPELQYENFDGAKFGYMFWPVQNGTNEVRGRVLLIHGFGEYTKIQFRLMDHLSLNGYESFTFDQRGAGVTSPGRSKGVTDEYHVFNDLEHFVEKNLSECKAKGIPLFMWGHSMGGGICLNYACQGKHKNEISGYIGSGPLIILHPHTMYNKPTQIIAPLLAKFLPRVRIDTGLDLKGITSDKAYRAFLGSDPMSVPLYGSFRQIHDFMQRGAKLYKNENNYIQKNFAKDKPVIIMHGQDDTINDPKGSEKFIQDCPSADKELKLYPGARHSIFSLETDKVFNTVFNDMKQWLDKHTTTEAKP",
+    "length": 313,
+    "records": [
+      {
+        "accession": "P28321",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_012829.1;",
+        "genbank": "X66245;X71133;Z28094;BK006944;",
+        "length": 313,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Monoglyceride lipase (MGL) (EC 3.1.1.23) (Fatty acid ethyl ester hydrolase) (FAEE hydrolase) (Monoacylglycerol hydrolase) (MAG hydrolase) (MGH) (Monoacylglycerol lipase) (MAG lipase) (MAGL) (Serine hydrolase YJU3)",
+        "pfam": [
+          "PF12146",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR022742",
+          "IPR051044",
+          ""
+        ],
+        "rhea": "RHEA:50148 RHEA:38487 RHEA:38491 RHEA:39959 RHEA:39963 RHEA:50132 RHEA:50136 RHEA:50144 RHEA:50316",
+        "ec": "3.1.1.23",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=Hydrolyzes glycerol monoesters of long-chain fatty acids.; EC=3.1.1.23; Evidence={ECO:0000269|PubMed:20554061}; CATALYTIC ACTIVITY: Reaction=a fatty acid ethyl ester + H2O = ethanol + a fatty acid + H(+); Xref=Rhea:RHEA:50148, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:16236, ChEBI:CHEBI:28868, ChEBI:CHEBI:78206; Evidence={ECO:0000269|PubMed:27036938}; CATALYTIC ACTIVITY: Reaction=1-(9Z-octadecenoyl)-glycerol + H2O = glycerol + (9Z)-octadecenoate + H(+); Xref=Rhea:RHEA:38487, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17754, ChEBI:CHEBI:30823, ChEBI:CHEBI:75342; Evidence={ECO:0000269|PubMed:20554061, ECO:0000269|PubMed:26869448}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:38488; Evidence={ECO:0000305|PubMed:20554061}; CATALYTIC ACTIVITY: Reaction=2-(9Z-octadecenoyl)-glycerol + H2O = glycerol + (9Z)-octadecenoate + H(+); Xref=Rhea:RHEA:38491, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17754, ChEBI:CHEBI:30823, ChEBI:CHEBI:73990; Evidence={ECO:0000269|PubMed:20554061}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:38492; Evidence={ECO:0000305|PubMed:20554061}; CATALYTIC ACTIVITY: Reaction=1-hexadecanoylglycerol + H2O = glycerol + hexadecanoate + H(+); Xref=Rhea:RHEA:39959, ChEBI:CHEBI:7896, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17754, ChEBI:CHEBI:69081; Evidence={ECO:0000269|PubMed:20554061, ECO:0000269|PubMed:27036938}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:39960; Evidence={ECO:0000305|PubMed:20554061, ECO:0000305|PubMed:27036938}; CATALYTIC ACTIVITY: Reaction=2-hexadecanoylglycerol + H2O = glycerol + hexadecanoate + H(+); Xref=Rhea:RHEA:39963, ChEBI:CHEBI:7896, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17754, ChEBI:CHEBI:75455; Evidence={ECO:0000269|PubMed:20554061}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:39964; Evidence={ECO:0000305|PubMed:20554061}; CATALYTIC ACTIVITY: Reaction=ethyl hexadecanoate + H2O = ethanol + hexadecanoate + H(+); Xref=Rhea:RHEA:50132, ChEBI:CHEBI:7896, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:16236, ChEBI:CHEBI:84932; Evidence={ECO:0000269|PubMed:27036938}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:50133; Evidence={ECO:0000305|PubMed:27036938}; CATALYTIC ACTIVITY: Reaction=ethyl (9Z)-octadecenoate + H2O = ethanol + (9Z)-octadecenoate + H(+); Xref=Rhea:RHEA:50136, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:16236, ChEBI:CHEBI:30823, ChEBI:CHEBI:84940; Evidence={ECO:0000269|PubMed:27036938}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:50137; Evidence={ECO:0000305|PubMed:27036938}; CATALYTIC ACTIVITY: Reaction=ethyl (9Z)-hexadecenoate + H2O = (9Z)-hexadecenoate + ethanol + H(+); Xref=Rhea:RHEA:50144, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:16236, ChEBI:CHEBI:32372, ChEBI:CHEBI:84934; Evidence={ECO:0000269|PubMed:27036938}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:50145; Evidence={ECO:0000305|PubMed:27036938}; CATALYTIC ACTIVITY: Reaction=ethyl octadecanoate + H2O = ethanol + octadecanoate + H(+); Xref=Rhea:RHEA:50316, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:16236, ChEBI:CHEBI:25629, ChEBI:CHEBI:84936; Evidence={ECO:0000269|PubMed:27036938}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:50317; Evidence={ECO:0000305|PubMed:27036938};",
+        "sequence_version": "2",
+        "entry_version": "185",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_012829.1",
+        "database": "RefSeq",
+        "refseq": "NP_012829.1",
+        "protein_name": "acylglycerol lipase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 313,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 42,
+        "end": 285,
+        "profile_start": 2,
+        "profile_end": 242,
+        "profile_coverage": 0.9836734693877551,
+        "protein_coverage": 0.7795527156549521,
+        "bitscore": 133.75352478027344,
+        "independent_evalue": 8.826262620676962e-43,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "77831d608d902024b9e32d678de5dc97ae86a4df1c0429483a0c8a16a2a187cb",
+    "accession": "P34163",
+    "sequence": "MYFPFLGRLSITDYIIVVLVYIESIISSVLKLIPQPMINLFEWLINFSTSSDDNTIEEKLRSAPTIHEMCAIFDISVEDHLVRTEDNYILTLHRIPPISKNRFNNKVVYLHHGLLMCSDVWCCNIERHKNLPFVLHDLGYDVWMGNNRGNKYSTAHLNKPPKSNKFWDFSIDEFAFFDIPNSIEFILDITKVDKVICIGFSQGSAQMFAAFSLSEKLNRKVSHFIAIAPAMTPKGLHNRIVDTLAKSSPGFMYLFFGRKIVLPSAVIWQRTLHPTLFNLCIDIANKILFNWKSFNILPRQKIASYAKLYSTTSVKSIVHWFQILRSQKFQMFEESDNMLNSLTRPYQIANFPTRTNIKIPILLIYGGIDSLVDIDVMKKNLPFNSVFDVKVDNYEHLDLIWGKDADTLVIAKVLRFIEFFNPGNVSVKTNQLLPSASLVEELPSTTWKTTHPTHGLSYRTHSADRSPLSVQADEADEVHNADNSRFLRRVFSTSAIDEDNENEHQDDTEDQIHKEQQRRLSAYLESSKDLRQLDANSSTTALDALNKE",
+    "length": 548,
+    "records": [
+      {
+        "accession": "P34163",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_012782.1;",
+        "genbank": "Z25464;Z28140;BK006944;",
+        "length": 548,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Sterol esterase TGL1 (EC 3.1.1.13) (Triglyceride lipase-cholesterol esterase 1)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "RHEA:10100",
+        "ec": "3.1.1.13",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=a sterol ester + H2O = a sterol + a fatty acid + H(+); Xref=Rhea:RHEA:10100, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:15889, ChEBI:CHEBI:28868, ChEBI:CHEBI:35915; EC=3.1.1.13; Evidence={ECO:0000269|PubMed:15713625, ECO:0000269|PubMed:15922657, ECO:0000269|PubMed:28866104};",
+        "sequence_version": "1",
+        "entry_version": "194",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_012782.1",
+        "database": "RefSeq",
+        "refseq": "NP_012782.1",
+        "protein_name": "sterol esterase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 548,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 107,
+        "end": 402,
+        "profile_start": 2,
+        "profile_end": 244,
+        "profile_coverage": 0.9918367346938776,
+        "protein_coverage": 0.5401459854014599,
+        "bitscore": 131.0205841064453,
+        "independent_evalue": 6.029743269295387e-42,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "57df158eb81a80449728dcc5cda0b208f8cf3effe23b9ab058c5ff9e2c842567",
+    "accession": "P38139",
+    "sequence": "MNMAERAEATKSWSCEPLSGKTLEEIVQNAENAADLVAYIRKPEVDLDFRLKFIAEHEEFFNVQLSDRNSRIRTCHNLSDKGIRGDTVFVFVPGLAGNLEQFEPLLELVDSDQKAFLTLDLPGFGHSSEWSDYPMLKVVELIFVLVCDVLRKWSTAVPNNDNVNPFNGHKIVLVGHSMGCFLACHLYEQHMADTKAVQTLVLLTPPKAHIEQLSKDKHIIQWALYGVFKLPWLFDVYRNKFDQVKGLQSSGIKQYFYQQGDDVKLKYRKFWQFKNNISNKSRTIIGYLLGWETVDWVKFNGVLTQTDMKQKIIIFGAEKDPIAPIENLEFYKQTINKECLRKVIILPDCSHNLCFDRPELVCENFQREVIDNSKL",
+    "length": 375,
+    "records": [
+      {
+        "accession": "P38139",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_009763.2;",
+        "genbank": "Z21487;Z36073;BK006936;",
+        "length": 375,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Lipid droplet hydrolase 1 (EC 3.1.1.3) (Lipid esterase) (Triacylglycerol lipase)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "RHEA:12044",
+        "ec": "3.1.1.3",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=a triacylglycerol + H2O = a diacylglycerol + a fatty acid + H(+); Xref=Rhea:RHEA:12044, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17855, ChEBI:CHEBI:18035, ChEBI:CHEBI:28868; EC=3.1.1.3; Evidence={ECO:0000269|PubMed:21478434};",
+        "sequence_version": "2",
+        "entry_version": "174",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_009763.2",
+        "database": "RefSeq",
+        "refseq": "NP_009763.2",
+        "protein_name": "triacylglycerol lipase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "2",
+        "reviewed": null,
+        "length": 375,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 88,
+        "end": 358,
+        "profile_start": 2,
+        "profile_end": 245,
+        "profile_coverage": 0.9959183673469387,
+        "protein_coverage": 0.7226666666666667,
+        "bitscore": 145.78274536132812,
+        "independent_evalue": 1.8731507517851115e-46,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "267df40a6af5f16da62b600ae9d544e83b1580a021706690563688c6d234fef2",
+    "accession": "P38295",
+    "sequence": "MSEVSKWPAINPFHWGYNGTVSHIVGENGSIKLHLKDNKEQVDFDEFANKYVPTLKNGAQFKLSPYLFTGILQTLYLGAADFSKKFPVFYGREIVKFSDGGVCTADWLIDSWKKDYEFDQSTTSFDKKKFDKDEKATHPEGWPRLQPRTRYLKDNELEELREVDLPLVVILHGLAGGSHEPIIRSLAENLSRSGRFQVVVLNTRGCARSKITTRNLFTAYHTMDIREFLQREKQRHPDRKLYAVGCSFGATMLANYLGEEGDKSPLSAAATLCNPWDLLLSAIRMSQDWWSRTLFSKNIAQFLTRTVQVNMGELGVPNGSLPDHPPTVKNPSFYMFTPENLIKAKSFKSTREFDEVYTAPALGFPNAMEYYKAASSINRVDTIRVPTLVINSRDDPVVGPDQPYSIVEKNPRILYCRTDLGGHLAYLDKDNNSWATKAIAEFFTKFDELVV",
+    "length": 451,
+    "records": [
+      {
+        "accession": "P38295",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_009736.3;",
+        "genbank": "Z36046;BK006936;",
+        "length": 451,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Medium-chain fatty acid ethyl ester synthase/esterase 2 (Alcohol O-acetyltransferase) (EC 2.3.1.84, EC 3.1.1.-) (Ethanol hexanoyl transferase 1)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR000952",
+          "IPR050960",
+          "IPR029058",
+          "IPR012020",
+          ""
+        ],
+        "rhea": "RHEA:17229",
+        "ec": "2.3.1.84; 3.1.1.-",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=an aliphatic alcohol + acetyl-CoA = an acetyl ester + CoA; Xref=Rhea:RHEA:17229, ChEBI:CHEBI:2571, ChEBI:CHEBI:47622, ChEBI:CHEBI:57287, ChEBI:CHEBI:57288; EC=2.3.1.84;",
+        "sequence_version": "1",
+        "entry_version": "189",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_009736.3",
+        "database": "RefSeq",
+        "refseq": "NP_009736.3",
+        "protein_name": "medium-chain fatty acid ethyl ester synthase/esterase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "3",
+        "reviewed": null,
+        "length": 451,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 166,
+        "end": 429,
+        "profile_start": 1,
+        "profile_end": 244,
+        "profile_coverage": 0.9959183673469387,
+        "protein_coverage": 0.5853658536585366,
+        "bitscore": 141.67369079589844,
+        "independent_evalue": 3.3674442903159126e-45,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "641b1823d17a2648e900d22fdffbc9bbb3bf2291270e049664eb163deb0039e8",
+    "accession": "P53264",
+    "sequence": "MFKSTLNSIIRRPLKGFQLLRGADSSNTRPQSPRASARDVTEKQILRTPSAPTAIPLREIIYRVPSLFPRPLEDSVKDFRDFIKNEDAFQTELLKTLPFYPTPSESKTARLIRTVVDDEGNYINEFCIRPRKTSVPEADLKHLVFIHGYGAGLGFFIKNFEDIPLLDNEWCIHAIDLPGYGFSSRPKFPFEYPRDNIHSVQDWFHERIHTWFSKRNLLNRPEKNIVMAHSLGSYLMALYLQKYKESPSFKKLILCSPAGVSYRDFNNTASEVEKWKPPPWWYVKLWDRNISPFTLVRNFRQLGSKITSGWSYRRFKHILNGDPEQSKRFEALHRYAYAIFNKRGSGEYLLSFALKCGGEPRLSLEQQLFDGKKSDILKNSNCDWLWLYGDDDWMDVNGGLRVSRFLKEKLKQKSNVIIVPHSGHHLYLDNYKFFNNILTKEMQKI",
+    "length": 445,
+    "records": [
+      {
+        "accession": "P53264",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_011625.3;",
+        "genbank": "Z72895;AY692593;BK006941;",
+        "length": 445,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Cardiolipin-specific deacylase 1, mitochondrial (EC 3.5.1.-)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "RHEA:32935",
+        "ec": "3.5.1.-",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=a cardiolipin + H2O = 1'-[1,2-diacyl-sn-glycero-3-phospho],3'-[1-acyl-sn-glycero-3-phospho]-glycerol + a fatty acid + H(+); Xref=Rhea:RHEA:32935, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:28868, ChEBI:CHEBI:62237, ChEBI:CHEBI:64743; Evidence={ECO:0000269|PubMed:19244244, ECO:0000269|PubMed:24318983, ECO:0000269|PubMed:27982579}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:32936; Evidence={ECO:0000305|PubMed:19244244, ECO:0000305|PubMed:24318983, ECO:0000305|PubMed:27982579};",
+        "sequence_version": "1",
+        "entry_version": "162",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_011625.3",
+        "database": "RefSeq",
+        "refseq": "NP_011625.3",
+        "protein_name": "carboxylic ester hydrolase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "3",
+        "reviewed": null,
+        "length": 445,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 141,
+        "end": 430,
+        "profile_start": 1,
+        "profile_end": 244,
+        "profile_coverage": 0.9959183673469387,
+        "protein_coverage": 0.651685393258427,
+        "bitscore": 132.7045440673828,
+        "independent_evalue": 1.8453987530005632e-42,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "596d62f2a5a991e31af940721bda18bc45cc19836841659beb188a8433bc46ec",
+    "accession": "P53324",
+    "sequence": "MAANSGLDSKVEYYRLQENEIISAVSSEDADQNDAGFRLSTIHLHLFHGLKFAALLFTVVPVFIILDSMKIIFQRKRRFCLDHVNRSFLRQSSWILDERICQYVLNPLFVCLYPSTFSSPTYVKCNIPIEDQKSPENNIFQDHQLNAPKIVSTKFYQYVMPEGFDPTTDPVLVFYHGGGYALKLTPTSFSFLNNMRNAFPKMAILVPDYTVTATDDQSKKYPLQILQNVAIFDYVVKTMGCKNVVIMGDSAGGNAVLNIVLYLRKCHREIYPKKVIAISPWANATFFHEGEKEYMQGTQEWDGLCLKSHSMFGRMFVGNNPNVDFTSDPFVNIEKNFETKMWQDILKKCSVMITYGSDELLSFQNKILAKKMSDASEGCNHFTAKNVLVEHQGYHTGPILNYSRNMDRWTNIPSIARILEFMQS",
+    "length": 424,
+    "records": [
+      {
+        "accession": "P53324",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_011779.3;",
+        "genbank": "Y07777;Z73048;Z73049;BK006941;",
+        "length": 424,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Steryl acetyl hydrolase 1 (EC 3.1.1.-)",
+        "pfam": [
+          "PF10340",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR050300",
+          "IPR019436",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.1.1.-",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "164",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_011779.3",
+        "database": "RefSeq",
+        "refseq": "NP_011779.3",
+        "protein_name": "steryl deacetylase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "3",
+        "reviewed": null,
+        "length": 424,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF07859.21",
+        "start": 172,
+        "end": 381,
+        "profile_start": 1,
+        "profile_end": 198,
+        "profile_coverage": 0.9428571428571428,
+        "protein_coverage": 0.49528301886792453,
+        "bitscore": 51.62153625488281,
+        "independent_evalue": 1.0635471955467545e-17,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF07859",
+        "seed_accessions": [
+          "Q8KQK1"
+        ],
+        "interpro": "IPR013094"
+      }
+    ]
+  },
+  {
+    "sequence_id": "2f1e1bbc6223dbd669596cafda23868e398390710e26afe877c8cb1a01606b60",
+    "accession": "P53208",
+    "sequence": "MSRLAHNKALPYKIIVDLSFHRTRLPSDVSSLIKFEQRPAIINIHGLLGSHVMFHSLNKLLSRKLDADIFSVDVRNHGISPKAIPYDYTTLTNDLIYFIETHIGLERPIYLLGFSMGGKIALLTTLYKNINIRKCISIDLPPYETPELDPMILQNYDLIMRIIRRDVKILRGSPSWQKKVLELFKSLECNKRKCGGAVALYFANGFLSVKSNNVHQAQLHYEQQQHDPYINYSMPLSSMPNLLDEVKKWPDLSNQRDFFQKGTASRKVLFMKGLQSNFINNDYSLLRYNFPCADVREFNTGHNLLLENPEDSFKCILNFFAEETLDFE",
+    "length": 328,
+    "records": [
+      {
+        "accession": "P53208",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_011529.1;",
+        "genbank": "Z72800;BK006941;",
+        "length": 328,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Ethanol acetyltransferase 1 (EC 2.3.1.268) (Acetyl-CoA hydrolase) (EC 3.1.2.1) (Acetyl-CoA thioesterase) (Alcohol acetyltransferase) (AAT) (Ethyl acetate esterase) (EC 3.1.1.-)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "RHEA:55972 RHEA:20289 RHEA:58148",
+        "ec": "2.3.1.268; 3.1.1.-; 3.1.2.1",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=ethanol + acetyl-CoA = ethyl acetate + CoA; Xref=Rhea:RHEA:55972, ChEBI:CHEBI:16236, ChEBI:CHEBI:27750, ChEBI:CHEBI:57287, ChEBI:CHEBI:57288; EC=2.3.1.268; Evidence={ECO:0000269|PubMed:28356220}; CATALYTIC ACTIVITY: Reaction=acetyl-CoA + H2O = acetate + CoA + H(+); Xref=Rhea:RHEA:20289, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:30089, ChEBI:CHEBI:57287, ChEBI:CHEBI:57288; EC=3.1.2.1; Evidence={ECO:0000250|UniProtKB:A0A1E3P8S6}; CATALYTIC ACTIVITY: Reaction=ethyl acetate + H2O = ethanol + acetate + H(+); Xref=Rhea:RHEA:58148, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:16236, ChEBI:CHEBI:27750, ChEBI:CHEBI:30089; Evidence={ECO:0000250|UniProtKB:A0A1E3P8S6};",
+        "sequence_version": "1",
+        "entry_version": "144",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_011529.1",
+        "database": "RefSeq",
+        "refseq": "NP_011529.1",
+        "protein_name": "putative hydrolase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 328,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 39,
+        "end": 309,
+        "profile_start": 1,
+        "profile_end": 245,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.8262195121951219,
+        "bitscore": 136.39376831054688,
+        "independent_evalue": 1.3789882677264341e-43,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "292587231401b3cb31d865bd73a0d43cf9e8ff4da52a0d3b49dc279b783c93e8",
+    "accession": "Q07950",
+    "sequence": "MVNKVVDEVQRLVSAIILTSFMTGLFILSLWKNYVTVHFQHKNDPRDTRSSRTKIQPNDKKKKRPARHSRPLSISSTTPLDLQRDQENNIEYDRTVTSKLSMTSNASLSENGDGNANIKMETNVNQAPYAAENPFQNIALAEDTKLVPDLKYYYKEYGIDIEEFEVETDDGFIIDLWHFKSRLNDGVEEVKREPILLLHGLLQSCGAFASSGRKSLAYFLYESGFDVWLGNNRCGLNAKWNMKKLGNDHSKKWDWDMHQMVQYDLKALINYVLDSTGYAKLSLVAHSQGTTQGFMGLVNGEKLYASDFKLVDKLENFVALAPAVYPGPLLDEKAFVRLMAKGIDSPWYFGRRSFIPLMMTMRKLMVGTKIFSFLSYIMFNYLFDWNDVLWDRVLRDRNFLFSPVHISVKLMQWWLSPLPNKLSFKKGAEKIFPDKKTWFPIAKNDDDSGNNLDNNKLHLNPKRQNSEEFPHIIMFIPKQDRLVDGERLINHFINHEANAVYKIWYIDEYSHLDVLWAHDVIDRIGKPMIENLRFPNAR",
+    "length": 538,
+    "records": [
+      {
+        "accession": "Q07950",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_013120.1;",
+        "genbank": "Z73192;BK006945;",
+        "length": 538,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Sterol esterase 2 (EC 3.1.1.13) (Steryl ester hydrolase 2)",
+        "pfam": [
+          "PF04083",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR006693",
+          ""
+        ],
+        "rhea": "RHEA:10100",
+        "ec": "3.1.1.13",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=a sterol ester + H2O = a sterol + a fatty acid + H(+); Xref=Rhea:RHEA:10100, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:15889, ChEBI:CHEBI:28868, ChEBI:CHEBI:35915; EC=3.1.1.13; Evidence={ECO:0000269|PubMed:15713625};",
+        "sequence_version": "1",
+        "entry_version": "163",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_013120.1",
+        "database": "RefSeq",
+        "refseq": "NP_013120.1",
+        "protein_name": "sterol esterase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 538,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 194,
+        "end": 295,
+        "profile_start": 2,
+        "profile_end": 85,
+        "profile_coverage": 0.34285714285714286,
+        "protein_coverage": 0.1895910780669145,
+        "bitscore": 32.31724548339844,
+        "independent_evalue": 8.318267941514672e-12,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "b897b2dc444fccc2ffda3d1d49d0bebd83e0d0fdb3f4549e13240394a868b39b",
+    "accession": "P53219",
+    "sequence": "MMILGKAGILAQYGTIYVRQNTIRNNLSSCIFKQSLCAFHSLAKVLQQKQVPLDLSYDIIKRDAVKTGDEGKPRPPIIILHGLFGNKLNNRSIGRNLNKKLGRDVYLLDLRNHGSSPHSSVHNYEVMSEDVKHFITKHELNTNGGPIIIGHSMGGKVAMMLVLKNPQLCSMLVCIENAPVSLRPNAEFVEYIKALMEIVNDKGKTIRTLKQADEHLAERIGGNELVRRFLLTALKKVKMDNSSSVSSYTFEERIPLATLKDAIVKGEIAAWPLDPARERWTRPALFIRATQSHYVVDEYLPIIGAFFPRFETRDIDAGHWVNAEKPGECAESIVDFVERHED",
+    "length": 342,
+    "records": [
+      {
+        "accession": "P53219",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_011545.1;",
+        "genbank": "DQ115390;Z72816;AY557770;BK006941;",
+        "length": 342,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Probable alcohol acetyltransferase (AAT) (EC 2.3.1.-) (Intermediate cleaved by mitochondrial octapeptidyl aminopeptidase protein 32)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "",
+        "ec": "2.3.1.-",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "164",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_011545.1",
+        "database": "RefSeq",
+        "refseq": "NP_011545.1",
+        "protein_name": "Imo32p [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 342,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 75,
+        "end": 326,
+        "profile_start": 1,
+        "profile_end": 245,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.7368421052631579,
+        "bitscore": 136.0904998779297,
+        "independent_evalue": 1.706733231478459e-43,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "6a0d8dc09b660d250f7d64cf43b39f4cf4459fe0161a9fdc55af55090837ab7d",
+    "accession": "P54857",
+    "sequence": "MKNDNKANDIIIDSVKVPDSYKPPKNPIVFCHGLSGFDKLILIPSVFHLTNLISNSIVHNMAENFMQDDEDKSDNKYTNLLEIEYWIGVKKFLQSKGCTVITTKVPGFGSIEERAMALDAQLQKEVKKIESKDKRHSLNLIAHSMGGLDCRYLICNIKNRNYDILSLTTISTPHRGSEMADYVVDLFENLNALRVSQKILPICFYQLTTAYMKYFNLVTPNSPKVSYFSYGCSFVPKWYNVFCTPWKIVYERSKGCPNDGLVTINSSKWGEYRGTLKDMDHLDVINWKNKLQDDWSKFFRTTTVGEKVDILNFYLKITDDLARKGF",
+    "length": 326,
+    "records": [
+      {
+        "accession": "P54857",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_010343.1;",
+        "genbank": "X98000;X84162;Z49209;Z74354;AY557691;BK006938;",
+        "length": 326,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Triacylglycerol lipase 2 (EC 3.1.1.3) (Lipase 2) (Neutral lipid hydrolase)",
+        "pfam": [
+          "PF02089",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          ""
+        ],
+        "rhea": "RHEA:12044 RHEA:38575 RHEA:40475 RHEA:47864 RHEA:47868 RHEA:47880",
+        "ec": "3.1.1.3",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=a triacylglycerol + H2O = a diacylglycerol + a fatty acid + H(+); Xref=Rhea:RHEA:12044, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17855, ChEBI:CHEBI:18035, ChEBI:CHEBI:28868; EC=3.1.1.3; Evidence={ECO:0000269|PubMed:9544243}; CATALYTIC ACTIVITY: Reaction=1,2,3-tri-(9Z-octadecenoyl)-glycerol + H2O = di-(9Z)-octadecenoylglycerol + (9Z)-octadecenoate + H(+); Xref=Rhea:RHEA:38575, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:30823, ChEBI:CHEBI:53753, ChEBI:CHEBI:75945; Evidence={ECO:0000269|PubMed:19959834}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:38576; Evidence={ECO:0000305|PubMed:19959834}; CATALYTIC ACTIVITY: Reaction=1,2,3-tributanoylglycerol + H2O = dibutanoylglycerol + butanoate + H(+); Xref=Rhea:RHEA:40475, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17968, ChEBI:CHEBI:35020, ChEBI:CHEBI:76478; Evidence={ECO:0000269|PubMed:19959834}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:40476; Evidence={ECO:0000305|PubMed:19959834}; CATALYTIC ACTIVITY: Reaction=1,2,3-trioctanoylglycerol + H2O = dioctanoylglycerol + octanoate + H(+); Xref=Rhea:RHEA:47864, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:25646, ChEBI:CHEBI:76978, ChEBI:CHEBI:88066; Evidence={ECO:0000269|PubMed:19959834, ECO:0000269|PubMed:28119444}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:47865; Evidence={ECO:0000305|PubMed:19959834, ECO:0000305|PubMed:28119444}; CATALYTIC ACTIVITY: Reaction=di-(9Z)-octadecenoylglycerol + H2O = (9Z-octadecenoyl)-glycerol + (9Z)-octadecenoate + H(+); Xref=Rhea:RHEA:47868, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:30823, ChEBI:CHEBI:75937, ChEBI:CHEBI:75945; Evidence={ECO:0000269|PubMed:19959834}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:47869; Evidence={ECO:0000305|PubMed:19959834}; CATALYTIC ACTIVITY: Reaction=dioctanoylglycerol + H2O = octanoylglycerol + octanoate + H(+); Xref=Rhea:RHEA:47880, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:25646, ChEBI:CHEBI:88066, ChEBI:CHEBI:88070; Evidence={ECO:0000269|PubMed:19959834, ECO:0000269|PubMed:28119444}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:47881; Evidence={ECO:0000305|PubMed:19959834, ECO:0000305|PubMed:28119444};",
+        "sequence_version": "1",
+        "entry_version": "170",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_010343.1",
+        "database": "RefSeq",
+        "refseq": "NP_010343.1",
+        "protein_name": "triglyceride lipase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 326,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 27,
+        "end": 180,
+        "profile_start": 2,
+        "profile_end": 113,
+        "profile_coverage": 0.45714285714285713,
+        "protein_coverage": 0.4723926380368098,
+        "bitscore": 27.265111923217773,
+        "independent_evalue": 2.902258977875671e-10,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "47145fb95598e5000ccf43fe074be8707e1ab6c2376bf628c1616b9191369bea",
+    "accession": "Q03649",
+    "sequence": "MRLKELLPNFLIVHQEVPEDPIAFKSTDKRENENKEITIPELIDTKVPELADGATDTLYGLLVNGHLQTAYGSFRHFDNIYKVQYKRMIIKYPHGGEGTVDFAVNGRSTKRRKVEKEYVPTSQPVFNGNLKRRYSYYSPDDPKLNSDDAKPMLIILHGLTGGSRESYVRAIVHEITTKYDFEACVFNARGCCYSAITTPLLYNGGWTNDIRYCVNDLRKRFPNRKFYMMGFSLGASIMTNYLGEESDRTKIECAISVSNPFDLYNSAYFINSTPMGSRFYSPALGHNLLRMVRNHLSTLEENPDFKDVIEKHLKKIRTVRQFDNLLTGPMFGYKNAEEYYKNASSYKRIPGIRTPFIALHAQDDPIVGGDLPIDQIKSNPYTLLLETSTGGHVGWFKDRSGRRWYAEPLCRFLKIFHDEITVKGLKPDLENVQLPDPNCEPIATTFRAN",
+    "length": 449,
+    "records": [
+      {
+        "accession": "Q03649",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_013937.1;",
+        "genbank": "Z49809;BK006946;",
+        "length": 449,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Monoacylglycerol lipase (MAG lipase) (EC 3.1.1.23)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR000952",
+          "IPR050960",
+          "IPR029058",
+          "IPR012020",
+          ""
+        ],
+        "rhea": "RHEA:39959 RHEA:38363 RHEA:38487",
+        "ec": "3.1.1.23",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=Hydrolyzes glycerol monoesters of long-chain fatty acids.; EC=3.1.1.23; Evidence={ECO:0000269|PubMed:26991558}; CATALYTIC ACTIVITY: Reaction=1-hexadecanoylglycerol + H2O = glycerol + hexadecanoate + H(+); Xref=Rhea:RHEA:39959, ChEBI:CHEBI:7896, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17754, ChEBI:CHEBI:69081; Evidence={ECO:0000269|PubMed:26991558}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:39960; Evidence={ECO:0000305|PubMed:26991558}; CATALYTIC ACTIVITY: Reaction=1-octadecanoylglycerol + H2O = octadecanoate + glycerol + H(+); Xref=Rhea:RHEA:38363, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17754, ChEBI:CHEBI:25629, ChEBI:CHEBI:75555; Evidence={ECO:0000269|PubMed:26991558}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:38364; Evidence={ECO:0000305|PubMed:26991558}; CATALYTIC ACTIVITY: Reaction=1-(9Z-octadecenoyl)-glycerol + H2O = glycerol + (9Z)-octadecenoate + H(+); Xref=Rhea:RHEA:38487, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17754, ChEBI:CHEBI:30823, ChEBI:CHEBI:75342; Evidence={ECO:0000269|PubMed:26991558}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:38488; Evidence={ECO:0000305|PubMed:26991558};",
+        "sequence_version": "1",
+        "entry_version": "168",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_013937.1",
+        "database": "RefSeq",
+        "refseq": "NP_013937.1",
+        "protein_name": "putative carboxylic ester hydrolase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 449,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 151,
+        "end": 392,
+        "profile_start": 1,
+        "profile_end": 238,
+        "profile_coverage": 0.9714285714285714,
+        "protein_coverage": 0.5389755011135857,
+        "bitscore": 67.95550537109375,
+        "independent_evalue": 1.09055724475501e-22,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "a6d0225ce470c997a2485991d9da82c8ae23ecc4d383f05b07c6a90fa32ae4f7",
+    "accession": "Q07804",
+    "sequence": "MGVSAVLKRARNLLATFIVCCFMAVVLVLALAHHFINEHRDTRSSSTQIEVDDESKRNVHHDHVLTRTNAYATPYLDLEHDKKNGIVYDHTRTVVRKKNHEVGSSSLHKNLFHKFLTKLIFRFIEKEKVTEGVTQGKFNNSSNEIANHEPVFEKIPVQCDNPLQNLILSEDLTLVADLNYYFNQYNIQIEEFRLETEDGFVIDLWHLIPKYRTTDSDKKKRPPILMLHGLLQSSGSFASNGRKSLAYFLYQSGYDIWLGNNRCGFRPEWNEAKVPTLASRWDWDLREMVKYDLTLLIDTVLAKTQFEKLTLISHSQGTTQGFMGLVNEDKFFPPGSGSKESFFTSKIANYIALAPAVYPGPLLNEKLFVKLMTKEIENPWFFGETSFFEIMMIVRNLCVGESLFSFVCYTIFNYLFDWNDTLWDTALRDRHFLFSPVHVSVKLMQWWLSPDPNKVSFKFGSHKMFPDNVKWFSDASKAPNIYLFVPKQDRLVDGERLINHFVNVESNVNYKIWYIDEYAHIDVLWAHDVIERIGKPILQNLNNYYSKKPSSAFESDCSDTEVETELEMVAEKA",
+    "length": 573,
+    "records": [
+      {
+        "accession": "Q07804",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_013089.1;",
+        "genbank": "Z73117;X91488;BK006945;",
+        "length": 573,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Sterol esterase 1 (EC 3.1.1.13) (Steryl ester hydrolase 1)",
+        "pfam": [
+          "PF04083",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR006693",
+          ""
+        ],
+        "rhea": "RHEA:10100",
+        "ec": "3.1.1.13",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=a sterol ester + H2O = a sterol + a fatty acid + H(+); Xref=Rhea:RHEA:10100, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:15889, ChEBI:CHEBI:28868, ChEBI:CHEBI:35915; EC=3.1.1.13; Evidence={ECO:0000269|PubMed:15713625};",
+        "sequence_version": "1",
+        "entry_version": "163",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_013089.1",
+        "database": "RefSeq",
+        "refseq": "NP_013089.1",
+        "protein_name": "sterol esterase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 573,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 222,
+        "end": 323,
+        "profile_start": 1,
+        "profile_end": 85,
+        "profile_coverage": 0.3469387755102041,
+        "protein_coverage": 0.17801047120418848,
+        "bitscore": 27.946537017822266,
+        "independent_evalue": 1.797456495006448e-10,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "7092bad05ec25b6faaa9681e1999fd70b19cf800e32ebed0d8f26ec899dd7b6c",
+    "accession": "P37967",
+    "sequence": "MTHQIVTTQYGKVKGTTENGVHKWKGIPYAKPPVGQWRFKAPEPPEVWEDVLDATAYGSICPQPSDLLSLSYTELPRQSEDCLYVNVFAPDTPSKNLPVMVWIHGGAFYLGAGSEPLYDGSKLAAQGEVIVVTLNYRLGPFGFLHLSSFNEAYSDNLGLLDQAAALKWVRENISAFGGDPDNVTVFGESAGGMSIAALLAMPAAKGLFQKAIMESGASRTMTKEQAASTSAAFLQVLGINEGQLDKLHTVSAEDLLKAADQLRIAEKENIFQLFFQPALDPKTLPEEPEKAIAEGAASGIPLLIGTTRDEGYLFFTPDSDVHSQETLDAALEYLLGKPLAEKVADLYPRSLESQIHMMTDLLFWRPAVAYASAQSHYAPVWMYRFDWHPKKPPYNKAFHALELPFVFGNLDGLERMAKAEITDEVKQLSHTIQSAWITFAKTGNPSTEAVNWPAYHEETRETLILDSEITIENDPESEKRQKLFPSKGE",
+    "length": 489,
+    "records": [
+      {
+        "accession": "P37967",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_391319.1;WP_003243926.1;",
+        "genbank": "U06089;U46134;Z71928;Z94043;AL009126;",
+        "length": 489,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Para-nitrobenzyl esterase (EC 3.1.1.-) (Intracellular esterase B) (PNB carboxy-esterase) (PNBCE)",
+        "pfam": [
+          "PF00135",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR002018",
+          "IPR019826",
+          "IPR019819",
+          "IPR000997",
+          "IPR050309",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.1.1.-",
+        "catalytic_activity": "",
+        "sequence_version": "2",
+        "entry_version": "147",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF07859.21",
+        "start": 100,
+        "end": 216,
+        "profile_start": 1,
+        "profile_end": 108,
+        "profile_coverage": 0.5142857142857142,
+        "protein_coverage": 0.2392638036809816,
+        "bitscore": 48.43647766113281,
+        "independent_evalue": 1.0037655473580427e-16,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF07859",
+        "seed_accessions": [
+          "Q8KQK1"
+        ],
+        "interpro": "IPR013094"
+      }
+    ]
+  },
+  {
+    "sequence_id": "864b90e67d7367ae1b6ced7ad4579a04398ad43df687d4f23a3fd42a50bb260c",
+    "accession": "Q12405",
+    "sequence": "MEQNRFKKETKTCSASWPRAPQSTLCATDRLELTYDVYTSAERQRRSRTATRLNLVFLHGSGMSKVVWEYYLPRLVAADAEGNYAIDKVLLIDQVNHGDSAVRNRGRLGTNFNWIDGARDVLKIATCELGSIDSHPALNVVIGHSMGGFQALACDVLQPNLFHLLILIEPVVITRKAIGAGRPGLPPDSPQIPENLYNSLRLKTCDHFANESEYVKYMRNGSFFTNAHSQILQNIIDFERTKASGDDEDGGPVRTKMEQAQNLLCYMNMQTFAPFLISNVKFVRKRTIHIVGARSNWCPPQNQLFLQKTLQNYHLDVIPGGSHLVNVEAPDLVIERINHHIHEFVLTSPLQSSHIPQLTLEERAVMFDRAFDSFKNEALVKTTKQKL",
+    "length": 387,
+    "records": [
+      {
+        "accession": "Q12405",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_014727.1;",
+        "genbank": "X94335;Z74992;AY692642;BK006948;",
+        "length": 387,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Peroxisomal membrane protein LPX1 (EC 3.1.1.-) (Lipase of peroxisomes protein 1)",
+        "pfam": [
+          "PF12697",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.1.1.-",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "162",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_014727.1",
+        "database": "RefSeq",
+        "refseq": "NP_014727.1",
+        "protein_name": "triglyceride lipase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 387,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 55,
+        "end": 170,
+        "profile_start": 3,
+        "profile_end": 102,
+        "profile_coverage": 0.40816326530612246,
+        "protein_coverage": 0.2997416020671835,
+        "bitscore": 27.351638793945312,
+        "independent_evalue": 2.730955328972693e-10,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "069a8ef8deb9e1321138d15ed36405f5769b4ed45b85b9ccbb445cff1fba37c9",
+    "accession": "P08465",
+    "sequence": "MSHTLKSKTLQELDIEEIKETNPLLKLVQGQRIVQVPELVLESGVVINNFPIAYKTWGTLNEAGDNVLVICHALTGSADVADWWGPLLGNDLAFDPSRFFIICLNSMGSPYGSFSPLTINEETGVRYGPEFPLCTVRDDVRAHRIVLDSLGVKSIACVIGGSMGGMLSLEWAAMYGKEYVKNMVALATSARHSAWCISWSEAQRQSIYSDPNYLDGYYPVEEQPVAGLSAARMSALLTYRTRNSFENKFSRRSPSIAQQQKAQREETRKPSTVSEHSLQIHNDGYKTKASTAIAGISGQKGQSVVSTASSSDSLNSSTSMTSVSSVTGEVKDIKPAQTYFSAQSYLRYQGTKFINRFDANCYIAITRKLDTHDLARDRVDDITEVLSTIQQPSLIIGIQSDGLFTYSEQEFLAEHIPKSQLEKIESPEGHDAFLLEFKLINKLIVQFLKTNCKAITDAAPRAWGGDVGNDETKTSVFGEAEEVTNW",
+    "length": 486,
+    "records": [
+      {
+        "accession": "P08465",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_014122.1;",
+        "genbank": "M15675;AJ001940;Z71553;BK006947;",
+        "length": 486,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Homoserine O-acetyltransferase (EC 2.3.1.31) (Homoserine O-trans-acetylase)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR008220",
+          ""
+        ],
+        "rhea": "RHEA:13701",
+        "ec": "2.3.1.31",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-homoserine + acetyl-CoA = O-acetyl-L-homoserine + CoA; Xref=Rhea:RHEA:13701, ChEBI:CHEBI:57287, ChEBI:CHEBI:57288, ChEBI:CHEBI:57476, ChEBI:CHEBI:57716; EC=2.3.1.31; Evidence={ECO:0000250|UniProtKB:O60062}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:13702; Evidence={ECO:0000250|UniProtKB:O60062};",
+        "sequence_version": "2",
+        "entry_version": "196",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_014122.1",
+        "database": "RefSeq",
+        "refseq": "NP_014122.1",
+        "protein_name": "homoserine O-acetyltransferase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 486,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 66,
+        "end": 436,
+        "profile_start": 1,
+        "profile_end": 244,
+        "profile_coverage": 0.9959183673469387,
+        "protein_coverage": 0.7633744855967078,
+        "bitscore": 128.22348022460938,
+        "independent_evalue": 4.309366866689622e-41,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "3c64ed89ff719f39eda73ea275732836f6607b83f576ee76075622641ed4b33d",
+    "accession": "P38796",
+    "sequence": "MSDDLRRKIALSQFERAKNVLDATFQEAYEDDENDGDALGSLPSFNGQSNRNRKYTGKTGSTTDRISSKEKSSLPTWSDFFDNKELVSLPDRDLDVNTYYTLPTSLLSNTTSIPIFIFHHGAGSSGLSFANLAKELNTKLEGRCGCFAFDARGHAETKFKKADAPICFDRDSFIKDFVSLLNYWFKSKISQEPLQKVSVILIGHSLGGSICTFAYPKLSTELQKKILGITMLDIVEEAAIMALNKVEHFLQNTPNVFESINDAVDWHVQHALSRLRSSAEIAIPALFAPLKSGKVVRITNLKTFSPFWDTWFTDLSHSFVGLPVSKLLILAGNENLDKELIVGQMQGKYQLVVFQDSGHFIQEDSPIKTAITLIDFWKRNDSRNVVIKTNWGQHKTVQNT",
+    "length": 400,
+    "records": [
+      {
+        "accession": "P38796",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_011942.1;",
+        "genbank": "U10556;BK006934;",
+        "length": 400,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Protein phosphatase methylesterase 1 (PME-1) (EC 3.1.1.89) (Yms2)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR016812",
+          ""
+        ],
+        "rhea": "RHEA:48548",
+        "ec": "3.1.1.89",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=[phosphatase 2A protein]-C-terminal L-leucine methyl ester + H2O = [phosphatase 2A protein]-C-terminal L-leucine + methanol + H(+); Xref=Rhea:RHEA:48548, Rhea:RHEA-COMP:12134, Rhea:RHEA-COMP:12135, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:17790, ChEBI:CHEBI:90516, ChEBI:CHEBI:90517; EC=3.1.1.89;",
+        "sequence_version": "1",
+        "entry_version": "190",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_011942.1",
+        "database": "RefSeq",
+        "refseq": "NP_011942.1",
+        "protein_name": "phosphoprotein phosphatase methylesterase 1 [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 400,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 114,
+        "end": 366,
+        "profile_start": 1,
+        "profile_end": 245,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.6325,
+        "bitscore": 113.92208099365234,
+        "independent_evalue": 1.003327575755599e-36,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "cbe908a2deb6108a6d9e26bd8b1d2703497a0ef30ad929a8ac227c495cf08ed2",
+    "accession": "Q02891",
+    "sequence": "MFRSGYYPTVTPSHWGYNGTVKHVLGEKGTKSLAFRDSKRQIPLHEFVTKHVPTLKDGANFRLNSLLFTGYLQTLYLSAGDFSKKFQVFYGREIIKFSDGGVCTADWVMPEWEQTYSLNAEKASFNEKQFSNDEKATHPKGWPRLHPRTRYLSSEELEKCHSKGYSYPLVVVLHGLAGGSHEPLIRALSEDLSKVGDGKFQVVVLNARGCSRSKVTTRRIFTALHTGDVREFLNHQKALFPQRKIYAVGTSFGAAMLTNYLGEEGDNCPLNAAVALSNPWDFVHTWDKLAHDWWSNHIFSRTLTQFLTRTVKVNMNELQVPENFEVSHKPTVEKPVFYTYTRENLEKAEKFTDILEFDNLFTAPSMGLPDGLTYYRKASSINRLPNIKIPTLIINATDDPVTGENVIPYKQARENPCVLLCETDLGGHLAYLDNESNSWLTKQAAEFLGSFDELVL",
+    "length": 456,
+    "records": [
+      {
+        "accession": "Q02891",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_015230.1;",
+        "genbank": "U43281;AY692561;BK006949;",
+        "length": 456,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Medium-chain fatty acid ethyl ester synthase/esterase 1 (Alcohol O-acetyltransferase) (EC 2.3.1.84, EC 3.1.1.-) (Ethyl ester biosynthesis protein 1)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR000952",
+          "IPR050960",
+          "IPR029058",
+          "IPR012020",
+          ""
+        ],
+        "rhea": "RHEA:17229",
+        "ec": "2.3.1.84; 3.1.1.-",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=an aliphatic alcohol + acetyl-CoA = an acetyl ester + CoA; Xref=Rhea:RHEA:17229, ChEBI:CHEBI:2571, ChEBI:CHEBI:47622, ChEBI:CHEBI:57287, ChEBI:CHEBI:57288; EC=2.3.1.84;",
+        "sequence_version": "1",
+        "entry_version": "177",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_015230.1",
+        "database": "RefSeq",
+        "refseq": "NP_015230.1",
+        "protein_name": "medium-chain fatty acid ethyl ester synthase/esterase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 456,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 168,
+        "end": 434,
+        "profile_start": 1,
+        "profile_end": 244,
+        "profile_coverage": 0.9959183673469387,
+        "protein_coverage": 0.5855263157894737,
+        "bitscore": 92.58879852294922,
+        "independent_evalue": 3.27872719594753e-30,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "725c12f95ae923c00c140353d881a614288022b28d40ce6faaca8df5aebd654b",
+    "accession": "Q04066",
+    "sequence": "MSNTVRAISPDITLFNKTLTFQEISQNTREAVIYIHGGAWNDPENTPNDFNQLANTIKSMDTESTVCQYSIEYRLSPEITNPRNLYDAVSNITRLVKEKGLTNINMVGHSVGATFIWQILAALKDPQEKMSEAQLQMLGLLQIVKRVFLLDGIYSLKELLVEYPEYDCFTRLAFPDGIQMYEEEPSRVMPYVKKALSRFSIDMHLVHSYSDELLTLRQTNCLISCLQDYQLSFKLYLDDLGLHNDVYKNGKVAKYIFDNIC",
+    "length": 261,
+    "records": [
+      {
+        "accession": "Q04066",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_010716.3;",
+        "genbank": "U33007;BK006938;",
+        "length": 261,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Kynurenine formamidase (KFA) (KFase) (EC 3.5.1.9) (Arylformamidase) (Biosynthesis of nicotinic acid protein 7) (N-formylkynurenine formamidase) (FKF)",
+        "pfam": [
+          "PF07859",
+          ""
+        ],
+        "interpro": [
+          "IPR013094",
+          "IPR029058",
+          "IPR050300",
+          "IPR027519",
+          ""
+        ],
+        "rhea": "RHEA:13009",
+        "ec": "3.5.1.9",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=N-formyl-L-kynurenine + H2O = L-kynurenine + formate + H(+); Xref=Rhea:RHEA:13009, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:15740, ChEBI:CHEBI:57959, ChEBI:CHEBI:58629; EC=3.5.1.9; Evidence={ECO:0000255|HAMAP-Rule:MF_03014, ECO:0000269|PubMed:18205391};",
+        "sequence_version": "1",
+        "entry_version": "167",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_010716.3",
+        "database": "RefSeq",
+        "refseq": "NP_010716.3",
+        "protein_name": "arylformamidase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "3",
+        "reviewed": null,
+        "length": 261,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF07859.21",
+        "start": 32,
+        "end": 142,
+        "profile_start": 1,
+        "profile_end": 111,
+        "profile_coverage": 0.5285714285714286,
+        "protein_coverage": 0.42528735632183906,
+        "bitscore": 37.43621063232422,
+        "independent_evalue": 2.336517808159276e-13,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF07859",
+        "seed_accessions": [
+          "Q8KQK1"
+        ],
+        "interpro": "IPR013094"
+      }
+    ]
+  },
+  {
+    "sequence_id": "124f6890150800c39a02f309ab225fe2821866b8a6a91896544e258762e3b96a",
+    "accession": "O34705",
+    "sequence": "MWTWKADRPVAVIVIIHGASEYHGRYKWLIEMWRSSGYHVVMGDLPGQGTTTRARGHIRSFQEYIDEVDAWIDKARTFDLPVFLLGHSMGGLVAIEWVKQQRNPRITGIILSSPCLGLQIKVNKALDLASKGLNVIAPSLKVDSGLSIDMATRNEDVIEADQNDSLYVRKVSVRWYRELLKTIESAMVPTEAFLKVPLLVMQAGDDKLVDKTMVIKWFNGVASHNKAYREWEGLYHEIFNEPEREDVFKAARAFTDQYI",
+    "length": 259,
+    "records": [
+      {
+        "accession": "O34705",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_390929.1;WP_004398545.1;",
+        "genbank": "AF008220;AL009126;",
+        "length": 259,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Phospholipase YtpA (EC 3.1.1.-) (Bacilysocin biosynthesis protein YtpA)",
+        "pfam": [
+          "PF12146",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR022742",
+          "IPR051044",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.1.1.-",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "140",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 12,
+        "end": 117,
+        "profile_start": 2,
+        "profile_end": 104,
+        "profile_coverage": 0.4204081632653061,
+        "protein_coverage": 0.4092664092664093,
+        "bitscore": 43.975006103515625,
+        "independent_evalue": 2.2922216495175414e-15,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "cc8ad7fa316c9a5f8476349f20ccedbad248524face956d29d145375c2af3b85",
+    "accession": "Q08788",
+    "sequence": "MSQLFKSFDASEKTQLICFPFAGGYSASFRPLHAFLQGECEMLAAEPPGHGTNQTSAIEDLEELTDLYKQELNLRPDRPFVLFGHSMGGMITFRLAQKLEREGIFPQAVIISAIQPPHIQRKKVSHLPDDQFLDHIIQLGGMPAELVENKEVMSFFLPSFRSDYRALEQFELYDLAQIQSPVHVFNGLDDKKCIRDAEGWKKWAKDITFHQFDGGHMFLLSQTEEVAERIFAILNQHPIIQP",
+    "length": 242,
+    "records": [
+      {
+        "accession": "Q08788",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_388234.1;WP_003234568.1;",
+        "genbank": "X70356;D50453;AL009126;",
+        "length": 242,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Surfactin synthase thioesterase subunit (EC 3.1.2.-) (Cold shock protein CSI16)",
+        "pfam": [
+          "PF00975",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR012223",
+          "IPR001031",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.1.2.-",
+        "catalytic_activity": "",
+        "sequence_version": "3",
+        "entry_version": "150",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 23,
+        "end": 114,
+        "profile_start": 10,
+        "profile_end": 103,
+        "profile_coverage": 0.3836734693877551,
+        "protein_coverage": 0.38016528925619836,
+        "bitscore": 28.26103973388672,
+        "independent_evalue": 1.4408635321782858e-10,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "e56b8fa74015ec3dc368ffeb15008b4616fc43fb9c1e6d5c6b1b198cf1e9a15d",
+    "accession": "O07015",
+    "sequence": "MNEAILSRNHVKVKGSGKASIMFAPGFGCDQSVWNAVAPAFEEDHRVILFDYVGSGHSDLRAYDLNRYQTLDGYAQDVLDVCEALDLKETVFVGHSVGALIGMLASIRRPELFSHLVMVGPSPCYLNDPPEYYGGFEEEQLLGLLEMMEKNYIGWATVFAATVLNQPDRPEIKEELESRFCSTDPVIARQFAKAAFFSDHREDLSKVTVPSLILQCADDIIAPATVGKYMHQHLPYSSLKQMEARGHCPHMSHPDETIQLIGDYLKAHV",
+    "length": 269,
+    "records": [
+      {
+        "accession": "O07015",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_391290.1;WP_003228292.1;",
+        "genbank": "Z94043;AL009126;",
+        "length": 269,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Sigma factor SigB regulation protein RsbQ",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "151",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 21,
+        "end": 254,
+        "profile_start": 3,
+        "profile_end": 245,
+        "profile_coverage": 0.9918367346938776,
+        "protein_coverage": 0.8698884758364313,
+        "bitscore": 74.96805572509766,
+        "independent_evalue": 7.876234558462959e-25,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "b4f9d4fcfaa70113a6f721900ccaab655e143759403d422e56436f31274f0302",
+    "accession": "P23974",
+    "sequence": "MGTVNITVSDGVRYAVADEGPNASEAVVCLHGFTGSKQSWTFLDEMLPDSRLIKIDCLGHGETDAPLNGKRYSTTRQVSDLAEIFDQLKLHKVKLIGYSMGGRLAYSFAMTYPERVSALVLESTTPGLKTLGERRERIMRDRKLADFILRDGLEAFVAYWENIPLFSSQQRLAEDIRYRIRSGRLRNNKIGLANSLTGMGTGSQPSLWSRVEEIDVPVLLICGEWDEKFCAINQEVHKMLPSSRIEIVPKAGHTVHVEQPRLFGKIVSEFLTSI",
+    "length": 274,
+    "records": [
+      {
+        "accession": "P23974",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_390959.1;WP_004398592.1;",
+        "genbank": "M74538;M74521;AF008220;AL009126;",
+        "length": 274,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Putative 2-succinyl-6-hydroxy-2,4-cyclohexadiene-1-carboxylate synthase (SHCHC synthase) (EC 4.2.99.20)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR000639",
+          "IPR022485",
+          ""
+        ],
+        "rhea": "RHEA:25597",
+        "ec": "4.2.99.20",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=5-enolpyruvoyl-6-hydroxy-2-succinyl-cyclohex-3-ene-1-carboxylate = (1R,6R)-6-hydroxy-2-succinyl-cyclohexa-2,4-diene-1-carboxylate + pyruvate; Xref=Rhea:RHEA:25597, ChEBI:CHEBI:15361, ChEBI:CHEBI:58689, ChEBI:CHEBI:58818; EC=4.2.99.20; Evidence={ECO:0000255|HAMAP-Rule:MF_01660};",
+        "sequence_version": "2",
+        "entry_version": "154",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 26,
+        "end": 259,
+        "profile_start": 2,
+        "profile_end": 244,
+        "profile_coverage": 0.9918367346938776,
+        "protein_coverage": 0.8540145985401459,
+        "bitscore": 94.77951049804688,
+        "independent_evalue": 7.026782627811875e-31,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "d6f3421b1c838b7697fcd557a2de87192f80575f9e1e5d266c570bafcdbde1c5",
+    "accession": "Q12385",
+    "sequence": "MWTNTFKWCSKTEKETTTADAKVCASVQGLKALQQQIMDSTTVRGSVNNTMTPGGINQWHFHNKRANKVCTPTVLIHGYAASSMAFYRTFENLSDNIKDLYAIDLPANGASEAPALQVNKTKKIKSLRFKHIEDDVVIPVIEKRPPAEDIKSHLEQYESYFVDRIEQWRKDNKLRKINVVGHSFGGYISFKYALKYPDSIEKLCLISPLGVENSIHAITHKWEPNTTYPLTFTDPSSRYYTRKLNVPRFIFENQLNVLKWMGPIGSKLCSNYISTAYVKVPDQIYKDYLLHSFVGKNQTVQPQTIKVFTHLFERNLIARDPIINNVRFLNPATPVMFMYGEHDWMDKYAGYLTTESMLKNKAKASYVEVPDAGHNLFLDNPQHFASSLVSFLSK",
+    "length": 394,
+    "records": [
+      {
+        "accession": "Q12385",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_013200.1;",
+        "genbank": "Z73271;Z73272;U53876;BK006945;",
+        "length": 394,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "1-acylglycerol-3-phosphate O-acyltransferase ICT1 (EC 2.3.1.51) (Increased copper tolerance protein 1) (Lysophosphatidic acid acyltransferase ICT1) (LPAAT)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "RHEA:19709",
+        "ec": "2.3.1.51",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=a 1-acyl-sn-glycero-3-phosphate + an acyl-CoA = a 1,2-diacyl-sn-glycero-3-phosphate + CoA; Xref=Rhea:RHEA:19709, ChEBI:CHEBI:57287, ChEBI:CHEBI:57970, ChEBI:CHEBI:58342, ChEBI:CHEBI:58608; EC=2.3.1.51;",
+        "sequence_version": "1",
+        "entry_version": "170",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_013200.1",
+        "database": "RefSeq",
+        "refseq": "NP_013200.1",
+        "protein_name": "lysophosphatidic acid acyltransferase ICT1 [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 394,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 74,
+        "end": 381,
+        "profile_start": 4,
+        "profile_end": 245,
+        "profile_coverage": 0.9877551020408163,
+        "protein_coverage": 0.7817258883248731,
+        "bitscore": 90.32554626464844,
+        "independent_evalue": 1.6099215535487918e-29,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "4681b088750f7868fe9f05408aff432d67e43af8fe9e56fe42aa8fef4d738578",
+    "accession": "Q04623",
+    "sequence": "MLLIKRYLMDPESLRRQIMNVYKCYMWKRAFHSNRSLLEVKRREKSLQRKILERILRPKEENAVKKSGFKLWSSHLNNPHKTYMRLEELQRRIMEEVHVEGIKKNDKLFNEINQWHFQNENTSTVRTPTLLIHGYAASSMSFFRNYPGLSKHIRNLYSIDMPASGLSSVPSLEINTTTPLPLDIKFIGENKFKVPYTINANHNKFVIQMYEDFYLDRIEQWRIDNKLGKMNVVGHSFGGYLSFKYAVKYPNSVNKLCLVSPLGVERNIWSVNNNFHSNTLYTIDFKNPNSKFYSKRNMIPKYLFEQQFHILRMMGPLGAKLCWNYIMAAYSRVPSLAYKEYIFELFYGKGGIPEVTTDIFKALFSRCILAKDPLMDSLQYLNVKKLLIVYGQYDWMNKKAGMFMVKELNNLKNCLEGASYLEIPSSGHNLFLDNPESFNQSIVSFLSDETKSP",
+    "length": 453,
+    "records": [
+      {
+        "accession": "Q04623",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_010410.3;",
+        "genbank": "Z48758;BK006938;",
+        "length": 453,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Protein ECM18 (EC 2.3.1.-) (Extracellular mutant protein 18)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "",
+        "ec": "2.3.1.-",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "168",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_010410.3",
+        "database": "RefSeq",
+        "refseq": "NP_010410.3",
+        "protein_name": "alpha/beta hydrolase family protein [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "3",
+        "reviewed": null,
+        "length": 453,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 130,
+        "end": 435,
+        "profile_start": 4,
+        "profile_end": 245,
+        "profile_coverage": 0.9877551020408163,
+        "protein_coverage": 0.6754966887417219,
+        "bitscore": 69.05113983154297,
+        "independent_evalue": 5.047647883554581e-23,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "7d719d9eb3788e5c580fc45f3e2af02cbb9782dc4af858c3c6040677c4351c38",
+    "accession": "O05235",
+    "sequence": "MEAVSPIRRFTVDGVNVYYEHYQNPGRQTLVCVHGFLSSAFSFRKVIPLLRDKYDIIALDLPPFGQSEKSRTFIYTYQNLAKLVIGILEHLQVKQAVLVGHSMGGQISLSAALQKPELFSKVVLLCSSGYLKRSHPTIIFGTHIPYFHLYIKRWLSKEGVMKNLLNVVHDKSLIDEEMIDGYGRPFQDEQIFKAMTRFIRHREGDLEPEQLKKMNKPALLIWGEEDRIVPMEIGKRLHADLPNSVLYSLGQTGHLVPEERPELISEHIADFIK",
+    "length": 273,
+    "records": [
+      {
+        "accession": "O05235",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_391020.1;WP_003228858.1;",
+        "genbank": "Z93934;AL009126;",
+        "length": 273,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Uncharacterized hydrolase YugF (EC 3.1.-.-)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR000639",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.1.-.-",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "131",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 29,
+        "end": 261,
+        "profile_start": 2,
+        "profile_end": 245,
+        "profile_coverage": 0.9959183673469387,
+        "protein_coverage": 0.8534798534798534,
+        "bitscore": 101.64109802246094,
+        "independent_evalue": 5.643184079706988e-33,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "c98defafac892c6ec10a83c2be4b0a1f75e7c6cc75e365826860ba2974cb2301",
+    "accession": "O06734",
+    "sequence": "MGHYIKTEEHVTLFVEDIGHGRPIIFLHGWPLNHKMFEYQMNELPKRGFRFIGVDLRGYGQSDRPWEGYDYDTMADDVKAVIYTLQLENAILAGFSMGGAIAIRYMARHEGADVDKLILLSAAAPAFTKRPGYPYGMRKQDIDDMIELFKADRPKTLADLGKQFFEKKVSPELRQWFLNLMLEASSYGTIHSGIALRDEDLRKELAAIKVPTLILHGRKDRIAPFDFAKELKRGIKQSELVPFANSGHGAFYEEKEKINSLIAQFSNS",
+    "length": 268,
+    "records": [
+      {
+        "accession": "O06734",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_388971.1;WP_003245141.1;",
+        "genbank": "Y09476;AL009126;",
+        "length": 268,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "AB hydrolase superfamily protein YisY (EC 3.-.-.-)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          "IPR000639",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.-.-.-",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "128",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 23,
+        "end": 254,
+        "profile_start": 2,
+        "profile_end": 244,
+        "profile_coverage": 0.9918367346938776,
+        "protein_coverage": 0.8656716417910447,
+        "bitscore": 113.06578826904297,
+        "independent_evalue": 1.831966558119313e-36,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "3b9bb124eef21053dbe6f908c67ed3197666ea00a2895a4fa84d0526aebdaa36",
+    "accession": "O07937",
+    "sequence": "MTINNGTLQVPGANIHYQVRGSGPIILLVHGGGGDADKFHHVANHLANWYTVVTYDRRGHSRSNLANQIEGYRVETHSDDAHRLLAKITNKPAYVFGSSSGAVIGLDLCIRHPEQVHVMIPHEPILLQLLHGNELKQAEQFMEDLKKNHRSEVIKLMSRLETDEQSKAVLTKRLLGNSTYFTEYEIQGILSYTLDFEALKTVFTSSPMKILPAGGSASRELFPYRCANALAEQLETEWVEFPGNHTGYTMYHKEFSERLHDMLEKEKKHTC",
+    "length": 271,
+    "records": [
+      {
+        "accession": "O07937",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_390568.2;WP_003229849.1;",
+        "genbank": "U93875;X92868;AL009126;",
+        "length": 271,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Uncharacterized hydrolase YraK (EC 3.-.-.-)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR050471",
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.-.-.-",
+        "catalytic_activity": "",
+        "sequence_version": "2",
+        "entry_version": "129",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 24,
+        "end": 144,
+        "profile_start": 1,
+        "profile_end": 122,
+        "profile_coverage": 0.49795918367346936,
+        "protein_coverage": 0.44649446494464945,
+        "bitscore": 64.6563491821289,
+        "independent_evalue": 1.1093489893082544e-21,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "f673d9ff99d88b92525d3cf12c7abf07b3d0d2ed6c2faa0f96f30965090bd14e",
+    "accession": "O31431",
+    "sequence": "MKTLWKVLKIVFVSLAALVLLVSVSVFIYHHFQLNKEAALLKGKGTVVDVDGKKMNVYQEGSGKDTFVFMSGSGIAAPAYEMKGLYSKFSKENKIAVVDRAGYGYSEVSHDDRDIDTVLEQTRKALMKSGNKPPYILMPHSISGIEAMYWAQKYPKEIKAIIAMDIGLPQQYVTYKLSGVDRLKVRGFHLLTSIGFHRFIPSAVYNPEVIRQSFLTDEEKEIYKAINFKQFFNADMEHELLQSYQNGSKSVNLPAPKETPVLILDAVSDQNRHSKYAIQNRKDYEAFAAQFNTADIKELRGTHSIYLYQPDQIYKLSMEFMRKVR",
+    "length": 325,
+    "records": [
+      {
+        "accession": "O31431",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_388081.2;WP_003234896.1;",
+        "genbank": "AB006424;AB006424;AL009126;",
+        "length": 325,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Uncharacterized protein YbdG",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "2",
+        "entry_version": "113",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 94,
+        "end": 166,
+        "profile_start": 29,
+        "profile_end": 102,
+        "profile_coverage": 0.3020408163265306,
+        "protein_coverage": 0.2246153846153846,
+        "bitscore": 29.693578720092773,
+        "independent_evalue": 5.2624423525445206e-11,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "67e0e884414321853fa6db593c7c2e6b68ee5f982fe6835a4759b8c61c8dc983",
+    "accession": "O31581",
+    "sequence": "MDGVKCQFVNTNGITLHVAAAGREDGPLIVLLHGFPEFWYGWKNQIKPLVDAGYRVIAPDQRGYNLSDKPEGIDSYRIDTLRDDIIGLITQFTDEKAIVIGHDWGGAVAWHLASTRPEYLEKLIAINIPHPHVMKTVTPLYPPQWLKSSYIAYFQLPDIPEASLRENDYDTLDKAIGLSDRPALFTSEDVSRYKEAWKQPGALTAMLNWYRALRKGSLAEKPSYETVPYRMIWGMEDRFLSRKLAKETERHCPNGHLIFVDEASHWINHEKPAIVNQLILEYLKNQ",
+    "length": 286,
+    "records": [
+      {
+        "accession": "O31581",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "WP_003243419.1;",
+        "genbank": "D85082;AL009126;",
+        "length": 286,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "AB hydrolase superfamily protein YfhM (EC 3.-.-.-)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR000639",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.-.-.-",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "130",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 27,
+        "end": 272,
+        "profile_start": 1,
+        "profile_end": 245,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.8601398601398601,
+        "bitscore": 104.59893798828125,
+        "independent_evalue": 7.05225027775238e-34,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "39c1089109e1ad790bb48fbcb2390c5868155623f8dc0a628a3cac499dca8b15",
+    "accession": "O32234",
+    "sequence": "MPLISIDSRKHLFYEEYGQGIPIIFIHPPGMGRKVFYYQRLLSKHFRVIFPDLSGHGDSDHIDQPASISYYANEIAQFMDALHIDKAVLFGYSAGGLIAQHIGFTRPDKVSHLILSGAYPAVHNVIGQKLHKLGMYLLEKNPGLLMKILAGSHTKDRQLRSILTDHMKKADQAHWHQYYLDSLGYNCIEQLPRLEMPMLFMYGGLRDWTFTNAGYYRRSCRHAEFFRLEYQGHQLPTKQWKTCNELVTGFVLTHHS",
+    "length": 256,
+    "records": [
+      {
+        "accession": "O32234",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_391244.1;WP_003228381.1;",
+        "genbank": "AL009126;",
+        "length": 256,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "AB hydrolase superfamily protein YvaM (EC 3.-.-.-)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.-.-.-",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "124",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 22,
+        "end": 127,
+        "profile_start": 2,
+        "profile_end": 110,
+        "profile_coverage": 0.4448979591836735,
+        "protein_coverage": 0.4140625,
+        "bitscore": 57.162662506103516,
+        "independent_evalue": 2.154349985702559e-19,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "3f2a757ec50ae623d43dce4f7afcf3eae56e159066b9f15a2b3c9b4df38ed7f7",
+    "accession": "P94396",
+    "sequence": "MKRRVETITFDGGTLEYSVTGKGTPILVMHGGHSNCYEEFGYTALIEQGYSIITPSRPGYGRTSKEIGKSLANACRFYVKLLDHLQIESVHVIAISAGGPSGICFASHYPERVNTLTLQSAVTKEWLTPKDTEYKLGEILFRPPVEKWIWKLISSLNNAFPRLMFRAMSPQFSTLPFQRIKSLMNEKDIEAFRKMNSRQRSGEGFLIDLSQTAAVSLKDLQAIICPVLIMQSVYDGLVDLSHAHHAKEHIRGAVLCLLHSWGHLIWLGKEAAETGSILLGFLES",
+    "length": 284,
+    "records": [
+      {
+        "accession": "P94396",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_388208.1;WP_003246384.1;",
+        "genbank": "D50453;AL009126;",
+        "length": 284,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Uncharacterized hydrolase YcgS (EC 3.-.-.-)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR050471",
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.-.-.-",
+        "catalytic_activity": "",
+        "sequence_version": "2",
+        "entry_version": "123",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 25,
+        "end": 265,
+        "profile_start": 2,
+        "profile_end": 240,
+        "profile_coverage": 0.9755102040816327,
+        "protein_coverage": 0.8485915492957746,
+        "bitscore": 60.30049514770508,
+        "independent_evalue": 2.3722353483093555e-20,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "b9ac12dc75d86eca3cdb386605f530ddfc241bed3b4c09b53c076330730e6412",
+    "accession": "O34592",
+    "sequence": "MPYIILEDQTRLYYETHGSGTPILFIHGVLMSGQFFHKQFSVLSANYQCIRLDLRGHGESDKVLHGHTISQYARDIREFLNAMELDHVVLAGWSMGAFVVWDYLNQFGNDNIQAAVIIDQSASDYQWEGWEHGPFDFDGLKTAMHAIQTDPLPFYESFIQNMFAEPPAETETEWMLAEILKQPAAISSTILFNQTAADYRGTLQNINVPALLCFGEDKKFFSTAAGEHLRSNIPNATLVTFPKSSHCPFLEEPDAFNSTLLSFLDGVIGKS",
+    "length": 271,
+    "records": [
+      {
+        "accession": "O34592",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_388509.1;WP_003244040.1;",
+        "genbank": "AB007638;AL009126;",
+        "length": 271,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "AB hydrolase superfamily protein YdjP (EC 3.-.-.-)",
+        "pfam": [
+          "PF12697",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.-.-.-",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "124",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 22,
+        "end": 127,
+        "profile_start": 2,
+        "profile_end": 109,
+        "profile_coverage": 0.44081632653061226,
+        "protein_coverage": 0.39114391143911437,
+        "bitscore": 68.35045623779297,
+        "independent_evalue": 8.26128377765837e-23,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "e0070cb79a7a3341f8d932d75949c98a313759329693f021cfe3bb2d80fdc751",
+    "accession": "P39839",
+    "sequence": "MKKLITADDITAIVSVTDPQYAPDGTRAAYVKSQVNQEKDSYTSNIWIYETKTGGSVPWTHGEKRSTDPRWSPDGRTLAFISDREGDAAQLYIMSTEGGEARKLTDIPYGVSKPLWSPDGESILVTVSLGEGESIDDREKTEQDSYEPVEVQGLSYKRDGKGLTRGAYAQLVLVSVKSGEMKELTSHKADHGDPAFSPDGKWLVFSANLTETDDASKPHDVYIMSLESGDLKQVTPHRGSFGSSSFSPDGRYLALLGNEKEYKNATLSKAWLYDIEQGRLTCLTEMLDVHLADALIGDSLIGGAEQRPIWTKDSQGFYVIGTDQGSTGIYYISIEGLVYPIRLEKEYINSFSLSPDEQHFIASVTKPDRPSELYSIPLGQEEKQLTGANDKFVREHTISIPEEIQYATEDGVMVNGWLMRPAQMEGETTYPLILNIHGGPHMMYGHTYFHEFQVLAAKGYAVVYINPRGSHGYGQEFVNAVRGDYGGKDYDDVMQAVDEAIKRDPHIDPKRLGVTGGSYGGFMTNWIVGQTNRFKAAVTQRSISNWISFHGVSDIGYFFTDWQLEHDMFEDTEKLWDRSPLKYAANVETPLLILHGERDDRCPIEQAEQLFIALKKMGKETKLVRFPNASHNLSRTGHPRQRIKRLNYISSWFDQHL",
+    "length": 657,
+    "records": [
+      {
+        "accession": "P39839",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_391103.2;WP_003243690.1;",
+        "genbank": "AL009126;X04603;",
+        "length": 657,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Uncharacterized peptidase YuxL (EC 3.4.21.-)",
+        "pfam": [
+          "PF29948",
+          "PF07676",
+          "PF00326",
+          ""
+        ],
+        "interpro": [
+          "IPR011042",
+          "IPR029058",
+          "IPR063978",
+          "IPR001375",
+          "IPR011659",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.4.21.-",
+        "catalytic_activity": "",
+        "sequence_version": "3",
+        "entry_version": "140",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 431,
+        "end": 548,
+        "profile_start": 1,
+        "profile_end": 108,
+        "profile_coverage": 0.44081632653061226,
+        "protein_coverage": 0.1796042617960426,
+        "bitscore": 25.96442413330078,
+        "independent_evalue": 7.242858559425617e-10,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "0f21dab6fe581fff075935a2e6f861e4023e1f12da361e5c0b8e909f75407bef",
+    "accession": "P70981",
+    "sequence": "MIPEKKSIAIMKELSIGNTKQMLMINGVDVKNPLLLFLHGGPGTPQIGYVRHYQKELEQYFTVVHWDQRGSGLSYSKRISHHSMTINHFIKDTIQVTQWLLAHFSKSKLYLAGHSWGSILALHVLQQRPDLFYTYYGISQVVNPQDEESTAYQHIREISESKKASILSFLTRFIGAPPWKQDIQHLIYRFCVELTRGGFTHRHRQSLAVLFQMLTGNEYGVRNMHSFLNGLRFSKKHLTDELYRFNAFTSVPSIKVPCVFISGKHDLIVPAEISKQYYQELEAPEKRWFQFENSAHTPHIEEPSLFANTLSRHARHHL",
+    "length": 318,
+    "records": [
+      {
+        "accession": "P70981",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_387995.2;WP_003235060.1;",
+        "genbank": "D64127;AL009126;",
+        "length": 318,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Probable aminopeptidase YbaC (EC 3.4.11.-)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          "IPR002410",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.4.11.-",
+        "catalytic_activity": "",
+        "sequence_version": "2",
+        "entry_version": "122",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 33,
+        "end": 303,
+        "profile_start": 1,
+        "profile_end": 245,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.8522012578616353,
+        "bitscore": 58.659420013427734,
+        "independent_evalue": 7.52092397778718e-20,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "762793fdfefef2b1e052a75d042019efe1fa337e65334a61751c247f6942b747",
+    "accession": "P94407",
+    "sequence": "MERAGICHSDGFDLAYRIEGEGAPILVIGSAVYYPRLFSSDIKQKYQWVFVDHRGFAKPKRELRAEDSRLDAVLADIERMRTFLQLEDVTILGHSGHAFMALEYARTYPKQVRKVALFNTAPDNSEERQRKSESFFMETASLERKKRFEKDIENLPQDIDKDPERRFVHMCIRAEAKSFYQERPHAAALWDGVFTNMPIIDELWGNTFARIDLLQRLADVRMPVYIGLGRYDYLVAPVSLWDAVDGLYPHVDKVIFEKSGHQPMLEEPEAFDQSFRKWLDQ",
+    "length": 281,
+    "records": [
+      {
+        "accession": "P94407",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_388248.2;WP_003246662.1;",
+        "genbank": "D50453;AL009126;",
+        "length": 281,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "AB hydrolase superfamily protein YclE (EC 3.-.-.-)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.-.-.-",
+        "catalytic_activity": "",
+        "sequence_version": "2",
+        "entry_version": "123",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 30,
+        "end": 268,
+        "profile_start": 12,
+        "profile_end": 245,
+        "profile_coverage": 0.9551020408163265,
+        "protein_coverage": 0.8505338078291815,
+        "bitscore": 58.748878479003906,
+        "independent_evalue": 7.062434766948005e-20,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "71b55e8d25bb4a8c33dc01a88a078334db14c2cc7067ae186e38b08efd38769e",
+    "accession": "P96688",
+    "sequence": "MSNHSSSIPELSDNGIRYYQTYNESLSLWPVRCKSFYISTRFGQTHVIASGPEDAPPLVLLHGALFSSTMWYPNIADWSSKYRTYAVDIIGDKNKSIPENVSGTRTDYANWLLDVFDNLGIEKSHMIGLSLGGLHTMNFLLRMPERVKSAAILSPAETFLPFHHDFYKYALGLTASNGVETFLNWMMNDQNVLHPIFVKQFKAGVMWQDGSRNPNPNADGFPYVFTDEELRSARVPILLLLGEHEVIYDPHSALHRASSFVPDIEAEVIKNAGHVLSMEQPTYVNERVMRFFNAETGISR",
+    "length": 300,
+    "records": [
+      {
+        "accession": "P96688",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "WP_003242638.1;",
+        "genbank": "AB001488;AL009126;",
+        "length": 300,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Uncharacterized carboxylesterase nap (EC 3.1.1.1)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "RHEA:21164",
+        "ec": "3.1.1.1",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=a carboxylic ester + H2O = an alcohol + a carboxylate + H(+); Xref=Rhea:RHEA:21164, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:29067, ChEBI:CHEBI:30879, ChEBI:CHEBI:33308; EC=3.1.1.1;",
+        "sequence_version": "1",
+        "entry_version": "136",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 56,
+        "end": 280,
+        "profile_start": 1,
+        "profile_end": 244,
+        "profile_coverage": 0.9959183673469387,
+        "protein_coverage": 0.75,
+        "bitscore": 64.49805450439453,
+        "independent_evalue": 1.239951064576122e-21,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "4f3b17e4f80b8cfa112729c596419ebb5733a83330656e7d41e4afb04c529295",
+    "accession": "O31452",
+    "sequence": "MIQDSMQFAAVESGLRFYQAYDQSLSLWPIESEAFYVSTRFGKTHIIASGPKDAPSLILLHGGLFSSAMWYPNIAAWSSQFRTYAVDIIGDKNKSIPSAAMETRADFAEWMKDVFDSLGLETAHLAGLSLGGSHIVNFLLRAPERVERAVVISPAEAFISFHPDVYKYAAELTGARGAESYIKWITGDSYDLHPLLQRQIVAGVEWQDEQRSLKPTENGFPYVFTDQELKSIQVPVLLMFGEHEAMYHQQMAFERASVLVPGIQAEIVKNAGHLLSLEQPEYVNQRVLSFLCGGIK",
+    "length": 296,
+    "records": [
+      {
+        "accession": "O31452",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "WP_003246261.1;",
+        "genbank": "AB006424;AL009126;",
+        "length": 296,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Carboxylesterase YbfK (EC 3.1.1.1)",
+        "pfam": [
+          "PF12697",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "RHEA:21164",
+        "ec": "3.1.1.1",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=a carboxylic ester + H2O = an alcohol + a carboxylate + H(+); Xref=Rhea:RHEA:21164, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:29067, ChEBI:CHEBI:30879, ChEBI:CHEBI:33308; EC=3.1.1.1; Evidence={ECO:0000269|PubMed:11389736};",
+        "sequence_version": "1",
+        "entry_version": "135",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 55,
+        "end": 279,
+        "profile_start": 1,
+        "profile_end": 244,
+        "profile_coverage": 0.9959183673469387,
+        "protein_coverage": 0.7601351351351351,
+        "bitscore": 56.45759582519531,
+        "independent_evalue": 3.536821586615028e-19,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "64b8029c7cbf12fe9c7bcb01bdfc37323095e9bab125124424016ea06fd48d99",
+    "accession": "P53925",
+    "sequence": "MKANGLDNDPARTGMERTDIDSEHPEAQPLLNNNHRTLGAGSANGPAVNEGRDIESDGFIKDSLFQIRKGYRIFIHNSKWILNILILINTIWLVTTLISDFFFNINILFGFSNRYASFNDLTLIFISIIANSFNLWFNKLGLYSALDYSLNVTLCVLTLFNLALTYLIKYTRQRIGFVGTFTYLWTSFSFFIGAILDWYLLFYNNSINEPLEERRIDDANISTFNENHTNSTENRDRSQYGSGSPTPTHRSQLVQNKHTLTEWVSIGFRNTIKFLILIFFALFTLNTLLTTLDTYRLTHKLPITVQSPSYEAFHYVDAAKTYQLHITCYGDVFDQENNTDLSENKKQPIILFEHGGYDTGYLSATWIEELYHLDKIQRYCLYDRPGYGLSDSPPAPISIAMVAESLRYALIKDAKIKGPFTTVGYDLGGLFTRVFTAKNVDIVDSMMLVESWHEELLLKNYIQRLLPPGRGDGDDGDDGNGNDGDGRNHDKTWLPSEIERHNEFRLWWKGIWSSLGWRLQTSWLLAHHGSKERIYGRDMKYQGRFLRSKFLESVTSSILSYRDVTNNAESLQNVKTSIVSSKEMVKKSALWGDWQRDLTKISHKTQEWKIVEGGHEIYKYGLGKQQTQEVLLRLIGELGKLTED",
+    "length": 644,
+    "records": [
+      {
+        "accession": "P53925",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_014284.1;",
+        "genbank": "Z69382;Z71391;AY692627;EF125216;EF125217;EF125218;EF125219;EF125220;EF125221;EF125222;EF125223;EF125224;EF125225;EF125226;EF125228;BK006947;",
+        "length": 644,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Uncharacterized vacuolar membrane protein YNL115C",
+        "pfam": [
+          "PF00561",
+          "PF10329",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR019431",
+          "IPR052370",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "166",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_014284.1",
+        "database": "RefSeq",
+        "refseq": "NP_014284.1",
+        "protein_name": "uncharacterized protein YNL115C [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 644,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 348,
+        "end": 619,
+        "profile_start": 1,
+        "profile_end": 242,
+        "profile_coverage": 0.9877551020408163,
+        "protein_coverage": 0.422360248447205,
+        "bitscore": 108.2642822265625,
+        "independent_evalue": 5.359076870027621e-35,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "3181401578ded585cbc11f7c96d0e8e7bb9e12b3848314b158f53eb608d20ce1",
+    "accession": "P42840",
+    "sequence": "MLWKVSKMFLGGLVALTTISVATLYHYQNRLVYPSWAQGARNHVDTPDSRGIPYEKLTLITQDHIKLEAWDIKNENSTSTVLILCPNAGNIGYFILIIDIFYRQFGMSVFIYSYRGYGNSEGSPSEKGLKLDADCVISHLSTDSFHSKRKLVLYGRSLGGANALYIASKFRDLCDGVILENTFLSIRKVIPYIFPLLKRFTLLCHEIWNSEGLMGSCSSETPFLFLSGLKDEIVPPFHMRKLYETCPSSNKKIFEFPLGSHNDTIIQDGYWDIIRDFLIEKGFI",
+    "length": 284,
+    "records": [
+      {
+        "accession": "P42840",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_014079.1;",
+        "genbank": "Z46259;Z71596;BK006947;",
+        "length": 284,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Uncharacterized membrane protein YNL320W",
+        "pfam": [
+          "PF12146",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR022742",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "155",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_014079.1",
+        "database": "RefSeq",
+        "refseq": "NP_014079.1",
+        "protein_name": "uncharacterized protein YNL320W [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 284,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 87,
+        "end": 189,
+        "profile_start": 9,
+        "profile_end": 112,
+        "profile_coverage": 0.42448979591836733,
+        "protein_coverage": 0.3626760563380282,
+        "bitscore": 29.329238891601562,
+        "independent_evalue": 6.798936575192128e-11,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "4a5bb708ee2a7a3868ef32cbc42d4f891a1992c6afd62e74a15a42a76f2c730a",
+    "accession": "P53750",
+    "sequence": "MSNIIARFHKIQVQDGVKVWYREAGAAGNPTILLLHGFPTSSNMFRNLIPLLAGQFHIIAPDLPGFGFTETPENYKFSFDSLCESIGYLLDTLSIEKFAMYIFDYGSPVGFRLALKFPSRITGIVTQNGNAYEEGLDDRFWGPLKEYWKSYQSDPVFVKSLIPYLEDPANVICQYHDGVPAIESVDPAAYTLDIALIQRTGQTDIQLRLFFDYQNNIKLYPAFQKFLRDSKIPVLVAWGANDTIFSVAGAEAYRKDVDNLKVVYYDTGHFALETHVVAIAEEIISMFAEN",
+    "length": 290,
+    "records": [
+      {
+        "accession": "P53750",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "559292",
+        "refseq": "NP_014462.1;",
+        "genbank": "Z71679;AY558017;BK006947;",
+        "length": 290,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+        "protein_name": "Uncharacterized hydrolase YNR064C (EC 3.1.-.-)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR051340",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.1.-.-",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "158",
+        "database_release": "2026_04"
+      },
+      {
+        "accession": "NP_014462.1",
+        "database": "RefSeq",
+        "refseq": "NP_014462.1",
+        "protein_name": "epoxide hydrolase [Saccharomyces cerevisiae S288C]",
+        "taxonomy_id": "559292",
+        "organism": "Saccharomyces cerevisiae S288c",
+        "assembly": "GCF_000146045.2_R64",
+        "database_release": "Sat, 11 Jul 2026 00:51:46 GMT",
+        "sequence_version": "1",
+        "reviewed": null,
+        "length": 290,
+        "sequence_flag": null,
+        "fragment": null,
+        "sequence_completeness": "unreported"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 30,
+        "end": 275,
+        "profile_start": 1,
+        "profile_end": 244,
+        "profile_coverage": 0.9959183673469387,
+        "protein_coverage": 0.8482758620689655,
+        "bitscore": 172.71371459960938,
+        "independent_evalue": 1.1194857392195545e-54,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "a270da6d392aa0265d51a1635f828e7bf0714aad1b8cff271e59a18dd6a44ada",
+    "accession": "P54549",
+    "sequence": "MKSAWMEKTYTIDGCAFHTQHRKGSSGVTIVFEAGYGTSSETWKPLMADIDDEFGIFTYDRAGIGKSGQSRAKRTADQQVKELESLLKAADVKPPYLAVSHSYGAVITGLWACKNKHDIIGMVLLDPALGDCASFTFIPEEMHKSHTRKMMLEGTHAEFSKSLQELKKRQVHLGNMPLLVLSSGERTEKFAAEQEWQNLHSSILSLSNQSGWIQAKNSSHNIHHDEPHIVHLAIYDVWCAACQQAAPLYQAVN",
+    "length": 253,
+    "records": [
+      {
+        "accession": "P54549",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_390264.1;WP_003230373.1;",
+        "genbank": "D84432;AL009126;",
+        "length": 253,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Uncharacterized protein YqjL",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "118",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 29,
+        "end": 135,
+        "profile_start": 2,
+        "profile_end": 106,
+        "profile_coverage": 0.42857142857142855,
+        "protein_coverage": 0.42292490118577075,
+        "bitscore": 37.61464309692383,
+        "independent_evalue": 2.0064881761078517e-13,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "1d657ab42c4097064613a809447fdc5191e30eef2ac38346306a6a1352b9a2ad",
+    "accession": "P54567",
+    "sequence": "MKKILLAIGALVTAVIAIGIVFSHMILFIKKKTDEDIIKRETDNGHDVFESFEQMEKTAFVIPSAYGYDIKGYHVAPHDTPNTIIICHGVTMNVLNSLKYMHLFLDLGWNVLIYDHRRHGQSGGKTTSYGFYEKDDLNKVVSLLKNKTNHRGLIGIHGESMGAVTALLYAGAHCSDGADFYIADCPFACFDEQLAYRLRAEYRLPSWPLLPIADFFLKLRGGYRAREVSPLAVIDKIEKPVLFIHSKDDDYIPVSSTERLYEKKRGPKALYIAENGEHAMSYTKNRHTYRKTVQEFLDNMNDSTE",
+    "length": 305,
+    "records": [
+      {
+        "accession": "P54567",
+        "database": "UniProtKB",
+        "reviewed": true,
+        "taxonomy_id": "224308",
+        "refseq": "NP_390245.1;WP_004398519.1;",
+        "genbank": "D84432;AL009126;",
+        "length": 305,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Bacillus subtilis (strain 168)",
+        "protein_name": "Uncharacterized protein YqkD",
+        "pfam": [
+          "PF12146",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR022742",
+          "IPR052920",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "127",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 83,
+        "end": 186,
+        "profile_start": 2,
+        "profile_end": 102,
+        "profile_coverage": 0.4122448979591837,
+        "protein_coverage": 0.34098360655737703,
+        "bitscore": 41.48318099975586,
+        "independent_evalue": 1.3217591051935328e-14,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "3c047d2491cb62e6222adf1c6f77f8e6dbbf515707c2e87b7771a09ab75fb871",
+    "accession": "F4GY20",
+    "sequence": "MGGWSPDVLGDPFQVRTLELRPDDEGDVVASLVRYAPPTDEPVRPVRAVLYVHGWSDYFFQTELAAHWHARGAAFYALDLRKYGRSLRPWQTPGYVDDLTTYDEDLEAALGVVRADLGVHGRIMVMGHSTGGLVAALWADRHPGELHGLVLNSPWLELQGSSVLRHVSGPAIAQLARFQPKAPLPNIDPGYYARTLSAQSGGEWTYDLTWRPVPSFPVRAGWLRAVMAGHATVARGVHVAAPVLMLASARTVISPRWTDDMRAADVVLDVELLARRAVQLGPLVTVVRIDGGLHDLTLSPPPVRARFYAELDRWTAAYGWG",
+    "length": 321,
+    "records": [
+      {
+        "accession": "F4GY20",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769717.1;",
+        "genbank": "CP002666;",
+        "length": 321,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF12146",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR022742",
+          "IPR051044",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "51",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 48,
+        "end": 163,
+        "profile_start": 2,
+        "profile_end": 108,
+        "profile_coverage": 0.43673469387755104,
+        "protein_coverage": 0.3613707165109034,
+        "bitscore": 47.73045349121094,
+        "independent_evalue": 1.6349529981577147e-16,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "36758379310faeecd2210d275c7e095aa0155b7399daa35fa2128b88e75a8369",
+    "accession": "F4GYF7",
+    "sequence": "MSVTDVTERDVRLPDGRTLHAYDARPGGGPEQLTVVWHHGTPNVGAPPRPLFDAARRLGVRFVSYDRPGYGGSTPVPDRPVGSAAADVEAVADALGVPRFAVLGHSGGGPHALACAALLPDRVTAAVSAAGLAPFDADGLEWFAGMAPSGEASLRAAAAGRAAKEHHERTAAPYDPQFTPADLAALHGDWAWFDEVVGPAAAQGPAPLVDDDLAYVAPWGFDPADVRAPVLLLHGTDDRVVPPAHAHWLAAHLPDAELRVVPGTGHISVLTAAPDALTWLVERTGAR",
+    "length": 287,
+    "records": [
+      {
+        "accession": "F4GYF7",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013770972.1;",
+        "genbank": "CP002666;",
+        "length": 287,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR050471",
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "55",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 35,
+        "end": 271,
+        "profile_start": 3,
+        "profile_end": 243,
+        "profile_coverage": 0.9836734693877551,
+        "protein_coverage": 0.8257839721254355,
+        "bitscore": 89.3651123046875,
+        "independent_evalue": 3.162858335583105e-29,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "0fd499c6d2c7a036cef30680b976d1d40e4c3baf184487e397773ff04cb83a99",
+    "accession": "F4GYH2",
+    "sequence": "MPGMRIQERGTGTPVVLVHGFGVDHRILLPLDPVIADHGGWRRLYVDLPWVSPRADGTPVASTEDVARVLRDAVVDRLGDEPFAVVGNSYGGMLARRLAHDLRDQVLGLATVAGLWEADDTRRTVPPRTVLHADPAVLAGVDATLADGYAEMAVVQSAAGLADYRRWVQPGVDAADPAVLDRLRARYPLDVDPEDASPAPFTAPTLVLCGRQDQVVGYADAFRRLDHYPRAAFVVLDAAGHNVHLDQPAASAAALTTWLDEVRRWSGSRGRLAGTAVTR",
+    "length": 279,
+    "records": [
+      {
+        "accession": "F4GYH2",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "",
+        "genbank": "CP002666;",
+        "length": 279,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "47",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 14,
+        "end": 248,
+        "profile_start": 2,
+        "profile_end": 245,
+        "profile_coverage": 0.9959183673469387,
+        "protein_coverage": 0.8422939068100358,
+        "bitscore": 66.67404174804688,
+        "independent_evalue": 2.6850481512387064e-22,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "87a3fcdc9afb61c827cc9f854c9f955482a81e2d9d9de508a7bbe72ecd7e061c",
+    "accession": "F4GYM4",
+    "sequence": "MNVEQLGRPVTSRRGRGWRRLRRVLAVVGVVVLVALVGVKVTDTVMTARERDAHPAPGQLVTVDGHRMHVAVSGTGGPTIVLLPGLGTAAPVLDFEPLTRSLATWATVAVVEPFGYGWSDPTSGPMLPSDVASDVHDALAAAGVQGPYVMAAHSIGGLYVQAFADAYPEQTAAVVGLDPTMPRTDDHLPAAEREADAFADPIPTVLELVARVGGVRVMQALNGDDPQMFSGATRADGYSAENLALQSTVSSWTAISSNVIWQAAHLEEAVGQVRDLRFAPDVPVLVFTADPAGERPTWRDEASADYLDGSTCARDVPLVGEHYVHHEHAEQISQEVEAFLAQCGS",
+    "length": 345,
+    "records": [
+      {
+        "accession": "F4GYM4",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772167.1;",
+        "genbank": "CP002666;",
+        "length": 345,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta fold family hydrolase",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "51",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 78,
+        "end": 195,
+        "profile_start": 1,
+        "profile_end": 117,
+        "profile_coverage": 0.4775510204081633,
+        "protein_coverage": 0.34202898550724636,
+        "bitscore": 38.10981750488281,
+        "independent_evalue": 1.41654945049774e-13,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "fd0b9c77f7f6203d884790ff08fe0347dc9001efafc3f767b6cbf1fb3dd9d47c",
+    "accession": "F4GZY6",
+    "sequence": "MPYITSTATDQHVELYYEDHGSGQPVVLIHGYPLDGHSWEKQTVALLDAGYRVITYDRRGFGRSTKATEGYDYDTFAADLDAVLTTLDLTDVVLVGFSMGTGEVGRYLGTRGSDRVAKAAFLASIEPFLLQTDETPDGLPQAAFDGIAAQARQDRFAWFDEFFRNFYNLDENLGTRISEAAVRGSWAVAAGSAPWAAWTVVPTWHTDFRDDIAKIDVPTLILHGTGDRILPVGATGRAFSKLLPEATYVEVEGAPHGLLWTHADEVTTALLDFLSA",
+    "length": 276,
+    "records": [
+      {
+        "accession": "F4GZY6",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769937.1;",
+        "genbank": "CP002666;",
+        "length": 276,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR050471",
+          "IPR000073",
+          "IPR029058",
+          "IPR000639",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "59",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 25,
+        "end": 263,
+        "profile_start": 2,
+        "profile_end": 245,
+        "profile_coverage": 0.9959183673469387,
+        "protein_coverage": 0.8659420289855072,
+        "bitscore": 141.45880126953125,
+        "independent_evalue": 3.9166827423214664e-45,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "c74ed034b4c523fada44bb3eb02166d368e217265ad5dd90a0472970b4a04976",
+    "accession": "F4H0L9",
+    "sequence": "MTATTPLTVRPFAVDVPQADLDDLRDRLARTRFAPAAPDDSWEYGTPQSYLRDMVQRWTTFDWRAVEERVNAYPGFVTEIDGQPLHFLHVRSAHADATPLLLAHTYPGSVLDFLDMVEPLVDPVAHGGRPQDAFHLVIPSMPGFGFSTPLVGAGWTMARVARTYDTLMRGLGYDSYGIHGSDGGAMVGRELAVLDPEGFRGAHVLQLFSFPSGAPGEMDGFGPKEYAALAHMQWFQSVGGYNAMNASRPQTVGAGLADSPVATLAYHELFESFGNGTSLVTPEQVLAQASLYWLTNTYATAARYHYAEQRSGVEPVVSTGRLGVAVFRDDFQTIRSLAERDNARIEHWTEHPRGGHYAALEVPLDVVADLRVFFG",
+    "length": 375,
+    "records": [
+      {
+        "accession": "F4H0L9",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013770021.1;",
+        "genbank": "CP002666;",
+        "length": 375,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Microsomal epoxide hydrolase (EC 3.3.2.9)",
+        "pfam": [
+          "PF06441",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR010497",
+          "IPR016292",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.3.2.9",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "57",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 99,
+        "end": 207,
+        "profile_start": 2,
+        "profile_end": 102,
+        "profile_coverage": 0.4122448979591837,
+        "protein_coverage": 0.2906666666666667,
+        "bitscore": 31.706924438476562,
+        "independent_evalue": 1.2776108080357796e-11,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "aea7e071d5da9936df45cbc938341f7881100d8c2f635d701ee2868691a559f9",
+    "accession": "F4H0Y3",
+    "sequence": "MVRLAPGWTERTVRVDGRRVLVRCSAPVDDAVPILHVHGFAISGTSLLPTAERLTGRARNVVPDLPGYGRSESPPATLGIPGLADAVLTVLDALELPEVVLVGNSMGCPVVLEVAHWAPERVHRAVLASPAGGMYNQPFVRGLWQLAKDATRESPAMARTAVPDYLRFGPVNTLRLFDELVRFPSQERLLRMPVPTLAVIGSRDPMMPPPWRVREIARLAPDHVTLAVVVGAAHAINFSHPGELAHVVGSWLDGVPIVDDPDEPGESRVLQLPRDGAPPPVDRSVAEPGPGPAPRRAGP",
+    "length": 299,
+    "records": [
+      {
+        "accession": "F4H0Y3",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771256.1;",
+        "genbank": "CP002666;",
+        "length": 299,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF12697",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "56",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 33,
+        "end": 139,
+        "profile_start": 2,
+        "profile_end": 113,
+        "profile_coverage": 0.45714285714285713,
+        "protein_coverage": 0.35785953177257523,
+        "bitscore": 58.31298065185547,
+        "independent_evalue": 9.595305536518952e-20,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "1a6521bf1d4bfa456d647d414100142692b7fff6b045c9b38e359f69dd73fd4a",
+    "accession": "F4H123",
+    "sequence": "MSAPLVLLHGLSDSGDCWPGVVAHVRDRRVLTPTALGHGGRPLPEEFAVSALGADTVATLRRELDGPAVVVGHSMGGLMAQEVALQAPELVAALVLVDPAWVGGDGLAPDWLVDVVAARDTPVEDLVAQSHRDEPAWPDDERGPWAAARSGLHPRLAEVPHAWAERDWPAVVGEVVRLGIPVTLVTGDPDRTIVTPPLVARALAAADVPGAARLTVVNLPGTGHSVHRDDRPGFLATLDTVLTTVDSPAP",
+    "length": 250,
+    "records": [
+      {
+        "accession": "F4H123",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772416.1;",
+        "genbank": "CP002666;",
+        "length": 250,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF12697",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "58",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 4,
+        "end": 227,
+        "profile_start": 2,
+        "profile_end": 241,
+        "profile_coverage": 0.9795918367346939,
+        "protein_coverage": 0.896,
+        "bitscore": 60.99449157714844,
+        "independent_evalue": 1.45626782732869e-20,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "4ad6ef4d6ba3dc7b011b8b63dc6c8454d6166f02c5adb0a8543d8044704bdfe2",
+    "accession": "F4H1S9",
+    "sequence": "MTTVDSATLLVEGPWRHRFVAANGARFHVTVSGPDDRDTPLVVLLHGVPQFWWAWRHQIPVLADAGYQVAAMDVRGTGSSDKPPQGYDVPTLAADVAGVVRSLGASRAVVIGNGTGGEIAWAMAALQPDVTRAVAVLAAPHPLDLHRHPRTSLRARAVRRLAFAQLPSFPERALQQGDLVRTLLTEWGGAPGWLDAPTEHRYREAARVPFAAHSQMEQLRWLVRSVPRTDGRRYLAALGRTRPLPVLQVHGGRDGLRPSAHAALSPSTAALVGRDYRYELVRTAGHWLPEEAPAVVNDLLLDWLREVAPA",
+    "length": 310,
+    "records": [
+      {
+        "accession": "F4H1S9",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772523.1;",
+        "genbank": "CP002666;",
+        "length": 310,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR000639",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "53",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 40,
+        "end": 293,
+        "profile_start": 1,
+        "profile_end": 245,
+        "profile_coverage": 1.0,
+        "protein_coverage": 0.8193548387096774,
+        "bitscore": 91.17369842529297,
+        "independent_evalue": 8.867796092899471e-30,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "d5d4848f997ef81e1975ed4b74827013fe72eb9db6f213dfa08c68f995aeecd3",
+    "accession": "F4H1Z8",
+    "sequence": "MGLPVVFVHGLRTSRTMWRAQVDALERAGRVAVAMDLPGHGERADEPFTLDGAVATVADAVDGVGGRALVVGLSLGGYTAITHAARHPEQVAGLVAASCSTRPLRLLVGGWSLAARGIVRLPDHGAGLNAMMVRRFLPPQGAQDVGAGGFALLVTEDVLREVARATPVEDLARLRVPVWVVNGRFDHFRGDERLFVRACADGRLVVVPGATHLVSLVAPERFTRVVLEALDELDAIDAGRPPTRTAVPALPSTAAGSPTDERAG",
+    "length": 264,
+    "records": [
+      {
+        "accession": "F4H1Z8",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013770194.1;",
+        "genbank": "CP002666;",
+        "length": 264,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Hydrolase or acyltransferase of alpha/beta superfamily",
+        "pfam": [
+          "PF12697",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "61",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 4,
+        "end": 99,
+        "profile_start": 2,
+        "profile_end": 102,
+        "profile_coverage": 0.4122448979591837,
+        "protein_coverage": 0.36363636363636365,
+        "bitscore": 47.74772644042969,
+        "independent_evalue": 1.6152169364977973e-16,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "b17f83237b7b911dbed0a31fe5d3d254d52d65d58ddf6116ac7cc7b7af122abc",
+    "accession": "F4H331",
+    "sequence": "MDDDVTDVPDVLGEGWTARTIPLRPDDRSRTGTDPVATLVSPAGTLRPDGERRERAVLYVHGFVDYFFHPHVAAALAEHGYDLHGLDLRDYGRSIREGRIPNSIRDLAVYAEEVDAAVRLLRERYGSVSLLGHSTGGLVAALWANGRPGAVDAVVLNSPWLELRGSWFERKPLTLALRAVGRVTPDLVVGHIAPHYGRALHAATGGEWDFDLAWKPHEGFPARAAFIRAVRAGQARVRRGLDIGCPVLVLASDASGPDDREHDALLTTDSVLDVADIRRLTPRLGRDVSFVEVPGGAHDLALSPSPARERYLREVVTFLDRVTSTAAAGQDGGSRPA",
+    "length": 337,
+    "records": [
+      {
+        "accession": "F4H331",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772672.1;",
+        "genbank": "CP002666;",
+        "length": 337,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF12146",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR022742",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "52",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 56,
+        "end": 172,
+        "profile_start": 2,
+        "profile_end": 121,
+        "profile_coverage": 0.4897959183673469,
+        "protein_coverage": 0.34718100890207715,
+        "bitscore": 50.862606048583984,
+        "independent_evalue": 1.807512207469683e-17,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "a9e5cc61037ae699ed55ba58953ed7af48bba213b0c9cca889efff91341d2481",
+    "accession": "F4H4K8",
+    "sequence": "MTHEYAMTGFVVRDHRVRVPVDWADPARFGDIEVFAREVVDPRRATQDLPLLLFLQGGPGGMGPRPAPGSWLGAALEKYRVVLLDQRGTGRSSRVDGRVVARFDDPEVAADYLACFRGDAIVADAEHLRTTVFGGRRWATLGQSYGGFLTMTYLSRHPEALTRCYVTGGLPPLTVDAEGVYRETFDRQASRNAELRRQHPDDVELLGALADRVAAGDVLLPDGDVLTPERLQTLGMQLGMSTGITGLHWLLDTALDSTGEPSVPFLADVASRTGFDAMPLYAVLQEVIYHQGERAGGWVAEREAARRPEFSPSARPLLLTGEAMFPWMYAQQAALRPFERVAHVLAERTSWPELYDLDRLASNEVPVAAVMYYDDPYVDLGLALRGAEAVGNVQVWITNEHLHDGVRVAGDTILPRLVDLVDGVWSVTSR",
+    "length": 430,
+    "records": [
+      {
+        "accession": "F4H4K8",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772826.1;",
+        "genbank": "CP002666;",
+        "length": 430,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Prolyl aminopeptidase (EC 3.4.11.5)",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR002410",
+          "IPR051601",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.4.11.5",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "65",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 50,
+        "end": 198,
+        "profile_start": 1,
+        "profile_end": 133,
+        "profile_coverage": 0.5428571428571428,
+        "protein_coverage": 0.34651162790697676,
+        "bitscore": 47.36823654174805,
+        "independent_evalue": 2.1091655779597047e-16,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "3c0607c263f51a8fd8cb41f7f0d59cf85f349cebc6dcfc10e554da9b8adabf4e",
+    "accession": "F4H4U2",
+    "sequence": "MTATPDTAVLVHGLWMTPRSWERWVEHYEAKGYRVLTPGYPGFEIEVEGLREHPEIIATLTVPEVVAHLAAVVEGLDAPPVIIGHSFGGTLTQLLLARGLGAAGVVIDSAPTEGVRVTPLSQLKSLKPAFTSLDRRHEAVAFTPEQFHYAFANTLSREDSDAAHERYAIAAPGSWIWAYGLIANYKPGHQETWVDYTQDRAPLLFVAGEKDHIMPPSVNRSNAKHWGRSPALTDYVELPGRDHWTCAAPGWEAVADLAIDWAVEHARTPAET",
+    "length": 272,
+    "records": [
+      {
+        "accession": "F4H4U2",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769323.1;",
+        "genbank": "CP002666;",
+        "length": 272,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "AB hydrolase-1 domain-containing protein",
+        "pfam": [
+          "PF12697",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "57",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 9,
+        "end": 245,
+        "profile_start": 4,
+        "profile_end": 240,
+        "profile_coverage": 0.9673469387755103,
+        "protein_coverage": 0.8713235294117647,
+        "bitscore": 49.868370056152344,
+        "independent_evalue": 3.6364527133992846e-17,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "f29b70fb09507f6ff4ef9d22b87b90aa1815752a4f21941a1941e4a395e5320d",
+    "accession": "F4H4V2",
+    "sequence": "MSVEETGRTTVTRADHRTDVVPLTARDGTRLTLVHVRGPREPWRGPVLLVHGSGVRAELFRPPLPRTLVDVLLEDGWDVWMLNWRASIDLAPSPWTLDDAAVFDHPAAVEHVLAATGAPTLKAVVHCQGSTSFTMAAVAGLLPAVDTVVSNAVSLHPVIPFWSRQKIRYLAPPIARFTPHLDPSWGYRSDGAFSKVVRRAVALTHPECDNLVCRMVSFTYGSGFPALWSHRNLDAATHDWVSGEFAEVPLTFFAQMGRSVAAGHLVAAREHPELPADLVAGPPRTDARFAFLAGADNRCFLPESQVRTHAFFAAHRPGAGDTLHVLPGYGHLDVFFGRRAWRDTYPIILEELHR",
+    "length": 354,
+    "records": [
+      {
+        "accession": "F4H4V2",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013770458.1;",
+        "genbank": "CP002666;",
+        "length": 354,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Esterase/lipase",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR052542",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "51",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 46,
+        "end": 157,
+        "profile_start": 2,
+        "profile_end": 102,
+        "profile_coverage": 0.4122448979591837,
+        "protein_coverage": 0.3163841807909605,
+        "bitscore": 30.2619571685791,
+        "independent_evalue": 3.528816992684386e-11,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "b4c4b6ccce4522d2a916cc3dacfbd9d9759f6d7ddac619b2e27c94fc5eb6c2af",
+    "accession": "F4H564",
+    "sequence": "MTTTTETRTLDVPGATLAYDVHGPLPTADGRPPVLVVGQPMEGPYFHKLASLLTGRTAVTYDPRGLGRSTRHDGGTTNDPVVQAEDLHALVGALGAGPVDLFGSSGGAITGLALVTAHPEDVRTLVAHEPPLLTVLPDAEAAAAAGRRVDEAYQRHGWGTGMATFIALASWKGEITDDVVREPVDPAQFGFPSDDDGRRDDALLSGVSAPVTAYRPDVDALAAAPTRIVLAVGEESRDLLTWRAPEALAARLGLELTVFPGDHGGFLDPANGYGGVPEAFAARLLEVLADGA",
+    "length": 292,
+    "records": [
+      {
+        "accession": "F4H564",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771696.1;",
+        "genbank": "CP002666;",
+        "length": 292,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "55",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 35,
+        "end": 136,
+        "profile_start": 5,
+        "profile_end": 104,
+        "profile_coverage": 0.40816326530612246,
+        "protein_coverage": 0.3493150684931507,
+        "bitscore": 38.6472053527832,
+        "independent_evalue": 9.708155293896961e-14,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "f066db3e9bb1adf043058e0baf36994efe2f30cdba5b9dc5ddee01eb3a15d1e4",
+    "accession": "F4H5D7",
+    "sequence": "MTTRDWLDRTTYPWATRTLEVAGATVHLVEEGTGPTLLLLHGNPTWSYEWRDVIRHLRDDFRCVALDLPGLGLSTARPSFGGAPTDHARVVADVVAALDLRDWTLVAHDWGVPIGLAAAHRDPRRLGGLVVANSWAWPVDDDRHFTAFSRVMGGPLGRFGARHANLVVRAMLPLGHRRRRLTRAELRHYRAPLDTPDRRAATSRFAREIVASTDFLAGVARALPDLADVPSLLLWADRDIAFREAELARWRAELPHADLVRLPGTGHFVPSDAPADVAAAIRAWHPALRTPATTR",
+    "length": 295,
+    "records": [
+      {
+        "accession": "F4H5D7",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772883.1;",
+        "genbank": "CP002666;",
+        "length": 295,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          "IPR000639",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "55",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 35,
+        "end": 272,
+        "profile_start": 1,
+        "profile_end": 243,
+        "profile_coverage": 0.9918367346938776,
+        "protein_coverage": 0.8067796610169492,
+        "bitscore": 113.0067367553711,
+        "independent_evalue": 1.9096304093161142e-36,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "860b49b7672a890446d9bc49ae8d2df48176a37f98b16daf33e17aa7db0fd316",
+    "accession": "F4H5Y5",
+    "sequence": "MTSHDADAPATTRWSVEAYGAPGDATTCVLVHGIGVSARYFRRLATVLGRDRLTLVPDLPGFGRTPPLDGEPTITALADGLVEEIAGRGVRRAVLLGHSMGAQVVAEAARRHPDVAERVVLLGPVVDPAARSARAQALRLARDTLHEPLDVNAIVFSDYVRAGPRRYAAQLPHMLGFDLDAAVTQVRCPVVVVRGEQDHIAPDAWVARLAGLARDGRALVVPGAAHVVQHVRPGEVAALCREGS",
+    "length": 244,
+    "records": [
+      {
+        "accession": "F4H5Y5",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771741.1;",
+        "genbank": "CP002666;",
+        "length": 244,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF12697",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "51",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 29,
+        "end": 133,
+        "profile_start": 4,
+        "profile_end": 116,
+        "profile_coverage": 0.46122448979591835,
+        "protein_coverage": 0.430327868852459,
+        "bitscore": 50.17262649536133,
+        "independent_evalue": 2.936102255830624e-17,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "7656bd81801d8d7de3a801fe6ac77ce42b8a9dde8a0208f7ad54d6be6f16dddf",
+    "accession": "F4H619",
+    "sequence": "MGTITTTDGVEIYYKDWGSGQPIVFSHGWPLSADDWDAQLLFFLGHGYRVIAHDRRGHGRSSQVGDGHAMDHYADDLAALTAQLDLHDAIHVGHSTGGGEVVRYLARHGESRVAKAVLIAAVPPLMVQTDANPGGLPKSVFDGLQAEVAAHRSDFYRALPSGPFYGYNRPGVEPSEAVIANWWRQGMMGGAKAHYDGVVAFSQTDFTDDLKKITVPVLVQHGDDDQIVPYANSGPLSAELVQNGTLKTYEGFPHGMPTTHADVINADILEFLRS",
+    "length": 274,
+    "records": [
+      {
+        "accession": "F4H619",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771775.1;",
+        "genbank": "CP002666;",
+        "length": 274,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR050471",
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "58",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 22,
+        "end": 254,
+        "profile_start": 2,
+        "profile_end": 238,
+        "profile_coverage": 0.9673469387755103,
+        "protein_coverage": 0.8503649635036497,
+        "bitscore": 92.6657943725586,
+        "independent_evalue": 3.105947267066221e-30,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "f28cdbbe9b14087ec023c5587af68eba86ab9f28f6a074b21c355025c59ac976",
+    "accession": "F4H695",
+    "sequence": "MSETRDETAGTSSTSTGDGSAGPDGAGAAGTAFHDLDAYVALPRLSGLVLSPDGTRLVTAVSTLDPKRTRYVTALWEVDPEGRKPARRLTRSAKGEASAAFTAAGDVLFTSARPDPDAKDADDEPVPALWLLPADGPEARVVADRAAGLGGVRVAKDAPVVLVSSDVLPSAKDAETDERLRKARKEKKVAAILHDAYPVRYWDHDLGPESPHLFTADLGADVVTPLAGTADPRLELRDATPDARSALVEQGAAISPDGTTLVTGWTVPRARGDQRSVLVAVDVATGERRTLVEDEGADLWGPVVSPDGRWVAFGRETVSTPFEAPRLSLQVVPLAGGEPRTLGEGWDRWPHDPVWLPGSDGLLVLADDEGRGPVFRVDLASGEVTRVTSDDAVFTDVQVSPDGRTAYALRSSYEAPAHPVRIDLARATETGEPVAATALVSPAATPKFPGRLTEVETTVADGRRVRAWLALPDGASGTDPAPLLLWIHGGPLGSWNTWSWRWNPWLLVAQGYAVLLPDPALSTGYGQDFVQAGWGAWGAAPFTDLMAVTDVAEARPDVDATRTAAMGGSFGGYMANWVAGHTDRFRAVVTHASLWALDQFGPTTDAAYYWQREMTQEMALENSPHRFVEKIVTPMLVVHGDKDYRVPIGEGLRLWYELVSRSGLPADDEGRTPHRFLYFPDENHWVLTPQHAIVWYQVVQAFLAEHVLGRSDVTYPEVLG",
+    "length": 720,
+    "records": [
+      {
+        "accession": "F4H695",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769437.1;",
+        "genbank": "CP002666;",
+        "length": 720,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Peptidase S9 prolyl oligopeptidase active site domain protein",
+        "pfam": [
+          "PF00326",
+          ""
+        ],
+        "interpro": [
+          "IPR011042",
+          "IPR029058",
+          "IPR001375",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "60",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 482,
+        "end": 609,
+        "profile_start": 1,
+        "profile_end": 115,
+        "profile_coverage": 0.46938775510204084,
+        "protein_coverage": 0.17777777777777778,
+        "bitscore": 28.085281372070312,
+        "independent_evalue": 1.6303913323088844e-10,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "51d794f399dcd8df896cc1cabd54972014c1252bf732c00cd286643fae31adf7",
+    "accession": "F4H697",
+    "sequence": "MTTRTQLVLVPGFWLGGWAWDDVVPALRAAGVEPHPVTLPGLDPDDRGTDPAAVTRADHVRAVTDVVDALDGDVVLVGHSGGGAVVGEAVDRRPDRVRRAVYVDSGPLEDGAVLALDLPADAPGIPLPSWEELAAAGSSLDGIDADGLARFRARAVPHPGGVARGAVHVSDPRRFDVPVTAVCTSLPSEVLRTMVDGGPPLHTELGRYDVTYVDLPTGHWPMFSRPGDLAAVLVDAARA",
+    "length": 239,
+    "records": [
+      {
+        "accession": "F4H697",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769439.1;",
+        "genbank": "CP002666;",
+        "length": 239,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "AB hydrolase-1 domain-containing protein",
+        "pfam": [
+          "PF12697",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR052897",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "51",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 7,
+        "end": 114,
+        "profile_start": 3,
+        "profile_end": 109,
+        "profile_coverage": 0.43673469387755104,
+        "protein_coverage": 0.45188284518828453,
+        "bitscore": 37.13336944580078,
+        "independent_evalue": 2.81447100806471e-13,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "79e53b2cd0b4fb796a36770df7c52937b8e80b95e7900366e39d66b45d579a37",
+    "accession": "F4H6C8",
+    "sequence": "MPLRRPVRSLAAALAALTLTAVVAPHAVGAPSGGSDVTSRAEAARVDRVKVPDLGWFDCSPLFGGTAQCGVATLPLDYDQPRGATTDVAVLRVPATDPARRIGTLFLNPGGPGGSGVEIAAAAPQFLDPEILARFDVVGVDPRGTNYSSNVQCFKDVGQQAAALSGMNVPFPVDYAETSAYVASSEAFGKACSTTGKPLSGSMSTAEVARDMDVLRRTFGDRQLTYLGFSYGSYLGSVYANLFPDRVRSLVIDGVLDPVAWAGTKATASVPQTERLRSGEGAWKALQEVLVRCGEAGPERCTFASFGDPVATYERVVDELKQTPVDLVDPETGELLITITYPILTSFLLGDLYGPDGYTWVDSDLTLVATLLDTAGDPARAADHAAAQAGLVERFRSTSAAEQAAAAQAQQRRQELGFGFPYPNGADAFQSVLCTDGLNPAKASSWPKAAQRADGNAPGFGPPWTWASAPCASSTWTVRDEDAYTGPFSRSSAHPVLVVGNYWDPATNYDGAVAADAVLGSSRLLSSDSWGHTAYGTSACVTDAVDAYLLDGTLPAEGTVCTGDVQPFADPAPQDRRAAPQRSLPPVVPPLPGALPRQ",
+    "length": 598,
+    "records": [
+      {
+        "accession": "F4H6C8",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769470.1;",
+        "genbank": "CP002666;",
+        "length": 598,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "TAP domain protein",
+        "pfam": [
+          "PF00561",
+          "PF08386",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR013595",
+          "IPR051601",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "58",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 104,
+        "end": 257,
+        "profile_start": 2,
+        "profile_end": 104,
+        "profile_coverage": 0.4204081632653061,
+        "protein_coverage": 0.25752508361204013,
+        "bitscore": 60.75019836425781,
+        "independent_evalue": 1.729170607874005e-20,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "882ec4be12e5f3887f50206808dd2e0db0f250d3c42093d254970cdcfc9138b7",
+    "accession": "F4H6Y3",
+    "sequence": "MTTPVGAAGAANSTIVRSHVRLPWPARAAIATTDRVAPAVVARLALHLWCRPAARRADHVLPGGTRWTLPLGRGHVVGHTWGSGPRVYLVHGWGGHHGQLAGFVEPLVAAGHQVVTYDAPSHGDSGPGAFGRRQSTLPEMSATLAAVVAAHGHAHAVVAHSLGATATARAVLDGLAADRVVLVAPMADPLPHTRDFAHVLGFGEPTRQRLLALMEQRAGRPMAEFDVAAAAAHHGSPLPAALVVHDTLDKETNHADGERLAAAWTGARFHSTTGLGHRRILRDADVVAAVVEHVTGDGPAGAAGRVAEVSVQV",
+    "length": 313,
+    "records": [
+      {
+        "accession": "F4H6Y3",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769521.1;",
+        "genbank": "CP002666;",
+        "length": 313,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF12697",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "50",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 85,
+        "end": 194,
+        "profile_start": 1,
+        "profile_end": 110,
+        "profile_coverage": 0.4489795918367347,
+        "protein_coverage": 0.3514376996805112,
+        "bitscore": 37.231204986572266,
+        "independent_evalue": 2.6273748186413486e-13,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "7c9a5a6f04fb727842c0c58177bced55e6ded4597ad1e0548d95cbb0814d5162",
+    "accession": "F4H790",
+    "sequence": "MIPDDLALLRTPGSPAVLPDGSAAVVSVTRPDPRSDEYVGHLWRVPLDGDVAAVPLTRGHRDTAPDVSPDGRWVVFCRAEPRGKPQVFVVEATGGEPVQLTDAPLGASSPRFSPDGSSVAYLARVPEEGRYVPDGDPASEPPRHITGFQYRSDGLGFGVDRRQHLFVVDLPAVATDPDAPVTDAPAVPAARQLTEGDLDVRDARWLPSGDALVAAVARHGARDEDLRRDAVLVPVAGGPTGLTGLVPVTDADHGATLTVETVLPTPDGAAVWLLATDVGPSGRDFVAAHLGLFRVDLDGGEPGRTPGRAVRLTDPESVDLVAGILAASADGPLVGLQHRGAVHLARVGADGGLTTLLGGSHVLTGAAVASASTVSTAAAGERVVAVAAGPATAGDVLVVDGPAVRVRTDLSAPLRATGRLREPRELDAVAPDGYPVHGWVVTPDPERFGTGPHPTVLMIHGGPHAQYTHALFDEVQVLAAAGYAVVLGNPRGSAGYGRAHGAAIRGAFGTVDADDVLALLDAALALPETDAERVGVMGGSYGGYLTAWLTTRTDRFAAAVVERGFLDPVSFVGSSDIGWFFGLEYLGDAADEEGRRAVAAQSPMAHVGAVTTPTLVIHSEQDWRCPVEQGQRWFVELRRRGVEAELLLFPGEGHELTRSGRPRHRVQRFEHVLAWWARHLPVG",
+    "length": 683,
+    "records": [
+      {
+        "accession": "F4H790",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013770750.1;",
+        "genbank": "CP002666;",
+        "length": 683,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "WD40-like beta Propeller containing protein",
+        "pfam": [
+          "PF00326",
+          ""
+        ],
+        "interpro": [
+          "IPR011042",
+          "IPR029058",
+          "IPR001375",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "54",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 454,
+        "end": 627,
+        "profile_start": 1,
+        "profile_end": 166,
+        "profile_coverage": 0.6775510204081633,
+        "protein_coverage": 0.2547584187408492,
+        "bitscore": 37.72589111328125,
+        "independent_evalue": 1.855522685258222e-13,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "a5acc6bcff35e6535179e2b0a46ca27b1383cb0e7d8d0df15d8941fdf3cb03e5",
+    "accession": "F4H7E2",
+    "sequence": "MTLHTYRSGDDGLPLVLLHGFPLDHRMWDATAAAVPGTRAVLAVDLPGTPGATDALPEPSLEASADLVAAELRAAGVERAVVAGLSMGGYVALALAERHPHLVAGLALVDTKSAADTDEARANRLRIADAAQDGATVEPVRPMASAVLGETTRAARPELVDVVSGWIDDQPPVGVAWSQRAMAARPDRTDVLQAFPGPVQVVVGDEDTITPVEAAEHLVETARDAQLVVVARAGHLSALEAPDAVAAALADLAQRTDTAG",
+    "length": 260,
+    "records": [
+      {
+        "accession": "F4H7E2",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771929.1;",
+        "genbank": "CP002666;",
+        "length": 260,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF12697",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "57",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 14,
+        "end": 242,
+        "profile_start": 2,
+        "profile_end": 245,
+        "profile_coverage": 0.9959183673469387,
+        "protein_coverage": 0.8807692307692307,
+        "bitscore": 76.67715454101562,
+        "independent_evalue": 2.3682836822840963e-25,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "54747a9f76e06b5356ddcf2205fc52d12b18fd063b8def27895a0f633b5b92ea",
+    "accession": "F4H7H9",
+    "sequence": "MEPVTAHLPEGTLADLRARLARTRWPPTLPEVGWDRGVPADVLRDLVDAWLRHDWTPWQDRLDALPQVVTHVDGQRVHALHVRSHDPDALALVLTHGWPGSILDWLPVVERLRDTFHLVVPSLPGFGFSTPLAGPGWDYPRIARACAALMAHLGYTRYGAAGGDSGSIVSPWLARVDPVHVVGVHVHGSLDVPDVDASLLDTAEAERLAAAHRRTAEDTGYAVLQGTRPHTVAYALHDSPVAQLAWVADKVHDWGAWPPDVDHLLATATLYWCTGAGATSAHLYRETRGAPPLPPSDVPTAVALFPTDPTVRRVAAQQHRLVRWTEHAAGSHFAAVDAPDALAADLRAFFDPLRR",
+    "length": 355,
+    "records": [
+      {
+        "accession": "F4H7H9",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769565.1;",
+        "genbank": "CP002666;",
+        "length": 355,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Microsomal epoxide hydrolase (EC 3.3.2.9)",
+        "pfam": [
+          "PF06441",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR010497",
+          "IPR016292",
+          ""
+        ],
+        "rhea": "",
+        "ec": "3.3.2.9",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "61",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 91,
+        "end": 202,
+        "profile_start": 2,
+        "profile_end": 112,
+        "profile_coverage": 0.4530612244897959,
+        "protein_coverage": 0.3154929577464789,
+        "bitscore": 42.41927719116211,
+        "independent_evalue": 6.843984038058311e-15,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "aa5c318418495c160c573935026aa0617e89a1e90e790bd2746c797d8cca1ff6",
+    "accession": "F4H7L5",
+    "sequence": "MTTQPSTTPIPTDFPEPTLVALDDVELEVYEAGPRDADRAVVLCHGWPEHAYSWRHQVPALAAAGYHVIVPNQRGYGRSSCPADVAAYDVAHLTGDLVGLLDHYGHEDATFVGHDWGAFVVWSLAQLHPERVNAVVNLSLPYQERGGRPWVDALEEALGEDFYLVHLNRRPGVADAVLDADPERFLRNLFRTGQPPAPPQPGMALIDLARTQDPPGEPLLSDDELAVLVSAFTATGFTPSLSWYRNLDRNWHLLADADPVVRQPALMVYGTRDTVVRSERLTDFVPHVDVVDLDCGHWIQQELPEQATEVILTWLARHGG",
+    "length": 320,
+    "records": [
+      {
+        "accession": "F4H7L5",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769601.1;",
+        "genbank": "CP002666;",
+        "length": 320,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR000639",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "55",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 40,
+        "end": 300,
+        "profile_start": 2,
+        "profile_end": 241,
+        "profile_coverage": 0.9795918367346939,
+        "protein_coverage": 0.815625,
+        "bitscore": 115.6209716796875,
+        "independent_evalue": 3.038609923908184e-37,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "02d0422a8fb25d7240ceddcc3c747752fe7c83f584f433bc1d63f5ee5b3001ee",
+    "accession": "F4H7M7",
+    "sequence": "MSTTQATIPAATHHTARINGARIHYVTAGSTGTPVLLVHGFPETWWAFHNVIPLLAEAHRVVAVDLRGFGDSSTADDDHDSTTAARDLHGLIEHLGWGPVHVTTQDISGGTVFRLVATHPQDVLSLTAIEAGLAGFGLEGLADVTHGGSWHIGALAAAGIPELLFTGRERELLGRWAFPSMTAVAGSVTDADVDELARTYARPGGWRGAVGLYRSMLTEGEDLRALAKSRPLTVPVLAVGAGGGPFTSATLDQVTAGEVTAVQLEGVGHYAALEAPDALAAAILDFTAAVDAA",
+    "length": 293,
+    "records": [
+      {
+        "accession": "F4H7M7",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "",
+        "genbank": "CP002666;",
+        "length": 293,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF00561",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR000639",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "53",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 34,
+        "end": 131,
+        "profile_start": 2,
+        "profile_end": 102,
+        "profile_coverage": 0.4122448979591837,
+        "protein_coverage": 0.33447098976109213,
+        "bitscore": 75.14263916015625,
+        "independent_evalue": 6.966399959786521e-25,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "4d398efdd4746bb111e81dc6d624785b230a6a5df8c8ce2b277aa383fba67ab2",
+    "accession": "F4H7Y8",
+    "sequence": "MTALRITSIDGTAPHGHGVVWMNVPYAEASDRTLHVQVVWPPIADWSSPQVYPTVVFVQGSGWGRQELGQWLLPLAQLARRGYVVAVVEHRPSDVAPFPAQVEDVRSAVRFLRAHADRVRVDPGRVALWGDSSGGHLVLLTAVTDGMAGAPGVHDDEPLDVRAVVDFYGPSDLARMPEDPACVQLLGGVDPRRHAEAAAPAAVATHVRPVAEHPLPPMLVVHGSDDEVVPFEQSVLLAESLLAAGQPVELVRLEGAGHGAGAFFGDAVMDVVDRFLRRHLLDRRDQP",
+    "length": 287,
+    "records": [
+      {
+        "accession": "F4H7Y8",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013771975.1;",
+        "genbank": "CP002666;",
+        "length": 287,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Phospholipase/Carboxylesterase",
+        "pfam": [
+          "PF20434",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR049492",
+          "IPR050300",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "56",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF07859.21",
+        "start": 58,
+        "end": 259,
+        "profile_start": 4,
+        "profile_end": 207,
+        "profile_coverage": 0.9714285714285714,
+        "protein_coverage": 0.7038327526132404,
+        "bitscore": 63.13325119018555,
+        "independent_evalue": 3.18623012877788e-21,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF07859",
+        "seed_accessions": [
+          "Q8KQK1"
+        ],
+        "interpro": "IPR013094"
+      }
+    ]
+  },
+  {
+    "sequence_id": "fa9bfe59711047950265f734a1a384b3ba12c41f3a9efa01f40f06002203ef25",
+    "accession": "F4H868",
+    "sequence": "MPAVVTRPDAPARPARWTLRALTGAVVAVLVVAGCAPAKDQAQVPTSAATSSGAPTPDLAPFYDQVLEWSSCAQGECATATVPLDYADPTGASIGIALARQRATGGEALGSLLVNPGGPGVSGVDFLAQAASTVSDDVQRQFDLVAFDPRGVQRSSPVACVDGPQLDEVVSFDADYSTDEGIQEAADVFGELGAACLERTGAALGHVDTVSAARDLDVLRAALGDDALTYLGYSYGTQLGATYAALFPERVGRLVLDGALDPTLTSDELAEGQAVGFENALRAYVADCLAGTSCPLDGSVDEGMQQVRDLLDLAVADPLPTGTDRRLTGSLAFYGIAMPLYAQQLWPYLTQGLTAAIEGGDGSVLLQLADAYFDRQPDGTYATNSTEAFWAIGCVDDRQSADPDEMRAQAERIEAAAPTVGSFFSYGGVVCAQWPVPLVGGLEDYSAQGAAPILVVGTTNDPATPYAWAEKLATTLSSASLLTYEGEGHTAYGSSNDCVADAVDGYLLSGTVPPEGTRC",
+    "length": 519,
+    "records": [
+      {
+        "accession": "F4H868",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013769654.1;",
+        "genbank": "CP002666;",
+        "length": 519,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "TAP domain protein",
+        "pfam": [
+          "PF08386",
+          ""
+        ],
+        "interpro": [
+          "IPR029058",
+          "IPR013595",
+          "IPR051601",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "57",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 112,
+        "end": 492,
+        "profile_start": 3,
+        "profile_end": 241,
+        "profile_coverage": 0.9755102040816327,
+        "protein_coverage": 0.7341040462427746,
+        "bitscore": 94.99514770507812,
+        "independent_evalue": 6.03823810930255e-31,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  },
+  {
+    "sequence_id": "5847195082bd6d96aef26a2fd9ec6c7c0fb52daec2c1cfb7d512421dc125e994",
+    "accession": "F4H8J5",
+    "sequence": "MTRRLVPELEVRRHLVEDYADFTQIPEAVVARWKAPFGPPEDWDLTVVDHTVPGPHGPVPVRVYTPVGTPPDGGRACLVWMHGGAFSWGDLDMAEAHEVARGVAGRADVVVVSVDYRLCPVMPELGGTVGDRVDERGEPVRFPVPQDDCAAVLDAVRADPARFGVDAARVAIGGASAGAFLAAAVTLRAVEDGRAPWQTLLVYPMLHPRVPALGTELAEAVEAAPRALQLPAWMVEATNRTVLGREPEPSDDEAFPGLAARLEGFPPTYVENGELDAFRASGERFSTRLRAAGVDVVEVTRSGVPHGHLDWVGFGPARDTLDALAQRLRAPSAADRQALDELRVDGAPASDAPLHHVWNRCVGAGRANEALRADWQAHLREAVDVLGVRSVRFHGLFHDDMFVYRSTYGGGFAPPEVLPEPLITFSYVDMVFDALLDAGARPFVELGFMPRELATQTETLFWWKAHCSPPTDMAEWVRLVSETVRHWIERYGLDEVRQWRFEVWNEPNLVPHFWTGTRTEYFALYEATARALKAIDLQLRVGGPSTSVFVPDARYAGETYDHAAEFATGRAPDPDALDWQPVWVRELVDYCAERDLPLDFLSTHLYPTDYAADGTGSGVTAIHRHVDATEQDLRLLQELIAASPYPDAELHITEWSSSPSSRDRTHDTLFAATYITRAFLKGAALADSISYWTFTDIFEEGGAGLGPFHGGFGFVNEQGIHKPTFHAVAMLNRLGDRVVHQDEHGIITRSSGDGHVSAVFLNYPAEMGTRGVEQHDTYAAARAYREIGTARRVRRTVAGLEPGTVFQVEVLDWEHGNAAEAWHQMGEPLNLTRAQTTELKTVADDLRRWTITVPDSGVLEIDLDLPAWAVASVAPVTPTPSPTTNDAPSPTSSRQG",
+    "length": 896,
+    "records": [
+      {
+        "accession": "F4H8J5",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013770902.1;",
+        "genbank": "CP002666;",
+        "length": 896,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Glycoside hydrolase family 39",
+        "pfam": [
+          "PF07859",
+          "PF01229",
+          ""
+        ],
+        "interpro": [
+          "IPR013094",
+          "IPR029058",
+          "IPR049165",
+          "IPR049166",
+          "IPR017853",
+          "IPR000514",
+          "IPR051923",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=Hydrolysis of (1->4)-beta-D-xylans, to remove successive D-xylose residues from the non-reducing termini.; EC=3.2.1.37; Evidence={ECO:0000256|PROSITE-ProRule:PRU10068};",
+        "sequence_version": "1",
+        "entry_version": "55",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF07859.21",
+        "start": 78,
+        "end": 121,
+        "profile_start": 1,
+        "profile_end": 42,
+        "profile_coverage": 0.2,
+        "protein_coverage": 0.049107142857142856,
+        "bitscore": 33.85600280761719,
+        "independent_evalue": 2.913338815769962e-12,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF07859",
+        "seed_accessions": [
+          "Q8KQK1"
+        ],
+        "interpro": "IPR013094"
+      },
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF07859.21",
+        "start": 141,
+        "end": 308,
+        "profile_start": 44,
+        "profile_end": 208,
+        "profile_coverage": 0.7857142857142857,
+        "protein_coverage": 0.1875,
+        "bitscore": 89.97296142578125,
+        "independent_evalue": 1.9419562357719148e-29,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF07859",
+        "seed_accessions": [
+          "Q8KQK1"
+        ],
+        "interpro": "IPR013094"
+      }
+    ]
+  },
+  {
+    "sequence_id": "d7deb96ec84998b83095928fc89bdf3867455b3086d5f6478afa91837dfe3111",
+    "accession": "F4H8S1",
+    "sequence": "MTTTQHLQRPFGRLGYAVDGPADGPLVLLVPGMGDLRRTWDAVARDLVAHGCRVAALDLRGHGESDPDRDPAGHGVAPVAEDVLALARHLGATPDHPVVLVGSSVGAGGVVRAAADAPDLVAGVVALAYAANDGAPTRTVRLQVRTLLSRPWGPRAWAWFYRSLVKAPVDVAAHTAALRADLARPGHLAQLRTLALRLVEGREDTRLAAVRAPVVAILGDADPESKHPAAELDRMVATAPDVTPVLLPGVGHYPQHEATAVVVERIAALVDRVLPAASARPAGPRA",
+    "length": 286,
+    "records": [
+      {
+        "accession": "F4H8S1",
+        "database": "UniProtKB",
+        "reviewed": false,
+        "taxonomy_id": "590998",
+        "refseq": "WP_013772105.1;",
+        "genbank": "CP002666;",
+        "length": 286,
+        "sequence_flag": null,
+        "fragment": false,
+        "sequence_completeness": "complete",
+        "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+        "protein_name": "Alpha/beta hydrolase fold protein",
+        "pfam": [
+          "PF12697",
+          ""
+        ],
+        "interpro": [
+          "IPR000073",
+          "IPR029058",
+          "IPR050266",
+          ""
+        ],
+        "rhea": "",
+        "ec": "",
+        "catalytic_activity": "",
+        "sequence_version": "1",
+        "entry_version": "47",
+        "database_release": "2026_04"
+      }
+    ],
+    "sequence_completeness": "complete",
+    "fragment": false,
+    "evidence": [
+      {
+        "source": "Pfam/HMMER",
+        "profile": "PF00561.27",
+        "start": 25,
+        "end": 129,
+        "profile_start": 1,
+        "profile_end": 102,
+        "profile_coverage": 0.4163265306122449,
+        "protein_coverage": 0.36713286713286714,
+        "bitscore": 62.4289665222168,
+        "independent_evalue": 5.311468357095597e-21,
+        "type": "Pfam/HMMER",
+        "pfam_accession": "PF00561",
+        "seed_accessions": [
+          "Q0MRG5"
+        ],
+        "interpro": "IPR000073"
+      }
+    ]
+  }
+]

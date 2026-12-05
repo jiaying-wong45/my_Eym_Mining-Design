@@ -10,14 +10,15 @@ from .screening_assets import ASSETS, CHECKPOINTS, REVISIONS
 from .sources import digest, write_json
 
 
-def read_full_scores(directory):
+def read_full_scores(directory, *, allow_incomplete=False):
     status = read_json(directory / "status.json")
     verification = read_json(directory / "resume_validation.json")
     model = status["config"]
     database = directory / "scores.sqlite3"
     database_sha = digest(database)
     expected_features = {"standardize_smiles": True, "uncharge": True, "filter_charged_single_atom": True}
-    if (not status["complete"] or not status["database_complete"] or status["failed"] or status["pending"]
+    if ((not allow_incomplete and (not status["complete"] or not status["database_complete"]
+                                   or status["failed"] or status["pending"]))
             or database_sha != verification["sqlite_backup_sha256"]
             or model["assets"] != {asset.name: asset.sha256 for asset in ASSETS}
             or model["revisions"] != REVISIONS or model["checkpoints"] != list(CHECKPOINTS)
@@ -26,7 +27,7 @@ def read_full_scores(directory):
         raise ValueError("EzHit score bundle does not match the verified full-length model contract")
     queries = {query["id"]: query["reaction_smiles"] for query in model["queries"]}
     rows = {}
-    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as cache:
+    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)) as cache:
         contract_hash, raw_contract = cache.execute("SELECT digest,json FROM config").fetchone()
         contract = json.loads(raw_contract)
         if value_hash(contract) != contract_hash or any(model.get(key) != value for key, value in contract.items()):
@@ -36,7 +37,8 @@ def read_full_scores(directory):
             if value_hash(entry) != checksum or not valid_scores(entry, queries, CHECKPOINTS):
                 raise ValueError(f"EzHit row failed score verification for {sequence_id}")
             rows[sequence_id] = entry
-    if len(rows) != status["proteins"] or len(rows) != status["full_length_scored"]:
+    if (len(rows) != status["full_length_scored"] or len(rows) + status["failed"] + status["pending"] != status["proteins"]
+            or (status["complete"] and len(rows) != status["proteins"])):
         raise ValueError("EzHit score metadata and database coverage disagree")
     return rows, queries, {"database_sha256": database_sha, "contract_sha256": contract_hash,
                            "source_library_sha256": model["library_sha256"], "assets": model["assets"],
@@ -45,11 +47,11 @@ def read_full_scores(directory):
                            "original_author_input_limit_aa": 1022, "source_bundle_proteins": len(rows)}
 
 
-def reuse_full_scores(library, query, output, bundle, cache, minimum):
+def reuse_full_scores(library, query, output, bundle, cache, minimum, *, allow_incomplete=False):
     if not 0 <= minimum <= 1:
         raise ValueError("The EzHit retrieval threshold must be between 0 and 1")
     if "rows" not in cache:
-        cache["rows"], cache["queries"], cache["provenance"] = read_full_scores(bundle)
+        cache["rows"], cache["queries"], cache["provenance"] = read_full_scores(bundle, allow_incomplete=allow_incomplete)
     rows, queries = cache["rows"], cache["queries"]
     identifier = query["id"]
     if query["reaction_smiles"] != queries.get(identifier):

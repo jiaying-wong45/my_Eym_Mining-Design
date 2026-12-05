@@ -1,0 +1,547 @@
+{
+  "input": "RHEA:60441",
+  "query_smiles": "COC(C)=O.O>>CC(=O)O.CO",
+  "hydrolysis_orientation_applied": false,
+  "query_rhea_master": 60440,
+  "query_rhea_direction": 60441,
+  "index_scope": "industrial_hydrolysis_and_commodity_sugar_isomerization",
+  "searched_master_reactions": 68,
+  "searched_directed_records": 76,
+  "minimum_drfp_tanimoto": 0.3,
+  "search_seconds": 0.040561599998909514,
+  "association_source": {
+    "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2uniprot_sprot.tsv",
+    "bytes": 8921353,
+    "sha256": "2f15e14aeb1a8b98e9e6a9bb654e244999e59063cd77bf04eed8965d7191d1c7",
+    "retrieved_utc": "2026-12-05T06:09:43.274660+00:00",
+    "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+    "provider_total": null
+  },
+  "ec_source": {
+    "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+    "bytes": 195998,
+    "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7",
+    "retrieved_utc": "2026-12-05T06:09:17.146005+00:00",
+    "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+    "provider_total": null
+  },
+  "matched_reactions": [
+    {
+      "master": 58148,
+      "rhea": 58149,
+      "direction": "LR",
+      "bidirectional": 58151,
+      "opposite": 58150,
+      "equation": "ethyl acetate + H2O = ethanol + acetate + H(+)",
+      "source_reaction_smiles": "CCOC(C)=O.O>>CC(=O)[O-].CCO.[H+]",
+      "reaction_smiles": "CCOC(C)=O.O>>CC(=O)O.CCO",
+      "family": "short_chain_ester",
+      "ec_in_equation": [
+        "3.1.1.113"
+      ],
+      "source": "https://www.rhea-db.org/rhea/58149",
+      "ec_cross_references": [
+        {
+          "ec": "3.1.1.113",
+          "direction_codes": [
+            "UN"
+          ]
+        }
+      ],
+      "ec": [
+        "3.1.1.113"
+      ],
+      "drfp_tanimoto": 0.4,
+      "forward_side_similarity": 0.5138888888888888,
+      "reverse_side_similarity": 0.28594771241830064,
+      "proteins": [
+        {
+          "accession": "A0A061B0Q2",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A0A061B0Q2/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "A0A1E3P8S6",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A0A1E3P8S6/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "A0A1E4S2P1",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A0A1E4S2P1/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "A0A1E5RIW9",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A0A1E5RIW9/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "A0A1E5RUL9",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A0A1E5RUL9/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "G8JVR4",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/G8JVR4/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "K0KPV8",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/K0KPV8/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "P53208",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/P53208/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "Q0MRG5",
+          "direction_codes": [
+            "LR",
+            "UN"
+          ],
+          "direction_support": "explicit",
+          "protein_url": "https://www.uniprot.org/uniprotkb/Q0MRG5/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "Q6CLY8",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/Q6CLY8/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "Q8KQK1",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/Q8KQK1/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "W0T4A7",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/W0T4A7/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ],
+      "annotation_count": 12
+    },
+    {
+      "master": 60436,
+      "rhea": 60437,
+      "direction": "LR",
+      "bidirectional": 60439,
+      "opposite": 60438,
+      "equation": "3-methylbutyl acetate + H2O = 3-methylbutan-1-ol + acetate + H(+)",
+      "source_reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+      "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)O.CC(C)CCO",
+      "family": "short_chain_ester",
+      "ec_in_equation": [
+        "3.1.1.112"
+      ],
+      "source": "https://www.rhea-db.org/rhea/60437",
+      "ec_cross_references": [
+        {
+          "ec": "3.1.1.112",
+          "direction_codes": [
+            "UN"
+          ]
+        }
+      ],
+      "ec": [
+        "3.1.1.112"
+      ],
+      "drfp_tanimoto": 0.3157894736842105,
+      "forward_side_similarity": 0.3683574879227053,
+      "reverse_side_similarity": 0.21739130434782608,
+      "proteins": [
+        {
+          "accession": "O74648",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/O74648/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        },
+        {
+          "accession": "P41734",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/P41734/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ],
+      "annotation_count": 2
+    }
+  ],
+  "proteins": [
+    {
+      "accession": "A0A061B0Q2",
+      "protein_url": "https://www.uniprot.org/uniprotkb/A0A061B0Q2/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 58149,
+          "rhea_source": "https://www.rhea-db.org/rhea/58149",
+          "ec": [
+            "3.1.1.113"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "A0A061B0Q2",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A0A061B0Q2/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "A0A1E3P8S6",
+      "protein_url": "https://www.uniprot.org/uniprotkb/A0A1E3P8S6/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 58149,
+          "rhea_source": "https://www.rhea-db.org/rhea/58149",
+          "ec": [
+            "3.1.1.113"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "A0A1E3P8S6",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A0A1E3P8S6/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "A0A1E4S2P1",
+      "protein_url": "https://www.uniprot.org/uniprotkb/A0A1E4S2P1/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 58149,
+          "rhea_source": "https://www.rhea-db.org/rhea/58149",
+          "ec": [
+            "3.1.1.113"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "A0A1E4S2P1",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A0A1E4S2P1/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "A0A1E5RIW9",
+      "protein_url": "https://www.uniprot.org/uniprotkb/A0A1E5RIW9/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 58149,
+          "rhea_source": "https://www.rhea-db.org/rhea/58149",
+          "ec": [
+            "3.1.1.113"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "A0A1E5RIW9",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A0A1E5RIW9/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "A0A1E5RUL9",
+      "protein_url": "https://www.uniprot.org/uniprotkb/A0A1E5RUL9/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 58149,
+          "rhea_source": "https://www.rhea-db.org/rhea/58149",
+          "ec": [
+            "3.1.1.113"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "A0A1E5RUL9",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/A0A1E5RUL9/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "G8JVR4",
+      "protein_url": "https://www.uniprot.org/uniprotkb/G8JVR4/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 58149,
+          "rhea_source": "https://www.rhea-db.org/rhea/58149",
+          "ec": [
+            "3.1.1.113"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "G8JVR4",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/G8JVR4/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "K0KPV8",
+      "protein_url": "https://www.uniprot.org/uniprotkb/K0KPV8/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 58149,
+          "rhea_source": "https://www.rhea-db.org/rhea/58149",
+          "ec": [
+            "3.1.1.113"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "K0KPV8",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/K0KPV8/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "P53208",
+      "protein_url": "https://www.uniprot.org/uniprotkb/P53208/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 58149,
+          "rhea_source": "https://www.rhea-db.org/rhea/58149",
+          "ec": [
+            "3.1.1.113"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "P53208",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/P53208/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "Q0MRG5",
+      "protein_url": "https://www.uniprot.org/uniprotkb/Q0MRG5/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 58149,
+          "rhea_source": "https://www.rhea-db.org/rhea/58149",
+          "ec": [
+            "3.1.1.113"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "Q0MRG5",
+          "direction_codes": [
+            "LR",
+            "UN"
+          ],
+          "direction_support": "explicit",
+          "protein_url": "https://www.uniprot.org/uniprotkb/Q0MRG5/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "Q6CLY8",
+      "protein_url": "https://www.uniprot.org/uniprotkb/Q6CLY8/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 58149,
+          "rhea_source": "https://www.rhea-db.org/rhea/58149",
+          "ec": [
+            "3.1.1.113"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "Q6CLY8",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/Q6CLY8/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "Q8KQK1",
+      "protein_url": "https://www.uniprot.org/uniprotkb/Q8KQK1/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 58149,
+          "rhea_source": "https://www.rhea-db.org/rhea/58149",
+          "ec": [
+            "3.1.1.113"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "Q8KQK1",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/Q8KQK1/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "W0T4A7",
+      "protein_url": "https://www.uniprot.org/uniprotkb/W0T4A7/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 58149,
+          "rhea_source": "https://www.rhea-db.org/rhea/58149",
+          "ec": [
+            "3.1.1.113"
+          ],
+          "drfp_tanimoto": 0.4,
+          "accession": "W0T4A7",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/W0T4A7/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "O74648",
+      "protein_url": "https://www.uniprot.org/uniprotkb/O74648/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 60437,
+          "rhea_source": "https://www.rhea-db.org/rhea/60437",
+          "ec": [
+            "3.1.1.112"
+          ],
+          "drfp_tanimoto": 0.3157894736842105,
+          "accession": "O74648",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/O74648/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    },
+    {
+      "accession": "P41734",
+      "protein_url": "https://www.uniprot.org/uniprotkb/P41734/entry",
+      "reaction_evidence": [
+        {
+          "rhea": 60437,
+          "rhea_source": "https://www.rhea-db.org/rhea/60437",
+          "ec": [
+            "3.1.1.112"
+          ],
+          "drfp_tanimoto": 0.3157894736842105,
+          "accession": "P41734",
+          "direction_codes": [
+            "UN"
+          ],
+          "direction_support": "unspecified",
+          "protein_url": "https://www.uniprot.org/uniprotkb/P41734/entry",
+          "association_evidence": "rhea_uniprot_swissprot_cross_reference",
+          "experimental_support": "not_evaluated"
+        }
+      ]
+    }
+  ],
+  "index_sha256": "dc9609cae3125ba2bbbda86f31e48ded0b0336c974693876a1a3307b3d721949"
+}

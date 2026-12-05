@@ -33,7 +33,8 @@ ACID = Chem.MolFromSmarts("[CX3](=[OX1])[OX2H1,O-]")
 ALCOHOL = Chem.MolFromSmarts("[CX4][OX2H1]")
 LACTONE = Chem.MolFromSmarts("[CX3;R](=[OX1])[OX2;R]")
 UNCHARGER = rdMolStandardize.Uncharger()
-SCOPE = "carbohydrate_and_short_chain_aliphatic_ester_hydrolysis"
+LEGACY_SCOPE = "carbohydrate_and_short_chain_aliphatic_ester_hydrolysis"
+SCOPE = "industrial_hydrolysis_and_commodity_sugar_isomerization"
 
 
 def now():
@@ -141,8 +142,6 @@ def chemical_sides(slots, structures):
     if None in participants:
         return None, "missing_unique_chebi_or_stoichiometry"
     first, second = (sum(coefficient for id_, coefficient in side if id_ == 15377) for side in participants)
-    if first == second:
-        return None, "no_net_water"
     values = [[], []]
     missing = set()
     for records, side in zip(participants, values, strict=True):
@@ -154,9 +153,26 @@ def chemical_sides(slots, structures):
                 side.extend(canonical[0].split(".") * coefficient)
     if missing:
         return None, {"reason": "missing_or_generic_structure", "participants": sorted(missing)}
-    sign = "LR" if first > second else "RL"
+    sign = "RL" if second > first else "LR"
     left, right = values if sign == "LR" else values[::-1]
     return (left, right, sign), None
+
+
+def commodity_sugar_isomerization(left, right):
+    """Structural gate for common five- and six-carbon sugar interconversion."""
+    if len(left) != 1 or len(right) != 1 or left == right:
+        return False
+    substrates = [component(value) for value in (left[0], right[0])]
+    if any(item is None for item in substrates):
+        return False
+    for mol, carbon, oxygen in substrates:
+        if (carbon not in (5, 6) or oxygen != carbon or not glycan_component(mol, carbon, oxygen)
+                or Chem.GetFormalCharge(mol) != 0 or mol.GetRingInfo().NumRings() > 1):
+            return False
+        hydrogen = sum(atom.GetTotalNumHs() for atom in mol.GetAtoms())
+        if hydrogen != 2 * carbon:
+            return False
+    return substrates[0][1:] == substrates[1][1:]
 
 
 def fingerprint_smiles(left, right, family):
@@ -203,6 +219,7 @@ def build_index(work):
         structures = {int(identifier.removeprefix("CHEBI:")): smiles
                       for identifier, smiles in csv.reader(handle, delimiter="\t")}
     dispositions = {}
+    usable_structures = 0
     reactions = []
     for master in sorted(inventory):
         if master not in catalog or master not in directions:
@@ -214,24 +231,40 @@ def build_index(work):
             dispositions[master] = unavailable if isinstance(unavailable, dict) else {"reason": unavailable}
             continue
         left, right, sign = sides
-        family = classify_hydrolysis(left, right)
-        if family is None:
-            dispositions[master] = {"reason": "outside_carbohydrate_or_short_ester_scope"}
+        if sorted(left) == sorted(right):
+            dispositions[master] = {"reason": "identical_standardized_sides", "complete_structure": True}
+            usable_structures += 1
             continue
-        try:
-            smiles, blocks = normalized_reaction(fingerprint_smiles(left, right, family))
-        except ValueError as exc:
-            dispositions[master] = {"reason": "fingerprint_unavailable", "detail": str(exc)}
+        usable_structures += 1
+        family = classify_hydrolysis(left, right)
+        if (family is None and re.search(r"\bEC:5\.3\.1\.\d+", ec)
+                and commodity_sugar_isomerization(left, right)):
+            family = "commodity_sugar_isomerization"
+        if family is None:
+            dispositions[master] = {"reason": "no_net_water" if left.count("O") == right.count("O") else
+                                   "outside_industrial_reaction_scope", "complete_structure": True}
             continue
         ids = directions[master]
-        reactions.append({
-            "master": master, "rhea": ids[sign], "direction": sign, "bidirectional": ids["BI"],
-            "opposite": ids["RL" if sign == "LR" else "LR"], "equation": equation,
-            "source_reaction_smiles": ">>".join(".".join(sorted(side)) for side in (left, right)),
-            "reaction_smiles": smiles, "family": family, "ec_in_equation": sorted(set(re.findall(r"EC:([\d.-]+)", ec))),
-            "source": f"https://www.rhea-db.org/rhea/{ids[sign]}", **pack_fingerprints(blocks),
-        })
-        dispositions[master] = {"reason": "fingerprinted", "rhea": ids[sign], "family": family}
+        orientations = [(left, right, sign)]
+        if family == "commodity_sugar_isomerization":
+            orientations.append((right, left, "RL"))
+        staged = []
+        try:
+            for first, second, direction in orientations:
+                smiles, blocks = normalized_reaction(fingerprint_smiles(first, second, family))
+                staged.append({
+                    "master": master, "rhea": ids[direction], "direction": direction, "bidirectional": ids["BI"],
+                    "opposite": ids["RL" if direction == "LR" else "LR"], "equation": equation,
+                    "source_reaction_smiles": ">>".join(".".join(sorted(side)) for side in (first, second)),
+                    "reaction_smiles": smiles, "family": family,
+                    "ec_in_equation": sorted(set(re.findall(r"EC:([\d.-]+)", ec))),
+                    "source": f"https://www.rhea-db.org/rhea/{ids[direction]}", **pack_fingerprints(blocks),
+                })
+        except ValueError as exc:
+            dispositions[master] = {"reason": "fingerprint_unavailable", "detail": str(exc), "complete_structure": True}
+            continue
+        reactions.extend(staged)
+        dispositions[master] = {"reason": "fingerprinted", "rhea": ids[sign], "family": family, "complete_structure": True}
     indexed = {item["master"] for item in reactions}
     protein_links = source_links(work / PROTEINS, indexed)
     ec_links = source_links(work / EC, indexed)
@@ -252,32 +285,34 @@ def build_index(work):
         "catalogue_missing_in_directions": len(set(inventory) - directions.keys()),
         "directions_missing_in_catalogue": len(directions.keys() - set(inventory)),
         "released_chebi_structures": len(structures),
+        "masters_with_standardizable_participants": usable_structures,
+        "indexed_masters": len(indexed),
+        "indexed_directed_records": len(reactions),
         "by_disposition": dict(Counter(reason["reason"] for reason in dispositions.values())),
         "indexed_by_family": dict(Counter(row["family"] for row in reactions)),
         "indexed_with_ec": sum(bool(row["ec"]) for row in reactions),
         "indexed_with_protein_annotation": sum(bool(row["protein_annotations"]) for row in reactions),
     }
-    return {"schema": 2, "scope": SCOPE, "rules_version": 2,
+    return {"schema": 2, "scope": SCOPE, "rules_version": 3,
             "built_at_utc": now(), "build_seconds": perf_counter() - started,
             "tools": {name: version(name) for name in ("drfp", "rdkit")},
             "source_files": sources, "coverage": coverage, "reactions": reactions}, dispositions
 
 
-def query_index(index, query, minimum):
-    if index["schema"] != 2 or index["scope"] != SCOPE:
+def resolve_query(index, query):
+    if index["schema"] != 2 or index["scope"] not in {SCOPE, LEGACY_SCOPE}:
         raise ValueError("Unsupported index scope")
-    if not 0 <= minimum <= 1:
-        raise ValueError("DRFP threshold must be between 0 and 1")
-    started = perf_counter()
     match = re.fullmatch(r"(?:RHEA:)?(\d+)", query.strip(), flags=re.I)
-    master, reoriented = None, False
+    found, reoriented = None, False
     if match:
         identifier = int(match[1])
-        found = next((rec for rec in index["reactions"] if identifier in
-                      {rec["master"], rec["rhea"], rec["opposite"], rec["bidirectional"]}), None)
+        exact = next((rec for rec in index["reactions"] if identifier == rec["rhea"]), None)
+        found = exact or next((rec for rec in index["reactions"] if identifier in
+                               {rec["master"], rec["opposite"], rec["bidirectional"]}), None)
         if found is None:
-            raise ValueError("Rhea reaction has no complete structure in the carbohydrate/short ester index")
-        master, smiles = found["master"], found["reaction_smiles"]
+            raise ValueError("Rhea reaction is outside the verified industrial chemistry index")
+        smiles = found["reaction_smiles"]
+        source_smiles = found.get("source_reaction_smiles", smiles)
         reoriented = identifier != found["rhea"]
     else:
         smiles, _ = normalized_reaction(query)
@@ -287,11 +322,27 @@ def query_index(index, query, minimum):
             left, right = right, left
             smiles = f"{'.'.join(left)}>>{'.'.join(right)}"
         family = classify_hydrolysis(left, right)
+        if family is None and index["scope"] == SCOPE and commodity_sugar_isomerization(left, right):
+            family = "commodity_sugar_isomerization"
         if family is None:
-            raise ValueError("Reaction is outside the carbohydrate/short ester hydrolysis index")
+            raise ValueError("Reaction is outside the verified industrial chemistry index")
+        source_smiles = smiles
         smiles = fingerprint_smiles(left, right, family)
-        same_reactions = [rec["master"] for rec in index["reactions"] if rec["reaction_smiles"] == smiles]
-        master = same_reactions[0] if len(same_reactions) == 1 else None
+        same_reactions = [rec for rec in index["reactions"] if rec["reaction_smiles"] == smiles]
+        found = same_reactions[0] if len(same_reactions) == 1 else None
+    if found:
+        source_smiles = found.get("source_reaction_smiles", source_smiles)
+    return {"record": found, "reaction_smiles": smiles, "source_reaction_smiles": source_smiles,
+            "hydrolysis_orientation_applied": reoriented}
+
+
+def query_index(index, query, minimum):
+    if not 0 <= minimum <= 1:
+        raise ValueError("DRFP threshold must be between 0 and 1")
+    started = perf_counter()
+    resolved = resolve_query(index, query)
+    record, smiles = resolved["record"], resolved["reaction_smiles"]
+    master = record["master"] if record else None
     matches = matching_reactions({"master": master, "reaction_smiles": smiles}, index, minimum)
     associations = {}
     for row in matches:
@@ -312,9 +363,11 @@ def query_index(index, query, minimum):
             })
         row["annotation_count"] = len(row["proteins"])
     matches.sort(key=lambda row: (-row["drfp_tanimoto"], row["rhea"]))
-    return {"input": query, "query_smiles": smiles, "hydrolysis_orientation_applied": reoriented,
-            "query_rhea_master": master,
-            "index_scope": SCOPE, "searched_master_reactions": len(index["reactions"]),
+    return {"input": query, "query_smiles": smiles,
+            "hydrolysis_orientation_applied": resolved["hydrolysis_orientation_applied"],
+            "query_rhea_master": master, "query_rhea_direction": record["rhea"] if record else None,
+            "index_scope": index["scope"], "searched_master_reactions": len({row["master"] for row in index["reactions"]}),
+            "searched_directed_records": len(index["reactions"]),
             "minimum_drfp_tanimoto": minimum, "search_seconds": perf_counter() - started,
             "association_source": index["source_files"][PROTEINS], "ec_source": index["source_files"][EC],
             "matched_reactions": matches, "proteins": list(associations.values())}
