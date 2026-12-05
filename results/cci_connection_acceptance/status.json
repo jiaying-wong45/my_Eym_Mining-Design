@@ -1,0 +1,6 @@
+{
+  "complete": true,
+  "route": "cci",
+  "gpu": "NVIDIA H100 80GB HBM3, 81559 MiB",
+  "cuda_visible_devices": "0"
+}
