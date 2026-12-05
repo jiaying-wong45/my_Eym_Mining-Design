@@ -1,0 +1,21 @@
+{
+  "verified": true,
+  "profiles_scanned": 53275,
+  "batches": 209,
+  "proteins_scanned": 18050,
+  "domain_hits": 31886,
+  "proteins_with_domain_hits": 15832,
+  "proteins_without_domain_hits": 2218,
+  "proteins_with_multiple_domain_hits": 7786,
+  "profiles_with_hits": 8245,
+  "scan_seconds": 416.9283201545477,
+  "validation_seconds": 0.738711300000432,
+  "files_sha256": {
+    "domains.jsonl.gz": "10b36ab883901afa331189f2f7523656e46feddb0f90845fc87db0eb15899048",
+    "batches.json": "0aee06189ec8da79b7f663fea14f5a206edfd82b8c96286cce29173587807556"
+  },
+  "status_sha256": "c5db79e70bd9439ad2473f31c182f0b1bf00692b0f9bbc6a3e1bfcfbf2dc242b",
+  "remote_log_sha256": "64b63f70e74424c5582b52aca98616c15b26e0c1e810db5724b37716335f1367",
+  "archive_sha256": "277356d1ceeba7ed3fc554bfe0ad58fdd87e52c26c1cf490cc90610dbc098f0e",
+  "library_sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa"
+}

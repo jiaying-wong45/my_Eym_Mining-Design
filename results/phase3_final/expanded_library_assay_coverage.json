@@ -1,0 +1,73 @@
+{
+  "scope": "Independent post-retrieval exact sequence coverage. No assay reference used to form the frozen library.",
+  "library_sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+  "sequences": 18050,
+  "cases": {
+    "cellobiose": {
+      "measured_positives": 2,
+      "present": 2,
+      "assay_proteins": {
+        "F4H7E6": {
+          "sequence_sha256": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+          "present": true,
+          "frozen_accessions": [
+            "F4H7E6"
+          ]
+        },
+        "F4H4T8": {
+          "sequence_sha256": "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+          "present": true,
+          "frozen_accessions": [
+            "F4H4T8"
+          ]
+        }
+      }
+    },
+    "ethyl_acetate": {
+      "measured_positives": 8,
+      "present": 0,
+      "assay_proteins": {
+        "EH4(67)": {
+          "sequence_sha256": "1bcdb21e347e673c6b3ac2a833c91cf8a72b9856c00714069884c2f733f5cf9f",
+          "present": false,
+          "frozen_accessions": []
+        },
+        "EH5(67)": {
+          "sequence_sha256": "11894d3f850d66de481338bf74e4178a05d66a549ccab0bde169856506bb31b5",
+          "present": false,
+          "frozen_accessions": []
+        },
+        "EH6(66)": {
+          "sequence_sha256": "f5defee146920dc750219900f4e629e19bd09ede722c0408d475aca2262b8f97",
+          "present": false,
+          "frozen_accessions": []
+        },
+        "EH10(58)": {
+          "sequence_sha256": "66beb1cd96028fd9e489eec1872ac38ecf055fb8311e5555061ff4e013fc1875",
+          "present": false,
+          "frozen_accessions": []
+        },
+        "EH12(51)": {
+          "sequence_sha256": "0b816ae6cb7cad054ec17ade2e48d185ff880ead05e84548932ba02aaa9d1f0f",
+          "present": false,
+          "frozen_accessions": []
+        },
+        "EH20(37)": {
+          "sequence_sha256": "a1ab549d414cdc40fd643bdfd00919128b11ad1fc13592bb761621710b3658a3",
+          "present": false,
+          "frozen_accessions": []
+        },
+        "EH23(34)": {
+          "sequence_sha256": "9bb6e4edd2f3061a6ce77462c51a0026bf2fb48cc85f36d26caacf193ef2f770",
+          "present": false,
+          "frozen_accessions": []
+        },
+        "EH29(31)": {
+          "sequence_sha256": "e74d37b8500a3c976f1459eaf46c8ad6513a90d39f0cedc5b149418cab33a1a6",
+          "present": false,
+          "frozen_accessions": []
+        }
+      }
+    }
+  }
+}
