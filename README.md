@@ -202,6 +202,12 @@ python run_agent.py drfp query RHEA:30680 --index results/drfp_expansion/reactio
 
 用一次目标输入调度彼此独立的四条通道。统一清单记录每条通道的结果路径、校验值和运行状态。默认 EzHit 通道只读取与反应输入及蛋白全长哈希匹配的已核验分数。使用原版长度处理需显式指定 `--ezhit-mode author`。[多物种验收和复跑命令](results/phase3_integration/README.md)
 
+### CCI 远程 GPU
+
+运行 `python tools/cci_job.py --check-connection` 检查 SSH 别名与单张 GPU。随后用 `python tools/cci_job.py <任务清单.json>` 提交任务或恢复跟踪。Codex 中这两条命令均通过平台审批的执行入口读取现有 SSH 配置并连接 CCI。
+
+`CCI_SSH_AUTHORIZATION_REQUIRED` 表示当前进程无法加载 SSH 别名，或 SSH 认证及主机密钥校验出错。恢复访问权限后可用原清单重试。`CCI_UNREACHABLE` 表示启动阶段的远程连接失败，确认尚未提交远端任务并告知用户后才使用 `--local-after-notice`。已提交的任务沿用原任务状态，重连时继续跟踪、校验和回传。
+
 ```powershell
 python run_agent.py mine all --target RHEA:30680 --config experiments/phase3_multispecies_hydrolysis.json --sources data/phase3_multispecies --library experiments/phase3_multispecies_protein_library.json.gz --output results/new_multispecies_run
 ```

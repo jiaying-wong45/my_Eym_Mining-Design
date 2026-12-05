@@ -1,0 +1,393 @@
+"""Run a prepared project job once on CCI, or on the notified local fallback."""
+
+import argparse
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
+from hashlib import file_digest, sha256
+from html import escape
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shlex
+import subprocess
+import tarfile
+from tempfile import TemporaryDirectory
+import time
+
+if __package__:
+    from .publish_job_results import publish_results
+else:
+    from publish_job_results import publish_results
+
+
+HOST = "my-cci-bio-wjy"
+REMOTE_ROOT = "/data/L202500764/codex-jobs"
+OPTIONS = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o",
+           "StrictHostKeyChecking=yes", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=2"]
+SHANGHAI = timezone(timedelta(hours=8))
+
+
+class LocalSSHError(RuntimeError):
+    """The launcher needs a working local SSH configuration or authorization."""
+
+
+def run(arguments, *, cwd=None, timeout=None):
+    return subprocess.run(arguments, cwd=cwd, check=True, timeout=timeout)
+
+
+def ssh(host, command, *, timeout=30):
+    return subprocess.run(["ssh", *OPTIONS, host, command], check=True, timeout=timeout,
+                          text=True, encoding="utf-8", errors="replace", capture_output=True).stdout
+
+
+def scp(source, destination):
+    run(["scp", *OPTIONS, str(source), str(destination)])
+
+
+def require_ssh_alias(host):
+    if host.casefold() != HOST.casefold():
+        return
+    try:
+        settings = subprocess.run(["ssh", "-G", host], check=True, timeout=10, text=True,
+                                  encoding="utf-8", errors="replace", capture_output=True).stdout
+    except (OSError, subprocess.SubprocessError) as error:
+        raise LocalSSHError("OpenSSH could not read its effective configuration") from error
+    options = dict(line.split(maxsplit=1) for line in settings.splitlines()
+                   if line.startswith(("hostname ", "proxyjump ", "proxycommand ")))
+    hostname = options.get("hostname", "")
+    proxy = any(options.get(name, "none").casefold() != "none" for name in ("proxyjump", "proxycommand"))
+    if not hostname or (hostname.casefold() == host.casefold() and not proxy):
+        raise LocalSSHError(f"OpenSSH did not load the configured alias {host}. Run the CCI launcher from a session "
+                            "authorized to read the existing user SSH configuration and credentials.")
+
+
+def connection_error(error):
+    reason = (getattr(error, "stderr", None) or str(error)).strip()
+    local_errors = ("permission denied", "host key verification failed", "identification has changed",
+                    "bad permissions", "no such identity", "no matching host key type", "bad configuration option")
+    if isinstance(error, OSError) or any(message in reason.casefold() for message in local_errors):
+        raise LocalSSHError(reason) from error
+    return reason
+
+
+def available_gpu(host):
+    output = ssh(host, "nvidia-smi --query-gpu=name --format=csv,noheader").splitlines()
+    devices = [device.strip() for device in output if device.strip()]
+    if len(devices) != 1:
+        raise ValueError(f"CCI is reachable with {len(devices)} visible GPUs. Expected exactly one.")
+    return devices[0]
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest()
+
+
+def project_path(root, raw):
+    pure = PurePosixPath(raw)
+    if not pure.parts or pure.is_absolute() or ".." in pure.parts or ":" in raw or "\\" in raw:
+        raise ValueError(f"Expected a project-relative path: {raw}")
+    path = (root / Path(*pure.parts)).resolve()
+    if not path.is_relative_to(root):
+        raise ValueError(f"Path escapes the project: {raw}")
+    return path
+
+
+@contextmanager
+def lock(path):
+    with path.open("a+b") as handle:
+        if handle.tell() == 0:
+            handle.write(b"\0")
+            handle.flush()
+        handle.seek(0)
+        if os.name == "nt":
+            import msvcrt
+
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def save_state(folder, **state):
+    temp = folder / ".route.json.tmp"
+    temp.write_text(json.dumps(state) + "\n", encoding="utf-8")
+    temp.replace(folder / "route.json")
+
+
+def finish_publication(root, target, folder, task, spec, page):
+    state = json.loads((folder / "route.json").read_text(encoding="utf-8"))
+    publication = state.get("publication")
+    view = state.get("monitor_view", {})
+    if not publication:
+        print(f"Publishing verified results to GitHub: {target}", flush=True)
+        if state["route"] == "cci" and page.is_file():
+            render_monitor(page, "已回传，正在同步到 GitHub", detail=str(target), **view)
+        try:
+            publication = publish_results(root, target, folder, task, spec.get("publish", {}))
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            if state["route"] == "cci" and page.is_file():
+                render_monitor(page, "已回传，等待 GitHub 同步", detail=str(error), finished=True, **view)
+            raise SystemExit(f"Results saved locally. GitHub publication pending: {error}\n"
+                             "Rerun the same job specification to retry publication only.") from error
+        save_state(folder, **{**state, "publication": publication})
+    print(f"Verified GitHub result: {publication['url']}", flush=True)
+    if state["route"] == "cci" and page.is_file():
+        render_monitor(page, "已回传并同步到 GitHub", detail=str(target),
+                       publication_url=publication["url"], finished=True, **view)
+
+
+def render_monitor(page, state, *, detail="", gpu="", progress="", log="", publication_url="", finished=False):
+    try:
+        metrics = json.loads(progress) if progress else {}
+        completed, total = int(metrics["completed"]), int(metrics["total"])
+        if total < 1 or not 0 <= completed <= total:
+            raise ValueError("Out-of-range progress")
+        update = (f"<strong>{completed:,} / {total:,}</strong>"
+                  f'<progress aria-label="任务进度" value="{completed}" max="{total}"></progress>')
+        if metrics.get("message"):
+            update += "<p>" + escape(str(metrics["message"])) + "</p>"
+    except (ValueError, TypeError, KeyError, OverflowError):
+        update = ""
+    refresh = "" if finished else '<meta http-equiv="refresh" content="15">'
+    publication = (f'<p><a href="{escape(publication_url, quote=True)}">查看 GitHub 结果</a></p>'
+                   if publication_url else "")
+    markup = f"""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">{refresh}
+<title>CCI 任务监控</title>
+<style>
+html {{ background:#10151c; color:#edf3fa; font:16px/1.55 system-ui,sans-serif }}
+main {{ margin:auto; max-width:880px; padding:clamp(16px,5vw,56px) }}
+h1 {{ font-size:clamp(1.7rem,5vw,2.6rem); margin:.25em 0 }}
+h2 {{ font-size:1.05rem; margin:0 0 10px }} .state {{ color:#8ae4cb; font-weight:700 }}
+section {{ margin:20px 0; padding:20px; border:1px solid #354459; background:#19232f; border-radius:14px }}
+progress {{ width:100%; display:block; margin:10px 0; accent-color:#8ae4cb }}
+pre {{ white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.5 ui-monospace,monospace }}
+.muted {{ color:#a9b9cc }}
+</style></head>
+<body><main><h1>CCI 任务监控</h1><p class="state">{escape(state)}</p>
+<p>{escape(detail)}</p><section>{update}<h2>GPU</h2>{escape(gpu or "等待服务器状态")}</section>
+<section><h2>最近日志</h2><pre>{escape(log or "等待任务输出")}</pre></section>
+{publication}
+<p class="muted">更新于 {escape(datetime.now(SHANGHAI).isoformat(timespec="seconds"))}</p>
+</main></body></html>
+"""
+    temporary = page.with_suffix(".html.tmp")
+    temporary.write_text(markup, encoding="utf-8")
+    temporary.replace(page)
+
+
+def remote_update(host, where):
+    observed = ssh(host, f"""cd {where} || exit 1
+printf '__STATE__\\n'; if test -s exit; then cat exit; else echo running; fi
+printf '__GPU__\\n'; nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total --format=csv,noheader
+printf '__PROGRESS__\\n'; if test -s progress.json; then head -c 16000 progress.json; printf '\\n'; fi
+printf '__LOG__\\n'; if test -s job.log; then tail -n 12 job.log | tail -c 9000; fi
+""")
+    sections = re.split(r"^__(STATE|GPU|PROGRESS|LOG)__[ \t]*$", observed, flags=re.MULTILINE)
+    return {name.lower(): value.strip() for name, value in zip(sections[1::2], sections[2::2])}
+
+
+def launch_script(command, output):
+    return f"""#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+job=$(pwd)
+exec >"$job/job.log" 2>&1
+finish() {{
+    code=$?
+    printf '%s\\n' "$code" >"$job/.exit.tmp"
+    mv -- "$job/.exit.tmp" "$job/exit"
+}}
+trap finish EXIT
+scratch=$(mktemp -d /tmp/codex-cci.XXXXXXXX)
+tar --no-same-owner --no-same-permissions -xf "$job/input.tar" -C "$scratch"
+cd "$scratch"
+export CUDA_VISIBLE_DEVICES=0
+export CCI_PROGRESS_FILE="$job/progress.json"
+{shlex.join(command)}
+test -d {shlex.quote(output)}
+tar -czf "$job/.result.tar.gz.tmp" -- {shlex.quote(output)}
+mv -- "$job/.result.tar.gz.tmp" "$job/result.tar.gz"
+(cd "$job"; sha256sum result.tar.gz > result.sha256)
+"""
+
+
+def prepare(host, remote, folder, inputs, command, output):
+    bundle = folder / "input.tar"
+    with tarfile.open(bundle, "w") as archive:
+        for relative, path, expected in inputs:
+            if digest(path) != expected:
+                raise ValueError(f"Input changed while preparing the job: {relative}")
+            archive.add(path, arcname=relative, recursive=False)
+    script = folder / "worker.sh"
+    script.write_text(launch_script(command, output), encoding="utf-8", newline="\n")
+    ssh(host, f"umask 077; mkdir -p -- {shlex.quote(remote)}; test ! -e {shlex.quote(remote + '/started')}")
+    scp(bundle, f"{host}:{remote}/input.tar")
+    scp(script, f"{host}:{remote}/worker.sh")
+    receipt = f"{digest(bundle)}  input.tar\n{digest(script)}  worker.sh\n"
+    ssh(host, f"cd {shlex.quote(remote)} && printf %s {shlex.quote(receipt)} | sha256sum --quiet -c -",
+        timeout=300)
+
+
+def process_remote(host, remote, folder, output, target, page):
+    where = shlex.quote(remote)
+    sent = False
+    last = ""
+    view = {"gpu": "", "progress": "", "log": ""}
+    while True:
+        try:
+            if not sent:
+                ssh(host, f"cd {where} && "
+                          "{ if mkdir started 2>/dev/null; then "
+                          "nohup bash worker.sh </dev/null >launch.log 2>&1 & fi; }")
+                sent = True
+            update = remote_update(host, where)
+            state = update.pop("state")
+            view.update(update)
+            if state != last:
+                print(f"CCI: {state}", flush=True)
+            last = state
+            if state != "running":
+                break
+            render_monitor(page, "正在 CCI 运行", **view)
+        except (OSError, subprocess.SubprocessError):
+            if last != "disconnected":
+                print("CCI connection interrupted. Tracking the same remote job on reconnect.", flush=True)
+            last = "disconnected"
+            render_monitor(page, "CCI 连接中断", detail="等待重新连接同一远端任务", **view)
+        time.sleep(15)
+
+    if state != "0":
+        render_monitor(page, "CCI 任务失败", detail=f"退出码 {state}", finished=True, **view)
+        raise SystemExit(f"CCI job exited with {state}.\n{view['log']}")
+    render_monitor(page, "计算完成，正在回传", **view)
+    package = folder / "result.tar.gz"
+    while True:
+        try:
+            expected = ssh(host, f"cd {where} && cat result.sha256").split()[0]
+            if not re.fullmatch(r"[0-9a-f]{64}", expected):
+                raise ValueError("Invalid CCI result checksum")
+            if not package.is_file() or digest(package) != expected:
+                partial = folder / ".result.tar.gz.part"
+                scp(f"{host}:{remote}/result.tar.gz", partial)
+                if digest(partial) != expected:
+                    raise ValueError("Downloaded result SHA-256 does not match CCI")
+                partial.replace(package)
+            break
+        except subprocess.SubprocessError:
+            print("CCI completed. Waiting to retry result download.", flush=True)
+            render_monitor(page, "计算完成，等待重新下载", **view)
+            time.sleep(15)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".cci-result-", dir=target.parent) as temp:
+        with tarfile.open(package) as archive:
+            archive.extractall(temp, filter="data")
+        project_path(Path(temp).resolve(), output).rename(target)
+    save_state(folder, route="cci", complete=True, sha256=expected, monitor=str(page), monitor_view=view)
+    render_monitor(page, "已回传并校验", detail=str(target), finished=True, **view)
+    print(f"Downloaded and verified: {target}", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("spec", type=Path, nargs="?")
+    parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--host", default=HOST)
+    parser.add_argument("--monitor-page", type=Path)
+    parser.add_argument("--check-connection", action="store_true", help="Verify effective SSH access and the visible GPU.")
+    parser.add_argument("--local-after-notice", action="store_true",
+                        help="Permit CPU only after notifying the user about this job's failed CCI connection")
+    args = parser.parse_args()
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.host):
+        parser.error("Expected an SSH alias or IP address")
+    if args.check_connection:
+        require_ssh_alias(args.host)
+        try:
+            print(f"Using CCI GPU: {available_gpu(args.host)}", flush=True)
+        except (OSError, subprocess.SubprocessError) as error:
+            raise SystemExit(f"CCI_CHECK_FAILED: {connection_error(error)}") from error
+        except ValueError as error:
+            parser.error(str(error))
+        return
+    if args.spec is None:
+        parser.error("A job specification is required unless checking the connection")
+    root = args.project.resolve()
+    spec = json.loads(args.spec.read_text(encoding="utf-8"))
+    output = spec["output"]
+    target = project_path(root, output)
+    inputs = [(name, project_path(root, name)) for name in spec.get("inputs", [])]
+    if any(not path.is_file() or path.is_relative_to(target) for _, path in inputs):
+        parser.error("Inputs must be existing files outside the job output directory")
+    inputs = [(name, path, digest(path)) for name, path in inputs]
+    signature = [spec, args.host, [(name, checksum) for name, _, checksum in inputs]]
+    task = sha256(json.dumps(signature, sort_keys=True).encode()).hexdigest()
+    workspace = root / ".cci-jobs"
+    folder = workspace / task
+    folder.mkdir(parents=True, exist_ok=True)
+    remote = f"{REMOTE_ROOT}/{task}"
+    with lock(workspace / "dispatch.lock"):
+        receipt = folder / "route.json"
+        state = json.loads(receipt.read_text()) if receipt.exists() else {}
+        page = (args.monitor_page or Path(state.get("monitor", folder / "monitor.html"))).resolve()
+        if state.get("complete") and target.is_dir():
+            print(f"Existing completed result: {target}", flush=True)
+            if state.get("route") == "cci" and page.is_file():
+                print(f"CCI monitor: {page}", flush=True)
+            finish_publication(root, target, folder, task, spec, page)
+            return
+        if target.exists():
+            parser.error(f"Output already exists. Use a new output path or verify the existing result: {target}")
+        if state.get("route") == "cci":
+            require_ssh_alias(args.host)
+            page.parent.mkdir(parents=True, exist_ok=True)
+            print(f"CCI monitor: {page}", flush=True)
+            process_remote(args.host, remote, folder, output, target, page)
+            finish_publication(root, target, folder, task, spec, page)
+            return
+        if state.get("route") == "local":
+            parser.error("A local worker was already started for this job. Check it before retrying.")
+        require_ssh_alias(args.host)
+        try:
+            ssh(args.host, "true")
+        except (OSError, subprocess.SubprocessError) as error:
+            reason = connection_error(error)
+            if not args.local_after_notice:
+                raise SystemExit(f"CCI_UNREACHABLE: {reason}\nNotify the user before rerunning with --local-after-notice.")
+            print(f"CCI unreachable. Using the notified local CPU fallback: {reason}", flush=True)
+            save_state(folder, route="local", complete=False)
+            run(spec["local"], cwd=root)
+            if not target.is_dir():
+                raise ValueError(f"Local CPU task did not create its output: {target}")
+            save_state(folder, route="local", complete=True)
+            finish_publication(root, target, folder, task, spec, page)
+            return
+        try:
+            gpu = available_gpu(args.host)
+        except (OSError, subprocess.SubprocessError) as error:
+            raise SystemExit(f"CCI_GPU_CHECK_FAILED: {connection_error(error)}") from error
+        except ValueError as error:
+            parser.error(str(error))
+        print(f"Using CCI GPU: {gpu}", flush=True)
+        page.parent.mkdir(parents=True, exist_ok=True)
+        render_monitor(page, "正在上传 CCI 输入", gpu=gpu)
+        print(f"CCI monitor: {page}", flush=True)
+        try:
+            prepare(args.host, remote, folder, inputs, spec["remote"], output)
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            render_monitor(page, "CCI 输入上传失败", detail=str(error), finished=True, gpu=gpu)
+            raise
+        save_state(folder, route="cci", complete=False, monitor=str(page))
+        process_remote(args.host, remote, folder, output, target, page)
+        finish_publication(root, target, folder, task, spec, page)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except LocalSSHError as error:
+        raise SystemExit(f"CCI_SSH_AUTHORIZATION_REQUIRED: {error}") from error
