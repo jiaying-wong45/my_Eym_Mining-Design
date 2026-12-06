@@ -100,17 +100,20 @@ def additional_tables(root):
         by_m[row["mode"],row["method"],row["k"]].append((row["dataset_id"], float(row["macro_recall"])))
     li_dir = root / "fixed_a03_li"
     li_receipt = li_dir / "evaluation_receipt.json"
-    if li_receipt.is_file():
-        li = json.loads(li_receipt.read_bytes())
+    for mode, directory in (("fixed", li_dir), ("open", li_dir / "open_frozen_v2")):
+        receipt = directory / "evaluation_receipt.json"
+        if not receipt.is_file():
+            continue
+        li = json.loads(receipt.read_bytes())
         li_recall = "recall_at_k.csv"
-        if digest(li_dir / li_recall) != li["files"][li_recall]:
-            raise ValueError("A03 Top-K results differ from their fixed-assay receipt")
+        if digest(directory / li_recall) != li["files"][li_recall]:
+            raise ValueError("A03 Top-K results differ from the corresponding assay receipt")
         by_method = defaultdict(list)
-        for row in read(li_dir, li_recall):
-            if row["scope"] == "historical_purified_AT_panel" and row["recall"]:
+        for row in read(directory, li_recall):
+            if (mode == "open" or row["scope"] == "historical_purified_AT_panel") and row["recall"]:
                 by_method[row["method"], row["k"]].append(float(row["recall"]))
         for (method, k), values in by_method.items():
-            by_m["fixed", method, k].append(("A03", mean(values)))
+            by_m[mode, method, k].append(("A03", mean(values)))
     write_csv(root / "overall_dataset_macro.csv", [{"mode": mode, "method": method, "top_k": k,
         "datasets": ";".join(ds for ds,_ in rows), "dataset_count": len(rows),
         "equal_weight_dataset_macro_recall": mean(value for _,value in rows)} for (mode,method,k),rows in sorted(by_m.items())])
@@ -150,6 +153,8 @@ def additional_tables(root):
                 "Three Li 2020 substrate assays with native R0, R2 and R3; R1 off-target curated projection; "
                 "reaction-level EzHit exposure confirmed for all three"
             )
+            if (li_dir / "open_frozen_v2/evaluation_receipt.json").is_file():
+                row["open_retrieval_existing_runs"] = "Three frozen open replays; see method scopes in A03 open results"
         if row["dataset_id"] == "B01" and (root / "fixed_b01_ppest/evaluation_receipt.json").is_file():
             row["fixed_panel_status"] = (
                 "R2 and native R3 scored three fixed PpEST substrate panels against quantitative author mean MaxV; "
@@ -201,6 +206,19 @@ def workbook_data(root):
              ("assay_id", "scope", "method", "k", "candidates", "detected", "label_coverage", "recall",
               "precision_at_k", "precision_status")),
         ])
+    open_a03 = "fixed_a03_li/open_frozen_v2/"
+    if (root / (open_a03 + "evaluation_receipt.json")).is_file():
+        tables.extend([
+            ("A03 开放式命中", open_a03 + "experimental_hit_rate.csv",
+             ("assay_id", "rhea", "method", "candidates", "detected", "not_detected", "unlabelled",
+              "label_coverage", "eligible_positives", "recall", "unique_candidates", "unique_detected")),
+            ("A03 开放阳性覆盖", open_a03 + "assay_search_space_audit.csv",
+             ("assay_id", "rhea", "frozen_proteins", "experiment_sequences", "experiment_sequences_in_library",
+              "experiment_positives", "positive_in_library", "positive_outside_library", "positive_coverage")),
+        ])
+        numeric.update({"unique_candidates", "unique_detected", "frozen_proteins", "experiment_sequences",
+                        "experiment_sequences_in_library", "experiment_positives", "positive_in_library",
+                        "positive_outside_library", "positive_coverage"})
     return [{"sheet": name, "headers": list(fields), "rows": [[number(row.get(field)) if field in numeric else row.get(field) or None
              for field in fields] for row in read(root, file)]} for name,file,fields in tables]
 
@@ -516,12 +534,66 @@ def report(root, rates):
                     " [两两组合](fixed_a03_li/fixed_panel_pairwise.csv) · [按类群分组](fixed_a03_li/family_generalization.csv)"])
         out.extend(["", f"训练或验证归档发现 {proof['exact_archive_sequence_hits']} 条精确序列重合，按同源阈值共剔除 "
             f"{proof['archive_homology_removed']} 条。三个反应都有正向训练暴露，过滤后的结果属于敏感性分析。"
-            f"现行开放库仅覆盖该固定面板的 {source['panel_in_frozen_library']} 条序列，尚无三项反应的全库对照。"
+            f"现行开放库覆盖该固定面板的 {source['panel_in_frozen_library']} 条序列。"
             "二分类沿用 Goldman 原处理规则。原始筛选的温度、pH 和读数单位仍待核对。"
             " [A03 固定面板命中](fixed_a03_li/experimental_hit_rate.csv) · [Top-K](fixed_a03_li/precision_at_k.csv)"
             " · [逐对暴露](fixed_a03_li/sequence_reaction_exposure.csv) · [移除通道](fixed_a03_li/fixed_panel_leave_one_out.csv)"
             " · [检索收据](fixed_a03_li/retrieval_receipt.json)"
             f" · [Li 2020]({source['paper']})", ""])
+    open_a03 = li_dir / "open_frozen_v2"
+    if (open_a03 / "evaluation_receipt.json").is_file():
+        proof = json.loads((open_a03 / "evaluation_receipt.json").read_bytes())
+        space = read(open_a03, "assay_search_space_audit.csv")
+        rates_by_assay = {(row["assay_id"], row["method"]): row for row in read(open_a03, "experimental_hit_rate.csv")}
+        providers = {row["assay_id"]: row for row in read(open_a03, "channel_completion.csv")
+                     if row["method"] == "R0_live_provider_replay"}
+        uniprot = {row["assay_id"]: row for row in read(open_a03, "channel_completion.csv")
+                   if row["method"] == "R0_live_uniprot"}
+        names = {"l_alanine_transamination": "L-丙氨酸", "l_aspartate_transamination": "L-天冬氨酸",
+                 "l_valine_transamination": "L-缬氨酸"}
+        out.extend(["", "#### Li 2020 转氨酶开放式对照", "",
+            f"三个反应使用同一 {proof['database']['sequences']:,} 条冻结库。"
+            f"EzHit 在 CCI 完成 {proof['sequence_scores']:,} 条全长序列的五检查点评分，"
+            f"其中 {proof['reused_fixed_sequences']} 条和固定面板的既有评分逐项一致。"
+            "R2 使用同一蛋白库的 MMseqs2 和已核验的全 Pfam-A 扫描。", "",
+            "| 反应 | 实验阳性在库 / 全部 | R0 候选 / 检出 | R1 候选 / 检出 | R2 候选 / 检出 | R3 候选 / 检出 |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |"])
+        for row in space:
+            name = row["assay_id"]
+            r0 = next(code for code, complete in (
+                ("R0_live_provider_replay", providers[name]["complete"]),
+                ("R0_live_uniprot", uniprot[name]["complete"]), ("R0_frozen", "True")) if complete == "True")
+            cells = []
+            for code in (r0, "R1", "R2", "R3"):
+                method = rates_by_assay.get((name, code))
+                cells.append(f"{method['candidates']} / {method['detected']}" if method else "不可估计")
+            out.append(f"| {names[name]} | {row['positive_in_library']} / {row['experiment_positives']} | "
+                       + " | ".join(cells) + " |")
+        complete_live = sum(row["complete"] == "True" for row in providers.values())
+        complete_uniprot = sum(row["complete"] == "True" for row in uniprot.values())
+        leave = read(open_a03, "leave_one_out.csv")
+        union_counts = {row["assay_id"]: int(row["detected"]) for row in leave if not row["removed_channel"]}
+        eligible = sum(int(row["positive_in_library"]) for row in space)
+        detected = sum(union_counts.values())
+        out.extend(["", f"三项普通入口的在线注释返回不可用，预先指定 Rhea–EC 后单独调用原生在线流程，"
+            f"UniProt 和 NCBI 均完成的收据覆盖 {complete_live}/{len(providers)} 项，"
+            f"独立核验到完整 UniProt 分页 {complete_uniprot}/{len(uniprot)} 项。"
+            "R0 使用相应的完整双库结果、完整 UniProt 结果，或冻结库中已有的 Rhea 与完整 EC 记录。"
+            "入库阳性用于召回分母，未入库的阳性和无对应试验记录的候选保留各自状态。"
+            " [开放式命中表](fixed_a03_li/open_frozen_v2/experimental_hit_rate.csv) · [范围审计](fixed_a03_li/open_frozen_v2/assay_search_space_audit.csv)"
+            " · [通道状态](fixed_a03_li/open_frozen_v2/channel_completion.csv) · [阳性原生排名](fixed_a03_li/open_frozen_v2/in_scope_lab_assays.csv)", "",
+            f"按酶–反应配对计算，四通道并集召回了 {detected}/{eligible} 个库内实测阳性。"
+            "同一序列可在不同反应中有不同标签。两两组合和逐一移除均按反应分别计算。"
+            " [两两组合](fixed_a03_li/open_frozen_v2/pairwise.csv) · [逐一移除](fixed_a03_li/open_frozen_v2/leave_one_out.csv)", ""])
+        ncbi_probe = open_a03 / "ncbi_provider_counts.json"
+        if ncbi_probe.is_file():
+            ncbi_queries = json.loads(ncbi_probe.read_bytes())["searches"]
+            totals = [row["provider_reported_count"] for row in ncbi_queries
+                      if row["route"] == "ec" and row.get("provider_reported_count") is not None]
+            if len(totals) == len(space):
+                out.extend([f"NCBI 的三项 EC 查询分别报告 {', '.join(f'{value:,}' for value in totals)} 个上游匹配。"
+                    "这些计数用于诊断下载规模，未纳入候选池或评估分母。"
+                    " [NCBI 查询收据](fixed_a03_li/open_frozen_v2/ncbi_provider_counts.json)", ""])
     out.extend(["", "训练暴露过滤表保留原始结果以供对照。乙酸乙酯的同反应训练暴露使该任务退出严格评估。其余可开展的过滤敏感性只剔除已观测到的暴露，残余暴露状态仍为未知。",
         "", "[暴露过滤敏感性](exposure_filtered_sensitivity.csv) · [固定面板可用范围](fixed_panel_availability.csv)", "",
         "Top-K 表同时给出覆盖率与已测阳性比例。标准 Precision@K 仅在达到 K 条且标签完整时提供。首个检出之前已有未测记录时，MRR 记为不可估计。连续活性统计只在同一底物、同一实验端点内计算。", "",
@@ -553,6 +625,10 @@ def report(root, rates):
         "python -m tools.phase3_li_panel",
         "python -m tools.phase3_li_compare retrieve --online",
         "python -m tools.phase3_li_compare exposure", "python -m tools.phase3_li_compare evaluate",
+        "python -m tools.phase3_li_open retrieve",
+        "python -m tools.phase3_li_open live-uniprot",
+        "python -m tools.phase3_li_open live-providers",
+        "python -m tools.phase3_li_open evaluate",
         "python -m tools.phase3_yang_labels <Oxford GTPredict_All_Data.zip 或原始受体 XLS>",
         "python -m tools.phase3_benchmark_eligibility", "python -m tools.phase3_ablation_deliverables", "```", ""])
     path.write_text(current.rstrip()+"\n"+"\n".join(out),encoding="utf-8")

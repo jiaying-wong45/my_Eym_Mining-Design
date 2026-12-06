@@ -198,7 +198,24 @@ A02 的 DRFP 结构匹配没有落入现有具备蛋白检索支撑的反应范�
 
 按表内顺序，R2 相比 R0 分别补回 3、1、6 条实测阳性。这三项的 R0 阳性均已包含在 R2 结果中。R2 在 3 个有实测阳性的底物–类群组合中没有召回阳性。每项反应只有一个独立参考类群，参考类群移除后缺少剩余种子，无法评价严格家族留出。 [两两组合](fixed_a03_li/fixed_panel_pairwise.csv) · [按类群分组](fixed_a03_li/family_generalization.csv)
 
-训练或验证归档发现 5 条精确序列重合，按同源阈值共剔除 21 条。三个反应都有正向训练暴露，过滤后的结果属于敏感性分析。现行开放库仅覆盖该固定面板的 2 条序列，尚无三项反应的全库对照。二分类沿用 Goldman 原处理规则。原始筛选的温度、pH 和读数单位仍待核对。 [A03 固定面板命中](fixed_a03_li/experimental_hit_rate.csv) · [Top-K](fixed_a03_li/precision_at_k.csv) · [逐对暴露](fixed_a03_li/sequence_reaction_exposure.csv) · [移除通道](fixed_a03_li/fixed_panel_leave_one_out.csv) · [检索收据](fixed_a03_li/retrieval_receipt.json) · [Li 2020](https://doi.org/10.1021/acscatal.0c01895)
+训练或验证归档发现 5 条精确序列重合，按同源阈值共剔除 21 条。三个反应都有正向训练暴露，过滤后的结果属于敏感性分析。现行开放库覆盖该固定面板的 2 条序列。二分类沿用 Goldman 原处理规则。原始筛选的温度、pH 和读数单位仍待核对。 [A03 固定面板命中](fixed_a03_li/experimental_hit_rate.csv) · [Top-K](fixed_a03_li/precision_at_k.csv) · [逐对暴露](fixed_a03_li/sequence_reaction_exposure.csv) · [移除通道](fixed_a03_li/fixed_panel_leave_one_out.csv) · [检索收据](fixed_a03_li/retrieval_receipt.json) · [Li 2020](https://doi.org/10.1021/acscatal.0c01895)
+
+
+#### Li 2020 转氨酶开放式对照
+
+三个反应使用同一 18,050 条冻结库。EzHit 在 CCI 完成 18,050 条全长序列的五检查点评分，其中 2 条和固定面板的既有评分逐项一致。R2 使用同一蛋白库的 MMseqs2 和已核验的全 Pfam-A 扫描。
+
+| 反应 | 实验阳性在库 / 全部 | R0 候选 / 检出 | R1 候选 / 检出 | R2 候选 / 检出 | R3 候选 / 检出 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| L-丙氨酸 | 2 / 19 | 4 / 0 | 0 / 0 | 74 / 0 | 10 / 0 |
+| L-天冬氨酸 | 0 / 8 | 7 / 0 | 0 / 0 | 74 / 0 | 4687 / 0 |
+| L-缬氨酸 | 2 / 12 | 7 / 2 | 0 / 0 | 14 / 2 | 4 / 0 |
+
+三项普通入口的在线注释返回不可用，预先指定 Rhea–EC 后单独调用原生在线流程，UniProt 和 NCBI 均完成的收据覆盖 0/3 项，独立核验到完整 UniProt 分页 3/3 项。R0 使用相应的完整双库结果、完整 UniProt 结果，或冻结库中已有的 Rhea 与完整 EC 记录。入库阳性用于召回分母，未入库的阳性和无对应试验记录的候选保留各自状态。 [开放式命中表](fixed_a03_li/open_frozen_v2/experimental_hit_rate.csv) · [范围审计](fixed_a03_li/open_frozen_v2/assay_search_space_audit.csv) · [通道状态](fixed_a03_li/open_frozen_v2/channel_completion.csv) · [阳性原生排名](fixed_a03_li/open_frozen_v2/in_scope_lab_assays.csv)
+
+按酶–反应配对计算，四通道并集召回了 2/4 个库内实测阳性。同一序列可在不同反应中有不同标签。两两组合和逐一移除均按反应分别计算。 [两两组合](fixed_a03_li/open_frozen_v2/pairwise.csv) · [逐一移除](fixed_a03_li/open_frozen_v2/leave_one_out.csv)
+
+NCBI 的三项 EC 查询分别报告 85,827, 205,753, 257,594 个上游匹配。这些计数用于诊断下载规模，未纳入候选池或评估分母。 [NCBI 查询收据](fixed_a03_li/open_frozen_v2/ncbi_provider_counts.json)
 
 
 训练暴露过滤表保留原始结果以供对照。乙酸乙酯的同反应训练暴露使该任务退出严格评估。其余可开展的过滤敏感性只剔除已观测到的暴露，残余暴露状态仍为未知。
@@ -243,6 +260,10 @@ python -m tools.phase3_li_panel
 python -m tools.phase3_li_compare retrieve --online
 python -m tools.phase3_li_compare exposure
 python -m tools.phase3_li_compare evaluate
+python -m tools.phase3_li_open retrieve
+python -m tools.phase3_li_open live-uniprot
+python -m tools.phase3_li_open live-providers
+python -m tools.phase3_li_open evaluate
 python -m tools.phase3_yang_labels <Oxford GTPredict_All_Data.zip 或原始受体 XLS>
 python -m tools.phase3_benchmark_eligibility
 python -m tools.phase3_ablation_deliverables

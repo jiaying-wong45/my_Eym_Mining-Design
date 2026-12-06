@@ -19,7 +19,7 @@ def configured_profile():
     return selected if selected.is_file() else None
 
 
-def run_cci(profile, bundle, library, queries, log, report=None):
+def run_cci(profile, bundle, library, queries, log, report=None, *, reuse_full=None):
     """Use the same job manifest on retry and keep the returned score bundle intact."""
     options = read_json(profile)
     required = ("python", "model", "weight_cache")
@@ -41,6 +41,13 @@ def run_cci(profile, bundle, library, queries, log, report=None):
                "--threads", "8", "--max-tokens", "3000", "--model", options["model"], "--weight-cache",
                options["weight_cache"], "--dependencies", "unused", "--library", library_name,
                "--query-file", query_name, "--output", destination, "--seal", "--agent-contract"]
+    inputs = [library_name, query_name]
+    reuse_artifacts = []
+    if reuse_full is not None:
+        reuse_names = ("status.json", "resume_validation.json", "scores.sqlite3")
+        inputs.extend(relative(reuse_full / name) for name in reuse_names)
+        command.extend(("--reuse-full", relative(reuse_full)))
+        reuse_artifacts.append("cross_library_reuse.json")
     if not manifest.is_file():
         # Freeze runnable sources so a later edit cannot change the identity of a submitted job.
         sources = []
@@ -50,11 +57,13 @@ def run_cci(profile, bundle, library, queries, log, report=None):
             frozen.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, frozen)
             sources.append(relative(frozen))
-        write_json(manifest, {"inputs": [library_name, query_name, *sources], "output": destination, "remote": command,
+        write_json(manifest, {"inputs": [*inputs, *sources], "output": destination, "remote": command,
                           "local": ["python", "-c", "raise SystemExit('Use the configured agent CPU backend')"],
                           "publish": {"directory": f"results/ezhit_agent_runs/{bundle.name}",
                                       "files": ["status.json", "resume_validation.json", "scores.sqlite3", "batches.json",
-                                                "run_config.json", "fusion.tsv", "checkpoints.tsv", "per_protein.tsv"]}})
+                                                "run_config.json", "fusion.tsv", "checkpoints.tsv", "per_protein.tsv", *reuse_artifacts]}})
+    elif reuse_full is not None and command != read_json(manifest)["remote"]:
+        raise ValueError("CCI resume must use the original scoring and reuse inputs")
     environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "Never", "PYTHONIOENCODING": "utf-8"}
     launch = [sys.executable, "-u", str(ROOT / "tools" / "cci_job.py"), str(manifest), "--monitor-page", str(monitor)]
     with log.open("a", encoding="utf-8", buffering=1) as stream:

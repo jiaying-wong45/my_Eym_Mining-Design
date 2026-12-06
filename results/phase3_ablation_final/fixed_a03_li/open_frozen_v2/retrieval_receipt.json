@@ -1,0 +1,130 @@
+{
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "assays": {
+    "l_alanine_transamination": {
+      "rhea": 19454,
+      "R0_live": "unavailable",
+      "R0_frozen": {
+        "file": "r0_frozen.json.gz",
+        "sha256": "5cf6e3b07e2edfe78a821ec7ac1aa6cd1f183dce27e5fce38fdb862ca01a046b",
+        "candidates": 3,
+        "seconds": 5.290000990498811e-05,
+        "complete": true,
+        "scope": "Rhea and full EC on the archived sources in the frozen library"
+      },
+      "R1": {
+        "file": "r1.json.gz",
+        "sha256": "15a60fe9599316b767a8b8be4d0141d2445efdcb8290884c3ee08b162d404981",
+        "candidates": 0,
+        "seconds": 1.2726710999995703,
+        "complete": true,
+        "association_scope": "archived_industrial_in_frozen_library",
+        "structural_matches": 75,
+        "directed_records": 26250,
+        "candidate_count_before_removing_target": 0,
+        "excluded_same_reaction_directions": [
+          19453,
+          19454,
+          19455,
+          19456
+        ]
+      },
+      "R2": {
+        "file": "r2.json.gz",
+        "sha256": "1add72351f7992d1ec3ef56c3f428b610a497ccf3066486840dd4c726d99730d",
+        "candidates": 74,
+        "seconds": 3.726092199998675,
+        "complete": true,
+        "status": "complete",
+        "seed_fixed_receipt_sha256": "9f440033875540a83ced4cf3a87c9560943c690d340b5089fd075496f597c143",
+        "native_receipt_sha256": "b51fb787bf2ba50e81e6e9c35182eafd50f6d8ecd0d0c2184a2fa6ddfd1dfea5"
+      }
+    },
+    "l_aspartate_transamination": {
+      "rhea": 21825,
+      "R0_live": "unavailable",
+      "R0_frozen": {
+        "file": "r0_frozen.json.gz",
+        "sha256": "2c8c63c6b78105db928c3bf37a971994d0a8ae37c6981c4aa0dce4ef754b03ad",
+        "candidates": 7,
+        "seconds": 5.77000027988106e-05,
+        "complete": true,
+        "scope": "Rhea and full EC on the archived sources in the frozen library"
+      },
+      "R1": {
+        "file": "r1.json.gz",
+        "sha256": "15a60fe9599316b767a8b8be4d0141d2445efdcb8290884c3ee08b162d404981",
+        "candidates": 0,
+        "seconds": 1.2838412999990396,
+        "complete": true,
+        "association_scope": "archived_industrial_in_frozen_library",
+        "structural_matches": 4,
+        "directed_records": 26250,
+        "candidate_count_before_removing_target": 0,
+        "excluded_same_reaction_directions": [
+          21824,
+          21825,
+          21826,
+          21827
+        ]
+      },
+      "R2": {
+        "file": "r2.json.gz",
+        "sha256": "cd256c7a6e8fafb89b1e1680ec726caad0f652d77bb144fb3bcad03c8d0e7376",
+        "candidates": 74,
+        "seconds": 3.1264762000064366,
+        "complete": true,
+        "status": "complete",
+        "seed_fixed_receipt_sha256": "9df78e07445de847eb45d85ba1fd55957f2689d11976b33155ceb446b0284788",
+        "native_receipt_sha256": "3ca4d07236ce35e50278cbee75de4306a99336da027e10605361b22644e92a6e"
+      }
+    },
+    "l_valine_transamination": {
+      "rhea": 24814,
+      "R0_live": "unavailable",
+      "R0_frozen": {
+        "file": "r0_frozen.json.gz",
+        "sha256": "9b89e0d9c6bbe0680332ea63d208216dab9abc9f551fa1cc0167739c3669fb15",
+        "candidates": 7,
+        "seconds": 0.00015100000018719584,
+        "complete": true,
+        "scope": "Rhea and full EC on the archived sources in the frozen library"
+      },
+      "R1": {
+        "file": "r1.json.gz",
+        "sha256": "15a60fe9599316b767a8b8be4d0141d2445efdcb8290884c3ee08b162d404981",
+        "candidates": 0,
+        "seconds": 1.205505899997661,
+        "complete": true,
+        "association_scope": "archived_industrial_in_frozen_library",
+        "structural_matches": 45,
+        "directed_records": 26250,
+        "candidate_count_before_removing_target": 0,
+        "excluded_same_reaction_directions": [
+          24813,
+          24814,
+          24815,
+          24816
+        ]
+      },
+      "R2": {
+        "file": "r2.json.gz",
+        "sha256": "30e5bc80459a73e7756561e8b62e3e3c481bd68f1fcb2efba3db63728116604f",
+        "candidates": 14,
+        "seconds": 3.40755089999584,
+        "complete": true,
+        "status": "complete",
+        "seed_fixed_receipt_sha256": "1f29d9d805b919348ccf9286a1f9816dad73a9a225f3bd5ffe72f439d26b2da0",
+        "native_receipt_sha256": "d7313dec87fa4af3f8246e04ae2c30403f040780906af546ea6ca9f3bf7982a7"
+      }
+    }
+  },
+  "fixed_test_sequences_excluded_from_r2_seeds": 25
+}

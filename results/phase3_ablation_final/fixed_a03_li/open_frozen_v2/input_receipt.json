@@ -1,0 +1,18 @@
+{
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "query_sha256": "9274efc2a8f16df7f1b94054c40e74421a4b51e757ef6b82ba59c77aeb8d9fe2",
+  "fixed_score_database_sha256": "eb098d9139b0204e8fe03891b3a46d8b022d02420c977428583303e3a373d264",
+  "fixed_panel_assay_source": "https://doi.org/10.1021/acscatal.0c01895",
+  "expected_reuse_sequences": [
+    "bcbd4d7c228a17ac4656bb9f57febecbe5bee1ac0b6636c2bfa4a4c23b30b298",
+    "f2580a005db145ececd2b2afbdcdac179aa9892c0567c824ff1f9cef15792786"
+  ],
+  "labelling_protocol": "historical labels joined only after independent retrieval by exact sequence and reaction"
+}

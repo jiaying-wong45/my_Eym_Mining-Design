@@ -1,0 +1,25 @@
+﻿mode,dataset_id,assay_id,rhea,scope,review,accession,family,model,score,rank_low,rank_high
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,H7C6A4,class IV,seed40,1.5907815395621583e-05,15349,15349
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,H7C6A4,class IV,seed41,9.371792111778632e-05,14952,14952
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,H7C6A4,class IV,seed42,2.516004678909667e-05,13132,13132
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,H7C6A4,class IV,seed43,3.125125758174363e-08,17240,17240
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,H7C6A4,class IV,seed44,6.433893759094644e-06,14047,14047
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,H7C6A4,class IV,fusion,2.8250186005607247e-05,15398,15398
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,P39576,class IV,seed40,1.525515199318761e-05,15399,15399
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,P39576,class IV,seed41,0.00015299940423574299,14415,14415
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,P39576,class IV,seed42,7.457435458491091e-06,14672,14672
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,P39576,class IV,seed43,1.195173116030901e-08,17437,17437
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,P39576,class IV,seed44,3.980901965405792e-06,14588,14588
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,P39576,class IV,fusion,3.594096779124811e-05,15161,15161
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,H7C6A4,class IV,seed40,0.00018890549836214632,7090,7090
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,H7C6A4,class IV,seed41,0.001474879332818091,10631,10631
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,H7C6A4,class IV,seed42,0.0005910109030082822,6865,6865
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,H7C6A4,class IV,seed43,4.813283339899499e-06,13448,13448
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,H7C6A4,class IV,seed44,0.000851320568472147,5843,5843
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,H7C6A4,class IV,fusion,0.0006221859366632998,10125,10125
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,P39576,class IV,seed40,5.666288052452728e-05,9062,9062
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,P39576,class IV,seed41,0.0007614564965479076,11716,11716
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,P39576,class IV,seed42,8.921405242290348e-05,10438,10438
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,P39576,class IV,seed43,1.1007950888597406e-06,14680,14680
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,P39576,class IV,seed44,0.00010605797433527187,9283,9283
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,P39576,class IV,fusion,0.00020289844542276114,11980,11980

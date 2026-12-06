@@ -1,0 +1,83 @@
+{
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "model_contract": {
+    "database_sha256": "9ea541504efa23793582328c46aa0d12440610bda497386aa2e485e0d7422df2",
+    "contract_sha256": "80dbd95238f0ae79561a5467c526123f31d4e12558d2ff15cb68ded8d3204df2",
+    "source_library_sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "assets": {
+      "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+      "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+      "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+      "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+      "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+      "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+      "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+      "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+      "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+      "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+      "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+      "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+    },
+    "revisions": {
+      "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+      "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+      "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+    },
+    "reaction_features": {
+      "standardize_smiles": true,
+      "uncharge": true,
+      "filter_charged_single_atom": true
+    },
+    "feature_versions": {
+      "recipe": "native_full_fp32_author_reaction_v1",
+      "rdkit": "2026.9.2",
+      "drfp": "0.3.7"
+    },
+    "checkpoints": [
+      "checkpoints/binarycls_best_val_seed40.pt",
+      "checkpoints/binarycls_best_val_seed41.pt",
+      "checkpoints/binarycls_best_val_seed42.pt",
+      "checkpoints/binarycls_best_val_seed43.pt",
+      "checkpoints/binarycls_best_val_seed44.pt"
+    ],
+    "precision": "float32",
+    "original_author_input_limit_aa": 1022,
+    "source_bundle_proteins": 18050
+  },
+  "completed_open_queries": 3,
+  "retrieval_receipt_sha256": "9be00eb4352ba5e66cebc487d9f39a9d80621784f87df34850aa1e9366037927",
+  "historical_labels_sha256": "e7067caf617de6f74905618f2569bad3d277925a6690de50a8ce7968a526b6ff",
+  "checkpoint_count": 5,
+  "sequence_scores": 18050,
+  "reused_fixed_sequences": 2,
+  "R0_scope": "complete direct provider retrieval where available, verified UniProt-only result, or archived frozen annotation",
+  "native_shared_model_run": {
+    "batches": 2855,
+    "batch_seconds": 546.9697405472398,
+    "batch_log_sha256": "2d570032e35a7fc18f141eeb0f79d5ef4942f157e2be5cfb79b1833121784863"
+  },
+  "files": {
+    "assay_search_space_audit.csv": "5f84c58758501c32daa53e7eeccbcd05877960153526ff6e52cf786fed238926",
+    "out_of_scope_positives.csv": "c6a2dad53dfe244ba1674bc78ed98b33f90af96436278404f128597c666b171b",
+    "channel_completion.csv": "4bf9f9658afb25c53f7f4510531f1bfb18ebf450fc2f1968a6061e3769751e6c",
+    "experimental_hit_rate.csv": "5e276a0417c3b4cd20c290b71014c27f0a4c662e7dd185f72e02a0c6ac1bbd20",
+    "pairwise.csv": "8f06a0ed1415c0ea2b40a808ab0a51e5ff1df5b6d4e6dd1385dd5693c0135289",
+    "leave_one_out.csv": "b270e902fb705056b33155ce194158000fe7652207f0a6cf9ca214a66e3269ba",
+    "upset_data.csv": "29b071b2fd4601f2fd271f39db45a929a656da8bb14266a9ef3c0f0934cfd4c5",
+    "overlap_matrix.csv": "985b1077a60763e42884685a702817ca3ad04bf7a90ea5159fff0fd19effe94d",
+    "recall_at_k.csv": "9c147ef01cd6f5b22102480c918c13c5f614158d2bd262072848c50a84bcd483",
+    "precision_at_k.csv": "9c15885efaa6d73fcdcf04545904cb5e5e98527ef96fae9bd97d64c6d72326fd",
+    "mrr_results.csv": "65ec2571cc7b691d996fc9ab1fc5f750bf03ed63f6cb68fbcc8540015198145a",
+    "quantitative_activity_correlation.csv": "f1461afc99196d256b75b17902476ad5256c3f8b94e225166afba65ca2190932",
+    "ezhit_checkpoint_ablation.csv": "e9480611a05c305309eef595e8219ed65654017cf64e38fbeb361397cd656bac",
+    "positive_ezhit_ranks.csv": "960f4e577f890b3ff0e9a4f51a8b010ec8deb4647d315855c24e0e99b614fa58",
+    "in_scope_lab_assays.csv": "0e89669265abdacc6225ba3c2e166f39e033a04f99e9e81ba4efdcbe8b58ec8c"
+  }
+}

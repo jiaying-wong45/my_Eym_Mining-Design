@@ -1,0 +1,187 @@
+{
+  "complete": true,
+  "status": "verified_complete_uniprot_pages",
+  "provider_metadata": {
+    "file": "rhea_19454_reaction_catalogue.json",
+    "requested_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A2.6.1.2+OR+rhea%3A19453%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+    "query_urls": [
+      "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A2.6.1.2+OR+rhea%3A19453%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500"
+    ],
+    "bytes": 268015394,
+    "sha256": "fc1ac6ef5318cd2ac3f598ada154c93ecb898ea933b8219271bc7782a329cea8",
+    "license": "UniProt CC BY 4.0",
+    "release": "2026_04",
+    "total_hits": 15838,
+    "downloaded": 15838,
+    "complete": true,
+    "page_count": 32,
+    "cache_hit": false
+  },
+  "pages": [
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A2.6.1.2+OR+rhea%3A19453%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+      "sha256": "e847b6bb82874176d1d8c994ca408abe119c1f0049edaefa364b2084757cd80e",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1bq1yslaqtbf8zsuv1b5g1aze7hliikzo7esgx36kzq4asahx9&size=500",
+      "sha256": "b578f770c62b29630fb96c0666df78c379e5d165d3292be4ef4334ad53894245",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=8puhckgb359720xq88klkxitqho467og0bpanfd0oomagv5xc8t&size=500",
+      "sha256": "7503ef4b3d446b19407004d53a8631ffa253bdf3d56f2dc60307d63c3110f6cf",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=8pyyutjn465c9ns4r60e5o272j0yzusf6bm0w90fx06n94a9xrx&size=500",
+      "sha256": "f610d47d8995bb80c87e9924b272147777c24b61a05ee3a30b9ee6fb1a8fefcf",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=8w86iasm57rt446dy121eilv1pohs66te8td48tccp9vic2k94t&size=500",
+      "sha256": "34626ed9fc4c46ebd145e1e0487f40990bdc6cbc90b59a381065f97f464aa651",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=8wco0jvy68nybr0sev03y4e7aw187lmlzmt1cdkt1pacrcunvi5&size=500",
+      "sha256": "88039e193075e90f7eb39f58286d96dbd8b7ab79bc64a27135ab3fb9d0254534",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=92lvo14x7aaf67f1kl7v1fae9n4vat7gdp9dl3x4q2su0xn77lp&size=500",
+      "sha256": "d4ee9baf23764810a954540050ede06548a5a60ab4a9d715972da37a23880d05",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=92qd6a898b6kdu9g3jgsugkbeutip2rrlmgwfqss9gf5l7pdav1&size=500",
+      "sha256": "a3fad8b16937510123bcd1fdb73623db5db4d025639659c571488f611e931d5a",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=98zktrh89ct18anpboyzyk3aro53xodiaycun3zdtaezgg3vebh&size=500",
+      "sha256": "23cc7119c33a954cef9494eef8107e897eee181506fd75f983ea0ec74def1cc8",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=9942c0kkadp6fxi3un2j9jzzufykb2uiobzqsc23y12y39qu3wd&size=500",
+      "sha256": "5c6deb3c442438bbdbb96083bb2f95c933d0f3ce0ee5430c019dad16cdf8f38d",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=2f689mi9ccofsugmacrhxqniz8hlkrimp7e6xis&size=500",
+      "sha256": "0b47960a67e19210351abc1913274c27541e493b234a55fd4f33c78896776149",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=9fhrhqwvcg7si0qrlqn02mx07az00pxirosqtxu67i51jo9oyf1&size=500",
+      "sha256": "340cc28f6d0c9e8d7c59025b176ee138ff5d473404081c67f115e23a4b88f28e",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=9lqz585udhu9ch50tuno3vmudfukcmyl7lu7c61ao284eabwd31&size=500",
+      "sha256": "7bd2e4853f15c46c8445e70b91e44f024530aca2beccd3fd6ec812e7d7c1003e",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=9lvgnh96eiqek3zfcswlwwwrinj7qwiwfjcxqhkuumc9y4lxuf1&size=500",
+      "sha256": "1eaab777ae56c27454b07b9f8a412d790a56e976016f717e828d86fb749edf69",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=9s4oayi5fkcvekdojwtitedwz9s9xk7f3nhnqey5jwj876gyywt&size=500",
+      "sha256": "932a65f894d72c174869cc8d607641ab39127943748a144b1e4124ea7e4b3704",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=9s95t7lhgl90m7832v2yuwj7kcbrgir7euz0dxokwzb0njuf48t&size=500",
+      "sha256": "8661bef27a834d9821053a8a0a6093a8569269a90be3d40c0f2ba9a849618a06",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=9yidgoughmvhgnmcb08nmvdbh9at8fp5n9raf36ei65wb4d6rel&size=500",
+      "sha256": "68ca0d79baea51f8cb0e53024dd2faa86c3b79758010fa2664e46478468e4278",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=9ymuyxxsinrmoagqln8o5c85578rgd8pu5fk2ynuqbh31aa81tp&size=500",
+      "sha256": "4d6a1b5571ff054ad7ce8322bbc6ed982619345de761103688026ba6032d9716",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=a4w2mf6rjpe3iquzmxxuv4ssqtmrhlj3bjpdbhx1d40dv52hoot&size=500",
+      "sha256": "946d6e65f6936cccd6d61ea2d6092ad8886e6cead9c764ea74448e9405bc3a16",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=a50k4oa3kqa8qdpe5vdq21p6rhv163zfx1xxk6ujmtsz4g164hp&size=500",
+      "sha256": "b29bf7f52e09de7c9522d9882577d3bf8adb2f7b5d8b7d52dcee38df14108b8b",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1pzsrddigxa48l935nh7pp8xqhte1ccb4sep1dlw4ba9zqjpa7dbx&size=500",
+      "sha256": "99a21c49273f618f14e7ca83350ff910b651a0476715f8249d918d3c62440ab4",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1pzsvuvrk9b54qgq0205yn1z0eylpzqkp3mnh8ujgf8cmxm3ihdml&size=500",
+      "sha256": "b51a9be9cdfe92d52a0ccfdf5aad4eba32e8a0e1c3a3c364a4109dc0014a37da",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1pzz52j8t8c6r7b6eb8bldspf0oh8en3jerydqcq7ukj3mpn5oapp&size=500",
+      "sha256": "b3e525fe162621a8fa4a01572c42b389ad201b5f2826a956af41eb0f06cf53fa",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1pzz9k1hwkd7ncit8pr9ublqoxtox21d3pzwvw9tkswps00xqxcu5&size=500",
+      "sha256": "edbf7f51c9ad01b42efd574521b055a217992b38c1bf42d70db9d11d82de377d",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1q05iroz5je99td9myzfi9hpxcw7hoj3mkbpk66lcrxlhvgg75e0t&size=500",
+      "sha256": "812a0db34c92c67ad9f7ff3e82b3b2ebbc043e9ec4310f58e740fd2fd64d3dac",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1q05n9788vfa5ykwhdidgl9jlitb0bwr5xo5x1stxvhyvcipicbwd&size=500",
+      "sha256": "63f10620ec17d7445035058c76e74a8de45b18286c000e0088dc7784047c0d42",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1q0bwguphugbsffcvmqj4j5itxvtkyehos01zll17v6djillow4zh&size=500",
+      "sha256": "0590e53ef215cba1bfc1ec99c2e8ad683f23d01800a49a4cccfbe175d26f1a00",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1q0c0ycyl6hcokmzq19gv0dnc34lz83m62gpibctofezwj36wtyrh&size=500",
+      "sha256": "ec2f0d73e8736e0d254100cd60df8c55898ed0f1993ba4f6b77d2d9adc999f86",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1q0ia60fu5ieb1hg4ahmiy9mki74julcowsmqxjminzqs69yvgpq5&size=500",
+      "sha256": "893931bec3563b85ce7fb17f50513a253667979581fb448c46b2baca786e2fd1",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1q0ienioxhjf76p2yp0krw2nufcc8hzm980gm5r3gppufcls4py65&size=500",
+      "sha256": "c201b652fdff959268eb09d0acec77dab2869bb712a90485ff24c8c5c368aa84",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1q0onv666gkgtnjjcy8q42c47qzertr5u5nsyrjzdp4ufm1rzoe9p&size=500",
+      "sha256": "ac7d186e2d952f328045033c1e53c234d0f116969fdf3b54361f87f6cf28eb88",
+      "records": 500
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/search?format=json&query=%28ec%3A2.6.1.2%20OR%20rhea%3A19453%29%20AND%20NOT%20taxonomy_id%3A10239&cursor=1q0oscof9slhpsr67crod055ho4mgh5fegvqbvvt6gf0irp6u7br1&size=500",
+      "sha256": "dc9d1a62d904b75be39cd5d2870d660e90b6c5d9e9b384cca7227a5d7f453c6a",
+      "records": 338
+    }
+  ],
+  "projected_artifact": {
+    "file": "r0_live_uniprot.json.gz",
+    "sha256": "b35ea1ff4d02fb3c8615a67e184f7a96a736716921856e6c2a8c2876780f1ff2",
+    "candidates": 4
+  }
+}

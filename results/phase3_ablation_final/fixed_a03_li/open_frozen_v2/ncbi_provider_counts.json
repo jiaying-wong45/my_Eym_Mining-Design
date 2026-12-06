@@ -1,0 +1,95 @@
+{
+  "status": "counts_only_no_sequence_download",
+  "searches": [
+    {
+      "assay_id": "l_alanine_transamination",
+      "rhea": 19454,
+      "route": "reaction",
+      "expression": "(\"Rhea:19453\"[All Fields]) NOT txid10239[Organism:exp]",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=protein&term=%28%22Rhea%3A19453%22%5BAll+Fields%5D%29+NOT+txid10239%5BOrganism%3Aexp%5D&retmode=json&retmax=0&usehistory=n&tool=enzyme_miner",
+      "provider_reported_count": 0,
+      "query_translation": "(\"Rhea:19453\"[All Fields]) NOT txid10239[Organism:exp]",
+      "provider_warnings": {
+        "phrasesignored": [],
+        "quotedphrasesnotfound": [
+          "\"Rhea:19453\"[All Fields]"
+        ],
+        "outputmessages": [
+          "No items found."
+        ]
+      },
+      "provider_errors": null
+    },
+    {
+      "assay_id": "l_alanine_transamination",
+      "rhea": 19454,
+      "route": "ec",
+      "expression": "(\"2.6.1.2\"[EC/RN Number]) NOT txid10239[Organism:exp]",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=protein&term=%28%222.6.1.2%22%5BEC%2FRN+Number%5D%29+NOT+txid10239%5BOrganism%3Aexp%5D&retmode=json&retmax=0&usehistory=n&tool=enzyme_miner",
+      "provider_reported_count": 85827,
+      "query_translation": "\"2.6.1.2\"[EC/RN Number] NOT txid10239[Organism:exp]",
+      "provider_warnings": null,
+      "provider_errors": null
+    },
+    {
+      "assay_id": "l_aspartate_transamination",
+      "rhea": 21825,
+      "route": "reaction",
+      "expression": "(\"Rhea:21824\"[All Fields]) NOT txid10239[Organism:exp]",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=protein&term=%28%22Rhea%3A21824%22%5BAll+Fields%5D%29+NOT+txid10239%5BOrganism%3Aexp%5D&retmode=json&retmax=0&usehistory=n&tool=enzyme_miner",
+      "provider_reported_count": 0,
+      "query_translation": "(\"Rhea:21824\"[All Fields]) NOT txid10239[Organism:exp]",
+      "provider_warnings": {
+        "phrasesignored": [],
+        "quotedphrasesnotfound": [
+          "\"Rhea:21824\"[All Fields]"
+        ],
+        "outputmessages": [
+          "No items found."
+        ]
+      },
+      "provider_errors": null
+    },
+    {
+      "assay_id": "l_aspartate_transamination",
+      "rhea": 21825,
+      "route": "ec",
+      "expression": "(\"2.6.1.1\"[EC/RN Number]) NOT txid10239[Organism:exp]",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=protein&term=%28%222.6.1.1%22%5BEC%2FRN+Number%5D%29+NOT+txid10239%5BOrganism%3Aexp%5D&retmode=json&retmax=0&usehistory=n&tool=enzyme_miner",
+      "provider_reported_count": 205753,
+      "query_translation": "\"2.6.1.1\"[EC/RN Number] NOT txid10239[Organism:exp]",
+      "provider_warnings": null,
+      "provider_errors": null
+    },
+    {
+      "assay_id": "l_valine_transamination",
+      "rhea": 24814,
+      "route": "reaction",
+      "expression": "(\"Rhea:24813\"[All Fields]) NOT txid10239[Organism:exp]",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=protein&term=%28%22Rhea%3A24813%22%5BAll+Fields%5D%29+NOT+txid10239%5BOrganism%3Aexp%5D&retmode=json&retmax=0&usehistory=n&tool=enzyme_miner",
+      "provider_reported_count": 0,
+      "query_translation": "(\"Rhea:24813\"[All Fields]) NOT txid10239[Organism:exp]",
+      "provider_warnings": {
+        "phrasesignored": [],
+        "quotedphrasesnotfound": [
+          "\"Rhea:24813\"[All Fields]"
+        ],
+        "outputmessages": [
+          "No items found."
+        ]
+      },
+      "provider_errors": null
+    },
+    {
+      "assay_id": "l_valine_transamination",
+      "rhea": 24814,
+      "route": "ec",
+      "expression": "(\"2.6.1.42\"[EC/RN Number]) NOT txid10239[Organism:exp]",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=protein&term=%28%222.6.1.42%22%5BEC%2FRN+Number%5D%29+NOT+txid10239%5BOrganism%3Aexp%5D&retmode=json&retmax=0&usehistory=n&tool=enzyme_miner",
+      "provider_reported_count": 257594,
+      "query_translation": "\"2.6.1.42\"[EC/RN Number] NOT txid10239[Organism:exp]",
+      "provider_warnings": null,
+      "provider_errors": null
+    }
+  ]
+}

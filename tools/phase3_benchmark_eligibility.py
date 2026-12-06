@@ -121,6 +121,7 @@ def run(root):
             quantitative_runs[("B01", f"pNP {short}", "source_observations")] = (
                 query, sum(native["measured_by_cohort"].values()), channels["assays"][query])
     a03 = root / "fixed_a03_li/evaluation_receipt.json"
+    a03_open = a03.parent / "open_frozen_v2/evaluation_receipt.json"
     li_assays = {}
     if a03.is_file():
         proof = json.loads(a03.read_bytes())
@@ -131,6 +132,13 @@ def run(root):
                 or frozen["observation_sha256"] != digest(normalized)):
             raise ValueError("A03 fixed assay observations differ from their source receipt")
         li_assays = {name: dict(entry["native_labels"]) for name,entry in frozen["assays"].items()}
+    li_open_rows = []
+    if a03_open.is_file():
+        replay = json.loads(a03_open.read_bytes())
+        search_space = a03_open.with_name("assay_search_space_audit.csv")
+        if replay["files"][search_space.name] != digest(search_space):
+            raise ValueError("A03 open coverage differs from its verified result")
+        li_open_rows = list(rows(search_space))
     output = []
     for task, values in sorted(statistics.items()):
         dataset, logical, population = task
@@ -169,6 +177,9 @@ def run(root):
             output[-1].update({"partial_fixed_assays": len(li_assays), "partial_fixed_rows": evaluated_rows,
                 "partial_fixed_assay_ids": ";".join(sorted(li_assays)),
                 **{channel: "verified_fixed_subset_see_A03_receipt" for channel in CHANNELS}})
+            if li_open_rows:
+                output[-1].update({"open_reactions_evaluated": len(li_open_rows),
+                    "open_reactions_with_in_scope_positives": sum(int(row["positive_in_library"]) > 0 for row in li_open_rows)})
     duplicate = {"dataset_id": "B02", "population": "duplicate_source_only",
                  **{code: "excluded_shared_raw_source_A05_A06" for code in CHANNELS}}
     final = audit / "benchmark_eligibility_by_task.csv"
@@ -179,6 +190,7 @@ def run(root):
         "supplemental_quantitative_sha256": digest(b01) if b01.is_file() else None,
         "acceptor_label_overlay_sha256": digest(overlay_path) if overlay else None,
         "li_transaminase_evaluation_sha256": digest(a03) if li_assays else None,
+        "li_transaminase_open_evaluation_sha256": digest(a03_open) if li_open_rows else None,
         "records_sha256": digest(final), "unique_tasks": len(output),
         "normalized_observation_rows": sum(row["observation_rows"] for row in output),
         "datasets_represented": len({row["dataset_id"] for row in [*output, duplicate]}),

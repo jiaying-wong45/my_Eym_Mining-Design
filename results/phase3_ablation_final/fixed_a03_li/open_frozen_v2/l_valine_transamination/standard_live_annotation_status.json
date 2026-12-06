@@ -1,0 +1,19 @@
+{
+  "channel": "annotation",
+  "started_at_utc": "2026-12-06T11:00:33.673288+00:00",
+  "elapsed_seconds": 0.003043100005015731,
+  "candidate_count": 0,
+  "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+  "query": "24814",
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "status": "unavailable",
+  "complete": false,
+  "error": "该反应当前只有结构相似记录。"
+}

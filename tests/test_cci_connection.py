@@ -9,10 +9,36 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from enzyme_miner import ezhit_remote
 from tools import cci_job
 
 
 class CciConnectionTests(unittest.TestCase):
+    def test_ezhit_cci_resume_preserves_cross_library_score_inputs(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            bundle = root / "work"
+            bundle.mkdir()
+            profile = root / "profile.json"
+            profile.write_text(json.dumps({"python": "/python", "model": "/model", "weight_cache": "/weights"}))
+            library, query = root / "library.json.gz", root / "query.json"
+            archive = root / "fixed"
+            log = bundle / "inference.log"
+            with patch.object(ezhit_remote, "ROOT", root), patch.object(ezhit_remote.subprocess, "Popen") as launch:
+                worker = launch.return_value.__enter__.return_value
+                worker.wait.return_value = 0
+                self.assertEqual(ezhit_remote.run_cci(profile, bundle, library, query, log, reuse_full=archive)[0], 0)
+                manifest_path = bundle / "cci_job.json"
+                original = manifest_path.read_bytes()
+                manifest = json.loads(original)
+                self.assertEqual(manifest["remote"][-2:], ["--reuse-full", "fixed"])
+                self.assertIn("fixed/scores.sqlite3", manifest["inputs"])
+                self.assertIn("cross_library_reuse.json", manifest["publish"]["files"])
+                with self.assertRaisesRegex(ValueError, "original scoring and reuse inputs"):
+                    ezhit_remote.run_cci(profile, bundle, library, query, log, reuse_full=root / "different")
+                self.assertEqual(manifest_path.read_bytes(), original)
+                launch.assert_called_once()
+
     def test_unexpanded_alias_never_starts_local_job(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

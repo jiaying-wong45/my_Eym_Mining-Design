@@ -1,0 +1,95 @@
+{
+  "complete": true,
+  "status": "complete",
+  "query_smiles": "O=C([O-])CCC(=O)C(=O)[O-].[NH3+][C@@H](CC(=O)[O-])C(=O)[O-]>>O=C([O-])CC(=O)C(=O)[O-].[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]",
+  "queries": [
+    {
+      "rhea": 51614,
+      "status": "structure_only",
+      "ec": [
+        "1.1.99.40"
+      ]
+    },
+    {
+      "rhea": 77345,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 22105,
+      "status": "structure_only",
+      "ec": [
+        "2.6.1.80"
+      ]
+    },
+    {
+      "rhea": 10481,
+      "status": "structure_only",
+      "ec": []
+    }
+  ],
+  "minimum_drfp_tanimoto": 0.3,
+  "index_sha256": "7cb42ecbbef2d2e120541b13639a8ee2c3292bc438d4ab13de0e4e56b0032c2f",
+  "index_reactions": 26250,
+  "source_coverage": {
+    "catalogue_masters": 19005,
+    "fingerprinted_masters": 13125,
+    "success_rate": 0.6906077348066298,
+    "directional_records": 26250,
+    "with_ec": 11568,
+    "with_archived_protein_links": 59,
+    "disposition_counts": {
+      "fingerprinted": 13125,
+      "missing_or_generic_structure": 4130,
+      "missing_unique_chebi_or_stoichiometry": 1746,
+      "missing_parsed_reaction_or_directions": 4
+    },
+    "legacy_industrial_masters": 68
+  },
+  "sources": {
+    "rhea-reactions.tsv": {
+      "url": "https://www.rhea-db.org/rhea?query=&columns=rhea-id,equation,ec,chebi-id,chebi&format=tsv",
+      "bytes": 5200996,
+      "sha256": "27990d42d00d30d029e986c8773234ecae541dd5253929936ca6f4a81395ea18",
+      "retrieved_utc": "2026-12-05T06:09:33.111138+00:00",
+      "last_modified": null,
+      "provider_total": null
+    },
+    "rhea-directions.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv",
+      "bytes": 456168,
+      "sha256": "daeb374f4327c38808006613ca8bbef56d048f907a09ab9c55038baba2cf94f9",
+      "retrieved_utc": "2026-12-05T06:09:15.436395+00:00",
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "provider_total": null
+    },
+    "rhea-chebi-smiles.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea-chebi-smiles.tsv",
+      "sha256": "7576f26464c3755c47154ae99340a86d417066b312519c5ba3ec0f095bdd877a",
+      "bytes": 1346886,
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "retrieved_utc": "2026-12-05T06:09:36.374995+00:00"
+    },
+    "rhea2ec.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+      "bytes": 195998,
+      "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7",
+      "retrieved_utc": "2026-12-05T06:09:17.146005+00:00",
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "provider_total": null
+    }
+  },
+  "versions": {
+    "drfp": "0.3.7",
+    "rdkit": "2026.9.2"
+  },
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "association_scope": "archived_industrial_in_frozen_library"
+}

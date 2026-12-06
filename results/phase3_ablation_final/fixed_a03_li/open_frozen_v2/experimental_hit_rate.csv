@@ -1,0 +1,16 @@
+﻿mode,dataset_id,assay_id,rhea,scope,review,method,candidates,detected,not_detected,unlabelled,label_coverage,assayed_positive_fraction,eligible_positives,recall,unique_candidates,unique_detected
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R1,0,0,0,0,,,2,0.0,0,0
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R2,74,0,0,74,0.0,,2,0.0,70,0
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R0_live_uniprot,4,0,0,4,0.0,,2,0.0,0,0
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R3,10,0,0,10,0.0,,2,0.0,10,0
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R0_frozen,3,0,0,3,0.0,,2,0.0,,
+open,A03,l_aspartate_transamination,21825,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R1,0,0,0,0,,,0,,0,0
+open,A03,l_aspartate_transamination,21825,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R2,74,0,0,74,0.0,,0,,67,0
+open,A03,l_aspartate_transamination,21825,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R0_live_uniprot,7,0,0,7,0.0,,0,,0,0
+open,A03,l_aspartate_transamination,21825,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R3,4687,0,0,4687,0.0,,0,,4687,0
+open,A03,l_aspartate_transamination,21825,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R0_frozen,7,0,0,7,0.0,,0,,,
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R1,0,0,0,0,,,2,0.0,0,0
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R2,14,2,0,12,0.14285714285714285,1.0,2,1.0,7,0
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R0_live_uniprot,7,2,0,5,0.2857142857142857,1.0,2,1.0,0,0
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R3,4,0,0,4,0.0,,2,0.0,4,0
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,R0_frozen,7,2,0,5,0.2857142857142857,1.0,2,1.0,,

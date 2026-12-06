@@ -1,0 +1,4 @@
+﻿mode,dataset_id,assay_id,rhea,scope,review,frozen_proteins,experiment_sequences,experiment_sequences_in_library,experiment_positives,positive_in_library,positive_outside_library,positive_coverage
+open,A03,l_alanine_transamination,19454,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,18050,25,2,19,2,17,0.10526315789473684
+open,A03,l_aspartate_transamination,21825,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,18050,25,2,8,0,8,0.0
+open,A03,l_valine_transamination,24814,phase3-industrial-four-species-v2,historical retrospective fixed-material experiment,18050,25,2,12,2,10,0.16666666666666666

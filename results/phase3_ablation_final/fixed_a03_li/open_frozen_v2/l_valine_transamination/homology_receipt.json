@@ -1,0 +1,117 @@
+{
+  "complete": true,
+  "status": "complete",
+  "seeds": {
+    "AAF34406.1": {
+      "accession": "AAF34406.1",
+      "family": "class IV",
+      "genbank_nucleotide": "AF164204",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+      "native_assay": "Purified BcaT from food starter strain NCDO 763, valine with 2-oxoglutarate",
+      "reference_reaction": "l_valine_transamination",
+      "provider": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=AAF34406.1&rettype=fasta&retmode=text",
+        "sha256": "7b3631ca8a253b76e172243756347b499b54b23a237a2ed41647d81176a25d09",
+        "bytes": 424,
+        "retrieved_utc": "2026-12-06T10:49:01.911120+00:00",
+        "release": null,
+        "release_date": null,
+        "total": null,
+        "link": null
+      },
+      "sequence_sha256": "0bb62b5db4dda40eafdf9c4bdd39e3863633731aa498278a1f7bd8f459b1da39"
+    }
+  },
+  "tools": {
+    "mmseqs": {
+      "version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+      "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+      "options": [
+        "--prefilter-mode",
+        "2",
+        "--max-seqs",
+        "18050",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--max-seq-len",
+        "5489",
+        "--alignment-mode",
+        "3",
+        "--min-seq-id",
+        "0.25",
+        "--cov-mode",
+        "0",
+        "-c",
+        "0.5",
+        "-e",
+        "1e-05",
+        "--threads",
+        "1",
+        "--format-output",
+        "query,target,pident,qcov,tcov,evalue,bits,alnlen,qstart,qend,tstart,tend"
+      ],
+      "sequence_database": {
+        "sequence_count": 18050,
+        "database_signature": "ad20984fe90eef28cdb882d2a46e0bba745d9f2a3c8679dc673387ef273a1f4e",
+        "indexed": false,
+        "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+        "files_sha256": {
+          "target.fasta": "c24a84541c99c8e9bb3f32889210aa268688dc19a49e0428ebf580dea4440aa1",
+          "target_db": "1d3ca77486b0d5b2342f503a29037e670637b862e7dd1b552c180bc1c9f00108",
+          "target_db.dbtype": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "target_db.index": "d433680f8cca764b9a0289f173de99059c08a55b5d63c1e93786a7f188a88b90",
+          "target_db.lookup": "c82f6a88833c94ebcb6e19b25489b2953cb1ed19b4129192fe62ae99567aefb7",
+          "target_db.source": "2c59acd625679786be7fbec8b5b1791c25a36991ef0e770a2ad701ea52d135dc",
+          "target_db_h": "ab48e021e7ea494e5e7722f681efd0c121e43d3b6350ae64443d4f4e89b6889e",
+          "target_db_h.dbtype": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+          "target_db_h.index": "2dd7a672b456d0ef6bd760d512dbef62f6294e937994b34e7cf2cca726767695"
+        },
+        "log_sha256": "eb66b6c0744bfd9e3fca1e6a5fdd9dd1b0d5e5ce770d8ea754abad855d8c6c90",
+        "cache_hit": true
+      },
+      "output_sha256": "131c6ababaab49e3e6a6c29af1eeb6fefab6a9aa4d7f349fa750764e93cf1ede",
+      "log_sha256": "f29c4e8fb38c42c766d75c283bd4cdb739ff735bb9ce92745f01063773f4387e",
+      "alignments": 7
+    },
+    "hmmer": {
+      "complete": true,
+      "profiles": 53275,
+      "proteins": 18050,
+      "domains": 31886,
+      "pfam_version": "39.0",
+      "pfam_url": "https://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz",
+      "pfam_md5": "743b20dde4c846dfd67ef30913a4c7b3",
+      "pfam_sha256": "277356d1ceeba7ed3fc554bfe0ad58fdd87e52c26c1cf490cc90610dbc098f0e",
+      "library_sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+      "pyhmmer_version": "0.12.3",
+      "threads": 20,
+      "thresholds": "Pfam gathering cutoffs",
+      "evidence_type": "family_domain",
+      "wall_seconds": 416.9283201545477,
+      "files_sha256": {
+        "domains.jsonl.gz": "10b36ab883901afa331189f2f7523656e46feddb0f90845fc87db0eb15899048",
+        "batches.json": "0aee06189ec8da79b7f663fea14f5a206edfd82b8c96286cce29173587807556"
+      },
+      "status_sha256": "c5db79e70bd9439ad2473f31c182f0b1bf00692b0f9bbc6a3e1bfcfbf2dc242b",
+      "cached_full_scan": true,
+      "profile_database_release": "Pfam-A 39.0",
+      "sequences_scanned": 18050,
+      "reference_profiles": {
+        "PF01063": [
+          "AAF34406.1"
+        ]
+      },
+      "interpro_crosswalk_sha256": "8f6c27cfd393cd3640796035b3de799e36d6b0408ad12813615c4b175d90acf0",
+      "family_match_is_catalytic_evidence": false
+    }
+  },
+  "errors": {},
+  "library_size": 18050,
+  "indexed_retry": {
+    "initial_error": "MMseqs2 exited with 1. See E:\\agent_mei_wu_shishiyan\\results\\phase3_ablation_final\\fixed_a03_li\\open_frozen_v2\\l_valine_transamination\\mmseqs.log",
+    "initial_log_sha256": "fd1762e40ce1d68d132f303a256fd1e0f8cf6d3499b9499c829d6cb3e919f787",
+    "retry": "native MMseqs2 ungapped prefilter on the same complete frozen sequence database"
+  }
+}

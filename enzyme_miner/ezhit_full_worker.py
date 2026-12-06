@@ -378,6 +378,12 @@ def run(args):
                 known, inputs, receipt = read_full_scores(args.reuse_full)
                 if inputs != {query["id"]: query["reaction_smiles"] for query in args.queries}:
                     raise ValueError("The verified source run used different target reaction inputs")
+                if args.agent_contract:
+                    source_config = read_json(args.reuse_full / "status.json")["config"]
+                    for field in ("feature_versions", "transformers", "torch", "device"):
+                        wanted = args.device if field == "device" else contract[field]
+                        if source_config.get(field) != wanted:
+                            raise ValueError(f"The verified source run used a different {field}")
                 completed, _ = store.completed()
                 compatible = sorted(key for key in known.keys() & proteins.keys()
                                     if known[key]["encoded_length"] == proteins[key]["length"])
