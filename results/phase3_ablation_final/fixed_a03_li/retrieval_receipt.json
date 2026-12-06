@@ -1,0 +1,1093 @@
+{
+  "catalogue_sha256": "7cb42ecbbef2d2e120541b13639a8ee2c3292bc438d4ab13de0e4e56b0032c2f",
+  "roster_sha256": "c14070edec76c1ed441ec87b19df4df02e528d4e5f150fe59744ae4ed4ade7bb",
+  "R0_scope": "exact sequence from UniProt or linked NCBI Protein, Rhea and NCBI full EC evidence",
+  "R0_mapping": {
+    "uniprot_sources": [
+      {
+        "url": "https://rest.uniprot.org/uniprotkb/search?query=%28accession%3AA0A174XK40+OR+sec_acc%3AA0A174XK40%29+OR+%28accession%3AA0A1B7WGR5+OR+sec_acc%3AA0A1B7WGR5%29+OR+%28accession%3AA0A1Q9NYW4+OR+sec_acc%3AA0A1Q9NYW4%29+OR+%28accession%3AA0A1V5QZC2+OR+sec_acc%3AA0A1V5QZC2%29+OR+%28accession%3AA0A1V5XKX3+OR+sec_acc%3AA0A1V5XKX3%29+OR+%28accession%3AA0A1V6E619+OR+sec_acc%3AA0A1V6E619%29+OR+%28accession%3AA0A2E1TNK5+OR+sec_acc%3AA0A2E1TNK5%29+OR+%28accession%3AA0A2E2G1Z0+OR+sec_acc%3AA0A2E2G1Z0%29+OR+%28accession%3AA0A2E4HE25+OR+sec_acc%3AA0A2E4HE25%29+OR+%28accession%3AA0A2P2E843+OR+sec_acc%3AA0A2P2E843%29+OR+%28accession%3AA0A2S8QIH2+OR+sec_acc%3AA0A2S8QIH2%29+OR+%28accession%3AA0A2X4NP25+OR+sec_acc%3AA0A2X4NP25%29+OR+%28accession%3AA0A2Z2NS59+OR+sec_acc%3AA0A2Z2NS59%29+OR+%28accession%3AA0A359KP67+OR+sec_acc%3AA0A359KP67%29+OR+%28accession%3AA0A367HIX7+OR+sec_acc%3AA0A367HIX7%29+OR+%28accession%3AA0A3D8V8F7+OR+sec_acc%3AA0A3D8V8F7%29+OR+%28accession%3AA0A3N0RMA5+OR+sec_acc%3AA0A3N0RMA5%29+OR+%28accession%3AC8TYT5+OR+sec_acc%3AC8TYT5%29+OR+%28accession%3AH7C6A4+OR+sec_acc%3AH7C6A4%29+OR+%28accession%3AK9NJ94+OR+sec_acc%3AK9NJ94%29+OR+%28accession%3AP00509+OR+sec_acc%3AP00509%29+OR+%28accession%3AP04693+OR+sec_acc%3AP04693%29+OR+%28accession%3AP0A959+OR+sec_acc%3AP0A959%29+OR+%28accession%3AP39576+OR+sec_acc%3AP39576%29&format=json&size=500",
+        "sha256": "1a58e2cd1d991842a34d62bfab83addc661ca2d4183373411fa3c134e3cd957f",
+        "bytes": 169743,
+        "retrieved_utc": "2026-12-06T10:47:47.039664+00:00",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "total": "24",
+        "link": null,
+        "requested_accessions": [
+          "A0A174XK40",
+          "A0A1B7WGR5",
+          "A0A1Q9NYW4",
+          "A0A1V5QZC2",
+          "A0A1V5XKX3",
+          "A0A1V6E619",
+          "A0A2E1TNK5",
+          "A0A2E2G1Z0",
+          "A0A2E4HE25",
+          "A0A2P2E843",
+          "A0A2S8QIH2",
+          "A0A2X4NP25",
+          "A0A2Z2NS59",
+          "A0A359KP67",
+          "A0A367HIX7",
+          "A0A3D8V8F7",
+          "A0A3N0RMA5",
+          "C8TYT5",
+          "H7C6A4",
+          "K9NJ94",
+          "P00509",
+          "P04693",
+          "P0A959",
+          "P39576"
+        ],
+        "file": "uniprot_a692e5162a32e75c.json",
+        "records": 24
+      },
+      {
+        "url": "https://rest.uniprot.org/uniprotkb/search?query=%28accession%3AP77434+OR+sec_acc%3AP77434%29&format=json&size=500",
+        "sha256": "4ea470e3c9e5fae493eb712b9cf4d42999f687a9684f66fa51ef834910984b34",
+        "bytes": 16582,
+        "retrieved_utc": "2026-12-06T10:47:48.916104+00:00",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "total": "1",
+        "link": null,
+        "requested_accessions": [
+          "P77434"
+        ],
+        "file": "uniprot_240a298a05e091f2.json",
+        "records": 1
+      }
+    ],
+    "ncbi_batches": [
+      {
+        "accessions": [
+          "AAA24703.1",
+          "AAA24704.1",
+          "AAC43148.1",
+          "AAC74014.1",
+          "AAC75350.1",
+          "AAC75438.1",
+          "AAC77024.1",
+          "AAL24043.1",
+          "ASJ72568.1",
+          "BAA16127.1",
+          "BAA16249.1",
+          "BAA35674.1",
+          "BAE78056.1",
+          "CAA27278.1",
+          "CAA27279.1",
+          "CAA29333.1",
+          "CAA51556.1",
+          "CAA90289.1",
+          "CAB15881.2",
+          "GBF57236.1",
+          "HBY46563.1",
+          "HNS95367.1",
+          "HNZ23203.1",
+          "HOD24469.1",
+          "HOE49761.1",
+          "HOH00761.1",
+          "HOR34363.1",
+          "HOT12534.1",
+          "HPK92751.1",
+          "HPY19141.1",
+          "HQF23906.1",
+          "HQM09217.1",
+          "MAW34374.1",
+          "MAX86467.1",
+          "MBD1214373.1",
+          "MBE14872.1",
+          "MFN7382230.1",
+          "MFN7517959.1",
+          "MFO0055166.1",
+          "MFY7798238.1"
+        ],
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=AAA24703.1%2CAAA24704.1%2CAAC43148.1%2CAAC74014.1%2CAAC75350.1%2CAAC75438.1%2CAAC77024.1%2CAAL24043.1%2CASJ72568.1%2CBAA16127.1%2CBAA16249.1%2CBAA35674.1%2CBAE78056.1%2CCAA27278.1%2CCAA27279.1%2CCAA29333.1%2CCAA51556.1%2CCAA90289.1%2CCAB15881.2%2CGBF57236.1%2CHBY46563.1%2CHNS95367.1%2CHNZ23203.1%2CHOD24469.1%2CHOE49761.1%2CHOH00761.1%2CHOR34363.1%2CHOT12534.1%2CHPK92751.1%2CHPY19141.1%2CHQF23906.1%2CHQM09217.1%2CMAW34374.1%2CMAX86467.1%2CMBD1214373.1%2CMBE14872.1%2CMFN7382230.1%2CMFN7517959.1%2CMFO0055166.1%2CMFY7798238.1&rettype=gp&retmode=xml&tool=enzyme_miner",
+        "sha256": "06bdb0e93936a44c7141c2fc82ad51b735755a3e8f5bc5654bdef3038a2559c5",
+        "file": "ncbi_0f60b9ee644d318f.xml",
+        "status": "parsed",
+        "returned_versions": 40,
+        "unresolved_versions": []
+      },
+      {
+        "accessions": [
+          "NP_391734.2",
+          "NP_415448.1",
+          "NP_416793.1",
+          "NP_416880.1",
+          "NP_418478.1",
+          "OBQ36170.1",
+          "OLS27288.1",
+          "OQA35216.1",
+          "OQB16309.1",
+          "OQB96907.1",
+          "RDY65664.1",
+          "WP_000074527.1",
+          "WP_000208515.1",
+          "WP_000462687.1",
+          "WP_000486985.1",
+          "WP_000785931.1",
+          "WP_002884946.1",
+          "WP_003244231.1",
+          "WP_015095447.1",
+          "WP_042015467.1",
+          "WP_088917868.1",
+          "WP_108984102.1",
+          "WP_110090465.1",
+          "WP_114039657.1",
+          "WP_115844202.1",
+          "WP_418779872.1",
+          "YP_005224578.1"
+        ],
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=NP_391734.2%2CNP_415448.1%2CNP_416793.1%2CNP_416880.1%2CNP_418478.1%2COBQ36170.1%2COLS27288.1%2COQA35216.1%2COQB16309.1%2COQB96907.1%2CRDY65664.1%2CWP_000074527.1%2CWP_000208515.1%2CWP_000462687.1%2CWP_000486985.1%2CWP_000785931.1%2CWP_002884946.1%2CWP_003244231.1%2CWP_015095447.1%2CWP_042015467.1%2CWP_088917868.1%2CWP_108984102.1%2CWP_110090465.1%2CWP_114039657.1%2CWP_115844202.1%2CWP_418779872.1%2CYP_005224578.1&rettype=gp&retmode=xml&tool=enzyme_miner",
+        "sha256": "b8beac60f13e382b753f14b7330c40cf33853c8997c3f0147decf09d3bea60c3",
+        "file": "ncbi_7b527498e8399a47.xml",
+        "status": "parsed",
+        "returned_versions": 27,
+        "unresolved_versions": []
+      }
+    ],
+    "uniparc_sources": [
+      {
+        "uniparc": "UPI0009C42494",
+        "sha256": "94199934051f0d27a78568fe90bfcf7a7d542668ce02c07f5b4aa8feee8f3fef",
+        "url": "https://rest.uniprot.org/uniparc/UPI0009C42494.json",
+        "sequence_sha256": "0e674cbf54641432b23cbf971fa8f5f617c0d771970a4a1025d77b238cb96f53",
+        "check": [
+          {
+            "uniparc": "UPI0009C42494",
+            "status": "verified",
+            "queried_tier": [
+              "EMBLWGS"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 1
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI0005A73627",
+        "sha256": "cd9c7561d4fb4d2ee6e3eab7aa73cadeab3b9370967115b35bb1ff714f5cf357",
+        "url": "https://rest.uniprot.org/uniparc/UPI0005A73627.json",
+        "sequence_sha256": "2cb841cc52e57284267e5a0593909e6312420c23ff41a674e3d59120dcd239c7",
+        "check": [
+          {
+            "uniparc": "UPI0005A73627",
+            "status": "verified",
+            "queried_tier": [
+              "RefSeq"
+            ],
+            "eligible_links_by_database": {
+              "EMBL": 2,
+              "EMBLWGS": 2,
+              "RefSeq": 1
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI0001576C5D",
+        "sha256": "b3b07078ed5040708394721c2a409b04711957d3d4cd7ac0bdc7832d9ca95d20",
+        "url": "https://rest.uniprot.org/uniparc/UPI0001576C5D.json",
+        "sequence_sha256": "2d6838e0e56a9ab550a09f20013b675584eac260caf917e296e7c96d12f370a5",
+        "check": [
+          {
+            "uniparc": "UPI0001576C5D",
+            "status": "verified",
+            "queried_tier": [
+              "RefSeq"
+            ],
+            "eligible_links_by_database": {
+              "EMBL": 1626,
+              "EMBLWGS": 22437,
+              "EMBL_CON": 112,
+              "RefSeq": 2
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI0008007D68",
+        "sha256": "170331f7ec75f1ddfc0e5682747bb9e095c22ea6667b49d0752d3f3191b6a021",
+        "url": "https://rest.uniprot.org/uniparc/UPI0008007D68.json",
+        "sequence_sha256": "507cde953d3b8e096f044e20d769fcadff026736a5149ca71600d3ab27358eb3",
+        "check": [
+          {
+            "uniparc": "UPI0008007D68",
+            "status": "verified",
+            "queried_tier": [
+              "EMBLWGS"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 6
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI0009C804CC",
+        "sha256": "b6fa65dbcafd1b66797cbb713164df4f09dcb5655911a8751ea7b4334247a16b",
+        "url": "https://rest.uniprot.org/uniparc/UPI0009C804CC.json",
+        "sequence_sha256": "549eba2c97bf027b327cc88b7378d9c03c93579f47cf1330ab869be7b35e77e9",
+        "check": [
+          {
+            "uniparc": "UPI0009C804CC",
+            "status": "verified",
+            "queried_tier": [
+              "EMBLWGS"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 1
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI00029D3D13",
+        "sha256": "e5ef382b41e140403080149b11adc59a169b63a0cc358b94b423f5157ba1685d",
+        "url": "https://rest.uniprot.org/uniparc/UPI00029D3D13.json",
+        "sequence_sha256": "70557d66b2af86e826fac6341f1c4c0f4b36965f3863ba18d64f1d109c7c14e4",
+        "check": [
+          {
+            "uniparc": "UPI00029D3D13",
+            "status": "verified",
+            "queried_tier": [
+              "RefSeq"
+            ],
+            "eligible_links_by_database": {
+              "EMBL": 4,
+              "EMBLWGS": 1,
+              "RefSeq": 1
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI0009D0C7F0",
+        "sha256": "1b3545974d59130273ffa56890bb71d634e8fa36685824c5ffa27169bc694473",
+        "url": "https://rest.uniprot.org/uniparc/UPI0009D0C7F0.json",
+        "sequence_sha256": "7ef3938ee314410f605a42057b37f30dd9b738fa7fa9093f2e79a1e1d096d616",
+        "check": [
+          {
+            "uniparc": "UPI0009D0C7F0",
+            "status": "verified",
+            "queried_tier": [
+              "EMBLWGS"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 12
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI000C563E2D",
+        "sha256": "81cdfde90687e9437a59d04efc91b1ac9111f3751a18e75079801cd8ba8be550",
+        "url": "https://rest.uniprot.org/uniparc/UPI000C563E2D.json",
+        "sequence_sha256": "87295ce8360ed509a81f3acd8b707770ad19914539ab2121f70bbad43b1ded49",
+        "check": [
+          {
+            "uniparc": "UPI000C563E2D",
+            "status": "verified",
+            "queried_tier": [
+              "EMBLWGS"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 1
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI00005EEB80",
+        "sha256": "bd5d49560d807ee29e2796fd2ee4af7352b36a86d960c1582e14a33d9ff61065",
+        "url": "https://rest.uniprot.org/uniparc/UPI00005EEB80.json",
+        "sequence_sha256": "a11cdcb13ad99290ae32dc469230e551fc98b626fc12879ee6a06033c6d4200a",
+        "check": [
+          {
+            "uniparc": "UPI00005EEB80",
+            "status": "verified",
+            "queried_tier": [
+              "RefSeq"
+            ],
+            "eligible_links_by_database": {
+              "EMBL": 177,
+              "EMBLWGS": 16907,
+              "EMBL_CON": 6,
+              "RefSeq": 1
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI000C5B54EE",
+        "sha256": "0ce21aa2ad054e8d872860134a82c7498e7e0399e426fc7bfe3e283638ab128b",
+        "url": "https://rest.uniprot.org/uniparc/UPI000C5B54EE.json",
+        "sequence_sha256": "b0a1f9004155c97e37689e841854da83b469731c5f87385af522d2faba7fe77d",
+        "check": [
+          {
+            "uniparc": "UPI000C5B54EE",
+            "status": "verified",
+            "queried_tier": [
+              "EMBLWGS"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 1
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI000C5EF954",
+        "sha256": "67fc239503f903169a76fd6a6681815ca9692a7d8ea720656f530449404ff5b6",
+        "url": "https://rest.uniprot.org/uniparc/UPI000C5EF954.json",
+        "sequence_sha256": "b58fb582cbbec508ea425ba1596f2abcaccebcbebe5f7cc4d55b5771aee65f02",
+        "check": [
+          {
+            "uniparc": "UPI000C5EF954",
+            "status": "verified",
+            "queried_tier": [
+              "EMBLWGS"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 1
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI0006BF0B8B",
+        "sha256": "72e4de9722f54e514683f5a2d572c33680e5cec73d73b7553b81bd08b24129ad",
+        "url": "https://rest.uniprot.org/uniparc/UPI0006BF0B8B.json",
+        "sequence_sha256": "c3252d21993e6510bb6c8a690176f9a65630851e041fc9fc9a13ae826da7db15",
+        "check": [
+          {
+            "uniparc": "UPI0006BF0B8B",
+            "status": "verified",
+            "queried_tier": [
+              "RefSeq"
+            ],
+            "eligible_links_by_database": {
+              "EMBL": 1,
+              "EMBLWGS": 2,
+              "RefSeq": 1
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI000E8FE93B",
+        "sha256": "325f6366d8d1d2a7a614c9923d3dfa6b1338df27bf90d2029c9888697d6b8508",
+        "url": "https://rest.uniprot.org/uniparc/UPI000E8FE93B.json",
+        "sequence_sha256": "d6fed76be360ca41b0ba5e9d632f2897998de257b02b75f177f0eeae95cc0efe",
+        "check": [
+          {
+            "uniparc": "UPI000E8FE93B",
+            "status": "verified",
+            "queried_tier": [
+              "EMBLWGS"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 1
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI00095CEB5D",
+        "sha256": "623be6da8f088fba7837727b49ed33ab1bc98de31f145beb9a2a9a685d6b83d0",
+        "url": "https://rest.uniprot.org/uniparc/UPI00095CEB5D.json",
+        "sequence_sha256": "ded93df0b449b3f6e3b14f831c224bcc9e4327790cc92932a2ca2a9e2b7bd6c8",
+        "check": [
+          {
+            "uniparc": "UPI00095CEB5D",
+            "status": "verified",
+            "queried_tier": [
+              "EMBLWGS"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 1
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI000D4B5174",
+        "sha256": "629638c354a6abee4e1bcef9f4828bef859e8613096806d198e91d9162b84355",
+        "url": "https://rest.uniprot.org/uniparc/UPI000D4B5174.json",
+        "sequence_sha256": "e11f12d7ded36ce18df2f3d3183cde486264044691b61e68b6c115a540be5995",
+        "check": [
+          {
+            "uniparc": "UPI000D4B5174",
+            "status": "verified",
+            "queried_tier": [
+              "RefSeq"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 2,
+              "RefSeq": 1
+            }
+          }
+        ]
+      },
+      {
+        "uniparc": "UPI000DE9EA73",
+        "sha256": "9c38f599205b4cc65866a44fd27bfa9edb95a7bc2657bc6b2e4e1f090e6f90b2",
+        "url": "https://rest.uniprot.org/uniparc/UPI000DE9EA73.json",
+        "sequence_sha256": "fd0548badbc0eb53432e4e6ed53b5439194c54706154e67c8515a64a07d7c8dd",
+        "check": [
+          {
+            "uniparc": "UPI000DE9EA73",
+            "status": "verified",
+            "queried_tier": [
+              "RefSeq"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 1,
+              "RefSeq": 1
+            }
+          }
+        ]
+      }
+    ],
+    "uniprot_exact": 9,
+    "ncbi_exact": 25,
+    "at_least_one_exact_annotation_record": 25,
+    "wall_seconds": 60.43286679999437
+  },
+  "R1_threshold": 0.3,
+  "assays": {
+    "l_alanine_transamination": {
+      "R0_exact_annotation_candidates": {
+        "0e674cbf54641432b23cbf971fa8f5f617c0d771970a4a1025d77b238cb96f53": [
+          {
+            "source": "NCBI Protein",
+            "record": "OQA35216.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.2"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "3d98cf7115a24339a619f6856f62ecc8bd62715d12d00fc4f7068ce7e77b5c33": [
+          {
+            "source": "NCBI Protein",
+            "record": "NP_416880.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.2"
+            ],
+            "record_pmids": [
+              "16397293",
+              "16738553",
+              "9278503"
+            ],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "AAC75438.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.2"
+            ],
+            "record_pmids": [
+              "16397293",
+              "16738553",
+              "9278503"
+            ],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "WP_000785931.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.2"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "549eba2c97bf027b327cc88b7378d9c03c93579f47cf1330ab869be7b35e77e9": [
+          {
+            "source": "NCBI Protein",
+            "record": "OQB96907.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.2"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "7ef3938ee314410f605a42057b37f30dd9b738fa7fa9093f2e79a1e1d096d616": [
+          {
+            "source": "NCBI Protein",
+            "record": "OQB16309.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.2"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "b58fb582cbbec508ea425ba1596f2abcaccebcbebe5f7cc4d55b5771aee65f02": [
+          {
+            "source": "NCBI Protein",
+            "record": "MAX86467.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.2"
+            ],
+            "record_pmids": [
+              "29337314"
+            ],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "ded93df0b449b3f6e3b14f831c224bcc9e4327790cc92932a2ca2a9e2b7bd6c8": [
+          {
+            "source": "NCBI Protein",
+            "record": "OLS27288.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.2"
+            ],
+            "record_pmids": [
+              "28077874"
+            ],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "e847e1f189259ce0ff005dc649928a68b03add90305fe0dddffe093d3d68af69": [
+          {
+            "source": "NCBI Protein",
+            "record": "GBF57236.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.2"
+            ],
+            "record_pmids": [
+              "29748407"
+            ],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "fc3fb38c635f09ec305993e899d475890ec3e337c6b60b50ee03c74eb5fba207": [
+          {
+            "source": "NCBI Protein",
+            "record": "WP_000074527.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.2"
+            ],
+            "record_pmids": [
+              "20729367"
+            ],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "AAC75350.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.2"
+            ],
+            "record_pmids": [
+              "16397293",
+              "16738553",
+              "9278503"
+            ],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "NP_416793.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.2"
+            ],
+            "record_pmids": [
+              "16397293",
+              "16738553",
+              "9278503"
+            ],
+            "citation_status": "record_level_unresolved"
+          }
+        ]
+      },
+      "R1_structural_matches": 75,
+      "R1_searched_directional_records": 26250,
+      "R1_selected_source_associations": [
+        {
+          "rhea": 24814,
+          "direction": "LR",
+          "drfp_tanimoto": 0.5185185185185185
+        }
+      ],
+      "R1_curated_strict_candidates": {},
+      "R1_wall_seconds": 1.2735504000011133,
+      "R2": {
+        "signature": {
+          "roster": [
+            "0e674cbf54641432b23cbf971fa8f5f617c0d771970a4a1025d77b238cb96f53",
+            "2cb841cc52e57284267e5a0593909e6312420c23ff41a674e3d59120dcd239c7",
+            "2d6838e0e56a9ab550a09f20013b675584eac260caf917e296e7c96d12f370a5",
+            "3d98cf7115a24339a619f6856f62ecc8bd62715d12d00fc4f7068ce7e77b5c33",
+            "507cde953d3b8e096f044e20d769fcadff026736a5149ca71600d3ab27358eb3",
+            "549eba2c97bf027b327cc88b7378d9c03c93579f47cf1330ab869be7b35e77e9",
+            "56a72264829b55ae0749a1da0eb828f030ffd7cd46f84a894dbbd70daaf4db8c",
+            "70557d66b2af86e826fac6341f1c4c0f4b36965f3863ba18d64f1d109c7c14e4",
+            "70bb7ff2bd7abb5aff604f7657480a8179f75323f4b9070cc6a2e90517ceb1c0",
+            "7ef3938ee314410f605a42057b37f30dd9b738fa7fa9093f2e79a1e1d096d616",
+            "87295ce8360ed509a81f3acd8b707770ad19914539ab2121f70bbad43b1ded49",
+            "a11cdcb13ad99290ae32dc469230e551fc98b626fc12879ee6a06033c6d4200a",
+            "acf59a7bb52f4a6484db7a021a3e2899bd06c6c197c28f24c9b30c090e3316d1",
+            "b0a1f9004155c97e37689e841854da83b469731c5f87385af522d2faba7fe77d",
+            "b58fb582cbbec508ea425ba1596f2abcaccebcbebe5f7cc4d55b5771aee65f02",
+            "bcbd4d7c228a17ac4656bb9f57febecbe5bee1ac0b6636c2bfa4a4c23b30b298",
+            "c3252d21993e6510bb6c8a690176f9a65630851e041fc9fc9a13ae826da7db15",
+            "ce1f3d587de57cc79eaf0f33d9e569d3e2480104200ef21b5879f3a7329d1a0c",
+            "d6fed76be360ca41b0ba5e9d632f2897998de257b02b75f177f0eeae95cc0efe",
+            "ded93df0b449b3f6e3b14f831c224bcc9e4327790cc92932a2ca2a9e2b7bd6c8",
+            "e11f12d7ded36ce18df2f3d3183cde486264044691b61e68b6c115a540be5995",
+            "e847e1f189259ce0ff005dc649928a68b03add90305fe0dddffe093d3d68af69",
+            "f2580a005db145ececd2b2afbdcdac179aa9892c0567c824ff1f9cef15792786",
+            "fc3fb38c635f09ec305993e899d475890ec3e337c6b60b50ee03c74eb5fba207",
+            "fd0548badbc0eb53432e4e6ed53b5439194c54706154e67c8515a64a07d7c8dd"
+          ],
+          "seeds": {
+            "F4I7I0": "73e72c02722346a33e868671fd1786a205468823fbe2cf5eba9bda2da500de31"
+          },
+          "profiles": {
+            "PF00155": "bb1f559c07980c67031f33265c4c9f428f11edbcb57eb216fe680545c52cab4c"
+          },
+          "thresholds": {
+            "identity": 0.25,
+            "coverage": 0.5,
+            "evalue": 1e-05,
+            "threads": 1
+          },
+          "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+        },
+        "result_sha256": "9f440033875540a83ced4cf3a87c9560943c690d340b5089fd075496f597c143",
+        "wall_seconds": 2.255844600003911
+      }
+    },
+    "l_aspartate_transamination": {
+      "R0_exact_annotation_candidates": {
+        "ce1f3d587de57cc79eaf0f33d9e569d3e2480104200ef21b5879f3a7329d1a0c": [
+          {
+            "rhea": [
+              "RHEA:21824"
+            ],
+            "directional_rhea": [],
+            "direction_evidence": "master_only",
+            "pubmed": [
+              "10556573"
+            ],
+            "direct_pubmed": [
+              "10556573"
+            ],
+            "source": "UniProtKB",
+            "record": "P00509",
+            "pre_2020_experimental_pubmed": [
+              "10556573"
+            ]
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "NP_415448.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.1"
+            ],
+            "record_pmids": [
+              "16397293",
+              "16738553",
+              "9278503"
+            ],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "AAC74014.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.1"
+            ],
+            "record_pmids": [
+              "16397293",
+              "16738553",
+              "9278503"
+            ],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "WP_000462687.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.1"
+            ],
+            "record_pmids": [
+              "10556573",
+              "17713924"
+            ],
+            "citation_status": "record_level_unresolved"
+          }
+        ]
+      },
+      "R1_structural_matches": 4,
+      "R1_searched_directional_records": 26250,
+      "R1_selected_source_associations": [],
+      "R1_curated_strict_candidates": {},
+      "R1_wall_seconds": 1.136337399992044,
+      "R2": {
+        "signature": {
+          "roster": [
+            "0e674cbf54641432b23cbf971fa8f5f617c0d771970a4a1025d77b238cb96f53",
+            "2cb841cc52e57284267e5a0593909e6312420c23ff41a674e3d59120dcd239c7",
+            "2d6838e0e56a9ab550a09f20013b675584eac260caf917e296e7c96d12f370a5",
+            "3d98cf7115a24339a619f6856f62ecc8bd62715d12d00fc4f7068ce7e77b5c33",
+            "507cde953d3b8e096f044e20d769fcadff026736a5149ca71600d3ab27358eb3",
+            "549eba2c97bf027b327cc88b7378d9c03c93579f47cf1330ab869be7b35e77e9",
+            "56a72264829b55ae0749a1da0eb828f030ffd7cd46f84a894dbbd70daaf4db8c",
+            "70557d66b2af86e826fac6341f1c4c0f4b36965f3863ba18d64f1d109c7c14e4",
+            "70bb7ff2bd7abb5aff604f7657480a8179f75323f4b9070cc6a2e90517ceb1c0",
+            "7ef3938ee314410f605a42057b37f30dd9b738fa7fa9093f2e79a1e1d096d616",
+            "87295ce8360ed509a81f3acd8b707770ad19914539ab2121f70bbad43b1ded49",
+            "a11cdcb13ad99290ae32dc469230e551fc98b626fc12879ee6a06033c6d4200a",
+            "acf59a7bb52f4a6484db7a021a3e2899bd06c6c197c28f24c9b30c090e3316d1",
+            "b0a1f9004155c97e37689e841854da83b469731c5f87385af522d2faba7fe77d",
+            "b58fb582cbbec508ea425ba1596f2abcaccebcbebe5f7cc4d55b5771aee65f02",
+            "bcbd4d7c228a17ac4656bb9f57febecbe5bee1ac0b6636c2bfa4a4c23b30b298",
+            "c3252d21993e6510bb6c8a690176f9a65630851e041fc9fc9a13ae826da7db15",
+            "ce1f3d587de57cc79eaf0f33d9e569d3e2480104200ef21b5879f3a7329d1a0c",
+            "d6fed76be360ca41b0ba5e9d632f2897998de257b02b75f177f0eeae95cc0efe",
+            "ded93df0b449b3f6e3b14f831c224bcc9e4327790cc92932a2ca2a9e2b7bd6c8",
+            "e11f12d7ded36ce18df2f3d3183cde486264044691b61e68b6c115a540be5995",
+            "e847e1f189259ce0ff005dc649928a68b03add90305fe0dddffe093d3d68af69",
+            "f2580a005db145ececd2b2afbdcdac179aa9892c0567c824ff1f9cef15792786",
+            "fc3fb38c635f09ec305993e899d475890ec3e337c6b60b50ee03c74eb5fba207",
+            "fd0548badbc0eb53432e4e6ed53b5439194c54706154e67c8515a64a07d7c8dd"
+          ],
+          "seeds": {
+            "P46645": "401e609d63b28a64408503c7a9ff58af4d65886f71232ddd89a070fc005083ec"
+          },
+          "profiles": {
+            "PF00155": "bb1f559c07980c67031f33265c4c9f428f11edbcb57eb216fe680545c52cab4c"
+          },
+          "thresholds": {
+            "identity": 0.25,
+            "coverage": 0.5,
+            "evalue": 1e-05,
+            "threads": 1
+          },
+          "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+        },
+        "result_sha256": "9df78e07445de847eb45d85ba1fd55957f2689d11976b33155ceb446b0284788",
+        "wall_seconds": 1.598802099993918
+      }
+    },
+    "l_valine_transamination": {
+      "R0_exact_annotation_candidates": {
+        "507cde953d3b8e096f044e20d769fcadff026736a5149ca71600d3ab27358eb3": [
+          {
+            "source": "NCBI Protein",
+            "record": "MFO0055166.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "MFN7382230.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "MBD1214373.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "MFN7517959.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "MFY7798238.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "56a72264829b55ae0749a1da0eb828f030ffd7cd46f84a894dbbd70daaf4db8c": [
+          {
+            "rhea": [
+              "RHEA:24813"
+            ],
+            "directional_rhea": [],
+            "direction_evidence": "master_only",
+            "pubmed": [],
+            "direct_pubmed": [],
+            "source": "UniProtKB",
+            "record": "A0A3D8V8F7",
+            "pre_2020_experimental_pubmed": []
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "RDY65664.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "70557d66b2af86e826fac6341f1c4c0f4b36965f3863ba18d64f1d109c7c14e4": [
+          {
+            "source": "NCBI Protein",
+            "record": "WP_015095447.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "87295ce8360ed509a81f3acd8b707770ad19914539ab2121f70bbad43b1ded49": [
+          {
+            "source": "NCBI Protein",
+            "record": "MAW34374.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [
+              "29337314"
+            ],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "a11cdcb13ad99290ae32dc469230e551fc98b626fc12879ee6a06033c6d4200a": [
+          {
+            "source": "NCBI Protein",
+            "record": "WP_000208515.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "acf59a7bb52f4a6484db7a021a3e2899bd06c6c197c28f24c9b30c090e3316d1": [
+          {
+            "source": "NCBI Protein",
+            "record": "WP_088917868.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "ASJ72568.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "bcbd4d7c228a17ac4656bb9f57febecbe5bee1ac0b6636c2bfa4a4c23b30b298": [
+          {
+            "rhea": [
+              "RHEA:24813"
+            ],
+            "directional_rhea": [],
+            "direction_evidence": "master_only",
+            "pubmed": [],
+            "direct_pubmed": [],
+            "source": "UniProtKB",
+            "record": "H7C6A4",
+            "pre_2020_experimental_pubmed": []
+          }
+        ],
+        "e11f12d7ded36ce18df2f3d3183cde486264044691b61e68b6c115a540be5995": [
+          {
+            "source": "NCBI Protein",
+            "record": "WP_110090465.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "f2580a005db145ececd2b2afbdcdac179aa9892c0567c824ff1f9cef15792786": [
+          {
+            "rhea": [
+              "RHEA:24813"
+            ],
+            "directional_rhea": [],
+            "direction_evidence": "master_only",
+            "pubmed": [],
+            "direct_pubmed": [],
+            "source": "UniProtKB",
+            "record": "P39576",
+            "pre_2020_experimental_pubmed": []
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "CAB15881.2",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [
+              "11918817",
+              "12682299",
+              "19383706",
+              "23429746",
+              "29280348",
+              "37002859",
+              "9384377"
+            ],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "NP_391734.2",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [
+              "19383706",
+              "23429746",
+              "29280348",
+              "9384377"
+            ],
+            "citation_status": "record_level_unresolved"
+          },
+          {
+            "source": "NCBI Protein",
+            "record": "WP_003244231.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          }
+        ],
+        "fd0548badbc0eb53432e4e6ed53b5439194c54706154e67c8515a64a07d7c8dd": [
+          {
+            "source": "NCBI Protein",
+            "record": "WP_114039657.1",
+            "rhea": [],
+            "ec": [
+              "2.6.1.42"
+            ],
+            "record_pmids": [],
+            "citation_status": "record_level_unresolved"
+          }
+        ]
+      },
+      "R1_structural_matches": 45,
+      "R1_searched_directional_records": 26250,
+      "R1_selected_source_associations": [
+        {
+          "rhea": 19454,
+          "direction": "LR",
+          "drfp_tanimoto": 0.5185185185185185
+        }
+      ],
+      "R1_curated_strict_candidates": {},
+      "R1_wall_seconds": 1.1407637999946019,
+      "R2": {
+        "signature": {
+          "roster": [
+            "0e674cbf54641432b23cbf971fa8f5f617c0d771970a4a1025d77b238cb96f53",
+            "2cb841cc52e57284267e5a0593909e6312420c23ff41a674e3d59120dcd239c7",
+            "2d6838e0e56a9ab550a09f20013b675584eac260caf917e296e7c96d12f370a5",
+            "3d98cf7115a24339a619f6856f62ecc8bd62715d12d00fc4f7068ce7e77b5c33",
+            "507cde953d3b8e096f044e20d769fcadff026736a5149ca71600d3ab27358eb3",
+            "549eba2c97bf027b327cc88b7378d9c03c93579f47cf1330ab869be7b35e77e9",
+            "56a72264829b55ae0749a1da0eb828f030ffd7cd46f84a894dbbd70daaf4db8c",
+            "70557d66b2af86e826fac6341f1c4c0f4b36965f3863ba18d64f1d109c7c14e4",
+            "70bb7ff2bd7abb5aff604f7657480a8179f75323f4b9070cc6a2e90517ceb1c0",
+            "7ef3938ee314410f605a42057b37f30dd9b738fa7fa9093f2e79a1e1d096d616",
+            "87295ce8360ed509a81f3acd8b707770ad19914539ab2121f70bbad43b1ded49",
+            "a11cdcb13ad99290ae32dc469230e551fc98b626fc12879ee6a06033c6d4200a",
+            "acf59a7bb52f4a6484db7a021a3e2899bd06c6c197c28f24c9b30c090e3316d1",
+            "b0a1f9004155c97e37689e841854da83b469731c5f87385af522d2faba7fe77d",
+            "b58fb582cbbec508ea425ba1596f2abcaccebcbebe5f7cc4d55b5771aee65f02",
+            "bcbd4d7c228a17ac4656bb9f57febecbe5bee1ac0b6636c2bfa4a4c23b30b298",
+            "c3252d21993e6510bb6c8a690176f9a65630851e041fc9fc9a13ae826da7db15",
+            "ce1f3d587de57cc79eaf0f33d9e569d3e2480104200ef21b5879f3a7329d1a0c",
+            "d6fed76be360ca41b0ba5e9d632f2897998de257b02b75f177f0eeae95cc0efe",
+            "ded93df0b449b3f6e3b14f831c224bcc9e4327790cc92932a2ca2a9e2b7bd6c8",
+            "e11f12d7ded36ce18df2f3d3183cde486264044691b61e68b6c115a540be5995",
+            "e847e1f189259ce0ff005dc649928a68b03add90305fe0dddffe093d3d68af69",
+            "f2580a005db145ececd2b2afbdcdac179aa9892c0567c824ff1f9cef15792786",
+            "fc3fb38c635f09ec305993e899d475890ec3e337c6b60b50ee03c74eb5fba207",
+            "fd0548badbc0eb53432e4e6ed53b5439194c54706154e67c8515a64a07d7c8dd"
+          ],
+          "seeds": {
+            "AAF34406.1": "0bb62b5db4dda40eafdf9c4bdd39e3863633731aa498278a1f7bd8f459b1da39"
+          },
+          "profiles": {
+            "PF01063": "26c15b9f865dd25ef971ea76686c7141d12ebb63196e6855729a971c0638764c"
+          },
+          "thresholds": {
+            "identity": 0.25,
+            "coverage": 0.5,
+            "evalue": 1e-05,
+            "threads": 1
+          },
+          "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+        },
+        "result_sha256": "1f29d9d805b919348ccf9286a1f9816dad73a9a225f3bd5ffe72f439d26b2da0",
+        "wall_seconds": 1.6854650999885052
+      }
+    }
+  },
+  "R1_projection_scope": "off-target associations on the selected three standard transaminations, exact public sequence and pre-2020 experiment citation",
+  "R2_family_holdout": "cannot rerun target-specific search after excluding its only source family"
+}

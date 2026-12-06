@@ -1,0 +1,701 @@
+{
+  "complete": true,
+  "status": "complete",
+  "seeds": {
+    "AAF34406.1": {
+      "accession": "AAF34406.1",
+      "family": "class IV",
+      "genbank_nucleotide": "AF164204",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+      "native_assay": "Purified BcaT from food starter strain NCDO 763, valine with 2-oxoglutarate",
+      "reference_reaction": "l_valine_transamination",
+      "provider": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=AAF34406.1&rettype=fasta&retmode=text",
+        "sha256": "7b3631ca8a253b76e172243756347b499b54b23a237a2ed41647d81176a25d09",
+        "bytes": 424,
+        "retrieved_utc": "2026-12-06T10:49:01.911120+00:00",
+        "release": null,
+        "release_date": null,
+        "total": null,
+        "link": null
+      },
+      "sequence_sha256": "0bb62b5db4dda40eafdf9c4bdd39e3863633731aa498278a1f7bd8f459b1da39"
+    }
+  },
+  "tools": {
+    "mmseqs": {
+      "version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+      "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+      "options": [
+        "--prefilter-mode",
+        "2",
+        "--max-seqs",
+        "25",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--max-seq-len",
+        "477",
+        "--alignment-mode",
+        "3",
+        "--min-seq-id",
+        "0.25",
+        "--cov-mode",
+        "0",
+        "-c",
+        "0.5",
+        "-e",
+        "1e-05",
+        "--threads",
+        "1",
+        "--format-output",
+        "query,target,pident,qcov,tcov,evalue,bits,alnlen,qstart,qend,tstart,tend"
+      ],
+      "sequence_database": {
+        "sequence_count": 25,
+        "database_signature": "3be3ad8af9e99f1e717803b1aaa3c768884002302dcabefa8b7650efc7ee11b4",
+        "indexed": false,
+        "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+        "files_sha256": {
+          "target.fasta": "da5a7be3bcc8c45d2fee3616e2eef2b69daab7d332a6e4abdc75ab6ce1567ab5",
+          "target_db": "8eb84e44166ceb14ff32f87e6bd6240eba1efce31c3a1ba164d2140a95fb567b",
+          "target_db.dbtype": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "target_db.index": "156c0b62740362647b45797d43b4d9a248c21453bf2a8fddf5a229bc165a6685",
+          "target_db.lookup": "7167611aae42f45293876cf77d863c4cd092f1fba8bd130569abfe25428d4b2d",
+          "target_db.source": "2c59acd625679786be7fbec8b5b1791c25a36991ef0e770a2ad701ea52d135dc",
+          "target_db_h": "70d2faad2d296b89fa1c241854e971a992f6eede96f601781a2f5d3a84c76d1a",
+          "target_db_h.dbtype": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+          "target_db_h.index": "d025610c75a4facab95b371fbca8f99fcb57cb19a8a5fb3d004bdf671d559f1e"
+        },
+        "log_sha256": "bba7f43e0a2e9a6d8fcbe96fb3e880b591b6fab363a568454af07a80025252ad",
+        "cache_hit": true
+      },
+      "output_sha256": "5a850b7bdd763280cd49911743287bbdbe06f6b8a4dc9dbe69507257e0b73315",
+      "log_sha256": "b3c818524f9b2293bbfc1b3f48eaecf2f56f17dda886dc7c1492eee696bb89b7",
+      "alignments": 12
+    },
+    "hmmer": {
+      "pyhmmer_version": "0.12.3",
+      "thresholds": "Pfam gathering cutoffs",
+      "profiles": {
+        "PF01063": {
+          "hmm": {
+            "sha256": "26c15b9f865dd25ef971ea76686c7141d12ebb63196e6855729a971c0638764c",
+            "bytes": 104900,
+            "download": {
+              "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF01063/?annotation=hmm",
+              "sha256": "376900609bb9f4e9756a63fac49698ac590ed856179c9017947b345549dd47a0",
+              "bytes": 22790,
+              "retrieved_utc": "2026-12-06T10:49:05.737427+00:00",
+              "release": null,
+              "release_date": null,
+              "total": null,
+              "link": null
+            }
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF01063/",
+            "sha256": "adf81fa7103a3d034fbcee910842e7b39bc8a386128a3e4c794b434e3f708df1",
+            "bytes": 2050,
+            "retrieved_utc": "2026-12-06T10:49:03.856954+00:00",
+            "release": null,
+            "release_date": null,
+            "total": null,
+            "link": null
+          },
+          "integrated_interpro": "IPR001544",
+          "name": {
+            "name": "Amino-transferase class IV",
+            "short": "Aminotran_4"
+          },
+          "seeds": [
+            "AAF34406.1"
+          ]
+        }
+      },
+      "log_sha256": "13a433eb01b01d88d1d774e80d18d7f4a1b4af65b68aadddbf7e61ad3a125404",
+      "sequences_scanned": 25
+    }
+  },
+  "errors": {},
+  "library_size": 25,
+  "candidates": [
+    {
+      "accession": "K9NJ94",
+      "length": 339,
+      "records": [
+        {
+          "accession": "K9NJ94",
+          "organism": "Pseudomonas sp. UW4",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "70557d66b2af86e826fac6341f1c4c0f4b36965f3863ba18d64f1d109c7c14e4",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "AAF34406.1",
+          "reference_reaction": "l_valine_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+          "identity": 0.633,
+          "query_coverage": 0.988,
+          "target_coverage": 0.988,
+          "evalue": 5.984e-146,
+          "bitscore": 451.0,
+          "alignment_length": 336,
+          "query_start": 4,
+          "query_end": 339,
+          "target_start": 5,
+          "target_end": 339
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01063.26",
+          "start": 56,
+          "end": 293,
+          "profile_start": 1,
+          "profile_end": 221,
+          "profile_coverage": 0.9910313901345291,
+          "protein_coverage": 0.7020648967551623,
+          "bitscore": 104.57398986816406,
+          "independent_evalue": 3.7784520458924616e-34,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01063",
+          "seed_accessions": [
+            "AAF34406.1"
+          ],
+          "interpro": "IPR001544"
+        }
+      ]
+    },
+    {
+      "accession": "H7C6A4",
+      "length": 379,
+      "records": [
+        {
+          "accession": "H7C6A4",
+          "organism": "Corynebacterium glutamicum (Brevibacterium saccharolyticum)",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "bcbd4d7c228a17ac4656bb9f57febecbe5bee1ac0b6636c2bfa4a4c23b30b298",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "AAF34406.1",
+          "reference_reaction": "l_valine_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+          "identity": 0.42200000000000004,
+          "query_coverage": 0.903,
+          "target_coverage": 0.831,
+          "evalue": 2.989e-71,
+          "bitscore": 235.0,
+          "alignment_length": 315,
+          "query_start": 30,
+          "query_end": 336,
+          "target_start": 60,
+          "target_end": 374
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01063.26",
+          "start": 86,
+          "end": 331,
+          "profile_start": 2,
+          "profile_end": 220,
+          "profile_coverage": 0.9820627802690582,
+          "protein_coverage": 0.6490765171503958,
+          "bitscore": 99.98770904541016,
+          "independent_evalue": 9.54372415489167e-33,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01063",
+          "seed_accessions": [
+            "AAF34406.1"
+          ],
+          "interpro": "IPR001544"
+        }
+      ]
+    },
+    {
+      "accession": "P39576",
+      "length": 363,
+      "records": [
+        {
+          "accession": "P39576",
+          "organism": "Bacillus subtilis (strain 168)",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "f2580a005db145ececd2b2afbdcdac179aa9892c0567c824ff1f9cef15792786",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "AAF34406.1",
+          "reference_reaction": "l_valine_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+          "identity": 0.371,
+          "query_coverage": 0.921,
+          "target_coverage": 0.871,
+          "evalue": 7.943e-61,
+          "bitscore": 205.0,
+          "alignment_length": 316,
+          "query_start": 27,
+          "query_end": 339,
+          "target_start": 41,
+          "target_end": 356
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01063.26",
+          "start": 70,
+          "end": 312,
+          "profile_start": 2,
+          "profile_end": 222,
+          "profile_coverage": 0.9910313901345291,
+          "protein_coverage": 0.6694214876033058,
+          "bitscore": 107.1482925415039,
+          "independent_evalue": 6.167901951866999e-35,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01063",
+          "seed_accessions": [
+            "AAF34406.1"
+          ],
+          "interpro": "IPR001544"
+        }
+      ]
+    },
+    {
+      "accession": "A0A2Z2NS59",
+      "length": 331,
+      "records": [
+        {
+          "accession": "A0A2Z2NS59",
+          "organism": "Granulosicoccus antarcticus IMCC3135",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "acf59a7bb52f4a6484db7a021a3e2899bd06c6c197c28f24c9b30c090e3316d1",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "AAF34406.1",
+          "reference_reaction": "l_valine_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+          "identity": 0.33299999999999996,
+          "query_coverage": 0.965,
+          "target_coverage": 0.988,
+          "evalue": 1.086e-46,
+          "bitscore": 163.0,
+          "alignment_length": 328,
+          "query_start": 12,
+          "query_end": 339,
+          "target_start": 5,
+          "target_end": 331
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01063.26",
+          "start": 48,
+          "end": 266,
+          "profile_start": 2,
+          "profile_end": 206,
+          "profile_coverage": 0.9192825112107623,
+          "protein_coverage": 0.6616314199395771,
+          "bitscore": 81.20110321044922,
+          "independent_evalue": 5.300676803815861e-27,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01063",
+          "seed_accessions": [
+            "AAF34406.1"
+          ],
+          "interpro": "IPR001544"
+        }
+      ]
+    },
+    {
+      "accession": "A0A2E4HE25",
+      "length": 360,
+      "records": [
+        {
+          "accession": "A0A2E4HE25",
+          "organism": "Cytophagaceae bacterium",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "b0a1f9004155c97e37689e841854da83b469731c5f87385af522d2faba7fe77d",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "AAF34406.1",
+          "reference_reaction": "l_valine_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+          "identity": 0.31,
+          "query_coverage": 0.988,
+          "target_coverage": 0.942,
+          "evalue": 3.795e-44,
+          "bitscore": 156.0,
+          "alignment_length": 339,
+          "query_start": 4,
+          "query_end": 339,
+          "target_start": 15,
+          "target_end": 353
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01063.26",
+          "start": 85,
+          "end": 312,
+          "profile_start": 10,
+          "profile_end": 223,
+          "profile_coverage": 0.9596412556053812,
+          "protein_coverage": 0.6333333333333333,
+          "bitscore": 93.42340087890625,
+          "independent_evalue": 9.70437997706998e-31,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01063",
+          "seed_accessions": [
+            "AAF34406.1"
+          ],
+          "interpro": "IPR001544"
+        }
+      ]
+    },
+    {
+      "accession": "C8TYT5",
+      "length": 309,
+      "records": [
+        {
+          "accession": "C8TYT5",
+          "organism": "Escherichia coli",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "a11cdcb13ad99290ae32dc469230e551fc98b626fc12879ee6a06033c6d4200a",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "AAF34406.1",
+          "reference_reaction": "l_valine_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+          "identity": 0.307,
+          "query_coverage": 0.915,
+          "target_coverage": 0.968,
+          "evalue": 4.25e-30,
+          "bitscore": 114.0,
+          "alignment_length": 311,
+          "query_start": 30,
+          "query_end": 340,
+          "target_start": 10,
+          "target_end": 308
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01063.26",
+          "start": 36,
+          "end": 268,
+          "profile_start": 2,
+          "profile_end": 223,
+          "profile_coverage": 0.9955156950672646,
+          "protein_coverage": 0.7540453074433657,
+          "bitscore": 176.91531372070312,
+          "independent_evalue": 2.8616082918236388e-56,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01063",
+          "seed_accessions": [
+            "AAF34406.1"
+          ],
+          "interpro": "IPR001544"
+        }
+      ]
+    },
+    {
+      "accession": "A0A2S8QIH2",
+      "length": 315,
+      "records": [
+        {
+          "accession": "A0A2S8QIH2",
+          "organism": "Photorhabdus luminescens (Xenorhabdus luminescens)",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "e11f12d7ded36ce18df2f3d3183cde486264044691b61e68b6c115a540be5995",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "AAF34406.1",
+          "reference_reaction": "l_valine_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+          "identity": 0.302,
+          "query_coverage": 0.903,
+          "target_coverage": 0.94,
+          "evalue": 2.589e-22,
+          "bitscore": 90.0,
+          "alignment_length": 307,
+          "query_start": 33,
+          "query_end": 339,
+          "target_start": 19,
+          "target_end": 314
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01063.26",
+          "start": 41,
+          "end": 276,
+          "profile_start": 1,
+          "profile_end": 223,
+          "profile_coverage": 1.0,
+          "protein_coverage": 0.7492063492063492,
+          "bitscore": 195.8922119140625,
+          "independent_evalue": 4.506181544856584e-62,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01063",
+          "seed_accessions": [
+            "AAF34406.1"
+          ],
+          "interpro": "IPR001544"
+        }
+      ]
+    },
+    {
+      "accession": "A0A367HIX7",
+      "length": 345,
+      "records": [
+        {
+          "accession": "A0A367HIX7",
+          "organism": "Streptomyces sp. SDr-06",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "fd0548badbc0eb53432e4e6ed53b5439194c54706154e67c8515a64a07d7c8dd",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "AAF34406.1",
+          "reference_reaction": "l_valine_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+          "identity": 0.268,
+          "query_coverage": 0.921,
+          "target_coverage": 0.887,
+          "evalue": 4.003e-19,
+          "bitscore": 80.0,
+          "alignment_length": 313,
+          "query_start": 28,
+          "query_end": 340,
+          "target_start": 22,
+          "target_end": 327
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01063.26",
+          "start": 51,
+          "end": 284,
+          "profile_start": 1,
+          "profile_end": 222,
+          "profile_coverage": 0.9955156950672646,
+          "protein_coverage": 0.6782608695652174,
+          "bitscore": 171.27142333984375,
+          "independent_evalue": 1.5219925953158896e-54,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01063",
+          "seed_accessions": [
+            "AAF34406.1"
+          ],
+          "interpro": "IPR001544"
+        }
+      ]
+    },
+    {
+      "accession": "A0A1B7WGR5",
+      "length": 302,
+      "records": [
+        {
+          "accession": "A0A1B7WGR5",
+          "organism": "Anabaena sp. CRKS33",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "507cde953d3b8e096f044e20d769fcadff026736a5149ca71600d3ab27358eb3",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "AAF34406.1",
+          "reference_reaction": "l_valine_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+          "identity": 0.271,
+          "query_coverage": 0.912,
+          "target_coverage": 0.96,
+          "evalue": 7.178e-19,
+          "bitscore": 79.0,
+          "alignment_length": 310,
+          "query_start": 30,
+          "query_end": 339,
+          "target_start": 6,
+          "target_end": 295
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01063.26",
+          "start": 32,
+          "end": 259,
+          "profile_start": 1,
+          "profile_end": 223,
+          "profile_coverage": 1.0,
+          "protein_coverage": 0.7549668874172185,
+          "bitscore": 156.34393310546875,
+          "independent_evalue": 5.584397840963876e-50,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01063",
+          "seed_accessions": [
+            "AAF34406.1"
+          ],
+          "interpro": "IPR001544"
+        }
+      ]
+    },
+    {
+      "accession": "A0A3D8V8F7",
+      "length": 318,
+      "records": [
+        {
+          "accession": "A0A3D8V8F7",
+          "organism": "Lysobacter soli",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "56a72264829b55ae0749a1da0eb828f030ffd7cd46f84a894dbbd70daaf4db8c",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "AAF34406.1",
+          "reference_reaction": "l_valine_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+          "identity": 0.259,
+          "query_coverage": 0.912,
+          "target_coverage": 0.896,
+          "evalue": 2.356e-17,
+          "bitscore": 75.0,
+          "alignment_length": 310,
+          "query_start": 30,
+          "query_end": 339,
+          "target_start": 34,
+          "target_end": 318
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01063.26",
+          "start": 59,
+          "end": 281,
+          "profile_start": 1,
+          "profile_end": 222,
+          "profile_coverage": 0.9955156950672646,
+          "protein_coverage": 0.7012578616352201,
+          "bitscore": 155.47537231445312,
+          "independent_evalue": 1.0293592107641138e-49,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01063",
+          "seed_accessions": [
+            "AAF34406.1"
+          ],
+          "interpro": "IPR001544"
+        }
+      ]
+    },
+    {
+      "accession": "A0A2E1TNK5",
+      "length": 305,
+      "records": [
+        {
+          "accession": "A0A2E1TNK5",
+          "organism": "Proteobacteria bacterium",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "87295ce8360ed509a81f3acd8b707770ad19914539ab2121f70bbad43b1ded49",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "AAF34406.1",
+          "reference_reaction": "l_valine_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+          "identity": 0.281,
+          "query_coverage": 0.785,
+          "target_coverage": 0.846,
+          "evalue": 7.512e-17,
+          "bitscore": 73.0,
+          "alignment_length": 267,
+          "query_start": 30,
+          "query_end": 296,
+          "target_start": 9,
+          "target_end": 266
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01063.26",
+          "start": 34,
+          "end": 264,
+          "profile_start": 1,
+          "profile_end": 222,
+          "profile_coverage": 0.9955156950672646,
+          "protein_coverage": 0.7573770491803279,
+          "bitscore": 191.345458984375,
+          "independent_evalue": 1.1069441617680561e-60,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01063",
+          "seed_accessions": [
+            "AAF34406.1"
+          ],
+          "interpro": "IPR001544"
+        }
+      ]
+    },
+    {
+      "accession": "A0A359KP67",
+      "length": 317,
+      "records": [
+        {
+          "accession": "A0A359KP67",
+          "organism": "Chloroflexi bacterium",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "d6fed76be360ca41b0ba5e9d632f2897998de257b02b75f177f0eeae95cc0efe",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "AAF34406.1",
+          "reference_reaction": "l_valine_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/10653720/",
+          "identity": 0.276,
+          "query_coverage": 0.847,
+          "target_coverage": 0.871,
+          "evalue": 1.789e-16,
+          "bitscore": 72.0,
+          "alignment_length": 288,
+          "query_start": 30,
+          "query_end": 317,
+          "target_start": 11,
+          "target_end": 286
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01063.26",
+          "start": 36,
+          "end": 268,
+          "profile_start": 2,
+          "profile_end": 222,
+          "profile_coverage": 0.9910313901345291,
+          "protein_coverage": 0.7350157728706624,
+          "bitscore": 173.91183471679688,
+          "independent_evalue": 2.371489510170149e-55,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01063",
+          "seed_accessions": [
+            "AAF34406.1"
+          ],
+          "interpro": "IPR001544"
+        }
+      ]
+    }
+  ]
+}

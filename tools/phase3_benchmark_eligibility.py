@@ -120,6 +120,17 @@ def run(root):
             short = query.removeprefix("pnp_").removesuffix("_hydrolysis")
             quantitative_runs[("B01", f"pNP {short}", "source_observations")] = (
                 query, sum(native["measured_by_cohort"].values()), channels["assays"][query])
+    a03 = root / "fixed_a03_li/evaluation_receipt.json"
+    li_assays = {}
+    if a03.is_file():
+        proof = json.loads(a03.read_bytes())
+        source = a03.with_name("input_receipt.json")
+        normalized = a03.with_name("source_assays.csv")
+        frozen = json.loads(source.read_bytes())
+        if (proof["input_sha256"]["observations"] != digest(normalized)
+                or frozen["observation_sha256"] != digest(normalized)):
+            raise ValueError("A03 fixed assay observations differ from their source receipt")
+        li_assays = {name: dict(entry["native_labels"]) for name,entry in frozen["assays"].items()}
     output = []
     for task, values in sorted(statistics.items()):
         dataset, logical, population = task
@@ -153,6 +164,11 @@ def run(root):
                 "R0": "exact_mapping_found_not_replayed" if available["exact_rhea_records"] else "no_exact_catalogue_mapping",
                 "R1": r1_state,
                 "input_blockers": "native_binary_detection_rule_unavailable_for_maxv"})
+        if dataset == "A03" and li_assays:
+            evaluated_rows = sum(sum(counts.values()) for counts in li_assays.values())
+            output[-1].update({"partial_fixed_assays": len(li_assays), "partial_fixed_rows": evaluated_rows,
+                "partial_fixed_assay_ids": ";".join(sorted(li_assays)),
+                **{channel: "verified_fixed_subset_see_A03_receipt" for channel in CHANNELS}})
     duplicate = {"dataset_id": "B02", "population": "duplicate_source_only",
                  **{code: "excluded_shared_raw_source_A05_A06" for code in CHANNELS}}
     final = audit / "benchmark_eligibility_by_task.csv"
@@ -162,6 +178,7 @@ def run(root):
         "fixed_results_sha256": digest(rates), "linked_subset_sha256": digest(linked) if linked.is_file() else None,
         "supplemental_quantitative_sha256": digest(b01) if b01.is_file() else None,
         "acceptor_label_overlay_sha256": digest(overlay_path) if overlay else None,
+        "li_transaminase_evaluation_sha256": digest(a03) if li_assays else None,
         "records_sha256": digest(final), "unique_tasks": len(output),
         "normalized_observation_rows": sum(row["observation_rows"] for row in output),
         "datasets_represented": len({row["dataset_id"] for row in [*output, duplicate]}),

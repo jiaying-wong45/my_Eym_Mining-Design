@@ -94,10 +94,15 @@ def references(online):
 
 def training_overlap(archive):
     roster, library_sha, queries = inputs()
+    proof = training_chemistry_counts(archive, roster, queries)
+    write_json(REPORT / "reaction_exposure_receipt.json", {**proof, "library_sha256": library_sha})
+
+
+def training_chemistry_counts(archive, roster, queries, *, record_pair_overlaps=False):
     verify_archive(archive)
     published = read_json(BENCHMARK / "testset_audit/training_receipt.json")
     if digest(archive) != published["archive_sha256"]:
-        raise ValueError("B01 reaction audit needs the previously verified author training archive")
+        raise ValueError("Reaction audit needs the previously verified author training archive")
     uncharger = rdMolStandardize.Uncharger()
 
     @lru_cache(maxsize=65536)
@@ -120,9 +125,12 @@ def training_overlap(archive):
         return tuple(tuple(sorted(pair)) for pair in pairs)
 
     forward = {reaction(q["reaction_smiles"]): assay for assay,q in queries.items()}
+    if None in forward or len(forward) != len(queries):
+        raise ValueError("Audit queries must have distinct, complete directed structures")
     reverse = {key[::-1]: assay for key,assay in forward.items()}
-    sequences = {p["sequence"] for p in roster["proteins"].values()}
+    sequences = {p["sequence"]: key for key,p in roster["proteins"].items()}
     count, data = {}, []
+    per_pair = Counter()
     with tarfile.open(archive, "r|gz") as af:
         for member in af:
             if member.name not in MEMBERS:
@@ -136,23 +144,35 @@ def training_overlap(archive):
                 for row in reader:
                     pending += 1
                     key = reaction(row[reaction_col])
-                    if key in forward:
-                        target = hits[forward[key]]
+                    query = forward.get(key)
+                    if query is not None:
+                        target = hits[query]
                         target["forward_exact"] += 1
-                        target["exact_pair"] += row[sequence_col].strip().upper() in sequences
+                        sequence_id = sequences.get(row[sequence_col].strip().upper())
+                        target["exact_pair"] += sequence_id is not None
+                        if record_pair_overlaps and sequence_id is not None:
+                            per_pair[member.name, query, sequence_id, "forward"] += 1
                     elif key in reverse:
-                        hits[reverse[key]]["reverse_exact"] += 1
+                        query = reverse[key]
+                        hits[query]["reverse_exact"] += 1
+                        if record_pair_overlaps and (sequence_id := sequences.get(row[sequence_col].strip().upper())) is not None:
+                            per_pair[member.name, query, sequence_id, "reverse"] += 1
             count[member.name] = pending
             data.extend({"member": member.name, "assay_id": name,
                 **{key: hit[key] for key in ("forward_exact", "reverse_exact", "exact_pair")}} for name,hit in hits.items())
             if count.keys() == MEMBERS:
                 break
     if count != published["rows_per_member"]:
-        raise ValueError("B01 model chemistry audit read different training rows")
-    write_json(REPORT / "reaction_exposure_receipt.json", {"archive_sha256": published["archive_sha256"],
-        "library_sha256": library_sha, "rows_per_member": count,
+        raise ValueError("Model chemistry audit read different training rows")
+    result = {"archive_sha256": published["archive_sha256"], "rows_per_member": count,
         "comparison": "charge-normalized full structure, free proton ignored, direction and stereochemistry retained",
-        "counts": data})
+        "counts": data}
+    if record_pair_overlaps:
+        result["exact_pair_records"] = [
+            {"member": member, "assay_id": assay, "sequence_sha256": key, "direction": direction, "rows": n}
+            for (member,assay,key,direction), n in sorted(per_pair.items())
+        ]
+    return result
 
 
 def evaluate():

@@ -1,0 +1,70 @@
+{
+  "paper": "https://doi.org/10.1021/acscatal.0c01895",
+  "goldman_parser": "https://raw.githubusercontent.com/samgoldman97/enzyme-datasets/627556e265e2a52d39753e684c05b550d53a9be4/bin/reformat_aminotransferases.py",
+  "same_assay_source": "Li 2020 Figure 1C and Table S7 purified AT activity with 2-oxoglutarate as acceptor",
+  "cascade_endpoints_excluded": "product conversion and cascade Table 1 were excluded",
+  "condition_status": "temperature, pH and measurement unit not assigned from downstream cascade figures",
+  "goldman_label_rule": "log(source activity + 0.001) >= log(0.01)",
+  "test_archive_sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+  "source_members": {
+    "workbook": "A03_Aminotransferase/raw/aminotransferase_data.xlsx",
+    "roster": "A03_Aminotransferase/raw/aminotransferase_sequence_file.txt",
+    "regression": "A03_Aminotransferase/goldman_processed/aminotransferase.csv",
+    "binary": "A03_Aminotransferase/goldman_processed/aminotransferase_binary.csv"
+  },
+  "raw_pairs_verified": 450,
+  "catalogue_sha256": "7cb42ecbbef2d2e120541b13639a8ee2c3292bc438d4ab13de0e4e56b0032c2f",
+  "open_library_sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+  "panel_sequences": 25,
+  "panel_in_frozen_library": 2,
+  "candidate_library_sha256": "9c9dec1a7a793e20b2ebd06199d5271d5207ec1a2119cb34711199f921dcf690",
+  "query_sha256": "9274efc2a8f16df7f1b94054c40e74421a4b51e757ef6b82ba59c77aeb8d9fe2",
+  "observation_sha256": "e7067caf617de6f74905618f2569bad3d277925a6690de50a8ce7968a526b6ff",
+  "assays": {
+    "l_alanine_transamination": {
+      "substrate": "Ala",
+      "rhea": 19454,
+      "master": 19453,
+      "ec": [
+        "2.6.1.2"
+      ],
+      "native_labels": {
+        "detected": 19,
+        "not_detected": 6
+      },
+      "frozen_labels": {
+        "detected": 2
+      }
+    },
+    "l_valine_transamination": {
+      "substrate": "Val",
+      "rhea": 24814,
+      "master": 24813,
+      "ec": [
+        "2.6.1.42"
+      ],
+      "native_labels": {
+        "not_detected": 13,
+        "detected": 12
+      },
+      "frozen_labels": {
+        "detected": 2
+      }
+    },
+    "l_aspartate_transamination": {
+      "substrate": "Asp",
+      "rhea": 21825,
+      "master": 21824,
+      "ec": [
+        "2.6.1.1"
+      ],
+      "native_labels": {
+        "detected": 8,
+        "not_detected": 17
+      },
+      "frozen_labels": {
+        "not_detected": 2
+      }
+    }
+  }
+}

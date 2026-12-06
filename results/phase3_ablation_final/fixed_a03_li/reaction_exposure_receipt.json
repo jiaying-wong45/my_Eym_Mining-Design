@@ -1,0 +1,174 @@
+{
+  "roster_sha256": "c14070edec76c1ed441ec87b19df4df02e528d4e5f150fe59744ae4ed4ade7bb",
+  "archive_sha256": "d2f09f640b960ebdda965ef8f9aa6cba31dc0e5b43b709dfd0a0a643221e2726",
+  "rows_per_member": {
+    "internal-training-test-set/train.csv": 1445915,
+    "internal-training-test-set/valid.csv": 67677
+  },
+  "comparison": "charge-normalized full structure, free proton ignored, direction and stereochemistry retained",
+  "counts": [
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_alanine_transamination",
+      "forward_exact": 168,
+      "reverse_exact": 55,
+      "exact_pair": 6
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_aspartate_transamination",
+      "forward_exact": 546,
+      "reverse_exact": 0,
+      "exact_pair": 7
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_valine_transamination",
+      "forward_exact": 360,
+      "reverse_exact": 0,
+      "exact_pair": 7
+    },
+    {
+      "member": "internal-training-test-set/valid.csv",
+      "assay_id": "l_alanine_transamination",
+      "forward_exact": 0,
+      "reverse_exact": 0,
+      "exact_pair": 0
+    },
+    {
+      "member": "internal-training-test-set/valid.csv",
+      "assay_id": "l_aspartate_transamination",
+      "forward_exact": 0,
+      "reverse_exact": 0,
+      "exact_pair": 0
+    },
+    {
+      "member": "internal-training-test-set/valid.csv",
+      "assay_id": "l_valine_transamination",
+      "forward_exact": 0,
+      "reverse_exact": 0,
+      "exact_pair": 0
+    }
+  ],
+  "exact_pair_records": [
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_alanine_transamination",
+      "sequence_sha256": "3d98cf7115a24339a619f6856f62ecc8bd62715d12d00fc4f7068ce7e77b5c33",
+      "direction": "forward",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_alanine_transamination",
+      "sequence_sha256": "3d98cf7115a24339a619f6856f62ecc8bd62715d12d00fc4f7068ce7e77b5c33",
+      "direction": "reverse",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_alanine_transamination",
+      "sequence_sha256": "70bb7ff2bd7abb5aff604f7657480a8179f75323f4b9070cc6a2e90517ceb1c0",
+      "direction": "forward",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_alanine_transamination",
+      "sequence_sha256": "70bb7ff2bd7abb5aff604f7657480a8179f75323f4b9070cc6a2e90517ceb1c0",
+      "direction": "reverse",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_alanine_transamination",
+      "sequence_sha256": "f2580a005db145ececd2b2afbdcdac179aa9892c0567c824ff1f9cef15792786",
+      "direction": "forward",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_alanine_transamination",
+      "sequence_sha256": "fc3fb38c635f09ec305993e899d475890ec3e337c6b60b50ee03c74eb5fba207",
+      "direction": "forward",
+      "rows": 3
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_alanine_transamination",
+      "sequence_sha256": "fc3fb38c635f09ec305993e899d475890ec3e337c6b60b50ee03c74eb5fba207",
+      "direction": "reverse",
+      "rows": 3
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_aspartate_transamination",
+      "sequence_sha256": "3d98cf7115a24339a619f6856f62ecc8bd62715d12d00fc4f7068ce7e77b5c33",
+      "direction": "forward",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_aspartate_transamination",
+      "sequence_sha256": "70bb7ff2bd7abb5aff604f7657480a8179f75323f4b9070cc6a2e90517ceb1c0",
+      "direction": "forward",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_aspartate_transamination",
+      "sequence_sha256": "ce1f3d587de57cc79eaf0f33d9e569d3e2480104200ef21b5879f3a7329d1a0c",
+      "direction": "forward",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_aspartate_transamination",
+      "sequence_sha256": "f2580a005db145ececd2b2afbdcdac179aa9892c0567c824ff1f9cef15792786",
+      "direction": "forward",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_aspartate_transamination",
+      "sequence_sha256": "fc3fb38c635f09ec305993e899d475890ec3e337c6b60b50ee03c74eb5fba207",
+      "direction": "forward",
+      "rows": 3
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_valine_transamination",
+      "sequence_sha256": "3d98cf7115a24339a619f6856f62ecc8bd62715d12d00fc4f7068ce7e77b5c33",
+      "direction": "forward",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_valine_transamination",
+      "sequence_sha256": "70bb7ff2bd7abb5aff604f7657480a8179f75323f4b9070cc6a2e90517ceb1c0",
+      "direction": "forward",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_valine_transamination",
+      "sequence_sha256": "ce1f3d587de57cc79eaf0f33d9e569d3e2480104200ef21b5879f3a7329d1a0c",
+      "direction": "forward",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_valine_transamination",
+      "sequence_sha256": "f2580a005db145ececd2b2afbdcdac179aa9892c0567c824ff1f9cef15792786",
+      "direction": "forward",
+      "rows": 1
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "l_valine_transamination",
+      "sequence_sha256": "fc3fb38c635f09ec305993e899d475890ec3e337c6b60b50ee03c74eb5fba207",
+      "direction": "forward",
+      "rows": 3
+    }
+  ]
+}

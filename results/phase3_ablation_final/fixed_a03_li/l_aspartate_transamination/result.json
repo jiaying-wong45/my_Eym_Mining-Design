@@ -1,0 +1,596 @@
+{
+  "complete": true,
+  "status": "complete",
+  "seeds": {
+    "P46645": {
+      "accession": "P46645",
+      "family": "class I/II",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/9535706/",
+      "native_assay": "Arabidopsis asp2, purified recombinant enzyme with Asp and 2-oxoglutarate",
+      "reference_reaction": "l_aspartate_transamination",
+      "sequence_sha256": "401e609d63b28a64408503c7a9ff58af4d65886f71232ddd89a070fc005083ec",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/P46645.json",
+        "sha256": "a50afd7baa17f4cdadd7bcc03b96b0b0f146a1c361792630a82c06b7c69e9a8e",
+        "bytes": 28681,
+        "retrieved_utc": "2026-12-06T10:48:58.100019+00:00",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "total": null,
+        "link": null
+      },
+      "interpro": [
+        "IPR000796",
+        "IPR004838",
+        "IPR004839",
+        "IPR015421",
+        "IPR015422",
+        "IPR015424"
+      ]
+    }
+  },
+  "tools": {
+    "mmseqs": {
+      "version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+      "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+      "options": [
+        "--prefilter-mode",
+        "2",
+        "--max-seqs",
+        "25",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--max-seq-len",
+        "477",
+        "--alignment-mode",
+        "3",
+        "--min-seq-id",
+        "0.25",
+        "--cov-mode",
+        "0",
+        "-c",
+        "0.5",
+        "-e",
+        "1e-05",
+        "--threads",
+        "1",
+        "--format-output",
+        "query,target,pident,qcov,tcov,evalue,bits,alnlen,qstart,qend,tstart,tend"
+      ],
+      "sequence_database": {
+        "sequence_count": 25,
+        "database_signature": "3be3ad8af9e99f1e717803b1aaa3c768884002302dcabefa8b7650efc7ee11b4",
+        "indexed": false,
+        "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+        "files_sha256": {
+          "target.fasta": "da5a7be3bcc8c45d2fee3616e2eef2b69daab7d332a6e4abdc75ab6ce1567ab5",
+          "target_db": "8eb84e44166ceb14ff32f87e6bd6240eba1efce31c3a1ba164d2140a95fb567b",
+          "target_db.dbtype": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "target_db.index": "156c0b62740362647b45797d43b4d9a248c21453bf2a8fddf5a229bc165a6685",
+          "target_db.lookup": "7167611aae42f45293876cf77d863c4cd092f1fba8bd130569abfe25428d4b2d",
+          "target_db.source": "2c59acd625679786be7fbec8b5b1791c25a36991ef0e770a2ad701ea52d135dc",
+          "target_db_h": "70d2faad2d296b89fa1c241854e971a992f6eede96f601781a2f5d3a84c76d1a",
+          "target_db_h.dbtype": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+          "target_db_h.index": "d025610c75a4facab95b371fbca8f99fcb57cb19a8a5fb3d004bdf671d559f1e"
+        },
+        "log_sha256": "bba7f43e0a2e9a6d8fcbe96fb3e880b591b6fab363a568454af07a80025252ad",
+        "cache_hit": true
+      },
+      "output_sha256": "35a726eded844c678ab8b8295526004d4c3cc4c7bdeff0cb4ddd4d7b834b2b3e",
+      "log_sha256": "f495c3d779390640c93cbc52c2f975e77d56fb63019a70d9fea9b14d9d6d44bd",
+      "alignments": 3
+    },
+    "hmmer": {
+      "pyhmmer_version": "0.12.3",
+      "thresholds": "Pfam gathering cutoffs",
+      "profiles": {
+        "PF00155": {
+          "hmm": {
+            "sha256": "bb1f559c07980c67031f33265c4c9f428f11edbcb57eb216fe680545c52cab4c",
+            "bytes": 169077,
+            "download": {
+              "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00155/?annotation=hmm",
+              "sha256": "9c9e6eb381756e2513eab4859d1303ee1994d7eeb12855b842e3e34cf2849a33",
+              "bytes": 35115,
+              "retrieved_utc": "2026-12-06T10:48:52.592760+00:00",
+              "release": null,
+              "release_date": null,
+              "total": null,
+              "link": null
+            }
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00155/",
+            "sha256": "dfcdcb67baaa734749f53e04ee133cdf708dc1d14aebba503d1e52562a894dff",
+            "bytes": 74544,
+            "retrieved_utc": "2026-12-06T10:48:50.526718+00:00",
+            "release": null,
+            "release_date": null,
+            "total": null,
+            "link": null
+          },
+          "integrated_interpro": "IPR004839",
+          "name": {
+            "name": "Aminotransferase class I and II",
+            "short": "Aminotran_1_2"
+          },
+          "seeds": [
+            "P46645"
+          ]
+        }
+      },
+      "log_sha256": "eb1d4cbab652d89589eae2743425ab6488e8c0c8d9dc3565652ab2129dd119fb",
+      "sequences_scanned": 25
+    }
+  },
+  "errors": {},
+  "library_size": 25,
+  "candidates": [
+    {
+      "accession": "P00509",
+      "length": 396,
+      "records": [
+        {
+          "accession": "P00509",
+          "organism": "Escherichia coli (strain K12)",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "ce1f3d587de57cc79eaf0f33d9e569d3e2480104200ef21b5879f3a7329d1a0c",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "P46645",
+          "reference_reaction": "l_aspartate_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/9535706/",
+          "identity": 0.444,
+          "query_coverage": 0.973,
+          "target_coverage": 0.99,
+          "evalue": 4.89e-109,
+          "bitscore": 348.0,
+          "alignment_length": 394,
+          "query_start": 4,
+          "query_end": 397,
+          "target_start": 1,
+          "target_end": 392
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 27,
+          "end": 392,
+          "profile_start": 2,
+          "profile_end": 361,
+          "profile_coverage": 0.997229916897507,
+          "protein_coverage": 0.9242424242424242,
+          "bitscore": 331.9125671386719,
+          "independent_evalue": 2.715621726652892e-103,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    },
+    {
+      "accession": "P04693",
+      "length": 397,
+      "records": [
+        {
+          "accession": "P04693",
+          "organism": "Escherichia coli (strain K12)",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "70bb7ff2bd7abb5aff604f7657480a8179f75323f4b9070cc6a2e90517ceb1c0",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "P46645",
+          "reference_reaction": "l_aspartate_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/9535706/",
+          "identity": 0.38799999999999996,
+          "query_coverage": 0.978,
+          "target_coverage": 0.995,
+          "evalue": 1.956e-98,
+          "bitscore": 317.0,
+          "alignment_length": 396,
+          "query_start": 4,
+          "query_end": 399,
+          "target_start": 1,
+          "target_end": 395
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 27,
+          "end": 393,
+          "profile_start": 2,
+          "profile_end": 361,
+          "profile_coverage": 0.997229916897507,
+          "protein_coverage": 0.924433249370277,
+          "bitscore": 299.4981689453125,
+          "independent_evalue": 1.9354327590715844e-93,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    },
+    {
+      "accession": "A0A3N0RMA5",
+      "length": 397,
+      "records": [
+        {
+          "accession": "A0A3N0RMA5",
+          "organism": "Klebsiella pneumoniae subsp. pneumoniae",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "2d6838e0e56a9ab550a09f20013b675584eac260caf917e296e7c96d12f370a5",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "P46645",
+          "reference_reaction": "l_aspartate_transamination",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/9535706/",
+          "identity": 0.38299999999999995,
+          "query_coverage": 0.978,
+          "target_coverage": 0.995,
+          "evalue": 3.979e-96,
+          "bitscore": 310.0,
+          "alignment_length": 396,
+          "query_start": 4,
+          "query_end": 399,
+          "target_start": 1,
+          "target_end": 395
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 27,
+          "end": 393,
+          "profile_start": 2,
+          "profile_end": 361,
+          "profile_coverage": 0.997229916897507,
+          "protein_coverage": 0.924433249370277,
+          "bitscore": 284.678466796875,
+          "independent_evalue": 6.186986205713254e-89,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    },
+    {
+      "accession": "A0A1V5QZC2",
+      "length": 451,
+      "records": [
+        {
+          "accession": "A0A1V5QZC2",
+          "organism": "Acidobacteria bacterium ADurb.Bin340",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "0e674cbf54641432b23cbf971fa8f5f617c0d771970a4a1025d77b238cb96f53",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 77,
+          "end": 443,
+          "profile_start": 19,
+          "profile_end": 361,
+          "profile_coverage": 0.9501385041551247,
+          "protein_coverage": 0.8137472283813747,
+          "bitscore": 156.58224487304688,
+          "independent_evalue": 5.351913892585374e-50,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    },
+    {
+      "accession": "A0A2X4NP25",
+      "length": 383,
+      "records": [
+        {
+          "accession": "A0A2X4NP25",
+          "organism": "",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "2cb841cc52e57284267e5a0593909e6312420c23ff41a674e3d59120dcd239c7",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 31,
+          "end": 380,
+          "profile_start": 4,
+          "profile_end": 361,
+          "profile_coverage": 0.9916897506925207,
+          "protein_coverage": 0.9138381201044387,
+          "bitscore": 188.6995391845703,
+          "independent_evalue": 9.245067646348577e-60,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    },
+    {
+      "accession": "P77434",
+      "length": 412,
+      "records": [
+        {
+          "accession": "P77434",
+          "organism": "Escherichia coli (strain K12)",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "3d98cf7115a24339a619f6856f62ecc8bd62715d12d00fc4f7068ce7e77b5c33",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 37,
+          "end": 376,
+          "profile_start": 2,
+          "profile_end": 346,
+          "profile_coverage": 0.9556786703601108,
+          "protein_coverage": 0.8252427184466019,
+          "bitscore": 220.6592559814453,
+          "independent_evalue": 1.783238534915482e-69,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    },
+    {
+      "accession": "A0A1V6E619",
+      "length": 456,
+      "records": [
+        {
+          "accession": "A0A1V6E619",
+          "organism": "Spirochaetes bacterium ADurb.Bin110",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "549eba2c97bf027b327cc88b7378d9c03c93579f47cf1330ab869be7b35e77e9",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 74,
+          "end": 448,
+          "profile_start": 17,
+          "profile_end": 361,
+          "profile_coverage": 0.9556786703601108,
+          "protein_coverage": 0.8223684210526315,
+          "bitscore": 149.50425720214844,
+          "independent_evalue": 7.58549819999972e-48,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    },
+    {
+      "accession": "A0A1V5XKX3",
+      "length": 476,
+      "records": [
+        {
+          "accession": "A0A1V5XKX3",
+          "organism": "Deltaproteobacteria bacterium ADurb.Bin207",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "7ef3938ee314410f605a42057b37f30dd9b738fa7fa9093f2e79a1e1d096d616",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 69,
+          "end": 460,
+          "profile_start": 13,
+          "profile_end": 361,
+          "profile_coverage": 0.9667590027700831,
+          "protein_coverage": 0.8235294117647058,
+          "bitscore": 141.29440307617188,
+          "independent_evalue": 2.374155731064173e-45,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    },
+    {
+      "accession": "A0A2E2G1Z0",
+      "length": 404,
+      "records": [
+        {
+          "accession": "A0A2E2G1Z0",
+          "organism": "Oceanospirillaceae bacterium",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "b58fb582cbbec508ea425ba1596f2abcaccebcbebe5f7cc4d55b5771aee65f02",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 34,
+          "end": 391,
+          "profile_start": 3,
+          "profile_end": 358,
+          "profile_coverage": 0.9861495844875346,
+          "protein_coverage": 0.8861386138613861,
+          "bitscore": 128.3087921142578,
+          "independent_evalue": 2.1023595202873917e-41,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    },
+    {
+      "accession": "A0A174XK40",
+      "length": 415,
+      "records": [
+        {
+          "accession": "A0A174XK40",
+          "organism": "uncultured Flavonifractor sp.",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "c3252d21993e6510bb6c8a690176f9a65630851e041fc9fc9a13ae826da7db15",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 38,
+          "end": 403,
+          "profile_start": 3,
+          "profile_end": 357,
+          "profile_coverage": 0.9833795013850416,
+          "protein_coverage": 0.8819277108433735,
+          "bitscore": 92.820068359375,
+          "independent_evalue": 1.288574263937259e-30,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    },
+    {
+      "accession": "A0A1Q9NYW4",
+      "length": 460,
+      "records": [
+        {
+          "accession": "A0A1Q9NYW4",
+          "organism": "Candidatus Heimdallarchaeota archaeon LC_3",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "ded93df0b449b3f6e3b14f831c224bcc9e4327790cc92932a2ca2a9e2b7bd6c8",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 99,
+          "end": 439,
+          "profile_start": 37,
+          "profile_end": 350,
+          "profile_coverage": 0.8698060941828255,
+          "protein_coverage": 0.741304347826087,
+          "bitscore": 146.31381225585938,
+          "independent_evalue": 7.07577851284158e-47,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    },
+    {
+      "accession": "A0A2P2E843",
+      "length": 397,
+      "records": [
+        {
+          "accession": "A0A2P2E843",
+          "organism": "Candidatus Phycosocius bacilliformis",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "e847e1f189259ce0ff005dc649928a68b03add90305fe0dddffe093d3d68af69",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 31,
+          "end": 385,
+          "profile_start": 1,
+          "profile_end": 360,
+          "profile_coverage": 0.997229916897507,
+          "protein_coverage": 0.8942065491183879,
+          "bitscore": 224.44187927246094,
+          "independent_evalue": 1.2630385869296283e-70,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    },
+    {
+      "accession": "P0A959",
+      "length": 405,
+      "records": [
+        {
+          "accession": "P0A959",
+          "organism": "Escherichia coli (strain K12)",
+          "source": "Li 2020 frozen Goldman accession/sequence roster"
+        }
+      ],
+      "sequence_id": "fc3fb38c635f09ec305993e899d475890ec3e337c6b60b50ee03c74eb5fba207",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00155.28",
+          "start": 34,
+          "end": 386,
+          "profile_start": 2,
+          "profile_end": 350,
+          "profile_coverage": 0.9667590027700831,
+          "protein_coverage": 0.8716049382716049,
+          "bitscore": 171.1820068359375,
+          "independent_evalue": 1.9528218487139034e-54,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00155",
+          "seed_accessions": [
+            "P46645"
+          ],
+          "interpro": "IPR004839"
+        }
+      ]
+    }
+  ]
+}

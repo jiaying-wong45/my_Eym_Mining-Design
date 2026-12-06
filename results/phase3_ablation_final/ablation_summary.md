@@ -186,6 +186,21 @@ A02 的 DRFP 结构匹配没有落入现有具备蛋白检索支撑的反应范�
 
 乙酸乙酯开放检索在排除同一反应和同研究来源的 R1 敏感性分析中保留 1 条候选，历史阳性仍在冻结库外。 [R1 来源敏感性](r1_strict_sensitivity.csv)
 
+#### Li 2020 转氨酶固定面板
+
+原始工作表与 Goldman 发布的连续、二分类表逐条核对，共 450 个配对。对三个具有精确正向 Rhea 对应的底物使用相同的 25 条全长序列。UniProt 精确命中 9 条序列，关联 NCBI Protein 精确命中 25 条。R2 的参考酶来自独立研究。R1 在完整 Rhea 结构索引中检索，蛋白关联只回查预定的三个氨基酸底物反应，并排除目标反应本身和缺少试验前明确文献的关联。
+
+| 反应 | 可评价阳性 | R0 检出 | R2 并集检出 | EzHit Top-5 检出 | 训练归档正向完全重合行 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| L-丙氨酸 | 19 | 8 | 11 | 2 | 168 |
+| L-缬氨酸 | 12 | 9 | 10 | 4 | 360 |
+| L-天冬氨酸 | 8 | 1 | 7 | 0 | 546 |
+
+按表内顺序，R2 相比 R0 分别补回 3、1、6 条实测阳性。这三项的 R0 阳性均已包含在 R2 结果中。R2 在 3 个有实测阳性的底物–类群组合中没有召回阳性。每项反应只有一个独立参考类群，参考类群移除后缺少剩余种子，无法评价严格家族留出。 [两两组合](fixed_a03_li/fixed_panel_pairwise.csv) · [按类群分组](fixed_a03_li/family_generalization.csv)
+
+训练或验证归档发现 5 条精确序列重合，按同源阈值共剔除 21 条。三个反应都有正向训练暴露，过滤后的结果属于敏感性分析。现行开放库仅覆盖该固定面板的 2 条序列，尚无三项反应的全库对照。二分类沿用 Goldman 原处理规则。原始筛选的温度、pH 和读数单位仍待核对。 [A03 固定面板命中](fixed_a03_li/experimental_hit_rate.csv) · [Top-K](fixed_a03_li/precision_at_k.csv) · [逐对暴露](fixed_a03_li/sequence_reaction_exposure.csv) · [移除通道](fixed_a03_li/fixed_panel_leave_one_out.csv) · [检索收据](fixed_a03_li/retrieval_receipt.json) · [Li 2020](https://doi.org/10.1021/acscatal.0c01895)
+
+
 训练暴露过滤表保留原始结果以供对照。乙酸乙酯的同反应训练暴露使该任务退出严格评估。其余可开展的过滤敏感性只剔除已观测到的暴露，残余暴露状态仍为未知。
 
 [暴露过滤敏感性](exposure_filtered_sensitivity.csv) · [固定面板可用范围](fixed_panel_availability.csv)
@@ -224,6 +239,10 @@ python -m tools.phase3_ppest_panel
 python -m tools.phase3_ppest_compare references --online
 python -m tools.phase3_ppest_compare exposure
 python -m tools.phase3_ppest_compare evaluate
+python -m tools.phase3_li_panel
+python -m tools.phase3_li_compare retrieve --online
+python -m tools.phase3_li_compare exposure
+python -m tools.phase3_li_compare evaluate
 python -m tools.phase3_yang_labels <Oxford GTPredict_All_Data.zip 或原始受体 XLS>
 python -m tools.phase3_benchmark_eligibility
 python -m tools.phase3_ablation_deliverables

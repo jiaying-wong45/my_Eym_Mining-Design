@@ -1,0 +1,16 @@
+﻿mode,dataset_id,assay_id,rhea,scope,exposure,method,candidates,detected,not_detected,unlabelled,label_coverage,assayed_positive_fraction,eligible_positives,recall
+fixed,A03,l_alanine_transamination,19454,historical_purified_AT_panel,retrospective,R0,8,8,0,0,1.0,1.0,19,0.42105263157894735
+fixed,A03,l_alanine_transamination,19454,historical_purified_AT_panel,retrospective,R1_curated_strict,0,0,0,0,,,19,0.0
+fixed,A03,l_alanine_transamination,19454,historical_purified_AT_panel,retrospective,R2,13,11,2,0,1.0,0.8461538461538461,19,0.5789473684210527
+fixed,A03,l_alanine_transamination,19454,historical_purified_AT_panel,retrospective,R3_threshold,0,0,0,0,,,19,0.0
+fixed,A03,l_alanine_transamination,19454,historical_purified_AT_panel,retrospective,R0_documented_before_test,0,0,0,0,,,19,0.0
+fixed,A03,l_aspartate_transamination,21825,historical_purified_AT_panel,retrospective,R0,1,1,0,0,1.0,1.0,8,0.125
+fixed,A03,l_aspartate_transamination,21825,historical_purified_AT_panel,retrospective,R1_curated_strict,0,0,0,0,,,8,0.0
+fixed,A03,l_aspartate_transamination,21825,historical_purified_AT_panel,retrospective,R2,13,7,6,0,1.0,0.5384615384615384,8,0.875
+fixed,A03,l_aspartate_transamination,21825,historical_purified_AT_panel,retrospective,R3_threshold,0,0,0,0,,,8,0.0
+fixed,A03,l_aspartate_transamination,21825,historical_purified_AT_panel,retrospective,R0_documented_before_test,1,1,0,0,1.0,1.0,8,0.125
+fixed,A03,l_valine_transamination,24814,historical_purified_AT_panel,retrospective,R0,10,9,1,0,1.0,0.9,12,0.75
+fixed,A03,l_valine_transamination,24814,historical_purified_AT_panel,retrospective,R1_curated_strict,0,0,0,0,,,12,0.0
+fixed,A03,l_valine_transamination,24814,historical_purified_AT_panel,retrospective,R2,12,10,2,0,1.0,0.8333333333333334,12,0.8333333333333334
+fixed,A03,l_valine_transamination,24814,historical_purified_AT_panel,retrospective,R3_threshold,0,0,0,0,,,12,0.0
+fixed,A03,l_valine_transamination,24814,historical_purified_AT_panel,retrospective,R0_documented_before_test,0,0,0,0,,,12,0.0
