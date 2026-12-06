@@ -1,0 +1,29 @@
+{
+  "signature": {
+    "roster": [
+      "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+      "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+      "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+      "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+      "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+    ],
+    "seeds": {
+      "Q47PG8": "af2540059b03e55d65f1fdccec1a5e65f32ec961858f906949e0a4722450a84f",
+      "O30360": "56aaaea4311d336a1f43ead9d1fa67f5a3a573598b5df75c87b43b1e251e97f5"
+    },
+    "profiles": {
+      "PF04616": "ad93fc3545e4dd71d5823518c3d39f2ee30b19ad50f6a5c814e0f9e09857e48e",
+      "PF17851": "f686cc12c579c4561bb390fbbee8b82b16b3242795c6a197814e7428d6d14ce6",
+      "PF01229": "ef98edf09f6b81d385a0899905d535bc0b532d1f120e3aab9dafb85a6fcc5507"
+    },
+    "thresholds": {
+      "identity": 0.25,
+      "coverage": 0.5,
+      "evalue": 1e-05,
+      "threads": 1
+    },
+    "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+  },
+  "result_sha256": "7fa3f1ac7c62c24324db594c98761370cef8072cd80a28c982e0a91a26f383e8",
+  "wall_seconds": 1.1900507999962429
+}

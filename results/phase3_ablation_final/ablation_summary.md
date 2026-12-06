@@ -59,6 +59,8 @@ EzHit 训练和验证成员合计 1,513,592 行。与 3,648 条可核对序列�
 
 MMseqs2 将 3,648 条测试序列与合计 158,521 条归档序列比较。至少 40% 一致性且双向覆盖至少 80% 的比对覆盖 1,920 条测试序列，包含已核对的精确重合。过滤敏感性已剔除这些序列。未发现达到阈值的比对仍标记为残余暴露未明。 [同源暴露分数据集统计](testset_audit/training_homology_by_dataset.csv) · [运行收据](testset_audit/training_homology_receipt.json)
 
+按来源和原始试验划分了 342 个任务组，覆盖 20 个数据来源。其中 16 个任务组至少有一条记录同时具备明确标签、完整序列和有方向的反应式，15 个任务组属于历史固定面板。条件签名和检索状态分别登记。 [逐任务适用性](testset_audit/benchmark_eligibility_by_task.csv) · [核验收据](testset_audit/benchmark_eligibility_receipt.json)
+
 ### 开放模式的实际命中
 
 | Rhea | 方法 | 候选 | 实验检出 | 实验未检出 | 无对应标签 | 标签覆盖 | 已测中的阳性比例 | 召回 |
@@ -97,6 +99,20 @@ A00 和 A01 使用已保存的原始 EzHit 排序。纤维二糖与乙酸乙酯�
 | R2b | 2 | 3 | 100.0% | 40.0% |
 
 固定的 0.5 模型阈值在 A02 五项任务共返回 0 条候选。每项任务的排序与标签匹配仍可从 Top-K 表核对。
+
+#### Gao 固定面板补充参考检索
+
+按确切底物选择具有独立论文依据的野生型参考，使用原有阈值在 5 条冻结测试序列上运行 MMseqs2 和 Pfam。测试序列全部保留在原 *Cellulomonas fimi* 视图，视图规模为 3,760。这些结果属于开发面板。
+
+| 反应 | R2 候选 | 实验检出 / 已知阳性 | 移除同家族参考后的命中 | 精确 Rhea 方向匹配 |
+| --- | ---: | ---: | ---: | ---: |
+| 槐糖水解 | 5 | 2 / 2 | 0 | 0 |
+| 昆布二糖水解 | 5 | 2 / 2 | 0 | 0 |
+| pNP-β-D-葡糖苷水解 | 5 | 4 / 4 | 0 | 0 |
+| 木二糖水解 | 0 | 0 / 1 | 原参考均为家族外 | 0 |
+
+同一套精确方向和立体化学规则核对了 26,250 条冻结 Rhea 结构记录。缺少精确对应的任务没有生成 R0 命中率。Pfam 的模型训练成员未单独审计。 [检索、参考证据和家族留出收据](fixed_a00_references/receipt.json)
+
 
 #### Gao 和 Esterase 的 DRFP 对照
 
@@ -177,6 +193,8 @@ python -m tools.phase3_a02_retrieval --online
 python -m tools.phase3_a02_ncbi --online
 python -m tools.phase3_fixed_similarity
 python -m tools.phase3_a01_annotation --online
+python -m tools.phase3_gao_references --online
 python -m tools.phase3_assay_evaluation
+python -m tools.phase3_benchmark_eligibility
 python -m tools.phase3_ablation_deliverables
 ```

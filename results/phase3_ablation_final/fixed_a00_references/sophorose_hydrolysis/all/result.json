@@ -1,0 +1,533 @@
+{
+  "complete": true,
+  "status": "complete",
+  "seeds": {
+    "P26208": {
+      "accession": "P26208",
+      "family": "GH1",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/40621033/",
+      "assay_evidence": "Wild-type AtBgl1A only, Table 3",
+      "reference_reaction": "sophorose_hydrolysis",
+      "sequence_sha256": "211afd2fc823534049b9a74f06ee2fcd1c2238d520f5e801d11f5e865dd2bca7",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/P26208.json",
+        "sha256": "ff7a660d6ad96434009cd552623d3dfefd5383ca2e6c6a48df8613b0e6a25ec7",
+        "bytes": 17914,
+        "retrieved_utc": "2026-12-06T09:54:52.421435+00:00",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "total": null,
+        "link": null
+      },
+      "interpro": [
+        "IPR001360",
+        "IPR017736",
+        "IPR017853",
+        "IPR018120",
+        "IPR033132"
+      ]
+    },
+    "Q12715": {
+      "accession": "Q12715",
+      "family": "GH3",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/25164811/",
+      "assay_evidence": "Native HjCel3A, Table 2",
+      "reference_reaction": "sophorose_hydrolysis",
+      "sequence_sha256": "de450a7d098585e4b09f30dd01fadcc27f558949e35dd8e6fc45bd06ee60f7fc",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/Q12715.json",
+        "sha256": "00ce2a9ad9fc7dd01d837dac1db9541c6174dd858d2d69a571fb5aef649ff3f3",
+        "release": "2026_04"
+      },
+      "interpro": [
+        "IPR001764",
+        "IPR002772",
+        "IPR013783",
+        "IPR017853",
+        "IPR026891",
+        "IPR036881",
+        "IPR036962",
+        "IPR050288"
+      ]
+    }
+  },
+  "tools": {
+    "mmseqs": {
+      "version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+      "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+      "options": [
+        "--prefilter-mode",
+        "2",
+        "--max-seqs",
+        "5",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--max-seq-len",
+        "843",
+        "--alignment-mode",
+        "3",
+        "--min-seq-id",
+        "0.25",
+        "--cov-mode",
+        "0",
+        "-c",
+        "0.5",
+        "-e",
+        "1e-05",
+        "--threads",
+        "1",
+        "--format-output",
+        "query,target,pident,qcov,tcov,evalue,bits,alnlen,qstart,qend,tstart,tend"
+      ],
+      "sequence_database": {
+        "sequence_count": 5,
+        "database_signature": "5f541a0e7981979d626f92c91f77f6f5e314272da78fcaae41821385c5a74cdc",
+        "indexed": false,
+        "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+        "files_sha256": {
+          "target.fasta": "53a18129cfb617806c8d0f2e63a33bf942677d2fe4bb8e4f0702f66a30969221",
+          "target_db": "cb374fd660b11218d47a530ef3705f7a4cfbda87e2fac929ebafa186f06e2007",
+          "target_db.dbtype": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "target_db.index": "e33b07a562e33be13c33f2ea46b4544d5f87d423b7112a1b4aeaee3d11756821",
+          "target_db.lookup": "12c925fa71146f91ead3639e13fb231801e4abae346e11d3e4be1e33c69ea7e9",
+          "target_db.source": "2c59acd625679786be7fbec8b5b1791c25a36991ef0e770a2ad701ea52d135dc",
+          "target_db_h": "6688f3fb75e2b62041157641204b9f2723242b821e61120aec06454262262c79",
+          "target_db_h.dbtype": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+          "target_db_h.index": "851eb82d539decafb7fc6986f88de3af1de4ae2f38721ef806cbf1ba32a60d7a"
+        },
+        "log_sha256": "46e6b81dc59fb89d07f5894b7eeb9e288d152b731301dddf41a38bfb523f4585",
+        "cache_hit": false
+      },
+      "output_sha256": "73d2d0c1ab6bfb97a17a4dc47154708dc05ca5e2843c737015839c878a2724c3",
+      "log_sha256": "286dbe71d898de0cd235d247f7a7125b7b0bd43b4ded77da7ce679b934a3d157",
+      "alignments": 4
+    },
+    "hmmer": {
+      "pyhmmer_version": "0.12.3",
+      "thresholds": "Pfam gathering cutoffs",
+      "profiles": {
+        "PF00232": {
+          "hmm": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00232/?annotation=hmm",
+            "release": null,
+            "sha256": "0946765f14a697478459bf082f9ef5234c8fa4dcc98cb4c2980454d8b12c51e7"
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00232/",
+            "release": "111.0",
+            "sha256": "ae5f9ec96eed51de62eb685452709e7d80961b20af6055a94d65b526da008a7f"
+          },
+          "integrated_interpro": "IPR001360",
+          "name": {
+            "name": "Glycosyl hydrolase family 1",
+            "short": "Glyco_hydro_1"
+          },
+          "seeds": [
+            "P26208"
+          ]
+        },
+        "PF00933": {
+          "hmm": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00933/?annotation=hmm",
+            "sha256": "3d7b8d6309808610082c6bda13e9112ba96b0601a94b1e4bad64a7cea80c4916",
+            "release": null
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00933/",
+            "sha256": "f7acc3065023dc02694110b34a1e6c1b1d82f6d9808a56c734a28ff929a94b6a",
+            "release": "111.0"
+          },
+          "integrated_interpro": "IPR001764",
+          "name": {
+            "name": "Glycosyl hydrolase family 3 N terminal domain",
+            "short": "Glyco_hydro_3"
+          },
+          "seeds": [
+            "Q12715"
+          ]
+        },
+        "PF01915": {
+          "hmm": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF01915/?annotation=hmm",
+            "sha256": "a9d4c2b9e1d0a9569f72e92d3d25495ed5d308a98e268c1cf5e02ef54402eaa8",
+            "release": null
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF01915/",
+            "sha256": "8f312068fd7f24f900b82343a0bba40aedddbc03243af4ebf9a532c6f908d01c",
+            "release": "111.0"
+          },
+          "integrated_interpro": "IPR002772",
+          "name": {
+            "name": "Glycosyl hydrolase family 3 C-terminal domain",
+            "short": "Glyco_hydro_3_C"
+          },
+          "seeds": [
+            "Q12715"
+          ]
+        },
+        "PF14310": {
+          "hmm": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF14310/?annotation=hmm",
+            "sha256": "6a50ebe631d7972afcb57a827be8a4a44fe57e40194485deab9481a178b717d0",
+            "release": null
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF14310/",
+            "sha256": "3bf243ca334520e516fb93845b15367fbc0ab927c66eabbcb254135a0b44b4ed",
+            "release": "111.0"
+          },
+          "integrated_interpro": "IPR026891",
+          "name": {
+            "name": "Fibronectin type III-like domain",
+            "short": "Fn3-like"
+          },
+          "seeds": [
+            "Q12715"
+          ]
+        }
+      },
+      "log_sha256": "0e182b9274b929a9eb4fe9587247aeae608c63abbc16595641109a0e99a11d9f",
+      "sequences_scanned": 5
+    }
+  },
+  "errors": {},
+  "library_size": 5,
+  "candidates": [
+    {
+      "sequence_id": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+      "length": 484,
+      "accession": "F4H7E6",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "P26208",
+          "reference_reaction": "sophorose_hydrolysis",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/40621033/",
+          "identity": 0.452,
+          "query_coverage": 0.98,
+          "target_coverage": 0.948,
+          "evalue": 1.584e-130,
+          "bitscore": 411.0,
+          "alignment_length": 459,
+          "query_start": 6,
+          "query_end": 444,
+          "target_start": 11,
+          "target_end": 469
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00232.25",
+          "start": 9,
+          "end": 471,
+          "profile_start": 3,
+          "profile_end": 455,
+          "profile_coverage": 0.9912472647702407,
+          "protein_coverage": 0.9566115702479339,
+          "bitscore": 490.5224914550781,
+          "independent_evalue": 8.379370863691362e-151,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00232",
+          "seed_accessions": [
+            "P26208"
+          ],
+          "interpro": "IPR001360"
+        }
+      ]
+    },
+    {
+      "sequence_id": "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+      "length": 753,
+      "accession": "F4H1R5",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "Q12715",
+          "reference_reaction": "sophorose_hydrolysis",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/25164811/",
+          "identity": 0.321,
+          "query_coverage": 0.933,
+          "target_coverage": 0.883,
+          "evalue": 2.158e-90,
+          "bitscore": 305.0,
+          "alignment_length": 694,
+          "query_start": 50,
+          "query_end": 743,
+          "target_start": 11,
+          "target_end": 675
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00933.28",
+          "start": 63,
+          "end": 288,
+          "profile_start": 74,
+          "profile_end": 316,
+          "profile_coverage": 0.7689873417721519,
+          "protein_coverage": 0.300132802124834,
+          "bitscore": 152.11903381347656,
+          "independent_evalue": 5.061868794884811e-48,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00933",
+          "seed_accessions": [
+            "Q12715"
+          ],
+          "interpro": "IPR001764"
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01915.29",
+          "start": 319,
+          "end": 557,
+          "profile_start": 1,
+          "profile_end": 200,
+          "profile_coverage": 1.0,
+          "protein_coverage": 0.31739707835325365,
+          "bitscore": 155.11911010742188,
+          "independent_evalue": 4.552440431804417e-49,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01915",
+          "seed_accessions": [
+            "Q12715"
+          ],
+          "interpro": "IPR002772"
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF14310.14",
+          "start": 594,
+          "end": 664,
+          "profile_start": 1,
+          "profile_end": 71,
+          "profile_coverage": 1.0,
+          "protein_coverage": 0.09428950863213811,
+          "bitscore": 97.90181732177734,
+          "independent_evalue": 5.991394896015091e-32,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF14310",
+          "seed_accessions": [
+            "Q12715"
+          ],
+          "interpro": "IPR026891"
+        }
+      ]
+    },
+    {
+      "sequence_id": "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+      "length": 842,
+      "accession": "F4H851",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "Q12715",
+          "reference_reaction": "sophorose_hydrolysis",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/25164811/",
+          "identity": 0.27699999999999997,
+          "query_coverage": 0.942,
+          "target_coverage": 0.971,
+          "evalue": 5.72e-63,
+          "bitscore": 222.0,
+          "alignment_length": 818,
+          "query_start": 38,
+          "query_end": 738,
+          "target_start": 5,
+          "target_end": 822
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00933.28",
+          "start": 42,
+          "end": 290,
+          "profile_start": 60,
+          "profile_end": 316,
+          "profile_coverage": 0.8132911392405063,
+          "protein_coverage": 0.29572446555819476,
+          "bitscore": 145.8701629638672,
+          "independent_evalue": 4.039866018898531e-46,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00933",
+          "seed_accessions": [
+            "Q12715"
+          ],
+          "interpro": "IPR001764"
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01915.29",
+          "start": 327,
+          "end": 690,
+          "profile_start": 1,
+          "profile_end": 200,
+          "profile_coverage": 1.0,
+          "protein_coverage": 0.4323040380047506,
+          "bitscore": 161.9895477294922,
+          "independent_evalue": 3.577880486537337e-51,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01915",
+          "seed_accessions": [
+            "Q12715"
+          ],
+          "interpro": "IPR002772"
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF14310.14",
+          "start": 745,
+          "end": 816,
+          "profile_start": 1,
+          "profile_end": 71,
+          "profile_coverage": 1.0,
+          "protein_coverage": 0.0855106888361045,
+          "bitscore": 68.88758850097656,
+          "independent_evalue": 6.82208746039118e-23,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF14310",
+          "seed_accessions": [
+            "Q12715"
+          ],
+          "interpro": "IPR026891"
+        }
+      ]
+    },
+    {
+      "sequence_id": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+      "length": 760,
+      "accession": "F4H6T9",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "Q12715",
+          "reference_reaction": "sophorose_hydrolysis",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/25164811/",
+          "identity": 0.263,
+          "query_coverage": 0.875,
+          "target_coverage": 0.832,
+          "evalue": 3.49e-40,
+          "bitscore": 150.0,
+          "alignment_length": 651,
+          "query_start": 81,
+          "query_end": 731,
+          "target_start": 97,
+          "target_end": 728
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00933.28",
+          "start": 25,
+          "end": 347,
+          "profile_start": 2,
+          "profile_end": 313,
+          "profile_coverage": 0.9873417721518988,
+          "protein_coverage": 0.425,
+          "bitscore": 233.57066345214844,
+          "independent_evalue": 8.160955330378104e-73,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00933",
+          "seed_accessions": [
+            "Q12715"
+          ],
+          "interpro": "IPR001764"
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01915.29",
+          "start": 388,
+          "end": 624,
+          "profile_start": 1,
+          "profile_end": 200,
+          "profile_coverage": 1.0,
+          "protein_coverage": 0.3118421052631579,
+          "bitscore": 164.42713928222656,
+          "independent_evalue": 6.410905456963773e-52,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01915",
+          "seed_accessions": [
+            "Q12715"
+          ],
+          "interpro": "IPR002772"
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF14310.14",
+          "start": 660,
+          "end": 728,
+          "profile_start": 1,
+          "profile_end": 70,
+          "profile_coverage": 0.9859154929577465,
+          "protein_coverage": 0.09078947368421053,
+          "bitscore": 73.9945068359375,
+          "independent_evalue": 1.7372547809225376e-24,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF14310",
+          "seed_accessions": [
+            "Q12715"
+          ],
+          "interpro": "IPR026891"
+        }
+      ]
+    },
+    {
+      "sequence_id": "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+      "length": 758,
+      "accession": "F4H4T8",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00933.28",
+          "start": 24,
+          "end": 328,
+          "profile_start": 1,
+          "profile_end": 315,
+          "profile_coverage": 0.9968354430379747,
+          "protein_coverage": 0.4023746701846966,
+          "bitscore": 218.02452087402344,
+          "independent_evalue": 4.402886596568643e-68,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00933",
+          "seed_accessions": [
+            "Q12715"
+          ],
+          "interpro": "IPR001764"
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF01915.29",
+          "start": 368,
+          "end": 639,
+          "profile_start": 1,
+          "profile_end": 200,
+          "profile_coverage": 1.0,
+          "protein_coverage": 0.35883905013192613,
+          "bitscore": 147.1195831298828,
+          "independent_evalue": 1.2845062159118604e-46,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF01915",
+          "seed_accessions": [
+            "Q12715"
+          ],
+          "interpro": "IPR002772"
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF14310.14",
+          "start": 676,
+          "end": 745,
+          "profile_start": 1,
+          "profile_end": 71,
+          "profile_coverage": 1.0,
+          "protein_coverage": 0.09234828496042216,
+          "bitscore": 69.81954956054688,
+          "independent_evalue": 3.4915523402131915e-23,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF14310",
+          "seed_accessions": [
+            "Q12715"
+          ],
+          "interpro": "IPR026891"
+        }
+      ]
+    }
+  ]
+}

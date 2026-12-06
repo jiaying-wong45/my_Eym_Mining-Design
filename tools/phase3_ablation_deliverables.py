@@ -89,6 +89,15 @@ def additional_tables(root):
     matrix = read(audit, inventory.name)
     fixed = read(root, "fixed_panel_availability.csv")
     for row in matrix:
+        if row["dataset_id"] == "A00":
+            gao_path = root / "fixed_a00_references/receipt.json"
+            if gao_path.is_file():
+                assays = json.loads(gao_path.read_bytes())["assays"]
+                done = sum(task["status"] == "complete" for task in assays.values())
+                row["fixed_panel_status"] = (
+                    f"Development panel; R3 historical ranking; cellobiose R0/R2 and {done} additional "
+                    f"R2 assays; R1 curated replay and documented R0 chemistry gaps"
+                )
         if row["dataset_id"] == "A02":
             counts = defaultdict(int)
             for item in fixed:
@@ -225,6 +234,13 @@ def report(root, rates):
             f"至少 40% 一致性且双向覆盖至少 80% 的比对覆盖 {homology['assay_sequences_with_hit']:,} 条测试序列，包含已核对的精确重合。"
             "过滤敏感性已剔除这些序列。未发现达到阈值的比对仍标记为残余暴露未明。"
             " [同源暴露分数据集统计](testset_audit/training_homology_by_dataset.csv) · [运行收据](testset_audit/training_homology_receipt.json)", ""])
+    eligibility = root / "testset_audit/benchmark_eligibility_receipt.json"
+    if eligibility.is_file():
+        proof = json.loads(eligibility.read_bytes())
+        out.extend([f"按来源和原始试验划分了 {proof['unique_tasks']} 个任务组，覆盖 {proof['datasets_represented']} 个数据来源。"
+            f"其中 {proof['task_with_label_sequence_reaction']} 个任务组至少有一条记录同时具备明确标签、完整序列和有方向的反应式，"
+            f"{proof['historical_fixed_tasks']} 个任务组属于历史固定面板。条件签名和检索状态分别登记。"
+            " [逐任务适用性](testset_audit/benchmark_eligibility_by_task.csv) · [核验收据](testset_audit/benchmark_eligibility_receipt.json)", ""])
     out.extend(["### 开放模式的实际命中", "",
         "| Rhea | 方法 | 候选 | 实验检出 | 实验未检出 | 无对应标签 | 标签覆盖 | 已测中的阳性比例 | 召回 |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
@@ -245,6 +261,28 @@ def report(root, rates):
     phosphates = [row for row in rates if row.get("dataset_id") == "A02" and row["method"] == "R3_threshold_0.5"]
     if phosphates:
         out.extend(["", f"固定的 0.5 模型阈值在 A02 五项任务共返回 {sum(int(r['candidates']) for r in phosphates)} 条候选。每项任务的排序与标签匹配仍可从 Top-K 表核对。"])
+    gao_path = root / "fixed_a00_references/receipt.json"
+    if gao_path.is_file():
+        gao = json.loads(gao_path.read_bytes())
+        gao_rates = {row["assay_id"]: row for row in rates if row.get("dataset_id") == "A00" and row["method"] == "R2"}
+        holds = [row for row in read(root, "family_generalization.csv")
+                 if row["protocol"] == "gao_substrate_reference_family_holdout" and row["method"] == "R2"]
+        out.extend(["", "#### Gao 固定面板补充参考检索", "",
+            f"按确切底物选择具有独立论文依据的野生型参考，使用原有阈值在 {len(gao['panel_sha256s'])} 条冻结测试序列上运行 MMseqs2 和 Pfam。"
+            f"测试序列全部保留在原 *Cellulomonas fimi* 视图，视图规模为 {gao['species_scope_size']:,}。这些结果属于开发面板。",
+            "", "| 反应 | R2 候选 | 实验检出 / 已知阳性 | 移除同家族参考后的命中 | 精确 Rhea 方向匹配 |",
+            "| --- | ---: | ---: | ---: | ---: |"])
+        names = {"sophorose_hydrolysis": "槐糖水解", "laminaribiose_hydrolysis": "昆布二糖水解",
+                 "pnp_beta_glucoside_hydrolysis": "pNP-β-D-葡糖苷水解", "xylobiose_hydrolysis": "木二糖水解"}
+        for assay, result in gao["assays"].items():
+            row = gao_rates[assay]
+            subsets = [item for item in holds if item["assay_id"] == assay and item["reran_without_held_family"] == "True"]
+            ablated = str(sum(int(i["detected"]) for i in subsets)) if subsets else "原参考均为家族外"
+            out.append(f"| {names[assay]} | {row['candidates']} | {row['detected']} / {row['eligible_positives']} "
+                       f"| {ablated} | {len(result['exact_rhea_records'])} |")
+        out.extend(["", f"同一套精确方向和立体化学规则核对了 {gao['catalogue_directional_records']:,} 条冻结 Rhea 结构记录。"
+            "缺少精确对应的任务没有生成 R0 命中率。Pfam 的模型训练成员未单独审计。"
+            " [检索、参考证据和家族留出收据](fixed_a00_references/receipt.json)", ""])
     r1_path = root / "fixed_r1_receipt.json"
     if r1_path.is_file():
         replay = json.loads(r1_path.read_bytes())["panels"]
@@ -337,7 +375,8 @@ def report(root, rates):
         "python -m tools.phase3_ablation --output results/phase3_ablation_final",
         "python -m tools.phase3_a02_retrieval --online", "python -m tools.phase3_a02_ncbi --online",
         "python -m tools.phase3_fixed_similarity", "python -m tools.phase3_a01_annotation --online",
-        "python -m tools.phase3_assay_evaluation", "python -m tools.phase3_ablation_deliverables", "```", ""])
+        "python -m tools.phase3_gao_references --online", "python -m tools.phase3_assay_evaluation",
+        "python -m tools.phase3_benchmark_eligibility", "python -m tools.phase3_ablation_deliverables", "```", ""])
     path.write_text(current.rstrip()+"\n"+"\n".join(out),encoding="utf-8")
 
 

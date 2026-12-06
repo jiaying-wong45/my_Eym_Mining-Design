@@ -378,11 +378,69 @@ def esterase_fiv_holdout(tables, root, meta, raw, labels, positives, full_parts)
             **metric(after & target, labels, positives & target)})
 
 
+def gao_r2_parts(directory, run, roster, excluded=()):
+    result_path = directory / run["result_path"]
+    if digest(result_path) != run["run"]["result_sha256"]:
+        raise ValueError("Gao supplemental R2 result differs from the run receipt")
+    result = load(result_path)
+    if result["library_size"] != len(roster) or not result["complete"]:
+        raise ValueError("Gao supplemental R2 run is incomplete or uses another fixed roster")
+    if (set(result["seeds"]) & set(excluded)
+            or any(seed["sequence_sha256"] in roster for seed in result["seeds"].values())):
+        raise ValueError("Gao holdout or panel sequence appeared among reference seeds")
+    for details in result["tools"]["hmmer"]["profiles"].values():
+        if set(details["seeds"]) & set(excluded):
+            raise ValueError("Gao holdout reference contributed a retained Pfam profile")
+    candidates = {r["sequence_id"]: r for r in result["candidates"]}
+    if not candidates.keys() <= roster:
+        raise ValueError("Out-of-panel Gao candidate")
+    return scores_by_channel({"R1": {}, "R2": candidates}, {}, set()), result["seeds"]
+
+
+def gao_reference_results(tables, path, result, meta, roster, raw, labels, positives):
+    availability = tables["fixed_panel_availability"]
+    run = result["assays"][meta["assay_id"]]
+    if set(result["panel_sha256s"]) != roster or {r["reaction_smiles"] for r in raw} != {run["assay_reaction_smiles"]}:
+        raise ValueError("Supplemental Gao results use different assay chemistry or proteins")
+    availability.append({**meta, "method": "R0", "status": run["r0_status"],
+        "detail": (f"{len(run['exact_rhea_records'])} direction-specific exact matches in "
+                   f"{result['catalogue_directional_records']} full-structure records. No extra annotation query evaluated.")})
+    availability.append({**meta, "method": "R2", "status": run["status"],
+        "detail": "Actual MMseqs2 and Pfam runs from study-independent wild-type substrate references."})
+    parts, baseline_seeds = gao_r2_parts(path.parent, run, roster)
+    methods = {"R2a": set(parts["R2a"]), "R2b": set(parts["R2b"])}
+    methods["R2"] = methods["R2a"] | methods["R2b"]
+    for code in ("R2a", "R2b"):
+        evaluate_ranks(tables, meta, code, parts[code], labels, positives)
+    for family, held in run["family_holdouts"].items():
+        target = {key for key,row in labels.items() if row.get("family") == family}
+        if held.get("reused_baseline"):
+            remaining, seeds = parts, baseline_seeds
+        else:
+            remaining, seeds = gao_r2_parts(path.parent, held, roster, held["excluded_references"])
+        if any(s["family"] == family for s in seeds.values()):
+            raise ValueError("Seed family still overlaps the Gao held-out family")
+        found = {"R2a": set(remaining["R2a"]), "R2b": set(remaining["R2b"])}
+        found["R2"] = found["R2a"] | found["R2b"]
+        for method, after in found.items():
+            tables["family_generalization"].append({**meta, "protocol": "gao_substrate_reference_family_holdout",
+                "family": family, "method": method, "remaining_references": ";".join(sorted(seeds)),
+                "reran_without_held_family": not bool(held.get("reused_baseline")),
+                "pfam_training_audit": "not_independently_verified" if method in {"R2b", "R2"} else None,
+                "before_detected": len(positives & methods[method] & target), "all_retained_candidates": len(after),
+                **metric(after & target, labels, positives & target)})
+    return parts, methods["R2"]
+
+
 def mode_fixed(tables, observations, root, exposure, archive_homologs):
     r1_path = root / "fixed_r1_receipt.json"
     r1 = load(r1_path) if r1_path.is_file() else None
-    if r1 is not None and r1["test_archive_sha256"] != digest(root / "testset_audit/测试集.zip"):
-        raise ValueError("Fixed DRFP replay uses a different test archive")
+    gao_path = root / "fixed_a00_references/receipt.json"
+    gao = load(gao_path) if gao_path.is_file() else None
+    if r1 is not None or gao is not None:
+        archive_sha = digest(root / "testset_audit/测试集.zip")
+        if any(record["test_archive_sha256"] != archive_sha for record in (r1, gao) if record is not None):
+            raise ValueError("Fixed replay uses a different test archive")
     ncbi_path = root / "fixed_a01_ncbi/receipt.json"
     ncbi = load(ncbi_path) if ncbi_path.is_file() else None
     if ncbi is not None and (not r1 or ncbi["fixed_r1_receipt_sha256"] != digest(r1_path)
@@ -428,6 +486,8 @@ def mode_fixed(tables, observations, root, exposure, archive_homologs):
                         esterase_fiv_holdout(tables, root, meta, raw, labels, positives, parts)
                 else:
                     tables["fixed_panel_availability"].append({**meta, "method": "R2", "status": "incomplete", "detail": json.dumps(homology["errors"])})
+            elif dataset == "A00" and gao is not None and assay in gao["assays"]:
+                parts, sets["R2"] = gao_reference_results(tables, gao_path, gao, meta, scores.keys(), raw, labels, positives)
             else:
                 tables["fixed_panel_availability"].append({**meta, "method": "R0/R2", "status": "no_frozen_reaction_reference_and_annotation_receipt"})
             if r1 is not None:

@@ -1,18 +1,19 @@
 {
   "xlsx_sheets": 7,
   "datasets": 20,
-  "hit_rate_rows": 79,
-  "budget_rows": 531,
+  "hit_rate_rows": 83,
+  "budget_rows": 571,
   "a02_roster": 214,
   "a02_exact_uniprot_records": 190,
   "a02_complete_homology_assays": 4,
   "a02_checks": "verified hashes of fetched source pages, both engines' logs, frozen roster, and outcome tables",
   "regression_tests_passed": 177,
   "files": {
-    "ablation_results.xlsx": "f43fcfd32ca42f4752166e70d70a5a31753746b08fa684ec5bcf740161ac16f4",
-    "ablation_summary.md": "f12e57ef7923ff53ca4f75720a566f394a71e90d70addcb0f57fb733d6863684",
+    "ablation_results.xlsx": "4f00d0769225fc682d9394bc8bd0fddf2aa39735aa11f20bda44fca4b51aaa57",
+    "ablation_summary.md": "752c4c03d7d0488c13c5247b7f93a61205d98cf5cde19cfa859c2f1ce770c393",
     "experimental_hit_rate.png": "469cbffd82f6b8d167a700c1ce9b1b2d465fcb1978aa7734f76bd19004e38986",
     "family_coverage.png": "d4d8d8201c30d768c5b0f7540e68b625cbad485054dcbf480b8325a88e3dcfe2",
+    "fixed_a00_references/receipt.json": "82d9b0144fae6f9f38f95183d5bb0e2d2f98d302cd64c21365974644d490b3fb",
     "fixed_a01_ncbi/mapping.csv": "64b9e48c8d8526f1e444805d140060e0b8b4561f8dedca2b97ce4144e83b7be0",
     "fixed_a01_ncbi/receipt.json": "c29f87a149fc06993531f043efba4197c756c010892eda650cad00c04db91467",
     "fixed_a01_ncbi_associations.csv": "a120464970ba713e302955ab05669627e832279f7a06069dda19636b69067510",
@@ -26,7 +27,9 @@
     "overlap_matrix.png": "668a93b3e1304cd12473ec9e952ed86e8a3a36f296899063d820100436c02c55",
     "r1_strict_sensitivity.csv": "a83a17a324d08258f44fe130f32c72dbbba96b66a430a2526e43b5d2b04137d6",
     "recall_precision_at_k.png": "de6211d95b428332a8d65f83ace5554d4a187ba8593a8367d46298d143e5548f",
-    "test_regression.log": "ae6ec0f7b2915060630d91bd0c7f21d1590fb1d08dc890c5690ca4315801362a",
+    "test_regression.log": "76996b463cfa625d99ab5cd360a1722620bc93d429e4018b25c91dbc5b6af278",
+    "testset_audit/benchmark_eligibility_by_task.csv": "38b9a04aabee2c2ab26beb5634c0f768a781addef404426022967adb78c286e6",
+    "testset_audit/benchmark_eligibility_receipt.json": "534b2d2fa4a7c2c1380b053f55da99fd7bcc099b602626578168d6a48bd0c836",
     "testset_audit/training_homology.csv": "d9da50fed0e83d1eaa9c1e54db19efe0fc997e65e5394c0a4bf589e79e04a475",
     "testset_audit/training_homology_receipt.json": "5d0685c7b7a98f259d91a6117c037c8e31a564d753e6a99950c7b99875174680",
     "upset.png": "9ecf6913b4caee4e1e7ca5b8de6872c8fe9e90614c4db0ebe30f8a25b6e7c3fe"
@@ -41,5 +44,8 @@
   "fixed_drfp_assays": 10,
   "a01_ncbi_exact_panel_records": 105,
   "a01_family_IV_holdout_verified": true,
-  "a01_family_IV_eligible_positives": 7
+  "a01_family_IV_eligible_positives": 7,
+  "gao_substrate_search_runs_verified": 10,
+  "gao_explicit_reference_holdouts_verified": 6,
+  "dataset_assay_group_count": 342
 }

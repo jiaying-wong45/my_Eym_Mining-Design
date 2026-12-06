@@ -1,0 +1,28 @@
+{
+  "signature": {
+    "roster": [
+      "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+      "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+      "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+      "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+      "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+    ],
+    "seeds": {
+      "Q12715": "de450a7d098585e4b09f30dd01fadcc27f558949e35dd8e6fc45bd06ee60f7fc"
+    },
+    "profiles": {
+      "PF14310": "6a50ebe631d7972afcb57a827be8a4a44fe57e40194485deab9481a178b717d0",
+      "PF00933": "3d7b8d6309808610082c6bda13e9112ba96b0601a94b1e4bad64a7cea80c4916",
+      "PF01915": "a9d4c2b9e1d0a9569f72e92d3d25495ed5d308a98e268c1cf5e02ef54402eaa8"
+    },
+    "thresholds": {
+      "identity": 0.25,
+      "coverage": 0.5,
+      "evalue": 1e-05,
+      "threads": 1
+    },
+    "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+  },
+  "result_sha256": "c3315f5a1cb0ba7696253e6e8f1529b813a3401a8162d5f75fd4ed8cda3bc017",
+  "wall_seconds": 1.1404385999921942
+}

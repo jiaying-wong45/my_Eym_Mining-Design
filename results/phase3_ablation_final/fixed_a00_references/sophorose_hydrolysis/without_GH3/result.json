@@ -1,0 +1,158 @@
+{
+  "complete": true,
+  "status": "complete",
+  "seeds": {
+    "P26208": {
+      "accession": "P26208",
+      "family": "GH1",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/40621033/",
+      "assay_evidence": "Wild-type AtBgl1A only, Table 3",
+      "reference_reaction": "sophorose_hydrolysis",
+      "sequence_sha256": "211afd2fc823534049b9a74f06ee2fcd1c2238d520f5e801d11f5e865dd2bca7",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/P26208.json",
+        "sha256": "ff7a660d6ad96434009cd552623d3dfefd5383ca2e6c6a48df8613b0e6a25ec7",
+        "bytes": 17914,
+        "retrieved_utc": "2026-12-06T09:54:52.421435+00:00",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "total": null,
+        "link": null
+      },
+      "interpro": [
+        "IPR001360",
+        "IPR017736",
+        "IPR017853",
+        "IPR018120",
+        "IPR033132"
+      ]
+    }
+  },
+  "tools": {
+    "mmseqs": {
+      "version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+      "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+      "options": [
+        "--prefilter-mode",
+        "2",
+        "--max-seqs",
+        "5",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--max-seq-len",
+        "843",
+        "--alignment-mode",
+        "3",
+        "--min-seq-id",
+        "0.25",
+        "--cov-mode",
+        "0",
+        "-c",
+        "0.5",
+        "-e",
+        "1e-05",
+        "--threads",
+        "1",
+        "--format-output",
+        "query,target,pident,qcov,tcov,evalue,bits,alnlen,qstart,qend,tstart,tend"
+      ],
+      "sequence_database": {
+        "sequence_count": 5,
+        "database_signature": "5f541a0e7981979d626f92c91f77f6f5e314272da78fcaae41821385c5a74cdc",
+        "indexed": false,
+        "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+        "files_sha256": {
+          "target.fasta": "53a18129cfb617806c8d0f2e63a33bf942677d2fe4bb8e4f0702f66a30969221",
+          "target_db": "cb374fd660b11218d47a530ef3705f7a4cfbda87e2fac929ebafa186f06e2007",
+          "target_db.dbtype": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "target_db.index": "e33b07a562e33be13c33f2ea46b4544d5f87d423b7112a1b4aeaee3d11756821",
+          "target_db.lookup": "12c925fa71146f91ead3639e13fb231801e4abae346e11d3e4be1e33c69ea7e9",
+          "target_db.source": "2c59acd625679786be7fbec8b5b1791c25a36991ef0e770a2ad701ea52d135dc",
+          "target_db_h": "6688f3fb75e2b62041157641204b9f2723242b821e61120aec06454262262c79",
+          "target_db_h.dbtype": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+          "target_db_h.index": "851eb82d539decafb7fc6986f88de3af1de4ae2f38721ef806cbf1ba32a60d7a"
+        },
+        "log_sha256": "46e6b81dc59fb89d07f5894b7eeb9e288d152b731301dddf41a38bfb523f4585",
+        "cache_hit": true
+      },
+      "output_sha256": "49d2ff2193834af1c02d3ece698d5bd1030ff4a29ee6a63172a4837c56a35ed6",
+      "log_sha256": "de5efd3a4ab57eb6e0082c1eee5f0300f7730fb7386e58bc842e1974695b932e",
+      "alignments": 1
+    },
+    "hmmer": {
+      "pyhmmer_version": "0.12.3",
+      "thresholds": "Pfam gathering cutoffs",
+      "profiles": {
+        "PF00232": {
+          "hmm": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00232/?annotation=hmm",
+            "release": null,
+            "sha256": "0946765f14a697478459bf082f9ef5234c8fa4dcc98cb4c2980454d8b12c51e7"
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00232/",
+            "release": "111.0",
+            "sha256": "ae5f9ec96eed51de62eb685452709e7d80961b20af6055a94d65b526da008a7f"
+          },
+          "integrated_interpro": "IPR001360",
+          "name": {
+            "name": "Glycosyl hydrolase family 1",
+            "short": "Glyco_hydro_1"
+          },
+          "seeds": [
+            "P26208"
+          ]
+        }
+      },
+      "log_sha256": "dbb8167988fd99acbc5db1e31b2da1b4cecf211c14be0e41956a2daf46b5b89d",
+      "sequences_scanned": 5
+    }
+  },
+  "errors": {},
+  "library_size": 5,
+  "candidates": [
+    {
+      "sequence_id": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+      "length": 484,
+      "accession": "F4H7E6",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "P26208",
+          "reference_reaction": "sophorose_hydrolysis",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/40621033/",
+          "identity": 0.452,
+          "query_coverage": 0.98,
+          "target_coverage": 0.948,
+          "evalue": 1.584e-130,
+          "bitscore": 411.0,
+          "alignment_length": 459,
+          "query_start": 6,
+          "query_end": 444,
+          "target_start": 11,
+          "target_end": 469
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00232.25",
+          "start": 9,
+          "end": 471,
+          "profile_start": 3,
+          "profile_end": 455,
+          "profile_coverage": 0.9912472647702407,
+          "protein_coverage": 0.9566115702479339,
+          "bitscore": 490.5224914550781,
+          "independent_evalue": 2.0948427159228405e-151,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00232",
+          "seed_accessions": [
+            "P26208"
+          ],
+          "interpro": "IPR001360"
+        }
+      ]
+    }
+  ]
+}

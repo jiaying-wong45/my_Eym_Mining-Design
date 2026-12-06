@@ -1,0 +1,26 @@
+{
+  "signature": {
+    "roster": [
+      "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+      "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+      "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+      "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+      "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+    ],
+    "seeds": {
+      "P26208": "211afd2fc823534049b9a74f06ee2fcd1c2238d520f5e801d11f5e865dd2bca7"
+    },
+    "profiles": {
+      "PF00232": "0946765f14a697478459bf082f9ef5234c8fa4dcc98cb4c2980454d8b12c51e7"
+    },
+    "thresholds": {
+      "identity": 0.25,
+      "coverage": 0.5,
+      "evalue": 1e-05,
+      "threads": 1
+    },
+    "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+  },
+  "result_sha256": "44831913bec748135db397672e5ff32624b7896b4524fa272febc3151565fd0d",
+  "wall_seconds": 1.0538943999999901
+}

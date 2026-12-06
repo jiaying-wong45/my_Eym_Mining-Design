@@ -1,6 +1,6 @@
 {
-  "experimental_rows": 79,
-  "precision_rows": 531,
-  "source_receipt_sha256": "7d070c146027e51d0d379f0788f7602d3403dceac7f51688235e439cef5502d2",
+  "experimental_rows": 83,
+  "precision_rows": 571,
+  "source_receipt_sha256": "487786a346f9d5c7c8d63bdee9191c88093087b45ce3c57912c502e6bca9782c",
   "checks_passed": true
 }

@@ -1,0 +1,394 @@
+{
+  "test_archive_sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+  "panel_sha256": "40b98b7f9477061791d01e66e713555b8be5deed9968a82de1b8d924fc33f677",
+  "database_sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+  "scope": "Cellulomonas fimi",
+  "species_scope_size": 3760,
+  "panel_sha256s": [
+    "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+    "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+    "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+    "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+    "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+  ],
+  "test_pmid": "25225266",
+  "catalogue_sha256": "7cb42ecbbef2d2e120541b13639a8ee2c3292bc438d4ab13de0e4e56b0032c2f",
+  "catalogue_directional_records": 26250,
+  "chemistry_comparison": "exact two-sided isomeric structure with charge and free-proton normalization; direction retained",
+  "reference_selection": "external literature with direct wild-type hydrolysis of the identical substrate before reading labels",
+  "assays": {
+    "sophorose_hydrolysis": {
+      "assay_reaction_smiles": "OC[C@H]1O[C@@H](O[C@H]2C(O)O[C@H](CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O.O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "status": "complete",
+      "run": {
+        "signature": {
+          "roster": [
+            "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+            "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+            "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+            "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+            "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+          ],
+          "seeds": {
+            "P26208": "211afd2fc823534049b9a74f06ee2fcd1c2238d520f5e801d11f5e865dd2bca7",
+            "Q12715": "de450a7d098585e4b09f30dd01fadcc27f558949e35dd8e6fc45bd06ee60f7fc"
+          },
+          "profiles": {
+            "PF00232": "0946765f14a697478459bf082f9ef5234c8fa4dcc98cb4c2980454d8b12c51e7",
+            "PF14310": "6a50ebe631d7972afcb57a827be8a4a44fe57e40194485deab9481a178b717d0",
+            "PF00933": "3d7b8d6309808610082c6bda13e9112ba96b0601a94b1e4bad64a7cea80c4916",
+            "PF01915": "a9d4c2b9e1d0a9569f72e92d3d25495ed5d308a98e268c1cf5e02ef54402eaa8"
+          },
+          "thresholds": {
+            "identity": 0.25,
+            "coverage": 0.5,
+            "evalue": 1e-05,
+            "threads": 1
+          },
+          "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+        },
+        "result_sha256": "40454d4a6b1dcef5b203f8fb651f530816aefc4deda9c0ee44f909ffb19b6637",
+        "wall_seconds": 1.542763700010255
+      },
+      "result_path": "sophorose_hydrolysis/all/result.json",
+      "family_holdouts": {
+        "GH1": {
+          "status": "complete",
+          "run": {
+            "signature": {
+              "roster": [
+                "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+                "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+                "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+                "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+                "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+              ],
+              "seeds": {
+                "Q12715": "de450a7d098585e4b09f30dd01fadcc27f558949e35dd8e6fc45bd06ee60f7fc"
+              },
+              "profiles": {
+                "PF14310": "6a50ebe631d7972afcb57a827be8a4a44fe57e40194485deab9481a178b717d0",
+                "PF00933": "3d7b8d6309808610082c6bda13e9112ba96b0601a94b1e4bad64a7cea80c4916",
+                "PF01915": "a9d4c2b9e1d0a9569f72e92d3d25495ed5d308a98e268c1cf5e02ef54402eaa8"
+              },
+              "thresholds": {
+                "identity": 0.25,
+                "coverage": 0.5,
+                "evalue": 1e-05,
+                "threads": 1
+              },
+              "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+            },
+            "result_sha256": "5499f7d50e47c1bd8567097b35036ad1a47d83753c147d9c6b9a0ef390138794",
+            "wall_seconds": 1.0513774999999441
+          },
+          "excluded_references": [
+            "P26208"
+          ],
+          "result_path": "sophorose_hydrolysis/without_GH1/result.json",
+          "pfam_training_audit": "not_independently_verified"
+        },
+        "GH3": {
+          "status": "complete",
+          "run": {
+            "signature": {
+              "roster": [
+                "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+                "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+                "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+                "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+                "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+              ],
+              "seeds": {
+                "P26208": "211afd2fc823534049b9a74f06ee2fcd1c2238d520f5e801d11f5e865dd2bca7"
+              },
+              "profiles": {
+                "PF00232": "0946765f14a697478459bf082f9ef5234c8fa4dcc98cb4c2980454d8b12c51e7"
+              },
+              "thresholds": {
+                "identity": 0.25,
+                "coverage": 0.5,
+                "evalue": 1e-05,
+                "threads": 1
+              },
+              "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+            },
+            "result_sha256": "3ef928a7fc4d87429ba7ba3759f6a6e2c72ceeb08e043a4c3939498c67aae484",
+            "wall_seconds": 1.1134238000086043
+          },
+          "excluded_references": [
+            "Q12715"
+          ],
+          "result_path": "sophorose_hydrolysis/without_GH3/result.json",
+          "pfam_training_audit": "not_independently_verified"
+        }
+      },
+      "exact_rhea_records": [],
+      "r0_status": "no_exact_catalogue_mapping"
+    },
+    "laminaribiose_hydrolysis": {
+      "assay_reaction_smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](CO)OC(O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O.O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "status": "complete",
+      "run": {
+        "signature": {
+          "roster": [
+            "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+            "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+            "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+            "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+            "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+          ],
+          "seeds": {
+            "P26208": "211afd2fc823534049b9a74f06ee2fcd1c2238d520f5e801d11f5e865dd2bca7",
+            "Q12715": "de450a7d098585e4b09f30dd01fadcc27f558949e35dd8e6fc45bd06ee60f7fc"
+          },
+          "profiles": {
+            "PF00232": "0946765f14a697478459bf082f9ef5234c8fa4dcc98cb4c2980454d8b12c51e7",
+            "PF14310": "6a50ebe631d7972afcb57a827be8a4a44fe57e40194485deab9481a178b717d0",
+            "PF00933": "3d7b8d6309808610082c6bda13e9112ba96b0601a94b1e4bad64a7cea80c4916",
+            "PF01915": "a9d4c2b9e1d0a9569f72e92d3d25495ed5d308a98e268c1cf5e02ef54402eaa8"
+          },
+          "thresholds": {
+            "identity": 0.25,
+            "coverage": 0.5,
+            "evalue": 1e-05,
+            "threads": 1
+          },
+          "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+        },
+        "result_sha256": "533d8ad0a7a57ef97de9222c3d6f74aedc00848595e884138078614a45de7443",
+        "wall_seconds": 1.0661846000002697
+      },
+      "result_path": "laminaribiose_hydrolysis/all/result.json",
+      "family_holdouts": {
+        "GH1": {
+          "status": "complete",
+          "run": {
+            "signature": {
+              "roster": [
+                "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+                "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+                "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+                "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+                "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+              ],
+              "seeds": {
+                "Q12715": "de450a7d098585e4b09f30dd01fadcc27f558949e35dd8e6fc45bd06ee60f7fc"
+              },
+              "profiles": {
+                "PF14310": "6a50ebe631d7972afcb57a827be8a4a44fe57e40194485deab9481a178b717d0",
+                "PF00933": "3d7b8d6309808610082c6bda13e9112ba96b0601a94b1e4bad64a7cea80c4916",
+                "PF01915": "a9d4c2b9e1d0a9569f72e92d3d25495ed5d308a98e268c1cf5e02ef54402eaa8"
+              },
+              "thresholds": {
+                "identity": 0.25,
+                "coverage": 0.5,
+                "evalue": 1e-05,
+                "threads": 1
+              },
+              "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+            },
+            "result_sha256": "bc13e82b601568d710c632eab03f62db462b62ddebef38ab5b75467728a46cc6",
+            "wall_seconds": 1.0189984000026016
+          },
+          "excluded_references": [
+            "P26208"
+          ],
+          "result_path": "laminaribiose_hydrolysis/without_GH1/result.json",
+          "pfam_training_audit": "not_independently_verified"
+        },
+        "GH3": {
+          "status": "complete",
+          "run": {
+            "signature": {
+              "roster": [
+                "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+                "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+                "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+                "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+                "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+              ],
+              "seeds": {
+                "P26208": "211afd2fc823534049b9a74f06ee2fcd1c2238d520f5e801d11f5e865dd2bca7"
+              },
+              "profiles": {
+                "PF00232": "0946765f14a697478459bf082f9ef5234c8fa4dcc98cb4c2980454d8b12c51e7"
+              },
+              "thresholds": {
+                "identity": 0.25,
+                "coverage": 0.5,
+                "evalue": 1e-05,
+                "threads": 1
+              },
+              "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+            },
+            "result_sha256": "c83123050feea145341e446c858cd6a44a4a933308fd46e36d4fb7664c835842",
+            "wall_seconds": 0.949258299995563
+          },
+          "excluded_references": [
+            "Q12715"
+          ],
+          "result_path": "laminaribiose_hydrolysis/without_GH3/result.json",
+          "pfam_training_audit": "not_independently_verified"
+        }
+      },
+      "exact_rhea_records": [],
+      "r0_status": "no_exact_catalogue_mapping"
+    },
+    "pnp_beta_glucoside_hydrolysis": {
+      "assay_reaction_smiles": "OC[C@H]1O[C@@H](Oc2ccc([N+](=O)[O-])cc2)[C@H](O)[C@@H](O)[C@@H]1O.O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.Oc1ccc([N+](=O)[O-])cc1",
+      "status": "complete",
+      "run": {
+        "signature": {
+          "roster": [
+            "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+            "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+            "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+            "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+            "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+          ],
+          "seeds": {
+            "P26208": "211afd2fc823534049b9a74f06ee2fcd1c2238d520f5e801d11f5e865dd2bca7",
+            "Q12715": "de450a7d098585e4b09f30dd01fadcc27f558949e35dd8e6fc45bd06ee60f7fc"
+          },
+          "profiles": {
+            "PF00232": "0946765f14a697478459bf082f9ef5234c8fa4dcc98cb4c2980454d8b12c51e7",
+            "PF14310": "6a50ebe631d7972afcb57a827be8a4a44fe57e40194485deab9481a178b717d0",
+            "PF00933": "3d7b8d6309808610082c6bda13e9112ba96b0601a94b1e4bad64a7cea80c4916",
+            "PF01915": "a9d4c2b9e1d0a9569f72e92d3d25495ed5d308a98e268c1cf5e02ef54402eaa8"
+          },
+          "thresholds": {
+            "identity": 0.25,
+            "coverage": 0.5,
+            "evalue": 1e-05,
+            "threads": 1
+          },
+          "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+        },
+        "result_sha256": "d72a3fb04d587c4b113f706da7e33e1d2ccf55e3b940252983bfddd8c243935f",
+        "wall_seconds": 1.0994383999932325
+      },
+      "result_path": "pnp_beta_glucoside_hydrolysis/all/result.json",
+      "family_holdouts": {
+        "GH1": {
+          "status": "complete",
+          "run": {
+            "signature": {
+              "roster": [
+                "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+                "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+                "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+                "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+                "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+              ],
+              "seeds": {
+                "Q12715": "de450a7d098585e4b09f30dd01fadcc27f558949e35dd8e6fc45bd06ee60f7fc"
+              },
+              "profiles": {
+                "PF14310": "6a50ebe631d7972afcb57a827be8a4a44fe57e40194485deab9481a178b717d0",
+                "PF00933": "3d7b8d6309808610082c6bda13e9112ba96b0601a94b1e4bad64a7cea80c4916",
+                "PF01915": "a9d4c2b9e1d0a9569f72e92d3d25495ed5d308a98e268c1cf5e02ef54402eaa8"
+              },
+              "thresholds": {
+                "identity": 0.25,
+                "coverage": 0.5,
+                "evalue": 1e-05,
+                "threads": 1
+              },
+              "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+            },
+            "result_sha256": "c3315f5a1cb0ba7696253e6e8f1529b813a3401a8162d5f75fd4ed8cda3bc017",
+            "wall_seconds": 1.1404385999921942
+          },
+          "excluded_references": [
+            "P26208"
+          ],
+          "result_path": "pnp_beta_glucoside_hydrolysis/without_GH1/result.json",
+          "pfam_training_audit": "not_independently_verified"
+        },
+        "GH3": {
+          "status": "complete",
+          "run": {
+            "signature": {
+              "roster": [
+                "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+                "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+                "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+                "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+                "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+              ],
+              "seeds": {
+                "P26208": "211afd2fc823534049b9a74f06ee2fcd1c2238d520f5e801d11f5e865dd2bca7"
+              },
+              "profiles": {
+                "PF00232": "0946765f14a697478459bf082f9ef5234c8fa4dcc98cb4c2980454d8b12c51e7"
+              },
+              "thresholds": {
+                "identity": 0.25,
+                "coverage": 0.5,
+                "evalue": 1e-05,
+                "threads": 1
+              },
+              "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+            },
+            "result_sha256": "44831913bec748135db397672e5ff32624b7896b4524fa272febc3151565fd0d",
+            "wall_seconds": 1.0538943999999901
+          },
+          "excluded_references": [
+            "Q12715"
+          ],
+          "result_path": "pnp_beta_glucoside_hydrolysis/without_GH3/result.json",
+          "pfam_training_audit": "not_independently_verified"
+        }
+      },
+      "exact_rhea_records": [],
+      "r0_status": "no_exact_catalogue_mapping"
+    },
+    "xylobiose_hydrolysis": {
+      "assay_reaction_smiles": "OC1OC[C@@H](O[C@@H]2OC[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O.O>>OC1OC[C@@H](O)[C@H](O)[C@H]1O.OC1OC[C@@H](O)[C@H](O)[C@H]1O",
+      "status": "complete",
+      "run": {
+        "signature": {
+          "roster": [
+            "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+            "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+            "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+            "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+            "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c"
+          ],
+          "seeds": {
+            "Q47PG8": "af2540059b03e55d65f1fdccec1a5e65f32ec961858f906949e0a4722450a84f",
+            "O30360": "56aaaea4311d336a1f43ead9d1fa67f5a3a573598b5df75c87b43b1e251e97f5"
+          },
+          "profiles": {
+            "PF04616": "ad93fc3545e4dd71d5823518c3d39f2ee30b19ad50f6a5c814e0f9e09857e48e",
+            "PF17851": "f686cc12c579c4561bb390fbbee8b82b16b3242795c6a197814e7428d6d14ce6",
+            "PF01229": "ef98edf09f6b81d385a0899905d535bc0b532d1f120e3aab9dafb85a6fcc5507"
+          },
+          "thresholds": {
+            "identity": 0.25,
+            "coverage": 0.5,
+            "evalue": 1e-05,
+            "threads": 1
+          },
+          "mmseqs_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de"
+        },
+        "result_sha256": "7fa3f1ac7c62c24324db594c98761370cef8072cd80a28c982e0a91a26f383e8",
+        "wall_seconds": 1.1900507999962429
+      },
+      "result_path": "xylobiose_hydrolysis/all/result.json",
+      "family_holdouts": {
+        "GH1": {
+          "status": "all_references_outside_held_family",
+          "reused_baseline": true
+        },
+        "GH3": {
+          "status": "all_references_outside_held_family",
+          "reused_baseline": true
+        }
+      },
+      "exact_rhea_records": [],
+      "r0_status": "no_exact_catalogue_mapping"
+    }
+  }
+}

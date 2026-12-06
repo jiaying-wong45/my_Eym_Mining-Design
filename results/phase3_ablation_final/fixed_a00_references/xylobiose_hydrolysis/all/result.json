@@ -1,0 +1,236 @@
+{
+  "complete": true,
+  "status": "complete",
+  "seeds": {
+    "Q47PG8": {
+      "accession": "Q47PG8",
+      "family": "GH43",
+      "publication": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308730/",
+      "genbank_protein": "AAZ55651.1",
+      "identifier_evidence": "https://www.cazy.org/GH43_11_characterized.html",
+      "assay_evidence": "Full-length wild-type Xyl43A, direct xylobiose hydrolysis",
+      "reference_reaction": "xylobiose_hydrolysis",
+      "sequence_sha256": "af2540059b03e55d65f1fdccec1a5e65f32ec961858f906949e0a4722450a84f",
+      "provider": {
+        "uniparc": {
+          "url": "https://rest.uniprot.org/uniparc/UPI0000384CA0.json",
+          "sha256": "014b99d880db188c2ea5ddc9831da0bc9c9efe841845d7b931b8e8c3000635cb",
+          "bytes": 5379,
+          "retrieved_utc": "2026-12-06T09:56:39.153251+00:00",
+          "release": "2026_04",
+          "release_date": "04-November-2026",
+          "total": null,
+          "link": null
+        },
+        "genbank": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=AAZ55651.1&rettype=fasta&retmode=text&tool=enzyme_miner",
+          "sha256": "a874feb2a4466e36125e62056a1fedfc7637c55c9e7ae814511827a86eb18ea7",
+          "bytes": 623,
+          "retrieved_utc": "2026-12-06T09:56:39.907059+00:00",
+          "release": null,
+          "release_date": null,
+          "total": null,
+          "link": null
+        },
+        "status": "verified_archival_sequence"
+      },
+      "interpro": [
+        "IPR006710",
+        "IPR041542"
+      ]
+    },
+    "O30360": {
+      "accession": "O30360",
+      "family": "GH39",
+      "publication": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1214693/",
+      "identifier_evidence": "https://www.cazy.org/GH39_characterized.html",
+      "assay_evidence": "XylB from JW/SL YS485, xylobiose kinetic assay",
+      "reference_reaction": "xylobiose_hydrolysis",
+      "sequence_sha256": "56aaaea4311d336a1f43ead9d1fa67f5a3a573598b5df75c87b43b1e251e97f5",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/O30360.json",
+        "sha256": "b872a74f12e085d97ae1fadb68665a3dcc2ae2ab936b42b1cc9e01725896593a",
+        "bytes": 6108,
+        "retrieved_utc": "2026-12-06T09:55:06.998071+00:00",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "total": null,
+        "link": null
+      },
+      "interpro": [
+        "IPR000514",
+        "IPR017853",
+        "IPR049165",
+        "IPR049166",
+        "IPR051923"
+      ]
+    }
+  },
+  "tools": {
+    "mmseqs": {
+      "version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+      "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+      "options": [
+        "--prefilter-mode",
+        "2",
+        "--max-seqs",
+        "5",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--max-seq-len",
+        "843",
+        "--alignment-mode",
+        "3",
+        "--min-seq-id",
+        "0.25",
+        "--cov-mode",
+        "0",
+        "-c",
+        "0.5",
+        "-e",
+        "1e-05",
+        "--threads",
+        "1",
+        "--format-output",
+        "query,target,pident,qcov,tcov,evalue,bits,alnlen,qstart,qend,tstart,tend"
+      ],
+      "sequence_database": {
+        "sequence_count": 5,
+        "database_signature": "5f541a0e7981979d626f92c91f77f6f5e314272da78fcaae41821385c5a74cdc",
+        "indexed": false,
+        "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+        "files_sha256": {
+          "target.fasta": "53a18129cfb617806c8d0f2e63a33bf942677d2fe4bb8e4f0702f66a30969221",
+          "target_db": "cb374fd660b11218d47a530ef3705f7a4cfbda87e2fac929ebafa186f06e2007",
+          "target_db.dbtype": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "target_db.index": "e33b07a562e33be13c33f2ea46b4544d5f87d423b7112a1b4aeaee3d11756821",
+          "target_db.lookup": "12c925fa71146f91ead3639e13fb231801e4abae346e11d3e4be1e33c69ea7e9",
+          "target_db.source": "2c59acd625679786be7fbec8b5b1791c25a36991ef0e770a2ad701ea52d135dc",
+          "target_db_h": "6688f3fb75e2b62041157641204b9f2723242b821e61120aec06454262262c79",
+          "target_db_h.dbtype": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+          "target_db_h.index": "851eb82d539decafb7fc6986f88de3af1de4ae2f38721ef806cbf1ba32a60d7a"
+        },
+        "log_sha256": "46e6b81dc59fb89d07f5894b7eeb9e288d152b731301dddf41a38bfb523f4585",
+        "cache_hit": true
+      },
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_sha256": "d37365184931500669d0d52b3bdb5fc6beb0b929438726aa39e5ba4c7623178f",
+      "alignments": 0
+    },
+    "hmmer": {
+      "pyhmmer_version": "0.12.3",
+      "thresholds": "Pfam gathering cutoffs",
+      "profiles": {
+        "PF01229": {
+          "hmm": {
+            "sha256": "ef98edf09f6b81d385a0899905d535bc0b532d1f120e3aab9dafb85a6fcc5507",
+            "bytes": 220682,
+            "download": {
+              "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF01229/?annotation=hmm",
+              "sha256": "6da82017d78bfd9f203f239b3c3a44c72dff8b4f5069e3c5d8769e47825bd4c0",
+              "bytes": 39346,
+              "retrieved_utc": "2026-12-06T09:56:50.889418+00:00",
+              "release": null,
+              "release_date": null,
+              "total": null,
+              "link": null
+            }
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF01229/",
+            "sha256": "4b653b919b63cb0036b61dd2ef9b6c338a48454a27e197f0b09ca441370b1266",
+            "bytes": 39216,
+            "retrieved_utc": "2026-12-06T09:56:48.978528+00:00",
+            "release": null,
+            "release_date": null,
+            "total": null,
+            "link": null
+          },
+          "integrated_interpro": "IPR049166",
+          "name": {
+            "name": "Glycosyl hydrolases family 39",
+            "short": "Glyco_hydro_39"
+          },
+          "seeds": [
+            "O30360"
+          ]
+        },
+        "PF04616": {
+          "hmm": {
+            "sha256": "ad93fc3545e4dd71d5823518c3d39f2ee30b19ad50f6a5c814e0f9e09857e48e",
+            "bytes": 135131,
+            "download": {
+              "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF04616/?annotation=hmm",
+              "sha256": "06a45f036f67e0a2d0c8b49b1faf74a8a5c56eb2cbf2686ff423ab7a21487e4c",
+              "bytes": 27863,
+              "retrieved_utc": "2026-12-06T09:56:43.471344+00:00",
+              "release": null,
+              "release_date": null,
+              "total": null,
+              "link": null
+            }
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF04616/",
+            "sha256": "33a5b7fef233e0bc174994b8f2d47f02eabd91044812c0a4a6e6be051729247b",
+            "bytes": 1988,
+            "retrieved_utc": "2026-12-06T09:56:41.598991+00:00",
+            "release": null,
+            "release_date": null,
+            "total": null,
+            "link": null
+          },
+          "integrated_interpro": "IPR006710",
+          "name": {
+            "name": "Glycosyl hydrolases family 43",
+            "short": "Glyco_hydro_43"
+          },
+          "seeds": [
+            "Q47PG8"
+          ]
+        },
+        "PF17851": {
+          "hmm": {
+            "sha256": "f686cc12c579c4561bb390fbbee8b82b16b3242795c6a197814e7428d6d14ce6",
+            "bytes": 95623,
+            "download": {
+              "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF17851/?annotation=hmm",
+              "sha256": "f79479c5c5dd6237c19b6a3d4780939a01a03b0c45677076fe47c7fc1d46c7f2",
+              "bytes": 22132,
+              "retrieved_utc": "2026-12-06T09:56:47.028680+00:00",
+              "release": null,
+              "release_date": null,
+              "total": null,
+              "link": null
+            }
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF17851/",
+            "sha256": "0fab155073bb4e848a8598821b472654ea533c778cacf43857f997215dd523b3",
+            "bytes": 2102,
+            "retrieved_utc": "2026-12-06T09:56:45.158053+00:00",
+            "release": null,
+            "release_date": null,
+            "total": null,
+            "link": null
+          },
+          "integrated_interpro": "IPR041542",
+          "name": {
+            "name": "Beta xylosidase C-terminal Concanavalin A-like domain",
+            "short": "GH43_C2"
+          },
+          "seeds": [
+            "Q47PG8"
+          ]
+        }
+      },
+      "log_sha256": "03514eb80e73b695fbe78092f548bed65822f6c7f3440090b5cb0955420c4a08",
+      "sequences_scanned": 5
+    }
+  },
+  "errors": {},
+  "library_size": 5,
+  "candidates": []
+}
