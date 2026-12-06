@@ -1,0 +1,14 @@
+[
+  {
+    "id": "l_alanine_transamination",
+    "reaction_smiles": "C[C@H]([NH3+])C(=O)[O-].O=C([O-])CCC(=O)C(=O)[O-]>>CC(=O)C(=O)[O-].[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]"
+  },
+  {
+    "id": "l_aspartate_transamination",
+    "reaction_smiles": "O=C([O-])CCC(=O)C(=O)[O-].[NH3+][C@@H](CC(=O)[O-])C(=O)[O-]>>O=C([O-])CC(=O)C(=O)[O-].[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]"
+  },
+  {
+    "id": "l_valine_transamination",
+    "reaction_smiles": "CC(C)[C@H]([NH3+])C(=O)[O-].O=C([O-])CCC(=O)C(=O)[O-]>>CC(C)C(=O)C(=O)[O-].[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]"
+  }
+]

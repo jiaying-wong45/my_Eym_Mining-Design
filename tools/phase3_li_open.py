@@ -254,19 +254,29 @@ def read_candidates(folder, receipt, scope):
 def archive_live_provider(folder, rhea, scope, database):
     source = WORK / "provider_annotation" / "annotation" / str(rhea)
     receipt_path = source / "status.json"
+    archived_receipt = folder / "direct_live_annotation_status.json"
     if not receipt_path.is_file():
+        if archived_receipt.is_file():
+            receipt = read_json(archived_receipt)
+            if receipt["database"] != database or receipt["query"] != str(rhea):
+                raise ValueError("Archived live annotation replay has inconsistent database or reaction")
+            if "projected_artifact" in receipt:
+                return receipt, read_candidates(folder, receipt["projected_artifact"], scope)
+            if receipt["status"] == "failed":
+                return receipt, {}
         return {"status": "no_terminal_receipt", "complete": False}, {}
     receipt = read_json(receipt_path)
     path = source / "candidates.json"
-    if receipt["database"] != database or digest(path) != receipt["candidate_sha256"]:
+    if receipt["database"] != database or receipt["query"] != str(rhea) or digest(path) != receipt["candidate_sha256"]:
         raise ValueError("Live annotation replay has inconsistent database or candidate receipt")
     data = {row["sequence_id"]: {"accession": row["accession"], "retrieval_evidence": row["retrieval_evidence"]}
             for row in read_json(path)}
     if not data.keys() <= scope or len(data) != receipt["candidate_count"]:
         raise ValueError("Live annotation replay is outside the frozen search scope")
-    write_json(folder / "direct_live_annotation_status.json", receipt)
     artifact = put_candidates(folder / "r0_live_providers.json.gz", data)
-    return {**receipt, "projected_artifact": artifact}, data
+    saved = {**receipt, "projected_artifact": artifact}
+    write_json(archived_receipt, saved)
+    return saved, data
 
 
 def archive_live_uniprot(folder, rhea, scope):
@@ -363,7 +373,12 @@ def evaluate():
             or reused["target_library_sha256"] != context["sha256"]
             or reused["source"]["database_sha256"] != frozen["fixed_score_database_sha256"]):
         raise ValueError("Open annotation, model and experiment inputs differ")
-    prior = read_full_scores(WORK / "verified_fixed_scores")[0]
+    prior_archive = locate_archive(FIXED_WORK.name, WORK / "verified_fixed_scores")
+    if prior_archive is None:
+        raise FileNotFoundError("The verified fixed A03 score archive is unavailable")
+    prior, prior_queries, prior_proof = read_full_scores(prior_archive)
+    if prior_proof["database_sha256"] != frozen["fixed_score_database_sha256"] or prior_queries != model_queries:
+        raise ValueError("The fixed A03 score archive does not match the reused inputs")
     keys = {key for key,value in scores.items() if value.get("reused_full_score_database_sha256")}
     if sorted(keys) != frozen["expected_reuse_sequences"] or len(keys) != reused["matching_complete_sequences"]:
         raise ValueError("The full run did not reuse the identical fixed sequences")
@@ -470,7 +485,7 @@ def evaluate():
         checkpoint_metrics(tables, meta, r3, scope, {
             key: {"accession": labels[key]["accession"],
                   "family": "class IV" if "BCAT" in labels[key]["study_id"] or labels[key]["study_id"] == "BACT4" else "class I/II"}
-            for key in positives})
+            for key in sorted(positives)})
         for key, label in labels.items():
             exposed = per_pair[name, key]
             tables["in_scope_lab_assays"].append({**meta, "sequence_sha256": key, "accession": label["accession"],

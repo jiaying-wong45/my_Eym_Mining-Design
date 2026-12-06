@@ -52,7 +52,8 @@ def csv_rows(path):
 
 def inputs():
     proof = read_json(REPORT / "input_receipt.json")
-    lib, q = WORK / "protein_library.json.gz", WORK / "reactions.json"
+    folder = REPORT / "frozen_inputs" if (REPORT / "frozen_inputs").is_dir() else WORK
+    lib, q = folder / "protein_library.json.gz", folder / "reactions.json"
     if digest(lib) != proof["candidate_library_sha256"] or digest(q) != proof["query_sha256"]:
         raise ValueError("A03 roster or reactions differ from the verified inputs")
     roster, roster_sha = read_library(lib)

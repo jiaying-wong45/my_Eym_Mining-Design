@@ -88,7 +88,9 @@ MMseqs2 将 3,648 条测试序列与合计 158,521 条归档序列比较。至�
 | 58149 | R3 | 2877 | 0 | 0 | 2877 | 0.0% | 不可估计 | 不可估计 |
 | 58149 | Full | 2889 | 0 | 0 | 2889 | 0.0% | 不可估计 | 不可估计 |
 
-精确匹配按完整序列及当前反应与来源条件进行。同源匹配单独留作审计，不进入命中率。乙酸乙酯的 8 条历史阳性在冻结库外，该反应的开放召回不可评价。其余两个开放反应缺少对应独立实验面板。
+精确匹配按完整序列及当前反应与来源条件进行。同源匹配单独留作审计。D-来苏糖和葡糖酸内酯没有对应的独立实验面板。
+
+乙酸乙酯的原召回审计包含 8 条阳性。实验全表另包含 CalB(68)，阳性合计 9 条。两种范围中的阳性均在冻结库外，开放召回不可估计。 [原召回名单](positive_recall_audit.csv) · [实验全表入库审计](assay_search_space_audit.csv)
 
 ### 固定面板
 
@@ -217,6 +219,8 @@ A02 的 DRFP 结构匹配没有落入现有具备蛋白检索支撑的反应范�
 
 NCBI 的三项 EC 查询分别报告 85,827, 205,753, 257,594 个上游匹配。这些计数用于诊断下载规模，未纳入候选池或评估分母。 [NCBI 查询收据](fixed_a03_li/open_frozen_v2/ncbi_provider_counts.json)
 
+独立目录用冻结输入与评分归档逐字节重建了 16 个评价文件。 [离线复验收据](fixed_a03_li/open_frozen_v2/offline_replay_validation.json)
+
 
 训练暴露过滤表保留原始结果以供对照。乙酸乙酯的同反应训练暴露使该任务退出严格评估。其余可开展的过滤敏感性只剔除已观测到的暴露，残余暴露状态仍为未知。
 
@@ -263,8 +267,18 @@ python -m tools.phase3_li_compare evaluate
 python -m tools.phase3_li_open retrieve
 python -m tools.phase3_li_open live-uniprot
 python -m tools.phase3_li_open live-providers
+python -m tools.phase3_li_open probe-ncbi
 python -m tools.phase3_li_open evaluate
 python -m tools.phase3_yang_labels <Oxford GTPredict_All_Data.zip 或原始受体 XLS>
 python -m tools.phase3_benchmark_eligibility
 python -m tools.phase3_ablation_deliverables
+```
+
+独立目录复验了 6 张基础消融结果表的原生字段。输入使用已发布的冻结检索归档和按哈希核对的历史实验面板。 [基础消融复验收据](core_offline_replay_validation.json) · [冻结实验输入](core_assay_inputs.zip)
+
+在独立的发布检出目录解包冻结实验输入，并从该目录执行以下两条命令即可重算基础消融表。现有发布目录已包含纤维二糖物种过滤前的核验快照。
+
+```text
+python -m zipfile -e results/phase3_ablation_final/core_assay_inputs.zip .
+python -m tools.phase3_ablation --output results/phase3_ablation_final
 ```

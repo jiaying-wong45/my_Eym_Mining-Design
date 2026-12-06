@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "method": "fresh directory with published candidate and scoring artifacts plus hash-recorded original assay inputs",
+  "source_commit": "f7ff98998f9d1185688ea271e502869bec6b657b",
+  "command": [
+    "python",
+    "-E",
+    "-s",
+    "-c",
+    "import json; from pathlib import Path; from tools.phase3_ablation import run; print(json.dumps(run(Path('results/phase3_ablation_final'))[0]))"
+  ],
+  "verified_tables": {
+    "independent_channel_results.csv": "e5007404f8af72eb149485482fac30b2c81e781ba78669e5d68cd0a0744dfe58",
+    "leave_one_out.csv": "813a1b7c40715e7cc63e820340cd822d64a0e687f452e589b7f38be0ec21f057",
+    "pairwise_ablation.csv": "9eb35c171811f7317142b2c105ae688e491e7e603f226ab78b3c308e45592161",
+    "upset_data.csv": "385f27412ed120bd20125afb2df3a59dcc162d279ac8062c083459b87f1e4c69",
+    "r2_overlap.csv": "a513b4b4620c357672fbd0e27eb0d7e73442b7803ef086e2e478f34c25939bda",
+    "positive_recall_audit.csv": "ed511b683e264269416c5c814159f31651828c63d1fb01f37b2f2bc004887aaf"
+  },
+  "assay_input_sha256": {
+    "data/benchmarks/gao2014_screening.json": "40b98b7f9477061791d01e66e713555b8be5deed9968a82de1b8d924fc33f677",
+    "results/compatibility_stage5_audit/Celf_2783.uniprot.json": "2797c0fdb09698a17708664ca646b1567035203609e324b6fdfa4f13fce210f9",
+    "results/compatibility_stage5_audit/Celf_2726.uniprot.json": "9f31f0cafdff10b9d56e3ee9c6d7d79cd9d40aee42268b882bb590098f5a4b63",
+    "results/compatibility_stage5_audit/Celf_0140.uniprot.json": "2c5638519b324efd58f47f861b84e0f1536b22fb2c2932a9893c8a9712a20ff4",
+    "results/compatibility_stage5_audit/Celf_0468.uniprot.json": "ff0a9c85c8f3614a102be7f6e24ec6bfe3cad8a82410031e1c651a6ed3cc4a62",
+    "results/compatibility_stage5_audit/Celf_3372.uniprot.json": "98c0843a42fba797d641dbc02e39b85c38a51304222086354dc88b4d1245c9f9",
+    "data/benchmarks/esterase2018_screening.local.json": "14ec314905a754e745c4ff46339b82e31f8378ed8f077f51d894495808b52d7c"
+  },
+  "cellobiose_replayed": {
+    "rhea": "30680",
+    "scope": "Cellulomonas fimi",
+    "scope_proteins": 3760,
+    "eligible_positives": 2,
+    "hist_positives": 2,
+    "union": 13,
+    "sets": {
+      "R0": 11,
+      "R1": 0,
+      "R2": 12,
+      "R3": 1,
+      "R2a": 8,
+      "R2b": 12
+    },
+    "drfp_structural_matches": 14,
+    "r3_exclusive": 1
+  },
+  "ethyl_acetate_replayed": {
+    "rhea": "58149",
+    "scope": "global",
+    "scope_proteins": 18050,
+    "eligible_positives": 0,
+    "hist_positives": 8,
+    "union": 2889,
+    "sets": {
+      "R0": 4,
+      "R1": 1,
+      "R2": 100,
+      "R3": 2877,
+      "R2a": 5,
+      "R2b": 100
+    },
+    "drfp_structural_matches": 15,
+    "r3_exclusive": 2786
+  },
+  "assay_input_archive_sha256": "5e61c290b1959926427172dadbb587e9184dd544721da05d572ec169d898dbb8"
+}

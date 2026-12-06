@@ -348,7 +348,17 @@ def report(root, rates):
             continue
         out.append("| " + " | ".join([row[k] for k in ("rhea", "method", "candidates", "detected", "not_detected", "unlabelled")]
                    + [pct(row[k]) for k in ("label_coverage", "assayed_positive_fraction", "recall")]) + " |")
-    out.extend(["", "精确匹配按完整序列及当前反应与来源条件进行。同源匹配单独留作审计，不进入命中率。乙酸乙酯的 8 条历史阳性在冻结库外，该反应的开放召回不可评价。其余两个开放反应缺少对应独立实验面板。", "",
+    out.extend(["", "精确匹配按完整序列及当前反应与来源条件进行。同源匹配单独留作审计。D-来苏糖和葡糖酸内酯没有对应的独立实验面板。", ""])
+    ethyl_reference = [row for row in read(root, "positive_recall_audit.csv") if row["rhea"] == "58149"]
+    ethyl_measured = [row for row in read(root, "assay_search_space_audit.csv")
+                      if row["rhea"] == "58149" and row["status"] == "detected"]
+    reference_keys = {row["sequence_sha256"] for row in ethyl_reference}
+    additional = [row["enzyme_id"] for row in ethyl_measured if row["sequence_sha256"] not in reference_keys]
+    if ethyl_reference and additional and all(row["availability"] == "not_in_search_space" for row in ethyl_measured):
+        out.extend([f"乙酸乙酯的原召回审计包含 {len(ethyl_reference)} 条阳性。实验全表另包含 {', '.join(additional)}，"
+            f"阳性合计 {len(ethyl_measured)} 条。两种范围中的阳性均在冻结库外，开放召回不可估计。"
+            " [原召回名单](positive_recall_audit.csv) · [实验全表入库审计](assay_search_space_audit.csv)", ""])
+    out.extend([
         "### 固定面板", "", "A00 和 A01 使用已保存的原始 EzHit 排序。纤维二糖与乙酸乙酯另外核对了历史完整注释检索与固定面板的精确交集，并在固定序列上实际执行了 R2 的参考序列与参考 Pfam 检索。A02 的五种糖磷酸任务使用 CCI 上已完成的 214 条全长序列 EzHit 评分，属于回顾性评价。", "",
         "| 乙酸乙酯固定面板，Top-5 | 实验检出 | 实验未检出 | 标签覆盖 | Precision@5 |",
         "| --- | ---: | ---: | ---: | ---: |"])
@@ -594,6 +604,10 @@ def report(root, rates):
                 out.extend([f"NCBI 的三项 EC 查询分别报告 {', '.join(f'{value:,}' for value in totals)} 个上游匹配。"
                     "这些计数用于诊断下载规模，未纳入候选池或评估分母。"
                     " [NCBI 查询收据](fixed_a03_li/open_frozen_v2/ncbi_provider_counts.json)", ""])
+        if (open_a03 / "offline_replay_validation.json").is_file():
+            replay = json.loads((open_a03 / "offline_replay_validation.json").read_bytes())
+            out.extend([f"独立目录用冻结输入与评分归档逐字节重建了 {len(replay['verified_files'])} 个评价文件。"
+                " [离线复验收据](fixed_a03_li/open_frozen_v2/offline_replay_validation.json)", ""])
     out.extend(["", "训练暴露过滤表保留原始结果以供对照。乙酸乙酯的同反应训练暴露使该任务退出严格评估。其余可开展的过滤敏感性只剔除已观测到的暴露，残余暴露状态仍为未知。",
         "", "[暴露过滤敏感性](exposure_filtered_sensitivity.csv) · [固定面板可用范围](fixed_panel_availability.csv)", "",
         "Top-K 表同时给出覆盖率与已测阳性比例。标准 Precision@K 仅在达到 K 条且标签完整时提供。首个检出之前已有未测记录时，MRR 记为不可估计。连续活性统计只在同一底物、同一实验端点内计算。", "",
@@ -628,9 +642,22 @@ def report(root, rates):
         "python -m tools.phase3_li_open retrieve",
         "python -m tools.phase3_li_open live-uniprot",
         "python -m tools.phase3_li_open live-providers",
+        "python -m tools.phase3_li_open probe-ncbi",
         "python -m tools.phase3_li_open evaluate",
         "python -m tools.phase3_yang_labels <Oxford GTPredict_All_Data.zip 或原始受体 XLS>",
         "python -m tools.phase3_benchmark_eligibility", "python -m tools.phase3_ablation_deliverables", "```", ""])
+    core_replay = root / "core_offline_replay_validation.json"
+    if core_replay.is_file():
+        replay = json.loads(core_replay.read_bytes())
+        out.extend([f"独立目录复验了 {len(replay['verified_tables'])} 张基础消融结果表的原生字段。"
+            "输入使用已发布的冻结检索归档和按哈希核对的历史实验面板。"
+            " [基础消融复验收据](core_offline_replay_validation.json) · [冻结实验输入](core_assay_inputs.zip)", "",
+            "在独立的发布检出目录解包冻结实验输入，并从该目录执行以下两条命令即可重算基础消融表。"
+            "现有发布目录已包含纤维二糖物种过滤前的核验快照。", "",
+            "```text",
+            "python -m zipfile -e results/phase3_ablation_final/core_assay_inputs.zip .",
+            "python -m tools.phase3_ablation --output results/phase3_ablation_final",
+            "```", ""])
     path.write_text(current.rstrip()+"\n"+"\n".join(out),encoding="utf-8")
 
 

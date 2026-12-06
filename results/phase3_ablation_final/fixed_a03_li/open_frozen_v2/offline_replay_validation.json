@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "source_commit_with_original_scores_and_candidates": "f7ff98998f9d1185688ea271e502869bec6b657b",
+  "python": "3.15.0",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "rdkit": "2026.9.2"
+  },
+  "command": [
+    "python",
+    "-E",
+    "-s",
+    "-m",
+    "tools.phase3_li_open",
+    "evaluate"
+  ],
+  "scope": "fresh artifact directory without prior data cache, model runtime, or repository checkout fallback; existing Python dependency environment",
+  "verified_files": {
+    "assay_search_space_audit.csv": "5f84c58758501c32daa53e7eeccbcd05877960153526ff6e52cf786fed238926",
+    "channel_completion.csv": "4bf9f9658afb25c53f7f4510531f1bfb18ebf450fc2f1968a6061e3769751e6c",
+    "evaluation_receipt.json": "64bc4f0da16d24f72ded34475f06838360879956a9b036a83fa739a726dc0e9a",
+    "experimental_hit_rate.csv": "5e276a0417c3b4cd20c290b71014c27f0a4c662e7dd185f72e02a0c6ac1bbd20",
+    "ezhit_checkpoint_ablation.csv": "e9480611a05c305309eef595e8219ed65654017cf64e38fbeb361397cd656bac",
+    "in_scope_lab_assays.csv": "0e89669265abdacc6225ba3c2e166f39e033a04f99e9e81ba4efdcbe8b58ec8c",
+    "leave_one_out.csv": "b270e902fb705056b33155ce194158000fe7652207f0a6cf9ca214a66e3269ba",
+    "mrr_results.csv": "65ec2571cc7b691d996fc9ab1fc5f750bf03ed63f6cb68fbcc8540015198145a",
+    "out_of_scope_positives.csv": "c6a2dad53dfe244ba1674bc78ed98b33f90af96436278404f128597c666b171b",
+    "overlap_matrix.csv": "985b1077a60763e42884685a702817ca3ad04bf7a90ea5159fff0fd19effe94d",
+    "pairwise.csv": "8f06a0ed1415c0ea2b40a808ab0a51e5ff1df5b6d4e6dd1385dd5693c0135289",
+    "positive_ezhit_ranks.csv": "960f4e577f890b3ff0e9a4f51a8b010ec8deb4647d315855c24e0e99b614fa58",
+    "precision_at_k.csv": "9c15885efaa6d73fcdcf04545904cb5e5e98527ef96fae9bd97d64c6d72326fd",
+    "quantitative_activity_correlation.csv": "f1461afc99196d256b75b17902476ad5256c3f8b94e225166afba65ca2190932",
+    "recall_at_k.csv": "9c147ef01cd6f5b22102480c918c13c5f614158d2bd262072848c50a84bcd483",
+    "upset_data.csv": "29b071b2fd4601f2fd271f39db45a929a656da8bb14266a9ef3c0f0934cfd4c5"
+  }
+}

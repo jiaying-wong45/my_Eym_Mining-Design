@@ -15,5 +15,10 @@
   },
   "status": "failed",
   "complete": false,
-  "error": "MemoryError"
+  "error": "MemoryError",
+  "projected_artifact": {
+    "file": "r0_live_providers.json.gz",
+    "sha256": "15a60fe9599316b767a8b8be4d0141d2445efdcb8290884c3ee08b162d404981",
+    "candidates": 0
+  }
 }

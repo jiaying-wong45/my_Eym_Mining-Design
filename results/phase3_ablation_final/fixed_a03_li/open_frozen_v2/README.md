@@ -14,12 +14,17 @@
 
 可以直接使用已回传并校验的 CCI 模型结果，三个反应各含 18,050 条全长序列的五检查点与融合分数。相同序列和模型输入的两条既有评分得到复用。 [CCI 完整评分](https://github.com/jiaying-wong45/my_Eym_Mining-Design/tree/f6f2f08a9da43a4c22848ada8090134820e7b0c8/results/ezhit_agent_runs/phase3-a03-open-frozen-v2) · [评估收据](evaluation_receipt.json)
 
-项目根目录的复现入口如下。在线命令与离线投影的状态对应通道完成情况表。
+从发布检出的项目根目录运行以下命令，可用冻结输入、通道候选归档和两份 EzHit 评分重建评价表。运行时核对文件校验值、复用评分、实测标签和训练暴露注释。
+
+```text
+python -m tools.phase3_li_open evaluate
+```
+
+以下入口用于重新执行上游检索，依赖外部工具、配置和数据库服务。完成状态见 [各通道完成情况](channel_completion.csv)。
 
 ```text
 python -m tools.phase3_li_open retrieve
 python -m tools.phase3_li_open live-uniprot
 python -m tools.phase3_li_open live-providers
 python -m tools.phase3_li_open probe-ncbi
-python -m tools.phase3_li_open evaluate
 ```
