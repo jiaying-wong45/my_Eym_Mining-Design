@@ -1,0 +1,209 @@
+{
+  "entrypoint": "web",
+  "complete": true,
+  "run_id": "d73b4378bd4646d59aba407b5903765c",
+  "reaction": {
+    "input": "D-葡糖酸-1,5-内酯水解",
+    "equation": "D-glucono-1,5-lactone + H2O => D-gluconate + H(+)",
+    "rhea_direction": "10441",
+    "rhea_masters": [
+      10440
+    ],
+    "ec": [
+      "3.1.1.17"
+    ],
+    "smiles": "O.O=C1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO.[H+]",
+    "normalized_smiles": "O.O=C1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O>>O=C(O)[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO",
+    "direction": "LR",
+    "structures": {
+      "substrates": [
+        {
+          "canonical_smiles": "O",
+          "stereochemistry_specified": 0,
+          "stereochemistry_unspecified": 0,
+          "parser": "RDKit",
+          "parser_version": "2026.09.2"
+        },
+        {
+          "canonical_smiles": "O=C1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O",
+          "stereochemistry_specified": 4,
+          "stereochemistry_unspecified": 0,
+          "parser": "RDKit",
+          "parser_version": "2026.09.2"
+        }
+      ],
+      "products": [
+        {
+          "canonical_smiles": "O=C([O-])[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO",
+          "stereochemistry_specified": 4,
+          "stereochemistry_unspecified": 0,
+          "parser": "RDKit",
+          "parser_version": "2026.09.2"
+        },
+        {
+          "canonical_smiles": "[H+]",
+          "stereochemistry_specified": 0,
+          "stereochemistry_unspecified": 0,
+          "parser": "RDKit",
+          "parser_version": "2026.09.2"
+        }
+      ]
+    },
+    "structure_issue": null,
+    "source": "https://www.rhea-db.org/rhea/10441",
+    "ec_retrieval": {
+      "original_ec": [
+        "3.1.1.17"
+      ],
+      "original_lookup_ec": [],
+      "original_related_ec": [],
+      "rhea_mapped_ec": [
+        "3.1.1.17"
+      ],
+      "used_ec": [
+        "3.1.1.17"
+      ],
+      "sources": [
+        {
+          "rhea": 10440,
+          "ec": "3.1.1.17",
+          "mapping": "rhea_direct_ec",
+          "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+          "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7"
+        }
+      ],
+      "unavailable_sources": []
+    }
+  },
+  "artifact_directory": "data\\agent_multichannel\\runs\\d73b4378bd4646d59aba407b5903765c",
+  "channels": {
+    "annotation": {
+      "status": "complete",
+      "candidate_count": 1,
+      "candidate_sha256": "6a48f1863772c3bb190bf5036f48624790bba30b3345c7146afa610e2694e868",
+      "database": {
+        "version": "phase3-industrial-four-species-v2",
+        "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+        "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+        "sequences": 18050,
+        "source_records": 29736,
+        "complete": true
+      },
+      "elapsed_seconds": 5.983216000007815,
+      "candidate_file": "annotation/10441/candidates.json",
+      "status_file": "annotation/10441/status.json",
+      "exclusive_candidates": 0,
+      "additional_vs_annotation": 0,
+      "error": null
+    },
+    "reaction_similarity": {
+      "status": "complete",
+      "candidate_count": 0,
+      "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "database": {
+        "version": "phase3-industrial-four-species-v2",
+        "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+        "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+        "sequences": 18050,
+        "source_records": 29736,
+        "complete": true
+      },
+      "elapsed_seconds": 3.0024883000005502,
+      "candidate_file": "reaction_similarity/10441/candidates.json",
+      "status_file": "reaction_similarity/10441/status.json",
+      "exclusive_candidates": 0,
+      "additional_vs_annotation": 0,
+      "index_reactions": 26250,
+      "error": null
+    },
+    "homology": {
+      "status": "complete",
+      "candidate_count": 2,
+      "candidate_sha256": "3613968a3c36caff6b8170b3c0ab2187abcd9be88479c9df51688e558e4583b9",
+      "database": {
+        "version": "phase3-industrial-four-species-v2",
+        "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+        "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+        "sequences": 18050,
+        "source_records": 29736,
+        "complete": true
+      },
+      "elapsed_seconds": 3.461739199992735,
+      "candidate_file": "homology/10441/candidates.json",
+      "status_file": "homology/10441/status.json",
+      "exclusive_candidates": 1,
+      "additional_vs_annotation": 1,
+      "error": null
+    },
+    "ezhit": {
+      "status": "complete",
+      "candidate_count": 15,
+      "candidate_sha256": "67dfc55db807c9da364d159ade19e9c58889dbdb4859c09572c184ead5912ec1",
+      "database": {
+        "version": "phase3-industrial-four-species-v2",
+        "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+        "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+        "sequences": 18050,
+        "source_records": 29736,
+        "complete": true
+      },
+      "elapsed_seconds": 2.371315299998969,
+      "candidate_file": "ezhit/10441/candidates.json",
+      "status_file": "ezhit/10441/status.json",
+      "exclusive_candidates": 15,
+      "additional_vs_annotation": 15,
+      "evaluated": 18050,
+      "prediction_reused": 18050,
+      "error": null
+    }
+  },
+  "union_count": 17,
+  "similar_reactions": 22,
+  "pfam_profiles": 53275,
+  "pfam_domain_rows": 31886,
+  "union_with_domains": 14,
+  "ezhit_provenance": {
+    "database_sha256": "2043d04372747431c537d45f1da829732e862404eac7d8e766b093d853a39fe6",
+    "contract_sha256": "0fd08e48cb3a295450df0f71424155e2b6077cedd175f8e70b3f19a57f378902",
+    "source_library_sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "assets": {
+      "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+      "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+      "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+      "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+      "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+      "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+      "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+      "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+      "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+      "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+      "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+      "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+    },
+    "revisions": {
+      "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+      "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+      "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+    },
+    "reaction_features": {
+      "standardize_smiles": true,
+      "uncharge": true,
+      "filter_charged_single_atom": true
+    },
+    "feature_versions": {
+      "recipe": "native_full_fp32_author_reaction_v1",
+      "rdkit": "2026.9.2",
+      "drfp": "0.3.7"
+    },
+    "checkpoints": [
+      "checkpoints/binarycls_best_val_seed40.pt",
+      "checkpoints/binarycls_best_val_seed41.pt",
+      "checkpoints/binarycls_best_val_seed42.pt",
+      "checkpoints/binarycls_best_val_seed43.pt",
+      "checkpoints/binarycls_best_val_seed44.pt"
+    ],
+    "precision": "float32",
+    "original_author_input_limit_aa": 1022,
+    "source_bundle_proteins": 18050
+  }
+}

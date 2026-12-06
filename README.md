@@ -200,6 +200,8 @@ python run_agent.py drfp query RHEA:30680 --index results/drfp_expansion/reactio
 
 ### 第三阶段多物种运行
 
+现用多通道检索使用 18,050 条冻结序列、13,125 个有效 Rhea 主反应和已校验的完整 Pfam-A 39.0 扫描。EzHit 按目标反应复用历史分数并补齐扩展库序列。验收报告包含网页、API、CLI 和原始候选、缓存审计。[第三阶段主流程集成验收](results/phase3_integration_v2/README.md)
+
 用一次目标输入调度彼此独立的四条通道。统一清单记录每条通道的结果路径、校验值和运行状态。预设反应的 EzHit 通道读取与反应输入及蛋白全长哈希匹配的已核验分数。已验证的工业反应范围可以通过 `--target` 输入新 Rhea 编号或完整反应 SMILES。新反应可使用全长 EzHit 运行器处理缓存缺失，实际验收状态见报告。使用原版长度处理需显式指定 `--ezhit-mode author`。[第三阶段验收和复跑命令](results/phase3_closeout/README.md)
 
 ### 主智能体四通道入口
@@ -221,7 +223,7 @@ python run_agent.py api
 `CCI_SSH_AUTHORIZATION_REQUIRED` 表示当前进程无法加载 SSH 别名，或 SSH 认证及主机密钥校验出错。恢复访问权限后可用原清单重试。`CCI_UNREACHABLE` 表示启动阶段的远程连接失败，确认尚未提交远端任务并告知用户后才使用 `--local-after-notice`。已提交的任务沿用原任务状态，重连时继续跟踪、校验和回传。
 
 ```powershell
-python run_agent.py mine all --target RHEA:30680 --config experiments/phase3_multispecies_hydrolysis.json --sources data/phase3_multispecies --library experiments/phase3_multispecies_protein_library.json.gz --output results/new_multispecies_run
+python run_agent.py mine all --target RHEA:30680 --config experiments/phase3_multispecies_hydrolysis.json --sources data/phase3_multispecies --output results/new_multispecies_run
 ```
 
 ### EzHit 全长评分

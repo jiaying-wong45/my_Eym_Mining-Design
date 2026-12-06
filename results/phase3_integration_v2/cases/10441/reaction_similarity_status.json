@@ -1,0 +1,1105 @@
+{
+  "channel": "reaction_similarity",
+  "started_at_utc": "2026-12-06T07:05:46.767733+00:00",
+  "elapsed_seconds": 2.0995735000033164,
+  "candidate_count": 0,
+  "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+  "query": "10441",
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "complete": true,
+  "status": "complete",
+  "query_smiles": "O.O=C1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO.[H+]",
+  "matched_reactions": [
+    {
+      "master": 12556,
+      "rhea": 12557,
+      "direction": "LR",
+      "bidirectional": 12559,
+      "opposite": 12558,
+      "equation": "6-phospho-D-glucono-1,5-lactone + H2O = 6-phospho-D-gluconate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](COP(=O)([O-])[O-])[C@@H](O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O)[C@H](O)COP(=O)([O-])[O-].[H+]",
+      "reactant_stoichiometry": [
+        [
+          57955,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          58759,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [
+        "3.1.1.31"
+      ],
+      "ec_direction_codes": {
+        "3.1.1.31": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/12557",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.7258064516129032,
+      "forward_side_similarity": 0.5456221198156681,
+      "reverse_side_similarity": 0.0851063829787234
+    },
+    {
+      "master": 59692,
+      "rhea": 59693,
+      "direction": "LR",
+      "bidirectional": 59695,
+      "opposite": 59694,
+      "equation": "D-cellotriono-1,5-lactone + H2O = D-cellotrionate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@@H](O[C@@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@@H]1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143171,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143175,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59693",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.6060606060606061,
+      "forward_side_similarity": 0.45631578947368423,
+      "reverse_side_similarity": 0.151770936775902
+    },
+    {
+      "master": 59696,
+      "rhea": 59697,
+      "direction": "LR",
+      "bidirectional": 59699,
+      "opposite": 59698,
+      "equation": "D-cellotetraono-1,5-lactone + H2O = D-cellotetraonate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@@H](O[C@@H]3O[C@H](CO)[C@@H](O[C@@H]4O[C@H](CO)[C@@H](O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@@H]1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@@H](O[C@@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143172,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143176,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59697",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.6060606060606061,
+      "forward_side_similarity": 0.45631578947368423,
+      "reverse_side_similarity": 0.151770936775902
+    },
+    {
+      "master": 59700,
+      "rhea": 59701,
+      "direction": "LR",
+      "bidirectional": 59703,
+      "opposite": 59702,
+      "equation": "D-cellopentaono-1,5-lactone + H2O = D-cellopentaonate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@@H](O[C@@H]3O[C@H](CO)[C@@H](O[C@@H]4O[C@H](CO)[C@@H](O[C@@H]5O[C@H](CO)[C@@H](O)[C@H](O)[C@H]5O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@@H]1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@@H](O[C@@H]3O[C@H](CO)[C@@H](O[C@@H]4O[C@H](CO)[C@@H](O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143173,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143177,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59701",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.6060606060606061,
+      "forward_side_similarity": 0.45631578947368423,
+      "reverse_side_similarity": 0.151770936775902
+    },
+    {
+      "master": 59704,
+      "rhea": 59705,
+      "direction": "LR",
+      "bidirectional": 59707,
+      "opposite": 59706,
+      "equation": "D-cellohexaono-1,5-lactone + H2O = D-cellohexaonate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@@H](O[C@@H]3O[C@H](CO)[C@@H](O[C@@H]4O[C@H](CO)[C@@H](O[C@@H]5O[C@H](CO)[C@@H](O[C@@H]6O[C@H](CO)[C@@H](O)[C@H](O)[C@H]6O)[C@H](O)[C@H]5O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@@H]1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@@H](O[C@@H]3O[C@H](CO)[C@@H](O[C@@H]4O[C@H](CO)[C@@H](O[C@@H]5O[C@H](CO)[C@@H](O)[C@H](O)[C@H]5O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143174,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143178,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59705",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.6060606060606061,
+      "forward_side_similarity": 0.45631578947368423,
+      "reverse_side_similarity": 0.151770936775902
+    },
+    {
+      "master": 47908,
+      "rhea": 47909,
+      "direction": "LR",
+      "bidirectional": 47911,
+      "opposite": 47910,
+      "equation": "6-deoxy-6-sulfo-D-glucono-1,5-lactone + H2O = 6-deoxy-6-sulfo-D-gluconate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CS(=O)(=O)[O-])[C@@H](O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CS(=O)(=O)[O-].[H+]",
+      "reactant_stoichiometry": [
+        [
+          88091,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          88093,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [
+        "3.1.1.99"
+      ],
+      "ec_direction_codes": {
+        "3.1.1.99": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/47909",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.5735294117647058,
+      "forward_side_similarity": 0.4705069124423963,
+      "reverse_side_similarity": 0.07777777777777778
+    },
+    {
+      "master": 59708,
+      "rhea": 59709,
+      "direction": "LR",
+      "bidirectional": 59711,
+      "opposite": 59710,
+      "equation": "D-maltotriono-1,5-lactone + H2O = D-maltotrionate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O[C@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@H]1O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143184,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143189,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59709",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.5671641791044776,
+      "forward_side_similarity": 0.4492307692307692,
+      "reverse_side_similarity": 0.14048531289910599
+    },
+    {
+      "master": 59712,
+      "rhea": 59713,
+      "direction": "LR",
+      "bidirectional": 59715,
+      "opposite": 59714,
+      "equation": "D-maltotetraono-1,5-lactone + H2O = D-maltotetraonate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O[C@H]3O[C@H](CO)[C@@H](O[C@H]4O[C@H](CO)[C@@H](O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@H]1O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O[C@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143185,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143190,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59713",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.5671641791044776,
+      "forward_side_similarity": 0.4492307692307692,
+      "reverse_side_similarity": 0.14048531289910599
+    },
+    {
+      "master": 59716,
+      "rhea": 59717,
+      "direction": "LR",
+      "bidirectional": 59719,
+      "opposite": 59718,
+      "equation": "D-maltopentaono-1,5-lactone + H2O = D-maltopentaonate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O[C@H]3O[C@H](CO)[C@@H](O[C@H]4O[C@H](CO)[C@@H](O[C@H]5O[C@H](CO)[C@@H](O)[C@H](O)[C@H]5O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@H]1O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O[C@H]3O[C@H](CO)[C@@H](O[C@H]4O[C@H](CO)[C@@H](O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143186,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143191,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59717",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.5671641791044776,
+      "forward_side_similarity": 0.4492307692307692,
+      "reverse_side_similarity": 0.14048531289910599
+    },
+    {
+      "master": 59720,
+      "rhea": 59721,
+      "direction": "LR",
+      "bidirectional": 59723,
+      "opposite": 59722,
+      "equation": "D-maltohexaono-1,5-lactone + H2O = D-maltohexaonate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O[C@H]3O[C@H](CO)[C@@H](O[C@H]4O[C@H](CO)[C@@H](O[C@H]5O[C@H](CO)[C@@H](O[C@H]6O[C@H](CO)[C@@H](O)[C@H](O)[C@H]6O)[C@H](O)[C@H]5O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@H]1O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O[C@H]3O[C@H](CO)[C@@H](O[C@H]4O[C@H](CO)[C@@H](O[C@H]5O[C@H](CO)[C@@H](O)[C@H](O)[C@H]5O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143187,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143192,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59721",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.5671641791044776,
+      "forward_side_similarity": 0.4492307692307692,
+      "reverse_side_similarity": 0.14048531289910599
+    },
+    {
+      "master": 59724,
+      "rhea": 59725,
+      "direction": "LR",
+      "bidirectional": 59727,
+      "opposite": 59726,
+      "equation": "D-maltoheptaono-1,5-lactone + H2O = D-maltoheptaonate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O[C@H]3O[C@H](CO)[C@@H](O[C@H]4O[C@H](CO)[C@@H](O[C@H]5O[C@H](CO)[C@@H](O[C@H]6O[C@H](CO)[C@@H](O[C@H]7O[C@H](CO)[C@@H](O)[C@H](O)[C@H]7O)[C@H](O)[C@H]6O)[C@H](O)[C@H]5O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@H]1O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O[C@H]3O[C@H](CO)[C@@H](O[C@H]4O[C@H](CO)[C@@H](O[C@H]5O[C@H](CO)[C@@H](O[C@H]6O[C@H](CO)[C@@H](O)[C@H](O)[C@H]6O)[C@H](O)[C@H]5O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143188,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143193,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59725",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.5671641791044776,
+      "forward_side_similarity": 0.4492307692307692,
+      "reverse_side_similarity": 0.14048531289910599
+    },
+    {
+      "master": 59356,
+      "rhea": 59357,
+      "direction": "LR",
+      "bidirectional": 59359,
+      "opposite": 59358,
+      "equation": "lactobiono-1,5-lactone + H2O = lactobionate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@@H]1O[C@H](CO)[C@H](O)[C@H](O)[C@H]1O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143068,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143069,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59357",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.56,
+      "forward_side_similarity": 0.4795725958516657,
+      "reverse_side_similarity": 0.1568627450980392
+    },
+    {
+      "master": 59320,
+      "rhea": 59321,
+      "direction": "LR",
+      "bidirectional": 59323,
+      "opposite": 59322,
+      "equation": "D-cellobiono-1,5-lactone + H2O = 4-O-beta-D-glucopyranosyl-D-gluconate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          17863,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          76825,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59321",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.547945205479452,
+      "forward_side_similarity": 0.500968992248062,
+      "reverse_side_similarity": 0.1692156862745098
+    },
+    {
+      "master": 59348,
+      "rhea": 59349,
+      "direction": "LR",
+      "bidirectional": 59351,
+      "opposite": 59350,
+      "equation": "D-maltobiono-1,5-lactone + H2O = D-maltobionate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O[C@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143029,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143067,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59349",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.5066666666666667,
+      "forward_side_similarity": 0.49308610936517916,
+      "reverse_side_similarity": 0.15610859728506787
+    },
+    {
+      "master": 18341,
+      "rhea": 18342,
+      "direction": "LR",
+      "bidirectional": 18344,
+      "opposite": 18343,
+      "equation": "D-xylono-1,4-lactone + H2O = D-xylonate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          16392,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          17746,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [
+        "3.1.1.68"
+      ],
+      "ec_direction_codes": {
+        "3.1.1.68": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/18342",
+      "association_scope": "archived_industrial",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.35526315789473684,
+      "forward_side_similarity": 0.8693181818181819,
+      "reverse_side_similarity": 0.10256410256410256
+    },
+    {
+      "master": 59328,
+      "rhea": 59329,
+      "direction": "LR",
+      "bidirectional": 59331,
+      "opposite": 59330,
+      "equation": "D-xylono-1,5-lactone + H2O = D-xylonate + H(+)",
+      "reaction_smiles": "O.O=C1OC[C@@H](O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          15867,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          17746,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [
+        "3.1.1.110"
+      ],
+      "ec_direction_codes": {
+        "3.1.1.110": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/59329",
+      "association_scope": "archived_industrial",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.35443037974683544,
+      "forward_side_similarity": 0.6193181818181819,
+      "reverse_side_similarity": 0.07628205128205129
+    },
+    {
+      "master": 11428,
+      "rhea": 11430,
+      "direction": "RL",
+      "bidirectional": 11431,
+      "opposite": 11429,
+      "equation": "beta-D-glucose + O2 = D-glucono-1,5-lactone + H2O2",
+      "reaction_smiles": "O=C1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O.OO>>O=O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          16217,
+          1
+        ],
+        [
+          16240,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          15903,
+          1
+        ],
+        [
+          15379,
+          1
+        ]
+      ],
+      "ec": [
+        "1.1.3.4",
+        "1.1.3.5"
+      ],
+      "ec_direction_codes": {
+        "1.1.3.4": [
+          "UN"
+        ],
+        "1.1.3.5": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/11430",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.34523809523809523,
+      "forward_side_similarity": 0.5123873873873874,
+      "reverse_side_similarity": 0.24354838709677418
+    },
+    {
+      "master": 59308,
+      "rhea": 59309,
+      "direction": "LR",
+      "bidirectional": 59311,
+      "opposite": 59310,
+      "equation": "D-galactono-1,5-lactone + H2O = D-galactonate + H(+)",
+      "reaction_smiles": "O.O=C1O[C@H](CO)[C@H](O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@@H](O)[C@H](O)CO.[H+]",
+      "reactant_stoichiometry": [
+        [
+          15945,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          12931,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59309",
+      "association_scope": "archived_industrial",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.3333333333333333,
+      "forward_side_similarity": 0.9128787878787878,
+      "reverse_side_similarity": 0.1
+    },
+    {
+      "master": 21612,
+      "rhea": 21614,
+      "direction": "RL",
+      "bidirectional": 21615,
+      "opposite": 21613,
+      "equation": "D-gluconate = 2-dehydro-3-deoxy-D-gluconate + H2O",
+      "reaction_smiles": "O.O=C([O-])C(=O)C[C@H](O)[C@H](O)CO>>O=C([O-])[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO",
+      "reactant_stoichiometry": [
+        [
+          57990,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          18391,
+          1
+        ]
+      ],
+      "ec": [
+        "4.2.1.140",
+        "4.2.1.39"
+      ],
+      "ec_direction_codes": {
+        "4.2.1.140": [
+          "UN"
+        ],
+        "4.2.1.39": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/21614",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.3125,
+      "forward_side_similarity": 0.5402930402930403,
+      "reverse_side_similarity": 0.2512820512820513
+    },
+    {
+      "master": 20637,
+      "rhea": 20639,
+      "direction": "RL",
+      "bidirectional": 20640,
+      "opposite": 20638,
+      "equation": "D-fructose + D-glucose = D-glucono-1,5-lactone + D-sorbitol",
+      "reaction_smiles": "O=C1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O.OC[C@@H](O)[C@@H](O)[C@H](O)[C@@H](O)CO>>OC[C@H]1OC(O)(CO)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          16217,
+          1
+        ],
+        [
+          17924,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          37721,
+          1
+        ],
+        [
+          4167,
+          1
+        ]
+      ],
+      "ec": [
+        "1.1.99.28"
+      ],
+      "ec_direction_codes": {
+        "1.1.99.28": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/20639",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.3063063063063063,
+      "forward_side_similarity": 0.34620060790273555,
+      "reverse_side_similarity": 0.2736812251843449
+    },
+    {
+      "master": 59648,
+      "rhea": 59649,
+      "direction": "LR",
+      "bidirectional": 59651,
+      "opposite": 59650,
+      "equation": "D-xylotriono-1,5-lactone + H2O = D-xylotrionate + H(+)",
+      "reaction_smiles": "O.O=C1OC[C@@H](O[C@@H]2OC[C@@H](O[C@@H]3OC[C@@H](O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@@H](CO)O[C@@H]1OC[C@@H](O[C@@H]2OC[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143164,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143167,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59649",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.3026315789473684,
+      "forward_side_similarity": 0.3044444444444444,
+      "reverse_side_similarity": 0.09478970495919649
+    },
+    {
+      "master": 59652,
+      "rhea": 59653,
+      "direction": "LR",
+      "bidirectional": 59655,
+      "opposite": 59654,
+      "equation": "D-xylotetraono-1,5-lactone + H2O = D-xylotetraonate + H(+)",
+      "reaction_smiles": "O.O=C1OC[C@@H](O[C@@H]2OC[C@@H](O[C@@H]3OC[C@@H](O[C@@H]4OC[C@@H](O)[C@H](O)[C@H]4O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O=C([O-])[C@H](O)[C@@H](O)[C@@H](CO)O[C@@H]1OC[C@@H](O[C@@H]2OC[C@@H](O[C@@H]3OC[C@@H](O)[C@H](O)[C@H]3O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O.[H+]",
+      "reactant_stoichiometry": [
+        [
+          143165,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          143168,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/59653",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.3026315789473684,
+      "forward_side_similarity": 0.3044444444444444,
+      "reverse_side_similarity": 0.09478970495919649
+    }
+  ],
+  "queries": [
+    {
+      "rhea": 12557,
+      "status": "structure_only",
+      "ec": [
+        "3.1.1.31"
+      ]
+    },
+    {
+      "rhea": 59693,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 59697,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 59701,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 59705,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 47909,
+      "status": "structure_only",
+      "ec": [
+        "3.1.1.99"
+      ]
+    },
+    {
+      "rhea": 59709,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 59713,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 59717,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 59721,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 59725,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 59357,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 59321,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 59349,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 18342,
+      "status": "frozen_annotations",
+      "ec": [
+        "3.1.1.68"
+      ],
+      "records_matched": 0,
+      "query_rhea": [
+        18342,
+        18344,
+        18341
+      ]
+    },
+    {
+      "rhea": 59329,
+      "status": "frozen_annotations",
+      "ec": [
+        "3.1.1.110"
+      ],
+      "records_matched": 0,
+      "query_rhea": [
+        59329,
+        59331,
+        59328
+      ]
+    },
+    {
+      "rhea": 11430,
+      "status": "structure_only",
+      "ec": [
+        "1.1.3.4",
+        "1.1.3.5"
+      ]
+    },
+    {
+      "rhea": 59309,
+      "status": "frozen_annotations",
+      "ec": [],
+      "records_matched": 0,
+      "query_rhea": [
+        59309,
+        59311,
+        59308
+      ]
+    },
+    {
+      "rhea": 21614,
+      "status": "structure_only",
+      "ec": [
+        "4.2.1.140",
+        "4.2.1.39"
+      ]
+    },
+    {
+      "rhea": 20639,
+      "status": "structure_only",
+      "ec": [
+        "1.1.99.28"
+      ]
+    },
+    {
+      "rhea": 59649,
+      "status": "structure_only",
+      "ec": []
+    },
+    {
+      "rhea": 59653,
+      "status": "structure_only",
+      "ec": []
+    }
+  ],
+  "minimum_drfp_tanimoto": 0.3,
+  "index_sha256": "7cb42ecbbef2d2e120541b13639a8ee2c3292bc438d4ab13de0e4e56b0032c2f",
+  "index_reactions": 26250,
+  "source_coverage": {
+    "catalogue_masters": 19005,
+    "fingerprinted_masters": 13125,
+    "success_rate": 0.6906077348066298,
+    "directional_records": 26250,
+    "with_ec": 11568,
+    "with_archived_protein_links": 59,
+    "disposition_counts": {
+      "fingerprinted": 13125,
+      "missing_or_generic_structure": 4130,
+      "missing_unique_chebi_or_stoichiometry": 1746,
+      "missing_parsed_reaction_or_directions": 4
+    },
+    "legacy_industrial_masters": 68
+  },
+  "sources": {
+    "rhea-reactions.tsv": {
+      "url": "https://www.rhea-db.org/rhea?query=&columns=rhea-id,equation,ec,chebi-id,chebi&format=tsv",
+      "bytes": 5200996,
+      "sha256": "27990d42d00d30d029e986c8773234ecae541dd5253929936ca6f4a81395ea18",
+      "retrieved_utc": "2026-12-05T06:09:33.111138+00:00",
+      "last_modified": null,
+      "provider_total": null
+    },
+    "rhea-directions.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv",
+      "bytes": 456168,
+      "sha256": "daeb374f4327c38808006613ca8bbef56d048f907a09ab9c55038baba2cf94f9",
+      "retrieved_utc": "2026-12-05T06:09:15.436395+00:00",
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "provider_total": null
+    },
+    "rhea-chebi-smiles.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea-chebi-smiles.tsv",
+      "sha256": "7576f26464c3755c47154ae99340a86d417066b312519c5ba3ec0f095bdd877a",
+      "bytes": 1346886,
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "retrieved_utc": "2026-12-05T06:09:36.374995+00:00"
+    },
+    "rhea2ec.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+      "bytes": 195998,
+      "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7",
+      "retrieved_utc": "2026-12-05T06:09:17.146005+00:00",
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "provider_total": null
+    }
+  },
+  "versions": {
+    "drfp": "0.3.7",
+    "rdkit": "2026.9.2"
+  },
+  "association_scope": "archived_industrial_in_frozen_library"
+}

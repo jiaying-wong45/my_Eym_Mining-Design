@@ -19,9 +19,10 @@ def distinct(items):
 
 def source_record(row):
     """Keep identifiers and annotations attached to the record which supplied them."""
-    return {key: row[key] for key in ("accession", "database", "source", "protein_name", "name", "assembly",
+    return {key: row[key] for key in ("accession", "record_id", "database", "source", "protein_name", "name", "assembly",
                                       "sequence_completeness", "fragment", "uniref", "uniprot_aliases",
-                                      "uniprot_accessions", "representative_crossrefs", "version", *FIELDS) if key in row}
+                                      "uniprot_accessions", "representative_crossrefs", "version", "catalytic_activity",
+                                      *FIELDS) if key in row}
 
 
 def channel_evidence(channel, row):
@@ -71,6 +72,7 @@ def candidate_union(channels):
             if evidence := channel_evidence(channel, row):
                 item["channel_evidence"].setdefault(channel, []).extend(values(evidence))
     for row in merged.values():
+        row["source_records"] = {channel: distinct(records) for channel, records in row["source_records"].items()}
         records = [record for aliases in row["source_records"].values() for record in aliases]
         row["accessions"] = sorted(set(row["accessions"]))
         row["identifiers"] = {"UniProtKB": [], "NCBI": [], "RefSeq": [], "UniRef90": [], "UniRef50": []}

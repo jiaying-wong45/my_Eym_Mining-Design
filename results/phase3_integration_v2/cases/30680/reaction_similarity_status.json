@@ -1,0 +1,815 @@
+{
+  "channel": "reaction_similarity",
+  "started_at_utc": "2026-12-06T07:14:41.673346+00:00",
+  "elapsed_seconds": 2.3376699999935227,
+  "candidate_count": 0,
+  "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+  "query": "30680",
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "complete": true,
+  "status": "complete",
+  "query_smiles": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+  "matched_reactions": [
+    {
+      "master": 10076,
+      "rhea": 10077,
+      "direction": "LR",
+      "bidirectional": 10079,
+      "opposite": 10078,
+      "equation": "lactose + H2O = beta-D-galactose + D-glucose",
+      "reaction_smiles": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@H]1O",
+      "reactant_stoichiometry": [
+        [
+          17716,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          27667,
+          1
+        ],
+        [
+          4167,
+          1
+        ]
+      ],
+      "ec": [
+        "3.2.1.108"
+      ],
+      "ec_direction_codes": {
+        "3.2.1.108": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/10077",
+      "association_scope": "archived_industrial",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.6933333333333334,
+      "forward_side_similarity": 0.9460028050490883,
+      "reverse_side_similarity": 0.5
+    },
+    {
+      "master": 10772,
+      "rhea": 10773,
+      "direction": "LR",
+      "bidirectional": 10775,
+      "opposite": 10774,
+      "equation": "6-phospho-beta-D-glucosyl-(1->4)-D-glucose + H2O = D-glucose 6-phosphate + D-glucose",
+      "reaction_smiles": "O.O=P([O-])([O-])OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>O=P([O-])([O-])OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          58312,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          61548,
+          1
+        ],
+        [
+          4167,
+          1
+        ]
+      ],
+      "ec": [
+        "3.2.1.86"
+      ],
+      "ec_direction_codes": {
+        "3.2.1.86": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/10773",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.6790123456790124,
+      "forward_side_similarity": 0.6023809523809524,
+      "reverse_side_similarity": 0.4109730848861284
+    },
+    {
+      "master": 68796,
+      "rhea": 68797,
+      "direction": "LR",
+      "bidirectional": 68799,
+      "opposite": 68798,
+      "equation": "D-maltose + H2O = alpha-D-glucose + D-glucose",
+      "reaction_smiles": "O.OC[C@H]1O[C@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          17306,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          17925,
+          1
+        ],
+        [
+          4167,
+          1
+        ]
+      ],
+      "ec": [
+        "3.2.1.48"
+      ],
+      "ec_direction_codes": {
+        "3.2.1.48": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/68797",
+      "association_scope": "archived_industrial",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.5769230769230769,
+      "forward_side_similarity": 0.7032967032967032,
+      "reverse_side_similarity": 0.5294117647058824
+    },
+    {
+      "master": 19493,
+      "rhea": 19494,
+      "direction": "LR",
+      "bidirectional": 19496,
+      "opposite": 19495,
+      "equation": "D-cellobiose + phosphate = alpha-D-glucose 1-phosphate + D-glucose",
+      "reaction_smiles": "O=P([O-])([O-])O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>O=P([O-])([O-])O[C@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          17057,
+          1
+        ],
+        [
+          43474,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          58601,
+          1
+        ],
+        [
+          4167,
+          1
+        ]
+      ],
+      "ec": [
+        "2.4.1.20"
+      ],
+      "ec_direction_codes": {
+        "2.4.1.20": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/19494",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.5,
+      "forward_side_similarity": 0.6418918918918919,
+      "reverse_side_similarity": 0.44593023255813957
+    },
+    {
+      "master": 68804,
+      "rhea": 68805,
+      "direction": "LR",
+      "bidirectional": 68807,
+      "opposite": 68806,
+      "equation": "kojibiose + H2O = alpha-D-glucose + D-glucose",
+      "reaction_smiles": "O.OC[C@H]1O[C@H](O[C@H]2C(O)O[C@H](CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          142460,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          17925,
+          1
+        ],
+        [
+          4167,
+          1
+        ]
+      ],
+      "ec": [],
+      "ec_direction_codes": {},
+      "source": "https://www.rhea-db.org/rhea/68805",
+      "association_scope": "archived_industrial",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.4810126582278481,
+      "forward_side_similarity": 0.6093117408906883,
+      "reverse_side_similarity": 0.5
+    },
+    {
+      "master": 69611,
+      "rhea": 69612,
+      "direction": "LR",
+      "bidirectional": 69614,
+      "opposite": 69613,
+      "equation": "kojibiose + H2O = beta-D-glucose + D-glucose",
+      "reaction_smiles": "O.OC[C@H]1O[C@H](O[C@H]2C(O)O[C@H](CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          142460,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          15903,
+          1
+        ],
+        [
+          4167,
+          1
+        ]
+      ],
+      "ec": [
+        "3.2.1.216"
+      ],
+      "ec_direction_codes": {
+        "3.2.1.216": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/69612",
+      "association_scope": "archived_industrial",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.42718446601941745,
+      "forward_side_similarity": 0.763157894736842,
+      "reverse_side_similarity": 0.5
+    },
+    {
+      "master": 32531,
+      "rhea": 32532,
+      "direction": "LR",
+      "bidirectional": 32534,
+      "opposite": 32533,
+      "equation": "beta-D-mannosyl-(1->4)-D-glucose + phosphate = alpha-D-mannose 1-phosphate + D-glucose",
+      "reaction_smiles": "O=P([O-])([O-])O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@@H](O)[C@@H](O)[C@@H]1O>>O=P([O-])([O-])O[C@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          64351,
+          1
+        ],
+        [
+          43474,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          58409,
+          1
+        ],
+        [
+          4167,
+          1
+        ]
+      ],
+      "ec": [
+        "2.4.1.281"
+      ],
+      "ec_direction_codes": {
+        "2.4.1.281": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/32532",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.37719298245614036,
+      "forward_side_similarity": 0.618421052631579,
+      "reverse_side_similarity": 0.44593023255813957
+    },
+    {
+      "master": 12404,
+      "rhea": 12406,
+      "direction": "RL",
+      "bidirectional": 12407,
+      "opposite": 12405,
+      "equation": "D-glucose + UDP-alpha-D-galactose = lactose + UDP + H(+)",
+      "reaction_smiles": "O=c1ccn([C@@H]2O[C@H](COP(=O)([O-])OP(=O)([O-])[O-])[C@@H](O)[C@H]2O)c(=O)[nH]1.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@H]1O.[H+]>>O=c1ccn([C@@H]2O[C@H](COP(=O)([O-])OP(=O)([O-])O[C@H]3O[C@H](CO)[C@H](O)[C@H](O)[C@H]3O)[C@@H](O)[C@H]2O)c(=O)[nH]1.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          17716,
+          1
+        ],
+        [
+          58223,
+          1
+        ],
+        [
+          15378,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          4167,
+          1
+        ],
+        [
+          66914,
+          1
+        ]
+      ],
+      "ec": [
+        "2.4.1.22"
+      ],
+      "ec_direction_codes": {
+        "2.4.1.22": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/12406",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.375,
+      "forward_side_similarity": 0.3516968325791855,
+      "reverse_side_similarity": 0.25870500782472616
+    },
+    {
+      "master": 42404,
+      "rhea": 42405,
+      "direction": "LR",
+      "bidirectional": 42407,
+      "opposite": 42406,
+      "equation": "lactose 6-phosphate + H2O = D-galactose 6-phosphate + beta-D-glucose",
+      "reaction_smiles": "O.O=P([O-])([O-])OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@H]1O>>O=P([O-])([O-])OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@H]1O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          79080,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          91004,
+          1
+        ],
+        [
+          15903,
+          1
+        ]
+      ],
+      "ec": [
+        "3.2.1.85"
+      ],
+      "ec_direction_codes": {
+        "3.2.1.85": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/42405",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.37383177570093457,
+      "forward_side_similarity": 0.6311369509043928,
+      "reverse_side_similarity": 0.3723404255319149
+    },
+    {
+      "master": 21116,
+      "rhea": 21117,
+      "direction": "LR",
+      "bidirectional": 21119,
+      "opposite": 21118,
+      "equation": "D-maltose + phosphate = beta-D-glucose 1-phosphate + D-glucose",
+      "reaction_smiles": "O=P([O-])([O-])O.OC[C@H]1O[C@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>O=P([O-])([O-])O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          17306,
+          1
+        ],
+        [
+          43474,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          57684,
+          1
+        ],
+        [
+          4167,
+          1
+        ]
+      ],
+      "ec": [
+        "2.4.1.8"
+      ],
+      "ec_direction_codes": {
+        "2.4.1.8": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/21117",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.34513274336283184,
+      "forward_side_similarity": 0.5357142857142857,
+      "reverse_side_similarity": 0.5
+    },
+    {
+      "master": 78723,
+      "rhea": 78724,
+      "direction": "LR",
+      "bidirectional": 78726,
+      "opposite": 78725,
+      "equation": "3'-dehydromaltose + H2O = 3-dehydro-D-glucose + D-glucose",
+      "reaction_smiles": "O.O=C1[C@@H](O)[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)O[C@H](CO)[C@H]1O>>O=C1[C@@H](O)C(O)O[C@H](CO)[C@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          229548,
+          1
+        ],
+        [
+          15377,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          55402,
+          1
+        ],
+        [
+          4167,
+          1
+        ]
+      ],
+      "ec": [
+        "3.2.1.218"
+      ],
+      "ec_direction_codes": {
+        "3.2.1.218": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/78724",
+      "association_scope": "archived_industrial",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.34234234234234234,
+      "forward_side_similarity": 0.53125,
+      "reverse_side_similarity": 0.3994186046511628
+    },
+    {
+      "master": 16397,
+      "rhea": 16399,
+      "direction": "RL",
+      "bidirectional": 16400,
+      "opposite": 16398,
+      "equation": "2 D-glucopyranose 1-phosphate = D-glucose 1,6-bisphosphate + D-glucose",
+      "reaction_smiles": "O=C[C@H](OP(=O)([O-])[O-])[C@@H](O)[C@H](O)[C@H](O)COP(=O)([O-])[O-].OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O>>O=P([O-])([O-])OC1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O.O=P([O-])([O-])OC1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O",
+      "reactant_stoichiometry": [
+        [
+          58232,
+          1
+        ],
+        [
+          4167,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          57629,
+          2
+        ]
+      ],
+      "ec": [
+        "2.7.1.41"
+      ],
+      "ec_direction_codes": {
+        "2.7.1.41": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/16399",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.32075471698113206,
+      "forward_side_similarity": 0.373015873015873,
+      "reverse_side_similarity": 0.3544186046511628
+    },
+    {
+      "master": 10552,
+      "rhea": 10554,
+      "direction": "RL",
+      "bidirectional": 10555,
+      "opposite": 10553,
+      "equation": "D-glucose + O2 = 2-dehydro-D-glucose + H2O2",
+      "reaction_smiles": "O=C1C(O)O[C@H](CO)[C@@H](O)[C@@H]1O.OO>>O=O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          16609,
+          1
+        ],
+        [
+          16240,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          4167,
+          1
+        ],
+        [
+          15379,
+          1
+        ]
+      ],
+      "ec": [
+        "1.1.3.10"
+      ],
+      "ec_direction_codes": {
+        "1.1.3.10": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/10554",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.3118279569892473,
+      "forward_side_similarity": 0.5335365853658537,
+      "reverse_side_similarity": 0.45772058823529416
+    },
+    {
+      "master": 11176,
+      "rhea": 11178,
+      "direction": "RL",
+      "bidirectional": 11179,
+      "opposite": 11177,
+      "equation": "kojibiose + phosphate = beta-D-glucose 1-phosphate + D-glucose",
+      "reaction_smiles": "O=P([O-])([O-])O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O>>O=P([O-])([O-])O.OC[C@H]1O[C@H](O[C@H]2C(O)O[C@H](CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "reactant_stoichiometry": [
+        [
+          57684,
+          1
+        ],
+        [
+          4167,
+          1
+        ]
+      ],
+      "product_stoichiometry": [
+        [
+          142460,
+          1
+        ],
+        [
+          43474,
+          1
+        ]
+      ],
+      "ec": [
+        "2.4.1.230"
+      ],
+      "ec_direction_codes": {
+        "2.4.1.230": [
+          "UN"
+        ]
+      },
+      "source": "https://www.rhea-db.org/rhea/11178",
+      "association_scope": "structure_only",
+      "ncbi_status": "not_resolved",
+      "literature_status": "not_resolved",
+      "drfp_tanimoto": 0.3008849557522124,
+      "forward_side_similarity": 0.47500000000000003,
+      "reverse_side_similarity": 0.46111111111111114
+    }
+  ],
+  "queries": [
+    {
+      "rhea": 10077,
+      "status": "frozen_annotations",
+      "ec": [
+        "3.2.1.108"
+      ],
+      "records_matched": 0,
+      "query_rhea": [
+        10077,
+        10079,
+        10076
+      ]
+    },
+    {
+      "rhea": 10773,
+      "status": "structure_only",
+      "ec": [
+        "3.2.1.86"
+      ]
+    },
+    {
+      "rhea": 68797,
+      "status": "frozen_annotations",
+      "ec": [
+        "3.2.1.48"
+      ],
+      "records_matched": 0,
+      "query_rhea": [
+        68797,
+        68799,
+        68796
+      ]
+    },
+    {
+      "rhea": 19494,
+      "status": "structure_only",
+      "ec": [
+        "2.4.1.20"
+      ]
+    },
+    {
+      "rhea": 68805,
+      "status": "frozen_annotations",
+      "ec": [],
+      "records_matched": 0,
+      "query_rhea": [
+        68805,
+        68807,
+        68804
+      ]
+    },
+    {
+      "rhea": 69612,
+      "status": "frozen_annotations",
+      "ec": [
+        "3.2.1.216"
+      ],
+      "records_matched": 0,
+      "query_rhea": [
+        69612,
+        69614,
+        69611
+      ]
+    },
+    {
+      "rhea": 32532,
+      "status": "structure_only",
+      "ec": [
+        "2.4.1.281"
+      ]
+    },
+    {
+      "rhea": 12406,
+      "status": "structure_only",
+      "ec": [
+        "2.4.1.22"
+      ]
+    },
+    {
+      "rhea": 42405,
+      "status": "structure_only",
+      "ec": [
+        "3.2.1.85"
+      ]
+    },
+    {
+      "rhea": 21117,
+      "status": "structure_only",
+      "ec": [
+        "2.4.1.8"
+      ]
+    },
+    {
+      "rhea": 78724,
+      "status": "frozen_annotations",
+      "ec": [
+        "3.2.1.218"
+      ],
+      "records_matched": 0,
+      "query_rhea": [
+        78724,
+        78726,
+        78723
+      ]
+    },
+    {
+      "rhea": 16399,
+      "status": "structure_only",
+      "ec": [
+        "2.7.1.41"
+      ]
+    },
+    {
+      "rhea": 10554,
+      "status": "structure_only",
+      "ec": [
+        "1.1.3.10"
+      ]
+    },
+    {
+      "rhea": 11178,
+      "status": "structure_only",
+      "ec": [
+        "2.4.1.230"
+      ]
+    }
+  ],
+  "minimum_drfp_tanimoto": 0.3,
+  "index_sha256": "7cb42ecbbef2d2e120541b13639a8ee2c3292bc438d4ab13de0e4e56b0032c2f",
+  "index_reactions": 26250,
+  "source_coverage": {
+    "catalogue_masters": 19005,
+    "fingerprinted_masters": 13125,
+    "success_rate": 0.6906077348066298,
+    "directional_records": 26250,
+    "with_ec": 11568,
+    "with_archived_protein_links": 59,
+    "disposition_counts": {
+      "fingerprinted": 13125,
+      "missing_or_generic_structure": 4130,
+      "missing_unique_chebi_or_stoichiometry": 1746,
+      "missing_parsed_reaction_or_directions": 4
+    },
+    "legacy_industrial_masters": 68
+  },
+  "sources": {
+    "rhea-reactions.tsv": {
+      "url": "https://www.rhea-db.org/rhea?query=&columns=rhea-id,equation,ec,chebi-id,chebi&format=tsv",
+      "bytes": 5200996,
+      "sha256": "27990d42d00d30d029e986c8773234ecae541dd5253929936ca6f4a81395ea18",
+      "retrieved_utc": "2026-12-05T06:09:33.111138+00:00",
+      "last_modified": null,
+      "provider_total": null
+    },
+    "rhea-directions.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv",
+      "bytes": 456168,
+      "sha256": "daeb374f4327c38808006613ca8bbef56d048f907a09ab9c55038baba2cf94f9",
+      "retrieved_utc": "2026-12-05T06:09:15.436395+00:00",
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "provider_total": null
+    },
+    "rhea-chebi-smiles.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea-chebi-smiles.tsv",
+      "sha256": "7576f26464c3755c47154ae99340a86d417066b312519c5ba3ec0f095bdd877a",
+      "bytes": 1346886,
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "retrieved_utc": "2026-12-05T06:09:36.374995+00:00"
+    },
+    "rhea2ec.tsv": {
+      "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+      "bytes": 195998,
+      "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7",
+      "retrieved_utc": "2026-12-05T06:09:17.146005+00:00",
+      "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+      "provider_total": null
+    }
+  },
+  "versions": {
+    "drfp": "0.3.7",
+    "rdkit": "2026.9.2"
+  },
+  "association_scope": "archived_industrial_in_frozen_library"
+}

@@ -1,0 +1,31 @@
+{
+  "30680": {
+    "assay_positives": 2,
+    "channel_matched_assay_positives": {
+      "annotation": [
+        "F4H4T8",
+        "F4H7E6"
+      ],
+      "reaction_similarity": [],
+      "homology": [
+        "F4H4T8",
+        "F4H7E6"
+      ],
+      "ezhit": []
+    },
+    "union_matched_assay_positives": [
+      "F4H4T8",
+      "F4H7E6"
+    ]
+  },
+  "58149": {
+    "assay_positives": 8,
+    "channel_matched_assay_positives": {
+      "annotation": [],
+      "reaction_similarity": [],
+      "homology": [],
+      "ezhit": []
+    },
+    "union_matched_assay_positives": []
+  }
+}

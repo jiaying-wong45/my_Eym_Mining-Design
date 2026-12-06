@@ -55,12 +55,18 @@ def sequence_database(executable, candidates, folder, engine_sha, *, indexed=Fal
     db = (folder / key).resolve()
     db.mkdir(parents=True, exist_ok=True)
     report, log = db / "receipt.json", db / "createdb.log"
+
+    def existing():
+        saved = read_json(report)
+        if all((db / path).is_file() and digest(db / path) == sha for path, sha in saved["files_sha256"].items()):
+            return db / "target_db", {**saved, "cache_hit": True}
+        raise ValueError(f"Invalid persistent MMseqs2 database at {db}")
+
+    if report.exists():
+        return existing()
     with exclusive(db / "writer.lock"):
         if report.exists():
-            saved = read_json(report)
-            if all((db / path).is_file() and digest(db / path) == sha for path, sha in saved["files_sha256"].items()):
-                return db / "target_db", {**saved, "cache_hit": True}
-            raise ValueError(f"Invalid persistent MMseqs2 database at {db}")
+            return existing()
         fasta = db / "target.fasta"
         write_fasta(fasta, {seq_id: candidates[seq_id]["sequence"] for seq_id in sorted(candidates)})
         command = [executable, "createdb", fasta.name, "target_db", "--createdb-mode", "0", "--shuffle", "0",
@@ -88,7 +94,8 @@ def sequence_database(executable, candidates, folder, engine_sha, *, indexed=Fal
     return db / "target_db", {**saved, "cache_hit": False}
 
 
-def search_sequences(seeds, library, executable, work, *, identity, coverage, evalue, threads, indexed=False):
+def search_sequences(seeds, library, executable, work, *, identity, coverage, evalue, threads, indexed=False,
+                     database_folder=None):
     """Align against the whole manifest. File batching is independent of hit count."""
     if not 0 <= identity <= 1 or not 0 <= coverage <= 1 or evalue <= 0 or threads < 1:
         raise ValueError("Invalid sequence matching thresholds")
@@ -98,7 +105,7 @@ def search_sequences(seeds, library, executable, work, *, identity, coverage, ev
     matches = defaultdict(list)
     work.mkdir(parents=True, exist_ok=True)
     engine_sha = digest(executable)
-    target, database = sequence_database(executable, candidates, work.parent.parent / "mmseqs_databases", engine_sha,
+    target, database = sequence_database(executable, candidates, database_folder or work.parent.parent / "mmseqs_databases", engine_sha,
                                          indexed=indexed, threads=threads)
     output, log = work / "mmseqs.tsv", work / "mmseqs.log"
     with TemporaryDirectory(dir=work, prefix="mmseqs-") as directory:
@@ -176,14 +183,20 @@ def search_domains(library, profiles, source, work, *, hmmer_deps=None):
 
 
 def homology_retrieval(seeds, profiles, library, executable, sources, work, *,
-                       identity, coverage, evalue, threads, hmmer_deps=None, indexed=False):
+                       identity, coverage, evalue, threads, hmmer_deps=None, indexed=False, scan_loader=None,
+                       database_folder=None):
     """Run both search engines independently, even if one fails."""
     receipts, errors, found = {}, {}, defaultdict(list)
     operations = {
         "mmseqs": lambda: search_sequences(seeds, library, executable, work, identity=identity,
-                                           coverage=coverage, evalue=evalue, threads=threads, indexed=indexed),
+                                           coverage=coverage, evalue=evalue, threads=threads, indexed=indexed,
+                                           database_folder=database_folder),
         "hmmer": lambda: search_domains(library, profiles, sources, work, hmmer_deps=hmmer_deps),
     }
+    if scan_loader is not None:
+        from .mining_pfam_cache import search_scan
+
+        operations["hmmer"] = lambda: search_scan(library, seeds, profiles, sources, scan_loader())
     for name, run in operations.items():
         try:
             hits, receipts[name] = run()

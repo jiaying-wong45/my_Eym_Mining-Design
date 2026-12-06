@@ -1,0 +1,158 @@
+{
+  "channel": "annotation",
+  "started_at_utc": "2026-12-06T07:05:41.370851+00:00",
+  "elapsed_seconds": 4.739039300009608,
+  "candidate_count": 1,
+  "candidate_sha256": "6a48f1863772c3bb190bf5036f48624790bba30b3345c7146afa610e2694e868",
+  "query": "10441",
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "complete": true,
+  "status": "complete",
+  "error": null,
+  "step": {
+    "id": "reaction",
+    "label": "RHEA:10441",
+    "equation": "D-glucono-1,5-lactone + H2O => D-gluconate + H(+)",
+    "ec": [
+      "3.1.1.17"
+    ],
+    "rhea": [
+      10440
+    ],
+    "lookup": [],
+    "role": "core",
+    "stage": 1,
+    "rhea_match": "identifier",
+    "rhea_url": "https://www.rhea-db.org/rhea/10441",
+    "rhea_snapshot": "rhea-reactions.tsv",
+    "unprovided_participants": 0,
+    "required_rhea_directions": [
+      10441,
+      10443
+    ],
+    "opposite_rhea_id": 10442,
+    "ec_retrieval": {
+      "original_ec": [
+        "3.1.1.17"
+      ],
+      "original_lookup_ec": [],
+      "original_related_ec": [],
+      "rhea_mapped_ec": [
+        "3.1.1.17"
+      ],
+      "used_ec": [
+        "3.1.1.17"
+      ],
+      "sources": [
+        {
+          "rhea": 10440,
+          "ec": "3.1.1.17",
+          "mapping": "rhea_direct_ec",
+          "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+          "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7"
+        }
+      ],
+      "unavailable_sources": []
+    }
+  },
+  "species": "",
+  "provider_runs": {},
+  "coverage": {
+    "reviewed": 13,
+    "unreviewed": 4102,
+    "ncbi_sequences": 15128,
+    "excluded_viral_records": 0,
+    "species_fallback_to_global": [],
+    "retrieval_complete": true,
+    "retrieval_status": "complete",
+    "database_matches": 4115,
+    "downloaded": 4115,
+    "uniprot_release": "2026_04",
+    "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.1.1.17+OR+rhea%3A10440%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+    "uniprot_query_batches": [
+      {
+        "query_url": "https://rest.uniprot.org/uniprotkb/search?query=%28ec%3A3.1.1.17+OR+rhea%3A10440%29+AND+NOT+taxonomy_id%3A10239&format=json&size=500",
+        "downloaded": 4115,
+        "release": "2026_04",
+        "total": 4115,
+        "complete": true,
+        "error": null
+      }
+    ],
+    "uniprot_batch_downloaded": 4115,
+    "uniprot_overlap_accession_records": 0,
+    "pages": 9,
+    "download_error": null,
+    "retained_accessions": 19243,
+    "deduplicated_candidates": 5949,
+    "sequence_completeness_counts": {
+      "unreported": 17866,
+      "fragment": 1377
+    },
+    "recovered_from_ncbi": 0,
+    "ncbi_exact_links": 15128,
+    "ncbi_link_mismatches": 32,
+    "ncbi_links_without_verified_sequence": 0,
+    "excluded_records": [],
+    "ncbi_independent_channels": {
+      "reaction": {
+        "query": "(\"Rhea:10440\"[All Fields]) NOT txid10239[Organism:exp]",
+        "database_matches": 0,
+        "downloaded": 0,
+        "complete": true,
+        "query_translation": "(\"Rhea:10440\"[All Fields]) NOT txid10239[Organism:exp]",
+        "query_warnings": {
+          "phrasesignored": [],
+          "quotedphrasesnotfound": [
+            "\"Rhea:10440\"[All Fields]"
+          ],
+          "outputmessages": [
+            "No items found."
+          ]
+        },
+        "query_translation_verified": true,
+        "zero_match_clauses": [],
+        "query_translation_status": "equivalent"
+      },
+      "ec": {
+        "query": "(\"3.1.1.17\"[EC/RN Number]) NOT txid10239[Organism:exp]",
+        "database_matches": 10304,
+        "downloaded": 10304,
+        "complete": true,
+        "query_translation": "\"3.1.1.17\"[EC/RN Number] NOT txid10239[Organism:exp]",
+        "query_warnings": {},
+        "query_translation_verified": true,
+        "zero_match_clauses": [],
+        "query_translation_status": "equivalent"
+      }
+    },
+    "ncbi_search_complete": true,
+    "ec_query_cache_mismatches": {},
+    "ncbi_accessions_downloaded": 15128,
+    "ncbi_accessions_admitted": 15128,
+    "ncbi_unique_sequences_added": 2018,
+    "ncbi_mapping_statuses": {
+      "matching_cds_not_found": 86,
+      "different_sequence": 32,
+      "same_sequence": 5729,
+      "ambiguous_cds": 4
+    },
+    "exclusion_counts": {},
+    "collapsed_accession_records": 13294,
+    "ncbi_sequence_archive_lookup": {
+      "queries": 125,
+      "sequences_found": 5604,
+      "failed_batches": []
+    },
+    "ncbi_evidence_file": "rhea_10441_reaction_ncbi_retrieval.json"
+  },
+  "independent_seed_count": 0,
+  "out_of_scope_records": 5948
+}

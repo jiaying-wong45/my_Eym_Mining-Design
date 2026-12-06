@@ -1,0 +1,356 @@
+{
+  "workflow": "multichannel",
+  "case": "mining_smiles_fb3ac4d3684587404985bc49",
+  "target_reaction": "CC(O)CC.O=O>>CCC(C)=O.OO",
+  "steps": [
+    {
+      "id": "reaction",
+      "label": "CC(O)CC.O=O>>CCC(C)=O.OO",
+      "candidates": []
+    }
+  ],
+  "candidate_pool": {
+    "reaction": []
+  },
+  "combination_ranking": {
+    "count": 0
+  },
+  "multichannel": {
+    "run_id": "1192dcb0c32743bc8c167827c2422ce3",
+    "artifact_directory": "data\\agent_multichannel\\runs\\1192dcb0c32743bc8c167827c2422ce3",
+    "complete": false,
+    "reaction": {
+      "input": "CC(O)CC.O=O>>CCC(C)=O.OO",
+      "equation": null,
+      "rhea_direction": null,
+      "rhea_masters": [],
+      "ec": [],
+      "smiles": "CCC(C)O.O=O>>CCC(C)=O.OO",
+      "normalized_smiles": "CCC(C)O.O=O>>CCC(C)=O.OO",
+      "direction": null,
+      "structures": null,
+      "structure_issue": null,
+      "source": null
+    },
+    "channels": {
+      "annotation": {
+        "channel": "annotation",
+        "started_at_utc": "2026-12-06T07:08:44.828700+00:00",
+        "elapsed_seconds": 0.0028387000056682155,
+        "candidate_count": 0,
+        "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "query": "smiles_fb3ac4d3684587404985bc49",
+        "database": {
+          "version": "phase3-industrial-four-species-v2",
+          "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+          "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+          "sequences": 18050,
+          "source_records": 29736,
+          "complete": true
+        },
+        "status": "unavailable",
+        "complete": false,
+        "error": "未获得唯一的 Rhea 反应记录。",
+        "candidate_file": "annotation/smiles_fb3ac4d3684587404985bc49/candidates.json",
+        "status_file": "annotation/smiles_fb3ac4d3684587404985bc49/status.json",
+        "exclusive_candidates": 0,
+        "additional_vs_annotation": 0,
+        "overlap_comparison_complete": false,
+        "candidates": [],
+        "seconds": 0.5798610000056215,
+        "unfiltered_candidate_count": 0
+      },
+      "reaction_similarity": {
+        "channel": "reaction_similarity",
+        "started_at_utc": "2026-12-06T07:08:45.323462+00:00",
+        "elapsed_seconds": 1.1076101999933599,
+        "candidate_count": 0,
+        "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "query": "smiles_fb3ac4d3684587404985bc49",
+        "database": {
+          "version": "phase3-industrial-four-species-v2",
+          "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+          "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+          "sequences": 18050,
+          "source_records": 29736,
+          "complete": true
+        },
+        "complete": true,
+        "status": "complete",
+        "query_smiles": "CCC(C)O.O=O>>CCC(C)=O.OO",
+        "matched_reactions": [
+          {
+            "master": 79327,
+            "rhea": 79328,
+            "direction": "LR",
+            "bidirectional": 79330,
+            "opposite": 79329,
+            "equation": "butan-2-ol + 2 Fe(III)-[cytochrome c] = butan-2-one + 2 Fe(II)-[cytochrome c] + 2 H(+)",
+            "reaction_smiles": "CCC(C)O.[Fe+3].[Fe+3]>>CCC(C)=O.[Fe+2].[Fe+2].[H+].[H+]",
+            "reactant_stoichiometry": [
+              [
+                35687,
+                1
+              ],
+              [
+                29034,
+                2
+              ]
+            ],
+            "product_stoichiometry": [
+              [
+                28398,
+                1
+              ],
+              [
+                29033,
+                2
+              ],
+              [
+                15378,
+                2
+              ]
+            ],
+            "ec": [],
+            "ec_direction_codes": {},
+            "source": "https://www.rhea-db.org/rhea/79328",
+            "association_scope": "structure_only",
+            "ncbi_status": "not_resolved",
+            "literature_status": "not_resolved",
+            "drfp_tanimoto": 0.782608695652174,
+            "forward_side_similarity": 0.7692307692307693,
+            "reverse_side_similarity": 0.24269005847953215
+          },
+          {
+            "master": 62196,
+            "rhea": 62197,
+            "direction": "LR",
+            "bidirectional": 62199,
+            "opposite": 62198,
+            "equation": "propan-2-ol + 2 Fe(III)-[cytochrome c] = acetone + 2 Fe(II)-[cytochrome c] + 2 H(+)",
+            "reaction_smiles": "CC(C)O.[Fe+3].[Fe+3]>>CC(C)=O.[Fe+2].[Fe+2].[H+].[H+]",
+            "reactant_stoichiometry": [
+              [
+                17824,
+                1
+              ],
+              [
+                29034,
+                2
+              ]
+            ],
+            "product_stoichiometry": [
+              [
+                15347,
+                1
+              ],
+              [
+                29033,
+                2
+              ],
+              [
+                15378,
+                2
+              ]
+            ],
+            "ec": [],
+            "ec_direction_codes": {},
+            "source": "https://www.rhea-db.org/rhea/62197",
+            "association_scope": "structure_only",
+            "ncbi_status": "not_resolved",
+            "literature_status": "not_resolved",
+            "drfp_tanimoto": 0.34782608695652173,
+            "forward_side_similarity": 0.35714285714285715,
+            "reverse_side_similarity": 0.15073529411764708
+          }
+        ],
+        "queries": [
+          {
+            "rhea": 79328,
+            "status": "structure_only",
+            "ec": []
+          },
+          {
+            "rhea": 62197,
+            "status": "structure_only",
+            "ec": []
+          }
+        ],
+        "minimum_drfp_tanimoto": 0.3,
+        "index_sha256": "7cb42ecbbef2d2e120541b13639a8ee2c3292bc438d4ab13de0e4e56b0032c2f",
+        "index_reactions": 26250,
+        "source_coverage": {
+          "catalogue_masters": 19005,
+          "fingerprinted_masters": 13125,
+          "success_rate": 0.6906077348066298,
+          "directional_records": 26250,
+          "with_ec": 11568,
+          "with_archived_protein_links": 59,
+          "disposition_counts": {
+            "fingerprinted": 13125,
+            "missing_or_generic_structure": 4130,
+            "missing_unique_chebi_or_stoichiometry": 1746,
+            "missing_parsed_reaction_or_directions": 4
+          },
+          "legacy_industrial_masters": 68
+        },
+        "sources": {
+          "rhea-reactions.tsv": {
+            "url": "https://www.rhea-db.org/rhea?query=&columns=rhea-id,equation,ec,chebi-id,chebi&format=tsv",
+            "bytes": 5200996,
+            "sha256": "27990d42d00d30d029e986c8773234ecae541dd5253929936ca6f4a81395ea18",
+            "retrieved_utc": "2026-12-05T06:09:33.111138+00:00",
+            "last_modified": null,
+            "provider_total": null
+          },
+          "rhea-directions.tsv": {
+            "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea-directions.tsv",
+            "bytes": 456168,
+            "sha256": "daeb374f4327c38808006613ca8bbef56d048f907a09ab9c55038baba2cf94f9",
+            "retrieved_utc": "2026-12-05T06:09:15.436395+00:00",
+            "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+            "provider_total": null
+          },
+          "rhea-chebi-smiles.tsv": {
+            "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea-chebi-smiles.tsv",
+            "sha256": "7576f26464c3755c47154ae99340a86d417066b312519c5ba3ec0f095bdd877a",
+            "bytes": 1346886,
+            "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+            "retrieved_utc": "2026-12-05T06:09:36.374995+00:00"
+          },
+          "rhea2ec.tsv": {
+            "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+            "bytes": 195998,
+            "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7",
+            "retrieved_utc": "2026-12-05T06:09:17.146005+00:00",
+            "last_modified": "Wed, 04 Nov 2026 15:00:00 GMT",
+            "provider_total": null
+          }
+        },
+        "versions": {
+          "drfp": "0.3.7",
+          "rdkit": "2026.9.2"
+        },
+        "association_scope": "structure_only",
+        "candidate_file": "reaction_similarity/smiles_fb3ac4d3684587404985bc49/candidates.json",
+        "error": null,
+        "status_file": "reaction_similarity/smiles_fb3ac4d3684587404985bc49/status.json",
+        "exclusive_candidates": 0,
+        "additional_vs_annotation": 0,
+        "overlap_comparison_complete": false,
+        "candidates": [],
+        "seconds": 1.6175082999980077,
+        "unfiltered_candidate_count": 0
+      },
+      "homology": {
+        "channel": "homology",
+        "started_at_utc": "2026-12-06T07:08:47.056291+00:00",
+        "elapsed_seconds": 0.0026021000085165724,
+        "candidate_count": 0,
+        "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "query": "smiles_fb3ac4d3684587404985bc49",
+        "database": {
+          "version": "phase3-industrial-four-species-v2",
+          "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+          "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+          "sequences": 18050,
+          "source_records": 29736,
+          "complete": true
+        },
+        "status": "unavailable",
+        "complete": false,
+        "error": "该反应超出当前已验证的化学检索范围。",
+        "candidate_file": "homology/smiles_fb3ac4d3684587404985bc49/candidates.json",
+        "status_file": "homology/smiles_fb3ac4d3684587404985bc49/status.json",
+        "exclusive_candidates": 0,
+        "additional_vs_annotation": 0,
+        "overlap_comparison_complete": false,
+        "candidates": [],
+        "seconds": 0.6079120999929728,
+        "unfiltered_candidate_count": 0
+      },
+      "ezhit": {
+        "channel": "ezhit",
+        "started_at_utc": "2026-12-06T07:08:47.701268+00:00",
+        "elapsed_seconds": 0.0025252999912481755,
+        "candidate_count": 0,
+        "candidate_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "query": "smiles_fb3ac4d3684587404985bc49",
+        "database": {
+          "version": "phase3-industrial-four-species-v2",
+          "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+          "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+          "sequences": 18050,
+          "source_records": 29736,
+          "complete": true
+        },
+        "status": "unavailable",
+        "complete": false,
+        "error": "该反应超出当前已验证的化学检索范围。",
+        "candidate_file": "ezhit/smiles_fb3ac4d3684587404985bc49/candidates.json",
+        "status_file": "ezhit/smiles_fb3ac4d3684587404985bc49/status.json",
+        "exclusive_candidates": 0,
+        "additional_vs_annotation": 0,
+        "overlap_comparison_complete": false,
+        "candidates": [],
+        "seconds": 0.6409061000013025,
+        "unfiltered_candidate_count": 0
+      }
+    },
+    "union": [],
+    "union_count": 0,
+    "species_filter": ""
+  },
+  "trace": [
+    {
+      "tool": "annotation",
+      "status": "running",
+      "candidate_count": 0
+    },
+    {
+      "tool": "annotation",
+      "status": "unavailable",
+      "target": "smiles_fb3ac4d3684587404985bc49",
+      "candidate_count": 0
+    },
+    {
+      "tool": "reaction_similarity",
+      "status": "running",
+      "candidate_count": 0
+    },
+    {
+      "tool": "reaction_similarity",
+      "status": "complete",
+      "target": "smiles_fb3ac4d3684587404985bc49",
+      "candidate_count": 0
+    },
+    {
+      "tool": "homology",
+      "status": "running",
+      "candidate_count": 0
+    },
+    {
+      "tool": "homology",
+      "status": "unavailable",
+      "target": "smiles_fb3ac4d3684587404985bc49",
+      "candidate_count": 0
+    },
+    {
+      "tool": "ezhit",
+      "status": "running",
+      "candidate_count": 0
+    },
+    {
+      "tool": "ezhit",
+      "status": "unavailable",
+      "target": "smiles_fb3ac4d3684587404985bc49",
+      "candidate_count": 0
+    },
+    {
+      "tool": "run_progress",
+      "status": "working",
+      "progress": 100,
+      "message": "四通道结果已汇总"
+    }
+  ]
+}

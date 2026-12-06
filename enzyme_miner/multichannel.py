@@ -17,6 +17,7 @@ from uuid import uuid4
 
 from .benchmarks import fingerprint
 from .compatibility.inputs import CHEBI_SDF, provenance, pull, read_json, restore_chebi
+from .mining_frozen import CURRENT_LIBRARY, CURRENT_SHA256, in_library, library_context
 from .mining_library import freeze_uniprot_library, manifest_receipt
 from .mining_union import candidate_union
 from .sources import RAW, ROOT, digest, write_json
@@ -30,13 +31,22 @@ DRFP_INDEX = ROOT / "results" / "phase3_closeout" / "drfp" / "reaction_index.jso
 AGENT_CONFIG = ROOT / "experiments" / "phase3_multispecies_hydrolysis.json"
 AGENT_WORK = ROOT / "data" / "agent_multichannel"
 REACTION_NAMES = {"纤维二糖水解": "30680", "cellobiose hydrolysis": "30680", "乙酸乙酯水解": "58149",
-                  "乙酸甲酯水解": "60441", "d-来苏糖异构化": "14202", "来苏糖异构化": "14202"}
-CHANNEL_ERRORS = (ImportError, OSError, ValueError, KeyError, sqlite3.Error, subprocess.SubprocessError)
+                  "乙酸甲酯水解": "60441", "d-来苏糖异构化": "14202", "来苏糖异构化": "14202",
+                  "d-葡糖酸-1,5-内酯水解": "10441", "d-glucono-1,5-lactone hydrolysis": "10441"}
+CHANNEL_ERRORS = (ImportError, OSError, ValueError, KeyError, MemoryError, sqlite3.Error, subprocess.SubprocessError)
 
 
 def drfp_path(args):
     return args.drfp_index or (DRFP_INDEX if DRFP_INDEX.is_file() else
                               ROOT / "results" / "phase3_integration" / "drfp" / "reaction_index.json")
+
+
+def structure_inventory(legacy_path):
+    from .drfp_catalogue import DEFAULT
+
+    full = DEFAULT.with_name("dispositions.json")
+    path = full if full.is_file() else legacy_path.with_name("inventory.json")
+    return read_json(path) if path.is_file() else {}
 
 
 def agent_options(output, online):
@@ -204,7 +214,28 @@ def structural_retrieval(target, threshold):
     if missing:
         target["blocked_channels"].pop("reaction_similarity")
         target["structure_only"] = True
-        target["reaction"]["normalized_smiles"] = lookup["query_smiles"]
+        target["blocked_channels"].setdefault("annotation", "该反应当前只有结构相似记录。")
+        target["reaction"].update(smiles=lookup["query_smiles"], normalized_smiles=lookup["query_smiles"],
+                                  structure_issue=None, direction=lookup["query_direction"])
+
+
+def full_similarity(target, key, threshold, library, metadata, legacy_index):
+    from .drfp_catalogue import DEFAULT, read_catalogue, search_catalogue
+    from .mining_frozen import annotation_index, similarity_candidates
+
+    catalogue = read_catalogue(DEFAULT)
+    lookup = target.get("structural_lookup") or search_catalogue(
+        catalogue, target.get("index_query", f"RHEA:{key}"), threshold)
+    structure_only = target.get("structure_only") or key.startswith("smiles_") and not target.get("reaction_record")
+    curated = set() if structure_only else {row["rhea"] for row in legacy_index["reactions"]}
+    hits, queries = similarity_candidates(lookup["matched_reactions"], library,
+        annotation_index(CURRENT_LIBRARY, metadata["sha256"]), curated)
+    return {"complete": True, "status": "complete" if lookup["matched_reactions"] else "no_hits",
+            "candidates": hits, "query_smiles": lookup["query_smiles"], "matched_reactions": lookup["matched_reactions"],
+            "queries": queries, "minimum_drfp_tanimoto": threshold, "index_sha256": digest(DEFAULT),
+            "index_reactions": catalogue["coverage"]["directional_records"], "source_coverage": catalogue["coverage"],
+            "sources": catalogue["sources"], "versions": catalogue["tools"], "database": metadata,
+            "association_scope": "archived_industrial_in_frozen_library" if curated else "structure_only"}
 
 
 def execute_multichannel(request, species, online, resolver, emit, *, strict=False):
@@ -217,8 +248,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     if not index_path.is_file() and not strict:
         return None
     index = read_json(index_path) if index_path.is_file() else {"schema": 0, "reactions": []}
-    inventory_file = index_path.with_name("inventory.json")
-    inventory = read_json(inventory_file) if inventory_file.is_file() else {}
+    inventory = structure_inventory(index_path)
     planned = plan_agent_target(request, species, index, inventory, config, resolver, strict=strict)
     if planned is None:
         return None
@@ -231,7 +261,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         from .ezhit_full_worker import read_library
 
         try:
-            library, _ = read_library(MULTI_LIBRARY)
+            library, _ = read_library(default_library(options, config, options.sources))
         except CHANNEL_ERRORS:
             pass
         else:
@@ -253,11 +283,18 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                       "candidate_file": path.relative_to(options.output).as_posix(), "candidate_sha256": digest(path)}
         results[channel] = {**receipt, **detail, "candidate_count": len(rows),
                             "candidates": rows, "seconds": summary["seconds"], "unfiltered_candidate_count": initial_count}
+    if requested_species:
+        sequence_sets = {name: {row["sequence_id"] for row in result["candidates"]}
+                         for name, result in results.items()}
+        for name, found in sequence_sets.items():
+            others = set().union(*(rows for channel, rows in sequence_sets.items() if channel != name))
+            results[name]["exclusive_candidates"] = len(found - others)
+            results[name]["additional_vs_annotation"] = len(found - sequence_sets["annotation"])
     reaction = target["reaction"]
     if ec := results["annotation"].get("step", {}).get("ec_retrieval"):
         reaction["ec_retrieval"] = ec
         reaction["ec"] = ec["used_ec"]
-    union = candidate_union(results)
+    union = with_full_domains(candidate_union(results), options.sources, default_library(options, config, options.sources))
     mining = {"run_id": run_id, "artifact_directory": str(options.output.relative_to(ROOT)), "complete": manifest["complete"],
               "reaction": reaction, "channels": results, "union": union, "union_count": len(union),
               "species_filter": species}
@@ -292,7 +329,17 @@ def select_targets(args, config):
             if len(ids) != 1:
                 raise ValueError("Use one unambiguous Rhea reaction identifier or a complete reaction SMILES")
             query = steps[0].get("rhea_url", str(ids[0])).rsplit("/", 1)[-1]
-        resolved = resolve_query(index, query)
+        try:
+            resolved = resolve_query(index, query)
+        except ValueError:
+            if not config.get("enriched_proteome") or getattr(args, "legacy_drfp", False):
+                raise
+            inventory = structure_inventory(drfp_path(args))
+            key, target = plan_agent_target(value, "", index, inventory, config, resolve, strict=True)
+            structural_retrieval(target, config["minimum_drfp_tanimoto"])
+            target["blocked_channels"].setdefault("annotation", "该反应缺少当前检索范围内可核验的蛋白关联。")
+            chosen[key] = target
+            continue
         row = resolved["record"]
         key = str(row["rhea"]) if row else "smiles_" + fingerprint(resolved["reaction_smiles"])[:24]
         chosen[key] = declared.get(key, {
@@ -334,14 +381,19 @@ def score_new_reaction(args, library, library_path, library_hash, query, output,
     from .ezhit_full_worker import exclusive
     from .ezhit_remote import configured_profile, run_cci
     from .mining_ezhit_cache import reuse_full_scores
+    from .mining_ezhit_expansion import locate_archive
     from .screening_assets import ASSETS, REVISIONS
 
     signature = fingerprint(json.dumps([library_hash, query, REVISIONS, {asset.name: asset.sha256 for asset in ASSETS},
                                         "native_full_fp32_author_reaction_v1"], sort_keys=True))
-    bundle = getattr(args, "score_cache", output.parents[1] / "ezhit_checkpoints") / signature
+    bundle = getattr(args, "score_cache", AGENT_WORK / "ezhit_checkpoints") / signature
+    remote_result = bundle / "cci_result"
+    public_archive = locate_archive(signature, remote_result)
+    if public_archive is not None:
+        return reuse_full_scores(library, query, output, public_archive, {}, minimum,
+                                 expected_library_hash=library_hash, require_feature_versions=True)
     bundle.mkdir(parents=True, exist_ok=True)
     profile = configured_profile() if getattr(args, "strict_library", False) else None
-    remote_result = bundle / "cci_result"
     marker = "resume_validation.json"
     if (remote_result / marker).is_file():
         result_dir = remote_result
@@ -407,13 +459,34 @@ def run_local_ezhit(args, library_path, query_path, bundle, log):
 
 
 def default_library(args, config, source):
-    if args.library is not None:
+    if getattr(args, "library", None) is not None:
         return args.library
     if config.get("enriched_proteome"):
-        return MULTI_LIBRARY
-    if args.channel == "ezhit" and args.ezhit_mode == "verified-full":
+        return CURRENT_LIBRARY
+    if args.channel == "ezhit" and getattr(args, "ezhit_mode", "verified-full") == "verified-full":
         return ROOT / "experiments" / "ezhit_full_protein_library.json.gz"
     return source / "protein_library.json"
+
+
+def with_full_domains(union, sources, library_path):
+    from .mining_pfam_cache import domain_evidence, interpro_crosswalk, load_scan
+
+    if library_path.resolve() != CURRENT_LIBRARY.resolve():
+        return union
+    try:
+        library, metadata = library_context(library_path)
+        domains, _ = load_scan(library, metadata["sha256"])
+        links = interpro_crosswalk(sources)
+    except CHANNEL_ERRORS as error:
+        for candidate in union:
+            candidate["pfam_full_scan_status"] = "unavailable"
+            candidate["pfam_full_scan_error"] = str(error)
+        return union
+    for candidate in union:
+        rows = domain_evidence(domains.get(candidate["sequence_id"], ()), candidate["length"], links)
+        candidate["pfam_full_scan_status"] = "hit" if rows else "no_hits"
+        candidate["pfam_full_domains"] = rows
+    return union
 
 
 def annotation_retrieval(reaction, species, *, refresh=False, online=True, resolved=None):
@@ -460,19 +533,20 @@ def annotation_retrieval(reaction, species, *, refresh=False, online=True, resol
             "candidates": rows, "independent_seed_count": 0}
 
 
-def store_channel(work, channel, query, run):
+def store_channel(work, channel, query, run, *, database=None):
     started, elapsed = datetime.now(timezone.utc).isoformat(), perf_counter()
     try:
         result = run()
     except CHANNEL_ERRORS as error:
-        result = {"status": "failed", "complete": False, "error": str(error), "candidates": []}
+        result = {"status": "failed", "complete": False, "error": str(error) or type(error).__name__, "candidates": []}
     output = work / channel / query
     output.mkdir(parents=True, exist_ok=True)
     hits = result.pop("candidates")
     write_json(output / "candidates.json", hits)
     write_json(output / "status.json", {
         "channel": channel, "started_at_utc": started, "elapsed_seconds": perf_counter() - elapsed,
-        "candidate_count": len(hits), "candidate_sha256": digest(output / "candidates.json"), "query": query, **result})
+        "candidate_count": len(hits), "candidate_sha256": digest(output / "candidates.json"), "query": query,
+        **({"database": database} if database else {}), **result})
     print(channel, query, result["status"], len(hits), flush=True)
 
 
@@ -563,7 +637,7 @@ def download(path, url, *, online=True):
     return provenance(path)
 
 
-def prepare_references(entries, source, *, online=True):
+def prepare_references(entries, source, *, online=True, fetch_profiles=True):
     from .mining_homology import read_seeds
 
     source.mkdir(parents=True, exist_ok=True)
@@ -573,8 +647,10 @@ def prepare_references(entries, source, *, online=True):
     seeds, profiles = read_seeds(entries, source)
     for name in profiles:
         api = f"https://www.ebi.ac.uk/interpro/api/entry/pfam/{name}/"
-        download(source / f"{name}.json", api, online=online)
-        download(source / f"{name}.hmm", api + "?annotation=hmm", online=online)
+        if fetch_profiles or online:
+            download(source / f"{name}.json", api, online=online)
+        if fetch_profiles:
+            download(source / f"{name}.hmm", api + "?annotation=hmm", online=online)
     return seeds, profiles
 
 
@@ -616,7 +692,7 @@ def run_channel(args, config, cases=None):
                 rows = read_json(work / detail["candidate_file"]) if "candidate_file" in detail else []
                 channels[channel] = {**status, "candidates": rows}
             dest = work / "unions" / f"{key}.json"
-            union = candidate_union(channels)
+            union = with_full_domains(candidate_union(channels), source, default_library(args, config, source))
             write_json(dest, union)
             receipts[key] = {"candidate_count": len(union), "file": dest.relative_to(work).as_posix(),
                              "sha256": digest(dest)}
@@ -642,9 +718,18 @@ def run_channel(args, config, cases=None):
         write_json(work / "library_receipt.json", manifest_receipt(source / "protein_library.json", library))
         return
     active = {}
+    lib_path = default_library(args, config, source)
+    current = lib_path.resolve() == CURRENT_LIBRARY.resolve()
+    if current:
+        library, database = library_context(lib_path)
+        if database["sha256"] != CURRENT_SHA256 or not database["complete"]:
+            raise ValueError("The current protein library does not match its frozen version")
+        args.strict_library = True
+    else:
+        database = None
     for key, target in cases.items():
         if reason := target.get("blocked_channels", {}).get(args.channel):
-            store_channel(work, args.channel, key, lambda: unavailable(reason))
+            store_channel(work, args.channel, key, lambda: unavailable(reason), database=database)
         else:
             active[key] = target
     cases = active
@@ -656,14 +741,16 @@ def run_channel(args, config, cases=None):
                 if target.get("dynamic") and target["reaction_record"] is None and not target.get("annotation_plan"):
                     return {"status": "unresolved_rhea", "complete": False, "candidates": [],
                             "error": "No unique Rhea match for the input structures"}
-                return annotation_retrieval(f"RHEA:{key}", target["annotation_species"], refresh=args.refresh,
-                                            online=online, resolved=target.get("annotation_plan"))
+                result = annotation_retrieval(f"RHEA:{key}", target["annotation_species"], refresh=args.refresh,
+                                              online=online, resolved=target.get("annotation_plan"))
+                return in_library(result, library, database) if current else result
 
-            store_channel(work, args.channel, key, search)
+            store_channel(work, args.channel, key, search, database=database)
         return
     if args.channel == "ezhit" and args.ezhit_mode == "verified-full":
         from .ezhit_full_worker import read_library
         from .mining_ezhit_cache import reuse_full_scores
+        from .mining_ezhit_expansion import EXPANDED_TARGETS, expanded_scores
 
         lib_path = default_library(args, config, source)
         library, library_hash = read_library(lib_path)
@@ -678,6 +765,9 @@ def run_channel(args, config, cases=None):
             def search():
                 output = work / "ezhit" / key
                 minimum = config["minimum_ezhit_probability"]
+                if current and key in EXPANDED_TARGETS and not args.ezhit_results:
+                    query = input_queries.get(key) or {"id": key, "reaction_smiles": target["reaction_smiles"]}
+                    return expanded_scores(library, query, output, minimum)
                 if key in input_queries and not target.get("dynamic"):
                     return reuse_full_scores(library, input_queries[key], output, bundle, cache, minimum,
                                              expected_library_hash=library_hash if getattr(args, "strict_library", False) else None)
@@ -686,7 +776,7 @@ def run_channel(args, config, cases=None):
                     return reuse_full_scores(library, query, output, bundle, cache, minimum)
                 return score_new_reaction(args, library, lib_path, library_hash, query, output, minimum)
 
-            store_channel(work, "ezhit", key, search)
+            store_channel(work, "ezhit", key, search, database=database)
         return
     if args.channel == "reaction_similarity" and not args.legacy_drfp:
         from .drfp_index import query_index
@@ -697,6 +787,8 @@ def run_channel(args, config, cases=None):
         index_sha = digest(index_path)
         for key, target in cases.items():
             def search():
+                if current and not args.drfp_index:
+                    return full_similarity(target, key, config["minimum_drfp_tanimoto"], library, database, index)
                 if target.get("structure_only"):
                     return {"complete": True, "status": "complete", "candidates": [],
                             "structural_lookup": target["structural_lookup"],
@@ -713,7 +805,7 @@ def run_channel(args, config, cases=None):
                         "source_coverage": index["coverage"], "sources": index["source_files"],
                         "error": "；".join(reasons) if reasons else None}
 
-            store_channel(work, "reaction_similarity", key, search)
+            store_channel(work, "reaction_similarity", key, search, database=database)
         return
     if args.channel in {"reaction_similarity", "ezhit"}:
         from .mining_similarity import build_reaction_index, reaction_retrieval
@@ -746,6 +838,9 @@ def run_channel(args, config, cases=None):
                {**manifest_receipt(lib_path, library), "library_content_sha256": library_hash})
     if args.channel == "homology":
         from .mining_homology import homology_retrieval, read_seeds
+        from .mining_pfam_cache import load_scan
+
+        scan_loader = (lambda: load_scan(library, library_hash)) if current else None
 
         for key, target in cases.items():
             def search():
@@ -756,18 +851,20 @@ def run_channel(args, config, cases=None):
                     if not entries:
                         return {"status": "no_cited_reference", "complete": False, "candidates": [],
                                 "reference_query": reference_query}
-                    seeds, profiles = prepare_references(entries, source, online=online)
+                    seeds, profiles = prepare_references(entries, source, online=online, fetch_profiles=not current)
                 else:
-                    seeds, profiles = (prepare_references(target["seeds"], source, online=online)
+                    seeds, profiles = (prepare_references(target["seeds"], source, online=online, fetch_profiles=not current)
                                        if getattr(args, "prepare_declared_references", False)
                                        else read_seeds(target["seeds"], source))
                 result = homology_retrieval(seeds, profiles, library, args.mmseqs, source, work / args.channel / key,
-                                            hmmer_deps=args.hmmer_deps, indexed=getattr(args, "mmseqs_index", False),
+                                            hmmer_deps=args.hmmer_deps, indexed=current or getattr(args, "mmseqs_index", False),
+                                            scan_loader=scan_loader,
+                                            database_folder=ROOT / "results/phase3_final/expanded_homology/mmseqs_databases" if current else None,
                                             **config["sequence_thresholds"])
                 return {**result, "reference_query": reference_query,
                         "error": "；".join(f"{tool} {error}" for tool, error in result["errors"].items()) or None}
 
-            store_channel(work, args.channel, key, search)
+            store_channel(work, args.channel, key, search, database=database)
     else:
         from .mining_ezhit import model_retrieval
 
@@ -779,7 +876,7 @@ def run_channel(args, config, cases=None):
 def dispatch(args, config, cases, output, emit=None):
     """Keep independent channel artifacts even when a later channel cannot complete."""
     started = datetime.now(timezone.utc).isoformat()
-    summaries = {}
+    summaries, sequences = {}, {}
     for channel in CHANNELS:
         if emit:
             emit(channel, "running", candidate_count=0)
@@ -790,7 +887,7 @@ def dispatch(args, config, cases, output, emit=None):
         try:
             run_channel(child, config, cases)
         except CHANNEL_ERRORS as exception:
-            error = str(exception)
+            error = str(exception) or type(exception).__name__
         targets = {}
         for key in cases:
             folder = output / channel / key
@@ -809,6 +906,9 @@ def dispatch(args, config, cases, output, emit=None):
                             "candidate_file": str(candidates.relative_to(output).as_posix()),
                             "candidate_sha256": candidate_hash, "error": receipt.get("error"),
                             "status_file": str(status_path.relative_to(output).as_posix())}
+            if database := receipt.get("database"):
+                targets[key]["database"] = database
+                sequences[channel, key] = {row["sequence_id"] for row in read_json(candidates)}
         summaries[channel] = {"seconds": perf_counter() - before, "targets": targets}
         manifest = {
             "started_at_utc": started, "complete": len(summaries) == len(CHANNELS) and all(
@@ -819,6 +919,14 @@ def dispatch(args, config, cases, output, emit=None):
         if emit:
             for key, detail in targets.items():
                 emit(channel, detail["status"], target=key, candidate_count=detail.get("candidate_count", 0))
+    for (channel, key), found in sequences.items():
+        others = set().union(*(items for (other, target), items in sequences.items() if other != channel and target == key))
+        summary = summaries[channel]["targets"][key]
+        summary["exclusive_candidates"] = len(found - others)
+        if ("annotation", key) in sequences:
+            summary["additional_vs_annotation"] = len(found - sequences["annotation", key])
+        summary["overlap_comparison_complete"] = all(result["targets"][key]["complete"] for result in summaries.values())
+    write_json(output / "run_manifest.json", manifest)
     return manifest
 
 

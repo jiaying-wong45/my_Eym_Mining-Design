@@ -112,6 +112,8 @@ def search_catalogue(catalogue, query, threshold):
     for record in hits:
         record.pop("protein_annotations", None)
     return {"schema": catalogue["schema"], "query_smiles": smiles, "query_rhea": reference["rhea"] if reference else None,
+            "query_master": reference["master"] if reference else None,
+            "query_direction": reference["direction"] if reference else None,
             "matched_reactions": sorted(hits, key=lambda row: (-row["drfp_tanimoto"], row["rhea"])),
             "searched_directional_records": catalogue["coverage"]["directional_records"], "threshold": threshold,
             "structure_only": True, "sources": catalogue["sources"]}

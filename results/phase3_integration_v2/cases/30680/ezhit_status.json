@@ -1,0 +1,161 @@
+{
+  "channel": "ezhit",
+  "started_at_utc": "2026-12-06T07:14:49.746873+00:00",
+  "elapsed_seconds": 4.178360400008387,
+  "candidate_count": 2,
+  "candidate_sha256": "8ecb6bfe1ea7a097df419ce989fdb961918bfbbfb51ed64540c9fc6dca32bc1d",
+  "query": "30680",
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "status": "complete",
+  "complete": true,
+  "evaluated": 18050,
+  "unevaluated": 0,
+  "unscored_sequence_ids": [],
+  "library_sequences": 18050,
+  "library_complete": true,
+  "reaction_input": {
+    "id": "30680",
+    "reaction_smiles": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O"
+  },
+  "scores_sha256": "61641d6e93268597c66ade10ee90d92a10b45113a8d80b471a64a499f7042e30",
+  "prediction_executed": false,
+  "prediction_reused": 18050,
+  "sequence_mode": "native_full_sequence_no_truncation",
+  "minimum_probability": 0.5,
+  "threshold_calibrated": false,
+  "score_provenance": {
+    "database_sha256": "c43e01ef6af38b41ece508b98e3eee08c06c9cd4d8433aa84d23a611a14d15fb",
+    "contract_sha256": "fe5304dde7d442a652c500b96546e4c34ef89de228ee4269cdfdb9542327e20a",
+    "source_library_sha256": "b9fcc67051931a526e10ee14b5b4a88ef13cd046b61eb46d516d44c6c799f1b4",
+    "assets": {
+      "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+      "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+      "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+      "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+      "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+      "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+      "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+      "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+      "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+      "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+      "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+      "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+    },
+    "revisions": {
+      "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+      "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+      "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+    },
+    "reaction_features": {
+      "standardize_smiles": true,
+      "uncharge": true,
+      "filter_charged_single_atom": true
+    },
+    "feature_versions": null,
+    "checkpoints": [
+      "checkpoints/binarycls_best_val_seed40.pt",
+      "checkpoints/binarycls_best_val_seed41.pt",
+      "checkpoints/binarycls_best_val_seed42.pt",
+      "checkpoints/binarycls_best_val_seed43.pt",
+      "checkpoints/binarycls_best_val_seed44.pt"
+    ],
+    "precision": "float32",
+    "original_author_input_limit_aa": 1022,
+    "source_bundle_proteins": 14072,
+    "target_library_sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "historical": {
+      "database_sha256": "c43e01ef6af38b41ece508b98e3eee08c06c9cd4d8433aa84d23a611a14d15fb",
+      "contract_sha256": "fe5304dde7d442a652c500b96546e4c34ef89de228ee4269cdfdb9542327e20a",
+      "source_library_sha256": "b9fcc67051931a526e10ee14b5b4a88ef13cd046b61eb46d516d44c6c799f1b4",
+      "assets": {
+        "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+        "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+        "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+        "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+        "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+        "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+        "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+        "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+        "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+        "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+        "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+        "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+      },
+      "revisions": {
+        "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+        "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+        "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+      },
+      "reaction_features": {
+        "standardize_smiles": true,
+        "uncharge": true,
+        "filter_charged_single_atom": true
+      },
+      "feature_versions": null,
+      "checkpoints": [
+        "checkpoints/binarycls_best_val_seed40.pt",
+        "checkpoints/binarycls_best_val_seed41.pt",
+        "checkpoints/binarycls_best_val_seed42.pt",
+        "checkpoints/binarycls_best_val_seed43.pt",
+        "checkpoints/binarycls_best_val_seed44.pt"
+      ],
+      "precision": "float32",
+      "original_author_input_limit_aa": 1022,
+      "source_bundle_proteins": 14072
+    },
+    "delta": {
+      "database_sha256": "2b9a802c5d816d12482f83950887c4ca0bcf1f4f84a577891f1fc1de609ea54f",
+      "contract_sha256": "1712cbf156bfb561c2c9f2145706b3e22f27728824f9adfcf6e1d3bccb14a07a",
+      "source_library_sha256": "e0c236b8de42fc701c9c13b4f06e01bf2992178ca1ff882b8b3dc617a786d25b",
+      "assets": {
+        "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+        "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+        "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+        "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+        "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+        "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+        "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+        "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+        "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+        "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+        "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+        "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+      },
+      "revisions": {
+        "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+        "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+        "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+      },
+      "reaction_features": {
+        "standardize_smiles": true,
+        "uncharge": true,
+        "filter_charged_single_atom": true
+      },
+      "feature_versions": {
+        "recipe": "native_full_fp32_author_reaction_v1",
+        "rdkit": "2026.9.2",
+        "drfp": "0.3.7"
+      },
+      "checkpoints": [
+        "checkpoints/binarycls_best_val_seed40.pt",
+        "checkpoints/binarycls_best_val_seed41.pt",
+        "checkpoints/binarycls_best_val_seed42.pt",
+        "checkpoints/binarycls_best_val_seed43.pt",
+        "checkpoints/binarycls_best_val_seed44.pt"
+      ],
+      "precision": "float32",
+      "original_author_input_limit_aa": 1022,
+      "source_bundle_proteins": 3978
+    }
+  },
+  "historical_reused": 14072,
+  "expansion_scored": 3978,
+  "error": null
+}
