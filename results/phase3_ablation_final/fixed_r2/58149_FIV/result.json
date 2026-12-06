@@ -1,0 +1,1273 @@
+{
+  "complete": true,
+  "status": "complete",
+  "seeds": {
+    "Q0MRG5": {
+      "accession": "Q0MRG5",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/17351032/",
+      "reference_reaction": "Ethyl acetate hydrolysis",
+      "sequence_sha256": "dfb3caba7dac078ae0275f05d50f30435f69377eabe7841a6ca8b60ebb147903",
+      "provider": {
+        "url": "https://rest.uniprot.org/uniprotkb/Q0MRG5.json",
+        "sha256": "d73b7d0e71bc28414977670bcdb8e50e46348576926b73d5e6946ac00972803d",
+        "release": "2026_04"
+      },
+      "interpro": [
+        "IPR000073",
+        "IPR008220",
+        "IPR029058"
+      ]
+    }
+  },
+  "tools": {
+    "mmseqs": {
+      "version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+      "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+      "options": [
+        "--prefilter-mode",
+        "2",
+        "--max-seqs",
+        "124",
+        "--createdb-mode",
+        "1",
+        "--shuffle",
+        "0",
+        "--max-seq-len",
+        "1010",
+        "--alignment-mode",
+        "3",
+        "--min-seq-id",
+        "0.25",
+        "--cov-mode",
+        "0",
+        "-c",
+        "0.5",
+        "-e",
+        "1e-05",
+        "--threads",
+        "1",
+        "--format-output",
+        "query,target,pident,qcov,tcov,evalue,bits,alnlen,qstart,qend,tstart,tend"
+      ],
+      "sequence_database": {
+        "sequence_count": 124,
+        "database_signature": "946a416fd8825eea81fda7e2cfa78889d6267962aa98a0cc63db17dcd9ac785d",
+        "indexed": false,
+        "executable_sha256": "9808d21aefc53fd482661ecf89329dfbb5f5879ab111610878535264062521de",
+        "files_sha256": {
+          "target.fasta": "f9fa09c9de762346b64e3139c7ed90cf3f2145e29f416509dc83ce740fc0c0dd",
+          "target_db": "29e4cfdf11cb0ad0fd25fbc05af0142c760e1d477221c021b13f617136940f55",
+          "target_db.dbtype": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "target_db.index": "9cdfdaf93df7e76fa8592760e3e142421ac5b0124b97fd391d226325e8556551",
+          "target_db.lookup": "4d4cece876e7175253b5ad47e4f034a38c3957ef4ecbb5e61d08c9fd82fd7733",
+          "target_db.source": "2c59acd625679786be7fbec8b5b1791c25a36991ef0e770a2ad701ea52d135dc",
+          "target_db_h": "4e41a5627c3253ce6a8f79f8881b4e1d8f68c41d6a1f4b16083f7646bf8aee78",
+          "target_db_h.dbtype": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+          "target_db_h.index": "be2d3564e605a352de261be9df5f4c44d94605fdef31645f9c1b39c6af415e63"
+        },
+        "log_sha256": "c81f1ee478dff35545de561289348a5a125b3a70115dabb4096d2b70d8ac21b5",
+        "cache_hit": true
+      },
+      "output_sha256": "ffeeb30303deabd4f59251188df3134524767e02c3a8f9bd0b4d5f502ccfcb1a",
+      "log_sha256": "a863c45d85da75e165a894fa09020a2e16ff224ef101d62300d298f74dd82922",
+      "alignments": 1
+    },
+    "hmmer": {
+      "pyhmmer_version": "0.12.3",
+      "thresholds": "Pfam gathering cutoffs",
+      "profiles": {
+        "PF00561": {
+          "hmm": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00561/?annotation=hmm",
+            "release": null,
+            "sha256": "5dc3d983d49f13654bca0d345fe4887b1fb9ec7bef4094739943c0741a651060"
+          },
+          "interpro_metadata": {
+            "url": "https://www.ebi.ac.uk/interpro/api/entry/pfam/PF00561/",
+            "release": "111.0",
+            "sha256": "9c5d06cf8ab409f126cba0be7bbff04feb92a5dd4728945c191452a9ad924de5"
+          },
+          "integrated_interpro": "IPR000073",
+          "name": {
+            "name": "alpha/beta hydrolase fold",
+            "short": "Abhydrolase_1"
+          },
+          "seeds": [
+            "Q0MRG5"
+          ]
+        }
+      },
+      "log_sha256": "bf4c2e5e4017ea4870fc48c2f6cae1a812b49d4f98fc5317400377907132dff2",
+      "sequences_scanned": 124
+    }
+  },
+  "errors": {},
+  "library_size": 124,
+  "candidates": [
+    {
+      "sequence": "MKMRIYWIAAVLLLSINSAHAELIVKKQAFTMADYVTVGGETIPEVTVGWEAYGELNEAKDNVILITHFFSGNSHAAGKYAETDPLPGYWDSIIGPGKAIDTNQYYVVSSDTLVNAFPGDPNVITTGPKSINPATGKPYGIDFPVVTIRDFVNVQKALLDSLGIETLHAVVGASMGSLQAIEWAAAYPDSVERMVSVIGTGAMDAWTIMALEHWARPIKADPNWNQGDYYSGEAPLTGVTSTLAMITQQAMHPTIMNMQAPKQDVLPAAGLDSVMTDLPAVSYLFGAAAGRAPLADANHLLYLVRANQLFVAGHDESLAKGLSNIKAKTLFLPATNDLLLQPYLAKQTVAILEEQGKEPQYEEIQGIWGHLDGIFSIPTKAETLKAFIESE",
+      "length": 391,
+      "accession": "EH28(31)",
+      "sequence_id": "b117fda686a6e1896260ed56e4e72df5be50ab213e68a3c61410ebbfc3a7d53c",
+      "evidence": [
+        {
+          "type": "MMseqs2",
+          "seed": "Q0MRG5",
+          "reference_reaction": "Ethyl acetate hydrolysis",
+          "reference_publication": "https://pubmed.ncbi.nlm.nih.gov/17351032/",
+          "identity": 0.294,
+          "query_coverage": 0.883,
+          "target_coverage": 0.882,
+          "evalue": 3.242e-25,
+          "bitscore": 101.0,
+          "alignment_length": 345,
+          "query_start": 26,
+          "query_end": 333,
+          "target_start": 40,
+          "target_end": 384
+        },
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 141,
+          "end": 243,
+          "profile_start": 48,
+          "profile_end": 142,
+          "profile_coverage": 0.3877551020408163,
+          "protein_coverage": 0.26342710997442453,
+          "bitscore": 43.45235061645508,
+          "independent_evalue": 1.655095329705117e-15,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MANLEIGKSILAAGVLTNYHDVGEGQPVILIHGSGPGVSAYANWRLTIPALSKFYRVIAPDMVGFGFTDRPENYNYSKDNWVNHVIGVMDALEIEKAHIVGNSFGGGLAIATALRYPERVDRIVLMGAAGTRFDMTEGLNAVWGYTPSIENMRNLLDIFAYDRSLVTDELARLRYEASIQPGFQESFSSMFPEPRQRWIDALASSDEDIKTLPNETLIVHGREDQVVPLSSSLRLGELIDRAQLHVFGRCGHWTQIEQTDRFNRLVVEFFNEANAPKLVGRP",
+      "length": 282,
+      "accession": "EH17(39)",
+      "sequence_id": "61768ef340571105fdbee008ceab80211d03e02ddf33f1a1cd42a2fd80978bc6",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 27,
+          "end": 257,
+          "profile_start": 2,
+          "profile_end": 243,
+          "profile_coverage": 0.9877551020408163,
+          "protein_coverage": 0.8191489361702128,
+          "bitscore": 123.35356140136719,
+          "independent_evalue": 6.613726392010881e-40,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MTTLTEQNTSKNIHIKNLDMNLHYNEAGNGDETVIMLHGGGPGAAGWSNFSRNIDAFAEKYRTILLDCPGFNKSDAVITDLARDVLNARAIKGLMDELGIEKAHLIGNSMGGASALSFSLEFPERLDKMVLMGAGGGGQSMFSPMPLEGIKLLVALYQNPSLEALKRMIEVFVYDPSLMSDELIEGRFENMMRKPEHLENFMKSFASSNIIVSDFTPNLGKIAAETFIIWGRDDRFCPLDHGLKFLWGIPNADLHILSKCGHWAQWEHAEKFNSLTLDFLAR",
+      "length": 282,
+      "accession": "EH19(37)",
+      "sequence_id": "3445459ce069bbac107d8b36d396a0fcda87d3a9d522f8ca6ef65e109f8a6097",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 33,
+          "end": 269,
+          "profile_start": 2,
+          "profile_end": 245,
+          "profile_coverage": 0.9959183673469387,
+          "protein_coverage": 0.8404255319148937,
+          "bitscore": 92.40049743652344,
+          "independent_evalue": 1.8714330785797136e-30,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MKKQLLVLLIPFLLLAGCATGPSALRHDVAVSYDAERIAYDVAGEGETALIFVHGWSCDGRYWQEQVPVFAKDYRVITVDLAGHGHSSLERSDYSMLSFAQDVKAVMDRENIGRAVLIGHSMGGGVIAEAARLMPKRVVGIVGVDTLQNVGELTPESVIEEMVTPFESDFRTATQGFVSQMFPAGTDQQLMDWVKEDMSSAPKVPALSAFRNYLGQYVSGDAAAVFKDVSVPVVSINARLWPTAFEENQKHIKDYQLLYIEESGHFPMLERPDAFNALLQQAIEAIETRNGI",
+      "length": 292,
+      "accession": "EH26(32)",
+      "sequence_id": "b6e5b45e7f1413d14c4a9985a1839cc7c1ae5ef2f571c394a5b6f49f607366d8",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 49,
+          "end": 177,
+          "profile_start": 2,
+          "profile_end": 127,
+          "profile_coverage": 0.5142857142857142,
+          "protein_coverage": 0.4417808219178082,
+          "bitscore": 83.58549499511719,
+          "independent_evalue": 9.202272740649223e-28,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "METIFLENEGQKIFGIIHNVGLNTPVVIMFHGFTGNHIESRFIFARLSRALEKAGISSIRFDFRGSGDSEGTFEEMTLSSEMSDAKAIANYARDRFKGHIGILGLSMGGTIALLTAPMLKPNALCLWAPAAKNREVFTNGGMPQQIEKGKRLDVGGLEISNAFIKEVLTMNAFEKAKYYSNPVLILHGTSDSTVPFEHSQDLAKEFDHVTLVPVEGADHVFTSVQWSSFVIEKTVNFFTENLL",
+      "length": 243,
+      "accession": "EH31(29)",
+      "sequence_id": "00fd1ed125d92208137eee5116a3529f82e612bfacf82e1a86aa82f4226c9870",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 25,
+          "end": 118,
+          "profile_start": 1,
+          "profile_end": 89,
+          "profile_coverage": 0.363265306122449,
+          "protein_coverage": 0.3868312757201646,
+          "bitscore": 39.33489227294922,
+          "independent_evalue": 2.993069852537413e-14,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MKASDFPAVQKSLQRAEGIQSFLEWKSDTSLPPLHFAHANGFNGMTYRHLLAPLADRFHIRAWDARGHGATSLSADPTTQTSWYRYADDLIVLLEQFAEEAGGPVLLAGHSMGGATSILAAAERPDLVRGIILLDPVMIRRHQGRMLRLMTKVGLRIGPQDLAAGAQKRRSVFPDRQTMVESYRGRGIFRTWPEAFLLDYVEGGTRSLPSGEVELACAPAWEAANFRGHNHDIFAGLAKLNVPLTLIYAGIGSTCRGNAPFLIGEQDKRATLLRIGTGTHFLPVEYPDIVRREIVALYDRILGLEEKVAA",
+      "length": 310,
+      "accession": "EH32(29)",
+      "sequence_id": "62c8db4af02d953aa11cc02f755782c75cedb0dec5be56087cec8a0f0ed08cf9",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 37,
+          "end": 136,
+          "profile_start": 6,
+          "profile_end": 102,
+          "profile_coverage": 0.39591836734693875,
+          "protein_coverage": 0.3225806451612903,
+          "bitscore": 40.83332443237305,
+          "independent_evalue": 1.0436633357777911e-14,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MSSNPEIANSIQTGAFKTNYHDEGEGYPVFMIHGSGPGVTAWANWRLVIPVLAEHYRVIAPDMAGFGFTERLENYEYTMDNWVQHAVDLMDALGIEKAHLVGNSFGGGLAIALAIKHPERVNRLVLMGAAGVEFELTAGLDEVWGYEPSVANMRKMMDLFAYDRSLVTDELAELRYKASIQPGFQESFSKMFPAPRQRWVEALASDPEDIKKIQHETLMVHGREDVVVPPITSKTFFELLPNSQLHMFGKCGHWTQIEQNARFNKLVLDFFAEADQ",
+      "length": 276,
+      "accession": "EH33(29)",
+      "sequence_id": "04e777e670e6f21f636d67aec7d77a66884cd7b849b99bed5fe67838bde2b375",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 28,
+          "end": 258,
+          "profile_start": 2,
+          "profile_end": 243,
+          "profile_coverage": 0.9877551020408163,
+          "protein_coverage": 0.8369565217391305,
+          "bitscore": 123.19035339355469,
+          "independent_evalue": 7.417932835353344e-40,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MSSNPEIANSIQTGAFKTNYHDEGEGYPVFMIHGSGPGVTAWANWRLVIPVLAEHYRVIAPDMAGFGFTERLENYEYTMDNWVQHAVDLMDALGIEKAHLVGNSFGGGLAIALAIKHPERVNRLVLMGAAGVEFELTAGLDEVWGYEPSVANMRKMMDLFAYDRSLVTDELAELRYKASIQPGFQESFSKMFPAPRQRWVEALASDPEDIKKVQHETLMVHGREDVVVPPITSKTFFELLPNSQLHMFGKCGHWTQIEQNARFNKLVLDFFAEADQ",
+      "length": 276,
+      "accession": "EH36(28)",
+      "sequence_id": "4363ca07891cee1ec993ffa6c908cc790d385845a066456b4880d4aef98fc79e",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 28,
+          "end": 258,
+          "profile_start": 2,
+          "profile_end": 243,
+          "profile_coverage": 0.9877551020408163,
+          "protein_coverage": 0.8369565217391305,
+          "bitscore": 123.39075469970703,
+          "independent_evalue": 6.4430128621977185e-40,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MNEADFETKYIDVNGVKTCYIEEGQGEPVILIHGGGAGANSYGNWFASLPLFGKKFRAIAIDMIGFGKSEGPAVIGADCSQKTRYDHLAGFIKAMGFEKATLVGNSMGGATAMGVAIEYPELVDKLVLMGSAGLNTEISEALMPILKYDFTKEGMVKMVQALTNDDFVITDEMIDYRFANSIDPSNKEAYGNVMEWIKSQGGLFYEDEYIAKITQKTLVVNGKNDLVVPLTHAHKFLELINDSWGYIVPHCGHWAMIEHPEDFASAVSQFIESH",
+      "length": 274,
+      "accession": "EH38(28)",
+      "sequence_id": "70d90fde4ebb49ba0dd0ab1dcfe8147e80b43cbbf0a4a0fe8a6b12636e9fa95a",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 28,
+          "end": 260,
+          "profile_start": 2,
+          "profile_end": 245,
+          "profile_coverage": 0.9959183673469387,
+          "protein_coverage": 0.8503649635036497,
+          "bitscore": 101.9756851196289,
+          "independent_evalue": 2.2301074133093663e-33,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MPAHFPDVAGRHALAGPAGRIEVAVDRPEPELARRGTAIICHPHPLQGGSMSNKVVTMLARTLQESGLATVRFNFRGVGESEGSYDEGQGEGADLVAVADWVRQAQSGDALWLAGFSFGSYVSIAHARQLDAAALISVAPPVGRWPFDALALPGCPWLVVQGENDEVVDPQAVFDFVERLESKPVLIRMPDTGHFFHRRLMDLRGAVRHAIRGWLPPPREVT",
+      "length": 222,
+      "accession": "EH45(24)",
+      "sequence_id": "223b94a3d412819bd31f3b5d3243d643ccc81a6742e2a7a3f02f11a3aabfd454",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 52,
+          "end": 140,
+          "profile_start": 13,
+          "profile_end": 102,
+          "profile_coverage": 0.3673469387755102,
+          "protein_coverage": 0.4009009009009009,
+          "bitscore": 29.116487503051758,
+          "independent_evalue": 3.947990273283172e-11,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MFWNAKNGSVKIGDTQMEYVSFGYGSKTFIVLPGLSDGLLTVKGKALLLAKPYVRFFKDYTVYMFSRKDKMPENYSIRDMAADQAKALEELGISKVSIMGYSQGGMIAQFLAIDYPKLVEKLVIAVSAPRVNDIIHNAVSSWIEMAASSDHKSLMIDTAEKMYSENYLKKYRKMYPIIGKVGKPRNYDRFMINAKAILSFDAYEELNKIVCPTYIIGGEEDKTVGVKASYEMNERIENSVLHIYKGLGHAPHEEAEDFYQIVYDFLEA",
+      "length": 268,
+      "accession": "EH47(23)",
+      "sequence_id": "3f6e0295b7ecfca34279c1bbb27375db20099f2c41a97ee0d21e3fcbeb84cf3e",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 70,
+          "end": 255,
+          "profile_start": 45,
+          "profile_end": 244,
+          "profile_coverage": 0.8163265306122449,
+          "protein_coverage": 0.6940298507462687,
+          "bitscore": 63.89107131958008,
+          "independent_evalue": 9.49994265175736e-22,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MFLDINISGNFARIYVENTVLLCHGLPAEPGSVVEKGYDKLARYFARYFTPVIFDFSGCGLSRKEFSLRRWVEDLINIAGSFSHVDIVAFSMGGVPAVYTAANLRNVRSVTLVATPCCFDVLSLKILQEVHANAKTRGTLRVGDFSSFVMGLKEDMMEFEPLRWIEKVKNVLLVHGTKDDVVPLESSEKLFRFAKSPKKLLKVIGGGHKLRQEKAVVDKIIEWITGEKKKESVEIIP",
+      "length": 237,
+      "accession": "EH49(23)",
+      "sequence_id": "7653d76c7c26b431f636daed04da907a194accaaf565542a30aa799b2fb74bb7",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 18,
+          "end": 115,
+          "profile_start": 1,
+          "profile_end": 102,
+          "profile_coverage": 0.4163265306122449,
+          "protein_coverage": 0.41350210970464135,
+          "bitscore": 38.20956802368164,
+          "independent_evalue": 6.603014434179511e-14,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MNIENESLYEKKYIDVDGINTCYIEAGEGEPLVLIHGGGAGANGYGNWFACLPLFAKSFRTIAVDMVGFGLTDSPDPSDFEYSQKARYEHIANFIKKMGLEKVNLVGNSMGGATAMGVAVEYPELCERLILMGSAGLNTELDIAALKPVLGYDYTKEGMIRLIKVLTNDSFQITSEMIDYRHANSVDPKNEASYAATMDWVRKAGGLFYEEDYIASVQQKTLVVNGKDDQVVPLSSAHKFLELMDNSWGYIMPHCGHWAMIEYPDDFSSAVSAFIKSH",
+      "length": 278,
+      "accession": "EH50(22)",
+      "sequence_id": "179395ad6ff90e2645bf5dcbec07b2e6cd41c4713e92e382dc254b6c306906cf",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 31,
+          "end": 262,
+          "profile_start": 2,
+          "profile_end": 243,
+          "profile_coverage": 0.9877551020408163,
+          "protein_coverage": 0.8345323741007195,
+          "bitscore": 100.22476196289062,
+          "independent_evalue": 7.638042070060195e-33,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MKSKLLDTACGQIHYWLSENIDTDAITLVFLPGLTADHRLFDKQISYFEGGMNLLTWDAPGHALSRPFYLDFNLFDKARWLDAILEKENIRRPVIVGQSMGAYVGQAYAQLFPEKLCGFVSIDSAPLQRKFTTAIEIWLLKHIEPVYRMYPWKMLVKAGSIGVATSEYGRALMSKMMLDYEKSEYASLVGHGYRMLAVAMEADLPYEIKCPALLICGEKDMAGSTKRYNKAWHNVAGIPINWISGAGHNSNTDAPEIVNELIDTFVRFRVGCRIQ",
+      "length": 275,
+      "accession": "EH53(21)",
+      "sequence_id": "3295e91faf7a02f148e08bcd59d71c6a78c9c8a2f9a9fb84a8c5255e87fd2bcf",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 27,
+          "end": 124,
+          "profile_start": 2,
+          "profile_end": 102,
+          "profile_coverage": 0.4122448979591837,
+          "protein_coverage": 0.3563636363636364,
+          "bitscore": 48.974796295166016,
+          "independent_evalue": 3.408056288894156e-17,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MKRFNLAQSLLGCTVFSVVLTTGCTNSQQDALYSKVIDLGRGAVNLQVEQAHMRDVDMTYLERKGSGPAVMLIHGFSANKDAWLKFANELPDDYHLIIPDLAGHGETPAPINGSYDLEQQAQRLNALVAHLGLTQLHIVGNSMGGAISSIYTTIYPEQIQSLTLMDAAGIDGANKSEYYQALENGHNPLIATDKESFENRMQMVMEIQPFLPWPLRPAVMRDTIERVDINREIFADMIATRTRLSETNFPELLTEKVKVPVLIMWGEKDRVLDVSAVPVFKHYLPQAKVVLFPEVGHVPMLEIPEKSANVLAEFIASIQ",
+      "length": 319,
+      "accession": "EH55(21)",
+      "sequence_id": "2b88259bae7cae9f87f8ef79e7d17d0a774643d4361bfe20584d06c6c1b993e7",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 68,
+          "end": 302,
+          "profile_start": 1,
+          "profile_end": 243,
+          "profile_coverage": 0.9918367346938776,
+          "protein_coverage": 0.7366771159874608,
+          "bitscore": 115.61312103271484,
+          "independent_evalue": 1.5277145136058614e-37,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MKKLLFALLLLLSGSAATLYFVPATQLASLRLIEQYRAGLSHEQLSVHNLNIHYYRGGPASGETLVLLHGFAADKDNWLRFSRPLTQDYRVIALDLPGFGDSDLPPGSYDVGTQAERLADILDELGVQQAHVLGNSMGGQIAALFAARYPERVRSLALFANAGIESPHKSELYQLLTSGSPNPLVVKQPQDFDKQLRFVFVEPPYLPESLKRYLGERAMAKATHYDQVFKQLVERPVPLAPELPKIQAPTLLLWGRQDRVLDVSSIEVMQPLLNKPNVVIMDNVGHAPMLERPEESALLYRGFLEGLK",
+      "length": 308,
+      "accession": "EH56(21)",
+      "sequence_id": "d51a9b615bca5b0186dee205528fa47b2f13acdd41ec822d8913bb77c2aaaf03",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 64,
+          "end": 293,
+          "profile_start": 2,
+          "profile_end": 245,
+          "profile_coverage": 0.9959183673469387,
+          "protein_coverage": 0.7467532467532467,
+          "bitscore": 123.07006072998047,
+          "independent_evalue": 8.072630560275832e-40,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MSDLPFWYERAINTPSTSGITTVAGTHIAYETWGEVGRPGIVLIHGSNAHLEWWRFTAPFLADQFRVAALDLSGNGDSGWREKYTGELFAEEVWAVCEAAELGPRPVVVGHSFGGFVALETGHRYDASLGGLLLMDFTTAPPETYMEWGMRAEREGVKPGRKLRVYADKATALGRFRFIPEQPGVHPAVLRHMAEYGLKQVADGWTWKFDPGLFDYLEMGVDQRDKYAALTCRSAVMLGEKSEDEGAFYAEHMAQISGGYLPIITIPGTYHHLMFDQPMAVAMSMKMLFLEWIRQDNEREMRQCLDHVVEQNK",
+      "length": 313,
+      "accession": "EH57(21)",
+      "sequence_id": "d15224e8971b99ba1769ccec63e6f78489357b2a3ef3cd65284f9ed4ee26a6b4",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 41,
+          "end": 137,
+          "profile_start": 3,
+          "profile_end": 102,
+          "profile_coverage": 0.40816326530612246,
+          "protein_coverage": 0.30990415335463256,
+          "bitscore": 49.652305603027344,
+          "independent_evalue": 2.11653130093182e-17,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MTITTSERTRPMWQEHIAGRKIGLETGPRPFDPHKPCLLMVHGSGGRGETFRPQLSGLAPYLNPAAIDLPGHGNTPGPGRDQVAHYADWLAEFIRRGPLRPALLGHSLGGAIVMQLALDHPDLAPALVLVGTGSRLRVLPAILDGLLSDFDATLDLVLKYAYAPGADPRWVQAGREIMSQPGPRVVHDDFAACDRYDITDRLGEITAPTLLIYGDQDQLTPPKYGRFLAERLPDARLEIVAGAGHMVNLERHAEVNRLIPPFISAFSPPASS",
+      "length": 272,
+      "accession": "EH58(21)",
+      "sequence_id": "7d8da2491c0e8958bafd765437fdfd2a2a2d1b8aabdd8f23458bf6afcbb5d1bb",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 37,
+          "end": 250,
+          "profile_start": 2,
+          "profile_end": 243,
+          "profile_coverage": 0.9877551020408163,
+          "protein_coverage": 0.7867647058823529,
+          "bitscore": 95.65313720703125,
+          "independent_evalue": 1.9008974176869622e-31,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MQTSNIQTGSFNTFLNEAGTDKDTSILLLHGSGPGANAMSNWQYALPFLAENYHCLAPDIAGFGLSQHNCPPNGTSHWIDIWVQQQIDLLDAKGIEQTHIVGNSMGGGVTLHLLNRHPERFKKAVLMGPVGAPFAPTEGLTKGWEFYKDPSKEALEYLITKFLFDPSLLGNDIASIAAQRFDNVMKDEVRLQFEAMFSGGTKKGIDAFVLSDDELNNISHQMLVTHAREDFFIPLNNAYYLIDRIPNAQLHVFDHCGHWVQIEKKKAFNNLTKLFFDGMFDD",
+      "length": 282,
+      "accession": "EH60(21)",
+      "sequence_id": "bfd17fd3ebeb5bc3d8cb8a8f2284737d842128a8d2174efd67b5637d8d28249d",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 26,
+          "end": 264,
+          "profile_start": 3,
+          "profile_end": 244,
+          "profile_coverage": 0.9877551020408163,
+          "protein_coverage": 0.8475177304964538,
+          "bitscore": 87.67774963378906,
+          "independent_evalue": 5.17961385399608e-29,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MTDLLPFETVKTAEKNEYTIIWLHGLGADGNDFVPLVPELRLPKSLAIKFIFPHAPVRPITLNNGYEMRAWFDMFSLDRSNNTDESDLLTTVGWINQFIDQEIESGIPSTKILLAGFSQGGVIALHAGLRYPHKLAGVMALSTYMPFDKNLFKQASPEQKSLPIFAVHGLNDPVIPVASWQDYIPKLEAQGFDVEAHSYDMEHSLCAQEIQDVSKWLQRVLI",
+      "length": 222,
+      "accession": "EH61(20)",
+      "sequence_id": "5223ae947672e1a612d178c6f3bb1ac5bd632d634531a83897f6f28d71c220bd",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 19,
+          "end": 146,
+          "profile_start": 2,
+          "profile_end": 105,
+          "profile_coverage": 0.42448979591836733,
+          "protein_coverage": 0.5765765765765766,
+          "bitscore": 27.071203231811523,
+          "independent_evalue": 1.6630967011797037e-10,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MSFEMVEKMIPSGELASNCIIAGNPKNPPLLLLHGAGPGASAMSNWAQCAPILAKDFYVIAPDAIGFGQSELPKEVPTKIARWMGYRVEQIKGLLDELGIEKTHIIGNSMGGALAMQCVVEMPDRFDKCMLMGAIGAPFEKSSTLTRMMTFYDDPRKARYRELIQSFVYDPSIFEDLEAVMQDRFDKAMDPKMRPIQEVMFKAMNEEMNTVLVIPPPILASMDHEWAIIHGRQDKVVPLETSMYFLQHLKRAELHVLDRCGHWAQTQRWDGMYPIIMSHFLGKEIRC",
+      "length": 287,
+      "accession": "EH62(20)",
+      "sequence_id": "1a6b86fb671ce3a057286b02c8e0fc1107ab855ba84f8b7d638624fb323fff90",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 28,
+          "end": 265,
+          "profile_start": 1,
+          "profile_end": 241,
+          "profile_coverage": 0.9836734693877551,
+          "protein_coverage": 0.8292682926829268,
+          "bitscore": 76.52863311767578,
+          "independent_evalue": 1.3144853530020142e-25,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MTNPEIGKSVVAAGIQTNYHDVGEGYPVILVHGSGPGVTAYANWRLNIPYLSQFYRVIAPDMVGFGYTEQPEGYEFSLDNWVQHIIGVMDALDIQKAHIVGNSFGGGLAIATALRYPERVGRLVLMGAAGTKFKLTEGLDAVWGYQPSIENMRKLLDLFAYDRSLVSDELAEVRYKASIRPGVQESFASMFPAPRQRWIDSLASSDEELKSLSNETLIIHGREDRVVPLSSSLHLAEVIDRAQLHVFGRCGHWTQIEHTDRFNRLVVDFFNEINE",
+      "length": 275,
+      "accession": "EH63(20)",
+      "sequence_id": "4031c6830e0095ebe0a93593092fcb54b72b663f13fcd46e99dc9e0b9fca5199",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 27,
+          "end": 258,
+          "profile_start": 2,
+          "profile_end": 244,
+          "profile_coverage": 0.9918367346938776,
+          "protein_coverage": 0.8436363636363636,
+          "bitscore": 120.4603042602539,
+          "independent_evalue": 5.0573373139459525e-39,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "VKKFLVTLLVLGFAAWLASLHPRVGLAFYDAVGAAEAKLYGFEKSFVRIDDMEMAIYERNAHNADETLILLHGYTASKELWLRFANQLNKRYHVIIPDLAGHGETGYFSGWSYRASAQDRIAQLMNTLNVEQATIIGNSMGGLIAANFAIMYPLKTHKIVVFNPAGVTPPEPTETEQMFSRGESLFEIDSTAEFFEFYDRTMAQPPFVPQFVLRGMAERYRERKANYAHIAQDFRFHDQLDNRLGLIRVPTLIIWGDQDRILSPSAAPLWHQGIRQSELTIFNGIGHMPMVEVPQQAAQRVTEFLEH",
+      "length": 307,
+      "accession": "EH65(20)",
+      "sequence_id": "badc173732baa6cd5f16f6a657aa3cbe4a568f61cafd09b1faa5a3edfb188f33",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 67,
+          "end": 292,
+          "profile_start": 2,
+          "profile_end": 243,
+          "profile_coverage": 0.9877551020408163,
+          "protein_coverage": 0.7361563517915309,
+          "bitscore": 99.48420715332031,
+          "independent_evalue": 1.2856284704655658e-32,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MKYKFIPIQNIEVFYREAGERKNPTIVLLHGYPSSSHMFREVMPILAEKYHVIAPDYPGFGYTEAPNMDEFEYSFDNLASVVDEWLQALEVDRYFLVVQDYGAPIGFRIASTHPEKVQGLIIQNGNAYTDGLTDAWASIRDYWRDKTTENAAVLRQLCTPDFIKHMYINGVCETKKLSPDAWTLDSSFLSDETRVKIQIELFYDYHSNVEKYSQWHEYFKKHQPPALVIWGINDMFFSQKGAECYQNDLEDIEYNFYDTGHFALEEYGADMSAKILRFADRVTQANLAD",
+      "length": 289,
+      "accession": "EH66(19)",
+      "sequence_id": "0cdc6ba91722308a0142d533bbbceb373745e54a48fa2bb73a630bd1d39b8b3f",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 24,
+          "end": 266,
+          "profile_start": 1,
+          "profile_end": 243,
+          "profile_coverage": 0.9918367346938776,
+          "protein_coverage": 0.8408304498269896,
+          "bitscore": 119.05149841308594,
+          "independent_evalue": 1.3617906386088238e-38,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "LIRFQYIESGGERLAVSIHDPAVSVDRDDVPVVVICHGFIGTRIGVDRLFVQAAERFASAGVGVVRFDYAGCGESSGEYGKNRFDDFIRQTRDVIRTVEQFPSFQRRPLVLLGHSLGGAVATVTAALDRRVERLVLWAPVAYPHADIVRIATDGYGRSDGETIEYRGYRLSPSFFTSLVDIDPLQAAKQFPGDVLLVHGIADQEIPVMYADVYGEAFGQRADSRFAKHVISKADHTFSSVSAREQLLQITTAWLFQRAVVV",
+      "length": 261,
+      "accession": "EH68(18)",
+      "sequence_id": "03f7805413b3b5e6d0a0d96b4090db59482bd09dd81f5ac2b59e5a1678aae70b",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 31,
+          "end": 144,
+          "profile_start": 1,
+          "profile_end": 109,
+          "profile_coverage": 0.4448979591836735,
+          "protein_coverage": 0.4367816091954023,
+          "bitscore": 44.701175689697266,
+          "independent_evalue": 6.878374292897842e-16,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MEGKRVLIDWGYMAYLEGGRGRPLVFVHGAGNSIRVWDRVLMDLKKNYRVLAVDLPGHGESSCKLEETVEGYAARVIEFLDALNLQDVHLVGHSMGGAIVVKAVPQCSRVTGAVLVGTGATLEVNPTLLKGLKENFGGSVDMMARWSFSREVPQDLVDEAREMMLQVGREVLYRDMYACSVYSGEEDLSSFSVPTLVVCGEKDVMTPPRLSQKLAEEIEGARLVLVPGSGHMVHLERPRELVGIIRSFLP",
+      "length": 250,
+      "accession": "EH74(17)",
+      "sequence_id": "e67dba3f3797f0a8ea14885c06346a6db90925b1caedda339454be227e17937f",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 23,
+          "end": 238,
+          "profile_start": 2,
+          "profile_end": 245,
+          "profile_coverage": 0.9959183673469387,
+          "protein_coverage": 0.864,
+          "bitscore": 93.78266143798828,
+          "independent_evalue": 7.081432938210869e-31,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MKKFIVTTLALVFAAWLATLHPRVGLAFYDAVGALEARIYGFEKLSVDIGDMQLSVYERNSEQAHKTIILLHGYTASKEIWLRFANRLNPEYRVVIPDLAGHGETGFFSGWSYRASSQAKRVAQLMDKIGVERATIIGNSMGGMIAANFAIMYPQRATSIVLFNPAGVTPPQPSVTEAMFAAGESPFEIDSQQQFFDFYKLTMAKPPVVPDFVLRGMALRYSERKADYAQIAQDFRFHDQLDGRLNQISTPTLIVWGNQDNILSPSAAPVWHQGIPGSQLHIFDGIGHMPMVEVPNESAQRVHAFLAE",
+      "length": 308,
+      "accession": "EH81(14)",
+      "sequence_id": "fad762671795e9611c87c31cc05685799cf3ad16c0d814460c167dd70391095d",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 67,
+          "end": 293,
+          "profile_start": 2,
+          "profile_end": 243,
+          "profile_coverage": 0.9877551020408163,
+          "protein_coverage": 0.737012987012987,
+          "bitscore": 115.64568328857422,
+          "independent_evalue": 1.49313507936074e-37,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MQSGTVASNGIELFYESRGPENGEPMVFVMGLSAQMVFWPDTLLDALAAKGYRVIRFDNRDVGKSTQIRKPIKQGPVSAILRRIIGLPVESPYTLHDMVADTVGLLDALNIERAHFVGASMGGMISQLMAGTHPERVLSLTSIMSSNNSSLLPPPKPSALRVLIAPRVKVETEEQFVTFGLEMMSKLAGTLPQGKEELAAMYRAAWARGINPRGIRNQFLAITATGSLSKTLKQIQCPTTVIHGGADPLIRPAGGKASARAIRGAKLVIIPGMGHDFPPSVIDRIGELIAETAGRANSVVPPAVG",
+      "length": 305,
+      "accession": "EH83(14)",
+      "sequence_id": "9f8c70fae9ab6acaa85fc9a14514f12a06f40f930e70c54c2124aa3fb16c6d1e",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 25,
+          "end": 276,
+          "profile_start": 2,
+          "profile_end": 239,
+          "profile_coverage": 0.9714285714285714,
+          "protein_coverage": 0.8262295081967214,
+          "bitscore": 97.0142822265625,
+          "independent_evalue": 7.300016042823741e-32,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MEPLELEDQFVTTEAGYQLHYQSAGTGEPLIFLHGGGPGATSFGNFYYNAPAFLEQYQCFFYNMPGYGQSSKLVVEAPMYSFHASMLAEFMDLVGIPRAHLVCQSFGGCAAIKLAIDHPERVNKLVLMGAQPMFGGVIDPLKLMSKHAANIILDYYGGEGPTPEKMRRLLADYEMHDDSKLTDWTVNDRFANSTDPELLEVARTPGFMGQPESLLGDLHRNVVPTLCLWGLHDWFGGPDVPLLFLNQFANAQLFIEGQGAHHWQTELPERFNRVVLSYLSE",
+      "length": 281,
+      "accession": "EH92(12)",
+      "sequence_id": "63179f2e4cf9c58017935fc649271830c2665e4c901088bf9b963bbe75fd86ff",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 29,
+          "end": 262,
+          "profile_start": 2,
+          "profile_end": 239,
+          "profile_coverage": 0.9714285714285714,
+          "protein_coverage": 0.8327402135231317,
+          "bitscore": 83.45140075683594,
+          "independent_evalue": 1.0112107696562074e-27,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MVSGCSHVQWQPAGAPIGAPALNEDHVLTADGYRLPLPRWLPPGEIKAVVLGLHGFNDYGNAFRYLQEAVVEAGNVAIYAYDQRGFGATKRPGIWAGRDTLVDDARTVAALLRTRYSHQPLFLIGESMGAAVVLSALAEDDLMPVDGAVLIAPAVWGPDAMPWYQRLGLWLAVRLMPGEYFSSETVRRMGKRPTDDSEVMRELSSDPLVLKGARVDTLHGVSELMQAASRVVSVPVPLQTLYGLNDQIVPSEPVCSWLRRLTQSTAAEMRIVLYPDGYHLLTRYSNRAKVIADIAAWLSSPKALLPSGNEIGLDEARAMGCAD",
+      "length": 323,
+      "accession": "EH94(12)",
+      "sequence_id": "113e81cece2908131639472e3afc451315735cb57c7d0ae5a86a4b35be4208e0",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 49,
+          "end": 162,
+          "profile_start": 2,
+          "profile_end": 115,
+          "profile_coverage": 0.46530612244897956,
+          "protein_coverage": 0.35294117647058826,
+          "bitscore": 41.15789031982422,
+          "independent_evalue": 8.30714959187864e-15,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MSRKSRNCRNPPRSGDAQQRPRERSGSGMSTTPLQVLPGAEPLYSVGSRIGVLVSHGFTGSPQSMRFLAEGFARAGYTVATPRLTGHGTTPAEMAASTASDWTADIVAAMRWLEERCDVLFMTGLSMGGALTVWAAGQFPERFAGIMPINAALRMESPDLAALAFNPDAPAELPGIGSDIKAEGVKELAYPVTPVPAIKHLITIGAVAEMLLPRVKCPALIIQSREDHVVPPHNGELIYNGIGSTEKELLWLENSYHVATLDNDKELILERSLAFIRKHS",
+      "length": 280,
+      "accession": "EH96(11)",
+      "sequence_id": "c435009d3c3111cb5b7247c6e23bd6438730f680a10d5f815f9fccedb99a76f0",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 52,
+          "end": 160,
+          "profile_start": 3,
+          "profile_end": 111,
+          "profile_coverage": 0.4448979591836735,
+          "protein_coverage": 0.3892857142857143,
+          "bitscore": 39.05320358276367,
+          "independent_evalue": 3.648651679429808e-14,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MTQGGEVMEFVNTKTVKKSVPIFIEGGNRAILFVHGFTGSPHDFEYMAKEANRAGFTVSVPRLPGHGTCGEDFLKTTSRDWLRRAFDAYYDLKATHDDVAIVGLSMGGVIALIMAAQLKPKKLVTLAAATHVFDKRIQLTPFISLFTKKMNRENDEKFDDPDLQYLKEEYWSYNWPKQSAQLYKLMKMSRKAVPEIVSETLVVAARKDDTVPMEAADFIYKNIRSEKRKMLVFERSSHVLSNDIEKEDVAKAVIEWLV",
+      "length": 258,
+      "accession": "EH100(11)",
+      "sequence_id": "4f410a7eaf66b6e94006e4985df885d449daf5338d4663b5e0cdf5bd31e96159",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 30,
+          "end": 130,
+          "profile_start": 2,
+          "profile_end": 103,
+          "profile_coverage": 0.4163265306122449,
+          "protein_coverage": 0.39147286821705424,
+          "bitscore": 42.37850570678711,
+          "independent_evalue": 3.5215093163483783e-15,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MQTAAISILFITACIIFTFMSGCVDEKRDQEPNLEESSDKINISAEEKNSSFILTRDGIPLRYAKHGQGPPVFFVLGYGMTIDEWPHQMISNLAQNHTVIVYNHRGVSGVHNPKVPFSISQGAMDLHEVITQLAGGNERCGSADNGSNPDEPVTLDKGNCYSLPVDIVGYSMGGMIALEYAKTYPDSINHLVLISTDCGGAEKVPAEPWVIEEMGRTLNSPKEYLERAGRILLTDEFRASHPDPYTWFVDYGEVADPAAVQEQYESFVSWKGVYPDLPSIHSRTLVITGDQDLVIPPENAVIIADAIPNATLIIREGQGHGMIFVEPEEIAGIIEEFLEGRVLN",
+      "length": 344,
+      "accession": "EH103(10)",
+      "sequence_id": "68b017d47194f8758b4225f26ceb12e30e797ce612696f717dad0fabe7dadf0f",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 165,
+          "end": 327,
+          "profile_start": 71,
+          "profile_end": 245,
+          "profile_coverage": 0.7142857142857143,
+          "protein_coverage": 0.4738372093023256,
+          "bitscore": 54.58997344970703,
+          "independent_evalue": 6.574675457487256e-19,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "AFPEKVADSFVRYGRSQAGLVKKDILVDDHRIVYLEGGRGPAVLLLHGYSADKDHWTRFAAGLTKRYHVVIPDIPGYGESTKRMDAKYDLARQVDRLHRFARTLGLERIHIAGNSMGGLFAGAYAVRYPGEVISLGLFNAAGVKSPRKSEVMIRTEQGESPLLLKDEADLPRVMGLAFANPPPLPYPFKKRFVEKALADRRFHEKALEDFKGDLLSLEKDLPKIEAPALILWGRNDRILDVSSVPVFERGLARHQTVIIENCGHLPMIEKAGEAADAYLAFLGTVRP",
+      "length": 287,
+      "accession": "EH104(10)",
+      "sequence_id": "f04ef785007adf480ce5f4bd61c1725cf7b8f65345422ca1023360e8dbabb006",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 41,
+          "end": 271,
+          "profile_start": 1,
+          "profile_end": 245,
+          "profile_coverage": 1.0,
+          "protein_coverage": 0.8048780487804879,
+          "bitscore": 99.8919448852539,
+          "independent_evalue": 9.651837439461782e-33,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "VSIFTYQEKDIYYEIDGTLDINSDVIVILNGIMMSTKSWDAFVENFSKNHVLLRYDMFDQGQSSKIEESYTQTIQVELLKNLLEHLGIAQANIVGISYGASIALQFAAKYPTMIKRMVVANVVAKTSPWLKDIGDGWNEVAKTGNGLAYYHITIPYIYSPQFYTLHNDWMEKRKELLVPLFSTRTFLDRMIRLTKSAETHDVIKDLPNIKTPTLIISSEEDYLTPPFEQKYLQEHLQNAELVSIPNCGHASMYEVPKTFTALVLGFFGQTKLDYQI",
+      "length": 276,
+      "accession": "EH107(9)",
+      "sequence_id": "1830615ce11488d9967cc1fa6e98317583810725eb024fec1d0212c544646239",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 25,
+          "end": 254,
+          "profile_start": 2,
+          "profile_end": 243,
+          "profile_coverage": 0.9877551020408163,
+          "protein_coverage": 0.8333333333333334,
+          "bitscore": 83.50162506103516,
+          "independent_evalue": 9.761248167058614e-28,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "SYLFSTVVIILLVIVAGLFLFTLFIKKRVELGMPPEGRFLQVQGTRVHYLEQGTGPCILMIHGLSGVAQNFGYQVMGELARDHRVIAVDRPGSGYSVRHPRSSAALDVQADVMAGVIDALKLDKPLIVGHSLGGAVALATALRYPDKVSGLALVAPLTHMPSETSKAFAALNIPYPWLRKLVGWTLAIPLSIRNREKVMDIVFGPEAAPEDFPLRGGGFLGMRPSQFVAASTDMHALPDVLPTMQQSYGSLKLPVGVLYGRQDRILNPQEQGQGLVDALPDTELELIDGGHMLPITQPQVTSEFIRRVLLKVQNA",
+      "length": 315,
+      "accession": "EH109(9)",
+      "sequence_id": "86b0a1171b23004c7bd7e80c41ae441e3a9349f4a3c0d25884269c2c78b22d89",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 57,
+          "end": 296,
+          "profile_start": 2,
+          "profile_end": 243,
+          "profile_coverage": 0.9877551020408163,
+          "protein_coverage": 0.7619047619047619,
+          "bitscore": 95.60655975341797,
+          "independent_evalue": 1.9641806222413987e-31,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MNEKEKIGFLLLHGFSGSPFEMEPVVNLLNHMGFKHIKCPVLPGHCEDITSFKKTRFKDWVLSSEKEFLDLFHMGLKIIVIGLSMGGSIGMYLAERYPVAGLVTIASPVYLYRLFPFEGPSKLLPLIGILRFIKPIVKTQTSKEAKKIAPFGGYDGVYPLHPLHSFIKGLKNIRYNLPLISCPLLVLHSPQDVSVPVSNAWEIITKVRSEIRKLELFPIMEQITSRHLLTTHIETKHRVKKAIASFLQEIIQT",
+      "length": 253,
+      "accession": "EH111(8)",
+      "sequence_id": "3b23059df7fb10bf812e26b8add3d2cfcac9b10728efa7121ac763f3b4036e6d",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 9,
+          "end": 107,
+          "profile_start": 3,
+          "profile_end": 102,
+          "profile_coverage": 0.40816326530612246,
+          "protein_coverage": 0.391304347826087,
+          "bitscore": 27.457374572753906,
+          "independent_evalue": 1.2676444614148323e-10,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MKKLFSLLFIILLVTLVTFKTANAWFNHSDEVAENKEIIVLLHGLGRSNTSMWLLASRLEDAGYYVQRVGYSSLHQKPDEILQDISLQINQCCQNHTQNVNFVGHSLGGLMVRAYLQNNKVEKLGRVVLLGTPNKGSKAADHFSNSWLMDILGPTAKALGTDDKSFPKSLKPPYYPVGIIAGELKSKLNDTVIPGKDDGLVSVEATKIDGMTDFIIIETGHSMMRYDGEVADQTIEFIKKWCV",
+      "length": 243,
+      "accession": "EH113(8)",
+      "sequence_id": "5fba1e5fc216fe4e55c88b686ac0523156c50c3bd0fffb2f6a1b7afdf0296184",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 97,
+          "end": 147,
+          "profile_start": 68,
+          "profile_end": 120,
+          "profile_coverage": 0.2163265306122449,
+          "protein_coverage": 0.20987654320987653,
+          "bitscore": 29.021175384521484,
+          "independent_evalue": 4.221631056186897e-11,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MMMNTLLPIPFRKTFTAFLLSCSLGAIAIQTTQAAEIEMSFQNLLQQERAWAGLQTKTLKVGDITWSYSEGGQAGKPIVILIHGLAGSRDNWNRVAHALTANYHVIIPDLPASGETKVPKEFDYSVPNVTEKLRRFIEAANLTGPAHIAGHSLGGSIAMLYAGQYPFETKSLFLIDAAGVYKSATTPYLKDPAQVKNMIVSKKGDFNYLMQQAMYSPPFIPKEIAQQEKMMIGQVEETQKMVDQIIALNKLFTPDSFALLAKSIDAPTLILWGKQDKIINVEVAPELKSLLKNAQPPVILDNVGHMPILEADQLVVQQYLPFLSKIQAQKPATAPSP",
+      "length": 337,
+      "accession": "EH114(8)",
+      "sequence_id": "304b802fca92e0005e32940bed6c34d5f8b774f534d48b3ab287b4b19ab123bf",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 77,
+          "end": 311,
+          "profile_start": 1,
+          "profile_end": 244,
+          "profile_coverage": 0.9959183673469387,
+          "protein_coverage": 0.6973293768545994,
+          "bitscore": 92.5797119140625,
+          "independent_evalue": 1.6498708331328995e-30,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MIKKAKVITMLMFVFIMFSVPGFSGRCSTKYPIVLAHGMGASAEILGIVDYWWKIPDALRANGAKVYITSVNGMDSTRNKALEFKRQVLEILAISGAQKVNIIGHSHGTIYSRDAISNLGLAPYVASWTSICGPHRGSSVADLIMYNTPDFIRDILGDSLDFIYAYIFGDTNPDSVQNGYDLCTDYMKNVFNPNTPNMPGIYYQSYASKIKWAAPTLVLEPTWLYLLAKEGANDGLVSVESAKWGNFRGVVSGAWWSPGVDHINMIGHFFGITPGFDAQDFYVTLVEDLKNRGY",
+      "length": 294,
+      "accession": "EH116(7)",
+      "sequence_id": "b0556ac133f50f5c9aa656f4796b41b34da495745d564f7bc0a70cdcbf48b7b7",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 31,
+          "end": 155,
+          "profile_start": 1,
+          "profile_end": 127,
+          "profile_coverage": 0.5183673469387755,
+          "protein_coverage": 0.42517006802721086,
+          "bitscore": 41.030147552490234,
+          "independent_evalue": 9.087808183285165e-15,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MDLIIFLLSLLVMSTVTLTLAFYLCWYYDRCSFPEQSELPGEPPLRLLPTLLGMAKEAAALTVLVLSYPLRLIHDSSPVRSRHHGEPPVILVHGYGGNSANFLFMQWRLKWRGWSNVYSVSYTPPHINARKLSQQVVDHVERILATTGAEKAHLVCHSMGGPLTRYALKNLGLAGKVDRVITLGSPHYGTRVAGLFPPLGAAAQLRYQSPFIRELATEATCPGGARYFSIFSNMDNFVLPVSAAVLHGAEDNIHVPYLGHCSLLYSSRVMDQVERCLLAPPKAAE",
+      "length": 285,
+      "accession": "EH118(6)",
+      "sequence_id": "ac7d1879dd390b21e71b48ce6448eda2654f74afbf0c9b1373ee9ed3118170f2",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 87,
+          "end": 190,
+          "profile_start": 1,
+          "profile_end": 109,
+          "profile_coverage": 0.4448979591836735,
+          "protein_coverage": 0.3649122807017544,
+          "bitscore": 33.04672622680664,
+          "independent_evalue": 2.49029625635835e-12,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "VSYLFSTVVIILLVIVAGLFLFTLFIKKRVELGMPPEGRFLQVQGTRVHYLEQGTGPCILMIHGLSGVAQNFGYQVMGELARDHRVIAVDRPGSGYSVRHPRSSAALDVQADVMAGVIDALKLDKPLIVGHSLGGAVALATALRYPDKVSGLALVAPLTHMPSETSKAFAALNIPYPWLRKLVGWTLAIPLSIRNREKVMDIVFGPEAAPEDFPLRGGGFLGMRPSQFVAASTDMHALPDVLPTMQQSYGSLKLPVGVLYGRQDRILNPQEQGQGLVDALPDTELELIDGGHMLPITQPQVTSEFIRRVLLKVQNA",
+      "length": 316,
+      "accession": "EH123(4)",
+      "sequence_id": "d6f43ef9b95644b1f22ed33040504ca25aef40af9be2407b74f50e913b748798",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 58,
+          "end": 297,
+          "profile_start": 2,
+          "profile_end": 243,
+          "profile_coverage": 0.9877551020408163,
+          "protein_coverage": 0.759493670886076,
+          "bitscore": 95.59159851074219,
+          "independent_evalue": 1.984951679962363e-31,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MSENRTLFTLVQNLKIAADAFGPDHGRPVMLAHGGGQTRHAWQACGKRLGQNGYYTLAVDLRGHGESDWSPDGDYRMERFAEDLLDIADGFSVPPVLVGASLGGIAGMIAQGEYAKAGRRGFAALVLVDITPQMNMEGVQKILGFMSSNVEEGFASLEEAADTISRYMPGRTRPKNLSGLAKNLRLRENGRYYWHWDPRFVTGTQKPQGSREPERLQMAARSLKIPTLLVRGRDSDLVTVEAARQFAEIVPHSEFIDVANAGHMVAGDKNDIFTSAVLDFLTRMAPAASAS",
+      "length": 291,
+      "accession": "EH127(4)",
+      "sequence_id": "7218ae50f83a4cf607020aecced39f604ea8dfc12b789b2847eb4bb32a7dc3fc",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 28,
+          "end": 265,
+          "profile_start": 2,
+          "profile_end": 240,
+          "profile_coverage": 0.9755102040816327,
+          "protein_coverage": 0.8178694158075601,
+          "bitscore": 77.83094024658203,
+          "independent_evalue": 5.261231772442625e-26,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    },
+    {
+      "sequence": "MQLKHLFLFIVCSFFLSGCEDITNWAYEKGLAMEKNRAGLKDQILTTADGITWHILTSETSAEPIAEKEAVLLIHGFSADSSNWVRFANELEGDFFFIVPDLPGHGETTRNLDLTYTMSAQATRLLTLMDALQIQHFHVAGNSMGGAISLALAQQAPQRVLSIGLIDSAGLTRQTEGFKTILADSNSNPLIPHTAEQFQATLQWAMEEPPYLPSFVVDIMGKKKAANAAVAEKVWRDLLEDPGMMLEDKNVLPSIQIPTLVLWGREDRLLGVDNVGAFLEELPQSRAIVLDGIGHVPMAEAPGKSADAFRAFWREVRP",
+      "length": 318,
+      "accession": "EH128(4)",
+      "sequence_id": "8f27f034f786f94a5cd90a17656494c67e908470955f3822607bc6363f1fa1d9",
+      "evidence": [
+        {
+          "source": "Pfam/HMMER",
+          "profile": "PF00561.27",
+          "start": 70,
+          "end": 301,
+          "profile_start": 2,
+          "profile_end": 244,
+          "profile_coverage": 0.9918367346938776,
+          "protein_coverage": 0.7295597484276729,
+          "bitscore": 105.33158874511719,
+          "independent_evalue": 2.1065794429145073e-34,
+          "type": "Pfam/HMMER",
+          "pfam_accession": "PF00561",
+          "seed_accessions": [
+            "Q0MRG5"
+          ],
+          "interpro": "IPR000073"
+        }
+      ]
+    }
+  ],
+  "excluded_panel_seeds": [],
+  "excluded_reference_ids": [
+    "Q8KQK1"
+  ],
+  "method_scope": "target-specific reference Pfam models and exact panel roster"
+}

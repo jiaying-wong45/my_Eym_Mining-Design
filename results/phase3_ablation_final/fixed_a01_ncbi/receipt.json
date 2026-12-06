@@ -1,0 +1,724 @@
+{
+  "panel_sha256": "14ec314905a754e745c4ff46339b82e31f8378ed8f077f51d894495808b52d7c",
+  "fixed_r1_receipt_sha256": "643c87bb42e11b03e9ad0b986c527c8c47d5a43f1bbb2f16c5c7180ea0182f13",
+  "mapping_sha256": "64b9e48c8d8526f1e444805d140060e0b8b4561f8dedca2b97ce4144e83b7be0",
+  "roster_count": 124,
+  "exact_mapped_sequences": [
+    "00fd1ed125d92208137eee5116a3529f82e612bfacf82e1a86aa82f4226c9870",
+    "04e777e670e6f21f636d67aec7d77a66884cd7b849b99bed5fe67838bde2b375",
+    "0b3571e64fe6c7fab9c838f365afe9e8e1cdb109786dc22d524fcbebe84be593",
+    "0cdc6ba91722308a0142d533bbbceb373745e54a48fa2bb73a630bd1d39b8b3f",
+    "0eaea6d796ba1130f43f0300c8633c37f92c4e2b17538e46e064a0315da1c358",
+    "0ee8c786955e26c9df8dbbd6ee83182d82d41f8c6b4d89fe7efd97aed0eea910",
+    "10a5ccc626aca56a90de04de624412718447df09d15710922d160bcb24a7ba11",
+    "113e81cece2908131639472e3afc451315735cb57c7d0ae5a86a4b35be4208e0",
+    "11894d3f850d66de481338bf74e4178a05d66a549ccab0bde169856506bb31b5",
+    "173f496f208c3509baf52aa7b9208da1ca3e7e3c3e606a525f7167a4873528bb",
+    "179395ad6ff90e2645bf5dcbec07b2e6cd41c4713e92e382dc254b6c306906cf",
+    "1a6b86fb671ce3a057286b02c8e0fc1107ab855ba84f8b7d638624fb323fff90",
+    "1bcdb21e347e673c6b3ac2a833c91cf8a72b9856c00714069884c2f733f5cf9f",
+    "1d40136e6bcaaa6070928559ef6ce126bd74234f7e0cefbbbbfba137db573154",
+    "212aa9fc00b20d9485fdaefa1440fd684e4b84e87c7ab77544df46ab6492713d",
+    "221008c4485a43db041dfee6490939bc97ec22e612fd2521f0feba247f5ee99f",
+    "223b94a3d412819bd31f3b5d3243d643ccc81a6742e2a7a3f02f11a3aabfd454",
+    "271d678b002690b289c977b0ecd7c33bdf330efb145cfbcb50438d818640eafb",
+    "27b15c91e754eea5af2fd1d2fcd075bd1e483eb5d9a58841511163dcf5c13b64",
+    "2b88259bae7cae9f87f8ef79e7d17d0a774643d4361bfe20584d06c6c1b993e7",
+    "2c7205a4d10af904123b367325d0f7dedff2147dc8315aca8dfe07437d90df46",
+    "2ea8d63bb639d8b4eded6abbe9a7fd5549e1a84f215a9075ebe73242fef49d05",
+    "316c8ebdcd02f58327d4cf3c1eabaea3828c7f6ba0fca09cf97ef4d246a2b8aa",
+    "3238d01cf9925a3d4d32a2427189cabd46d871ee90c47bd48d9fc73e78c102ea",
+    "3295e91faf7a02f148e08bcd59d71c6a78c9c8a2f9a9fb84a8c5255e87fd2bcf",
+    "3445459ce069bbac107d8b36d396a0fcda87d3a9d522f8ca6ef65e109f8a6097",
+    "35936017f60296b657cb0dd58094394e7a281ae01f29c03387bf16f7e9ab1bdd",
+    "369d8e8a26256f4e853fb5a05f0fe614b18484434d502adbf11a9964ebc47ebb",
+    "3866a588e6c8269ad47a37e6e98f25e536089dbddb3d240602cc0c4889594855",
+    "3b23059df7fb10bf812e26b8add3d2cfcac9b10728efa7121ac763f3b4036e6d",
+    "3f6e0295b7ecfca34279c1bbb27375db20099f2c41a97ee0d21e3fcbeb84cf3e",
+    "4031c6830e0095ebe0a93593092fcb54b72b663f13fcd46e99dc9e0b9fca5199",
+    "4260e45b2ae5fea474912f002478233611a38f133f7ac7951db40a74f185becf",
+    "434cd5c81ccec29f28dfe286289f4581fb1b494e23c0c4aed3e43633b695c44f",
+    "4363ca07891cee1ec993ffa6c908cc790d385845a066456b4880d4aef98fc79e",
+    "469d84fcb3ef3491fe1043fe7fda90c3bee5f6d90527d749c7256f3d6373f3ea",
+    "4b29249dabc078ad6d3f129ae33e4925ae919c5e9e9aefa9d4c97de508000dcf",
+    "4f410a7eaf66b6e94006e4985df885d449daf5338d4663b5e0cdf5bd31e96159",
+    "5223ae947672e1a612d178c6f3bb1ac5bd632d634531a83897f6f28d71c220bd",
+    "54df83851f5a0400e16e0766645c5bfbb42e2ddcbf42fc4866eb78253aa6265c",
+    "5fba1e5fc216fe4e55c88b686ac0523156c50c3bd0fffb2f6a1b7afdf0296184",
+    "6092d485a593406e943d93ff87d91c1933345684196bd65d73efac0dade78fe1",
+    "60ef39cd641357bb832d545eec8295b8b451badde5515429a2a7bc181700aa20",
+    "61768ef340571105fdbee008ceab80211d03e02ddf33f1a1cd42a2fd80978bc6",
+    "62c8db4af02d953aa11cc02f755782c75cedb0dec5be56087cec8a0f0ed08cf9",
+    "63179f2e4cf9c58017935fc649271830c2665e4c901088bf9b963bbe75fd86ff",
+    "66beb1cd96028fd9e489eec1872ac38ecf055fb8311e5555061ff4e013fc1875",
+    "68084be064278f5aca326c8d0492cc9e486f5fb1ad19c7f13a0ca1daa477d839",
+    "68823c1da655e1f1eeefca273dd9e05d086a5b2b3279c0bae4677d83c74ede81",
+    "68b017d47194f8758b4225f26ceb12e30e797ce612696f717dad0fabe7dadf0f",
+    "70d90fde4ebb49ba0dd0ab1dcfe8147e80b43cbbf0a4a0fe8a6b12636e9fa95a",
+    "7218ae50f83a4cf607020aecced39f604ea8dfc12b789b2847eb4bb32a7dc3fc",
+    "7653d76c7c26b431f636daed04da907a194accaaf565542a30aa799b2fb74bb7",
+    "79dda7e12837cc950c1b37d38157c43ff6d864a6c30c756c38cf7496635471cc",
+    "7d8da2491c0e8958bafd765437fdfd2a2a2d1b8aabdd8f23458bf6afcbb5d1bb",
+    "7f061601c193b4bef40ffe3725c18cea6388a710eb02b003cf584f43744d0a6a",
+    "8465c764bce9ced718c667aa6d3059f3f49e8a7b08b4e76f5237a367ecbb30bc",
+    "860eef1455043f90ab14e0e3250916d69a3e52499fdc27d906e630f55620a0e5",
+    "8d2863210732b592139b896d1781097a1aca3f6d30cc5109a978b4ffd802ceef",
+    "8f27f034f786f94a5cd90a17656494c67e908470955f3822607bc6363f1fa1d9",
+    "8f2c0aa743ddce1c2b5a754825a1b76dec54ade9386792ad383709757e95f56c",
+    "8f95bb5f483be87bf8349722a9a5d276278a9c26b550e2c68a08d53e3427c7a7",
+    "900fdcfd90b340dd0f207e0f39985ae51a15918a6aa3ba22f620ad31d892cecc",
+    "9501b069d0b6bd6620a84e88f81c190b0733d73193d3f28990aa19146a440ec9",
+    "9694e5e8c8b7f7d98007721856bfd3a7b1af3181e54e58ff81b83f965dc2cff8",
+    "9ab8c9d2131abe5d9bbf22d3ba50ebad861649dae5bc1a88e554e2abf718e716",
+    "9bb6e4edd2f3061a6ce77462c51a0026bf2fb48cc85f36d26caacf193ef2f770",
+    "9d21f14f4ed5f62bd2601bd0bfb0ae857471edf69416510710199f3191f46b96",
+    "9f27c008d5cf67eea758ef65293d34a52b8c42c35e4cea4b1a5f66ce6402d107",
+    "9f8c70fae9ab6acaa85fc9a14514f12a06f40f930e70c54c2124aa3fb16c6d1e",
+    "9f8c8e1a97fb309adab51b0a05daec416acaf97feeeeb4cf7481845eeaa60c2a",
+    "a1ab549d414cdc40fd643bdfd00919128b11ad1fc13592bb761621710b3658a3",
+    "a3b51a586c5ba13ff9a8c745fd12ef3146586e9ec2e12bac6e040645f4b7067d",
+    "a47f19eb9f09f761dbef5ad76d29f61a19de98e43ee26d386f7d2c243ee76d64",
+    "a589bbddf33a52804f669218e9dd40142fc3d565812f4ea42930f7249146ee11",
+    "a85b7832e0d5bd641f07ec0af2401b92080a745bfc7753b7476503aca95e13bc",
+    "aa16f02536abb987cb1b96cb5987f442a12c42d18f75f964ab265b5b03812ba2",
+    "ac3f48a175f5d148f91aa35c6c1d2d5b17a02e51f36a1375744fa4e20081882e",
+    "ac7d1879dd390b21e71b48ce6448eda2654f74afbf0c9b1373ee9ed3118170f2",
+    "adb3dbc5949c07cd236936cbf22870f45c39c8af602606050eaaf3c8d21fcd3e",
+    "b0556ac133f50f5c9aa656f4796b41b34da495745d564f7bc0a70cdcbf48b7b7",
+    "b117fda686a6e1896260ed56e4e72df5be50ab213e68a3c61410ebbfc3a7d53c",
+    "b6e5b45e7f1413d14c4a9985a1839cc7c1ae5ef2f571c394a5b6f49f607366d8",
+    "bfd17fd3ebeb5bc3d8cb8a8f2284737d842128a8d2174efd67b5637d8d28249d",
+    "c3c14ddb2cbaaa5076cd0bab39c6e950c7c9f3943bc9031efd3e326fe1f774b3",
+    "c435009d3c3111cb5b7247c6e23bd6438730f680a10d5f815f9fccedb99a76f0",
+    "ca0c3be4cb6f6b4ca6de7efddb0ae6f8883a8dc72083a822b9a78053bdf11bb9",
+    "ca984fc8dde0561f249500915040507379128a2917ad6f69959795a62f64bd3f",
+    "cdabd5db8845c8d4feb214f2bb36b0b7f25f51b347079de7aa3d38d351d1395d",
+    "cfc9c093fcf740b1b1bbb74cfa02174965d2787faff221e5bef2ab3557e42206",
+    "d04a58bb5c4d63714976289624db41d3229326ccd51097cdf5656976ec479f5d",
+    "d15224e8971b99ba1769ccec63e6f78489357b2a3ef3cd65284f9ed4ee26a6b4",
+    "d89ea637eb10e6ea783fa2e22fde08dcbd6785474d27b2b7794da4639e57e038",
+    "d9c1cdf17e5594995ff6e1fbb2c689c3d3d74272882083f167984971771ba16d",
+    "da1e4bff8c25bf6219b9717e6874c024c4de99845edbb4c3fb977957cac90420",
+    "dd27bd258b9f19aa1a0826378135267bd77c87cb79276502d4f3b9ade95df525",
+    "de3960c03dec5eacb71843bd230b1c04696dba86378fa7a7c60d8d18b50ea6f4",
+    "dff9cc6e9952295e6fb748866d72065667a670d8842f36e695b5bad995da3c82",
+    "e262bf8b3950c15cf62c3c508b859dd1603a0a17aa89af592899045e7b51be11",
+    "e67dba3f3797f0a8ea14885c06346a6db90925b1caedda339454be227e17937f",
+    "e74d37b8500a3c976f1459eaf46c8ad6513a90d39f0cedc5b149418cab33a1a6",
+    "f5defee146920dc750219900f4e629e19bd09ede722c0408d475aca2262b8f97",
+    "f7cc4e8d508fa951c9628660d0f3d51c5a139a6dc64176ceb778a4171a8da663",
+    "fad762671795e9611c87c31cc05685799cf3ad16c0d814460c167dd70391095d",
+    "ff6bcce34df483f99d71a7600d213c1137578b6ef3b7fb550f0469a19ff5f391"
+  ],
+  "sources": {
+    "ncbi_nucleotide": [
+      {
+        "accessions": [
+          "JQ028672.1",
+          "JX133669",
+          "JX133670",
+          "KC986401",
+          "KC986402",
+          "KF831414",
+          "KF831415",
+          "KF831416",
+          "KF831418.1",
+          "KF831419",
+          "KF831420",
+          "KF831421",
+          "KP347713",
+          "KP347717",
+          "KP347718",
+          "KP347719",
+          "KP347724",
+          "KP347725",
+          "KP347726",
+          "KP347729",
+          "KP347730",
+          "KP347732",
+          "KP347734",
+          "KP347737",
+          "KP347739",
+          "KP347740",
+          "KP347741",
+          "KP347744",
+          "KP347746",
+          "KP347747",
+          "KP347748",
+          "KP347749",
+          "KP347751",
+          "KP347752",
+          "KP347753",
+          "KP347758",
+          "KP347759",
+          "KP347760",
+          "KP347763",
+          "KP347764"
+        ],
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=JQ028672.1%2CJX133669%2CJX133670%2CKC986401%2CKC986402%2CKF831414%2CKF831415%2CKF831416%2CKF831418.1%2CKF831419%2CKF831420%2CKF831421%2CKP347713%2CKP347717%2CKP347718%2CKP347719%2CKP347724%2CKP347725%2CKP347726%2CKP347729%2CKP347730%2CKP347732%2CKP347734%2CKP347737%2CKP347739%2CKP347740%2CKP347741%2CKP347744%2CKP347746%2CKP347747%2CKP347748%2CKP347749%2CKP347751%2CKP347752%2CKP347753%2CKP347758%2CKP347759%2CKP347760%2CKP347763%2CKP347764&rettype=gb&retmode=xml&tool=enzyme_miner",
+        "sha256": "015ec225a6686baaf01102754593bec59b2b786e9df33b094bbe14a873e9cc4f",
+        "file": "ncbi_654ec4537300fc15.xml",
+        "status": "parsed",
+        "returned_versions": 40,
+        "unresolved_versions": []
+      },
+      {
+        "accessions": [
+          "KP347767",
+          "KP347776",
+          "KP861227",
+          "KR107247",
+          "KR107248",
+          "KR107250",
+          "KR107251",
+          "KR107253",
+          "KR107254",
+          "KR107256",
+          "KR107257",
+          "KR107258",
+          "KR107262",
+          "KR107263",
+          "KR107265",
+          "KR107266",
+          "KR107269",
+          "KR107270",
+          "KR107271",
+          "KR107273",
+          "KR107274",
+          "KR107276",
+          "KR107277",
+          "KR107278",
+          "KR107279",
+          "KR107280",
+          "KR919777",
+          "KY010297",
+          "KY010298",
+          "KY010299",
+          "KY010300",
+          "KY010302",
+          "KY019260",
+          "KY203030",
+          "KY203031",
+          "KY203032",
+          "KY203033",
+          "KY203034",
+          "KY203035",
+          "KY203036"
+        ],
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=KP347767%2CKP347776%2CKP861227%2CKR107247%2CKR107248%2CKR107250%2CKR107251%2CKR107253%2CKR107254%2CKR107256%2CKR107257%2CKR107258%2CKR107262%2CKR107263%2CKR107265%2CKR107266%2CKR107269%2CKR107270%2CKR107271%2CKR107273%2CKR107274%2CKR107276%2CKR107277%2CKR107278%2CKR107279%2CKR107280%2CKR919777%2CKY010297%2CKY010298%2CKY010299%2CKY010300%2CKY010302%2CKY019260%2CKY203030%2CKY203031%2CKY203032%2CKY203033%2CKY203034%2CKY203035%2CKY203036&rettype=gb&retmode=xml&tool=enzyme_miner",
+        "sha256": "d6a1690886f81358e70a367fa7948c18f795f38b15a495ae6c498518c2f01744",
+        "file": "ncbi_cd867a17217a7bce.xml",
+        "status": "parsed",
+        "returned_versions": 39,
+        "unresolved_versions": [
+          "KR107280"
+        ]
+      },
+      {
+        "accessions": [
+          "KY203037",
+          "KY458159",
+          "KY458160",
+          "KY458161",
+          "KY458162",
+          "KY458163",
+          "KY458164",
+          "KY458165",
+          "KY458166",
+          "KY458168",
+          "KY483642",
+          "KY483643",
+          "KY483645",
+          "KY483646",
+          "KY483647",
+          "KY483648",
+          "KY483650",
+          "KY483651"
+        ],
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=KY203037%2CKY458159%2CKY458160%2CKY458161%2CKY458162%2CKY458163%2CKY458164%2CKY458165%2CKY458166%2CKY458168%2CKY483642%2CKY483643%2CKY483645%2CKY483646%2CKY483647%2CKY483648%2CKY483650%2CKY483651&rettype=gb&retmode=xml&tool=enzyme_miner",
+        "sha256": "9074be8a48a3b961356b92328a74ce4250a0cccd2db5cb51f099df15972c8e8a",
+        "file": "ncbi_ffb674fde8fe79f7.xml",
+        "status": "parsed",
+        "returned_versions": 18,
+        "unresolved_versions": []
+      }
+    ],
+    "ncbi_protein": [
+      {
+        "accessions": [
+          "AFS34518.1",
+          "AGH13427.1",
+          "AGT96415.1",
+          "AGT96416.1",
+          "AJG37900.1",
+          "AJG37991.1",
+          "AJG38104.1",
+          "AJG38143.1",
+          "AKJ87208.1",
+          "AKJ87212.1",
+          "AKJ87213.1",
+          "AKJ87214.1",
+          "AKJ87219.1",
+          "AKJ87220.1",
+          "AKJ87221.1",
+          "AKJ87224.1",
+          "AKJ87227.1",
+          "AKJ87229.1",
+          "AKJ87232.1",
+          "AKJ87236.1",
+          "AKJ87239.1",
+          "AKJ87241.1",
+          "AKJ87242.1",
+          "AKJ87243.1",
+          "AKJ87244.1",
+          "AKJ87246.1",
+          "AKJ87247.1",
+          "AKJ87248.1",
+          "AKJ87253.1",
+          "AKJ87254.1",
+          "AKJ87255.1",
+          "AKJ87258.1",
+          "AKJ87259.1",
+          "AKJ87262.1",
+          "AKJ87271.1",
+          "AKZ20824.1",
+          "ALL29327.1",
+          "AMK51962.1",
+          "AMK51963.1",
+          "AMK51965.1"
+        ],
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=AFS34518.1%2CAGH13427.1%2CAGT96415.1%2CAGT96416.1%2CAJG37900.1%2CAJG37991.1%2CAJG38104.1%2CAJG38143.1%2CAKJ87208.1%2CAKJ87212.1%2CAKJ87213.1%2CAKJ87214.1%2CAKJ87219.1%2CAKJ87220.1%2CAKJ87221.1%2CAKJ87224.1%2CAKJ87227.1%2CAKJ87229.1%2CAKJ87232.1%2CAKJ87236.1%2CAKJ87239.1%2CAKJ87241.1%2CAKJ87242.1%2CAKJ87243.1%2CAKJ87244.1%2CAKJ87246.1%2CAKJ87247.1%2CAKJ87248.1%2CAKJ87253.1%2CAKJ87254.1%2CAKJ87255.1%2CAKJ87258.1%2CAKJ87259.1%2CAKJ87262.1%2CAKJ87271.1%2CAKZ20824.1%2CALL29327.1%2CAMK51962.1%2CAMK51963.1%2CAMK51965.1&rettype=gp&retmode=xml&tool=enzyme_miner",
+        "sha256": "5912c53df1515421afdfe0acd189f3aecbfb0228dd67615c92680061db41aeff",
+        "file": "ncbi_e85f3dea0f0d447b.xml",
+        "status": "parsed",
+        "returned_versions": 40,
+        "unresolved_versions": []
+      },
+      {
+        "accessions": [
+          "AMK51966.1",
+          "AMK51968.1",
+          "AMK51969.1",
+          "AMK51971.1",
+          "AMK51972.1",
+          "AMK51973.1",
+          "AMK51977.1",
+          "AMK51980.1",
+          "AMK51981.1",
+          "AMK51985.1",
+          "AMK51986.1",
+          "AMK51991.1",
+          "AMK51992.1",
+          "AMK51993.1",
+          "AMK51994.1",
+          "ATW63153.1",
+          "ATW63154.1",
+          "ATW63156.1",
+          "ATW63157.1",
+          "ATW63158.1",
+          "ATW63159.1",
+          "ATW63161.1",
+          "ATW63162.1",
+          "ATZ76156.1",
+          "ATZ76201.1",
+          "ATZ76227.1",
+          "ATZ76244.1",
+          "ATZ76307.1",
+          "ATZ76423.1",
+          "ATZ76724.1",
+          "ATZ76725.1",
+          "ATZ76726.1",
+          "ATZ76727.1",
+          "ATZ76728.1",
+          "ATZ76729.1",
+          "ATZ76730.1",
+          "ATZ76731.1",
+          "ATZ76733.1",
+          "ATZ76871.1",
+          "ATZ76872.1"
+        ],
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=AMK51966.1%2CAMK51968.1%2CAMK51969.1%2CAMK51971.1%2CAMK51972.1%2CAMK51973.1%2CAMK51977.1%2CAMK51980.1%2CAMK51981.1%2CAMK51985.1%2CAMK51986.1%2CAMK51991.1%2CAMK51992.1%2CAMK51993.1%2CAMK51994.1%2CATW63153.1%2CATW63154.1%2CATW63156.1%2CATW63157.1%2CATW63158.1%2CATW63159.1%2CATW63161.1%2CATW63162.1%2CATZ76156.1%2CATZ76201.1%2CATZ76227.1%2CATZ76244.1%2CATZ76307.1%2CATZ76423.1%2CATZ76724.1%2CATZ76725.1%2CATZ76726.1%2CATZ76727.1%2CATZ76728.1%2CATZ76729.1%2CATZ76730.1%2CATZ76731.1%2CATZ76733.1%2CATZ76871.1%2CATZ76872.1&rettype=gp&retmode=xml&tool=enzyme_miner",
+        "sha256": "5114cafcbce099539093a5070a921de7286dd53cdbb167484fb5bf8f72a8b21d",
+        "file": "ncbi_b7e07be2fa56dfb3.xml",
+        "status": "parsed",
+        "returned_versions": 40,
+        "unresolved_versions": []
+      },
+      {
+        "accessions": [
+          "ATZ76873.1",
+          "ATZ76874.1",
+          "ATZ76875.1",
+          "ATZ76876.1",
+          "ATZ76877.1",
+          "ATZ76878.1",
+          "EQD52136.1",
+          "EQD63018.1",
+          "EQD71191.1",
+          "KFJ91741.1",
+          "WP_011587341.1",
+          "WP_011587492.1",
+          "WP_011588480.1",
+          "WP_011588534.1",
+          "WP_011589723.1",
+          "WP_011589935.1",
+          "WP_015005403",
+          "WP_015006593",
+          "WP_016389436",
+          "WP_016390979",
+          "WP_020931947.1",
+          "WP_029376389.1",
+          "WP_041470719.1"
+        ],
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=ATZ76873.1%2CATZ76874.1%2CATZ76875.1%2CATZ76876.1%2CATZ76877.1%2CATZ76878.1%2CEQD52136.1%2CEQD63018.1%2CEQD71191.1%2CKFJ91741.1%2CWP_011587341.1%2CWP_011587492.1%2CWP_011588480.1%2CWP_011588534.1%2CWP_011589723.1%2CWP_011589935.1%2CWP_015005403%2CWP_015006593%2CWP_016389436%2CWP_016390979%2CWP_020931947.1%2CWP_029376389.1%2CWP_041470719.1&rettype=gp&retmode=xml&tool=enzyme_miner",
+        "sha256": "ae0eea08b3e1ad4d7a3379d154d9ca9cf58d71310634a5c13443b624223e8393",
+        "file": "ncbi_7683b2ee002f388d.xml",
+        "status": "parsed",
+        "returned_versions": 23,
+        "unresolved_versions": []
+      }
+    ],
+    "ncbi_fallback_protein": [
+      {
+        "accessions": [
+          "WP_020931881.1",
+          "WP_026362573.1",
+          "WP_296351034.1",
+          "XES75134.1"
+        ],
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_020931881.1%2CWP_026362573.1%2CWP_296351034.1%2CXES75134.1&rettype=gp&retmode=xml&tool=enzyme_miner",
+        "sha256": "2dbe8a986af452e481b3ea1a5dcae169efcf4c3ded94d04c686f961bfa218e9c",
+        "file": "ncbi_a0621e4fc43a9c9f.xml",
+        "status": "parsed",
+        "returned_versions": 4,
+        "unresolved_versions": []
+      }
+    ],
+    "uniparc_checksum": {
+      "0ae80426dba3dc903fe361805af592d00ea665848ad67a016439a7462b5cd8f8": {
+        "checksum": "A57FE77CEC5F11B01A8112CB8C75A3B9",
+        "source_sha256": "c7196ce27a8dd5078332324ac222b3140360c711c27dda68dfedea64b42c9d0e",
+        "file": "checksum_A57FE77CEC5F11B01A8112CB8C75A3B9.json",
+        "status": "exact_uniparc",
+        "archived_sources": [
+          {
+            "uniparc": "UPI0038805DA1",
+            "sha256": "d15abeb1b48a646b8a026b36e5122f75b110f2d4638c62f4dadff760ac017bd1",
+            "url": "https://rest.uniprot.org/uniparc/UPI0038805DA1.json"
+          }
+        ],
+        "linked_archive_statuses": [
+          {
+            "uniparc": "UPI0038805DA1",
+            "status": "verified",
+            "queried_tier": [
+              "EMBLWGS"
+            ],
+            "eligible_links_by_database": {}
+          }
+        ]
+      },
+      "0b816ae6cb7cad054ec17ade2e48d185ff880ead05e84548932ba02aaa9d1f0f": {
+        "checksum": "6684AE1922AB98F3E6199B4F982940B0",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_6684AE1922AB98F3E6199B4F982940B0.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "54df83851f5a0400e16e0766645c5bfbb42e2ddcbf42fc4866eb78253aa6265c": {
+        "checksum": "C56FA32ABFF661B641FC46C5FA5DA36E",
+        "source_sha256": "e1e45222a5153d3219c29027ef84902f0356c61ca9a953153b49fef025989346",
+        "file": "checksum_C56FA32ABFF661B641FC46C5FA5DA36E.json",
+        "status": "exact_uniparc",
+        "archived_sources": [
+          {
+            "uniparc": "UPI001207C1B8",
+            "sha256": "971d4a83dd0ae36343a577ce3a5e8b011bba71e30ef0c85e078c07e907f5c0a5",
+            "url": "https://rest.uniprot.org/uniparc/UPI001207C1B8.json"
+          }
+        ],
+        "linked_archive_statuses": [
+          {
+            "uniparc": "UPI001207C1B8",
+            "status": "verified",
+            "queried_tier": [
+              "RefSeq"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 1,
+              "RefSeq": 1
+            }
+          }
+        ]
+      },
+      "98876687639e8cbd222710657c9f7380ba2b7b34f75f9be7fa37387d59aa941a": {
+        "checksum": "A3D49B9CA83A83B1B13E70F26CD5C293",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_A3D49B9CA83A83B1B13E70F26CD5C293.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "57dfafe58153860eafe796516afa1bcbc5d48f706e5079719e328780be711254": {
+        "checksum": "C1EFD8547FE3CE39C847E3206D1392DA",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_C1EFD8547FE3CE39C847E3206D1392DA.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "d51a9b615bca5b0186dee205528fa47b2f13acdd41ec822d8913bb77c2aaaf03": {
+        "checksum": "AFD2C13EE6990C33DAADA888676BFA62",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_AFD2C13EE6990C33DAADA888676BFA62.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "bfd17fd3ebeb5bc3d8cb8a8f2284737d842128a8d2174efd67b5637d8d28249d": {
+        "checksum": "962CDFCF0E1A9B11933A653395B59558",
+        "source_sha256": "eaa060a87067ccf4effabdfc629e1f87c880113e50cab273cfec0a22ad058e7d",
+        "file": "checksum_962CDFCF0E1A9B11933A653395B59558.json",
+        "status": "exact_uniparc",
+        "archived_sources": [
+          {
+            "uniparc": "UPI00035167A7",
+            "sha256": "f9bcbe0acd4079ea41005940a220f6763188592609d0b5c5ac4dc6bb84652685",
+            "url": "https://rest.uniprot.org/uniparc/UPI00035167A7.json"
+          }
+        ],
+        "linked_archive_statuses": [
+          {
+            "uniparc": "UPI00035167A7",
+            "status": "verified",
+            "queried_tier": [
+              "RefSeq"
+            ],
+            "eligible_links_by_database": {
+              "EMBL": 2,
+              "RefSeq": 1
+            }
+          }
+        ]
+      },
+      "badc173732baa6cd5f16f6a657aa3cbe4a568f61cafd09b1faa5a3edfb188f33": {
+        "checksum": "271E67B57503A5434DD2B72A99544AB8",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_271E67B57503A5434DD2B72A99544AB8.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "03f7805413b3b5e6d0a0d96b4090db59482bd09dd81f5ac2b59e5a1678aae70b": {
+        "checksum": "A8BB71183996A8A8C77653BBAB203DF4",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_A8BB71183996A8A8C77653BBAB203DF4.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "f08763c229dad849b4c02d62fe2372a40b7acc587cdbfdc6d3676c3079a33394": {
+        "checksum": "F7404D4D9410C8C73662A0A59DFD5161",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_F7404D4D9410C8C73662A0A59DFD5161.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "64a508ce4af8e4a1cb4dbbb4604f0924f59f9134d9f9802ad4e3b84bd57d0f59": {
+        "checksum": "34BFC05D95EFACA242649D65B06D25BB",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_34BFC05D95EFACA242649D65B06D25BB.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "9471b348f3c5d03425f3f0827065d826810376b11dac9ee73d2e89827b17b1ee": {
+        "checksum": "0A56616327E690644E0183C8202FA1BE",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_0A56616327E690644E0183C8202FA1BE.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "434cd5c81ccec29f28dfe286289f4581fb1b494e23c0c4aed3e43633b695c44f": {
+        "checksum": "57907F0FFAF25805F1752995FD0158F3",
+        "source_sha256": "2fd6dbdd85f8a8a7fc0662d67dbd1e34ae10c4e2384eb3e635b128fa2812f67f",
+        "file": "checksum_57907F0FFAF25805F1752995FD0158F3.json",
+        "status": "exact_uniparc",
+        "archived_sources": [
+          {
+            "uniparc": "UPI003A691718",
+            "sha256": "9a2f5708759f91f21bab3ee040817a4b8bca3e3aa6bc4863383ed79dd9567aec",
+            "url": "https://rest.uniprot.org/uniparc/UPI003A691718.json"
+          }
+        ],
+        "linked_archive_statuses": [
+          {
+            "uniparc": "UPI003A691718",
+            "status": "verified",
+            "queried_tier": [
+              "EMBL",
+              "EMBL_CON"
+            ],
+            "eligible_links_by_database": {
+              "EMBL": 1
+            }
+          }
+        ]
+      },
+      "176f5cabec92572d049306a258b396c1fc04e895b41a375dd381a7c8f2da9ac5": {
+        "checksum": "B742C3E2841E546C49A016E0AA2B44B0",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_B742C3E2841E546C49A016E0AA2B44B0.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "212aa9fc00b20d9485fdaefa1440fd684e4b84e87c7ab77544df46ab6492713d": {
+        "checksum": "BDC04F13123A8AB90FBD858B4C801D49",
+        "source_sha256": "3a7f256de613709f957c57d7e1035a3839e3c3c7f7f9e9b27c433bd02ddf34e1",
+        "file": "checksum_BDC04F13123A8AB90FBD858B4C801D49.json",
+        "status": "exact_uniparc",
+        "archived_sources": [
+          {
+            "uniparc": "UPI000477B59A",
+            "sha256": "d8f00c04d5a7205ec8cb4007c6bac4550533f9b79b758e568fa1f076444ef56b",
+            "url": "https://rest.uniprot.org/uniparc/UPI000477B59A.json"
+          }
+        ],
+        "linked_archive_statuses": [
+          {
+            "uniparc": "UPI000477B59A",
+            "status": "verified",
+            "queried_tier": [
+              "RefSeq"
+            ],
+            "eligible_links_by_database": {
+              "EMBLWGS": 2,
+              "RefSeq": 1
+            }
+          }
+        ]
+      },
+      "8a9cd1b54688ed3c351b549881c023d87b7384ee4b33ae5ebac98cafc169a19c": {
+        "checksum": "C21C628FF3E4612440482E17EF6DCE4F",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_C21C628FF3E4612440482E17EF6DCE4F.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "f04ef785007adf480ce5f4bd61c1725cf7b8f65345422ca1023360e8dbabb006": {
+        "checksum": "96CDBBF85CA635F2C8419C1681E54739",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_96CDBBF85CA635F2C8419C1681E54739.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "1830615ce11488d9967cc1fa6e98317583810725eb024fec1d0212c544646239": {
+        "checksum": "BD2C6D8A4AD689B4BB260637E5236B13",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_BD2C6D8A4AD689B4BB260637E5236B13.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "86b0a1171b23004c7bd7e80c41ae441e3a9349f4a3c0d25884269c2c78b22d89": {
+        "checksum": "ABF6604D73B32912D4D2C55386C07757",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_ABF6604D73B32912D4D2C55386C07757.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "304b802fca92e0005e32940bed6c34d5f8b774f534d48b3ab287b4b19ab123bf": {
+        "checksum": "03BDC14FDCDB5C90CBCA4A17E6CEA9FE",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_03BDC14FDCDB5C90CBCA4A17E6CEA9FE.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "baeadc09d5eff1f89868ada9f80818a3878d45c0411b95ffb81167806574a800": {
+        "checksum": "680994A60ED71A3B641220C8C84625A0",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_680994A60ED71A3B641220C8C84625A0.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "d6f43ef9b95644b1f22ed33040504ca25aef40af9be2407b74f50e913b748798": {
+        "checksum": "8532CD682639720CDB868DC8EDABF090",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_8532CD682639720CDB868DC8EDABF090.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      },
+      "c91bbe4d725246d16e020ab58964de198356431b59c61f0f2a3a09adca71c3e1": {
+        "checksum": "BE8117D106F44F5BBF4B90548596C04A",
+        "source_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+        "file": "checksum_BE8117D106F44F5BBF4B90548596C04A.json",
+        "status": "no_exact_uniparc",
+        "archived_sources": [],
+        "linked_archive_statuses": []
+      }
+    }
+  },
+  "assays": {
+    "hexyl_acetate_hydrolysis": {
+      "reaction_smiles": "CCCCCCOC(=O)C.O>>CC(=O)O.CCCCCCO",
+      "r1_association_reactions": [
+        60437
+      ],
+      "r1_ncbi_candidates": {},
+      "r0_status": "no_exact_rhea_mapping",
+      "r0_ncbi_candidates": {},
+      "strict_evidence_status": "no_independent_functional_qualifier_citation_audit"
+    },
+    "octyl_acetate_hydrolysis": {
+      "reaction_smiles": "CCCCCCCCOC(=O)C.O>>CC(=O)O.CCCCCCCCO",
+      "r1_association_reactions": [
+        60437
+      ],
+      "r1_ncbi_candidates": {},
+      "r0_status": "no_exact_rhea_mapping",
+      "r0_ncbi_candidates": {},
+      "strict_evidence_status": "no_independent_functional_qualifier_citation_audit"
+    },
+    "ethyl_acetate_hydrolysis": {
+      "reaction_smiles": "CCOC(=O)C.O>>CC(=O)O.CCO",
+      "r1_association_reactions": [
+        60437,
+        60441
+      ],
+      "r1_ncbi_candidates": {},
+      "r0_status": "exact_rhea_and_ec",
+      "r0_ncbi_candidates": {},
+      "strict_evidence_status": "no_independent_functional_qualifier_citation_audit"
+    },
+    "propyl_acetate_hydrolysis": {
+      "reaction_smiles": "CCCOC(=O)C.O>>CC(=O)O.CCCO",
+      "r1_association_reactions": [
+        60437
+      ],
+      "r1_ncbi_candidates": {},
+      "r0_status": "no_exact_rhea_mapping",
+      "r0_ncbi_candidates": {},
+      "strict_evidence_status": "no_independent_functional_qualifier_citation_audit"
+    },
+    "butyl_acetate_hydrolysis": {
+      "reaction_smiles": "CCCCOC(=O)C.O>>CC(=O)O.CCCCO",
+      "r1_association_reactions": [
+        60437
+      ],
+      "r1_ncbi_candidates": {},
+      "r0_status": "no_exact_rhea_mapping",
+      "r0_ncbi_candidates": {},
+      "strict_evidence_status": "no_independent_functional_qualifier_citation_audit"
+    }
+  }
+}

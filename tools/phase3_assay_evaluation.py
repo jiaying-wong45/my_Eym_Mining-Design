@@ -24,6 +24,11 @@ BUDGETS = (5, 10, 20, 50, 100)
 REP = ROOT / "results/ismb2027_screening"
 PAST = ROOT / "results/phase3_final/regression"
 PAPERS = {"30680": "25225266", "58149": "29182315"}
+ESTERASE_FIV_REFERENCE = "Q8KQK1"
+ESTERASE_FIV_SOURCES = [
+    "https://www.brenda-enzymes.org/enzyme.php?OrganismID=5092&UniProtAcc=Q8KQK1&ecno=3.1.1.113",
+    "https://pubmed.ncbi.nlm.nih.gov/26787467/",
+]
 
 
 def load(path):
@@ -237,7 +242,7 @@ def mode_open(tables, root, observations):
                     **metric(filtered & target_labels.keys(), target_labels, target_positives)})
 
 
-def fixed_homology(root, identifier, raw):
+def fixed_homology(root, identifier, raw, *, exclude_references=(), name=None):
     from enzyme_miner.mining_homology import homology_retrieval, read_seeds
 
     source = ROOT / "data/phase3_multispecies"
@@ -248,11 +253,13 @@ def fixed_homology(root, identifier, raw):
     proteins = {r["sequence_sha256"]: {"sequence": r["sequence"], "length": len(r["sequence"]),
                 "accession": r["enzyme_id"], "sequence_id": r["sequence_sha256"]} for r in raw if r["sequence_sha256"]}
     blocked = {accession for accession, r in seeds.items() if r["sequence_sha256"] in proteins}
-    seeds = {key: row for key,row in seeds.items() if key not in blocked}
+    if not set(exclude_references) <= seeds.keys():
+        raise ValueError("The holdout reference is absent from the frozen R2 inputs")
+    seeds = {key: row for key,row in seeds.items() if key not in blocked and key not in exclude_references}
     profiles = {key: [id_ for id_ in ids if id_ in seeds] for key,ids in profiles.items() if any(id_ in seeds for id_ in ids)}
     if not seeds or not profiles:
         raise ValueError(f"No independent reference remains for fixed panel {identifier}")
-    output = root / "fixed_r2" / identifier
+    output = root / "fixed_r2" / (name or identifier)
     output.mkdir(parents=True, exist_ok=True)
     thresholds = load(ROOT / "experiments/phase3_multispecies_hydrolysis.json")["sequence_thresholds"]
     result_path, receipt_path = output / "result.json", output / "receipt.json"
@@ -265,7 +272,7 @@ def fixed_homology(root, identifier, raw):
     result = homology_retrieval(seeds, profiles, {"complete": True, "proteins": proteins},
         ROOT / "data/tools/compatibility_mmseqs2_20/mmseqs/bin/mmseqs.exe", source, output,
         hmmer_deps=ROOT / "data/tools/sequence_audit_sources/deps", **thresholds)
-    write_json(result_path, {**result, "excluded_panel_seeds": sorted(blocked),
+    write_json(result_path, {**result, "excluded_panel_seeds": sorted(blocked), "excluded_reference_ids": list(exclude_references),
                "method_scope": "target-specific reference Pfam models and exact panel roster"})
     write_json(receipt_path, {"signature": signature, "result_sha256": digest(result_path)})
     return result
@@ -324,11 +331,63 @@ def fixed_similarity_results(tables, meta, labels, positives, roster, raw, recei
     return output
 
 
+def esterase_ncbi_results(tables, meta, labels, positives, roster, raw, proof):
+    assay = proof["assays"][meta["assay_id"]]
+    mapped = set(proof["exact_mapped_sequences"])
+    if (len(roster) != proof["roster_count"] or not mapped <= roster
+            or {row["reaction_smiles"] for row in raw} != {assay["reaction_smiles"]}):
+        raise ValueError("Esterase NCBI replay differs from the fixed dataset")
+    supported = {key: label for key,label in labels.items() if key in mapped}
+    possible = positives & mapped
+    meta = {**meta, "scope": "fixed_panel_ncbi_linked_subset"}
+    for code, field, applicable in (("R0_NCBI_linked", "r0_ncbi_candidates", assay["r0_status"] == "exact_rhea_and_ec"),
+                                     ("R1_NCBI_linked", "r1_ncbi_candidates", bool(assay["r1_association_reactions"]))):
+        hits = set(assay[field])
+        if not hits <= mapped:
+            raise ValueError("NCBI annotation hits lack exact versioned linkage")
+        tables["fixed_a01_ncbi_associations"].append({**meta, "method": code, "fixed_panel_size": len(roster),
+            "panel_with_exact_ncbi_record": len(mapped), "panel_positives_outside_linked_subset": len(positives - mapped),
+            "status": "linked_subset_only" if applicable else "no_exact_target_or_association",
+            "source_citation_status": assay["strict_evidence_status"],
+            **(metric(hits, supported, possible) if applicable else {})})
+        if applicable and code.startswith("R1"):
+            evaluate_ranks(tables, meta, code,
+                {key: max(item["drfp_tanimoto"] for item in evidence) for key,evidence in assay[field].items()},
+                supported, possible)
+
+
+def esterase_fiv_holdout(tables, root, meta, raw, labels, positives, full_parts):
+    retained = fixed_homology(root, "58149", raw, exclude_references=(ESTERASE_FIV_REFERENCE,), name="58149_FIV")
+    if not retained["complete"]:
+        tables["fixed_panel_availability"].append({**meta, "method": "R2_FIV_holdout", "status": "incomplete",
+            "detail": json.dumps(retained["errors"])})
+        return
+    if set(retained["seeds"]) != {"Q0MRG5"} or set(retained["tools"]["hmmer"]["profiles"]) != {"PF00561"}:
+        raise ValueError("Unexpected reference or profile in the Esterase Family IV holdout")
+    kept = scores_by_channel({"R1": {}, "R2": {r["sequence_id"]: r for r in retained["candidates"]}}, {}, set())
+    target = {key for key,row in labels.items() if row["family"] == "FIV"}
+    for method, baseline, after in (
+            ("R2a", set(full_parts["R2a"]), set(kept["R2a"])),
+            ("R2b", set(full_parts["R2b"]), set(kept["R2b"])),
+            ("R2", set(full_parts["R2a"]) | set(full_parts["R2b"]), set(kept["R2a"]) | set(kept["R2b"]))):
+        tables["family_generalization"].append({**meta, "protocol": "reference_family_IV_holdout",
+            "family": "FIV", "method": method, "remaining_references": "Q0MRG5",
+            "reference_family_sources": ";".join(ESTERASE_FIV_SOURCES),
+            "pfam_training_audit": "not_independently_verified" if method in {"R2b", "R2"} else None,
+            "before_detected": len(positives & baseline & target), "all_retained_candidates": len(after),
+            **metric(after & target, labels, positives & target)})
+
+
 def mode_fixed(tables, observations, root, exposure, archive_homologs):
     r1_path = root / "fixed_r1_receipt.json"
     r1 = load(r1_path) if r1_path.is_file() else None
     if r1 is not None and r1["test_archive_sha256"] != digest(root / "testset_audit/测试集.zip"):
         raise ValueError("Fixed DRFP replay uses a different test archive")
+    ncbi_path = root / "fixed_a01_ncbi/receipt.json"
+    ncbi = load(ncbi_path) if ncbi_path.is_file() else None
+    if ncbi is not None and (not r1 or ncbi["fixed_r1_receipt_sha256"] != digest(r1_path)
+            or ncbi["mapping_sha256"] != digest(ncbi_path.with_name("mapping.csv"))):
+        raise ValueError("Esterase NCBI evidence differs from the fixed panel version")
     for dataset, source in (("A00", "gao2014_ezhit"), ("A01", "esterase2018_ezhit")):
         archived = load(REP / f"{source}.json")
         records = defaultdict(list)
@@ -365,6 +424,8 @@ def mode_fixed(tables, observations, root, exposure, archive_homologs):
                     sets["R2"] = set(found)
                     for code in ("R2a", "R2b"):
                         evaluate_ranks(tables, meta, code, parts[code], labels, positives)
+                    if identifier == "58149":
+                        esterase_fiv_holdout(tables, root, meta, raw, labels, positives, parts)
                 else:
                     tables["fixed_panel_availability"].append({**meta, "method": "R2", "status": "incomplete", "detail": json.dumps(homology["errors"])})
             else:
@@ -377,6 +438,8 @@ def mode_fixed(tables, observations, root, exposure, archive_homologs):
                 sets["R1_complete_containing_scope_intersection"] = hits & scores.keys()
             else:
                 tables["fixed_panel_availability"].append({**meta, "method": "R1", "status": "no_complete_fixed_panel_protein_association_export"})
+            if dataset == "A01" and ncbi is not None:
+                esterase_ncbi_results(tables, meta, labels, positives, scores.keys(), raw, ncbi)
             for method, hits in sets.items():
                 tables["experimental_hit_rate"].append({**meta, "method": method, **metric(hits, labels, positives)})
             family_methods = {**sets, "R3_top_10": take(ordered_groups(scores), 10)[0]}

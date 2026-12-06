@@ -1,4 +1,9 @@
 ﻿mode,method,top_k,datasets,dataset_count,equal_weight_dataset_macro_recall
+fixed,R1_NCBI_linked,10,A01,1,0.0
+fixed,R1_NCBI_linked,100,A01,1,0.0
+fixed,R1_NCBI_linked,20,A01,1,0.0
+fixed,R1_NCBI_linked,5,A01,1,0.0
+fixed,R1_NCBI_linked,50,A01,1,0.0
 fixed,R1_curated,10,A00,1,0.0
 fixed,R1_curated,100,A00,1,0.0
 fixed,R1_curated,20,A00,1,0.0

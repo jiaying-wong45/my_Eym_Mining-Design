@@ -68,39 +68,51 @@ def archived_links(key, entries, cache, online):
     return links, pages, statuses
 
 
-def protein_records(path):
+def gbseq_rows(path):
     root = ET.parse(path).getroot()
     if root.tag != "GBSet":
         raise ValueError(f"Unexpected NCBI response: {root.tag}")
+    return root.findall("GBSeq")
+
+
+def feature_qualifiers(feature):
+    qualifiers = defaultdict(set)
+    for field in feature.findall(".//GBQualifier"):
+        qualifiers[field.findtext("GBQualifier_name")].add(field.findtext("GBQualifier_value") or "")
+    return qualifiers
+
+
+def function_qualifiers(qualifiers):
+    return {"complete_ec": sorted(q for q in qualifiers["EC_number"] if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", q)),
+            "reaction_xrefs": sorted(x for x in qualifiers["db_xref"] if re.fullmatch(r"Rhea:\d+", x, re.I))}
+
+
+def protein_records(path):
     records = {}
-    for row in root.findall("GBSeq"):
+    for row in gbseq_rows(path):
         accession = row.findtext("GBSeq_accession-version") or ""
         sequence = "".join((row.findtext("GBSeq_sequence") or "").split()).upper().removesuffix("*")
         if not PROTEIN_ID.fullmatch(accession) or "." not in accession or not sequence:
             raise ValueError("NCBI returned an incomplete protein record")
         if accession in records:
             raise ValueError(f"Repeated accession/version in NCBI response: {accession}")
-        qualifiers = defaultdict(set)
-        for field in row.findall(".//GBQualifier"):
-            qualifiers[field.findtext("GBQualifier_name")].add(field.findtext("GBQualifier_value") or "")
         records[accession] = {"sequence_sha256": sha(sequence),
-            "complete_ec": sorted(q for q in qualifiers["EC_number"] if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", q)),
-            "reaction_xrefs": sorted(x for x in qualifiers["db_xref"] if re.fullmatch(r"Rhea:\d+", x, re.I)),
+            **function_qualifiers(feature_qualifiers(row)),
             "record_pmids": sorted({x.text for x in row.findall(".//GBReference_pubmed") if x.text}),
             "updated": row.findtext("GBSeq_update-date")}
     return records
 
 
-def ncbi_batches(accessions, cache, online):
+def ncbi_batches(accessions, cache, online, *, database="protein", parse=protein_records):
     result, sources = {}, []
     for chunk in batched(sorted(accessions), 40):
-        url = EUTILS + "efetch.fcgi?" + urlencode({"db": "protein", "id": ",".join(chunk),
-            "rettype": "gp", "retmode": "xml", "tool": "enzyme_miner"})
+        url = EUTILS + "efetch.fcgi?" + urlencode({"db": database, "id": ",".join(chunk),
+            "rettype": "gp" if database == "protein" else "gb", "retmode": "xml", "tool": "enzyme_miner"})
         path = cache / f"ncbi_{sha(url)[:16]}.xml"
         try:
             sleep(.36)
             receipt = verified_download(path, url, online)
-            batch = protein_records(path)
+            batch = parse(path)
         except (OSError, ValueError, ET.ParseError) as error:
             sources.append({"accessions": list(chunk), "url": url, "status": "failed", "detail": str(error)})
             continue

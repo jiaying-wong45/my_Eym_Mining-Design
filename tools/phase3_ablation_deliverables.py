@@ -101,6 +101,12 @@ def additional_tables(root):
                 "with no fixed-roster protein export; "
                 f"R2 both engines completed for {counts['R2', 'complete']} assays"
             )
+        if row["dataset_id"] == "A01" and (root / "fixed_a01_ncbi/receipt.json").is_file():
+            a01 = json.loads((root / "fixed_a01_ncbi/receipt.json").read_bytes())
+            row["fixed_panel_status"] = (
+                "R3 historical scores; R0/R2 replay for ethyl acetate; R1 curated structure search; "
+                f"NCBI annotation audit on {len(a01['exact_mapped_sequences'])}/{a01['roster_count']} linked sequences"
+            )
     write_csv(inventory, matrix)
 
 
@@ -111,13 +117,13 @@ def workbook_data(root):
         ("独立与重叠", "independent_channel_results.csv", ("rhea", "scope", "channel", "candidates", "unique", "shared", "direct_annotation", "related_family_evidence", "retrieval_wall_seconds", "detected", "not_detected", "unlabelled")),
         ("移除通道", "leave_one_out.csv", ("rhea", "scope", "ablation", "retained_candidates", "lost_candidates", "detected", "not_detected", "unlabelled", "known_positive_recall")),
         ("TopK评价", "precision_at_k.csv", ("mode", "dataset_id", "rhea", "assay_id", "method", "k", "candidates", "detected", "label_coverage", "recall", "precision_at_k", "precision_status")),
-        ("家族", "family_generalization.csv", ("rhea", "dataset_id", "assay_id", "protocol", "family", "method", "candidates", "eligible_positives", "detected", "recall", "remaining_references")),
+        ("家族", "family_generalization.csv", ("rhea", "dataset_id", "assay_id", "protocol", "family", "method", "candidates", "eligible_positives", "before_detected", "detected", "recall", "remaining_references")),
         ("检查点", "ezhit_checkpoint_overlap.csv", ("rhea", "left", "right", "top_k", "left_n", "right_n", "intersection", "jaccard")),
     ]
     numeric = {"candidates", "detected", "not_detected", "unlabelled", "label_coverage", "assayed_positive_fraction", "eligible_positives",
                "recall", "files", "nested_files", "observation_rows", "independent_sequences", "unmeasured", "ambiguous", "full_reaction_rows",
                "unique", "shared", "direct_annotation", "related_family_evidence", "retrieval_wall_seconds", "retained_candidates", "lost_candidates",
-               "known_positive_recall", "k", "precision_at_k", "top_k", "left_n", "right_n", "intersection", "jaccard"}
+               "known_positive_recall", "k", "precision_at_k", "top_k", "left_n", "right_n", "intersection", "jaccard", "before_detected"}
     return [{"sheet": name, "headers": list(fields), "rows": [[number(row.get(field)) if field in numeric else row.get(field) or None
              for field in fields] for row in read(root, file)]} for name,file,fields in tables]
 
@@ -168,7 +174,10 @@ def plots(root, rates, precision):
     fig.savefig(root / "recall_precision_at_k.png", dpi=165)
     plt.close(fig)
     rows = read(root, "family_generalization.csv")
-    fig, axis = plt.subplots(figsize=(7.5,4.5), layout="constrained")
+    esterase_holdout = [row for row in rows if row["protocol"] == "reference_family_IV_holdout"]
+    fig, axes = plt.subplots(1, 2 if esterase_holdout else 1,
+                             figsize=(11,4.5) if esterase_holdout else (7.5,4.5), layout="constrained", squeeze=False)
+    axis = axes[0,0]
     for i, method in enumerate(("R0", "R2", "R3", "R2 holdout")):
         counts = []
         for family in ("GH1","GH3"):
@@ -179,6 +188,19 @@ def plots(root, rates, precision):
     axis.set_xticks((0,1), ("GH1", "GH3"))
     axis.set(ylabel="Known assay positives recovered", title="Cellobiose · one measured positive per family", ylim=(0,1.2))
     axis.legend(ncols=2)
+    if esterase_holdout:
+        holdout = axes[0,1]
+        xs = list(range(len(esterase_holdout)))
+        baseline = holdout.bar([i-.18 for i in xs], [int(r["before_detected"]) for r in esterase_holdout],
+                               width=.33, color="#ef8528", label="All reference enzymes")
+        ablated = holdout.bar([i+.18 for i in xs], [int(r["detected"]) for r in esterase_holdout],
+                              width=.33, color="#c33d47", label="Family IV reference removed")
+        holdout.bar_label(baseline, padding=3)
+        holdout.bar_label(ablated, padding=3)
+        holdout.set_xticks(xs, [r["method"] for r in esterase_holdout])
+        holdout.set(ylabel="Known assay positives recovered", title="Ethyl acetate · Family IV fixed panel",
+                    ylim=(0,max(1, max(int(r["eligible_positives"]) for r in esterase_holdout))*1.36))
+        holdout.legend(loc="upper right")
     fig.savefig(root / "family_coverage.png", dpi=165)
     plt.close(fig)
 
@@ -238,6 +260,16 @@ def report(root, rates):
                 available = row["status"] in {"complete_in_curated_scope", "no_structural_matches"}
                 candidates = str(len(row["full_curated_panel_hits"])) if available else "不可估计"
                 out.append(f"| {name} | {assay} | {row['structural_matches']} | {row['curated_matches']} | {candidates} |")
+    a01_path = root / "fixed_a01_ncbi/receipt.json"
+    a01_results = root / "fixed_a01_ncbi_associations.csv"
+    if a01_path.is_file() and a01_results.is_file():
+        linked = json.loads(a01_path.read_bytes())
+        estimates = [r for r in read(root, a01_results.name) if r["status"] == "linked_subset_only"]
+        out.extend(["", f"Esterase 固定面板另外按论文登记的编号核对 NCBI Protein/CDS 和 UniParc。"
+            f"{len(linked['exact_mapped_sequences'])}/{linked['roster_count']} 条序列获得确切的公开档案关联。"
+            f"在该已关联子集，已开展的 {len(estimates)} 项目标或相似反应注释对照合计返回 {sum(int(r['candidates']) for r in estimates)} 条候选。"
+            "子集以外的历史序列没有纳入这组命中率分母，原始历史标签仍保留。"
+            " [Esterase 序列关联](fixed_a01_ncbi/mapping.csv) · [按条件分组的注释对照](fixed_a01_ncbi_associations.csv)"])
     a02_path = root / "fixed_a02/receipt.json"
     if a02_path.is_file():
         a02 = json.loads(a02_path.read_bytes())
@@ -283,7 +315,19 @@ def report(root, rates):
     out.extend(["", "训练暴露过滤表保留原始结果以供对照。乙酸乙酯的同反应训练暴露使该任务退出严格评估。其余可开展的过滤敏感性只剔除已观测到的暴露，残余暴露状态仍为未知。",
         "", "[暴露过滤敏感性](exposure_filtered_sensitivity.csv) · [固定面板可用范围](fixed_panel_availability.csv)", "",
         "Top-K 表同时给出覆盖率与已测阳性比例。标准 Precision@K 仅在达到 K 条且标签完整时提供。首个检出之前已有未测记录时，MRR 记为不可估计。连续活性统计只在同一底物、同一实验端点内计算。", "",
-        "### 家族与推荐边界", "", "在纤维二糖的两个已知阳性上，R2 的完整结果覆盖 GH1 与 GH3。对已封存证据逐家族去掉同家族参考后，两个留出家族分别失去各自的唯一阳性命中。该样本检验的是参考家族依赖。固定面板表也按原始家族标签分别统计 Gao 和 Esterase，按 SFLD 亚组分别统计 Huang。固定面板的分组指标表示观察到的覆盖。对候选进行湿实验优先级判断时，R0 和 R2 可提供可追溯的现有支撑，R1 提供反应化学依据，R3 独有候选需要独立实验验证。", "",
+        "### 家族与推荐边界", "", "在纤维二糖的两个已知阳性上，R2 的完整结果覆盖 GH1 与 GH3。对已封存证据逐家族去掉同家族参考后，两个留出家族分别失去各自的唯一阳性命中。该样本检验的是参考家族依赖。固定面板表也按原始家族标签分别统计 Gao 和 Esterase，按 SFLD 亚组分别统计 Huang。固定面板的分组指标表示观察到的覆盖。", ""])
+    held = [row for row in read(root, "family_generalization.csv") if row["protocol"] == "reference_family_IV_holdout"]
+    if held:
+        fold = {row["method"]: row for row in held}
+        mmseqs, hmmer = fold["R2a"], fold["R2b"]
+        out.extend([f"乙酸乙酯固定面板按原实验的 Family IV 标签留出，并实际重跑 MMseqs2 和 Pfam。对该家族的 {mmseqs['eligible_positives']} 条历史阳性，"
+            f"移除 Family IV 参考酶 Q8KQK1 后，MMseqs2 的命中由 {mmseqs['before_detected']} 降至 {mmseqs['detected']}，"
+            f"仅使用保留参考酶关联 Pfam 的命中由 {hmmer['before_detected']} 变为 {hmmer['detected']}。"
+            "本对照验证参考酶与关联 Pfam 的移除，剩余 Pfam 的训练成员未独立审计。"
+            " [Family IV 来源](https://www.brenda-enzymes.org/enzyme.php?OrganismID=5092&UniProtAcc=Q8KQK1&ecno=3.1.1.113)"
+            " · [保留参考酶的结构分类](https://pubmed.ncbi.nlm.nih.gov/26787467/)"
+            " · [实际重跑收据](fixed_r2/58149_FIV/receipt.json)", ""])
+    out.extend(["对候选进行湿实验优先级判断时，R0 和 R2 可提供可追溯的现有支撑，R1 提供反应化学依据，R3 独有候选需要独立实验验证。", "",
         "[训练暴露收据](testset_audit/training_receipt.json) · [来源审计](testset_audit/dataset_manifest.csv) · [搜索空间阳性覆盖](positive_search_space_coverage.csv) · [实测命中率](experimental_hit_rate.csv) · [预算召回](recall_at_k.csv) · [预算精确率](precision_at_k.csv) · [数据集等权宏平均](overall_dataset_macro.csv) · [家族覆盖](family_generalization.csv) · [结果工作簿](ablation_results.xlsx)", "",
         "原始试验来源可核对 Gao 与 Wakarchuk 2014 和 Martínez-Martínez 等 2018。 [Gao 2014](https://pubmed.ncbi.nlm.nih.gov/25225266/) · [Esterase 2018](https://pubmed.ncbi.nlm.nih.gov/29182315/)", "",
         "### 复现顺序", "",
@@ -292,7 +336,7 @@ def report(root, rates):
         "python -m tools.phase3_assay_exposure", "python -m tools.phase3_training_homology",
         "python -m tools.phase3_ablation --output results/phase3_ablation_final",
         "python -m tools.phase3_a02_retrieval --online", "python -m tools.phase3_a02_ncbi --online",
-        "python -m tools.phase3_fixed_similarity",
+        "python -m tools.phase3_fixed_similarity", "python -m tools.phase3_a01_annotation --online",
         "python -m tools.phase3_assay_evaluation", "python -m tools.phase3_ablation_deliverables", "```", ""])
     path.write_text(current.rstrip()+"\n"+"\n".join(out),encoding="utf-8")
 

@@ -116,6 +116,8 @@ Esterase 的 124 条历史序列中，有 0 条位于正式的 18,050 条多物�
 | A01 | propyl_acetate_hydrolysis | 2 | 1 | 不可估计 |
 | A01 | butyl_acetate_hydrolysis | 2 | 1 | 不可估计 |
 
+Esterase 固定面板另外按论文登记的编号核对 NCBI Protein/CDS 和 UniParc。105/124 条序列获得确切的公开档案关联。在该已关联子集，已开展的 6 项目标或相似反应注释对照合计返回 0 条候选。子集以外的历史序列没有纳入这组命中率分母，原始历史标签仍保留。 [Esterase 序列关联](fixed_a01_ncbi/mapping.csv) · [按条件分组的注释对照](fixed_a01_ncbi_associations.csv)
+
 #### Huang 2015 固定面板补充检索
 
 UniProt 2026_04 与 214 条面板序列中的 190 条精确匹配。经 UniProt 和 UniParc 的公开 accession 链接，核对了 684 个 NCBI 蛋白编号，214 条面板序列拥有精确匹配的 NCBI 版本。4 个有映射的目标在这些 NCBI 版本内共找到 0 条方向性 Rhea 或完整 EC 注释候选。对照范围为已验证的 accession 关联。NCBI 记录级文献没有被当作特定实验的直接证据。 [序列映射](fixed_a02/ncbi_mapping.csv) · [注释收据](fixed_a02/ncbi_annotation_receipt.json)
@@ -151,7 +153,11 @@ Top-K 表同时给出覆盖率与已测阳性比例。标准 Precision@K 仅在�
 
 ### 家族与推荐边界
 
-在纤维二糖的两个已知阳性上，R2 的完整结果覆盖 GH1 与 GH3。对已封存证据逐家族去掉同家族参考后，两个留出家族分别失去各自的唯一阳性命中。该样本检验的是参考家族依赖。固定面板表也按原始家族标签分别统计 Gao 和 Esterase，按 SFLD 亚组分别统计 Huang。固定面板的分组指标表示观察到的覆盖。对候选进行湿实验优先级判断时，R0 和 R2 可提供可追溯的现有支撑，R1 提供反应化学依据，R3 独有候选需要独立实验验证。
+在纤维二糖的两个已知阳性上，R2 的完整结果覆盖 GH1 与 GH3。对已封存证据逐家族去掉同家族参考后，两个留出家族分别失去各自的唯一阳性命中。该样本检验的是参考家族依赖。固定面板表也按原始家族标签分别统计 Gao 和 Esterase，按 SFLD 亚组分别统计 Huang。固定面板的分组指标表示观察到的覆盖。
+
+乙酸乙酯固定面板按原实验的 Family IV 标签留出，并实际重跑 MMseqs2 和 Pfam。对该家族的 7 条历史阳性，移除 Family IV 参考酶 Q8KQK1 后，MMseqs2 的命中由 7 降至 0，仅使用保留参考酶关联 Pfam 的命中由 7 变为 0。本对照验证参考酶与关联 Pfam 的移除，剩余 Pfam 的训练成员未独立审计。 [Family IV 来源](https://www.brenda-enzymes.org/enzyme.php?OrganismID=5092&UniProtAcc=Q8KQK1&ecno=3.1.1.113) · [保留参考酶的结构分类](https://pubmed.ncbi.nlm.nih.gov/26787467/) · [实际重跑收据](fixed_r2/58149_FIV/receipt.json)
+
+对候选进行湿实验优先级判断时，R0 和 R2 可提供可追溯的现有支撑，R1 提供反应化学依据，R3 独有候选需要独立实验验证。
 
 [训练暴露收据](testset_audit/training_receipt.json) · [来源审计](testset_audit/dataset_manifest.csv) · [搜索空间阳性覆盖](positive_search_space_coverage.csv) · [实测命中率](experimental_hit_rate.csv) · [预算召回](recall_at_k.csv) · [预算精确率](precision_at_k.csv) · [数据集等权宏平均](overall_dataset_macro.csv) · [家族覆盖](family_generalization.csv) · [结果工作簿](ablation_results.xlsx)
 
@@ -170,6 +176,7 @@ python -m tools.phase3_ablation --output results/phase3_ablation_final
 python -m tools.phase3_a02_retrieval --online
 python -m tools.phase3_a02_ncbi --online
 python -m tools.phase3_fixed_similarity
+python -m tools.phase3_a01_annotation --online
 python -m tools.phase3_assay_evaluation
 python -m tools.phase3_ablation_deliverables
 ```
