@@ -58,6 +58,39 @@ def metric(hits, labels, positives):
             "recall": len(yes)/len(positives) if positives else None}
 
 
+def fixed_set_ablation(tables, meta, sets, protocols, labels, positives):
+    available = {channel: sets[key] for channel, key in protocols.items() if key in sets}
+    unavailable = set(CHANNELS) - available.keys()
+    context = {**meta, "observed_channels": "+".join(available),
+               "unavailable_channels": "+".join(channel for channel in CHANNELS if channel in unavailable),
+               "candidate_protocols": json.dumps({channel: protocols[channel] for channel in available}, sort_keys=True)}
+    for left, right in combinations(CHANNELS, 2):
+        row = {**context, "pair": f"{left}+{right}", "status": "not_estimable_candidate_export_unavailable"}
+        if left in available and right in available:
+            a, b = available[left], available[right]
+            row.update(status="estimable", **metric(a | b, labels, positives),
+                       shared_candidates=len(a & b), jaccard=len(a & b) / len(a | b) if a or b else None,
+                       detected_shared=len(a & b & positives), detected_left_only=len((a - b) & positives),
+                       detected_right_only=len((b - a) & positives))
+        tables["fixed_panel_pairwise"].append(row)
+    observed_union = set().union(*available.values())
+    positive_families = {labels[key].get("family") for key in observed_union & positives} - {None, ""}
+    tables["fixed_panel_leave_one_out"].append({**context, "removed_channel": "",
+        "status": "estimable" if not unavailable else "observed_channels_only",
+        **metric(observed_union, labels, positives), "lost_candidates": 0, "lost_detected": 0,
+        "lost_positive_families": ""})
+    for channel in CHANNELS:
+        row = {**context, "removed_channel": channel, "status": "not_estimable_candidate_export_unavailable"}
+        if channel in available:
+            retained = set().union(*(hits for code, hits in available.items() if code != channel))
+            retained_families = {labels[key].get("family") for key in retained & positives} - {None, ""}
+            row.update(status="estimable" if not unavailable else "observed_channels_only",
+                       **metric(retained, labels, positives),
+                       lost_candidates=len(observed_union - retained), lost_detected=len((observed_union - retained) & positives),
+                       lost_positive_families=";".join(sorted(positive_families - retained_families)))
+        tables["fixed_panel_leave_one_out"].append(row)
+
+
 def evaluate_ranks(tables, meta, name, scores, labels, positives):
     groups = ordered_groups(scores)
     for k in (*BUDGETS, 500) if meta["mode"] == "open" else BUDGETS:
@@ -502,6 +535,10 @@ def mode_fixed(tables, observations, root, exposure, archive_homologs):
                 esterase_ncbi_results(tables, meta, labels, positives, scores.keys(), raw, ncbi)
             for method, hits in sets.items():
                 tables["experimental_hit_rate"].append({**meta, "method": method, **metric(hits, labels, positives)})
+            protocols = {"R1": "R1_curated", "R2": "R2", "R3": "R3_threshold_0.5"}
+            if dataset == "A00":
+                protocols = {"R0": "R0_archived_scope_intersection", **protocols}
+            fixed_set_ablation(tables, meta, sets, protocols, labels, positives)
             family_methods = {**sets, "R3_top_10": take(ordered_groups(scores), 10)[0]}
             if "R2" in sets:
                 family_methods.update({code: set(parts[code]) for code in ("R2a", "R2b")})
@@ -629,6 +666,7 @@ def mode_a02(tables, observations, exposure, archive_homologs, root):
             tables["experimental_hit_rate"].append({**meta, "method": method, **metric(hits, labels, positives)})
         fixed_family_coverage(tables, meta, sets, labels, positives, "observed_sfld_subgroup_coverage")
         r0 = "R0_Rhea_UniProt_NCBI_linked" if ncbi is not None else "R0_UniProt_EC_Rhea"
+        fixed_set_ablation(tables, meta, sets, {"R0": r0, "R2": "R2", "R3": "R3_threshold_0.5"}, labels, positives)
         compared = {code: hits for code, hits in sets.items() if code in {r0, "R2", "R3_threshold_0.5"}}
         pairs = list(combinations(compared, 2))
         if {"R2a", "R2b"} <= sets.keys():

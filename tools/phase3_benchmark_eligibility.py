@@ -42,10 +42,30 @@ def state_for(channel, observed, fixed_states, partial, supported, blockers):
 def run(root):
     audit = root / "testset_audit"
     measurements = audit / "observations.jsonl"
+    overlay_path = audit / "yang_acceptor_label_overlay.csv"
+    overlay_receipt = audit / "yang_acceptor_label_receipt.json"
+    overlay = {}
+    seen_overlay = set()
+    if overlay_receipt.is_file():
+        label_proof = json.loads(overlay_receipt.read_bytes())
+        if (label_proof["overlay_sha256"] != digest(overlay_path)
+                or label_proof["base_observations_sha256"] != digest(measurements)):
+            raise ValueError("Author GAR overlay does not match the audited observations")
+        overlay = {row["experiment_id"]: row for row in rows(overlay_path)}
+        if len(overlay) != label_proof["total_entries"]:
+            raise ValueError("Author GAR overlay did not cover the expected cells")
     statistics, conditions, keys = defaultdict(Counter), defaultdict(set), defaultdict(set)
     with measurements.open(encoding="utf-8") as stream:
         for line in stream:
             row = json.loads(line)
+            if row["experiment_id"] in overlay:
+                verified = overlay[row["experiment_id"]]
+                if (row["dataset_id"] != "A10" or verified["sequence_sha256"] != row["sequence_sha256"]
+                        or verified["previous_status"] != row["status"]):
+                    raise ValueError("Author GAR observation does not match its source")
+                seen_overlay.add(row["experiment_id"])
+                row.update(status=verified["status"], ph=float(verified["assay_ph"]),
+                           temperature_c=int(verified["assay_temperature_c"]), method=verified["method"])
             logical = row.get("historical_query") or row["assay_id"]
             status = row["status"]
             task = (row["dataset_id"], logical, "historical_panel" if row.get("historical_query") else "source_observations")
@@ -65,6 +85,8 @@ def run(root):
             context = [reaction or row.get("substrate_smiles"), row.get("product_smiles"),
                        *(row.get(key) for key in CONDITIONS)]
             conditions[task].add(json.dumps(context, ensure_ascii=False, separators=(",", ":")))
+    if seen_overlay != overlay.keys():
+        raise ValueError("Author GAR overlay contains observations absent from the archive")
     fixed_states = defaultdict(lambda: defaultdict(set))
     fixed_results, partial_results = defaultdict(set), defaultdict(set)
     quantitative_runs = {}
@@ -112,7 +134,7 @@ def run(root):
             blockers.append("sequence_reaction_and_label_not_present_on_same_row")
         task_hash = hashlib.sha256(json.dumps(task, ensure_ascii=False).encode("utf-8")).hexdigest()
         output.append({"dataset_id": dataset, "task_sha256": task_hash,
-            "assay_id": logical if dataset in {"A00", "A01", "A02"} and population == "historical_panel" else None,
+            "assay_id": logical if dataset == "A10" or (dataset in {"A00", "A01", "A02"} and population == "historical_panel") else None,
             "population": population, "observation_rows": values["rows"],
             "condition_signatures": len(conditions[task]), "unique_sequences": len(keys[task]),
             **{key: values[key] for key in ("with_valid_sequence", "with_directed_reaction", "with_numeric_readout",
@@ -139,6 +161,7 @@ def run(root):
         "observations_sha256": digest(measurements), "fixed_availability_sha256": digest(availability),
         "fixed_results_sha256": digest(rates), "linked_subset_sha256": digest(linked) if linked.is_file() else None,
         "supplemental_quantitative_sha256": digest(b01) if b01.is_file() else None,
+        "acceptor_label_overlay_sha256": digest(overlay_path) if overlay else None,
         "records_sha256": digest(final), "unique_tasks": len(output),
         "normalized_observation_rows": sum(row["observation_rows"] for row in output),
         "datasets_represented": len({row["dataset_id"] for row in [*output, duplicate]}),

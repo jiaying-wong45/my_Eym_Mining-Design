@@ -21,6 +21,8 @@
     "assay_homologs_audit": 1,
     "exposure_filtered_sensitivity": 15,
     "fixed_panel_availability": 37,
+    "fixed_panel_pairwise": 90,
+    "fixed_panel_leave_one_out": 75,
     "fixed_a01_ncbi_associations": 10,
     "fixed_a02_pairwise": 16,
     "fixed_a02_ezhit_checkpoint_ablation": 720,

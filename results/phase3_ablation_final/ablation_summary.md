@@ -53,13 +53,15 @@
 
 原始压缩包 SHA-256 为 `b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de`。清点了 20 个来源、721 个嵌套文件，ZIP 保留在本地审计目录。原始来源、文件格式、路径、表头、工作表或标签规则记录在审计表中。
 
-从包内数据标准化了 151,736 行源观察。它们包含同一条件下的重复读数、阈值未确定的数值记录和无法完成配对的观察。B02 归入 A05/A06 的同源研究，A09/A10 保留原表等级和空白，无法区分的零值保留为含义未定。A01 的零值与空白分别表示实验未检出和未测量，A02 采用原吸光度阈值 0.2 并保留 0.03 阈值不确定性。
+从包内数据标准化了 151,736 行源观察。它们包含同一条件下的重复读数、阈值未确定的数值记录和无法完成配对的观察。B02 归入 A05/A06 的同源研究，糖基转移酶保留原表等级、有证据的未测位置和仍无法判定的记录。A01 的零值与空白分别表示实验未检出和未测量，A02 采用原吸光度阈值 0.2 并保留 0.03 阈值不确定性。
 
 EzHit 训练和验证成员合计 1,513,592 行。与 3,648 条可核对序列比较，138 条发现精确重合。已核验子面板沿用既有规范化反应收据，扩展记录的反应、底物及配对重合按原字符串匹配。没有足够证据确认新的完全独立外部子集。
 
 MMseqs2 将 3,648 条测试序列与合计 158,521 条归档序列比较。至少 40% 一致性且双向覆盖至少 80% 的比对覆盖 1,920 条测试序列，包含已核对的精确重合。过滤敏感性已剔除这些序列。未发现达到阈值的比对仍标记为残余暴露未明。 [同源暴露分数据集统计](testset_audit/training_homology_by_dataset.csv) · [运行收据](testset_audit/training_homology_receipt.json)
 
 按来源和原始试验划分了 342 个任务组，覆盖 20 个数据来源。其中 16 个任务组至少有一条记录同时具备明确标签、完整序列和有方向的反应式，15 个任务组属于历史固定面板。条件签名和检索状态分别登记。 [逐任务适用性](testset_audit/benchmark_eligibility_by_task.csv) · [核验收据](testset_audit/benchmark_eligibility_receipt.json)
+
+糖基转移酶受体面板按酶编号和底物编号及名称核对了 Oxford 原始 GAR 工作表。4,823/4,914 个位置获得原表支持，其中 556 个零值对应无填色的空白，3,447 个红色位置表示实验未检出。剩余 91 个位置缺少可核对的原表酶编号。供体工作表的酶顺序未获得明确的编号映射，供体记录沿用原有保守判定。这些原表标签属于底物筛选，缺少可链接的完整有向产物结构，暂未纳入四通道反应命中率。 [逐单元格核对表](testset_audit/yang_acceptor_label_overlay.csv) · [原表收据](testset_audit/yang_acceptor_label_receipt.json) · [原作者档案](https://ora.ox.ac.uk/objects/uuid:1b174bc0-4058-4057-8db4-59872c2b6d99) · [论文实验方法](https://doi.org/10.1038/s41589-018-0154-9)
 
 ### 开放模式的实际命中
 
@@ -99,6 +101,12 @@ A00 和 A01 使用已保存的原始 EzHit 排序。纤维二糖与乙酸乙酯�
 | R2b | 2 | 3 | 100.0% | 40.0% |
 
 固定的 0.5 模型阈值在 A02 五项任务共返回 0 条候选。每项任务的排序与标签匹配仍可从 Top-K 表核对。
+
+逐任务固定面板对照列出 90 项两两组合，其中 27 项有两侧的可比候选结果。共有 1 项任务具备四条通道的候选结果。其余移除对照只描述已拿到候选结果的通道，缺失候选导出的位置保留不可估计。
+在 Huang 面板有 R2 输出的四项糖磷酸水解任务，以已输出候选的 R0、R2 和阈值版 R3 为比较范围，移除 R2 分别失去 22、17、16、20 条实测阳性。
+
+[固定面板两两组合](fixed_panel_pairwise.csv) · [固定面板移除通道](fixed_panel_leave_one_out.csv)
+
 
 #### Gao 固定面板补充参考检索
 
@@ -148,6 +156,9 @@ Esterase 固定面板另外按论文登记的编号核对 NCBI Protein/CDS 和 U
 表内各方法按自身具有分数且已测量的序列计算。相同候选子集的系数、各轮次统计、Top-K 实测覆盖和中位 MaxV 均另附。原始表未提供可核实的二元检测规则，应用评价限于连续读数排序。该面板有 0 条精确序列位于现行开放冻结库。
  [相关系数](fixed_b01_ppest/quantitative_correlations.csv) · [预算覆盖](fixed_b01_ppest/quantitative_topk.csv) · [各通道核验](fixed_b01_ppest/channel_receipt.json) · [作者试验与数据来源](https://www.biorxiv.org/content/10.64898/2026.06.02.729712v1.full)
 
+三个底物上，融合排序和任一单检查点的 Top-10 交集为 4–8 条，完整排序的 Spearman 相关为 0.441–0.988。汇总同时保留训练同源过滤前后的检查点重叠，模型间一致性尚无概率校准依据。 [五个检查点排名对照](fixed_b01_ppest/checkpoint_rank_agreement.csv)
+
+
 #### Huang 2015 固定面板补充检索
 
 UniProt 2026_04 与 214 条面板序列中的 190 条精确匹配。经 UniProt 和 UniParc 的公开 accession 链接，核对了 684 个 NCBI 蛋白编号，214 条面板序列拥有精确匹配的 NCBI 版本。4 个有映射的目标在这些 NCBI 版本内共找到 0 条方向性 Rhea 或完整 EC 注释候选。对照范围为已验证的 accession 关联。NCBI 记录级文献没有被当作特定实验的直接证据。 [序列映射](fixed_a02/ncbi_mapping.csv) · [注释收据](fixed_a02/ncbi_annotation_receipt.json)
@@ -161,7 +172,7 @@ R2 参考酶来自面板以外的直接实验注释，排除了与面板完全�
 | D-甘露糖-6-磷酸 | 107 | 16 | 91 | 45 | 62 |
 | D-果糖-6-磷酸 | 107 | 20 | 87 | 52 | 61 |
 
-A02 的 DRFP 结构匹配没有落入现有具备蛋白检索支撑的反应范围，因此 R1 的固定面板蛋白命中率不可估计。D-半乳糖-6-磷酸缺少精确 Rhea 对应及符合要求的参考。各 SFLD 亚组结果为观察到的覆盖，参考家族留出证据仍以纤维二糖为限。
+A02 的 DRFP 结构匹配没有落入现有具备蛋白检索支撑的反应范围，因此 R1 的固定面板蛋白命中率不可估计。D-半乳糖-6-磷酸缺少精确 Rhea 对应及符合要求的参考。各 SFLD 亚组结果为观察到的覆盖，当前没有该面板的亚组留出检索结果。
 
 [固定面板运行收据](fixed_a02/receipt.json) · [参考酶排查](fixed_a02/reference_audit.csv) · [UniProt 序列映射](fixed_a02/uniprot_mapping.csv) · [通道并集对照](fixed_a02_pairwise.csv) · [各 EzHit 检查点排序重叠](fixed_a02_ezhit_checkpoint_ablation.csv) · [实验阳性的检查点排名](fixed_a02_positive_ezhit_ranks.csv) · [Huang 2015](https://pubmed.ncbi.nlm.nih.gov/25848029/) · [独立拟南芥参考酶研究](https://pubmed.ncbi.nlm.nih.gov/23179445/)
 
@@ -213,6 +224,7 @@ python -m tools.phase3_ppest_panel
 python -m tools.phase3_ppest_compare references --online
 python -m tools.phase3_ppest_compare exposure
 python -m tools.phase3_ppest_compare evaluate
+python -m tools.phase3_yang_labels <Oxford GTPredict_All_Data.zip 或原始受体 XLS>
 python -m tools.phase3_benchmark_eligibility
 python -m tools.phase3_ablation_deliverables
 ```

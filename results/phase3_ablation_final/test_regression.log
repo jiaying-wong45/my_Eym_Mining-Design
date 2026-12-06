@@ -1,6 +1,6 @@
 test_active_connection_prefers_remote_even_with_notified_fallback (test_cci_connection.CciConnectionTests.test_active_connection_prefers_remote_even_with_notified_fallback) ... Using CCI GPU: NVIDIA H100 80GB HBM3
-CCI monitor: C:\Users\Administrator\AppData\Local\Temp\tmpra37uj2g\.cci-jobs\87a8b45df879bd8d8b32ae6b5590fed4690fa207e82a30d3e31ba10022eaf3b6\monitor.html
-CCI monitor URL: http://127.0.0.1:56758/
+CCI monitor: C:\Users\Administrator\AppData\Local\Temp\tmp63xqgpvt\.cci-jobs\87a8b45df879bd8d8b32ae6b5590fed4690fa207e82a30d3e31ba10022eaf3b6\monitor.html
+CCI monitor URL: http://127.0.0.1:51177/
 ok
 test_configured_proxy_can_route_alias (test_cci_connection.CciConnectionTests.test_configured_proxy_can_route_alias) ... ok
 test_result_extraction_does_not_duplicate_a_long_output_prefix (test_cci_connection.CciConnectionTests.test_result_extraction_does_not_duplicate_a_long_output_prefix) ... ok
@@ -131,6 +131,8 @@ test_verified_cis_3_literature_record_keeps_product_stereochemistry (test_open_r
 test_verified_structural_site_changes_ranking_only_for_supported_cases (test_open_reactions.OpenReactionTests.test_verified_structural_site_changes_ranking_only_for_supported_cases) ... ok
 test_corrupt_archive_cannot_enter_scan (test_pfam_release_transfer.PfamReleaseTransferTests.test_corrupt_archive_cannot_enter_scan) ... ok
 test_retries_missing_ranges_without_restarting_finished_ranges (test_pfam_release_transfer.PfamReleaseTransferTests.test_retries_missing_ranges_without_restarting_finished_ranges) ... ok
+test_removing_one_of_two_channels_that_share_a_positive_keeps_the_hit (test_phase3_assay_ablation.FixedPanelAblationTests.test_removing_one_of_two_channels_that_share_a_positive_keeps_the_hit) ... ok
+test_unavailable_export_is_different_from_an_empty_candidate_set (test_phase3_assay_ablation.FixedPanelAblationTests.test_unavailable_export_is_different_from_an_empty_candidate_set) ... ok
 test_annotation_projection_uses_exact_sequence_and_preserves_both_sources (test_phase3_frozen.FrozenRetrievalTests.test_annotation_projection_uses_exact_sequence_and_preserves_both_sources) ... ok
 test_cached_hmmer_reference_links_match_by_profile_and_keep_coordinates (test_phase3_frozen.FrozenRetrievalTests.test_cached_hmmer_reference_links_match_by_profile_and_keep_coordinates) ... ok
 test_similarity_keeps_structure_and_direction_separate_from_frozen_association (test_phase3_frozen.FrozenRetrievalTests.test_similarity_keeps_structure_and_direction_separate_from_frozen_association) ... ok
@@ -185,6 +187,6 @@ test_rate_limit_waits_for_retry_after (test_uniprot_paging.UniProtPaginationTest
 test_resume_reads_saved_pages_and_follows_every_cursor (test_uniprot_paging.UniProtPaginationTests.test_resume_reads_saved_pages_and_follows_every_cursor) ... ok
 
 ----------------------------------------------------------------------
-Ran 177 tests in 25.705s
+Ran 179 tests in 24.480s
 
 OK

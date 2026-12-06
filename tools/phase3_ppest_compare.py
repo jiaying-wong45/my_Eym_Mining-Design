@@ -26,7 +26,7 @@ from enzyme_miner.multichannel import AGENT_CONFIG, DRFP_INDEX
 from enzyme_miner.ncbi_candidates import EUTILS, fasta_records
 from enzyme_miner.sources import digest, write_json
 from tools.phase3_a02_retrieval import BENCHMARK, pfam_inputs, sha, verified_download
-from tools.phase3_ablation import ordered_groups, scores_by_channel, take, write_csv
+from tools.phase3_ablation import checkpoint_metrics, ordered_groups, scores_by_channel, take, write_csv
 from tools.phase3_assay_exposure import MEMBERS
 from tools.phase3_gao_references import exact_reaction_audit, execute_search, reference_inputs
 from tools.phase3_ppest_panel import REPORT, WORK
@@ -193,6 +193,7 @@ def evaluate():
             if row["author_mean_maxv"]:
                 activity[row["query_id"]][row["sequence_sha256"]] = (float(row["author_mean_maxv"]), row["experimental_round"])
     correlations, topk = [], []
+    checkpoint_tables = defaultdict(list)
     for query in queries:
         run_path = REPORT / query / "result.json"
         if digest(run_path) != source["assays"][query]["r2_run_receipt"]["result_sha256"]:
@@ -209,6 +210,10 @@ def evaluate():
         shared = set(ranks["R2a"]) & set(ranks["R2b"])
         scopes = {"all": set(scores), "archive_homology_filtered": set(scores) - excluded,
                   "joint_native_score_coverage": shared, "joint_coverage_homology_filtered": shared - excluded}
+        native_predictions = {key: entry["scores"][query] for key, entry in scores.items()}
+        for scope in ("all", "archive_homology_filtered"):
+            checkpoint_metrics(checkpoint_tables, {"dataset_id": "B01", "assay_id": query, "scope": scope},
+                               native_predictions, scopes[scope], {})
         for method, values in ranks.items():
             for scope, keep in scopes.items():
                 for cohort in ("all", "1", "2"):
@@ -226,7 +231,7 @@ def evaluate():
                     continue
                 groups = ordered_groups({key: score for key,score in values.items() if key in keep})
                 measured = activity[query]
-                for k in (10, 50, 100, 500):
+                for k in (5, 10, 20, 50, 100, 500):
                     picked, ties = take(groups, k)
                     present = picked & measured.keys()
                     topk.append({"assay_id": query, "method": method, "scope": scope, "top_k": k,
@@ -235,12 +240,16 @@ def evaluate():
                         "median_author_mean_maxv": median(measured[key][0] for key in present) if present else None})
     write_csv(REPORT / "quantitative_correlations.csv", correlations)
     write_csv(REPORT / "quantitative_topk.csv", topk)
+    checkpoint_path = REPORT / "checkpoint_rank_agreement.csv"
+    checkpoint_rows = checkpoint_tables["ezhit_checkpoint_ablation"]
+    write_csv(checkpoint_path, checkpoint_rows)
     write_json(REPORT / "evaluation_receipt.json", {"model_contract": model, "panel_library_sha256": library_sha,
         "candidate_count": len(scores), "archive_homology_removed": len(excluded),
         "archive_reaction_exposure": exposure["counts"], "correlation_rows": len(correlations), "topk_rows": len(topk),
         "checkpoint_output_count": len(model["checkpoints"]), "binary_label_metrics": "not_estimable_author_threshold_absent",
         "interpretation": "continuous MaxV ranking; a single family cohort; homology-filtered estimates may retain reaction exposure",
-        "correlation_sha256": digest(REPORT / "quantitative_correlations.csv"), "topk_sha256": digest(REPORT / "quantitative_topk.csv")})
+        "correlation_sha256": digest(REPORT / "quantitative_correlations.csv"), "topk_sha256": digest(REPORT / "quantitative_topk.csv"),
+        "checkpoint_agreement_rows": len(checkpoint_rows), "checkpoint_agreement_sha256": digest(checkpoint_path)})
 
 
 if __name__ == "__main__":

@@ -1,0 +1,28 @@
+{
+  "source": "https://ora.ox.ac.uk/objects/uuid:1b174bc0-4058-4057-8db4-59872c2b6d99",
+  "paper": "https://doi.org/10.1038/s41589-018-0154-9",
+  "member": "GTPredict_All_Data/Arabidopsis dataset/Acceptor Activity Plots with Tree.xls",
+  "member_sha256": "4503aa6987eaec7dad6d0b96fead5613d169730e7e2952b3605ff110e0f45e30",
+  "member_crc32": "2e319f50",
+  "member_bytes": 424960,
+  "sheet": "acceptors-full-cleaned up",
+  "frozen_local_test_archive_sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+  "base_observations_sha256": "2313b895174ed51adb3954e845e049f597ee2a73631a1231ca5ecd1f7cf22ad2",
+  "overlay_sha256": "488aaff21e5e38fa1ee4c1bcb0ecf9357ca866b6815df61f9c7bd305a14196d1",
+  "counts_with_overlay": {
+    "not_detected": 3447,
+    "unmeasured": 556,
+    "ambiguous": 91,
+    "detected": 820
+  },
+  "exact_linked_cells": 4823,
+  "total_entries": 4914,
+  "native_verified_state_counts": {
+    "not_detected": 3447,
+    "unmeasured": 556,
+    "detected": 820
+  },
+  "unresolved_enzyme_entries": 91,
+  "donor": "Author donor sheets lack an exact machine-readable enzyme-axis join; fixed donor labels remain unchanged.",
+  "scope": "categorical substrate-level measurements; complete structural products have not been linked"
+}

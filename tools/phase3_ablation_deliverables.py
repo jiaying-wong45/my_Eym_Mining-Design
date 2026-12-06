@@ -58,6 +58,8 @@ def checks(root):
 
 def additional_tables(root):
     audit = root / "testset_audit"
+    manifest_path = audit / "dataset_manifest.csv"
+    datasets = read(audit, manifest_path.name)
     library, _ = library_context(CURRENT_LIBRARY)
     positives, missing = defaultdict(set), defaultdict(int)
     with (audit / "observations.jsonl").open(encoding="utf-8") as source:
@@ -70,7 +72,7 @@ def additional_tables(root):
             else:
                 missing[row["dataset_id"]] += 1
     coverage = []
-    for row in read(root, "testset_audit/dataset_manifest.csv"):
+    for row in datasets:
         dataset = row["dataset_id"]
         all_seq = positives[dataset]
         present = all_seq & library["proteins"].keys()
@@ -79,6 +81,20 @@ def additional_tables(root):
             "reported_detected_rows_without_sequence": missing[dataset], "coverage": len(present)/len(all_seq) if all_seq else None,
             "interpretation": "database representation; target/assay alignment assessed separately"})
     write_csv(root / "positive_search_space_coverage.csv", coverage)
+    yang_path = audit / "yang_acceptor_label_receipt.json"
+    if yang_path.is_file():
+        yang = json.loads(yang_path.read_bytes())
+        eligibility = json.loads((audit / "benchmark_eligibility_receipt.json").read_bytes())
+        if eligibility["acceptor_label_overlay_sha256"] != yang["overlay_sha256"]:
+            raise ValueError("The eligibility table does not reflect the verified GAR labels")
+        acceptor = next(row for row in datasets if row["dataset_id"] == "A10")
+        if sum(yang["counts_with_overlay"].values()) != int(acceptor["observation_rows"]):
+            raise ValueError("The GAR label counts do not reconcile with the original panel")
+        for key in ("detected", "not_detected", "unmeasured", "ambiguous", "proposed", "invalid"):
+            acceptor[key] = yang["counts_with_overlay"].get(key, 0)
+        acceptor.update(label_status="source_observations_with_original_gar_overlay",
+                        label_overlay_sha256=yang["overlay_sha256"])
+        write_csv(manifest_path, datasets)
     by_m = defaultdict(list)
     for row in read(root, "recall_macro.csv"):
         by_m[row["mode"],row["method"],row["k"]].append((row["dataset_id"], float(row["macro_recall"])))
@@ -143,6 +159,21 @@ def workbook_data(root):
         tables.append(("B01 定量", ppest, ("assay_id", "method", "scope", "author_round", "measured_eligible",
                                             "paired_records", "spearman", "kendall", "status")))
         numeric.update({"measured_eligible", "paired_records", "spearman", "kendall"})
+    if (root / "fixed_b01_ppest/checkpoint_rank_agreement.csv").is_file():
+        tables.append(("B01 检查点", "fixed_b01_ppest/checkpoint_rank_agreement.csv",
+                       ("assay_id", "scope", "left", "right", "top_k", "spearman", "left_n", "right_n",
+                        "intersection", "jaccard", "left_exclusive_all_checkpoint_lists")))
+        numeric.update({"spearman", "left_exclusive_all_checkpoint_lists"})
+    if (root / "fixed_panel_pairwise.csv").is_file():
+        tables.extend([
+            ("固定面板两两组合", "fixed_panel_pairwise.csv",
+             ("dataset_id", "assay_id", "pair", "status", "observed_channels", "candidates", "detected", "not_detected",
+              "unlabelled", "label_coverage", "recall", "detected_shared", "detected_left_only", "detected_right_only")),
+            ("固定面板移除通道", "fixed_panel_leave_one_out.csv",
+             ("dataset_id", "assay_id", "removed_channel", "status", "observed_channels", "unavailable_channels",
+              "candidates", "detected", "lost_candidates", "lost_detected", "lost_positive_families")),
+        ])
+        numeric.update({"lost_detected", "detected_shared", "detected_left_only", "detected_right_only"})
     return [{"sheet": name, "headers": list(fields), "rows": [[number(row.get(field)) if field in numeric else row.get(field) or None
              for field in fields] for row in read(root, file)]} for name,file,fields in tables]
 
@@ -235,7 +266,7 @@ def report(root, rates):
         "能互为替补。两条阳性在 R0 由相关功能和编号映射证据进入，归档中的目标反应精确注释标记均为否。R2 提供序列比对与结构域位置。")
     out = ["", "## 实测评价与数据审计", "",
         f"原始压缩包 SHA-256 为 `{archive['sha256']}`。清点了 {archive['dataset_count']} 个来源、{archive['nested_files']} 个嵌套文件，ZIP 保留在本地审计目录。原始来源、文件格式、路径、表头、工作表或标签规则记录在审计表中。", "",
-        f"从包内数据标准化了 {sum(int(row['observation_rows'] or 0) for row in data):,} 行源观察。它们包含同一条件下的重复读数、阈值未确定的数值记录和无法完成配对的观察。B02 归入 A05/A06 的同源研究，A09/A10 保留原表等级和空白，无法区分的零值保留为含义未定。A01 的零值与空白分别表示实验未检出和未测量，A02 采用原吸光度阈值 0.2 并保留 0.03 阈值不确定性。", "",
+        f"从包内数据标准化了 {sum(int(row['observation_rows'] or 0) for row in data):,} 行源观察。它们包含同一条件下的重复读数、阈值未确定的数值记录和无法完成配对的观察。B02 归入 A05/A06 的同源研究，糖基转移酶保留原表等级、有证据的未测位置和仍无法判定的记录。A01 的零值与空白分别表示实验未检出和未测量，A02 采用原吸光度阈值 0.2 并保留 0.03 阈值不确定性。", "",
         f"EzHit 训练和验证成员合计 {sum(training['rows_per_member'].values()):,} 行。与 {training['audited_sequence_keys']:,} 条可核对序列比较，{training['unique_exact_sequence_hits']} 条发现精确重合。已核验子面板沿用既有规范化反应收据，扩展记录的反应、底物及配对重合按原字符串匹配。没有足够证据确认新的完全独立外部子集。", ""]
     homology_receipt = root / "testset_audit/training_homology_receipt.json"
     if homology_receipt.is_file():
@@ -251,6 +282,18 @@ def report(root, rates):
             f"其中 {proof['task_with_label_sequence_reaction']} 个任务组至少有一条记录同时具备明确标签、完整序列和有方向的反应式，"
             f"{proof['historical_fixed_tasks']} 个任务组属于历史固定面板。条件签名和检索状态分别登记。"
             " [逐任务适用性](testset_audit/benchmark_eligibility_by_task.csv) · [核验收据](testset_audit/benchmark_eligibility_receipt.json)", ""])
+    yang_path = root / "testset_audit/yang_acceptor_label_receipt.json"
+    if yang_path.is_file():
+        yang = json.loads(yang_path.read_bytes())
+        counts = yang["native_verified_state_counts"]
+        out.extend([f"糖基转移酶受体面板按酶编号和底物编号及名称核对了 Oxford 原始 GAR 工作表。"
+            f"{yang['exact_linked_cells']:,}/{yang['total_entries']:,} 个位置获得原表支持，"
+            f"其中 {counts['unmeasured']} 个零值对应无填色的空白，{counts['not_detected']:,} 个红色位置表示实验未检出。"
+            f"剩余 {yang['unresolved_enzyme_entries']} 个位置缺少可核对的原表酶编号。"
+            "供体工作表的酶顺序未获得明确的编号映射，供体记录沿用原有保守判定。"
+            "这些原表标签属于底物筛选，缺少可链接的完整有向产物结构，暂未纳入四通道反应命中率。"
+            " [逐单元格核对表](testset_audit/yang_acceptor_label_overlay.csv) · [原表收据](testset_audit/yang_acceptor_label_receipt.json)"
+            f" · [原作者档案]({yang['source']}) · [论文实验方法]({yang['paper']})", ""])
     out.extend(["### 开放模式的实际命中", "",
         "| Rhea | 方法 | 候选 | 实验检出 | 实验未检出 | 无对应标签 | 标签覆盖 | 已测中的阳性比例 | 召回 |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
@@ -271,6 +314,21 @@ def report(root, rates):
     phosphates = [row for row in rates if row.get("dataset_id") == "A02" and row["method"] == "R3_threshold_0.5"]
     if phosphates:
         out.extend(["", f"固定的 0.5 模型阈值在 A02 五项任务共返回 {sum(int(r['candidates']) for r in phosphates)} 条候选。每项任务的排序与标签匹配仍可从 Top-K 表核对。"])
+    if (root / "fixed_panel_pairwise.csv").is_file():
+        pairs = read(root, "fixed_panel_pairwise.csv")
+        leave = read(root, "fixed_panel_leave_one_out.csv")
+        full_tasks = [row for row in leave if not row["removed_channel"] and row["status"] == "estimable"]
+        losses = [row for row in leave if row["dataset_id"] == "A02" and row["removed_channel"] == "R2"
+                  and row["status"] == "observed_channels_only" and int(row["lost_detected"]) > 0]
+        out.extend(["", f"逐任务固定面板对照列出 {len(pairs)} 项两两组合，其中 "
+                    f"{sum(row['status'] == 'estimable' for row in pairs)} 项有两侧的可比候选结果。"
+                    f"共有 {len(full_tasks)} 项任务具备四条通道的候选结果。"
+                    "其余移除对照只描述已拿到候选结果的通道，缺失候选导出的位置保留不可估计。"])
+        if losses:
+            out.append("在 Huang 面板有 R2 输出的四项糖磷酸水解任务，"
+                       "以已输出候选的 R0、R2 和阈值版 R3 为比较范围，移除 R2 分别失去 "
+                       + "、".join(row["lost_detected"] for row in losses) + " 条实测阳性。")
+        out.extend(["", "[固定面板两两组合](fixed_panel_pairwise.csv) · [固定面板移除通道](fixed_panel_leave_one_out.csv)", ""])
     gao_path = root / "fixed_a00_references/receipt.json"
     if gao_path.is_file():
         gao = json.loads(gao_path.read_bytes())
@@ -345,6 +403,16 @@ def report(root, rates):
             " [相关系数](fixed_b01_ppest/quantitative_correlations.csv) · [预算覆盖](fixed_b01_ppest/quantitative_topk.csv)"
             " · [各通道核验](fixed_b01_ppest/channel_receipt.json)"
             f" · [作者试验与数据来源]({native['paper']})"])
+        if (ppest_dir / "checkpoint_rank_agreement.csv").is_file():
+            top = [row for row in read(ppest_dir, "checkpoint_rank_agreement.csv")
+                   if row["scope"] == "all" and row["left"] == "fusion" and row["right"] != "fusion" and row["top_k"] == "10"]
+            top_intersections = [int(row["intersection"]) for row in top]
+            ranks = [float(row["spearman"]) for row in top]
+            out.extend(["", f"三个底物上，融合排序和任一单检查点的 Top-10 交集为 "
+                        f"{min(top_intersections)}–{max(top_intersections)} 条，完整排序的 Spearman 相关为 "
+                        f"{min(ranks):.3f}–{max(ranks):.3f}。"
+                        "汇总同时保留训练同源过滤前后的检查点重叠，模型间一致性尚无概率校准依据。"
+                        " [五个检查点排名对照](fixed_b01_ppest/checkpoint_rank_agreement.csv)", ""])
     a02_path = root / "fixed_a02/receipt.json"
     if a02_path.is_file():
         a02 = json.loads(a02_path.read_bytes())
@@ -374,7 +442,7 @@ def report(root, rates):
             row = r2.get(assay)
             metrics = [row[k] for k in ("candidates", "detected", "not_detected", "eligible_positives")] if row else ["不可估计"]*4
             out.append("| " + " | ".join([substrates[assay], *metrics, str(item["drfp"]["strict_structural_matches"])]) + " |")
-        out.extend(["", "A02 的 DRFP 结构匹配没有落入现有具备蛋白检索支撑的反应范围，因此 R1 的固定面板蛋白命中率不可估计。D-半乳糖-6-磷酸缺少精确 Rhea 对应及符合要求的参考。各 SFLD 亚组结果为观察到的覆盖，参考家族留出证据仍以纤维二糖为限。", "",
+        out.extend(["", "A02 的 DRFP 结构匹配没有落入现有具备蛋白检索支撑的反应范围，因此 R1 的固定面板蛋白命中率不可估计。D-半乳糖-6-磷酸缺少精确 Rhea 对应及符合要求的参考。各 SFLD 亚组结果为观察到的覆盖，当前没有该面板的亚组留出检索结果。", "",
             "[固定面板运行收据](fixed_a02/receipt.json) · [参考酶排查](fixed_a02/reference_audit.csv) · [UniProt 序列映射](fixed_a02/uniprot_mapping.csv) · [通道并集对照](fixed_a02_pairwise.csv) · [各 EzHit 检查点排序重叠](fixed_a02_ezhit_checkpoint_ablation.csv) · [实验阳性的检查点排名](fixed_a02_positive_ezhit_ranks.csv) · [Huang 2015](https://pubmed.ncbi.nlm.nih.gov/25848029/) · [独立拟南芥参考酶研究](https://pubmed.ncbi.nlm.nih.gov/23179445/)"])
         at_ten = {(row["assay_id"], row["method"]): row for row in read(root, "precision_at_k.csv")
                   if row["dataset_id"] == "A02" and row["k"] == "10" and row["precision_status"] == "estimable"}
@@ -415,6 +483,7 @@ def report(root, rates):
         "python -m tools.phase3_gao_references --online", "python -m tools.phase3_assay_evaluation",
         "python -m tools.phase3_ppest_panel", "python -m tools.phase3_ppest_compare references --online",
         "python -m tools.phase3_ppest_compare exposure", "python -m tools.phase3_ppest_compare evaluate",
+        "python -m tools.phase3_yang_labels <Oxford GTPredict_All_Data.zip 或原始受体 XLS>",
         "python -m tools.phase3_benchmark_eligibility", "python -m tools.phase3_ablation_deliverables", "```", ""])
     path.write_text(current.rstrip()+"\n"+"\n".join(out),encoding="utf-8")
 

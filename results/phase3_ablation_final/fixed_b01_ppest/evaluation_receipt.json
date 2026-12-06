@@ -91,10 +91,12 @@
     }
   ],
   "correlation_rows": 288,
-  "topk_rows": 192,
+  "topk_rows": 288,
   "checkpoint_output_count": 5,
   "binary_label_metrics": "not_estimable_author_threshold_absent",
   "interpretation": "continuous MaxV ranking; a single family cohort; homology-filtered estimates may retain reaction exposure",
   "correlation_sha256": "95e3b82ed808a04de2752908fa5faba149538041f04e8f05db8b57971ab13f6a",
-  "topk_sha256": "a1325618a32cd18f5549fdd58620ab316c1986612b5e2eef7f8fe2b3add8d73d"
+  "topk_sha256": "0d89d2443bf67eec650bcd09460b9e1648a8a4156694310fc6215606c39f00d3",
+  "checkpoint_agreement_rows": 864,
+  "checkpoint_agreement_sha256": "c5e5cb3955620c5ddab3da870ff9c7a4d4f9e1471df29caeb1403b744404044d"
 }
