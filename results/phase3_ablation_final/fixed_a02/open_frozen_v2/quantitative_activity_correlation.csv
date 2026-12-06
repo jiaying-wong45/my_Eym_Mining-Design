@@ -1,0 +1,19 @@
+﻿mode,dataset_id,scope,assay_id,rhea,exposure,method,paired_readouts,status,units,spearman,kendall
+open,A02,phase3-industrial-four-species-v2,d_ribose_5_phosphate_hydrolysis,29471,retrospective,R1,0,not_estimable,,,
+open,A02,phase3-industrial-four-species-v2,d_ribose_5_phosphate_hydrolysis,29471,retrospective,R2a,0,not_estimable,,,
+open,A02,phase3-industrial-four-species-v2,d_ribose_5_phosphate_hydrolysis,29471,retrospective,R2b,3,,relative absorbance at 650 nm,0.5,0.33333333333333337
+open,A02,phase3-industrial-four-species-v2,d_ribose_5_phosphate_hydrolysis,29471,retrospective,R3,13,,relative absorbance at 650 nm,0.3593663324851425,0.2668802563418119
+open,A02,phase3-industrial-four-species-v2,d_galactose_6_phosphate_hydrolysis,,retrospective,R1,0,not_estimable,,,
+open,A02,phase3-industrial-four-species-v2,d_galactose_6_phosphate_hydrolysis,,retrospective,R3,13,,relative absorbance at 650 nm,-0.3788668311471269,-0.2668802563418119
+open,A02,phase3-industrial-four-species-v2,d_glucose_6_phosphate_hydrolysis,16689,retrospective,R1,0,not_estimable,,,
+open,A02,phase3-industrial-four-species-v2,d_glucose_6_phosphate_hydrolysis,16689,retrospective,R2a,0,not_estimable,,,
+open,A02,phase3-industrial-four-species-v2,d_glucose_6_phosphate_hydrolysis,16689,retrospective,R2b,3,,relative absorbance at 650 nm,0.5,0.33333333333333337
+open,A02,phase3-industrial-four-species-v2,d_glucose_6_phosphate_hydrolysis,16689,retrospective,R3,13,,relative absorbance at 650 nm,0.049450549450549455,0.0
+open,A02,phase3-industrial-four-species-v2,d_mannose_6_phosphate_hydrolysis,28554,retrospective,R1,0,not_estimable,,,
+open,A02,phase3-industrial-four-species-v2,d_mannose_6_phosphate_hydrolysis,28554,retrospective,R2a,0,not_estimable,,,
+open,A02,phase3-industrial-four-species-v2,d_mannose_6_phosphate_hydrolysis,28554,retrospective,R2b,3,,relative absorbance at 650 nm,0.5,0.33333333333333337
+open,A02,phase3-industrial-four-species-v2,d_mannose_6_phosphate_hydrolysis,28554,retrospective,R3,13,,relative absorbance at 650 nm,0.09750249330992238,0.08006407690254357
+open,A02,phase3-industrial-four-species-v2,d_fructose_6_phosphate_hydrolysis,28558,retrospective,R1,0,not_estimable,,,
+open,A02,phase3-industrial-four-species-v2,d_fructose_6_phosphate_hydrolysis,28558,retrospective,R2a,0,not_estimable,,,
+open,A02,phase3-industrial-four-species-v2,d_fructose_6_phosphate_hydrolysis,28558,retrospective,R2b,3,,relative absorbance at 650 nm,0.5,0.33333333333333337
+open,A02,phase3-industrial-four-species-v2,d_fructose_6_phosphate_hydrolysis,28558,retrospective,R3,13,,relative absorbance at 650 nm,0.288858595137383,0.24516639269394183

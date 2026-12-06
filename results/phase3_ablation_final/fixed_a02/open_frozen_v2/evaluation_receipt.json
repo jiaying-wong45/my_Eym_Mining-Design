@@ -1,0 +1,76 @@
+{
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "assay_evidence_receipt_sha256": "505d14f487f2de0bbd498f24aaf502012e0dfea5addd4aeb2e708f6033514005",
+  "retrieval_sha256": "0dda44088d2a3b9454b6f0d17ddb5b8838084f4df5da0fa65246b48de676dbf8",
+  "model": {
+    "database_sha256": "389689b12dcc32542ab830f511fd17184c3861d11c9c62deeabddcad1b8c714e",
+    "contract_sha256": "3635c6def72e2ccd52c0725b900fc852e1910808dfe4f7ba746373262e0cd2ad",
+    "source_library_sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "assets": {
+      "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+      "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+      "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+      "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+      "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+      "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+      "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+      "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+      "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+      "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+      "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+      "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+    },
+    "revisions": {
+      "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+      "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+      "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+    },
+    "reaction_features": {
+      "standardize_smiles": true,
+      "uncharge": true,
+      "filter_charged_single_atom": true
+    },
+    "feature_versions": {
+      "recipe": "native_full_fp32_author_reaction_v1",
+      "rdkit": "2026.9.2",
+      "drfp": "0.3.7"
+    },
+    "checkpoints": [
+      "checkpoints/binarycls_best_val_seed40.pt",
+      "checkpoints/binarycls_best_val_seed41.pt",
+      "checkpoints/binarycls_best_val_seed42.pt",
+      "checkpoints/binarycls_best_val_seed43.pt",
+      "checkpoints/binarycls_best_val_seed44.pt"
+    ],
+    "precision": "float32",
+    "original_author_input_limit_aa": 1022,
+    "source_bundle_proteins": 18050
+  },
+  "fixed_database_sha256": "c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e",
+  "exact_score_reuse_sequences": 13,
+  "status": "retrospective",
+  "files": {
+    "assay_search_space_audit.csv": "a54afa7d741d42cb9ec8b0b0fad5c6e2ebc0978d2d5198e01c64a790661455c5",
+    "channel_completion.csv": "270682d06d9e02af6e74b2197f602bc7760002838a31f0ce1330d1cd31c8ddbf",
+    "training_exposure_sensitivity.csv": "2aa72684359086a73466d9bd2c5a3127871ca7f542c7ba6744fff2313e8ea1dc",
+    "fixed_panel_pairwise.csv": "1e50e08584b4c97c8cffacc8c6cbbb88a61e1344fd9e8c5b34f673d02b6e812b",
+    "fixed_panel_leave_one_out.csv": "04b3fa766abeec688446b7d76d13ac32544f348a531d3203b1b0376ba67083b6",
+    "topk_comparison.csv": "ca8d4602500555419c23c2a261724dc8d4ef02791e9abc2ade278e124ac5d115",
+    "experimental_hit_rate.csv": "6ecd75f8c657a8fa1abc8327fe1d9175da2d31d588589031bab21b0f92ebe300",
+    "family_generalization.csv": "b5e96c950f35e4d8b3166077f1ef999406f93baced2fc63c2878a320caa2a341",
+    "recall_at_k.csv": "946ef6bc1bebc43073057f1ea1f247542def1392049ef87270036f05ac9ab253",
+    "precision_at_k.csv": "db23ee67588038df65a9ce77754a1d5424340bce6d150d3bc4736ed2fc678bcf",
+    "mrr_results.csv": "fd780719e115d2a426a3eb5ab7bcb633f2d78944b2ac73038a89079e9cf41a8f",
+    "quantitative_activity_correlation.csv": "dc3a642bbd8353ce2e0d24c6da0d88f154c6cc364537dc18046d1546544d84a1",
+    "ezhit_checkpoint_ablation.csv": "0fb11bf8e39d2eee4b676df730150217328c1ee3897a0be559522624ffeb90e7",
+    "positive_ezhit_ranks.csv": "c152edafcfa21dc165f79f8c79a005702e89f3f074abab727fc7d95f810d07ef",
+    "historical_assay_labels.csv": "4da1af52e4cab1d6e89861e9336c2a002087770e7bd9d176fb542a82e095445f"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "fixed_receipt_sha256": "daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc",
+  "fixed_score_database_sha256": "c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e",
+  "query_sha256": "4ef9610ec50b5e2ad910883090c09da6bd2c3c0bc3578a020d634a4f054e5bc5",
+  "expected_reuse_count": 13,
+  "query_ids": [
+    "d_fructose_6_phosphate_hydrolysis",
+    "d_galactose_6_phosphate_hydrolysis",
+    "d_glucose_6_phosphate_hydrolysis",
+    "d_mannose_6_phosphate_hydrolysis",
+    "d_ribose_5_phosphate_hydrolysis"
+  ],
+  "experimental_label_usage": "After retrieval only. Join on full sequence SHA-256 and exact reaction input."
+}

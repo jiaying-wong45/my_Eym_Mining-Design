@@ -203,6 +203,23 @@ A02 的 DRFP 结构匹配没有落入现有具备蛋白检索支撑的反应范�
 训练或验证归档发现 5 条精确序列重合，按同源阈值共剔除 21 条。三个反应都有正向训练暴露，过滤后的结果属于敏感性分析。现行开放库覆盖该固定面板的 2 条序列。二分类沿用 Goldman 原处理规则。原始筛选的温度、pH 和读数单位仍待核对。 [A03 固定面板命中](fixed_a03_li/experimental_hit_rate.csv) · [Top-K](fixed_a03_li/precision_at_k.csv) · [逐对暴露](fixed_a03_li/sequence_reaction_exposure.csv) · [移除通道](fixed_a03_li/fixed_panel_leave_one_out.csv) · [检索收据](fixed_a03_li/retrieval_receipt.json) · [Li 2020](https://doi.org/10.1021/acscatal.0c01895)
 
 
+#### Huang 2015 糖磷酸开放式回测
+
+五个反应使用同一 18,050 条冻结库。逐序列和反应核对复用了 13 条固定面板的原生 EzHit 输出。
+
+| 反应 | 实验阳性在库 / 全部 | R0 候选 / 检出 | R1 候选 / 检出 | R2 候选 / 检出 | R3 候选 / 检出 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| D-核糖-5-磷酸 | 5 / 52 | 0 / 0 | 0 / 0 | 28 / 2 | 4177 / 0 |
+| D-半乳糖-6-磷酸 | 3 / 32 | 不可估计 | 0 / 0 | 不可估计 | 1097 / 0 |
+| D-葡萄糖-6-磷酸 | 5 / 46 | 0 / 0 | 0 / 0 | 56 / 2 | 1052 / 0 |
+| D-甘露糖-6-磷酸 | 5 / 45 | 0 / 0 | 0 / 0 | 28 / 2 | 1650 / 0 |
+| D-果糖-6-磷酸 | 6 / 52 | 0 / 0 | 0 / 0 | 28 / 2 | 200 / 0 |
+
+完整四通道可比的 4 个反应共召回 8/21 个库内实测阳性配对。半乳糖-6-磷酸有完整反应式，缺少精确 Rhea 映射与独立参考酶，仅评价 R1 化学检索和 R3。R0 的数据范围为冻结库已有注释。 [开放命中](fixed_a02/open_frozen_v2/experimental_hit_rate.csv) · [通道状态](fixed_a02/open_frozen_v2/channel_completion.csv) · [移除通道](fixed_a02/open_frozen_v2/fixed_panel_leave_one_out.csv) · [训练暴露敏感性](fixed_a02/open_frozen_v2/training_exposure_sensitivity.csv)
+
+CCI 中断后从原评分库续跑，对已回传的 15,087 条断点记录逐条比对。独立目录逐字节重建了 16 个评价文件。 [断点核验](fixed_a02/open_frozen_v2/recovery_receipt.json) · [离线复验](fixed_a02/open_frozen_v2/offline_replay_validation.json)
+
+
 #### Li 2020 转氨酶开放式对照
 
 三个反应使用同一 18,050 条冻结库。EzHit 在 CCI 完成 18,050 条全长序列的五检查点评分，其中 2 条和固定面板的既有评分逐项一致。R2 使用同一蛋白库的 MMseqs2 和已核验的全 Pfam-A 扫描。

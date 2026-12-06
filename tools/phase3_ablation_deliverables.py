@@ -114,6 +114,18 @@ def additional_tables(root):
                 by_method[row["method"], row["k"]].append(float(row["recall"]))
         for (method, k), values in by_method.items():
             by_m[mode, method, k].append(("A03", mean(values)))
+    a02_open = root / "fixed_a02/open_frozen_v2"
+    if (a02_open / "evaluation_receipt.json").is_file():
+        receipt = json.loads((a02_open / "evaluation_receipt.json").read_bytes())
+        recall_name = "recall_at_k.csv"
+        if digest(a02_open / recall_name) != receipt["files"][recall_name]:
+            raise ValueError("A02 open Top-K results differ from the assay receipt")
+        by_method = defaultdict(list)
+        for row in read(a02_open, recall_name):
+            if row["recall"]:
+                by_method[row["method"], row["k"]].append(float(row["recall"]))
+        for (method, k), values in by_method.items():
+            by_m["open", method, k].append(("A02", mean(values)))
     write_csv(root / "overall_dataset_macro.csv", [{"mode": mode, "method": method, "top_k": k,
         "datasets": ";".join(ds for ds,_ in rows), "dataset_count": len(rows),
         "equal_weight_dataset_macro_recall": mean(value for _,value in rows)} for (mode,method,k),rows in sorted(by_m.items())])
@@ -142,6 +154,10 @@ def additional_tables(root):
                 "with no fixed-roster protein export; "
                 f"R2 both engines completed for {counts['R2', 'complete']} assays"
             )
+            if (a02_open / "evaluation_receipt.json").is_file():
+                row["open_retrieval_existing_runs"] = (
+                    "Five frozen open assays with exact-matched labels; R0 and R2 availability depends on assay"
+                )
         if row["dataset_id"] == "A01" and (root / "fixed_a01_ncbi/receipt.json").is_file():
             a01 = json.loads((root / "fixed_a01_ncbi/receipt.json").read_bytes())
             row["fixed_panel_status"] = (
@@ -219,6 +235,18 @@ def workbook_data(root):
         numeric.update({"unique_candidates", "unique_detected", "frozen_proteins", "experiment_sequences",
                         "experiment_sequences_in_library", "experiment_positives", "positive_in_library",
                         "positive_outside_library", "positive_coverage"})
+    open_a02 = "fixed_a02/open_frozen_v2/"
+    if (root / (open_a02 + "evaluation_receipt.json")).is_file():
+        tables.extend([
+            ("A02 开放式命中", open_a02 + "experimental_hit_rate.csv",
+             ("assay_id", "rhea", "method", "candidates", "detected", "not_detected", "unlabelled",
+              "label_coverage", "eligible_positives", "recall", "unique_candidates", "unique_detected")),
+            ("A02 开放阳性覆盖", open_a02 + "assay_search_space_audit.csv",
+             ("assay_id", "rhea", "scope_proteins", "measured_in_library", "historical_positives",
+              "positive_in_library", "positive_outside_library")),
+        ])
+        numeric.update({"unique_candidates", "unique_detected", "scope_proteins", "measured_in_library",
+                        "historical_positives", "positive_in_library", "positive_outside_library"})
     return [{"sheet": name, "headers": list(fields), "rows": [[number(row.get(field)) if field in numeric else row.get(field) or None
              for field in fields] for row in read(root, file)]} for name,file,fields in tables]
 
@@ -550,6 +578,49 @@ def report(root, rates):
             " · [逐对暴露](fixed_a03_li/sequence_reaction_exposure.csv) · [移除通道](fixed_a03_li/fixed_panel_leave_one_out.csv)"
             " · [检索收据](fixed_a03_li/retrieval_receipt.json)"
             f" · [Li 2020]({source['paper']})", ""])
+    open_a02 = root / "fixed_a02/open_frozen_v2"
+    if (open_a02 / "evaluation_receipt.json").is_file():
+        proof = json.loads((open_a02 / "evaluation_receipt.json").read_bytes())
+        space = read(open_a02, "assay_search_space_audit.csv")
+        hit_rates = {(row["assay_id"], row["method"]): row for row in read(open_a02, "experimental_hit_rate.csv")}
+        leave = read(open_a02, "fixed_panel_leave_one_out.csv")
+        names = {"d_ribose_5_phosphate_hydrolysis": "D-核糖-5-磷酸",
+                 "d_galactose_6_phosphate_hydrolysis": "D-半乳糖-6-磷酸",
+                 "d_glucose_6_phosphate_hydrolysis": "D-葡萄糖-6-磷酸",
+                 "d_mannose_6_phosphate_hydrolysis": "D-甘露糖-6-磷酸",
+                 "d_fructose_6_phosphate_hydrolysis": "D-果糖-6-磷酸"}
+        out.extend(["", "#### Huang 2015 糖磷酸开放式回测", "",
+            f"五个反应使用同一 {proof['database']['sequences']:,} 条冻结库。"
+            f"逐序列和反应核对复用了 {proof['exact_score_reuse_sequences']} 条固定面板的原生 EzHit 输出。",
+            "", "| 反应 | 实验阳性在库 / 全部 | R0 候选 / 检出 | R1 候选 / 检出 | R2 候选 / 检出 | R3 候选 / 检出 |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |"])
+        for row in space:
+            assay = row["assay_id"]
+            cells = []
+            for method in ("R0", "R1", "R2", "R3"):
+                group = hit_rates.get((assay, method))
+                cells.append(f"{group['candidates']} / {group['detected']}" if group else "不可估计")
+            out.append(f"| {names[assay]} | {row['positive_in_library']} / {row['historical_positives']} | "
+                       + " | ".join(cells) + " |")
+        full = [row for row in leave if not row["removed_channel"] and not row["unavailable_channels"]]
+        detected = sum(int(row["detected"]) for row in full)
+        eligible = sum(int(row["eligible_positives"]) for row in full)
+        out.extend(["", f"完整四通道可比的 {len(full)} 个反应共召回 {detected}/{eligible} 个库内实测阳性配对。"
+            "半乳糖-6-磷酸有完整反应式，缺少精确 Rhea 映射与独立参考酶，仅评价 R1 化学检索和 R3。"
+            "R0 的数据范围为冻结库已有注释。"
+            " [开放命中](fixed_a02/open_frozen_v2/experimental_hit_rate.csv)"
+            " · [通道状态](fixed_a02/open_frozen_v2/channel_completion.csv)"
+            " · [移除通道](fixed_a02/open_frozen_v2/fixed_panel_leave_one_out.csv)"
+            " · [训练暴露敏感性](fixed_a02/open_frozen_v2/training_exposure_sensitivity.csv)", ""])
+        replay_path = open_a02 / "offline_replay_validation.json"
+        recovery_path = open_a02 / "recovery_receipt.json"
+        if replay_path.is_file() and recovery_path.is_file():
+            replay = json.loads(replay_path.read_bytes())
+            recovery = json.loads(recovery_path.read_bytes())
+            out.extend([f"CCI 中断后从原评分库续跑，对已回传的 {recovery['verified_checkpoint_score_records']:,} 条断点记录逐条比对。"
+                f"独立目录逐字节重建了 {len(replay['verified_files'])} 个评价文件。"
+                " [断点核验](fixed_a02/open_frozen_v2/recovery_receipt.json)"
+                " · [离线复验](fixed_a02/open_frozen_v2/offline_replay_validation.json)", ""])
     open_a03 = li_dir / "open_frozen_v2"
     if (open_a03 / "evaluation_receipt.json").is_file():
         proof = json.loads((open_a03 / "evaluation_receipt.json").read_bytes())

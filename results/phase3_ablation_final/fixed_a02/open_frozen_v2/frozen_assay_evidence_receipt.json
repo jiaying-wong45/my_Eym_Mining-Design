@@ -1,0 +1,9 @@
+{
+  "evidence_sha256": "fee3345f311c974e0caff8d3dc84fc8fe942941b1aebb1eb67bf865b5963a8ea",
+  "fixed_receipt_sha256": "daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc",
+  "source_files_sha256": {
+    "observations.jsonl": "2313b895174ed51adb3954e845e049f597ee2a73631a1231ca5ecd1f7cf22ad2",
+    "leakage_audit.csv": "1767863da6d78b528e605dd3b37ac3daba3cb3d9d1261c231302bcd92aa99f61",
+    "training_homology.csv": "d9da50fed0e83d1eaa9c1e54db19efe0fc997e65e5394c0a4bf589e79e04a475"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "resumed_and_validated",
+  "job_id": "5de64e1d7eff9e7134a920472703fd95212e3cc50dfd73227e506ebc27cde206",
+  "initial_stop_completed": 11578,
+  "storage_probe_error": "No space left on device",
+  "recovery": "Original CUDA command and SQLite continuation on the same CCI H100; progress and packaging redirected to node-local storage.",
+  "verified_checkpoint_score_records": 15087,
+  "checkpoint_sha256": "1a9468145c202ef02532addbd5b71731ad8af79cbe4409cfcc5c078c25f541f7",
+  "final_records": 18050,
+  "failed": 0,
+  "matching_checkpoint_entries": "complete frozen model configuration and exact per-sequence cached JSON and SHA-256"
+}

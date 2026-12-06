@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "scope": "fresh artifact directory, no private cache or downloaded training archive",
+  "python": "3.15.0",
+  "command": [
+    "python",
+    "-E",
+    "-s",
+    "-m",
+    "tools.phase3_a02_open",
+    "evaluate"
+  ],
+  "verified_files": {
+    "assay_search_space_audit.csv": "a54afa7d741d42cb9ec8b0b0fad5c6e2ebc0978d2d5198e01c64a790661455c5",
+    "channel_completion.csv": "270682d06d9e02af6e74b2197f602bc7760002838a31f0ce1330d1cd31c8ddbf",
+    "evaluation_receipt.json": "7a4819d0f5df07af909fa14ba971214a216812eb04b30ea09a84dd01f60e4ee8",
+    "experimental_hit_rate.csv": "6ecd75f8c657a8fa1abc8327fe1d9175da2d31d588589031bab21b0f92ebe300",
+    "ezhit_checkpoint_ablation.csv": "0fb11bf8e39d2eee4b676df730150217328c1ee3897a0be559522624ffeb90e7",
+    "family_generalization.csv": "b5e96c950f35e4d8b3166077f1ef999406f93baced2fc63c2878a320caa2a341",
+    "fixed_panel_leave_one_out.csv": "04b3fa766abeec688446b7d76d13ac32544f348a531d3203b1b0376ba67083b6",
+    "fixed_panel_pairwise.csv": "1e50e08584b4c97c8cffacc8c6cbbb88a61e1344fd9e8c5b34f673d02b6e812b",
+    "historical_assay_labels.csv": "4da1af52e4cab1d6e89861e9336c2a002087770e7bd9d176fb542a82e095445f",
+    "mrr_results.csv": "fd780719e115d2a426a3eb5ab7bcb633f2d78944b2ac73038a89079e9cf41a8f",
+    "positive_ezhit_ranks.csv": "c152edafcfa21dc165f79f8c79a005702e89f3f074abab727fc7d95f810d07ef",
+    "precision_at_k.csv": "db23ee67588038df65a9ce77754a1d5424340bce6d150d3bc4736ed2fc678bcf",
+    "quantitative_activity_correlation.csv": "dc3a642bbd8353ce2e0d24c6da0d88f154c6cc364537dc18046d1546544d84a1",
+    "recall_at_k.csv": "946ef6bc1bebc43073057f1ea1f247542def1392049ef87270036f05ac9ab253",
+    "topk_comparison.csv": "ca8d4602500555419c23c2a261724dc8d4ef02791e9abc2ade278e124ac5d115",
+    "training_exposure_sensitivity.csv": "2aa72684359086a73466d9bd2c5a3127871ca7f542c7ba6744fff2313e8ea1dc"
+  }
+}

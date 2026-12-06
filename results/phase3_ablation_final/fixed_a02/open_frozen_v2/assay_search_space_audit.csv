@@ -1,0 +1,6 @@
+﻿mode,dataset_id,scope,assay_id,rhea,exposure,scope_proteins,historical_positives,measured_in_library,positive_in_library,positive_outside_library
+open,A02,phase3-industrial-four-species-v2,d_ribose_5_phosphate_hydrolysis,29471,retrospective,18050,52,13,5,47
+open,A02,phase3-industrial-four-species-v2,d_galactose_6_phosphate_hydrolysis,,retrospective,18050,32,13,3,29
+open,A02,phase3-industrial-four-species-v2,d_glucose_6_phosphate_hydrolysis,16689,retrospective,18050,46,13,5,41
+open,A02,phase3-industrial-four-species-v2,d_mannose_6_phosphate_hydrolysis,28554,retrospective,18050,45,13,5,40
+open,A02,phase3-industrial-four-species-v2,d_fructose_6_phosphate_hydrolysis,28558,retrospective,18050,52,13,6,46
