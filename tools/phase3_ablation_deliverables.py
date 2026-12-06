@@ -116,6 +116,11 @@ def additional_tables(root):
                 "R3 historical scores; R0/R2 replay for ethyl acetate; R1 curated structure search; "
                 f"NCBI annotation audit on {len(a01['exact_mapped_sequences'])}/{a01['roster_count']} linked sequences"
             )
+        if row["dataset_id"] == "B01" and (root / "fixed_b01_ppest/evaluation_receipt.json").is_file():
+            row["fixed_panel_status"] = (
+                "R2 and native R3 scored three fixed PpEST substrate panels against quantitative author mean MaxV; "
+                "R0 exact mapping unavailable, R1 structural lookup, binary detection rule unavailable"
+            )
     write_csv(inventory, matrix)
 
 
@@ -133,6 +138,11 @@ def workbook_data(root):
                "recall", "files", "nested_files", "observation_rows", "independent_sequences", "unmeasured", "ambiguous", "full_reaction_rows",
                "unique", "shared", "direct_annotation", "related_family_evidence", "retrieval_wall_seconds", "retained_candidates", "lost_candidates",
                "known_positive_recall", "k", "precision_at_k", "top_k", "left_n", "right_n", "intersection", "jaccard", "before_detected"}
+    ppest = "fixed_b01_ppest/quantitative_correlations.csv"
+    if (root / ppest).is_file():
+        tables.append(("B01 定量", ppest, ("assay_id", "method", "scope", "author_round", "measured_eligible",
+                                            "paired_records", "spearman", "kendall", "status")))
+        numeric.update({"measured_eligible", "paired_records", "spearman", "kendall"})
     return [{"sheet": name, "headers": list(fields), "rows": [[number(row.get(field)) if field in numeric else row.get(field) or None
              for field in fields] for row in read(root, file)]} for name,file,fields in tables]
 
@@ -308,6 +318,33 @@ def report(root, rates):
             f"在该已关联子集，已开展的 {len(estimates)} 项目标或相似反应注释对照合计返回 {sum(int(r['candidates']) for r in estimates)} 条候选。"
             "子集以外的历史序列没有纳入这组命中率分母，原始历史标签仍保留。"
             " [Esterase 序列关联](fixed_a01_ncbi/mapping.csv) · [按条件分组的注释对照](fixed_a01_ncbi_associations.csv)"])
+    ppest_dir = root / "fixed_b01_ppest"
+    if (ppest_dir / "evaluation_receipt.json").is_file():
+        proof = json.loads((ppest_dir / "evaluation_receipt.json").read_bytes())
+        available = json.loads((ppest_dir / "channel_receipt.json").read_bytes())
+        native = json.loads((ppest_dir / "input_receipt.json").read_bytes())
+        data = read(ppest_dir, "quantitative_correlations.csv")
+        out.extend(["", "#### PpEST 固定面板连续活性对照", "",
+            f"该面板包含 {proof['candidate_count']:,} 条 PpEST 类 SGNH 水解酶序列。三个任务均使用作者原始平均 MaxV，"
+            "排除了 60℃ 和 90℃ 预处理任务。EzHit 完成五检查点全量评分，MMseqs2 和 Pfam 使用事先按底物归档的独立文献参考。",
+            f"同源过滤排除了 {proof['archive_homology_removed']:,} 条与公开 EzHit 训练或验证成员达到预设同源阈值的序列。"
+            "三个有方向的完整反应均未在已核验归档发现精确重合。序列相关背景可能仍有残余暴露。",
+            "", "| 原实验底物 | 实测序列 | MMseqs2 Spearman | Pfam Spearman | EzHit Spearman | 同源过滤后 EzHit Spearman |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |"])
+        names = {"pnp_acetate_hydrolysis": "pNP-乙酸酯", "pnp_butyrate_hydrolysis": "pNP-丁酸酯",
+                 "pnp_octanoate_hydrolysis": "pNP-辛酸酯"}
+        coefficients = {(r["assay_id"],r["method"],r["scope"]):r["spearman"] for r in data if r["author_round"] == "all"}
+        for assay, item in native["native_quantitative_assays"].items():
+            values = [coefficients[assay, method, scope] for method,scope in
+                      (("R2a", "all"), ("R2b", "all"), ("R3", "all"), ("R3", "archive_homology_filtered"))]
+            metrics = " | ".join(f"{float(value):.3f}" if value else "不可估计" for value in values)
+            out.append(f"| {names[assay]} | {sum(item['measured_by_cohort'].values()):,} | {metrics} |")
+        out.extend(["", "表内各方法按自身具有分数且已测量的序列计算。相同候选子集的系数、各轮次统计、Top-K 实测覆盖和中位 MaxV 均另附。"
+            "原始表未提供可核实的二元检测规则，应用评价限于连续读数排序。"
+            f"该面板有 {available['fixed_candidates_in_frozen_open_library']} 条精确序列位于现行开放冻结库。",
+            " [相关系数](fixed_b01_ppest/quantitative_correlations.csv) · [预算覆盖](fixed_b01_ppest/quantitative_topk.csv)"
+            " · [各通道核验](fixed_b01_ppest/channel_receipt.json)"
+            f" · [作者试验与数据来源]({native['paper']})"])
     a02_path = root / "fixed_a02/receipt.json"
     if a02_path.is_file():
         a02 = json.loads(a02_path.read_bytes())
@@ -376,6 +413,8 @@ def report(root, rates):
         "python -m tools.phase3_a02_retrieval --online", "python -m tools.phase3_a02_ncbi --online",
         "python -m tools.phase3_fixed_similarity", "python -m tools.phase3_a01_annotation --online",
         "python -m tools.phase3_gao_references --online", "python -m tools.phase3_assay_evaluation",
+        "python -m tools.phase3_ppest_panel", "python -m tools.phase3_ppest_compare references --online",
+        "python -m tools.phase3_ppest_compare exposure", "python -m tools.phase3_ppest_compare evaluate",
         "python -m tools.phase3_benchmark_eligibility", "python -m tools.phase3_ablation_deliverables", "```", ""])
     path.write_text(current.rstrip()+"\n"+"\n".join(out),encoding="utf-8")
 

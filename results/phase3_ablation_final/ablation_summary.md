@@ -134,6 +134,20 @@ Esterase 的 124 条历史序列中，有 0 条位于正式的 18,050 条多物�
 
 Esterase 固定面板另外按论文登记的编号核对 NCBI Protein/CDS 和 UniParc。105/124 条序列获得确切的公开档案关联。在该已关联子集，已开展的 6 项目标或相似反应注释对照合计返回 0 条候选。子集以外的历史序列没有纳入这组命中率分母，原始历史标签仍保留。 [Esterase 序列关联](fixed_a01_ncbi/mapping.csv) · [按条件分组的注释对照](fixed_a01_ncbi_associations.csv)
 
+#### PpEST 固定面板连续活性对照
+
+该面板包含 2,123 条 PpEST 类 SGNH 水解酶序列。三个任务均使用作者原始平均 MaxV，排除了 60℃ 和 90℃ 预处理任务。EzHit 完成五检查点全量评分，MMseqs2 和 Pfam 使用事先按底物归档的独立文献参考。
+同源过滤排除了 1,460 条与公开 EzHit 训练或验证成员达到预设同源阈值的序列。三个有方向的完整反应均未在已核验归档发现精确重合。序列相关背景可能仍有残余暴露。
+
+| 原实验底物 | 实测序列 | MMseqs2 Spearman | Pfam Spearman | EzHit Spearman | 同源过滤后 EzHit Spearman |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| pNP-乙酸酯 | 1,561 | -0.023 | 0.060 | -0.101 | -0.149 |
+| pNP-丁酸酯 | 1,572 | 0.032 | 0.010 | -0.161 | -0.201 |
+| pNP-辛酸酯 | 1,547 | 0.050 | -0.060 | -0.183 | -0.264 |
+
+表内各方法按自身具有分数且已测量的序列计算。相同候选子集的系数、各轮次统计、Top-K 实测覆盖和中位 MaxV 均另附。原始表未提供可核实的二元检测规则，应用评价限于连续读数排序。该面板有 0 条精确序列位于现行开放冻结库。
+ [相关系数](fixed_b01_ppest/quantitative_correlations.csv) · [预算覆盖](fixed_b01_ppest/quantitative_topk.csv) · [各通道核验](fixed_b01_ppest/channel_receipt.json) · [作者试验与数据来源](https://www.biorxiv.org/content/10.64898/2026.06.02.729712v1.full)
+
 #### Huang 2015 固定面板补充检索
 
 UniProt 2026_04 与 214 条面板序列中的 190 条精确匹配。经 UniProt 和 UniParc 的公开 accession 链接，核对了 684 个 NCBI 蛋白编号，214 条面板序列拥有精确匹配的 NCBI 版本。4 个有映射的目标在这些 NCBI 版本内共找到 0 条方向性 Rhea 或完整 EC 注释候选。对照范围为已验证的 accession 关联。NCBI 记录级文献没有被当作特定实验的直接证据。 [序列映射](fixed_a02/ncbi_mapping.csv) · [注释收据](fixed_a02/ncbi_annotation_receipt.json)
@@ -195,6 +209,10 @@ python -m tools.phase3_fixed_similarity
 python -m tools.phase3_a01_annotation --online
 python -m tools.phase3_gao_references --online
 python -m tools.phase3_assay_evaluation
+python -m tools.phase3_ppest_panel
+python -m tools.phase3_ppest_compare references --online
+python -m tools.phase3_ppest_compare exposure
+python -m tools.phase3_ppest_compare evaluate
 python -m tools.phase3_benchmark_eligibility
 python -m tools.phase3_ablation_deliverables
 ```

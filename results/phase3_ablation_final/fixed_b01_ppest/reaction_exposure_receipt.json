@@ -1,0 +1,53 @@
+{
+  "archive_sha256": "d2f09f640b960ebdda965ef8f9aa6cba31dc0e5b43b709dfd0a0a643221e2726",
+  "library_sha256": "4c3e43879efe82d1dc766c33f9a129408a2626aebda5844dea26e3ae90e3784c",
+  "rows_per_member": {
+    "internal-training-test-set/train.csv": 1445915,
+    "internal-training-test-set/valid.csv": 67677
+  },
+  "comparison": "charge-normalized full structure, free proton ignored, direction and stereochemistry retained",
+  "counts": [
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "pnp_acetate_hydrolysis",
+      "forward_exact": 0,
+      "reverse_exact": 0,
+      "exact_pair": 0
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "pnp_butyrate_hydrolysis",
+      "forward_exact": 0,
+      "reverse_exact": 0,
+      "exact_pair": 0
+    },
+    {
+      "member": "internal-training-test-set/train.csv",
+      "assay_id": "pnp_octanoate_hydrolysis",
+      "forward_exact": 0,
+      "reverse_exact": 0,
+      "exact_pair": 0
+    },
+    {
+      "member": "internal-training-test-set/valid.csv",
+      "assay_id": "pnp_acetate_hydrolysis",
+      "forward_exact": 0,
+      "reverse_exact": 0,
+      "exact_pair": 0
+    },
+    {
+      "member": "internal-training-test-set/valid.csv",
+      "assay_id": "pnp_butyrate_hydrolysis",
+      "forward_exact": 0,
+      "reverse_exact": 0,
+      "exact_pair": 0
+    },
+    {
+      "member": "internal-training-test-set/valid.csv",
+      "assay_id": "pnp_octanoate_hydrolysis",
+      "forward_exact": 0,
+      "reverse_exact": 0,
+      "exact_pair": 0
+    }
+  ]
+}

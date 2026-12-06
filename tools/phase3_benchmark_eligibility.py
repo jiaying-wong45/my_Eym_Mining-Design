@@ -67,6 +67,7 @@ def run(root):
             conditions[task].add(json.dumps(context, ensure_ascii=False, separators=(",", ":")))
     fixed_states = defaultdict(lambda: defaultdict(set))
     fixed_results, partial_results = defaultdict(set), defaultdict(set)
+    quantitative_runs = {}
     availability = root / "fixed_panel_availability.csv"
     rates = root / "experimental_hit_rate.csv"
     linked = root / "fixed_a01_ncbi_associations.csv"
@@ -84,6 +85,19 @@ def run(root):
             if row["status"] == "linked_subset_only":
                 task = row["dataset_id"], row["assay_id"], "historical_panel"
                 partial_results[task].add(name_for_channel(row["method"]))
+    b01 = root / "fixed_b01_ppest/evaluation_receipt.json"
+    b01_input = b01.with_name("input_receipt.json")
+    b01_channels = b01.with_name("channel_receipt.json")
+    if b01.is_file():
+        receipt = json.loads(b01.read_bytes())
+        source = json.loads(b01_input.read_bytes())
+        channels = json.loads(b01_channels.read_bytes())
+        if receipt["correlation_sha256"] != digest(b01.with_name("quantitative_correlations.csv")):
+            raise ValueError("B01 quantitative eligibility lacks the verified correlations")
+        for query, native in source["native_quantitative_assays"].items():
+            short = query.removeprefix("pnp_").removesuffix("_hydrolysis")
+            quantitative_runs[("B01", f"pNP {short}", "source_observations")] = (
+                query, sum(native["measured_by_cohort"].values()), channels["assays"][query])
     output = []
     for task, values in sorted(statistics.items()):
         dataset, logical, population = task
@@ -106,6 +120,17 @@ def run(root):
             "input_blockers": ";".join(blockers),
             **{code: state_for(code, fixed_results[task], fixed_states[task], partial_results[task],
                                values["exact_labelled_rows"], blockers) for code in CHANNELS}})
+        if task in quantitative_runs:
+            query, measured_count, available = quantitative_runs[task]
+            if available["curated_neighbours"]:
+                r1_state = "curated_scope_intersection_not_evaluated"
+            else:
+                r1_state = "structure_only_no_curated_source" if available["structural_neighbours"] else "no_structural_matches"
+            output[-1].update({"assay_id": logical, "quantitative_fixed_assay_id": query, "mean_maxv_proteins_evaluated": measured_count,
+                "R2": "fixed_quantitative_result_recorded", "R3": "fixed_quantitative_result_recorded",
+                "R0": "exact_mapping_found_not_replayed" if available["exact_rhea_records"] else "no_exact_catalogue_mapping",
+                "R1": r1_state,
+                "input_blockers": "native_binary_detection_rule_unavailable_for_maxv"})
     duplicate = {"dataset_id": "B02", "population": "duplicate_source_only",
                  **{code: "excluded_shared_raw_source_A05_A06" for code in CHANNELS}}
     final = audit / "benchmark_eligibility_by_task.csv"
@@ -113,6 +138,7 @@ def run(root):
     write_json(audit / "benchmark_eligibility_receipt.json", {
         "observations_sha256": digest(measurements), "fixed_availability_sha256": digest(availability),
         "fixed_results_sha256": digest(rates), "linked_subset_sha256": digest(linked) if linked.is_file() else None,
+        "supplemental_quantitative_sha256": digest(b01) if b01.is_file() else None,
         "records_sha256": digest(final), "unique_tasks": len(output),
         "normalized_observation_rows": sum(row["observation_rows"] for row in output),
         "datasets_represented": len({row["dataset_id"] for row in [*output, duplicate]}),

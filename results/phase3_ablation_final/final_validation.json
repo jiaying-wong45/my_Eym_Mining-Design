@@ -1,5 +1,5 @@
 {
-  "xlsx_sheets": 7,
+  "xlsx_sheets": 8,
   "datasets": 20,
   "hit_rate_rows": 83,
   "budget_rows": 571,
@@ -9,8 +9,8 @@
   "a02_checks": "verified hashes of fetched source pages, both engines' logs, frozen roster, and outcome tables",
   "regression_tests_passed": 177,
   "files": {
-    "ablation_results.xlsx": "4f00d0769225fc682d9394bc8bd0fddf2aa39735aa11f20bda44fca4b51aaa57",
-    "ablation_summary.md": "752c4c03d7d0488c13c5247b7f93a61205d98cf5cde19cfa859c2f1ce770c393",
+    "ablation_results.xlsx": "8ce2cd28c18ccea295e8decb5392dd1c27867485d4026b0fb5b6dd30ef2a9d31",
+    "ablation_summary.md": "ac7d3172967ff628ca4e05ee071107b6761eea083ee6ba7005f5ca28da6b279c",
     "experimental_hit_rate.png": "469cbffd82f6b8d167a700c1ce9b1b2d465fcb1978aa7734f76bd19004e38986",
     "family_coverage.png": "d4d8d8201c30d768c5b0f7540e68b625cbad485054dcbf480b8325a88e3dcfe2",
     "fixed_a00_references/receipt.json": "82d9b0144fae6f9f38f95183d5bb0e2d2f98d302cd64c21365974644d490b3fb",
@@ -22,14 +22,20 @@
     "fixed_a02/receipt.json": "daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc",
     "fixed_a02_ezhit_checkpoint_ablation.csv": "7c42ca5b944263d9fa836bfc44c020078073e1170a96317f4b1d5501f343e833",
     "fixed_a02_pairwise.csv": "0f0088d7c05ac534199958c69b6d9dc5b660222b5c213c08156aee8d59c491c7",
+    "fixed_b01_ppest/channel_receipt.json": "6abdb89118119cbd0c5da2911ffabff842b84d9aa514807821666c0726bba1d1",
+    "fixed_b01_ppest/evaluation_receipt.json": "5657928a97bbfcb6772a6003d540eede3769aedcaebb9ff7a9bb174859a2f8b1",
+    "fixed_b01_ppest/input_receipt.json": "58ccf314f7f6a584c2577432163fbf3fa97f88dead74a3e62f9bffee6d9e5888",
+    "fixed_b01_ppest/quantitative_correlations.csv": "95e3b82ed808a04de2752908fa5faba149538041f04e8f05db8b57971ab13f6a",
+    "fixed_b01_ppest/quantitative_topk.csv": "a1325618a32cd18f5549fdd58620ab316c1986612b5e2eef7f8fe2b3add8d73d",
+    "fixed_b01_ppest/reaction_exposure_receipt.json": "41dfe51b368f4c92a445f8f08b263d16364004eacfa743692ae575e3c75f6f1d",
     "fixed_r1_receipt.json": "643c87bb42e11b03e9ad0b986c527c8c47d5a43f1bbb2f16c5c7180ea0182f13",
     "fixed_r2/58149_FIV/receipt.json": "03ae41e63e53befc1c85891435808cfbe04dd3b9cda410f761932752c6043d98",
     "overlap_matrix.png": "668a93b3e1304cd12473ec9e952ed86e8a3a36f296899063d820100436c02c55",
     "r1_strict_sensitivity.csv": "a83a17a324d08258f44fe130f32c72dbbba96b66a430a2526e43b5d2b04137d6",
     "recall_precision_at_k.png": "de6211d95b428332a8d65f83ace5554d4a187ba8593a8367d46298d143e5548f",
-    "test_regression.log": "76996b463cfa625d99ab5cd360a1722620bc93d429e4018b25c91dbc5b6af278",
-    "testset_audit/benchmark_eligibility_by_task.csv": "38b9a04aabee2c2ab26beb5634c0f768a781addef404426022967adb78c286e6",
-    "testset_audit/benchmark_eligibility_receipt.json": "534b2d2fa4a7c2c1380b053f55da99fd7bcc099b602626578168d6a48bd0c836",
+    "test_regression.log": "88f926a356a8fa30532597412cff1cfa2b19d80ce90bd9d7c076c99b200b1287",
+    "testset_audit/benchmark_eligibility_by_task.csv": "f3c1509a4ceeaf10d3f17a92368870e3366fe726e8d50fd24794751b5006b9ba",
+    "testset_audit/benchmark_eligibility_receipt.json": "dc9a689b65000345d21d74326b581a1af51ff7f77a4fac7da0055928e373d68e",
     "testset_audit/training_homology.csv": "d9da50fed0e83d1eaa9c1e54db19efe0fc997e65e5394c0a4bf589e79e04a475",
     "testset_audit/training_homology_receipt.json": "5d0685c7b7a98f259d91a6117c037c8e31a564d753e6a99950c7b99875174680",
     "upset.png": "9ecf6913b4caee4e1e7ca5b8de6872c8fe9e90614c4db0ebe30f8a25b6e7c3fe"
@@ -47,5 +53,14 @@
   "a01_family_IV_eligible_positives": 7,
   "gao_substrate_search_runs_verified": 10,
   "gao_explicit_reference_holdouts_verified": 6,
-  "dataset_assay_group_count": 342
+  "dataset_assay_group_count": 342,
+  "b01_full_score_proteins": 2123,
+  "b01_checkpoint_count": 5,
+  "b01_verified_quantitative_correlations": 288,
+  "b01_verified_budget_rows": 192,
+  "b01_archive_homology_filtered": 1460,
+  "b01_public_archive": {
+    "sha256": "d58ab0c166a3fddfa367cf3024a47c68d67559372fde66efe6a50d9342232801",
+    "verified": true
+  }
 }

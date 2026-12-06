@@ -1,0 +1,57 @@
+{
+  "paper": "https://www.biorxiv.org/content/10.64898/2026.06.02.729712v1.full",
+  "source_files": {
+    "B01_PpEST_CSIRO/PpEST_sequences.csv": "eb457ab6b5a445ba55e461e93131780f7bdad517530caf91bed30bb6d77350c6",
+    "B01_PpEST_CSIRO/PpEST_experiment_cohorts.csv": "6afbb402d5cda79c4565b25c1b994b22c7830b0b32fb1b9b930e43e6f788efca",
+    "B01_PpEST_CSIRO/PpEST_collated_activity_mean.csv": "6616fe74b910db09b5bfa29e5f3e3bba7391f0ae5924d2092c21668a5f96f8dc",
+    "B01_PpEST_CSIRO/PpEST_activity_acetate.csv": "f23351b65a9d091848e4a83f10d518847d0e7b67af66ae15996bd1911d4a8f16",
+    "B01_PpEST_CSIRO/PpEST_activity_butyrate.csv": "0cfdedb24ff34191e2b18ae56f0f061ce5260ab2203d65472bb630ab73ccc901",
+    "B01_PpEST_CSIRO/PpEST_activity_octanoate.csv": "e7b3726d18550d3c458efba8ca531f2b58a7b7a955975abc778bbd8301812e2c"
+  },
+  "test_archive_sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+  "candidate_library_sha256": "f6ac767114632859f555aa8911f99c7951c40535db548e9eea3a216d26efe290",
+  "query_sha256": "08e832c444d97c262ee6a61be2636088e26e17d630c0ccb16e910a46f7565d3d",
+  "observation_sha256": "5c9ab02118f81383e2324b01ba5e19859f21088d7d62cdcf8061c4221119ca5d",
+  "fixed_candidate_count": 2123,
+  "native_quantitative_assays": {
+    "pnp_acetate_hydrolysis": {
+      "measured_by_cohort": {
+        "1": 1347,
+        "2": 214
+      },
+      "pubchem_cid": 13243,
+      "reaction_smiles": "CC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CC(=O)O.O=[N+]([O-])c1ccc(O)cc1",
+      "native_endpoint": "author mean MaxV, no thermal pretreatment"
+    },
+    "pnp_butyrate_hydrolysis": {
+      "measured_by_cohort": {
+        "1": 1358,
+        "2": 214
+      },
+      "pubchem_cid": 75834,
+      "reaction_smiles": "CCCC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CCCC(=O)O.O=[N+]([O-])c1ccc(O)cc1",
+      "native_endpoint": "author mean MaxV, no thermal pretreatment"
+    },
+    "pnp_octanoate_hydrolysis": {
+      "measured_by_cohort": {
+        "1": 1342,
+        "2": 205
+      },
+      "pubchem_cid": 97416,
+      "reaction_smiles": "CCCCCCCC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CCCCCCCC(=O)O.O=[N+]([O-])c1ccc(O)cc1",
+      "native_endpoint": "author mean MaxV, no thermal pretreatment"
+    }
+  },
+  "condition": {
+    "temperature_c": 24,
+    "pH": 8,
+    "readout": "410 nm",
+    "substrate_um": 750,
+    "assay": "clarified lysate p-nitrophenol release"
+  },
+  "not_used_as_catalysis": [
+    "pNP butyrate @ 60c",
+    "pNP butyrate @ 90c"
+  ],
+  "binary_detection_rule": "not_established_from_author_maxv_tables"
+}
