@@ -284,7 +284,7 @@ def budget_metrics(tables, meta, sets, ranking, truth):
                 **label_result(hits, truth)})
 
 
-def checkpoint_metrics(tables, meta, scores, scope, truth, stream):
+def checkpoint_metrics(tables, meta, scores, scope, truth, stream=None):
     keys = sorted(scope)
     members = {Path(name).stem.rsplit("seed", 1)[1]: name for name in sorted(next(iter(scores.values()))["members"])}
     series = {f"seed{seed}": [scores[key]["members"][name]["probability"] for key in keys] for seed, name in members.items()}
@@ -306,9 +306,10 @@ def checkpoint_metrics(tables, meta, scores, scope, truth, stream):
                     "left_only": len(a-b), "right_only": len(b-a), "jaccard": len(a&b)/len(a|b) if a or b else None,
                     "left_exclusive_all_checkpoint_lists": len(a - set().union(*(top[k] for label, top in tops.items()
                                                                    if label != left and label != "fusion"))) if left != "fusion" else None})
-    for i, key in enumerate(keys):
-        stream.writerow([meta["rhea"], meta["scope"], key, *[values[i] for values in series.values()],
-                         *[int(values[i]) for values in rankings.values()]])
+    if stream is not None:
+        for i, key in enumerate(keys):
+            stream.writerow([meta["rhea"], meta["scope"], key, *[values[i] for values in series.values()],
+                             *[int(values[i]) for values in rankings.values()]])
     for key, protein in truth.items():
         idx = keys.index(key)
         for code, ranks in rankings.items():

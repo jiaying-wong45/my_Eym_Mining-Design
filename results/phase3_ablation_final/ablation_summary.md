@@ -55,7 +55,9 @@
 
 从包内数据标准化了 151,736 行源观察。它们包含同一条件下的重复读数、阈值未确定的数值记录和无法完成配对的观察。B02 归入 A05/A06 的同源研究，A09/A10 保留原表等级和空白，无法区分的零值保留为含义未定。A01 的零值与空白分别表示实验未检出和未测量，A02 采用原吸光度阈值 0.2 并保留 0.03 阈值不确定性。
 
-EzHit 训练和验证成员合计 1,513,592 行。与 3,648 条可核对序列比较，138 条发现精确重合。已核验子面板沿用既有规范化反应和同源性收据，扩展记录的反应、底物及配对重合按原字符串匹配。没有足够证据确认新的完全独立外部子集。
+EzHit 训练和验证成员合计 1,513,592 行。与 3,648 条可核对序列比较，138 条发现精确重合。已核验子面板沿用既有规范化反应收据，扩展记录的反应、底物及配对重合按原字符串匹配。没有足够证据确认新的完全独立外部子集。
+
+MMseqs2 将 3,648 条测试序列与合计 158,521 条归档序列比较。至少 40% 一致性且双向覆盖至少 80% 的比对覆盖 1,920 条测试序列，包含已核对的精确重合。过滤敏感性已剔除这些序列。未发现达到阈值的比对仍标记为残余暴露未明。 [同源暴露分数据集统计](testset_audit/training_homology_by_dataset.csv) · [运行收据](testset_audit/training_homology_receipt.json)
 
 ### 开放模式的实际命中
 
@@ -111,7 +113,7 @@ R2 参考酶来自面板以外的直接实验注释，排除了与面板完全�
 
 A02 的 DRFP 结构匹配没有落入现有具备蛋白检索支撑的反应范围，因此 R1 的固定面板蛋白命中率不可估计。D-半乳糖-6-磷酸缺少精确 Rhea 对应及符合要求的参考。各 SFLD 亚组结果为观察到的覆盖，参考家族留出证据仍以纤维二糖为限。
 
-[固定面板运行收据](fixed_a02/receipt.json) · [参考酶排查](fixed_a02/reference_audit.csv) · [UniProt 序列映射](fixed_a02/uniprot_mapping.csv) · [通道并集对照](fixed_a02_pairwise.csv) · [Huang 2015](https://pubmed.ncbi.nlm.nih.gov/25848029/) · [独立拟南芥参考酶研究](https://pubmed.ncbi.nlm.nih.gov/23179445/)
+[固定面板运行收据](fixed_a02/receipt.json) · [参考酶排查](fixed_a02/reference_audit.csv) · [UniProt 序列映射](fixed_a02/uniprot_mapping.csv) · [通道并集对照](fixed_a02_pairwise.csv) · [各 EzHit 检查点排序重叠](fixed_a02_ezhit_checkpoint_ablation.csv) · [实验阳性的检查点排名](fixed_a02_positive_ezhit_ranks.csv) · [Huang 2015](https://pubmed.ncbi.nlm.nih.gov/25848029/) · [独立拟南芥参考酶研究](https://pubmed.ncbi.nlm.nih.gov/23179445/)
 
 | 底物水解 | MMseqs2 Top-10 检出 | Pfam Top-10 检出 | EzHit Top-10 检出 |
 | --- | ---: | ---: | ---: |
@@ -131,7 +133,7 @@ Top-K 表同时给出覆盖率与已测阳性比例。标准 Precision@K 仅在�
 
 ### 家族与推荐边界
 
-在纤维二糖的两个已知阳性上，R2 的完整结果覆盖 GH1 与 GH3。对已封存证据逐家族去掉同家族参考后，两个留出家族分别失去各自的唯一阳性命中。该样本检验的是参考家族依赖。对候选进行湿实验优先级判断时，R0 和 R2 可提供可追溯的现有支撑，R1 提供反应化学依据，R3 独有候选需要独立实验验证。
+在纤维二糖的两个已知阳性上，R2 的完整结果覆盖 GH1 与 GH3。对已封存证据逐家族去掉同家族参考后，两个留出家族分别失去各自的唯一阳性命中。该样本检验的是参考家族依赖。固定面板表也按原始家族标签分别统计 Gao 和 Esterase，按 SFLD 亚组分别统计 Huang。固定面板的分组指标表示观察到的覆盖。对候选进行湿实验优先级判断时，R0 和 R2 可提供可追溯的现有支撑，R1 提供反应化学依据，R3 独有候选需要独立实验验证。
 
 [训练暴露收据](testset_audit/training_receipt.json) · [来源审计](testset_audit/dataset_manifest.csv) · [搜索空间阳性覆盖](positive_search_space_coverage.csv) · [实测命中率](experimental_hit_rate.csv) · [预算召回](recall_at_k.csv) · [预算精确率](precision_at_k.csv) · [数据集等权宏平均](overall_dataset_macro.csv) · [家族覆盖](family_generalization.csv) · [结果工作簿](ablation_results.xlsx)
 
@@ -145,6 +147,7 @@ Top-K 表同时给出覆盖率与已测阳性比例。标准 Precision@K 仅在�
 python -m tools.audit_phase3_testset
 python -m tools.phase3_assay_labels
 python -m tools.phase3_assay_exposure
+python -m tools.phase3_training_homology
 python -m tools.phase3_ablation --output results/phase3_ablation_final
 python -m tools.phase3_a02_retrieval --online
 python -m tools.phase3_assay_evaluation

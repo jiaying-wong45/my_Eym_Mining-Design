@@ -7,18 +7,25 @@
   "a02_exact_uniprot_records": 190,
   "a02_complete_homology_assays": 4,
   "a02_checks": "verified hashes of fetched source pages, both engines' logs, frozen roster, and outcome tables",
-  "regression_tests_passed": 13,
+  "regression_tests_passed": 177,
   "files": {
     "upset.png": "9ecf6913b4caee4e1e7ca5b8de6872c8fe9e90614c4db0ebe30f8a25b6e7c3fe",
     "overlap_matrix.png": "668a93b3e1304cd12473ec9e952ed86e8a3a36f296899063d820100436c02c55",
     "experimental_hit_rate.png": "469cbffd82f6b8d167a700c1ce9b1b2d465fcb1978aa7734f76bd19004e38986",
     "recall_precision_at_k.png": "de6211d95b428332a8d65f83ace5554d4a187ba8593a8367d46298d143e5548f",
     "family_coverage.png": "6c0e8f197aabc2848c7ed2f7c4c64550ada708c7e79f02507159894c977e62e1",
-    "ablation_results.xlsx": "84dc919b44fd0dcd0324277db10249d1dd58758c688a281af0a481b88de5d5cc",
-    "ablation_summary.md": "91205ad5365b13c7a824f5bbe1524bec4db6e1d4fba8204d09d4282f0b051695",
+    "ablation_results.xlsx": "8ac0b0430ce0bc4c6266b914203909435f4398a1b65093270e7b3557be4b0493",
+    "ablation_summary.md": "804bde0a3326d1b9ccb84d9bce66871d6ac1d99ff334938fcf3e18e54de5e3e9",
     "fixed_a02/receipt.json": "daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc",
-    "fixed_a02_pairwise.csv": "7490090d055c6f2baf04e09002da77022075f86112de4304837bd5cb8a1a5e22",
-    "r1_strict_sensitivity.csv": "a83a17a324d08258f44fe130f32c72dbbba96b66a430a2526e43b5d2b04137d6"
+    "fixed_a02_pairwise.csv": "f8d22878e06c6fef7df7fd6a73cc54e9b5c250a01e453bef030ffe18940b4d4e",
+    "r1_strict_sensitivity.csv": "a83a17a324d08258f44fe130f32c72dbbba96b66a430a2526e43b5d2b04137d6",
+    "testset_audit/training_homology_receipt.json": "5d0685c7b7a98f259d91a6117c037c8e31a564d753e6a99950c7b99875174680",
+    "testset_audit/training_homology.csv": "d9da50fed0e83d1eaa9c1e54db19efe0fc997e65e5394c0a4bf589e79e04a475",
+    "fixed_a02_ezhit_checkpoint_ablation.csv": "7c42ca5b944263d9fa836bfc44c020078073e1170a96317f4b1d5501f343e833",
+    "test_regression.log": "01bc06391bd9fb60e47a64c8f09c0fa883ce8b4421e43aad8a785ae8050b3985"
   },
-  "verified": true
+  "verified": true,
+  "training_alignment_rows": 1920,
+  "training_test_sequences": 3648,
+  "a02_checkpoint_tables_verified": true
 }

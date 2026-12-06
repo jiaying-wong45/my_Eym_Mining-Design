@@ -195,9 +195,17 @@ def report(root, rates):
     out = ["", "## 实测评价与数据审计", "",
         f"原始压缩包 SHA-256 为 `{archive['sha256']}`。清点了 {archive['dataset_count']} 个来源、{archive['nested_files']} 个嵌套文件，ZIP 保留在本地审计目录。原始来源、文件格式、路径、表头、工作表或标签规则记录在审计表中。", "",
         f"从包内数据标准化了 {sum(int(row['observation_rows'] or 0) for row in data):,} 行源观察。它们包含同一条件下的重复读数、阈值未确定的数值记录和无法完成配对的观察。B02 归入 A05/A06 的同源研究，A09/A10 保留原表等级和空白，无法区分的零值保留为含义未定。A01 的零值与空白分别表示实验未检出和未测量，A02 采用原吸光度阈值 0.2 并保留 0.03 阈值不确定性。", "",
-        f"EzHit 训练和验证成员合计 {sum(training['rows_per_member'].values()):,} 行。与 {training['audited_sequence_keys']:,} 条可核对序列比较，{training['unique_exact_sequence_hits']} 条发现精确重合。已核验子面板沿用既有规范化反应和同源性收据，扩展记录的反应、底物及配对重合按原字符串匹配。没有足够证据确认新的完全独立外部子集。", "",
-        "### 开放模式的实际命中", "", "| Rhea | 方法 | 候选 | 实验检出 | 实验未检出 | 无对应标签 | 标签覆盖 | 已测中的阳性比例 | 召回 |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+        f"EzHit 训练和验证成员合计 {sum(training['rows_per_member'].values()):,} 行。与 {training['audited_sequence_keys']:,} 条可核对序列比较，{training['unique_exact_sequence_hits']} 条发现精确重合。已核验子面板沿用既有规范化反应收据，扩展记录的反应、底物及配对重合按原字符串匹配。没有足够证据确认新的完全独立外部子集。", ""]
+    homology_receipt = root / "testset_audit/training_homology_receipt.json"
+    if homology_receipt.is_file():
+        homology = json.loads(homology_receipt.read_bytes())
+        out.extend([f"MMseqs2 将 {homology['assay_sequences']:,} 条测试序列与合计 {homology['archive_unique_sequences']:,} 条归档序列比较。"
+            f"至少 40% 一致性且双向覆盖至少 80% 的比对覆盖 {homology['assay_sequences_with_hit']:,} 条测试序列，包含已核对的精确重合。"
+            "过滤敏感性已剔除这些序列。未发现达到阈值的比对仍标记为残余暴露未明。"
+            " [同源暴露分数据集统计](testset_audit/training_homology_by_dataset.csv) · [运行收据](testset_audit/training_homology_receipt.json)", ""])
+    out.extend(["### 开放模式的实际命中", "",
+        "| Rhea | 方法 | 候选 | 实验检出 | 实验未检出 | 无对应标签 | 标签覆盖 | 已测中的阳性比例 | 召回 |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
     pct = lambda value: f"{float(value):.1%}" if value not in ("",None) else "不可估计"
     for row in rates:
         if row["mode"] != "open":
@@ -232,7 +240,7 @@ def report(root, rates):
             metrics = [row[k] for k in ("candidates", "detected", "not_detected", "eligible_positives")] if row else ["不可估计"]*4
             out.append("| " + " | ".join([substrates[assay], *metrics, str(item["drfp"]["strict_structural_matches"])]) + " |")
         out.extend(["", "A02 的 DRFP 结构匹配没有落入现有具备蛋白检索支撑的反应范围，因此 R1 的固定面板蛋白命中率不可估计。D-半乳糖-6-磷酸缺少精确 Rhea 对应及符合要求的参考。各 SFLD 亚组结果为观察到的覆盖，参考家族留出证据仍以纤维二糖为限。", "",
-            "[固定面板运行收据](fixed_a02/receipt.json) · [参考酶排查](fixed_a02/reference_audit.csv) · [UniProt 序列映射](fixed_a02/uniprot_mapping.csv) · [通道并集对照](fixed_a02_pairwise.csv) · [Huang 2015](https://pubmed.ncbi.nlm.nih.gov/25848029/) · [独立拟南芥参考酶研究](https://pubmed.ncbi.nlm.nih.gov/23179445/)"])
+            "[固定面板运行收据](fixed_a02/receipt.json) · [参考酶排查](fixed_a02/reference_audit.csv) · [UniProt 序列映射](fixed_a02/uniprot_mapping.csv) · [通道并集对照](fixed_a02_pairwise.csv) · [各 EzHit 检查点排序重叠](fixed_a02_ezhit_checkpoint_ablation.csv) · [实验阳性的检查点排名](fixed_a02_positive_ezhit_ranks.csv) · [Huang 2015](https://pubmed.ncbi.nlm.nih.gov/25848029/) · [独立拟南芥参考酶研究](https://pubmed.ncbi.nlm.nih.gov/23179445/)"])
         at_ten = {(row["assay_id"], row["method"]): row for row in read(root, "precision_at_k.csv")
                   if row["dataset_id"] == "A02" and row["k"] == "10" and row["precision_status"] == "estimable"}
         out.extend(["", "| 底物水解 | MMseqs2 Top-10 检出 | Pfam Top-10 检出 | EzHit Top-10 检出 |",
@@ -247,13 +255,14 @@ def report(root, rates):
     out.extend(["", "训练暴露过滤表保留原始结果以供对照。乙酸乙酯的同反应训练暴露使该任务退出严格评估。其余可开展的过滤敏感性只剔除已观测到的暴露，残余暴露状态仍为未知。",
         "", "[暴露过滤敏感性](exposure_filtered_sensitivity.csv) · [固定面板可用范围](fixed_panel_availability.csv)", "",
         "Top-K 表同时给出覆盖率与已测阳性比例。标准 Precision@K 仅在达到 K 条且标签完整时提供。首个检出之前已有未测记录时，MRR 记为不可估计。连续活性统计只在同一底物、同一实验端点内计算。", "",
-        "### 家族与推荐边界", "", "在纤维二糖的两个已知阳性上，R2 的完整结果覆盖 GH1 与 GH3。对已封存证据逐家族去掉同家族参考后，两个留出家族分别失去各自的唯一阳性命中。该样本检验的是参考家族依赖。对候选进行湿实验优先级判断时，R0 和 R2 可提供可追溯的现有支撑，R1 提供反应化学依据，R3 独有候选需要独立实验验证。", "",
+        "### 家族与推荐边界", "", "在纤维二糖的两个已知阳性上，R2 的完整结果覆盖 GH1 与 GH3。对已封存证据逐家族去掉同家族参考后，两个留出家族分别失去各自的唯一阳性命中。该样本检验的是参考家族依赖。固定面板表也按原始家族标签分别统计 Gao 和 Esterase，按 SFLD 亚组分别统计 Huang。固定面板的分组指标表示观察到的覆盖。对候选进行湿实验优先级判断时，R0 和 R2 可提供可追溯的现有支撑，R1 提供反应化学依据，R3 独有候选需要独立实验验证。", "",
         "[训练暴露收据](testset_audit/training_receipt.json) · [来源审计](testset_audit/dataset_manifest.csv) · [搜索空间阳性覆盖](positive_search_space_coverage.csv) · [实测命中率](experimental_hit_rate.csv) · [预算召回](recall_at_k.csv) · [预算精确率](precision_at_k.csv) · [数据集等权宏平均](overall_dataset_macro.csv) · [家族覆盖](family_generalization.csv) · [结果工作簿](ablation_results.xlsx)", "",
         "原始试验来源可核对 Gao 与 Wakarchuk 2014 和 Martínez-Martínez 等 2018。 [Gao 2014](https://pubmed.ncbi.nlm.nih.gov/25225266/) · [Esterase 2018](https://pubmed.ncbi.nlm.nih.gov/29182315/)", "",
         "### 复现顺序", "",
         "使用 Python 已安装 NumPy、SciPy、Matplotlib、openpyxl 与 xlrd 的分析环境。默认输出均为 `results/phase3_ablation_final`。A02 已完成评分可直接从和本次报告同仓库发布的归档载入。", "",
         "```text", "python -m tools.audit_phase3_testset", "python -m tools.phase3_assay_labels",
-        "python -m tools.phase3_assay_exposure", "python -m tools.phase3_ablation --output results/phase3_ablation_final",
+        "python -m tools.phase3_assay_exposure", "python -m tools.phase3_training_homology",
+        "python -m tools.phase3_ablation --output results/phase3_ablation_final",
         "python -m tools.phase3_a02_retrieval --online",
         "python -m tools.phase3_assay_evaluation", "python -m tools.phase3_ablation_deliverables", "```", ""])
     path.write_text(current.rstrip()+"\n"+"\n".join(out),encoding="utf-8")

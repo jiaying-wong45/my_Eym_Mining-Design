@@ -1,6 +1,7 @@
 {
   "observations_sha256": "2313b895174ed51adb3954e845e049f597ee2a73631a1231ca5ecd1f7cf22ad2",
   "leakage_sha256": "1767863da6d78b528e605dd3b37ac3daba3cb3d9d1261c231302bcd92aa99f61",
+  "training_homology_sha256": "d9da50fed0e83d1eaa9c1e54db19efe0fc997e65e5394c0a4bf589e79e04a475",
   "tables": {
     "annotation_exposure_audit": 18,
     "experimental_hit_rate": 70,
@@ -16,10 +17,12 @@
     "assay_search_space_audit": 152,
     "r1_strict_sensitivity": 2,
     "assay_homology_summary": 2,
-    "family_generalization": 460,
+    "family_generalization": 602,
     "assay_homologs_audit": 1,
     "exposure_filtered_sensitivity": 15,
     "fixed_panel_availability": 32,
-    "fixed_a02_pairwise": 16
+    "fixed_a02_pairwise": 16,
+    "fixed_a02_ezhit_checkpoint_ablation": 720,
+    "fixed_a02_positive_ezhit_ranks": 1362
   }
 }
