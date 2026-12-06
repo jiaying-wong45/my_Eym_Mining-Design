@@ -85,6 +85,23 @@ def additional_tables(root):
     write_csv(root / "overall_dataset_macro.csv", [{"mode": mode, "method": method, "top_k": k,
         "datasets": ";".join(ds for ds,_ in rows), "dataset_count": len(rows),
         "equal_weight_dataset_macro_recall": mean(value for _,value in rows)} for (mode,method,k),rows in sorted(by_m.items())])
+    inventory = audit / "eligible_benchmark_matrix.csv"
+    matrix = read(audit, inventory.name)
+    fixed = read(root, "fixed_panel_availability.csv")
+    for row in matrix:
+        if row["dataset_id"] == "A02":
+            counts = defaultdict(int)
+            for item in fixed:
+                if item["dataset_id"] == "A02":
+                    counts[item["method"], item["status"]] += 1
+            row["fixed_panel_status"] = (
+                "R3 scored five sugar-phosphate assays; "
+                f"R0 Rhea/UniProt replay for {counts['R0', 'complete_uniprot_accession_query']} assays (NCBI pending); "
+                f"R1 structure searched for {counts['R1', 'structure_searched_no_fixed_roster_protein_export']} assays "
+                "with no fixed-roster protein export; "
+                f"R2 both engines completed for {counts['R2', 'complete']} assays"
+            )
+    write_csv(inventory, matrix)
 
 
 def workbook_data(root):
@@ -94,7 +111,7 @@ def workbook_data(root):
         ("独立与重叠", "independent_channel_results.csv", ("rhea", "scope", "channel", "candidates", "unique", "shared", "direct_annotation", "related_family_evidence", "retrieval_wall_seconds", "detected", "not_detected", "unlabelled")),
         ("移除通道", "leave_one_out.csv", ("rhea", "scope", "ablation", "retained_candidates", "lost_candidates", "detected", "not_detected", "unlabelled", "known_positive_recall")),
         ("TopK评价", "precision_at_k.csv", ("mode", "dataset_id", "rhea", "assay_id", "method", "k", "candidates", "detected", "label_coverage", "recall", "precision_at_k", "precision_status")),
-        ("家族", "family_generalization.csv", ("rhea", "protocol", "family", "method", "candidates", "eligible_positives", "detected", "recall", "remaining_references")),
+        ("家族", "family_generalization.csv", ("rhea", "dataset_id", "assay_id", "protocol", "family", "method", "candidates", "eligible_positives", "detected", "recall", "remaining_references")),
         ("检查点", "ezhit_checkpoint_overlap.csv", ("rhea", "left", "right", "top_k", "left_n", "right_n", "intersection", "jaccard")),
     ]
     numeric = {"candidates", "detected", "not_detected", "unlabelled", "label_coverage", "assayed_positive_fraction", "eligible_positives",
@@ -145,6 +162,9 @@ def plots(root, rates, precision):
             else:
                 axis.text(.5,.5,"Not estimable", transform=axis.transAxes,ha="center", color="#46576a")
             axis.set(title=f"{mode.title()} · RHEA:{rhea}", xlabel="Candidate budget K", ylabel=field.replace("_"," ").title(), ylim=(-.05,1.05))
+            axis.set_xscale("log")
+            ticks = (5, 10, 20, 50, 100, 500) if mode == "open" else (5, 10, 20, 50, 100)
+            axis.set_xticks(ticks, [str(k) for k in ticks])
     fig.savefig(root / "recall_precision_at_k.png", dpi=165)
     plt.close(fig)
     rows = read(root, "family_generalization.csv")
@@ -185,7 +205,7 @@ def report(root, rates):
         out.append("| " + " | ".join([row[k] for k in ("rhea", "method", "candidates", "detected", "not_detected", "unlabelled")]
                    + [pct(row[k]) for k in ("label_coverage", "assayed_positive_fraction", "recall")]) + " |")
     out.extend(["", "精确匹配按完整序列及当前反应与来源条件进行。同源匹配单独留作审计，不进入命中率。乙酸乙酯的 8 条历史阳性在冻结库外，该反应的开放召回不可评价。其余两个开放反应缺少对应独立实验面板。", "",
-        "### 固定面板", "", "A00 和 A01 使用已保存的原始 EzHit 排序。纤维二糖与乙酸乙酯另外核对了历史完整注释检索与固定面板的精确交集，并在固定序列上实际执行了 R2 的参考序列与参考 Pfam 检索。A02 的五种糖磷酸任务新增 CCI EzHit 实际评分，使用 214 条已冻结全长序列。A02 的评价属于回顾性。R1 对纤维二糖采用覆盖完整面板的原冻结检索；其余固定任务缺少完整面板关联证据。A02 的 R0/R2 缺少对应验证运行。", "",
+        "### 固定面板", "", "A00 和 A01 使用已保存的原始 EzHit 排序。纤维二糖与乙酸乙酯另外核对了历史完整注释检索与固定面板的精确交集，并在固定序列上实际执行了 R2 的参考序列与参考 Pfam 检索。A02 的五种糖磷酸任务使用 CCI 上已完成的 214 条全长序列 EzHit 评分，属于回顾性评价。R1 对纤维二糖采用覆盖完整面板的原冻结检索。", "",
         "| 乙酸乙酯固定面板，Top-5 | 实验检出 | 实验未检出 | 标签覆盖 | Precision@5 |",
         "| --- | ---: | ---: | ---: | ---: |"])
     for row in read(root, "precision_at_k.csv"):
@@ -195,6 +215,35 @@ def report(root, rates):
     phosphates = [row for row in rates if row.get("dataset_id") == "A02" and row["method"] == "R3_threshold_0.5"]
     if phosphates:
         out.extend(["", f"固定的 0.5 模型阈值在 A02 五项任务共返回 {sum(int(r['candidates']) for r in phosphates)} 条候选。每项任务的排序与标签匹配仍可从 Top-K 表核对。"])
+    a02_path = root / "fixed_a02/receipt.json"
+    if a02_path.is_file():
+        a02 = json.loads(a02_path.read_bytes())
+        r2 = {row["assay_id"]: row for row in rates if row.get("dataset_id") == "A02" and row["method"] == "R2"}
+        out.extend(["", "#### Huang 2015 固定面板补充检索", "",
+            f"UniProt {a02['uniprot_pages'][0]['release']} 与 {a02['roster_count']} 条面板序列中的 {a02['exact_uniprot_mappings']} 条精确匹配。四个有 Rhea 映射的反应，在可核对的 UniProt 记录中无目标 Rhea 或完整 EC 注释命中。这次注释对照覆盖 UniProt 和 Rhea。NCBI 注释仍未完成回放。",
+            "R2 参考酶来自面板以外的直接实验注释，排除了与面板完全相同的序列和已识别的同研究来源。MMseqs2 和 Pfam 使用原阈值处理所有 214 条历史全长序列。R2 表中的实测比例按各底物分别计算。",
+            "", "| 底物水解 | R2 候选 | 实验检出 | 实验未检出 | 可评价阳性 | DRFP 结构相似反应数（去掉目标本身） |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |"])
+        substrates = {"d_ribose_5_phosphate_hydrolysis": "D-核糖-5-磷酸", "d_galactose_6_phosphate_hydrolysis": "D-半乳糖-6-磷酸",
+                      "d_glucose_6_phosphate_hydrolysis": "D-葡萄糖-6-磷酸", "d_mannose_6_phosphate_hydrolysis": "D-甘露糖-6-磷酸",
+                      "d_fructose_6_phosphate_hydrolysis": "D-果糖-6-磷酸"}
+        for assay, item in a02["assays"].items():
+            row = r2.get(assay)
+            metrics = [row[k] for k in ("candidates", "detected", "not_detected", "eligible_positives")] if row else ["不可估计"]*4
+            out.append("| " + " | ".join([substrates[assay], *metrics, str(item["drfp"]["strict_structural_matches"])]) + " |")
+        out.extend(["", "A02 的 DRFP 结构匹配没有落入现有具备蛋白检索支撑的反应范围，因此 R1 的固定面板蛋白命中率不可估计。D-半乳糖-6-磷酸缺少精确 Rhea 对应及符合要求的参考。各 SFLD 亚组结果为观察到的覆盖，参考家族留出证据仍以纤维二糖为限。", "",
+            "[固定面板运行收据](fixed_a02/receipt.json) · [参考酶排查](fixed_a02/reference_audit.csv) · [UniProt 序列映射](fixed_a02/uniprot_mapping.csv) · [通道并集对照](fixed_a02_pairwise.csv) · [Huang 2015](https://pubmed.ncbi.nlm.nih.gov/25848029/) · [独立拟南芥参考酶研究](https://pubmed.ncbi.nlm.nih.gov/23179445/)"])
+        at_ten = {(row["assay_id"], row["method"]): row for row in read(root, "precision_at_k.csv")
+                  if row["dataset_id"] == "A02" and row["k"] == "10" and row["precision_status"] == "estimable"}
+        out.extend(["", "| 底物水解 | MMseqs2 Top-10 检出 | Pfam Top-10 检出 | EzHit Top-10 检出 |",
+                    "| --- | ---: | ---: | ---: |"])
+        for assay in a02["assays"]:
+            detected = [at_ten.get((assay, code), {}).get("detected", "不可估计") for code in ("R2a", "R2b", "R3")]
+            out.append("| " + " | ".join([substrates[assay], *detected]) + " |")
+    strict_path = root / "r1_strict_sensitivity.csv"
+    if strict_path.is_file():
+        strict = next(row for row in read(root, strict_path.name) if row["rhea"] == "58149")
+        out.extend(["", f"乙酸乙酯开放检索在排除同一反应和同研究来源的 R1 敏感性分析中保留 {strict['candidates']} 条候选，历史阳性仍在冻结库外。 [R1 来源敏感性](r1_strict_sensitivity.csv)"])
     out.extend(["", "训练暴露过滤表保留原始结果以供对照。乙酸乙酯的同反应训练暴露使该任务退出严格评估。其余可开展的过滤敏感性只剔除已观测到的暴露，残余暴露状态仍为未知。",
         "", "[暴露过滤敏感性](exposure_filtered_sensitivity.csv) · [固定面板可用范围](fixed_panel_availability.csv)", "",
         "Top-K 表同时给出覆盖率与已测阳性比例。标准 Precision@K 仅在达到 K 条且标签完整时提供。首个检出之前已有未测记录时，MRR 记为不可估计。连续活性统计只在同一底物、同一实验端点内计算。", "",
@@ -205,6 +254,7 @@ def report(root, rates):
         "使用 Python 已安装 NumPy、SciPy、Matplotlib、openpyxl 与 xlrd 的分析环境。默认输出均为 `results/phase3_ablation_final`。A02 已完成评分可直接从和本次报告同仓库发布的归档载入。", "",
         "```text", "python -m tools.audit_phase3_testset", "python -m tools.phase3_assay_labels",
         "python -m tools.phase3_assay_exposure", "python -m tools.phase3_ablation --output results/phase3_ablation_final",
+        "python -m tools.phase3_a02_retrieval --online",
         "python -m tools.phase3_assay_evaluation", "python -m tools.phase3_ablation_deliverables", "```", ""])
     path.write_text(current.rstrip()+"\n"+"\n".join(out),encoding="utf-8")
 

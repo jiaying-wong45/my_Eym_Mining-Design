@@ -1,16 +1,24 @@
 {
   "xlsx_sheets": 7,
   "datasets": 20,
-  "hit_rate_rows": 50,
-  "budget_rows": 400,
+  "hit_rate_rows": 70,
+  "budget_rows": 476,
+  "a02_roster": 214,
+  "a02_exact_uniprot_records": 190,
+  "a02_complete_homology_assays": 4,
+  "a02_checks": "verified hashes of fetched source pages, both engines' logs, frozen roster, and outcome tables",
+  "regression_tests_passed": 13,
   "files": {
     "upset.png": "9ecf6913b4caee4e1e7ca5b8de6872c8fe9e90614c4db0ebe30f8a25b6e7c3fe",
     "overlap_matrix.png": "668a93b3e1304cd12473ec9e952ed86e8a3a36f296899063d820100436c02c55",
     "experimental_hit_rate.png": "469cbffd82f6b8d167a700c1ce9b1b2d465fcb1978aa7734f76bd19004e38986",
-    "recall_precision_at_k.png": "57693f0ad7a6aa8437ee582c46b52bb27cf1490c238507ae39191ad9c5069e20",
+    "recall_precision_at_k.png": "de6211d95b428332a8d65f83ace5554d4a187ba8593a8367d46298d143e5548f",
     "family_coverage.png": "6c0e8f197aabc2848c7ed2f7c4c64550ada708c7e79f02507159894c977e62e1",
-    "ablation_results.xlsx": "1edafd1ffebfb6ed947b448c62eff6e2e5ddfd13cf75a8a9656b5712ba7d4347",
-    "ablation_summary.md": "260c762ad799d6dd7852b618182630ee25ec334d72750c794645c9b211f3488a"
+    "ablation_results.xlsx": "84dc919b44fd0dcd0324277db10249d1dd58758c688a281af0a481b88de5d5cc",
+    "ablation_summary.md": "91205ad5365b13c7a824f5bbe1524bec4db6e1d4fba8204d09d4282f0b051695",
+    "fixed_a02/receipt.json": "daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc",
+    "fixed_a02_pairwise.csv": "7490090d055c6f2baf04e09002da77022075f86112de4304837bd5cb8a1a5e22",
+    "r1_strict_sensitivity.csv": "a83a17a324d08258f44fe130f32c72dbbba96b66a430a2526e43b5d2b04137d6"
   },
   "verified": true
 }

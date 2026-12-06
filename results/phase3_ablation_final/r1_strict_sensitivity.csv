@@ -1,0 +1,3 @@
+﻿mode,rhea,scope,assay_matched,positives_outside_frozen_library,positives_outside_species_view,original_candidates,excluded_without_independent_source_evidence,candidates,detected,not_detected,unlabelled,label_coverage,assayed_positive_fraction,eligible_positives,recall
+open,30680,Cellulomonas fimi,True,0,0,0,0,0,0,0,0,,,2,0.0
+open,58149,global,True,9,0,1,0,1,0,0,1,0.0,,0,

@@ -1,7 +1,7 @@
 ﻿dataset_id,development,open_retrieval_existing_runs,fixed_panel_status,shared_source_role,not_evaluable,retrospective,exposure_unknown
 A00,25,A00:RHEA:30680,R3 historical retrospective subset,,,,
 A01,,A01:RHEA:58149,R3 historical retrospective subset,,13469,643,
-A02,,no_matched_frozen_run,R3 actual sugar-phosphate subset scored,,35316,1070,20
+A02,,no_matched_frozen_run,R3 scored five sugar-phosphate assays; R0 Rhea/UniProt replay for 4 assays (NCBI pending); R1 structure searched for 5 assays with no fixed-roster protein export; R2 both engines completed for 4 assays,,35316,1070,20
 A03,,no_matched_frozen_run,no_verified_four_channel_runs,,450,,
 A04,,no_matched_frozen_run,no_verified_four_channel_runs,,684,,
 A05,,no_matched_frozen_run,no_verified_four_channel_runs,,2604,,

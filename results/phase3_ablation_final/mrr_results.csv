@@ -1,81 +1,89 @@
-﻿mode,rhea,scope,assay_matched,positives_outside_frozen_library,positives_outside_species_view,method,reciprocal_rank,status,dataset_id,assay_id,exposure,source_sha256
-open,10441,global,False,,,R1,,not_estimable,,,,
-open,10441,global,False,,,R2a,,not_estimable,,,,
-open,10441,global,False,,,R2b,,not_estimable,,,,
-open,10441,global,False,,,R3,,not_estimable,,,,
-open,10441,global,False,,,R3_40,,not_estimable,,,,
-open,10441,global,False,,,R3_41,,not_estimable,,,,
-open,10441,global,False,,,R3_42,,not_estimable,,,,
-open,10441,global,False,,,R3_43,,not_estimable,,,,
-open,10441,global,False,,,R3_44,,not_estimable,,,,
-open,14202,global,False,,,R1,,not_estimable,,,,
-open,14202,global,False,,,R2a,,not_estimable,,,,
-open,14202,global,False,,,R2b,,not_estimable,,,,
-open,14202,global,False,,,R3,,not_estimable,,,,
-open,14202,global,False,,,R3_40,,not_estimable,,,,
-open,14202,global,False,,,R3_41,,not_estimable,,,,
-open,14202,global,False,,,R3_42,,not_estimable,,,,
-open,14202,global,False,,,R3_43,,not_estimable,,,,
-open,14202,global,False,,,R3_44,,not_estimable,,,,
-open,30680,Cellulomonas fimi,True,0,0,R1,,not_estimable,,,,
-open,30680,Cellulomonas fimi,True,0,0,R2a,1.0,estimable,,,,
-open,30680,Cellulomonas fimi,True,0,0,R2b,1.0,estimable,,,,
-open,30680,Cellulomonas fimi,True,0,0,R3,,not_estimable,,,,
-open,30680,Cellulomonas fimi,True,0,0,R3_40,,not_estimable,,,,
-open,30680,Cellulomonas fimi,True,0,0,R3_41,,not_estimable,,,,
-open,30680,Cellulomonas fimi,True,0,0,R3_42,,not_estimable,,,,
-open,30680,Cellulomonas fimi,True,0,0,R3_43,,not_estimable,,,,
-open,30680,Cellulomonas fimi,True,0,0,R3_44,,not_estimable,,,,
-open,58149,global,True,9,0,R1,,not_estimable,,,,
-open,58149,global,True,9,0,R2a,,not_estimable,,,,
-open,58149,global,True,9,0,R2b,,not_estimable,,,,
-open,58149,global,True,9,0,R3,,not_estimable,,,,
-open,58149,global,True,9,0,R3_40,,not_estimable,,,,
-open,58149,global,True,9,0,R3_41,,not_estimable,,,,
-open,58149,global,True,9,0,R3_42,,not_estimable,,,,
-open,58149,global,True,9,0,R3_43,,not_estimable,,,,
-open,58149,global,True,9,0,R3_44,,not_estimable,,,,
-fixed,30680,historical_full_recorded_panel,,,,R3,0.5,estimable,A00,cellobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
-fixed,30680,historical_full_recorded_panel,,,,R2a,1.0,estimable,A00,cellobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
-fixed,30680,historical_full_recorded_panel,,,,R2b,1.0,estimable,A00,cellobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
-fixed,,historical_full_recorded_panel,,,,R3,0.3333333333333333,estimable,A00,sophorose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
-fixed,,historical_full_recorded_panel,,,,R3,0.25,estimable,A00,laminaribiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
-fixed,,historical_full_recorded_panel,,,,R3,1.0,estimable,A00,xylobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
-fixed,,historical_full_recorded_panel,,,,R3,0.5,estimable,A00,pnp_beta_glucoside_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
-fixed,,historical_full_recorded_panel,,,,R3,1.0,estimable,A01,hexyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
-fixed,,historical_full_recorded_panel,,,,R3,1.0,estimable,A01,octyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
-fixed,58149,historical_full_recorded_panel,,,,R3,0.07142857142857142,estimable,A01,ethyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
-fixed,58149,historical_full_recorded_panel,,,,R2a,0.3333333333333333,estimable,A01,ethyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
-fixed,58149,historical_full_recorded_panel,,,,R2b,0.5,estimable,A01,ethyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
-fixed,,historical_full_recorded_panel,,,,R3,0.08333333333333333,estimable,A01,propyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
-fixed,,historical_full_recorded_panel,,,,R3,1.0,estimable,A01,butyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
-fixed,,historical_sugar_phosphate_subset,,,,R3,0.1,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_40,0.16666666666666666,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_41,0.14285714285714285,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_42,0.5,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_43,0.07692307692307693,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_44,0.2,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3,0.5,estimable,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_40,0.16666666666666666,estimable,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_41,0.5,estimable,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_42,0.16666666666666666,estimable,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_43,1.0,estimable,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_44,0.3333333333333333,estimable,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3,0.08333333333333333,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_40,0.125,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_41,0.09090909090909091,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_42,0.1111111111111111,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_43,0.08333333333333333,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_44,0.3333333333333333,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3,0.14285714285714285,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_40,0.09090909090909091,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_41,0.1,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_42,0.16666666666666666,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_43,0.09090909090909091,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_44,0.3333333333333333,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3,0.3333333333333333,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_40,0.3333333333333333,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_41,0.2,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_42,1.0,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_43,0.3333333333333333,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
-fixed,,historical_sugar_phosphate_subset,,,,R3_44,0.3333333333333333,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
+﻿mode,rhea,scope,assay_matched,positives_outside_frozen_library,positives_outside_species_view,method,reciprocal_rank,status,dataset_id,assay_id,exposure,source_sha256,retrieval_evidence_sha256
+open,10441,global,False,,,R1,,not_estimable,,,,,
+open,10441,global,False,,,R2a,,not_estimable,,,,,
+open,10441,global,False,,,R2b,,not_estimable,,,,,
+open,10441,global,False,,,R3,,not_estimable,,,,,
+open,10441,global,False,,,R3_40,,not_estimable,,,,,
+open,10441,global,False,,,R3_41,,not_estimable,,,,,
+open,10441,global,False,,,R3_42,,not_estimable,,,,,
+open,10441,global,False,,,R3_43,,not_estimable,,,,,
+open,10441,global,False,,,R3_44,,not_estimable,,,,,
+open,14202,global,False,,,R1,,not_estimable,,,,,
+open,14202,global,False,,,R2a,,not_estimable,,,,,
+open,14202,global,False,,,R2b,,not_estimable,,,,,
+open,14202,global,False,,,R3,,not_estimable,,,,,
+open,14202,global,False,,,R3_40,,not_estimable,,,,,
+open,14202,global,False,,,R3_41,,not_estimable,,,,,
+open,14202,global,False,,,R3_42,,not_estimable,,,,,
+open,14202,global,False,,,R3_43,,not_estimable,,,,,
+open,14202,global,False,,,R3_44,,not_estimable,,,,,
+open,30680,Cellulomonas fimi,True,0,0,R1,,not_estimable,,,,,
+open,30680,Cellulomonas fimi,True,0,0,R2a,1.0,estimable,,,,,
+open,30680,Cellulomonas fimi,True,0,0,R2b,1.0,estimable,,,,,
+open,30680,Cellulomonas fimi,True,0,0,R3,,not_estimable,,,,,
+open,30680,Cellulomonas fimi,True,0,0,R3_40,,not_estimable,,,,,
+open,30680,Cellulomonas fimi,True,0,0,R3_41,,not_estimable,,,,,
+open,30680,Cellulomonas fimi,True,0,0,R3_42,,not_estimable,,,,,
+open,30680,Cellulomonas fimi,True,0,0,R3_43,,not_estimable,,,,,
+open,30680,Cellulomonas fimi,True,0,0,R3_44,,not_estimable,,,,,
+open,58149,global,True,9,0,R1,,not_estimable,,,,,
+open,58149,global,True,9,0,R2a,,not_estimable,,,,,
+open,58149,global,True,9,0,R2b,,not_estimable,,,,,
+open,58149,global,True,9,0,R3,,not_estimable,,,,,
+open,58149,global,True,9,0,R3_40,,not_estimable,,,,,
+open,58149,global,True,9,0,R3_41,,not_estimable,,,,,
+open,58149,global,True,9,0,R3_42,,not_estimable,,,,,
+open,58149,global,True,9,0,R3_43,,not_estimable,,,,,
+open,58149,global,True,9,0,R3_44,,not_estimable,,,,,
+fixed,30680,historical_full_recorded_panel,,,,R3,0.5,estimable,A00,cellobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342,
+fixed,30680,historical_full_recorded_panel,,,,R2a,1.0,estimable,A00,cellobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342,
+fixed,30680,historical_full_recorded_panel,,,,R2b,1.0,estimable,A00,cellobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342,
+fixed,,historical_full_recorded_panel,,,,R3,0.3333333333333333,estimable,A00,sophorose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342,
+fixed,,historical_full_recorded_panel,,,,R3,0.25,estimable,A00,laminaribiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342,
+fixed,,historical_full_recorded_panel,,,,R3,1.0,estimable,A00,xylobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342,
+fixed,,historical_full_recorded_panel,,,,R3,0.5,estimable,A00,pnp_beta_glucoside_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342,
+fixed,,historical_full_recorded_panel,,,,R3,1.0,estimable,A01,hexyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21,
+fixed,,historical_full_recorded_panel,,,,R3,1.0,estimable,A01,octyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21,
+fixed,58149,historical_full_recorded_panel,,,,R3,0.07142857142857142,estimable,A01,ethyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21,
+fixed,58149,historical_full_recorded_panel,,,,R2a,0.3333333333333333,estimable,A01,ethyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21,
+fixed,58149,historical_full_recorded_panel,,,,R2b,0.5,estimable,A01,ethyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21,
+fixed,,historical_full_recorded_panel,,,,R3,0.08333333333333333,estimable,A01,propyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21,
+fixed,,historical_full_recorded_panel,,,,R3,1.0,estimable,A01,butyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21,
+fixed,,historical_sugar_phosphate_subset,,,,R3,0.1,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R2a,1.0,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc
+fixed,,historical_sugar_phosphate_subset,,,,R2b,0.2,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc
+fixed,,historical_sugar_phosphate_subset,,,,R3_40,0.16666666666666666,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_41,0.14285714285714285,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_42,0.5,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_43,0.07692307692307693,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_44,0.2,estimable,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3,0.5,estimable,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_40,0.16666666666666666,estimable,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_41,0.5,estimable,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_42,0.16666666666666666,estimable,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_43,1.0,estimable,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_44,0.3333333333333333,estimable,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3,0.08333333333333333,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R2a,,not_estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc
+fixed,,historical_sugar_phosphate_subset,,,,R2b,0.2,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc
+fixed,,historical_sugar_phosphate_subset,,,,R3_40,0.125,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_41,0.09090909090909091,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_42,0.1111111111111111,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_43,0.08333333333333333,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_44,0.3333333333333333,estimable,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3,0.14285714285714285,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R2a,,not_estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc
+fixed,,historical_sugar_phosphate_subset,,,,R2b,0.2,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc
+fixed,,historical_sugar_phosphate_subset,,,,R3_40,0.09090909090909091,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_41,0.1,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_42,0.16666666666666666,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_43,0.09090909090909091,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_44,0.3333333333333333,estimable,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3,0.3333333333333333,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R2a,1.0,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc
+fixed,,historical_sugar_phosphate_subset,,,,R2b,0.2,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,daa30749eb9925aab7c49cea14b6c5b1ab3c377ae370cc3449fccb3aef2704bc
+fixed,,historical_sugar_phosphate_subset,,,,R3_40,0.3333333333333333,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_41,0.2,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_42,1.0,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_43,0.3333333333333333,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,
+fixed,,historical_sugar_phosphate_subset,,,,R3_44,0.3333333333333333,estimable,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e,

@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 import csv
 import gzip
+import hashlib
 import json
 from itertools import combinations
 from pathlib import Path
@@ -54,7 +55,7 @@ def metric(hits, labels, positives):
 
 def evaluate_ranks(tables, meta, name, scores, labels, positives):
     groups = ordered_groups(scores)
-    for k in BUDGETS:
+    for k in (*BUDGETS, 500) if meta["mode"] == "open" else BUDGETS:
         hits, tied = take(groups, k)
         result = metric(hits, labels, positives)
         evidence = {**meta, "method": name, "k": k, **result, "omitted_boundary_ties": tied}
@@ -110,6 +111,33 @@ def annotation_provenance(tables, meta, candidates):
                 "pmids": ";".join(sorted(pubs)), "test_pmid": pmid, "status": status})
 
 
+def strict_similarity(tables, meta, candidates, labels, positives):
+    pmid = PAPERS.get(meta["rhea"])
+    if not pmid:
+        return
+    from enzyme_miner.mining_similarity import normalized_reaction
+
+    chemistry = {normalized_reaction(entry["reaction_smiles"])[0]
+                 for entry in labels.values() if entry.get("reaction_smiles")}
+    if len(chemistry) != 1:
+        raise ValueError(f"Ambiguous strict DRFP test reaction for {meta['rhea']}")
+    target = next(iter(chemistry)).split(">>")
+    retained = set()
+    for key, record in candidates.items():
+        for evidence in record["evidence"]:
+            pubs = {pm for annotation in evidence.get("catalytic_annotations", [])
+                    for pm in annotation["experimental_pubmed_for_source_reaction"]}
+            source = normalized_reaction(evidence["reaction_smiles"])[0].split(">>")
+            source_ids = {str(rhea) for annotation in evidence.get("catalytic_annotations", [])
+                          for rhea in annotation.get("rhea_ids", [])}
+            if source in (target, target[::-1]) or meta["rhea"] in source_ids or pmid in pubs or not pubs:
+                continue
+            retained.add(key)
+    tables["r1_strict_sensitivity"].append({**meta, "original_candidates": len(candidates),
+        "excluded_without_independent_source_evidence": len(candidates) - len(retained),
+        **metric(retained, labels, positives)})
+
+
 def candidate_homology_audit(root, tables, meta, union, labels):
     if not labels:
         return
@@ -154,6 +182,8 @@ def mode_open(tables, root, observations):
                 "reference_seed" if key in seeds else "eligible", "family": item.get("family")})
         sets = {code: set(records) for code, records in candidates.items()}
         annotation_provenance(tables, meta, candidates)
+        if labels:
+            strict_similarity(tables, meta, candidates["R1"], labels, positives)
         candidate_homology_audit(root, tables, meta, union, labels)
         for method, hits in [*sets.items(), ("Full", set(union))]:
             tables["experimental_hit_rate"].append({**meta, "method": method, **metric(hits, frozen_truth, positives)})
@@ -318,7 +348,64 @@ def fixed_cellobiose_scope():
     return scoped_keys(library["proteins"], "Cellulomonas fimi")
 
 
-def mode_a02(tables, observations, exposure):
+def a02_retrieval_evidence(tables, meta, labels, positives, replay, scope, reaction):
+    availability = tables["fixed_panel_availability"]
+    if replay is None:
+        for code in ("R0", "R1", "R2"):
+            availability.append({**meta, "method": code, "status": "no_complete_fixed_panel_export"})
+        return {}
+    receipt_path, receipt = replay
+    result = receipt["assays"][meta["assay_id"]]
+    roster_sha = hashlib.sha256("\n".join(sorted(scope)).encode("ascii")).hexdigest()
+    if receipt["roster_count"] != len(scope) or receipt["roster_sha256"] != roster_sha or result["reaction_smiles"] != reaction:
+        raise ValueError("A02 retrieval replay uses a different fixed roster or reaction")
+    meta = {**meta, "retrieval_evidence_sha256": digest(receipt_path)}
+    drfp = result["drfp"]
+    availability.append({**meta, "method": "R1", "status": "structure_searched_no_fixed_roster_protein_export",
+        "detail": (f"{drfp['strict_structural_matches']} structural matches; "
+                   f"{len(drfp['strict_curated_matches'])} have a curated association query.")})
+    availability.append({**meta, "method": "R0", "status": result["annotation_status"],
+        "detail": f"Rhea/UniProt component only. {receipt['exact_uniprot_mappings']} exact mappings; NCBI not replayed."})
+    sets = {}
+    annotations = result["annotation_hits"]
+    if result["rhea"]:
+        if not annotations.keys() <= scope:
+            raise ValueError("A02 annotation export contains proteins outside the frozen roster")
+        sets["R0_UniProt_EC_Rhea"] = set(annotations)
+        clean = set()
+        for key, entries in annotations.items():
+            for item in entries:
+                for evidence in item["reaction_evidence"]:
+                    pubs = set(evidence["pubmed"])
+                    status = ("same_test_or_related_study" if pubs & set(receipt["related_publications_excluded"])
+                              else "other_explicit_citation" if pubs else "citation_unknown")
+                    tables["annotation_exposure_audit"].append({**meta, "channel": "R0", "accession": item["accession"],
+                        "sequence_sha256": key, "target_exact_annotation": True, "pmids": ";".join(sorted(pubs)),
+                        "test_pmid": "25848029", "status": status})
+                    if status == "other_explicit_citation" and evidence["direction_evidence"] == "explicit":
+                        clean.add(key)
+        sets["R0_directional_other_citation_subset"] = clean
+    homology = result["homology"]
+    if homology:
+        if (homology["library_size"] != len(scope)
+                or any(seed["sequence_sha256"] in scope for seed in homology["seeds"].values())):
+            raise ValueError("A02 R2 roster or reference seed validation failed")
+        hits = {r["sequence_id"]: r for r in homology["candidates"]}
+        if not hits.keys() <= scope:
+            raise ValueError("A02 homology export contains proteins outside the frozen roster")
+        ranks = scores_by_channel({"R1": {}, "R2": hits}, {}, set())
+        for code, engine in (("R2a", "mmseqs"), ("R2b", "hmmer")):
+            if engine in homology["tools"]:
+                evaluate_ranks(tables, meta, code, ranks[code], labels, positives)
+                sets[code] = set(ranks[code])
+        if homology["complete"]:
+            sets["R2"] = set(hits)
+    availability.append({**meta, "method": "R2", "status": homology["status"] if homology else result["seed_status"],
+                         "detail": json.dumps(homology["errors"]) if homology else None})
+    return sets
+
+
+def mode_a02(tables, observations, exposure, root):
     source = locate_archive("phase3-assay-a02-sugar-panel")
     if source is None:
         return
@@ -329,6 +416,8 @@ def mode_a02(tables, observations, exposure):
             records[row["historical_query"]].append(row)
     if queries.keys() != records.keys():
         raise ValueError("A02 scoring queries and audited raw assays differ")
+    receipt_path = root / "fixed_a02/receipt.json"
+    replay = (receipt_path, load(receipt_path)) if receipt_path.is_file() else None
     for assay, rows in records.items():
         if {r["sequence_sha256"] for r in rows} != scores.keys() or {r["reaction_smiles"] for r in rows} != {queries[assay]}:
             raise ValueError(f"A02 frozen roster or reaction differs from scores for {assay}")
@@ -339,11 +428,23 @@ def mode_a02(tables, observations, exposure):
         fusion = {key: value["scores"][assay]["ensemble"] for key,value in scores.items()}
         evaluate_ranks(tables, meta, "R3", fusion, labels, positives)
         exposure_sensitivity(tables, meta, rows, fusion, labels, exposure)
-        tables["experimental_hit_rate"].append({**meta, "method": "R3_threshold_0.5",
-            **metric({key for key,value in fusion.items() if value >= .5}, labels, positives)})
-        for code in CHANNELS:
-            if code != "R3":
-                tables["fixed_panel_availability"].append({**meta, "method": code, "status": "no_complete_fixed_panel_export"})
+        sets = a02_retrieval_evidence(tables, meta, labels, positives, replay, scores.keys(), queries[assay])
+        sets["R3_threshold_0.5"] = {key for key,value in fusion.items() if value >= .5}
+        for method, hits in sets.items():
+            tables["experimental_hit_rate"].append({**meta, "method": method, **metric(hits, labels, positives)})
+            for family in sorted({row["family"] for row in labels.values() if row.get("family")}):
+                members = {key for key, row in labels.items() if row["family"] == family}
+                tables["family_generalization"].append({**meta, "protocol": "observed_sfld_subgroup_coverage",
+                    "family": family, "method": method, **metric(hits & members, labels, positives & members)})
+        compared = {code: hits for code, hits in sets.items() if code in {"R0_UniProt_EC_Rhea", "R2", "R3_threshold_0.5"}}
+        pairs = list(combinations(compared, 2))
+        if {"R2a", "R2b"} <= sets.keys():
+            pairs.append(("R2a", "R2b"))
+        for left, right in pairs:
+            a, b = sets[left], sets[right]
+            tables["fixed_a02_pairwise"].append({**meta, "left": left, "right": right, **metric(a | b, labels, positives),
+                 "intersection": len(a & b), "left_only_detected": len((a - b) & positives),
+                 "right_only_detected": len((b - a) & positives)})
         for checkpoint in proof["checkpoints"]:
             label = "R3_" + Path(checkpoint).stem.split("seed")[-1]
             evaluate_ranks(tables, meta, label, {key: entry["scores"][assay]["members"][checkpoint]["probability"]
@@ -361,7 +462,7 @@ def run(root):
     tables = defaultdict(list)
     mode_open(tables, root, observations)
     mode_fixed(tables, observations, root, exposure)
-    mode_a02(tables, observations, exposure)
+    mode_a02(tables, observations, exposure, root)
     for name, rows in tables.items():
         write_csv(root / f"{name}.csv", rows)
     grouped = defaultdict(list)
