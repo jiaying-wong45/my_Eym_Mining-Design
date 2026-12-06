@@ -1,0 +1,91 @@
+{
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "frozen_results_sha256": "bc16aaddfb91d93f4be5b3b0f5533146064882498c21fe74537815813897c21e",
+  "cases": {
+    "30680": {
+      "rhea": "30680",
+      "scope": "Cellulomonas fimi",
+      "scope_proteins": 3760,
+      "eligible_positives": 2,
+      "hist_positives": 2,
+      "union": 13,
+      "sets": {
+        "R0": 11,
+        "R1": 0,
+        "R2": 12,
+        "R3": 1,
+        "R2a": 8,
+        "R2b": 12
+      },
+      "drfp_structural_matches": 14,
+      "r3_exclusive": 1
+    },
+    "58149": {
+      "rhea": "58149",
+      "scope": "global",
+      "scope_proteins": 18050,
+      "eligible_positives": 0,
+      "hist_positives": 8,
+      "union": 2889,
+      "sets": {
+        "R0": 4,
+        "R1": 1,
+        "R2": 100,
+        "R3": 2877,
+        "R2a": 5,
+        "R2b": 100
+      },
+      "drfp_structural_matches": 15,
+      "r3_exclusive": 2786
+    },
+    "14202": {
+      "rhea": "14202",
+      "scope": "global",
+      "scope_proteins": 18050,
+      "eligible_positives": 0,
+      "hist_positives": 0,
+      "union": 396,
+      "sets": {
+        "R0": 1,
+        "R1": 0,
+        "R2": 2,
+        "R3": 394,
+        "R2a": 2,
+        "R2b": 2
+      },
+      "drfp_structural_matches": 0,
+      "r3_exclusive": 394
+    },
+    "10441": {
+      "rhea": "10441",
+      "scope": "global",
+      "scope_proteins": 18050,
+      "eligible_positives": 0,
+      "hist_positives": 0,
+      "union": 17,
+      "sets": {
+        "R0": 1,
+        "R1": 0,
+        "R2": 2,
+        "R3": 15,
+        "R2a": 2,
+        "R2b": 2
+      },
+      "drfp_structural_matches": 22,
+      "r3_exclusive": 15
+    }
+  },
+  "archive_shas": {
+    "ezhit_full_multispecies": "c43e01ef6af38b41ece508b98e3eee08c06c9cd4d8433aa84d23a611a14d15fb",
+    "phase3-v2-delta-four-species": "2b9a802c5d816d12482f83950887c4ca0bcf1f4f84a577891f1fc1de609ea54f",
+    "aacfdf54ce279782fee46643065f30fc0599f551db338844adf5ca89a50db3eb": "5b8af3c975387ba6dc4fbbedb84bfc6373d4f0fb00754a0a24122a033f3f4031",
+    "6202ff0a0d98785adcb62215f7c31e979375d32908bb27833c2815efd9920da8": "2043d04372747431c537d45f1da829732e862404eac7d8e766b093d853a39fe6"
+  }
+}

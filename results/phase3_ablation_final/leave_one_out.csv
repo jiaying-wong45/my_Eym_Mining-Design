@@ -1,0 +1,21 @@
+﻿rhea,scope,scope_proteins,ablation,retained_candidates,lost_candidates,unique_candidates_lost,rediscovered_from_removed_channel,lost_positive_accessions,positive_families_lost,positive_delta,eligible_positives,positive_hits,known_positive_recall,positive_families,positive_status,detected,not_detected,unlabelled,label_coverage,assayed_positive_fraction,lost_detected
+30680,Cellulomonas fimi,3760,Full,13,0,0,,,0,0,2,2,1.0,2,evaluated,2,3,8,0.38461538461538464,0.4,0
+30680,Cellulomonas fimi,3760,w/o R0,13,0,0,11,,0,0,2,2,1.0,2,evaluated,2,3,8,0.38461538461538464,0.4,0
+30680,Cellulomonas fimi,3760,w/o R1,13,0,0,0,,0,0,2,2,1.0,2,evaluated,2,3,8,0.38461538461538464,0.4,0
+30680,Cellulomonas fimi,3760,w/o R2,12,1,1,11,,0,0,2,2,1.0,2,evaluated,2,3,7,0.4166666666666667,0.4,0
+30680,Cellulomonas fimi,3760,w/o R3,12,1,1,0,,0,0,2,2,1.0,2,evaluated,2,3,7,0.4166666666666667,0.4,0
+58149,global,18050,Full,2889,0,0,,,,,0,,,,not_evaluable,0,0,2889,0.0,,
+58149,global,18050,w/o R0,2889,0,0,4,,,,0,,,,not_evaluable,0,0,2889,0.0,,
+58149,global,18050,w/o R1,2889,0,0,1,,,,0,,,,not_evaluable,0,0,2889,0.0,,
+58149,global,18050,w/o R2,2877,12,12,88,,,,0,,,,not_evaluable,0,0,2877,0.0,,
+58149,global,18050,w/o R3,103,2786,2786,91,,,,0,,,,not_evaluable,0,0,103,0.0,,
+14202,global,18050,Full,396,0,0,,,,,0,,,,not_evaluable,0,0,396,0.0,,
+14202,global,18050,w/o R0,396,0,0,1,,,,0,,,,not_evaluable,0,0,396,0.0,,
+14202,global,18050,w/o R1,396,0,0,0,,,,0,,,,not_evaluable,0,0,396,0.0,,
+14202,global,18050,w/o R2,395,1,1,1,,,,0,,,,not_evaluable,0,0,395,0.0,,
+14202,global,18050,w/o R3,2,394,394,0,,,,0,,,,not_evaluable,0,0,2,0.0,,
+10441,global,18050,Full,17,0,0,,,,,0,,,,not_evaluable,0,0,17,0.0,,
+10441,global,18050,w/o R0,17,0,0,1,,,,0,,,,not_evaluable,0,0,17,0.0,,
+10441,global,18050,w/o R1,17,0,0,0,,,,0,,,,not_evaluable,0,0,17,0.0,,
+10441,global,18050,w/o R2,16,1,1,1,,,,0,,,,not_evaluable,0,0,16,0.0,,
+10441,global,18050,w/o R3,2,15,15,0,,,,0,,,,not_evaluable,0,0,2,0.0,,

@@ -1,0 +1,65 @@
+﻿rhea,scope,scope_proteins,left,right,intersection
+30680,Cellulomonas fimi,3760,R0,R0,11
+30680,Cellulomonas fimi,3760,R0,R1,0
+30680,Cellulomonas fimi,3760,R0,R2,11
+30680,Cellulomonas fimi,3760,R0,R3,0
+30680,Cellulomonas fimi,3760,R1,R0,0
+30680,Cellulomonas fimi,3760,R1,R1,0
+30680,Cellulomonas fimi,3760,R1,R2,0
+30680,Cellulomonas fimi,3760,R1,R3,0
+30680,Cellulomonas fimi,3760,R2,R0,11
+30680,Cellulomonas fimi,3760,R2,R1,0
+30680,Cellulomonas fimi,3760,R2,R2,12
+30680,Cellulomonas fimi,3760,R2,R3,0
+30680,Cellulomonas fimi,3760,R3,R0,0
+30680,Cellulomonas fimi,3760,R3,R1,0
+30680,Cellulomonas fimi,3760,R3,R2,0
+30680,Cellulomonas fimi,3760,R3,R3,1
+58149,global,18050,R0,R0,4
+58149,global,18050,R0,R1,0
+58149,global,18050,R0,R2,2
+58149,global,18050,R0,R3,4
+58149,global,18050,R1,R0,0
+58149,global,18050,R1,R1,1
+58149,global,18050,R1,R2,0
+58149,global,18050,R1,R3,1
+58149,global,18050,R2,R0,2
+58149,global,18050,R2,R1,0
+58149,global,18050,R2,R2,100
+58149,global,18050,R2,R3,88
+58149,global,18050,R3,R0,4
+58149,global,18050,R3,R1,1
+58149,global,18050,R3,R2,88
+58149,global,18050,R3,R3,2877
+14202,global,18050,R0,R0,1
+14202,global,18050,R0,R1,0
+14202,global,18050,R0,R2,1
+14202,global,18050,R0,R3,0
+14202,global,18050,R1,R0,0
+14202,global,18050,R1,R1,0
+14202,global,18050,R1,R2,0
+14202,global,18050,R1,R3,0
+14202,global,18050,R2,R0,1
+14202,global,18050,R2,R1,0
+14202,global,18050,R2,R2,2
+14202,global,18050,R2,R3,0
+14202,global,18050,R3,R0,0
+14202,global,18050,R3,R1,0
+14202,global,18050,R3,R2,0
+14202,global,18050,R3,R3,394
+10441,global,18050,R0,R0,1
+10441,global,18050,R0,R1,0
+10441,global,18050,R0,R2,1
+10441,global,18050,R0,R3,0
+10441,global,18050,R1,R0,0
+10441,global,18050,R1,R1,0
+10441,global,18050,R1,R2,0
+10441,global,18050,R1,R3,0
+10441,global,18050,R2,R0,1
+10441,global,18050,R2,R1,0
+10441,global,18050,R2,R2,2
+10441,global,18050,R2,R3,0
+10441,global,18050,R3,R0,0
+10441,global,18050,R3,R1,0
+10441,global,18050,R3,R2,0
+10441,global,18050,R3,R3,15

@@ -1,0 +1,21 @@
+﻿mode,rhea,scope,assay_matched,positives_outside_frozen_library,positives_outside_species_view,ablation,candidates,detected,not_detected,unlabelled,label_coverage,assayed_positive_fraction,eligible_positives,recall,lost_detected
+open,10441,global,False,,,Full,17,0,0,17,0.0,,0,,
+open,10441,global,False,,,w/o R0,17,0,0,17,0.0,,0,,
+open,10441,global,False,,,w/o R1,17,0,0,17,0.0,,0,,
+open,10441,global,False,,,w/o R2,16,0,0,16,0.0,,0,,
+open,10441,global,False,,,w/o R3,2,0,0,2,0.0,,0,,
+open,14202,global,False,,,Full,396,0,0,396,0.0,,0,,
+open,14202,global,False,,,w/o R0,396,0,0,396,0.0,,0,,
+open,14202,global,False,,,w/o R1,396,0,0,396,0.0,,0,,
+open,14202,global,False,,,w/o R2,395,0,0,395,0.0,,0,,
+open,14202,global,False,,,w/o R3,2,0,0,2,0.0,,0,,
+open,30680,Cellulomonas fimi,True,0,0,Full,13,2,3,8,0.38461538461538464,0.4,2,1.0,0
+open,30680,Cellulomonas fimi,True,0,0,w/o R0,13,2,3,8,0.38461538461538464,0.4,2,1.0,0
+open,30680,Cellulomonas fimi,True,0,0,w/o R1,13,2,3,8,0.38461538461538464,0.4,2,1.0,0
+open,30680,Cellulomonas fimi,True,0,0,w/o R2,12,2,3,7,0.4166666666666667,0.4,2,1.0,0
+open,30680,Cellulomonas fimi,True,0,0,w/o R3,12,2,3,7,0.4166666666666667,0.4,2,1.0,0
+open,58149,global,True,9,0,Full,2889,0,0,2889,0.0,,0,,
+open,58149,global,True,9,0,w/o R0,2889,0,0,2889,0.0,,0,,
+open,58149,global,True,9,0,w/o R1,2889,0,0,2889,0.0,,0,,
+open,58149,global,True,9,0,w/o R2,2877,0,0,2877,0.0,,0,,
+open,58149,global,True,9,0,w/o R3,103,0,0,103,0.0,,0,,

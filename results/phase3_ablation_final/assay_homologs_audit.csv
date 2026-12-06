@@ -1,0 +1,2 @@
+﻿mode,rhea,scope,assay_matched,positives_outside_frozen_library,positives_outside_species_view,assay_sequence_sha256,candidate_sequence_sha256,identity,candidate_coverage,assay_coverage,status
+open,58149,global,True,9,0,ca0c3be4cb6f6b4ca6de7efddb0ae6f8883a8dc72083a822b9a78053bdf11bb9,7092bad05ec25b6faaa9681e1999fd70b19cf800e32ebed0d8f26ec899dd7b6c,0.973,1.0,1.0,sequence_homolog_for_review_only

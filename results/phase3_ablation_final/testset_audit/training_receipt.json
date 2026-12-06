@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "d2f09f640b960ebdda965ef8f9aa6cba31dc0e5b43b709dfd0a0a643221e2726",
+  "release": "https://zenodo.org/records/20278478",
+  "rows_per_member": {
+    "internal-training-test-set/train.csv": 1445915,
+    "internal-training-test-set/valid.csv": 67677
+  },
+  "audited_sequence_keys": 3648,
+  "unique_exact_sequence_hits": 138,
+  "raw_structure_matching": "literal-only beyond the prior linked canonical audit",
+  "prior_canonical_audit_sha256": "d277dfef4cc4c7b3f2cadc6f0cadd6d7c2505b94e0c1c65ddb7bf62e6532a67b",
+  "strict_independence_claims": 0
+}

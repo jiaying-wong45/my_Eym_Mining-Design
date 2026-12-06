@@ -1,0 +1,61 @@
+﻿rhea,scope,scope_proteins,pattern,degree,count
+30680,Cellulomonas fimi,3760,R0,1,0
+30680,Cellulomonas fimi,3760,R1,1,0
+30680,Cellulomonas fimi,3760,R2,1,1
+30680,Cellulomonas fimi,3760,R3,1,1
+30680,Cellulomonas fimi,3760,R0+R1,2,0
+30680,Cellulomonas fimi,3760,R0+R2,2,11
+30680,Cellulomonas fimi,3760,R0+R3,2,0
+30680,Cellulomonas fimi,3760,R1+R2,2,0
+30680,Cellulomonas fimi,3760,R1+R3,2,0
+30680,Cellulomonas fimi,3760,R2+R3,2,0
+30680,Cellulomonas fimi,3760,R0+R1+R2,3,0
+30680,Cellulomonas fimi,3760,R0+R1+R3,3,0
+30680,Cellulomonas fimi,3760,R0+R2+R3,3,0
+30680,Cellulomonas fimi,3760,R1+R2+R3,3,0
+30680,Cellulomonas fimi,3760,R0+R1+R2+R3,4,0
+58149,global,18050,R0,1,0
+58149,global,18050,R1,1,0
+58149,global,18050,R2,1,12
+58149,global,18050,R3,1,2786
+58149,global,18050,R0+R1,2,0
+58149,global,18050,R0+R2,2,0
+58149,global,18050,R0+R3,2,2
+58149,global,18050,R1+R2,2,0
+58149,global,18050,R1+R3,2,1
+58149,global,18050,R2+R3,2,86
+58149,global,18050,R0+R1+R2,3,0
+58149,global,18050,R0+R1+R3,3,0
+58149,global,18050,R0+R2+R3,3,2
+58149,global,18050,R1+R2+R3,3,0
+58149,global,18050,R0+R1+R2+R3,4,0
+14202,global,18050,R0,1,0
+14202,global,18050,R1,1,0
+14202,global,18050,R2,1,1
+14202,global,18050,R3,1,394
+14202,global,18050,R0+R1,2,0
+14202,global,18050,R0+R2,2,1
+14202,global,18050,R0+R3,2,0
+14202,global,18050,R1+R2,2,0
+14202,global,18050,R1+R3,2,0
+14202,global,18050,R2+R3,2,0
+14202,global,18050,R0+R1+R2,3,0
+14202,global,18050,R0+R1+R3,3,0
+14202,global,18050,R0+R2+R3,3,0
+14202,global,18050,R1+R2+R3,3,0
+14202,global,18050,R0+R1+R2+R3,4,0
+10441,global,18050,R0,1,0
+10441,global,18050,R1,1,0
+10441,global,18050,R2,1,1
+10441,global,18050,R3,1,15
+10441,global,18050,R0+R1,2,0
+10441,global,18050,R0+R2,2,1
+10441,global,18050,R0+R3,2,0
+10441,global,18050,R1+R2,2,0
+10441,global,18050,R1+R3,2,0
+10441,global,18050,R2+R3,2,0
+10441,global,18050,R0+R1+R2,3,0
+10441,global,18050,R0+R1+R3,3,0
+10441,global,18050,R0+R2+R3,3,0
+10441,global,18050,R1+R2+R3,3,0
+10441,global,18050,R0+R1+R2+R3,4,0

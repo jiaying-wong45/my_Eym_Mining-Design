@@ -1,0 +1,13 @@
+﻿rhea,scope,scope_proteins,accession,sequence_sha256,in_scope,publication,exact_measured_positive_overlap,role
+30680,Cellulomonas fimi,3760,Q08638,6c9c269337a9cf40f0f04b5e4232657f0ba691b449f2a2a494d9d57e3c154435,False,https://portal.fis.tum.de/en/publications/purification-and-properties-of-recombinant-%CE%B2-glucosidase-of-the-h-2/,False,reference_seed
+30680,Cellulomonas fimi,3760,Q12715,de450a7d098585e4b09f30dd01fadcc27f558949e35dd8e6fc45bd06ee60f7fc,False,https://pmc.ncbi.nlm.nih.gov/articles/PMC2847552/,False,reference_seed
+58149,global,18050,Q0MRG5,dfb3caba7dac078ae0275f05d50f30435f69377eabe7841a6ca8b60ebb147903,False,https://pubmed.ncbi.nlm.nih.gov/17351032/,False,reference_seed
+58149,global,18050,Q8KQK1,8c16a71f938927e815c522006ce24fce1684f6627670b23d1852a7ab1bcd1127,False,https://pubmed.ncbi.nlm.nih.gov/12039716/,False,reference_seed
+14202,global,18050,A0A6M7H989,cec5588878e8a71a0d0626e959b1a52ee82bf804f67a0c8e5c8cc4de8dfb13b2,False,https://pubmed.ncbi.nlm.nih.gov/20615418/,,reference_seed
+14202,global,18050,A3E7Z6,a5573530ce86e615bdd2df457be5e4df8413bc57c42364281fb0126a7724d28e,False,https://pubmed.ncbi.nlm.nih.gov/17189362/,,reference_seed
+14202,global,18050,A0A256XLS3,b10891b876977314d9aad92b1fd089e938f817606c6bb77b0e1100a06c51128b,False,https://pubmed.ncbi.nlm.nih.gov/34422783/,,reference_seed
+14202,global,18050,F2JVT6,252937c6e1ca4a9d00f62545291ecd14391c0538ecac6a8a8de73ceb5b8955ed,False,https://pubmed.ncbi.nlm.nih.gov/29107017/,,reference_seed
+14202,global,18050,D5MTT1,8b865bdad42e0cd247c041509a89fb9a542634cd0b2f2b808f61034e1372467f,False,https://pubmed.ncbi.nlm.nih.gov/20695994/,,reference_seed
+10441,global,18050,Q15493,70399867722dfe5b4ad5bd3fe1f0f63647532e3d28f24f0aa7592333fa8a9e63,False,https://pubmed.ncbi.nlm.nih.gov/20329768/,,reference_seed
+10441,global,18050,Q03336,492c3a965f25ec2ae01cbdb3a6e4b8b790e4f6ac285d7abe9905a82efeb5d7bc,False,https://pubmed.ncbi.nlm.nih.gov/16585534/,,reference_seed
+10441,global,18050,Q64374,460678636bbc7d6447f167dcd35b3b5f6fc8922314298df89bdf38ae4fab59cf,False,https://pubmed.ncbi.nlm.nih.gov/23349732/,,reference_seed

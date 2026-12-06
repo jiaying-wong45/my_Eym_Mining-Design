@@ -1,0 +1,13 @@
+﻿rhea,scope,scope_proteins,accession,family,sequence_sha256,in_frozen_database,in_evaluation_scope,exact_seed_overlap,recall_eligible,status,R0,R1,R2,R3,R2a,R2b
+30680,Cellulomonas fimi,3760,F4H7E6,GH1,a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d,True,True,False,True,eligible,True,False,True,False,True,True
+30680,Cellulomonas fimi,3760,F4H4T8,GH3,dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c,True,True,False,True,eligible,True,False,True,False,False,True
+58149,global,18050,EH4(67),FIV,1bcdb21e347e673c6b3ac2a833c91cf8a72b9856c00714069884c2f733f5cf9f,False,False,False,False,absent_from_frozen_library,,,,,,
+58149,global,18050,EH5(67),FIV,11894d3f850d66de481338bf74e4178a05d66a549ccab0bde169856506bb31b5,False,False,False,False,absent_from_frozen_library,,,,,,
+58149,global,18050,EH6(66),FIV,f5defee146920dc750219900f4e629e19bd09ede722c0408d475aca2262b8f97,False,False,False,False,absent_from_frozen_library,,,,,,
+58149,global,18050,EH10(58),FIV,66beb1cd96028fd9e489eec1872ac38ecf055fb8311e5555061ff4e013fc1875,False,False,False,False,absent_from_frozen_library,,,,,,
+58149,global,18050,EH12(51),FIV,0b816ae6cb7cad054ec17ade2e48d185ff880ead05e84548932ba02aaa9d1f0f,False,False,False,False,absent_from_frozen_library,,,,,,
+58149,global,18050,EH20(37),FVII,a1ab549d414cdc40fd643bdfd00919128b11ad1fc13592bb761621710b3658a3,False,False,False,False,absent_from_frozen_library,,,,,,
+58149,global,18050,EH23(34),FIV,9bb6e4edd2f3061a6ce77462c51a0026bf2fb48cc85f36d26caacf193ef2f770,False,False,False,False,absent_from_frozen_library,,,,,,
+58149,global,18050,EH29(31),FIV,e74d37b8500a3c976f1459eaf46c8ad6513a90d39f0cedc5b149418cab33a1a6,False,False,False,False,absent_from_frozen_library,,,,,,
+14202,global,18050,,,,,,,False,no_independent_assay_labels,,,,,,
+10441,global,18050,,,,,,,False,no_independent_assay_labels,,,,,,

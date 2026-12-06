@@ -1,0 +1,11 @@
+﻿mode,rhea,scope,assay_matched,positives_outside_frozen_library,positives_outside_species_view,protocol,family,method,candidates,detected,not_detected,unlabelled,label_coverage,assayed_positive_fraction,eligible_positives,recall,remaining_references,all_retained_candidates
+open,30680,Cellulomonas fimi,True,0,0,observed_family_coverage,GH1,R0,1,1,0,0,1.0,1.0,1,1.0,,
+open,30680,Cellulomonas fimi,True,0,0,observed_family_coverage,GH1,R1,0,0,0,0,,,1,0.0,,
+open,30680,Cellulomonas fimi,True,0,0,observed_family_coverage,GH1,R2,1,1,0,0,1.0,1.0,1,1.0,,
+open,30680,Cellulomonas fimi,True,0,0,observed_family_coverage,GH1,R3,0,0,0,0,,,1,0.0,,
+open,30680,Cellulomonas fimi,True,0,0,observed_family_coverage,GH3,R0,4,1,3,0,1.0,0.25,1,1.0,,
+open,30680,Cellulomonas fimi,True,0,0,observed_family_coverage,GH3,R1,0,0,0,0,,,1,0.0,,
+open,30680,Cellulomonas fimi,True,0,0,observed_family_coverage,GH3,R2,4,1,3,0,1.0,0.25,1,1.0,,
+open,30680,Cellulomonas fimi,True,0,0,observed_family_coverage,GH3,R3,0,0,0,0,,,1,0.0,,
+open,30680,Cellulomonas fimi,True,0,0,archived_R2_reference_family_removal,GH3,R2,0,0,0,0,,,1,0.0,Q08638,1
+open,30680,Cellulomonas fimi,True,0,0,archived_R2_reference_family_removal,GH1,R2,0,0,0,0,,,1,0.0,Q12715,11

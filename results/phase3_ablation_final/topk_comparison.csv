@@ -1,0 +1,209 @@
+﻿rhea,scope,scope_proteins,method,top_k,ranking_status,eligible_positives,budget_used_before_dedup,unique_candidates,boundary_tie_omitted,rr_at_k_low,rr_at_k_high,positive_hits,known_positive_recall,positive_families,positive_status
+30680,Cellulomonas fimi,3760,R0,10,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0,50,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0,100,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0,500,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R1,10,native,2,0,0,0,0,0,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R1,50,native,2,0,0,0,0,0,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R1,100,native,2,0,0,0,0,0,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R1,500,native,2,0,0,0,0,0,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R2a,10,native,2,8,8,0,1.0,1.0,1,0.5,1,evaluated
+30680,Cellulomonas fimi,3760,R2a,50,native,2,8,8,0,1.0,1.0,1,0.5,1,evaluated
+30680,Cellulomonas fimi,3760,R2a,100,native,2,8,8,0,1.0,1.0,1,0.5,1,evaluated
+30680,Cellulomonas fimi,3760,R2a,500,native,2,8,8,0,1.0,1.0,1,0.5,1,evaluated
+30680,Cellulomonas fimi,3760,R2b,10,native,2,10,10,0,1.0,1.0,2,1.0,2,evaluated
+30680,Cellulomonas fimi,3760,R2b,50,native,2,12,12,0,1.0,1.0,2,1.0,2,evaluated
+30680,Cellulomonas fimi,3760,R2b,100,native,2,12,12,0,1.0,1.0,2,1.0,2,evaluated
+30680,Cellulomonas fimi,3760,R2b,500,native,2,12,12,0,1.0,1.0,2,1.0,2,evaluated
+30680,Cellulomonas fimi,3760,R2,10,equal_quota_unordered,2,10,8,0,,,1,0.5,1,evaluated
+30680,Cellulomonas fimi,3760,R2,50,equal_quota_unordered,2,20,12,0,,,2,1.0,2,evaluated
+30680,Cellulomonas fimi,3760,R2,100,equal_quota_unordered,2,20,12,0,,,2,1.0,2,evaluated
+30680,Cellulomonas fimi,3760,R2,500,equal_quota_unordered,2,20,12,0,,,2,1.0,2,evaluated
+30680,Cellulomonas fimi,3760,R3,10,native,2,10,10,0,0,0,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R3,50,native,2,50,50,0,0,0,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R3,100,native,2,100,100,0,0,0,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R3,500,native,2,500,500,0,0,0,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R3_thresholded,10,native,2,1,1,0,0,0,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R3_thresholded,50,native,2,1,1,0,0,0,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R3_thresholded,100,native,2,1,1,0,0,0,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R3_thresholded,500,native,2,1,1,0,0,0,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R0+R1,10,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0+R1,50,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0+R1,100,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0+R1,500,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0+R2,10,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0+R2,50,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0+R2,100,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0+R2,500,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0+R3,10,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0+R3,50,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0+R3,100,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R0+R3,500,no_native_R0_order,2,,,,,,,,,
+30680,Cellulomonas fimi,3760,R1+R2,10,equal_quota_unordered,2,5,4,0,,,1,0.5,1,evaluated
+30680,Cellulomonas fimi,3760,R1+R2,50,equal_quota_unordered,2,20,12,0,,,2,1.0,2,evaluated
+30680,Cellulomonas fimi,3760,R1+R2,100,equal_quota_unordered,2,20,12,0,,,2,1.0,2,evaluated
+30680,Cellulomonas fimi,3760,R1+R2,500,equal_quota_unordered,2,20,12,0,,,2,1.0,2,evaluated
+30680,Cellulomonas fimi,3760,R1+R3,10,equal_quota_unordered,2,1,1,0,,,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R1+R3,50,equal_quota_unordered,2,1,1,0,,,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R1+R3,100,equal_quota_unordered,2,1,1,0,,,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R1+R3,500,equal_quota_unordered,2,1,1,0,,,0,0.0,0,evaluated
+30680,Cellulomonas fimi,3760,R2+R3,10,equal_quota_unordered,2,6,5,0,,,1,0.5,1,evaluated
+30680,Cellulomonas fimi,3760,R2+R3,50,equal_quota_unordered,2,21,13,0,,,2,1.0,2,evaluated
+30680,Cellulomonas fimi,3760,R2+R3,100,equal_quota_unordered,2,21,13,0,,,2,1.0,2,evaluated
+30680,Cellulomonas fimi,3760,R2+R3,500,equal_quota_unordered,2,21,13,0,,,2,1.0,2,evaluated
+58149,global,18050,R0,10,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0,50,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0,100,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0,500,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R1,10,native,0,1,1,0,,,,,,not_evaluable
+58149,global,18050,R1,50,native,0,1,1,0,,,,,,not_evaluable
+58149,global,18050,R1,100,native,0,1,1,0,,,,,,not_evaluable
+58149,global,18050,R1,500,native,0,1,1,0,,,,,,not_evaluable
+58149,global,18050,R2a,10,native,0,5,5,0,,,,,,not_evaluable
+58149,global,18050,R2a,50,native,0,5,5,0,,,,,,not_evaluable
+58149,global,18050,R2a,100,native,0,5,5,0,,,,,,not_evaluable
+58149,global,18050,R2a,500,native,0,5,5,0,,,,,,not_evaluable
+58149,global,18050,R2b,10,native,0,10,10,0,,,,,,not_evaluable
+58149,global,18050,R2b,50,native,0,50,50,0,,,,,,not_evaluable
+58149,global,18050,R2b,100,native,0,100,100,0,,,,,,not_evaluable
+58149,global,18050,R2b,500,native,0,100,100,0,,,,,,not_evaluable
+58149,global,18050,R2,10,equal_quota_unordered,0,10,8,0,,,,,,not_evaluable
+58149,global,18050,R2,50,equal_quota_unordered,0,30,28,0,,,,,,not_evaluable
+58149,global,18050,R2,100,equal_quota_unordered,0,55,51,0,,,,,,not_evaluable
+58149,global,18050,R2,500,equal_quota_unordered,0,105,100,0,,,,,,not_evaluable
+58149,global,18050,R3,10,native,0,10,10,0,,,,,,not_evaluable
+58149,global,18050,R3,50,native,0,50,50,0,,,,,,not_evaluable
+58149,global,18050,R3,100,native,0,100,100,0,,,,,,not_evaluable
+58149,global,18050,R3,500,native,0,500,500,0,,,,,,not_evaluable
+58149,global,18050,R3_thresholded,10,native,0,10,10,0,,,,,,not_evaluable
+58149,global,18050,R3_thresholded,50,native,0,50,50,0,,,,,,not_evaluable
+58149,global,18050,R3_thresholded,100,native,0,100,100,0,,,,,,not_evaluable
+58149,global,18050,R3_thresholded,500,native,0,500,500,0,,,,,,not_evaluable
+58149,global,18050,R0+R1,10,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0+R1,50,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0+R1,100,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0+R1,500,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0+R2,10,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0+R2,50,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0+R2,100,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0+R2,500,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0+R3,10,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0+R3,50,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0+R3,100,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R0+R3,500,no_native_R0_order,0,,,,,,,,,
+58149,global,18050,R1+R2,10,equal_quota_unordered,0,6,4,0,,,,,,not_evaluable
+58149,global,18050,R1+R2,50,equal_quota_unordered,0,18,16,0,,,,,,not_evaluable
+58149,global,18050,R1+R2,100,equal_quota_unordered,0,31,29,0,,,,,,not_evaluable
+58149,global,18050,R1+R2,500,equal_quota_unordered,0,106,101,0,,,,,,not_evaluable
+58149,global,18050,R1+R3,10,equal_quota_unordered,0,6,6,0,,,,,,not_evaluable
+58149,global,18050,R1+R3,50,equal_quota_unordered,0,26,26,0,,,,,,not_evaluable
+58149,global,18050,R1+R3,100,equal_quota_unordered,0,51,51,0,,,,,,not_evaluable
+58149,global,18050,R1+R3,500,equal_quota_unordered,0,251,251,0,,,,,,not_evaluable
+58149,global,18050,R2+R3,10,equal_quota_unordered,0,10,8,0,,,,,,not_evaluable
+58149,global,18050,R2+R3,50,equal_quota_unordered,0,42,37,0,,,,,,not_evaluable
+58149,global,18050,R2+R3,100,equal_quota_unordered,0,80,72,0,,,,,,not_evaluable
+58149,global,18050,R2+R3,500,equal_quota_unordered,0,355,312,0,,,,,,not_evaluable
+14202,global,18050,R0,10,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0,50,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0,100,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0,500,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R1,10,native,0,0,0,0,,,,,,not_evaluable
+14202,global,18050,R1,50,native,0,0,0,0,,,,,,not_evaluable
+14202,global,18050,R1,100,native,0,0,0,0,,,,,,not_evaluable
+14202,global,18050,R1,500,native,0,0,0,0,,,,,,not_evaluable
+14202,global,18050,R2a,10,native,0,2,2,0,,,,,,not_evaluable
+14202,global,18050,R2a,50,native,0,2,2,0,,,,,,not_evaluable
+14202,global,18050,R2a,100,native,0,2,2,0,,,,,,not_evaluable
+14202,global,18050,R2a,500,native,0,2,2,0,,,,,,not_evaluable
+14202,global,18050,R2b,10,native,0,2,2,0,,,,,,not_evaluable
+14202,global,18050,R2b,50,native,0,2,2,0,,,,,,not_evaluable
+14202,global,18050,R2b,100,native,0,2,2,0,,,,,,not_evaluable
+14202,global,18050,R2b,500,native,0,2,2,0,,,,,,not_evaluable
+14202,global,18050,R2,10,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+14202,global,18050,R2,50,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+14202,global,18050,R2,100,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+14202,global,18050,R2,500,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+14202,global,18050,R3,10,native,0,10,10,0,,,,,,not_evaluable
+14202,global,18050,R3,50,native,0,50,50,0,,,,,,not_evaluable
+14202,global,18050,R3,100,native,0,100,100,0,,,,,,not_evaluable
+14202,global,18050,R3,500,native,0,500,500,0,,,,,,not_evaluable
+14202,global,18050,R3_thresholded,10,native,0,10,10,0,,,,,,not_evaluable
+14202,global,18050,R3_thresholded,50,native,0,50,50,0,,,,,,not_evaluable
+14202,global,18050,R3_thresholded,100,native,0,100,100,0,,,,,,not_evaluable
+14202,global,18050,R3_thresholded,500,native,0,394,394,0,,,,,,not_evaluable
+14202,global,18050,R0+R1,10,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0+R1,50,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0+R1,100,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0+R1,500,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0+R2,10,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0+R2,50,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0+R2,100,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0+R2,500,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0+R3,10,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0+R3,50,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0+R3,100,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R0+R3,500,no_native_R0_order,0,,,,,,,,,
+14202,global,18050,R1+R2,10,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+14202,global,18050,R1+R2,50,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+14202,global,18050,R1+R2,100,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+14202,global,18050,R1+R2,500,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+14202,global,18050,R1+R3,10,equal_quota_unordered,0,5,5,0,,,,,,not_evaluable
+14202,global,18050,R1+R3,50,equal_quota_unordered,0,25,25,0,,,,,,not_evaluable
+14202,global,18050,R1+R3,100,equal_quota_unordered,0,50,50,0,,,,,,not_evaluable
+14202,global,18050,R1+R3,500,equal_quota_unordered,0,250,250,0,,,,,,not_evaluable
+14202,global,18050,R2+R3,10,equal_quota_unordered,0,9,7,0,,,,,,not_evaluable
+14202,global,18050,R2+R3,50,equal_quota_unordered,0,29,27,0,,,,,,not_evaluable
+14202,global,18050,R2+R3,100,equal_quota_unordered,0,54,52,0,,,,,,not_evaluable
+14202,global,18050,R2+R3,500,equal_quota_unordered,0,254,252,0,,,,,,not_evaluable
+10441,global,18050,R0,10,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0,50,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0,100,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0,500,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R1,10,native,0,0,0,0,,,,,,not_evaluable
+10441,global,18050,R1,50,native,0,0,0,0,,,,,,not_evaluable
+10441,global,18050,R1,100,native,0,0,0,0,,,,,,not_evaluable
+10441,global,18050,R1,500,native,0,0,0,0,,,,,,not_evaluable
+10441,global,18050,R2a,10,native,0,2,2,0,,,,,,not_evaluable
+10441,global,18050,R2a,50,native,0,2,2,0,,,,,,not_evaluable
+10441,global,18050,R2a,100,native,0,2,2,0,,,,,,not_evaluable
+10441,global,18050,R2a,500,native,0,2,2,0,,,,,,not_evaluable
+10441,global,18050,R2b,10,native,0,2,2,0,,,,,,not_evaluable
+10441,global,18050,R2b,50,native,0,2,2,0,,,,,,not_evaluable
+10441,global,18050,R2b,100,native,0,2,2,0,,,,,,not_evaluable
+10441,global,18050,R2b,500,native,0,2,2,0,,,,,,not_evaluable
+10441,global,18050,R2,10,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+10441,global,18050,R2,50,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+10441,global,18050,R2,100,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+10441,global,18050,R2,500,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+10441,global,18050,R3,10,native,0,10,10,0,,,,,,not_evaluable
+10441,global,18050,R3,50,native,0,50,50,0,,,,,,not_evaluable
+10441,global,18050,R3,100,native,0,100,100,0,,,,,,not_evaluable
+10441,global,18050,R3,500,native,0,500,500,0,,,,,,not_evaluable
+10441,global,18050,R3_thresholded,10,native,0,10,10,0,,,,,,not_evaluable
+10441,global,18050,R3_thresholded,50,native,0,15,15,0,,,,,,not_evaluable
+10441,global,18050,R3_thresholded,100,native,0,15,15,0,,,,,,not_evaluable
+10441,global,18050,R3_thresholded,500,native,0,15,15,0,,,,,,not_evaluable
+10441,global,18050,R0+R1,10,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0+R1,50,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0+R1,100,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0+R1,500,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0+R2,10,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0+R2,50,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0+R2,100,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0+R2,500,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0+R3,10,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0+R3,50,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0+R3,100,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R0+R3,500,no_native_R0_order,0,,,,,,,,,
+10441,global,18050,R1+R2,10,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+10441,global,18050,R1+R2,50,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+10441,global,18050,R1+R2,100,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+10441,global,18050,R1+R2,500,equal_quota_unordered,0,4,2,0,,,,,,not_evaluable
+10441,global,18050,R1+R3,10,equal_quota_unordered,0,5,5,0,,,,,,not_evaluable
+10441,global,18050,R1+R3,50,equal_quota_unordered,0,15,15,0,,,,,,not_evaluable
+10441,global,18050,R1+R3,100,equal_quota_unordered,0,15,15,0,,,,,,not_evaluable
+10441,global,18050,R1+R3,500,equal_quota_unordered,0,15,15,0,,,,,,not_evaluable
+10441,global,18050,R2+R3,10,equal_quota_unordered,0,9,7,0,,,,,,not_evaluable
+10441,global,18050,R2+R3,50,equal_quota_unordered,0,19,17,0,,,,,,not_evaluable
+10441,global,18050,R2+R3,100,equal_quota_unordered,0,19,17,0,,,,,,not_evaluable
+10441,global,18050,R2+R3,500,equal_quota_unordered,0,19,17,0,,,,,,not_evaluable

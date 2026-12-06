@@ -1,0 +1,19 @@
+﻿mode,rhea,scope,assay_matched,positives_outside_frozen_library,positives_outside_species_view,channel,accession,sequence_sha256,target_exact_annotation,pmids,test_pmid,status
+open,10441,global,False,,,R0,O34940,160eb8232b499d6d22fd07dd0f6061792f8e3c37152150a5ccf2d8cb0d12d18c,False,,,citation_unknown
+open,14202,global,False,,,R0,P96578,8e3b794c4a9de02c2cc8feda61f70e47da88656940726dd1f186ef8fd9280348,True,,,citation_unknown
+open,30680,Cellulomonas fimi,True,0,0,R0,F4GYI5,b7843c8de86b54369efc704ca5822f2a8797ae439955c93cbe74a7d90bed022d,False,,25225266,citation_unknown
+open,30680,Cellulomonas fimi,True,0,0,R0,F4GY55,95abe1f189e0e15eba7a96cd04acfaa8cb33710bf2d37c0c1f1c85cd1d44ff90,False,,25225266,citation_unknown
+open,30680,Cellulomonas fimi,True,0,0,R0,F4H2G4,ff1558b6285c5a6b5afb5cec74205f61494162e0693ec4ebd44a183bf502b143,False,,25225266,citation_unknown
+open,30680,Cellulomonas fimi,True,0,0,R0,F4H4T8,dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c,False,,25225266,citation_unknown
+open,30680,Cellulomonas fimi,True,0,0,R0,F4H7E6,a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d,False,,25225266,citation_unknown
+open,30680,Cellulomonas fimi,True,0,0,R0,F4H851,425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df,False,,25225266,citation_unknown
+open,30680,Cellulomonas fimi,True,0,0,R0,F4H0T4,2224a6ccb43745057a6570319641a9dd5d655162caa83117feceee5af32ff3bd,False,,25225266,citation_unknown
+open,30680,Cellulomonas fimi,True,0,0,R0,F4H6T9,2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68,False,,25225266,citation_unknown
+open,30680,Cellulomonas fimi,True,0,0,R0,F4H7F4,8095e9b0db5b77f25d885a84ad1b832d36add0ea038dbeb42f03f16634646fbf,False,,25225266,citation_unknown
+open,30680,Cellulomonas fimi,True,0,0,R0,F4H120,08b662239a2bbc1e3fcba90c8c70706328a5b8031a06f4bc7f1ba8031a1ca307,False,,25225266,citation_unknown
+open,30680,Cellulomonas fimi,True,0,0,R0,F4H1R5,bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77,False,,25225266,citation_unknown
+open,58149,global,True,9,0,R0,P53208,2f1e1bbc6223dbd669596cafda23868e398390710e26afe877c8cb1a01606b60,True,,29182315,citation_unknown
+open,58149,global,True,9,0,R0,P40353,f7a65ec7b66af2dccd7cd5fadb608f154c6791a936d70ca6c91b20c2fc086d38,False,,29182315,citation_unknown
+open,58149,global,True,9,0,R0,P53219,b897b2dc444fccc2ffda3d1d49d0bebd83e0d0fdb3f4549e13240394a868b39b,False,,29182315,citation_unknown
+open,58149,global,True,9,0,R0,P53296,b2156d328fb558456f044377e5a600f78bff725daaba12713439d401225bca40,False,,29182315,citation_unknown
+open,58149,global,True,9,0,R1,P41734,74e68b3e1fb9bb430edeab47a4f57a22eb6efea40849311a0c6833a21d51fd1b,False,10855721;21069734,29182315,other_explicit_citation

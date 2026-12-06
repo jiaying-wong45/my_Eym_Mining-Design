@@ -1,0 +1,5 @@
+﻿rhea,scope,scope_proteins,R0_R1_shared_annotation_sources,R1_distinct_associated_source_reactions,R2a_seeds_with_hits,R2b_reference_seeds,R2_seed_overlap,R3_training_overlap_with_evaluation_or_other_channel_annotations,R3_shared_checkpoint_architecture
+30680,Cellulomonas fimi,3760,Rhea; UniProt and linked references,0,2,2,2,unverified,EzHit author ensemble
+58149,global,18050,Rhea; UniProt and linked references,1,2,2,2,unverified,EzHit author ensemble
+14202,global,18050,Rhea; UniProt and linked references,0,3,5,3,unverified,EzHit author ensemble
+10441,global,18050,Rhea; UniProt and linked references,0,3,3,3,unverified,EzHit author ensemble

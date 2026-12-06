@@ -1,0 +1,21 @@
+﻿dataset_id,detected_unique_sequences_with_full_sequence,covered_sequences,outside_frozen_search_space,reported_detected_rows_without_sequence,coverage,interpretation
+A00,5,5,0,0,1.0,database representation; target/assay alignment assessed separately
+A01,147,0,147,0,0.0,database representation; target/assay alignment assessed separately
+A02,205,12,193,0,0.05853658536585366,database representation; target/assay alignment assessed separately
+A03,25,2,23,0,0.08,database representation; target/assay alignment assessed separately
+A04,10,0,10,0,0.0,database representation; target/assay alignment assessed separately
+A05,39,0,39,0,0.0,database representation; target/assay alignment assessed separately
+A06,16,0,16,0,0.0,database representation; target/assay alignment assessed separately
+A07,73,0,73,0,0.0,database representation; target/assay alignment assessed separately
+A08,92,0,92,0,0.0,database representation; target/assay alignment assessed separately
+A09,54,0,54,0,0.0,database representation; target/assay alignment assessed separately
+A10,53,0,53,0,0.0,database representation; target/assay alignment assessed separately
+A11,8,0,8,0,0.0,database representation; target/assay alignment assessed separately
+A12,0,0,0,226,,database representation; target/assay alignment assessed separately
+A13,96,0,96,106,0.0,database representation; target/assay alignment assessed separately
+A14,0,0,0,0,,database representation; target/assay alignment assessed separately
+A15,0,0,0,0,,database representation; target/assay alignment assessed separately
+B01,0,0,0,0,,database representation; target/assay alignment assessed separately
+B02,0,0,0,0,,database representation; target/assay alignment assessed separately
+B03,0,0,0,0,,database representation; target/assay alignment assessed separately
+B04,0,0,0,0,,database representation; target/assay alignment assessed separately

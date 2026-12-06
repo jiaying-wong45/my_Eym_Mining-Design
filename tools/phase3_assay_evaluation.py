@@ -1,0 +1,380 @@
+"""Evaluate archived hits against exact, condition-matched assay observations."""
+
+import argparse
+from collections import defaultdict
+import csv
+import gzip
+import json
+from itertools import combinations
+from pathlib import Path
+from statistics import mean
+
+from scipy.stats import kendalltau, spearmanr
+
+from enzyme_miner.mining_ezhit_cache import read_full_scores
+from enzyme_miner.mining_ezhit_expansion import locate_archive
+from enzyme_miner.mining_frozen import CURRENT_LIBRARY, library_context
+from enzyme_miner.sources import ROOT, digest, write_json
+from tools.phase3_ablation import (SOURCE, CHANNELS, case_scores, ordered_groups, read_case,
+                                   scores_by_channel, take, write_csv)
+
+
+BUDGETS = (5, 10, 20, 50, 100)
+REP = ROOT / "results/ismb2027_screening"
+PAST = ROOT / "results/phase3_final/regression"
+PAPERS = {"30680": "25225266", "58149": "29182315"}
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def eligible(rows):
+    by_protein = defaultdict(list)
+    for record in rows:
+        if record["sequence_sha256"]:
+            by_protein[record["sequence_sha256"]].append(record)
+    result = {}
+    for key, records in by_protein.items():
+        statuses = {row["status"] for row in records if row["status"] != "unmeasured"}
+        if len(statuses) == 1 and statuses <= {"detected", "not_detected"}:
+            result[key] = next(r for r in records if r["status"] in statuses)
+    return result
+
+
+def metric(hits, labels, positives):
+    yes = hits & positives if positives is not None else set()
+    no = {key for key in hits if key in labels and labels[key]["status"] == "not_detected"}
+    n, total = len(yes)+len(no), len(hits)
+    return {"candidates": total, "detected": len(yes), "not_detected": len(no), "unlabelled": total-n,
+            "label_coverage": n/total if total else None, "assayed_positive_fraction": len(yes)/n if n else None,
+            "eligible_positives": len(positives) if positives is not None else 0,
+            "recall": len(yes)/len(positives) if positives else None}
+
+
+def evaluate_ranks(tables, meta, name, scores, labels, positives):
+    groups = ordered_groups(scores)
+    for k in BUDGETS:
+        hits, tied = take(groups, k)
+        result = metric(hits, labels, positives)
+        evidence = {**meta, "method": name, "k": k, **result, "omitted_boundary_ties": tied}
+        tables["recall_at_k"].append(evidence)
+        full = result["candidates"] == k and result["unlabelled"] == 0
+        tables["precision_at_k"].append({**evidence, "precision_at_k": result["assayed_positive_fraction"] if full else None,
+                                         "precision_status": "estimable" if full else "not_estimable"})
+    first = 1
+    rr = None
+    # An unlabelled item through the first hit prevents an experimental RR claim.
+    for group in groups:
+        if any(key not in labels for key in group):
+            break
+        if group & (positives or set()):
+            if len(group) == 1:
+                rr = 1/first
+            break
+        first += len(group)
+    else:
+        if groups and positives:
+            rr = 0.0
+    tables["mrr_results"].append({**meta, "method": name, "reciprocal_rank": rr,
+                                 "status": "estimable" if rr is not None else "not_estimable"})
+    pairs = [(value, labels[key]["measurement"]) for key, value in scores.items() if key in labels and
+             isinstance(labels[key]["measurement"], (float,int))]
+    if len(pairs) >= 3 and all(len(set(col)) > 1 for col in zip(*pairs)):
+        x,y = zip(*pairs)
+        tables["quantitative_activity_correlation"].append({**meta, "method": name, "paired_readouts": len(pairs),
+            "units": ";".join(sorted({str(r.get("units")) for r in labels.values() if r.get("units")})),
+            "spearman": float(spearmanr(x,y).statistic), "kendall": float(kendalltau(x,y).statistic)})
+    else:
+        tables["quantitative_activity_correlation"].append({**meta, "method": name, "paired_readouts": len(pairs), "status": "not_estimable"})
+
+
+def annotation_provenance(tables, meta, candidates):
+    pmid = PAPERS.get(meta["rhea"])
+    for code in ("R0", "R1"):
+        for key, candidate in candidates[code].items():
+            pubs, direct_target = set(), False
+            if code == "R0":
+                direct_target = bool(candidate.get("exact_reaction_annotation"))
+                pubs.update(map(str,candidate.get("pubmed") or []))
+                for item in candidate.get("retrieval_evidence", []):
+                    if item.get("matched_annotations", {}).get("exact_reaction"):
+                        pubs.update(map(str,item.get("pubmed") or []))
+            else:
+                for item in candidate["evidence"]:
+                    for annotation in item.get("catalytic_annotations", []):
+                        pubs.update(map(str,annotation["experimental_pubmed_for_source_reaction"]))
+            status = "same_test_paper" if pmid and pmid in pubs else "other_explicit_citation" if pubs else "citation_unknown"
+            tables["annotation_exposure_audit"].append({**meta, "channel": code, "accession": candidate["accession"],
+                "sequence_sha256": key, "target_exact_annotation": direct_target,
+                "pmids": ";".join(sorted(pubs)), "test_pmid": pmid, "status": status})
+
+
+def candidate_homology_audit(root, tables, meta, union, labels):
+    if not labels:
+        return
+    from enzyme_miner.mining_homology import search_sequences
+
+    unmatched = {key: {"sequence": row["sequence"]} for key,row in union.items() if key not in labels}
+    if not unmatched:
+        return
+    work = root / "candidate_homology" / meta["rhea"]
+    refs = {key: {"sequence": row["sequence"]} for key,row in labels.items()}
+    observed, receipt = search_sequences(unmatched, {"proteins": refs},
+        ROOT / "data/tools/compatibility_mmseqs2_20/mmseqs/bin/mmseqs.exe", work,
+        identity=.9, coverage=.8, evalue=1e-5, threads=1)
+    for key, alignments in observed.items():
+        for item in alignments:
+            tables["assay_homologs_audit"].append({**meta, "assay_sequence_sha256": key, "candidate_sequence_sha256": item["seed"],
+                "identity": item["identity"], "candidate_coverage": item["query_coverage"], "assay_coverage": item["target_coverage"],
+                "status": "sequence_homolog_for_review_only"})
+    write_json(work / "audit.json", receipt)
+    tables["assay_homology_summary"].append({**meta, "searched_candidates": len(unmatched), "assay_references": len(refs),
+                                            "alignments": receipt["alignments"], "alignment_sha256": receipt["output_sha256"]})
+
+
+def mode_open(tables, root, observations):
+    manifest = load(SOURCE / "frozen_results.json")
+    library, _ = library_context(CURRENT_LIBRARY)
+    archives = {}
+    for identifier in manifest["cases"]:
+        species, scope, candidates, statuses, union = read_case(identifier, manifest, library["proteins"], root)
+        labels = eligible(row for row in observations if str(row.get("rhea")) == identifier and
+                          row.get("reaction_smiles") and row["dataset_id"] in {"A00", "A01"})
+        actual = {key for key, record in labels.items() if record["status"] == "detected"}
+        seeds = {seed["sequence_sha256"] for seed in statuses["R2"]["seeds"].values()}
+        positives = (actual & scope) - seeds if labels else None
+        frozen_truth = {key: r for key,r in labels.items() if key in scope and key not in seeds}
+        meta = {"mode": "open", "rhea": identifier, "scope": species, "assay_matched": bool(labels),
+                "positives_outside_frozen_library": len(actual - library["proteins"].keys()) if labels else None,
+                "positives_outside_species_view": len((actual & library["proteins"].keys()) - scope) if labels else None}
+        for key, item in labels.items():
+            tables["assay_search_space_audit"].append({**meta, "sequence_sha256": key, "enzyme_id": item["enzyme_id"],
+                "status": item["status"], "availability": "not_in_search_space" if key not in scope else
+                "reference_seed" if key in seeds else "eligible", "family": item.get("family")})
+        sets = {code: set(records) for code, records in candidates.items()}
+        annotation_provenance(tables, meta, candidates)
+        candidate_homology_audit(root, tables, meta, union, labels)
+        for method, hits in [*sets.items(), ("Full", set(union))]:
+            tables["experimental_hit_rate"].append({**meta, "method": method, **metric(hits, frozen_truth, positives)})
+        for key, item in union.items():
+            record = frozen_truth.get(key)
+            tables["assay_matched_candidates"].append({**meta, "sequence_sha256": key, "accession": item["accession"],
+                "channels": ";".join(item["channels"]), "outcome": record["status"] if record else "unlabelled",
+                "source_experiment": record["experiment_id"] if record else None, "family": record.get("family") if record else None})
+        for code, hits in sets.items():
+            rest = set().union(*(ids for name,ids in sets.items() if code != name))
+            unique = hits - rest
+            tables["unique_candidate_results"].append({**meta, "channel": code, **metric(unique, frozen_truth, positives)})
+            positive_only = unique & (positives or set())
+            tables["unique_positive_hits"].append({**meta, "channel": code, "count": len(positive_only) if positives else None,
+                "positive_accessions": ";".join(sorted(frozen_truth[key]["enzyme_id"] for key in positive_only)),
+                "status": "evaluated" if positives else "not_estimable"})
+        for left, right in combinations(sets, 2):
+            a,b = sets[left],sets[right]
+            tables["pairwise_assay_evidence"].append({**meta, "pair": f"{left}+{right}", **metric(a|b, frozen_truth, positives),
+                "detected_shared": len(a&b&(positives or set())) if positives else None,
+                "detected_left_only": len((a-b)&(positives or set())) if positives else None,
+                "detected_right_only": len((b-a)&(positives or set())) if positives else None})
+        for remove in (None, *sets):
+            remaining = set().union(*(ids for method,ids in sets.items() if method != remove))
+            tables["leave_one_out_assay_evidence"].append({**meta, "ablation": f"w/o {remove}" if remove else "Full",
+                **metric(remaining, frozen_truth, positives), "lost_detected": len((positives or set()) & (set(union)-remaining)) if positives else None})
+        full_scores = case_scores(identifier, statuses["R3"], library["proteins"], archives)
+        values = scores_by_channel(candidates, full_scores, scope)
+        for code, ranking in values.items():
+            evaluate_ranks(tables, meta, code, ranking, frozen_truth, positives)
+        for checkpoint in sorted(next(iter(full_scores.values()))["members"]):
+            label = "R3_" + Path(checkpoint).stem.split("seed")[-1]
+            evaluate_ranks(tables, meta, label, {key: full_scores[key]["members"][checkpoint]["probability"] for key in scope}, frozen_truth, positives)
+        for family in sorted({row["family"] for key, row in frozen_truth.items() if key in (positives or set())}):
+            members = {key for key, row in frozen_truth.items() if row.get("family") == family}
+            for code, hits in sets.items():
+                tables["family_generalization"].append({**meta, "protocol": "observed_family_coverage", "family": family,
+                                                        "method": code, **metric(hits&members, frozen_truth, positives & members)})
+        if identifier == "30680" and positives:
+            known_families = {"Q08638": "GH1", "Q12715": "GH3"}
+            if statuses["R2"]["seeds"].keys() != known_families.keys():
+                raise ValueError("Unexpected references for frozen cellobiose family ablation")
+            for family in set(known_families.values()):
+                keep = {accession for accession, value in known_families.items() if family != value}
+                filtered = {key for key, record in candidates["R2"].items() if any(
+                    set(e.get("seed_accessions", [e.get("seed")])) & keep for e in record["evidence"])}
+                target_positives = {key for key in positives if frozen_truth[key]["family"] == family}
+                target_labels = {key: row for key,row in frozen_truth.items() if row.get("family") == family}
+                tables["family_generalization"].append({**meta, "protocol": "archived_R2_reference_family_removal", "family": family,
+                    "method": "R2", "remaining_references": ";".join(sorted(keep)), "all_retained_candidates": len(filtered),
+                    **metric(filtered & target_labels.keys(), target_labels, target_positives)})
+
+
+def fixed_homology(root, identifier, raw):
+    from enzyme_miner.mining_homology import homology_retrieval, read_seeds
+
+    source = ROOT / "data/phase3_multispecies"
+    target = load(SOURCE / f"cases/{identifier}/homology_status.json")
+    entries = [{"accession": r["accession"], "publication": r["publication"],
+                "reference_reaction": r["reference_reaction"]} for r in target["seeds"].values()]
+    seeds, profiles = read_seeds(entries, source)
+    proteins = {r["sequence_sha256"]: {"sequence": r["sequence"], "length": len(r["sequence"]),
+                "accession": r["enzyme_id"], "sequence_id": r["sequence_sha256"]} for r in raw if r["sequence_sha256"]}
+    blocked = {accession for accession, r in seeds.items() if r["sequence_sha256"] in proteins}
+    seeds = {key: row for key,row in seeds.items() if key not in blocked}
+    profiles = {key: [id_ for id_ in ids if id_ in seeds] for key,ids in profiles.items() if any(id_ in seeds for id_ in ids)}
+    if not seeds or not profiles:
+        raise ValueError(f"No independent reference remains for fixed panel {identifier}")
+    output = root / "fixed_r2" / identifier
+    output.mkdir(parents=True, exist_ok=True)
+    thresholds = load(ROOT / "experiments/phase3_multispecies_hydrolysis.json")["sequence_thresholds"]
+    result_path, receipt_path = output / "result.json", output / "receipt.json"
+    signature = {"panel_keys": sorted(proteins), "reference_hashes": {a:r["sequence_sha256"] for a,r in seeds.items()},
+                 "thresholds": thresholds, "pfam_profiles": {name: digest(source / f"{name}.hmm") for name in profiles}}
+    if result_path.is_file() and receipt_path.is_file():
+        saved = load(receipt_path)
+        if saved["signature"] == signature and saved["result_sha256"] == digest(result_path):
+            return load(result_path)
+    result = homology_retrieval(seeds, profiles, {"complete": True, "proteins": proteins},
+        ROOT / "data/tools/compatibility_mmseqs2_20/mmseqs/bin/mmseqs.exe", source, output,
+        hmmer_deps=ROOT / "data/tools/sequence_audit_sources/deps", **thresholds)
+    write_json(result_path, {**result, "excluded_panel_seeds": sorted(blocked),
+               "method_scope": "target-specific reference Pfam models and exact panel roster"})
+    write_json(receipt_path, {"signature": signature, "result_sha256": digest(result_path)})
+    return result
+
+
+def exposure_sensitivity(tables, meta, rows, scores, labels, exposure):
+    evidence = {r["sequence_sha256"]: exposure[r["experiment_id"]] for r in rows if r.get("sequence_sha256") and r["experiment_id"] in exposure}
+    exact_reaction_seen = any(int(row["prior_canonical_reaction_rows"] or 0) > 0 for row in evidence.values())
+    removals = {key for key,row in evidence.items() if int(row["exact_sequence_rows"] or 0) > 0 or
+                row["max_prior_mmseqs_identity_percent"]}
+    if meta.get("dataset_id") == "A00" or exact_reaction_seen:
+        allowed = set()
+        status = "development" if meta["dataset_id"] == "A00" else "exact_reaction_exposure"
+    else:
+        allowed = set(evidence) & scores.keys() - removals
+        status = "filtered_retrospective_residual_exposure_unknown"
+    kept, tied = take(ordered_groups({k: scores[k] for k in allowed}), 5)
+    positives = {key for key,row in labels.items() if key in allowed and row["status"] == "detected"}
+    tables["exposure_filtered_sensitivity"].append({**meta, "method": "R3", "original_roster": len(scores),
+        "removed_exact_or_prior_homolog": len(removals), "retained_roster": len(allowed), "status": status,
+        "top_k": 5, "omitted_boundary_ties": tied, **metric(kept,labels,positives)})
+
+
+def mode_fixed(tables, observations, root, exposure):
+    for dataset, source in (("A00", "gao2014_ezhit"), ("A01", "esterase2018_ezhit")):
+        archived = load(REP / f"{source}.json")
+        records = defaultdict(list)
+        for row in observations:
+            if row["dataset_id"] == dataset and row.get("historical_subset") and row.get("historical_query"):
+                records[row["historical_query"]].append(row)
+        for assay, raw in records.items():
+            labels = eligible(raw)
+            positives = {key for key, row in labels.items() if row["status"] == "detected"}
+            mapping = {r["enzyme_id"]: r["sequence_sha256"] for r in raw if r["sequence_sha256"]}
+            ranked = archived["by_query"][assay]["specificity"]["ranked"]
+            scores = {mapping[r["accession"]]: r["specificity"] for r in ranked}
+            if scores.keys() != set(mapping.values()) or set(mapping) != set(archived["accessions"]):
+                raise ValueError(f"Fixed roster and archived rank list differ for {assay}")
+            identifier = next((str(item["rhea"]) for item in raw if item.get("rhea")), None)
+            meta = {"mode": "fixed", "dataset_id": dataset, "assay_id": assay, "rhea": identifier,
+                    "scope": "historical_full_recorded_panel", "exposure": "development" if dataset == "A00" else "retrospective",
+                    "source_sha256": digest(REP / f"{source}.json")}
+            evaluate_ranks(tables, meta, "R3", scores, labels, positives)
+            exposure_sensitivity(tables, meta, raw, scores, labels, exposure)
+            tables["experimental_hit_rate"].append({**meta, "method": "R3_full_ranked_roster", **metric(set(scores), labels, positives)})
+            tables["experimental_hit_rate"].append({**meta, "method": "R3_threshold_0.5",
+                **metric({key for key,value in scores.items() if value >= .5}, labels, positives)})
+            if identifier in {"30680", "58149"}:
+                scan = PAST / f"annotation/{identifier}/candidates.json"
+                raw_candidates = load(scan)
+                r0 = set(mapping.values()) & {r["sequence_id"] for r in raw_candidates}
+                tables["experimental_hit_rate"].append({**meta, "method": "R0_archived_scope_intersection", **metric(r0, labels, positives)})
+                try:
+                    homology = fixed_homology(root, identifier, raw)
+                except (OSError, ValueError, KeyError, ImportError) as error:
+                    homology = {"complete": False, "errors": {"resources": str(error)}}
+                if homology["complete"]:
+                    found = {r["sequence_id"]: r for r in homology["candidates"]}
+                    parts = scores_by_channel({"R1": {}, "R2": found}, {}, set())
+                    tables["experimental_hit_rate"].append({**meta, "method": "R2", **metric(set(found), labels, positives)})
+                    for code in ("R2a", "R2b"):
+                        evaluate_ranks(tables, meta, code, parts[code], labels, positives)
+                else:
+                    tables["fixed_panel_availability"].append({**meta, "method": "R2", "status": "incomplete", "detail": json.dumps(homology["errors"])})
+            else:
+                tables["fixed_panel_availability"].append({**meta, "method": "R0/R2", "status": "no_frozen_reaction_reference_and_annotation_receipt"})
+            if identifier == "30680" and set(mapping.values()) <= fixed_cellobiose_scope():
+                case = SOURCE / "cases/30680"
+                hits = {record["sequence_id"] for record in json.loads(gzip.decompress((case / "reaction_similarity_candidates.json.gz").read_bytes()))}
+                tables["experimental_hit_rate"].append({**meta, "method": "R1_complete_containing_scope_intersection",
+                    **metric(hits & set(mapping.values()), labels, positives)})
+            else:
+                tables["fixed_panel_availability"].append({**meta, "method": "R1", "status": "no_complete_fixed_panel_protein_association_export"})
+
+
+def fixed_cellobiose_scope():
+    from tools.phase3_ablation import scoped_keys
+
+    library, _ = library_context(CURRENT_LIBRARY)
+    return scoped_keys(library["proteins"], "Cellulomonas fimi")
+
+
+def mode_a02(tables, observations, exposure):
+    source = locate_archive("phase3-assay-a02-sugar-panel")
+    if source is None:
+        return
+    scores, queries, proof = read_full_scores(source)
+    records = defaultdict(list)
+    for row in observations:
+        if row["dataset_id"] == "A02" and row.get("historical_subset") and row.get("historical_query"):
+            records[row["historical_query"]].append(row)
+    if queries.keys() != records.keys():
+        raise ValueError("A02 scoring queries and audited raw assays differ")
+    for assay, rows in records.items():
+        if {r["sequence_sha256"] for r in rows} != scores.keys() or {r["reaction_smiles"] for r in rows} != {queries[assay]}:
+            raise ValueError(f"A02 frozen roster or reaction differs from scores for {assay}")
+        labels = eligible(rows)
+        positives = {key for key, row in labels.items() if row["status"] == "detected"}
+        meta = {"mode": "fixed", "dataset_id": "A02", "assay_id": assay, "scope": "historical_sugar_phosphate_subset",
+                "exposure": "retrospective", "source_sha256": proof["database_sha256"]}
+        fusion = {key: value["scores"][assay]["ensemble"] for key,value in scores.items()}
+        evaluate_ranks(tables, meta, "R3", fusion, labels, positives)
+        exposure_sensitivity(tables, meta, rows, fusion, labels, exposure)
+        tables["experimental_hit_rate"].append({**meta, "method": "R3_threshold_0.5",
+            **metric({key for key,value in fusion.items() if value >= .5}, labels, positives)})
+        for code in CHANNELS:
+            if code != "R3":
+                tables["fixed_panel_availability"].append({**meta, "method": code, "status": "no_complete_fixed_panel_export"})
+        for checkpoint in proof["checkpoints"]:
+            label = "R3_" + Path(checkpoint).stem.split("seed")[-1]
+            evaluate_ranks(tables, meta, label, {key: entry["scores"][assay]["members"][checkpoint]["probability"]
+                                                for key,entry in scores.items()}, labels, positives)
+
+
+def run(root):
+    audit = root / "testset_audit"
+    if not (audit / "training_receipt.json").is_file():
+        raise FileNotFoundError("Complete the experimental exposure audit before reporting benchmark outcomes")
+    observations = [json.loads(line) for line in (audit / "observations.jsonl").open(encoding="utf-8")
+                    if line.startswith(('{"dataset_id": "A00"', '{"dataset_id": "A01"', '{"dataset_id": "A02"'))]
+    with (audit / "leakage_audit.csv").open(encoding="utf-8-sig", newline="") as stream:
+        exposure = {row["experiment_id"]: row for row in csv.DictReader(stream) if row["dataset_id"] in {"A00","A01","A02"}}
+    tables = defaultdict(list)
+    mode_open(tables, root, observations)
+    mode_fixed(tables, observations, root, exposure)
+    mode_a02(tables, observations, exposure)
+    for name, rows in tables.items():
+        write_csv(root / f"{name}.csv", rows)
+    grouped = defaultdict(list)
+    for row in tables["recall_at_k"]:
+        if row["recall"] is not None:
+            grouped[row["mode"],row.get("dataset_id", "A00"),row["method"],row["k"]].append(row["recall"])
+    write_csv(root / "recall_macro.csv", [{"mode": mode, "dataset_id": ds, "method": method, "k": k,
+               "macro_recall": mean(values), "eligible_tasks": len(values)} for (mode,ds,method,k),values in grouped.items()])
+    write_json(root / "assay_evaluation_receipt.json", {"observations_sha256": digest(audit / "observations.jsonl"),
+               "leakage_sha256": digest(audit / "leakage_audit.csv"), "tables": {key: len(rows) for key,rows in tables.items()}})
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "results/phase3_ablation_final")
+    run(parser.parse_args().output)

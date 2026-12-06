@@ -1,0 +1,17 @@
+﻿mode,rhea,scope,assay_matched,positives_outside_frozen_library,positives_outside_species_view,channel,count,positive_accessions,status
+open,10441,global,False,,,R0,,,not_estimable
+open,10441,global,False,,,R1,,,not_estimable
+open,10441,global,False,,,R2,,,not_estimable
+open,10441,global,False,,,R3,,,not_estimable
+open,14202,global,False,,,R0,,,not_estimable
+open,14202,global,False,,,R1,,,not_estimable
+open,14202,global,False,,,R2,,,not_estimable
+open,14202,global,False,,,R3,,,not_estimable
+open,30680,Cellulomonas fimi,True,0,0,R0,0,,evaluated
+open,30680,Cellulomonas fimi,True,0,0,R1,0,,evaluated
+open,30680,Cellulomonas fimi,True,0,0,R2,0,,evaluated
+open,30680,Cellulomonas fimi,True,0,0,R3,0,,evaluated
+open,58149,global,True,9,0,R0,,,not_estimable
+open,58149,global,True,9,0,R1,,,not_estimable
+open,58149,global,True,9,0,R2,,,not_estimable
+open,58149,global,True,9,0,R3,,,not_estimable

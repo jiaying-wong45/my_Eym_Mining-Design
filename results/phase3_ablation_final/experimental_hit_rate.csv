@@ -1,0 +1,51 @@
+﻿mode,rhea,scope,assay_matched,positives_outside_frozen_library,positives_outside_species_view,method,candidates,detected,not_detected,unlabelled,label_coverage,assayed_positive_fraction,eligible_positives,recall,dataset_id,assay_id,exposure,source_sha256
+open,10441,global,False,,,R0,1,0,0,1,0.0,,0,,,,,
+open,10441,global,False,,,R1,0,0,0,0,,,0,,,,,
+open,10441,global,False,,,R2,2,0,0,2,0.0,,0,,,,,
+open,10441,global,False,,,R3,15,0,0,15,0.0,,0,,,,,
+open,10441,global,False,,,Full,17,0,0,17,0.0,,0,,,,,
+open,14202,global,False,,,R0,1,0,0,1,0.0,,0,,,,,
+open,14202,global,False,,,R1,0,0,0,0,,,0,,,,,
+open,14202,global,False,,,R2,2,0,0,2,0.0,,0,,,,,
+open,14202,global,False,,,R3,394,0,0,394,0.0,,0,,,,,
+open,14202,global,False,,,Full,396,0,0,396,0.0,,0,,,,,
+open,30680,Cellulomonas fimi,True,0,0,R0,11,2,3,6,0.45454545454545453,0.4,2,1.0,,,,
+open,30680,Cellulomonas fimi,True,0,0,R1,0,0,0,0,,,2,0.0,,,,
+open,30680,Cellulomonas fimi,True,0,0,R2,12,2,3,7,0.4166666666666667,0.4,2,1.0,,,,
+open,30680,Cellulomonas fimi,True,0,0,R3,1,0,0,1,0.0,,2,0.0,,,,
+open,30680,Cellulomonas fimi,True,0,0,Full,13,2,3,8,0.38461538461538464,0.4,2,1.0,,,,
+open,58149,global,True,9,0,R0,4,0,0,4,0.0,,0,,,,,
+open,58149,global,True,9,0,R1,1,0,0,1,0.0,,0,,,,,
+open,58149,global,True,9,0,R2,100,0,0,100,0.0,,0,,,,,
+open,58149,global,True,9,0,R3,2877,0,0,2877,0.0,,0,,,,,
+open,58149,global,True,9,0,Full,2889,0,0,2889,0.0,,0,,,,,
+fixed,30680,historical_full_recorded_panel,,,,R3_full_ranked_roster,5,2,3,0,1.0,0.4,2,1.0,A00,cellobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,30680,historical_full_recorded_panel,,,,R3_threshold_0.5,0,0,0,0,,,2,0.0,A00,cellobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,30680,historical_full_recorded_panel,,,,R0_archived_scope_intersection,5,2,3,0,1.0,0.4,2,1.0,A00,cellobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,30680,historical_full_recorded_panel,,,,R2,5,2,3,0,1.0,0.4,2,1.0,A00,cellobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,30680,historical_full_recorded_panel,,,,R1_complete_containing_scope_intersection,0,0,0,0,,,2,0.0,A00,cellobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,,historical_full_recorded_panel,,,,R3_full_ranked_roster,5,2,3,0,1.0,0.4,2,1.0,A00,sophorose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,,historical_full_recorded_panel,,,,R3_threshold_0.5,0,0,0,0,,,2,0.0,A00,sophorose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,,historical_full_recorded_panel,,,,R3_full_ranked_roster,5,2,3,0,1.0,0.4,2,1.0,A00,laminaribiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,,historical_full_recorded_panel,,,,R3_threshold_0.5,0,0,0,0,,,2,0.0,A00,laminaribiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,,historical_full_recorded_panel,,,,R3_full_ranked_roster,5,1,4,0,1.0,0.2,1,1.0,A00,xylobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,,historical_full_recorded_panel,,,,R3_threshold_0.5,0,0,0,0,,,1,0.0,A00,xylobiose_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,,historical_full_recorded_panel,,,,R3_full_ranked_roster,5,4,1,0,1.0,0.8,4,1.0,A00,pnp_beta_glucoside_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,,historical_full_recorded_panel,,,,R3_threshold_0.5,0,0,0,0,,,4,0.0,A00,pnp_beta_glucoside_hydrolysis,development,7886d66e1060a34a032e7017bf0b9dc4d7a26f0ea0069879b2d28bb49ba24342
+fixed,,historical_full_recorded_panel,,,,R3_full_ranked_roster,124,27,97,0,1.0,0.21774193548387097,27,1.0,A01,hexyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
+fixed,,historical_full_recorded_panel,,,,R3_threshold_0.5,44,17,27,0,1.0,0.38636363636363635,27,0.6296296296296297,A01,hexyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
+fixed,,historical_full_recorded_panel,,,,R3_full_ranked_roster,124,27,97,0,1.0,0.21774193548387097,27,1.0,A01,octyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
+fixed,,historical_full_recorded_panel,,,,R3_threshold_0.5,44,15,29,0,1.0,0.3409090909090909,27,0.5555555555555556,A01,octyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
+fixed,58149,historical_full_recorded_panel,,,,R3_full_ranked_roster,124,8,116,0,1.0,0.06451612903225806,8,1.0,A01,ethyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
+fixed,58149,historical_full_recorded_panel,,,,R3_threshold_0.5,112,8,104,0,1.0,0.07142857142857142,8,1.0,A01,ethyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
+fixed,58149,historical_full_recorded_panel,,,,R0_archived_scope_intersection,20,2,18,0,1.0,0.1,8,0.25,A01,ethyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
+fixed,58149,historical_full_recorded_panel,,,,R2,91,8,83,0,1.0,0.08791208791208792,8,1.0,A01,ethyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
+fixed,,historical_full_recorded_panel,,,,R3_full_ranked_roster,124,31,93,0,1.0,0.25,31,1.0,A01,propyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
+fixed,,historical_full_recorded_panel,,,,R3_threshold_0.5,2,0,2,0,1.0,0.0,31,0.0,A01,propyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
+fixed,,historical_full_recorded_panel,,,,R3_full_ranked_roster,124,32,92,0,1.0,0.25806451612903225,32,1.0,A01,butyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
+fixed,,historical_full_recorded_panel,,,,R3_threshold_0.5,46,22,24,0,1.0,0.4782608695652174,32,0.6875,A01,butyl_acetate_hydrolysis,retrospective,2c73faf69d698059eda95bf1876e2cc74f4c6504b184ea694d4894da87b86b21
+fixed,,historical_sugar_phosphate_subset,,,,R3_threshold_0.5,0,0,0,0,,,52,0.0,A02,d_ribose_5_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
+fixed,,historical_sugar_phosphate_subset,,,,R3_threshold_0.5,0,0,0,0,,,32,0.0,A02,d_galactose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
+fixed,,historical_sugar_phosphate_subset,,,,R3_threshold_0.5,0,0,0,0,,,46,0.0,A02,d_glucose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
+fixed,,historical_sugar_phosphate_subset,,,,R3_threshold_0.5,0,0,0,0,,,45,0.0,A02,d_mannose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
+fixed,,historical_sugar_phosphate_subset,,,,R3_threshold_0.5,0,0,0,0,,,52,0.0,A02,d_fructose_6_phosphate_hydrolysis,retrospective,c401674178c10f78070f739b35963ff8b82eed4e7aef5775235a83fb37da1e9e
