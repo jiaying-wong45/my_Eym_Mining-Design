@@ -1,6 +1,6 @@
 test_active_connection_prefers_remote_even_with_notified_fallback (test_cci_connection.CciConnectionTests.test_active_connection_prefers_remote_even_with_notified_fallback) ... Using CCI GPU: NVIDIA H100 80GB HBM3
-CCI monitor: C:\Users\Administrator\AppData\Local\Temp\tmpco86u49r\.cci-jobs\87a8b45df879bd8d8b32ae6b5590fed4690fa207e82a30d3e31ba10022eaf3b6\monitor.html
-CCI monitor URL: http://127.0.0.1:51924/
+CCI monitor: C:\Users\Administrator\AppData\Local\Temp\tmpyt3t_s07\.cci-jobs\87a8b45df879bd8d8b32ae6b5590fed4690fa207e82a30d3e31ba10022eaf3b6\monitor.html
+CCI monitor URL: http://127.0.0.1:58234/
 ok
 test_configured_proxy_can_route_alias (test_cci_connection.CciConnectionTests.test_configured_proxy_can_route_alias) ... ok
 test_result_extraction_does_not_duplicate_a_long_output_prefix (test_cci_connection.CciConnectionTests.test_result_extraction_does_not_duplicate_a_long_output_prefix) ... ok
@@ -185,6 +185,6 @@ test_rate_limit_waits_for_retry_after (test_uniprot_paging.UniProtPaginationTest
 test_resume_reads_saved_pages_and_follows_every_cursor (test_uniprot_paging.UniProtPaginationTests.test_resume_reads_saved_pages_and_follows_every_cursor) ... ok
 
 ----------------------------------------------------------------------
-Ran 177 tests in 28.278s
+Ran 177 tests in 27.226s
 
 OK

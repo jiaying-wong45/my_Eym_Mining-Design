@@ -301,7 +301,34 @@ def fixed_family_coverage(tables, meta, sets, labels, positives, protocol):
                 "family": family, "method": method, **metric(hits & members, labels, positives & members)})
 
 
+def fixed_similarity_results(tables, meta, labels, positives, roster, raw, receipt):
+    panel = receipt["panels"][meta["dataset_id"]]
+    assay = panel["assays"][meta["assay_id"]]
+    key = hashlib.sha256("\n".join(sorted(roster)).encode("ascii")).hexdigest()
+    if (key != panel["roster_sha256"] or len(roster) != panel["panel_size"]
+            or {row["reaction_smiles"] for row in raw} != {assay["assay_reaction_smiles"]}):
+        raise ValueError("Fixed DRFP receipt uses a different roster or assay")
+    if not (assay["full_curated_panel_hits"].keys() <= roster
+            and assay["strict_panel_hits"].keys() <= assay["full_curated_panel_hits"].keys()):
+        raise ValueError("Invalid fixed DRFP candidate sets")
+    tables["fixed_panel_availability"].append({**meta, "method": "R1", "status": assay["status"],
+        "detail": (f"{panel['panel_in_scope']}/{panel['panel_size']} panel sequences in frozen {panel['scope']} view; "
+                   f"{assay['structural_matches']} structural neighbours, {assay['curated_matches']} with approved association searches.")})
+    if assay["status"] not in {"complete_in_curated_scope", "no_structural_matches"}:
+        return {}
+    output = {}
+    for method, field in (("R1_curated", "full_curated_panel_hits"), ("R1_strict", "strict_panel_hits")):
+        ranks = {key: max(r["drfp_tanimoto"] for r in evidence) for key,evidence in assay[field].items()}
+        evaluate_ranks(tables, meta, method, ranks, labels, positives)
+        output[method] = set(ranks)
+    return output
+
+
 def mode_fixed(tables, observations, root, exposure, archive_homologs):
+    r1_path = root / "fixed_r1_receipt.json"
+    r1 = load(r1_path) if r1_path.is_file() else None
+    if r1 is not None and r1["test_archive_sha256"] != digest(root / "testset_audit/测试集.zip"):
+        raise ValueError("Fixed DRFP replay uses a different test archive")
     for dataset, source in (("A00", "gao2014_ezhit"), ("A01", "esterase2018_ezhit")):
         archived = load(REP / f"{source}.json")
         records = defaultdict(list)
@@ -342,7 +369,9 @@ def mode_fixed(tables, observations, root, exposure, archive_homologs):
                     tables["fixed_panel_availability"].append({**meta, "method": "R2", "status": "incomplete", "detail": json.dumps(homology["errors"])})
             else:
                 tables["fixed_panel_availability"].append({**meta, "method": "R0/R2", "status": "no_frozen_reaction_reference_and_annotation_receipt"})
-            if identifier == "30680" and set(mapping.values()) <= fixed_cellobiose_scope():
+            if r1 is not None:
+                sets.update(fixed_similarity_results(tables, meta, labels, positives, scores.keys(), raw, r1))
+            elif identifier == "30680" and set(mapping.values()) <= fixed_cellobiose_scope():
                 case = SOURCE / "cases/30680"
                 hits = {record["sequence_id"] for record in json.loads(gzip.decompress((case / "reaction_similarity_candidates.json.gz").read_bytes()))}
                 sets["R1_complete_containing_scope_intersection"] = hits & scores.keys()
@@ -363,7 +392,7 @@ def fixed_cellobiose_scope():
     return scoped_keys(library["proteins"], "Cellulomonas fimi")
 
 
-def a02_retrieval_evidence(tables, meta, labels, positives, replay, scope, reaction):
+def a02_retrieval_evidence(tables, meta, labels, positives, replay, ncbi, scope, reaction):
     availability = tables["fixed_panel_availability"]
     if replay is None:
         for code in ("R0", "R1", "R2"):
@@ -380,10 +409,26 @@ def a02_retrieval_evidence(tables, meta, labels, positives, replay, scope, react
     availability.append({**meta, "method": "R1", "status": "structure_searched_no_fixed_roster_protein_export",
         "detail": (f"{drfp['strict_structural_matches']} structural matches; "
                    f"{len(drfp['strict_curated_matches'])} have a curated association query.")})
-    availability.append({**meta, "method": "R0", "status": result["annotation_status"],
-        "detail": f"Rhea/UniProt component only. {receipt['exact_uniprot_mappings']} exact mappings; NCBI not replayed."})
     sets = {}
     annotations = result["annotation_hits"]
+    if ncbi is not None:
+        ncbi_assay = ncbi["assays"][meta["assay_id"]]
+        if ncbi_assay["rhea"] != result["rhea"] or not ncbi_assay["candidates"].keys() <= scope:
+            raise ValueError("A02 NCBI receipt contains a different assay or candidates outside the frozen roster")
+        availability.append({**meta, "method": "R0", "status": ncbi_assay["status"],
+            "detail": (f"UniProtKB exact mappings {receipt['exact_uniprot_mappings']}/{len(scope)}; "
+                       f"NCBI Protein exact mappings {ncbi['panel_with_exact_annotation_records']}/{len(scope)} from verified accession links.")})
+        if result["rhea"]:
+            sets["R0_Rhea_UniProt_NCBI_linked"] = set(annotations) | ncbi_assay["candidates"].keys()
+        for key, items in ncbi_assay["candidates"].items():
+            for item in items:
+                tables["annotation_exposure_audit"].append({**meta, "channel": "R0", "accession": item["accession_version"],
+                    "sequence_sha256": key, "target_exact_annotation": bool(item["matching_rhea"]),
+                    "pmids": ";".join(item["record_pmids"]), "test_pmid": "25848029",
+                    "status": "citation_unknown", "source_database": "NCBI Protein"})
+    else:
+        availability.append({**meta, "method": "R0", "status": result["annotation_status"],
+            "detail": f"Rhea/UniProt component only. {receipt['exact_uniprot_mappings']} exact mappings; NCBI not replayed."})
     if result["rhea"]:
         if not annotations.keys() <= scope:
             raise ValueError("A02 annotation export contains proteins outside the frozen roster")
@@ -434,6 +479,12 @@ def mode_a02(tables, observations, exposure, archive_homologs, root):
         raise ValueError("A02 scoring queries and audited raw assays differ")
     receipt_path = root / "fixed_a02/receipt.json"
     replay = (receipt_path, load(receipt_path)) if receipt_path.is_file() else None
+    ncbi_path = root / "fixed_a02/ncbi_annotation_receipt.json"
+    ncbi = load(ncbi_path) if ncbi_path.is_file() else None
+    if ncbi is not None and (not replay or ncbi["parent_sha256"] != digest(receipt_path)
+            or ncbi["mapping_sha256"] != digest(ncbi_path.with_name("ncbi_mapping.csv"))
+            or ncbi["roster_sha256"] != replay[1]["roster_sha256"]):
+        raise ValueError("A02 NCBI replay does not match the audited panel")
     checkpoints = defaultdict(list)
     for assay, rows in records.items():
         if {r["sequence_sha256"] for r in rows} != scores.keys() or {r["reaction_smiles"] for r in rows} != {queries[assay]}:
@@ -449,12 +500,13 @@ def mode_a02(tables, observations, exposure, archive_homologs, root):
         fusion = {key: value["scores"][assay]["ensemble"] for key,value in scores.items()}
         evaluate_ranks(tables, meta, "R3", fusion, labels, positives)
         exposure_sensitivity(tables, meta, rows, fusion, labels, exposure, archive_homologs)
-        sets = a02_retrieval_evidence(tables, meta, labels, positives, replay, scores.keys(), queries[assay])
+        sets = a02_retrieval_evidence(tables, meta, labels, positives, replay, ncbi, scores.keys(), queries[assay])
         sets["R3_threshold_0.5"] = {key for key,value in fusion.items() if value >= .5}
         for method, hits in sets.items():
             tables["experimental_hit_rate"].append({**meta, "method": method, **metric(hits, labels, positives)})
         fixed_family_coverage(tables, meta, sets, labels, positives, "observed_sfld_subgroup_coverage")
-        compared = {code: hits for code, hits in sets.items() if code in {"R0_UniProt_EC_Rhea", "R2", "R3_threshold_0.5"}}
+        r0 = "R0_Rhea_UniProt_NCBI_linked" if ncbi is not None else "R0_UniProt_EC_Rhea"
+        compared = {code: hits for code, hits in sets.items() if code in {r0, "R2", "R3_threshold_0.5"}}
         pairs = list(combinations(compared, 2))
         if {"R2a", "R2b"} <= sets.keys():
             pairs.append(("R2a", "R2b"))

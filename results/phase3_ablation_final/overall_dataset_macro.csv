@@ -1,4 +1,14 @@
 ﻿mode,method,top_k,datasets,dataset_count,equal_weight_dataset_macro_recall
+fixed,R1_curated,10,A00,1,0.0
+fixed,R1_curated,100,A00,1,0.0
+fixed,R1_curated,20,A00,1,0.0
+fixed,R1_curated,5,A00,1,0.0
+fixed,R1_curated,50,A00,1,0.0
+fixed,R1_strict,10,A00,1,0.0
+fixed,R1_strict,100,A00,1,0.0
+fixed,R1_strict,20,A00,1,0.0
+fixed,R1_strict,5,A00,1,0.0
+fixed,R1_strict,50,A00,1,0.0
 fixed,R2a,10,A00;A01;A02,3,0.30313390313390315
 fixed,R2a,100,A00;A01;A02,3,0.5563421280812585
 fixed,R2a,20,A00;A01;A02,3,0.4542146661711879

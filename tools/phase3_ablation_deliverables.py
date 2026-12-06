@@ -96,7 +96,7 @@ def additional_tables(root):
                     counts[item["method"], item["status"]] += 1
             row["fixed_panel_status"] = (
                 "R3 scored five sugar-phosphate assays; "
-                f"R0 Rhea/UniProt replay for {counts['R0', 'complete_uniprot_accession_query']} assays (NCBI pending); "
+                f"R0 Rhea/UniProt/NCBI linked replay for {counts['R0', 'accession_linked_scope']} assays; "
                 f"R1 structure searched for {counts['R1', 'structure_searched_no_fixed_roster_protein_export']} assays "
                 "with no fixed-roster protein export; "
                 f"R2 both engines completed for {counts['R2', 'complete']} assays"
@@ -213,7 +213,7 @@ def report(root, rates):
         out.append("| " + " | ".join([row[k] for k in ("rhea", "method", "candidates", "detected", "not_detected", "unlabelled")]
                    + [pct(row[k]) for k in ("label_coverage", "assayed_positive_fraction", "recall")]) + " |")
     out.extend(["", "精确匹配按完整序列及当前反应与来源条件进行。同源匹配单独留作审计，不进入命中率。乙酸乙酯的 8 条历史阳性在冻结库外，该反应的开放召回不可评价。其余两个开放反应缺少对应独立实验面板。", "",
-        "### 固定面板", "", "A00 和 A01 使用已保存的原始 EzHit 排序。纤维二糖与乙酸乙酯另外核对了历史完整注释检索与固定面板的精确交集，并在固定序列上实际执行了 R2 的参考序列与参考 Pfam 检索。A02 的五种糖磷酸任务使用 CCI 上已完成的 214 条全长序列 EzHit 评分，属于回顾性评价。R1 对纤维二糖采用覆盖完整面板的原冻结检索。", "",
+        "### 固定面板", "", "A00 和 A01 使用已保存的原始 EzHit 排序。纤维二糖与乙酸乙酯另外核对了历史完整注释检索与固定面板的精确交集，并在固定序列上实际执行了 R2 的参考序列与参考 Pfam 检索。A02 的五种糖磷酸任务使用 CCI 上已完成的 214 条全长序列 EzHit 评分，属于回顾性评价。", "",
         "| 乙酸乙酯固定面板，Top-5 | 实验检出 | 实验未检出 | 标签覆盖 | Precision@5 |",
         "| --- | ---: | ---: | ---: | ---: |"])
     for row in read(root, "precision_at_k.csv"):
@@ -223,12 +223,40 @@ def report(root, rates):
     phosphates = [row for row in rates if row.get("dataset_id") == "A02" and row["method"] == "R3_threshold_0.5"]
     if phosphates:
         out.extend(["", f"固定的 0.5 模型阈值在 A02 五项任务共返回 {sum(int(r['candidates']) for r in phosphates)} 条候选。每项任务的排序与标签匹配仍可从 Top-K 表核对。"])
+    r1_path = root / "fixed_r1_receipt.json"
+    if r1_path.is_file():
+        replay = json.loads(r1_path.read_bytes())["panels"]
+        gao, esterase = replay["A00"], replay["A01"]
+        out.extend(["", "#### Gao 和 Esterase 的 DRFP 对照", "",
+            f"Gao 的 {gao['panel_in_scope']}/{gao['panel_size']} 条固定面板序列位于 {gao['scope_size']:,} 条蛋白的 *Cellulomonas fimi* 视图。",
+            f"Esterase 的 {esterase['panel_size']} 条历史序列中，有 {esterase['panel_in_scope']} 条位于正式的 {esterase['scope_size']:,} 条多物种冻结库。"
+            "固定面板分析按实际库覆盖范围计算。 [逐反应 DRFP 收据](fixed_r1_receipt.json)", "",
+            "| 面板 | 反应 | 结构近邻 | 可查蛋白关联的来源反应 | 面板候选数 |",
+            "| --- | --- | ---: | ---: | ---: |"])
+        for name, panel in replay.items():
+            for assay, row in panel["assays"].items():
+                available = row["status"] in {"complete_in_curated_scope", "no_structural_matches"}
+                candidates = str(len(row["full_curated_panel_hits"])) if available else "不可估计"
+                out.append(f"| {name} | {assay} | {row['structural_matches']} | {row['curated_matches']} | {candidates} |")
     a02_path = root / "fixed_a02/receipt.json"
     if a02_path.is_file():
         a02 = json.loads(a02_path.read_bytes())
         r2 = {row["assay_id"]: row for row in rates if row.get("dataset_id") == "A02" and row["method"] == "R2"}
+        ncbi_path = root / "fixed_a02/ncbi_annotation_receipt.json"
+        mapping = (f"UniProt {a02['uniprot_pages'][0]['release']} 与 {a02['roster_count']} 条面板序列中的 "
+                   f"{a02['exact_uniprot_mappings']} 条精确匹配。")
+        if ncbi_path.is_file():
+            ncbi = json.loads(ncbi_path.read_bytes())
+            found = sum(len(a["candidates"]) for a in ncbi["assays"].values())
+            assessed = sum(a["status"] == "accession_linked_scope" for a in ncbi["assays"].values())
+            mapping += (
+                f"经 UniProt 和 UniParc 的公开 accession 链接，核对了 {ncbi['resolved_requested_accessions']:,} 个 NCBI 蛋白编号，"
+                f"{ncbi['panel_with_exact_annotation_records']} 条面板序列拥有精确匹配的 NCBI 版本。"
+                f"{assessed} 个有映射的目标在这些 NCBI 版本内共找到 {found} 条方向性 Rhea 或完整 EC 注释候选。"
+                "对照范围为已验证的 accession 关联。NCBI 记录级文献没有被当作特定实验的直接证据。"
+                " [序列映射](fixed_a02/ncbi_mapping.csv) · [注释收据](fixed_a02/ncbi_annotation_receipt.json)")
         out.extend(["", "#### Huang 2015 固定面板补充检索", "",
-            f"UniProt {a02['uniprot_pages'][0]['release']} 与 {a02['roster_count']} 条面板序列中的 {a02['exact_uniprot_mappings']} 条精确匹配。四个有 Rhea 映射的反应，在可核对的 UniProt 记录中无目标 Rhea 或完整 EC 注释命中。这次注释对照覆盖 UniProt 和 Rhea。NCBI 注释仍未完成回放。",
+            mapping,
             "R2 参考酶来自面板以外的直接实验注释，排除了与面板完全相同的序列和已识别的同研究来源。MMseqs2 和 Pfam 使用原阈值处理所有 214 条历史全长序列。R2 表中的实测比例按各底物分别计算。",
             "", "| 底物水解 | R2 候选 | 实验检出 | 实验未检出 | 可评价阳性 | DRFP 结构相似反应数（去掉目标本身） |",
             "| --- | ---: | ---: | ---: | ---: | ---: |"])
@@ -263,7 +291,8 @@ def report(root, rates):
         "```text", "python -m tools.audit_phase3_testset", "python -m tools.phase3_assay_labels",
         "python -m tools.phase3_assay_exposure", "python -m tools.phase3_training_homology",
         "python -m tools.phase3_ablation --output results/phase3_ablation_final",
-        "python -m tools.phase3_a02_retrieval --online",
+        "python -m tools.phase3_a02_retrieval --online", "python -m tools.phase3_a02_ncbi --online",
+        "python -m tools.phase3_fixed_similarity",
         "python -m tools.phase3_assay_evaluation", "python -m tools.phase3_ablation_deliverables", "```", ""])
     path.write_text(current.rstrip()+"\n"+"\n".join(out),encoding="utf-8")
 

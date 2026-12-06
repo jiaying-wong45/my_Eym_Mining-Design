@@ -1,0 +1,239 @@
+{
+  "database": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "catalogue_sha256": "7cb42ecbbef2d2e120541b13639a8ee2c3292bc438d4ab13de0e4e56b0032c2f",
+  "curated_index_sha256": "dc9609cae3125ba2bbbda86f31e48ded0b0336c974693876a1a3307b3d721949",
+  "test_archive_sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+  "minimum_drfp_tanimoto": 0.3,
+  "association_scope": "curated industrial reactions and archived frozen sequence annotations",
+  "catalogue_directional_records": 26250,
+  "panels": {
+    "A00": {
+      "panel_sha256": "40b98b7f9477061791d01e66e713555b8be5deed9968a82de1b8d924fc33f677",
+      "roster_sha256": "4fd9c84b59644a23f966241ff2af04a230a1e994964797310934eced245c58ce",
+      "scope": "Cellulomonas fimi",
+      "scope_size": 3760,
+      "panel_size": 5,
+      "panel_in_scope": 5,
+      "assays": {
+        "cellobiose_hydrolysis": {
+          "status": "complete_in_curated_scope",
+          "study_pmid": "25225266",
+          "assay_reaction_smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O.O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+          "scored_reaction": "RHEA:30680",
+          "structural_matches": 14,
+          "curated_matches": 5,
+          "strict_curated_matches": 5,
+          "approved_neighbours": [
+            {
+              "rhea": 10077,
+              "similarity": 0.6933333333333334
+            },
+            {
+              "rhea": 68797,
+              "similarity": 0.5769230769230769
+            },
+            {
+              "rhea": 68805,
+              "similarity": 0.4810126582278481
+            },
+            {
+              "rhea": 69612,
+              "similarity": 0.42718446601941745
+            },
+            {
+              "rhea": 78724,
+              "similarity": 0.34234234234234234
+            }
+          ],
+          "scoped_protein_candidates": 0,
+          "full_curated_panel_hits": {},
+          "strict_panel_hits": {}
+        },
+        "sophorose_hydrolysis": {
+          "status": "complete_in_curated_scope",
+          "study_pmid": "25225266",
+          "assay_reaction_smiles": "OC[C@H]1O[C@@H](O[C@H]2C(O)O[C@H](CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O.O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+          "scored_reaction": "OC[C@H]1O[C@@H](O[C@H]2C(O)O[C@H](CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O.O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+          "structural_matches": 17,
+          "curated_matches": 5,
+          "strict_curated_matches": 5,
+          "approved_neighbours": [
+            {
+              "rhea": 69612,
+              "similarity": 0.5833333333333334
+            },
+            {
+              "rhea": 68805,
+              "similarity": 0.5061728395061729
+            },
+            {
+              "rhea": 30680,
+              "similarity": 0.47674418604651164
+            },
+            {
+              "rhea": 68797,
+              "similarity": 0.45454545454545453
+            },
+            {
+              "rhea": 10077,
+              "similarity": 0.375
+            }
+          ],
+          "scoped_protein_candidates": 0,
+          "full_curated_panel_hits": {},
+          "strict_panel_hits": {}
+        },
+        "laminaribiose_hydrolysis": {
+          "status": "structure_only_no_curated_source",
+          "study_pmid": "25225266",
+          "assay_reaction_smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](CO)OC(O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O.O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+          "scored_reaction": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](CO)OC(O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O.O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+          "structural_matches": 2,
+          "curated_matches": 0,
+          "strict_curated_matches": 0,
+          "approved_neighbours": [],
+          "scoped_protein_candidates": 0,
+          "full_curated_panel_hits": {},
+          "strict_panel_hits": {}
+        },
+        "xylobiose_hydrolysis": {
+          "status": "no_structural_matches",
+          "study_pmid": "25225266",
+          "assay_reaction_smiles": "OC1OC[C@@H](O[C@@H]2OC[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O.O>>OC1OC[C@@H](O)[C@H](O)[C@H]1O.OC1OC[C@@H](O)[C@H](O)[C@H]1O",
+          "scored_reaction": "OC1OC[C@@H](O[C@@H]2OC[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O.O>>OC1OC[C@@H](O)[C@H](O)[C@H]1O.OC1OC[C@@H](O)[C@H](O)[C@H]1O",
+          "structural_matches": 0,
+          "curated_matches": 0,
+          "strict_curated_matches": 0,
+          "approved_neighbours": [],
+          "scoped_protein_candidates": 0,
+          "full_curated_panel_hits": {},
+          "strict_panel_hits": {}
+        },
+        "pnp_beta_glucoside_hydrolysis": {
+          "status": "structure_only_no_curated_source",
+          "study_pmid": "25225266",
+          "assay_reaction_smiles": "OC[C@H]1O[C@@H](Oc2ccc([N+](=O)[O-])cc2)[C@H](O)[C@@H](O)[C@@H]1O.O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.Oc1ccc([N+](=O)[O-])cc1",
+          "scored_reaction": "OC[C@H]1O[C@@H](Oc2ccc([N+](=O)[O-])cc2)[C@H](O)[C@@H](O)[C@@H]1O.O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.Oc1ccc([N+](=O)[O-])cc1",
+          "structural_matches": 82,
+          "curated_matches": 0,
+          "strict_curated_matches": 0,
+          "approved_neighbours": [],
+          "scoped_protein_candidates": 0,
+          "full_curated_panel_hits": {},
+          "strict_panel_hits": {}
+        }
+      }
+    },
+    "A01": {
+      "panel_sha256": "14ec314905a754e745c4ff46339b82e31f8378ed8f077f51d894495808b52d7c",
+      "roster_sha256": "f1c50ca03969a40e83ce2168b0badeb85c9c20e31049b6a78ab458dc8aeab2de",
+      "scope": "global",
+      "scope_size": 18050,
+      "panel_size": 124,
+      "panel_in_scope": 0,
+      "assays": {
+        "hexyl_acetate_hydrolysis": {
+          "status": "frozen_library_does_not_cover_fixed_roster",
+          "study_pmid": "29182315",
+          "assay_reaction_smiles": "CCCCCCOC(=O)C.O>>CC(=O)O.CCCCCCO",
+          "scored_reaction": "CCCCCCOC(=O)C.O>>CC(=O)O.CCCCCCO",
+          "structural_matches": 2,
+          "curated_matches": 1,
+          "strict_curated_matches": 1,
+          "approved_neighbours": [
+            {
+              "rhea": 60437,
+              "similarity": 0.41379310344827586
+            }
+          ],
+          "scoped_protein_candidates": 1,
+          "full_curated_panel_hits": {},
+          "strict_panel_hits": {}
+        },
+        "octyl_acetate_hydrolysis": {
+          "status": "frozen_library_does_not_cover_fixed_roster",
+          "study_pmid": "29182315",
+          "assay_reaction_smiles": "CCCCCCCCOC(=O)C.O>>CC(=O)O.CCCCCCCCO",
+          "scored_reaction": "CCCCCCCCOC(=O)C.O>>CC(=O)O.CCCCCCCCO",
+          "structural_matches": 2,
+          "curated_matches": 1,
+          "strict_curated_matches": 1,
+          "approved_neighbours": [
+            {
+              "rhea": 60437,
+              "similarity": 0.41379310344827586
+            }
+          ],
+          "scoped_protein_candidates": 1,
+          "full_curated_panel_hits": {},
+          "strict_panel_hits": {}
+        },
+        "ethyl_acetate_hydrolysis": {
+          "status": "frozen_library_does_not_cover_fixed_roster",
+          "study_pmid": "29182315",
+          "assay_reaction_smiles": "CCOC(=O)C.O>>CC(=O)O.CCO",
+          "scored_reaction": "RHEA:58149",
+          "structural_matches": 15,
+          "curated_matches": 2,
+          "strict_curated_matches": 2,
+          "approved_neighbours": [
+            {
+              "rhea": 60437,
+              "similarity": 0.6296296296296297
+            },
+            {
+              "rhea": 60441,
+              "similarity": 0.6086956521739131
+            }
+          ],
+          "scoped_protein_candidates": 1,
+          "full_curated_panel_hits": {},
+          "strict_panel_hits": {}
+        },
+        "propyl_acetate_hydrolysis": {
+          "status": "frozen_library_does_not_cover_fixed_roster",
+          "study_pmid": "29182315",
+          "assay_reaction_smiles": "CCCOC(=O)C.O>>CC(=O)O.CCCO",
+          "scored_reaction": "CCCOC(=O)C.O>>CC(=O)O.CCCO",
+          "structural_matches": 2,
+          "curated_matches": 1,
+          "strict_curated_matches": 1,
+          "approved_neighbours": [
+            {
+              "rhea": 60437,
+              "similarity": 0.4444444444444444
+            }
+          ],
+          "scoped_protein_candidates": 1,
+          "full_curated_panel_hits": {},
+          "strict_panel_hits": {}
+        },
+        "butyl_acetate_hydrolysis": {
+          "status": "frozen_library_does_not_cover_fixed_roster",
+          "study_pmid": "29182315",
+          "assay_reaction_smiles": "CCCCOC(=O)C.O>>CC(=O)O.CCCCO",
+          "scored_reaction": "CCCCOC(=O)C.O>>CC(=O)O.CCCCO",
+          "structural_matches": 2,
+          "curated_matches": 1,
+          "strict_curated_matches": 1,
+          "approved_neighbours": [
+            {
+              "rhea": 60437,
+              "similarity": 0.42857142857142855
+            }
+          ],
+          "scoped_protein_candidates": 1,
+          "full_curated_panel_hits": {},
+          "strict_panel_hits": {}
+        }
+      }
+    }
+  }
+}

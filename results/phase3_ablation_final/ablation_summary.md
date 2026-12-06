@@ -88,7 +88,7 @@ MMseqs2 将 3,648 条测试序列与合计 158,521 条归档序列比较。至�
 
 ### 固定面板
 
-A00 和 A01 使用已保存的原始 EzHit 排序。纤维二糖与乙酸乙酯另外核对了历史完整注释检索与固定面板的精确交集，并在固定序列上实际执行了 R2 的参考序列与参考 Pfam 检索。A02 的五种糖磷酸任务使用 CCI 上已完成的 214 条全长序列 EzHit 评分，属于回顾性评价。R1 对纤维二糖采用覆盖完整面板的原冻结检索。
+A00 和 A01 使用已保存的原始 EzHit 排序。纤维二糖与乙酸乙酯另外核对了历史完整注释检索与固定面板的精确交集，并在固定序列上实际执行了 R2 的参考序列与参考 Pfam 检索。A02 的五种糖磷酸任务使用 CCI 上已完成的 214 条全长序列 EzHit 评分，属于回顾性评价。
 
 | 乙酸乙酯固定面板，Top-5 | 实验检出 | 实验未检出 | 标签覆盖 | Precision@5 |
 | --- | ---: | ---: | ---: | ---: |
@@ -98,9 +98,27 @@ A00 和 A01 使用已保存的原始 EzHit 排序。纤维二糖与乙酸乙酯�
 
 固定的 0.5 模型阈值在 A02 五项任务共返回 0 条候选。每项任务的排序与标签匹配仍可从 Top-K 表核对。
 
+#### Gao 和 Esterase 的 DRFP 对照
+
+Gao 的 5/5 条固定面板序列位于 3,760 条蛋白的 *Cellulomonas fimi* 视图。
+Esterase 的 124 条历史序列中，有 0 条位于正式的 18,050 条多物种冻结库。固定面板分析按实际库覆盖范围计算。 [逐反应 DRFP 收据](fixed_r1_receipt.json)
+
+| 面板 | 反应 | 结构近邻 | 可查蛋白关联的来源反应 | 面板候选数 |
+| --- | --- | ---: | ---: | ---: |
+| A00 | cellobiose_hydrolysis | 14 | 5 | 0 |
+| A00 | sophorose_hydrolysis | 17 | 5 | 0 |
+| A00 | laminaribiose_hydrolysis | 2 | 0 | 不可估计 |
+| A00 | xylobiose_hydrolysis | 0 | 0 | 0 |
+| A00 | pnp_beta_glucoside_hydrolysis | 82 | 0 | 不可估计 |
+| A01 | hexyl_acetate_hydrolysis | 2 | 1 | 不可估计 |
+| A01 | octyl_acetate_hydrolysis | 2 | 1 | 不可估计 |
+| A01 | ethyl_acetate_hydrolysis | 15 | 2 | 不可估计 |
+| A01 | propyl_acetate_hydrolysis | 2 | 1 | 不可估计 |
+| A01 | butyl_acetate_hydrolysis | 2 | 1 | 不可估计 |
+
 #### Huang 2015 固定面板补充检索
 
-UniProt 2026_04 与 214 条面板序列中的 190 条精确匹配。四个有 Rhea 映射的反应，在可核对的 UniProt 记录中无目标 Rhea 或完整 EC 注释命中。这次注释对照覆盖 UniProt 和 Rhea。NCBI 注释仍未完成回放。
+UniProt 2026_04 与 214 条面板序列中的 190 条精确匹配。经 UniProt 和 UniParc 的公开 accession 链接，核对了 684 个 NCBI 蛋白编号，214 条面板序列拥有精确匹配的 NCBI 版本。4 个有映射的目标在这些 NCBI 版本内共找到 0 条方向性 Rhea 或完整 EC 注释候选。对照范围为已验证的 accession 关联。NCBI 记录级文献没有被当作特定实验的直接证据。 [序列映射](fixed_a02/ncbi_mapping.csv) · [注释收据](fixed_a02/ncbi_annotation_receipt.json)
 R2 参考酶来自面板以外的直接实验注释，排除了与面板完全相同的序列和已识别的同研究来源。MMseqs2 和 Pfam 使用原阈值处理所有 214 条历史全长序列。R2 表中的实测比例按各底物分别计算。
 
 | 底物水解 | R2 候选 | 实验检出 | 实验未检出 | 可评价阳性 | DRFP 结构相似反应数（去掉目标本身） |
@@ -150,6 +168,8 @@ python -m tools.phase3_assay_exposure
 python -m tools.phase3_training_homology
 python -m tools.phase3_ablation --output results/phase3_ablation_final
 python -m tools.phase3_a02_retrieval --online
+python -m tools.phase3_a02_ncbi --online
+python -m tools.phase3_fixed_similarity
 python -m tools.phase3_assay_evaluation
 python -m tools.phase3_ablation_deliverables
 ```

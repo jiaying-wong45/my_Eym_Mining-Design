@@ -68,6 +68,16 @@ fixed,A00,R2b,10,1.0,1
 fixed,A00,R2b,20,1.0,1
 fixed,A00,R2b,50,1.0,1
 fixed,A00,R2b,100,1.0,1
+fixed,A00,R1_curated,5,0.0,3
+fixed,A00,R1_curated,10,0.0,3
+fixed,A00,R1_curated,20,0.0,3
+fixed,A00,R1_curated,50,0.0,3
+fixed,A00,R1_curated,100,0.0,3
+fixed,A00,R1_strict,5,0.0,3
+fixed,A00,R1_strict,10,0.0,3
+fixed,A00,R1_strict,20,0.0,3
+fixed,A00,R1_strict,50,0.0,3
+fixed,A00,R1_strict,100,0.0,3
 fixed,A01,R3,5,0.07800925925925925,5
 fixed,A01,R3,10,0.12129629629629629,5
 fixed,A01,R3,20,0.19296594982078852,5
