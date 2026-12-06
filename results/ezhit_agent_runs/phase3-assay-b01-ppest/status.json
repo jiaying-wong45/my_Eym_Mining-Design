@@ -1,0 +1,106 @@
+{
+  "status": "complete",
+  "complete": true,
+  "database_complete": true,
+  "proteins": 2123,
+  "full_length_scored": 2123,
+  "coverage": 1.0,
+  "pending": 0,
+  "failed": 0,
+  "queries": [
+    {
+      "id": "pnp_acetate_hydrolysis",
+      "reaction_smiles": "CC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CC(=O)O.O=[N+]([O-])c1ccc(O)cc1"
+    },
+    {
+      "id": "pnp_butyrate_hydrolysis",
+      "reaction_smiles": "CCCC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CCCC(=O)O.O=[N+]([O-])c1ccc(O)cc1"
+    },
+    {
+      "id": "pnp_octanoate_hydrolysis",
+      "reaction_smiles": "CCCCCCCC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CCCCCCCC(=O)O.O=[N+]([O-])c1ccc(O)cc1"
+    }
+  ],
+  "checkpoints": [
+    "checkpoints/binarycls_best_val_seed40.pt",
+    "checkpoints/binarycls_best_val_seed41.pt",
+    "checkpoints/binarycls_best_val_seed42.pt",
+    "checkpoints/binarycls_best_val_seed43.pt",
+    "checkpoints/binarycls_best_val_seed44.pt"
+  ],
+  "legacy_fusion_proteins": 0,
+  "checkpoint_rows": 31845,
+  "attempts": 142,
+  "score_sources": {
+    "native_full_fp32": 2123
+  },
+  "config": {
+    "schema": 1,
+    "library_sha256": "4c3e43879efe82d1dc766c33f9a129408a2626aebda5844dea26e3ae90e3784c",
+    "queries": [
+      {
+        "id": "pnp_acetate_hydrolysis",
+        "reaction_smiles": "CC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CC(=O)O.O=[N+]([O-])c1ccc(O)cc1"
+      },
+      {
+        "id": "pnp_butyrate_hydrolysis",
+        "reaction_smiles": "CCCC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CCCC(=O)O.O=[N+]([O-])c1ccc(O)cc1"
+      },
+      {
+        "id": "pnp_octanoate_hydrolysis",
+        "reaction_smiles": "CCCCCCCC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CCCCCCCC(=O)O.O=[N+]([O-])c1ccc(O)cc1"
+      }
+    ],
+    "assets": {
+      "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+      "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+      "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+      "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+      "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+      "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+      "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+      "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+      "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+      "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+      "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2",
+      "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157"
+    },
+    "checkpoints": [
+      "checkpoints/binarycls_best_val_seed40.pt",
+      "checkpoints/binarycls_best_val_seed41.pt",
+      "checkpoints/binarycls_best_val_seed42.pt",
+      "checkpoints/binarycls_best_val_seed43.pt",
+      "checkpoints/binarycls_best_val_seed44.pt"
+    ],
+    "precision": "float32",
+    "encoder": "native_full_sequence_no_truncation",
+    "reaction_features": {
+      "standardize_smiles": true,
+      "uncharge": true,
+      "filter_charged_single_atom": true
+    },
+    "transformers": "4.57.6",
+    "torch": "2.15.0",
+    "feature_versions": {
+      "recipe": "native_full_fp32_author_reaction_v1",
+      "rdkit": "2026.9.2",
+      "drfp": "0.3.7"
+    },
+    "revisions": {
+      "code": "fc8f7db48548d4b7ab2874e48db476020dc28516",
+      "weights": "bdf191340a19aef46d92b641508915e0fa29b6e0",
+      "prott5": "94a6abc029ae13029317b140b7424e012bf8dfbf"
+    },
+    "device": "cuda:0",
+    "torch_runtime": "2.15.0+cu132",
+    "threads": 8,
+    "initial_token_budget": 3000
+  },
+  "files_sha256": {
+    "fusion.tsv": "b137301a8ee2822129e7787ef905350615b8f7f9c8370afedfdc3799d3d40f42",
+    "checkpoints.tsv": "32179a50f57f336dc64d0eaf8c89ec07b2d506259d792b270809d6b9a233bd69",
+    "per_protein.tsv": "00aa06bccc42de5cdd536a1ca8e6c66f9479d880feccf8e2599342eeb1c940b9",
+    "legacy_fusion.tsv": "6afece2d81a12f1d04f7e7b36d02f080b7253b4e04f16aa7dc8436210818f69f",
+    "batches.json": "c37af6cf21ed851445dfdd322a210471792fb8896b785437844bcf2edd9b8044"
+  }
+}
