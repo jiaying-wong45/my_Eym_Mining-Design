@@ -1,0 +1,19 @@
+{
+  "scope": "author HaloS reaction feature archive member",
+  "published_release": 17129896,
+  "lmdb_version": "1.4.1",
+  "records": 979,
+  "numeric_indices": 979,
+  "substrate_catalogue_rows": 974,
+  "catalogue_index_keys_matched": 974,
+  "missing_catalogue_indices": [],
+  "extra_numeric_indices": [
+    974,
+    975,
+    976,
+    977,
+    978
+  ],
+  "values_deserialized": false,
+  "full_esibank_feature_database": false
+}

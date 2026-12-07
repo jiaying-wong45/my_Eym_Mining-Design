@@ -1,0 +1,160 @@
+{
+  "publisher_versions": {
+    "17981381": [
+      {
+        "name": "src.zip",
+        "bytes": 372946,
+        "checksum": "md5:c50d9728dfc17ffbbf02a9b81049b41b",
+        "url": "https://zenodo.org/api/records/17981381/files/src.zip/content"
+      },
+      {
+        "name": "data.zip",
+        "bytes": 458796531,
+        "checksum": "md5:8adabfd6d479621499745c71a1e08250",
+        "url": "https://zenodo.org/api/records/17981381/files/data.zip/content"
+      },
+      {
+        "name": "saved_model.zip",
+        "bytes": 97032822,
+        "checksum": "md5:91c4e72bad0f2676a7eee3eaaa714e43",
+        "url": "https://zenodo.org/api/records/17981381/files/saved_model.zip/content"
+      }
+    ],
+    "17861036": [
+      {
+        "name": "data.zip",
+        "bytes": 458796531,
+        "checksum": "md5:8adabfd6d479621499745c71a1e08250",
+        "url": "https://zenodo.org/api/records/17861036/files/data.zip/content"
+      },
+      {
+        "name": "src.zip",
+        "bytes": 372960,
+        "checksum": "md5:fa711283ea4c86373e8fdfb197edf70a",
+        "url": "https://zenodo.org/api/records/17861036/files/src.zip/content"
+      },
+      {
+        "name": "saved_model.zip",
+        "bytes": 97032822,
+        "checksum": "md5:91c4e72bad0f2676a7eee3eaaa714e43",
+        "url": "https://zenodo.org/api/records/17861036/files/saved_model.zip/content"
+      }
+    ],
+    "17860476": [
+      {
+        "name": "data.zip",
+        "bytes": 458796531,
+        "checksum": "md5:8adabfd6d479621499745c71a1e08250",
+        "url": "https://zenodo.org/api/records/17860476/files/data.zip/content"
+      },
+      {
+        "name": "saved_model.zip",
+        "bytes": 97032822,
+        "checksum": "md5:91c4e72bad0f2676a7eee3eaaa714e43",
+        "url": "https://zenodo.org/api/records/17860476/files/saved_model.zip/content"
+      },
+      {
+        "name": "src.zip",
+        "bytes": 370371,
+        "checksum": "md5:67eec683a7511281a9e962840338eb9a",
+        "url": "https://zenodo.org/api/records/17860476/files/src.zip/content"
+      }
+    ],
+    "17459741": [
+      {
+        "name": "enzyme_specificity_public.tar.gz",
+        "bytes": 3460428529,
+        "checksum": "md5:0b874f98a160cfd0ca2b7d9198448c5c",
+        "url": "https://zenodo.org/api/records/17459741/files/enzyme_specificity_public.tar.gz/content"
+      }
+    ],
+    "17451062": [
+      {
+        "name": "enzyme_specificity_public.7z",
+        "bytes": 1873765781,
+        "checksum": "md5:333bde336ebb2559f1b14c84f715be96",
+        "url": "https://zenodo.org/api/records/17451062/files/enzyme_specificity_public.7z/content"
+      }
+    ],
+    "17129896": [
+      {
+        "name": "enzyme_specificity_public.zip",
+        "bytes": 2039384313,
+        "checksum": "md5:b7a6f507d06727a18c10c51e5069c29b",
+        "url": "https://zenodo.org/api/records/17129896/files/enzyme_specificity_public.zip/content"
+      }
+    ]
+  },
+  "first_zip_inventory": {
+    "member_count": 16538,
+    "lmdb_members": [
+      "enzyme_specificity_public/data/small_family/halogenase/enzyme_features.lmdb",
+      "enzyme_specificity_public/data/small_family/halogenase/grover_fingerprint.lmdb",
+      "enzyme_specificity_public/data/small_family/halogenase/reaction_features.lmdb",
+      "enzyme_specificity_public/data/small_family/halogenase/structure/str_features.lmdb",
+      "enzyme_specificity_public/data/small_family/halogenase/structure/structure_features.lmdb"
+    ],
+    "full_esibank_structure_archive_members": [],
+    "all_lmdb_members_in_halos": true,
+    "model_checkpoint_count": 45,
+    "halos_official_test_csv_count": 4,
+    "index_sha256": "a873aa8bf383b90a8b56ed68a2f845471d2a5899fa7b6218989f9d786b11d1ad",
+    "record_id": 17129896
+  },
+  "seven_zip_inventory": {
+    "member_count": 23756,
+    "lmdb_members": [
+      "enzyme_specificity_public/data/small_family/halogenase/enzyme_features.lmdb",
+      "enzyme_specificity_public/data/small_family/halogenase/grover_fingerprint.lmdb",
+      "enzyme_specificity_public/data/small_family/halogenase/reaction_features.lmdb",
+      "enzyme_specificity_public/data/small_family/halogenase/str_features.lmdb",
+      "enzyme_specificity_public/data/small_family/halogenase/structure_features.lmdb"
+    ],
+    "full_esibank_structure_archive_members": [],
+    "all_lmdb_members_in_halos": true,
+    "model_checkpoint_count": 45,
+    "halos_official_test_csv_count": 4,
+    "listing_sha256": "5bb7bf42e65ed4d29c5314d05faf7df7912eae119aa21b034953d10d9162f7cc",
+    "record_id": 17451062
+  },
+  "september_zip_transfer_status": "results/final_data_completion/source_checks/esibank_zenodo_17129896/status.json",
+  "october_tar_record": {
+    "record_id": 17459741,
+    "inventory_scope": "verified complete tar archive",
+    "transfer_status_path": "results/final_data_completion/source_checks/esibank_zenodo_17459741/status.json",
+    "member_count": 23400,
+    "lmdb_members": [
+      "enzyme_specificity_public/data/small_family/halogenase/enzyme_features.lmdb",
+      "enzyme_specificity_public/data/small_family/halogenase/grover_fingerprint.lmdb",
+      "enzyme_specificity_public/data/small_family/halogenase/reaction_features.lmdb",
+      "enzyme_specificity_public/data/small_family/halogenase/str_features.lmdb",
+      "enzyme_specificity_public/data/small_family/halogenase/structure_features.lmdb"
+    ],
+    "full_esibank_structure_archive_members": [],
+    "all_lmdb_members_in_halos": true,
+    "model_checkpoint_count": 45,
+    "halos_official_test_csv_count": 4
+  },
+  "verified_source_revisions": [
+    {
+      "record_id": 17861036,
+      "resource": "D04_Zenodo_17861036_src.zip",
+      "local_path": "results/final_data_completion/source_checks/D04_Zenodo_17861036_src.zip",
+      "official_link": "https://zenodo.org/api/records/17861036/files/src.zip/content",
+      "bytes": 372960,
+      "sha256": "4c95db48b30b776edf41f3d2ae24c83946444c91d4023bc6c98ff090be5540f7",
+      "publisher_checksum": "md5:fa711283ea4c86373e8fdfb197edf70a",
+      "member_count": 90
+    },
+    {
+      "record_id": 17860476,
+      "resource": "D04_Zenodo_17860476_src.zip",
+      "local_path": "results/final_data_completion/source_checks/D04_Zenodo_17860476_src.zip",
+      "official_link": "https://zenodo.org/api/records/17860476/files/src.zip/content",
+      "bytes": 370371,
+      "sha256": "d04991b7dbff93450a78263388e3e12b1f763738e4411c0ddf21cfa4dfa2a876",
+      "publisher_checksum": "md5:67eec683a7511281a9e962840338eb9a",
+      "member_count": 89
+    }
+  ]
+}

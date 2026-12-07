@@ -1,0 +1,18 @@
+{
+  "dataset_id": "A11",
+  "published_release": 17129896,
+  "archive_sha256": "e857d33f7a70155f00bf20d27a8fae638d89c8db8568a49cf467da73c657face",
+  "scope": "L-tryptophan pairs from the author HaloS fold 0 test table",
+  "original_holdout_rows": 1086,
+  "selected_rows": 16,
+  "scored_rows": 16,
+  "missing_feature_rows": 0,
+  "native_model_inference_executed": true,
+  "formal_full_halos_evaluation_executed": false,
+  "full_esibank_evaluation_executed": false,
+  "checkpoint": "results/final_data_completion/model_inputs/A11/halos_original_fold0/saved_model/finetune_halogenase_random_0/run_0/models/best-checkpoint.ckpt",
+  "checkpoint_sha256": "480d9b256d5651f323b6faeeea41e93928c2768135127a03906ae48bab7a2be2",
+  "result_sha256": "268bfe973692ddd24f79d42a7f034ce8018c6e5607230a81df750157ddb57562",
+  "device": "cpu",
+  "seconds": 14.663
+}

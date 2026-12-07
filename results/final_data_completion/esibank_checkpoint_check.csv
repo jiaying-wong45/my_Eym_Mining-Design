@@ -1,6 +1,6 @@
-member,loader,torch_version,native_model_instantiated,prediction_executed,load_status,tensors,parameters
-saved_model/model/run_0/models/best-checkpoint-v1.ckpt,"torch.load(weights_only=True, map_location=cpu)",2.15.0+cpu,False,False,decoded_state_dictionary,76,1846660
-saved_model/model/run_0/models/best-checkpoint-v2.ckpt,"torch.load(weights_only=True, map_location=cpu)",2.15.0+cpu,False,False,decoded_state_dictionary,76,1846660
-saved_model/model/run_0/models/best-checkpoint-v3.ckpt,"torch.load(weights_only=True, map_location=cpu)",2.15.0+cpu,False,False,decoded_state_dictionary,76,1846660
-saved_model/model/run_0/models/best-checkpoint-v4.ckpt,"torch.load(weights_only=True, map_location=cpu)",2.15.0+cpu,False,False,decoded_state_dictionary,76,1846660
-saved_model/model/run_0/models/best-checkpoint.ckpt,"torch.load(weights_only=True, map_location=cpu)",2.15.0+cpu,False,False,decoded_state_dictionary,76,1846660
+member,loader,torch_version,native_model_instantiated,prediction_executed,load_status,tensors,parameters,native_strict_tensor_count
+saved_model/model/run_0/models/best-checkpoint-v1.ckpt,"torch.load(weights_only=True, map_location=cpu)",2.15.0+cpu,True,False,decoded_state_dictionary,76,1846660,76
+saved_model/model/run_0/models/best-checkpoint-v2.ckpt,"torch.load(weights_only=True, map_location=cpu)",2.15.0+cpu,True,False,decoded_state_dictionary,76,1846660,76
+saved_model/model/run_0/models/best-checkpoint-v3.ckpt,"torch.load(weights_only=True, map_location=cpu)",2.15.0+cpu,True,False,decoded_state_dictionary,76,1846660,76
+saved_model/model/run_0/models/best-checkpoint-v4.ckpt,"torch.load(weights_only=True, map_location=cpu)",2.15.0+cpu,True,False,decoded_state_dictionary,76,1846660,76
+saved_model/model/run_0/models/best-checkpoint.ckpt,"torch.load(weights_only=True, map_location=cpu)",2.15.0+cpu,True,False,decoded_state_dictionary,76,1846660,76

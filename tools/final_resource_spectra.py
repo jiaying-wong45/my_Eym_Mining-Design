@@ -2,11 +2,14 @@
 
 import concurrent.futures
 import argparse
+import gzip
+from hashlib import file_digest
 import json
 from pathlib import Path
 import re
 import shutil
 import subprocess
+from tarfile import open as open_tar
 from zipfile import ZipFile
 
 from tools.benchmark_data_completion import digest, write_json
@@ -26,14 +29,27 @@ def verify_complete(target, entry, publish_to=None):
     expected = entry['checksum'].removeprefix('md5:')
     if target.stat().st_size != entry['size'] or digest(target, 'md5') != expected:
         raise ValueError('Archive bytes or MD5 do not match the publisher')
-    with ZipFile(target) as archive:
-        if failed := archive.testzip():
-            raise ValueError(f'Archive ZIP member CRC failed: {failed}')
-        members = [{'member': info.filename, 'bytes': info.file_size, 'crc32': f'{info.CRC:08x}'}
-                   for info in archive.infolist() if not info.is_dir()]
+    if entry['key'].endswith('.tar.gz'):
+        members = []
+        with gzip.open(target, 'rb') as stream:
+            with open_tar(fileobj=stream, mode='r|') as archive:
+                for info in archive:
+                    if info.isfile():
+                        with archive.extractfile(info) as content:
+                            members.append({'member': info.name, 'bytes': info.size,
+                                            'sha256': file_digest(content, 'sha256').hexdigest()})
+            while stream.read(BLOCK):
+                pass
+        checks = {'tar_headers_verified': True, 'gzip_stream_crc_verified': True, 'tar_member_sha256_recorded': True}
+    else:
+        with ZipFile(target) as archive:
+            if failed := archive.testzip():
+                raise ValueError(f'Archive ZIP member CRC failed: {failed}')
+            members = [{'member': info.filename, 'bytes': info.file_size, 'crc32': f'{info.CRC:08x}'}
+                       for info in archive.infolist() if not info.is_dir()]
+        checks = {'zip_member_crc_verified': True}
     report = {'status': 'publisher_verified', 'expected_bytes': entry['size'], 'sha256': digest(target),
-              'publisher_md5': expected, 'member_count': len(members), 'zip_member_crc_verified': True,
-              'official_url': entry['links']['self']}
+              'publisher_md5': expected, 'member_count': len(members), 'official_url': entry['links']['self'], **checks}
     if publish_to:
         target.replace(publish_to)
         target = publish_to
@@ -42,13 +58,10 @@ def verify_complete(target, entry, publish_to=None):
     print(json.dumps(report), flush=True)
 
 
-def fetch(verify_only=False):
-    metadata = json.loads((SOURCE_CHECKS / 'A15_spectra_zenodo.json').read_bytes())
-    entry, = metadata['files']
+def fetch_zenodo_archive(entry, directory, record_id, verify_only=False):
     size = entry['size']
     url = entry['links']['self']
     key = Path(entry['key']).name
-    directory = SOURCE_CHECKS / 'openadmet_raw_spectra'
     directory.mkdir(parents=True, exist_ok=True)
     target, status_file = directory / key, directory / 'status.json'
     if verify_only or target.is_file():
@@ -67,7 +80,7 @@ def fetch(verify_only=False):
                 raise ValueError('Range checkpoint exceeds declared size')
             staging.unlink(missing_ok=True)
             headers.unlink(missing_ok=True)
-            alternate = f'https://zenodo.org/records/21463034/files/{key}?download=1'
+            alternate = f'https://zenodo.org/records/{record_id}/files/{key}?download=1'
             proc = subprocess.run(['curl.exe', '-fLsS', '--connect-timeout', '12', '--max-time', '140', '--speed-time', '20',
                 '--speed-limit', '1000', '--range', f'{offset}-{end-1}', '--max-filesize', str(end-offset),
                 '-D', str(headers), '-o', str(staging), url if trial % 2 == 0 else alternate],
@@ -85,7 +98,7 @@ def fetch(verify_only=False):
 
     starts = range(0, size, BLOCK)
     commit_status(status_file, {'status': 'resumable_transfer_active', 'expected_bytes': size, 'ranges': len(starts), 'official_url': url})
-    print(f'OpenADMET: transferring {len(starts)} checked ranges of up to {BLOCK} bytes', flush=True)
+    print(f'{key}: transferring {len(starts)} checked ranges of up to {BLOCK} bytes', flush=True)
     paths = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as executor:
         transfers = {executor.submit(transfer, start): start for start in starts}
@@ -98,7 +111,8 @@ def fetch(verify_only=False):
                 print(f'Retained {present} of {size} bytes across checked responses', flush=True)
     gaps = sum(x is None for x in paths.values())
     if gaps:
-        commit_status(status_file, {'status': 'transfer_needs_retry', 'expected_bytes': size, 'ranges_without_complete_data': gaps})
+        commit_status(status_file, {'status': 'transfer_needs_retry', 'expected_bytes': size,
+            'ranges_without_complete_data': gaps, 'retained_range_bytes': sum(item.stat().st_size for item in directory.glob('*.block'))})
         return
     assembling = target.with_suffix('.assembling')
     with assembling.open('wb') as output:
@@ -106,6 +120,12 @@ def fetch(verify_only=False):
             with paths[start].open('rb') as source:
                 shutil.copyfileobj(source, output)
     verify_complete(assembling, entry, publish_to=target)
+
+
+def fetch(verify_only=False):
+    metadata = json.loads((SOURCE_CHECKS / 'A15_spectra_zenodo.json').read_bytes())
+    entry, = metadata['files']
+    fetch_zenodo_archive(entry, SOURCE_CHECKS / 'openadmet_raw_spectra', 21463034, verify_only)
 
 
 if __name__ == '__main__':

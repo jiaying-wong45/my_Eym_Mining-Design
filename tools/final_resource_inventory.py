@@ -22,6 +22,81 @@ TABLE_DOCUMENTS = {'D01': 'D01_ReactZyme_author_tree.json', 'D02': 'D02_D03_Enzy
     'A15': 'A15_admet_zenodo.json', 'B01': 'B01_CSIRO_author_metadata.json', 'B02': 'B02_DOI_metadata.json',
     'B03': 'B03_official_download.html', 'B04': 'B04_Zenodo_release.json'}
 ENDPOINT_RECHECK = SOURCE_CHECKS / 'official_endpoint_recheck.json'
+ESIBANK_RELEASE_AUDIT = SOURCE_CHECKS / 'D04_zenodo_release_audit.json'
+ESIBANK_SUPPLEMENT_RECEIPT = SOURCE_CHECKS / 'D04_publisher_supplements.json'
+
+
+def esibank_release_resources():
+    release = load(ESIBANK_RELEASE_AUDIT, {})
+    resources = []
+    for item in load(ESIBANK_SUPPLEMENT_RECEIPT, []):
+        path = ROOT / item['local_path']
+        if not path.is_file() or digest(path) != item['sha256']:
+            raise ValueError(f"Publisher supplement does not match receipt: {item['file']}")
+        for dataset in ('D04', 'A11'):
+            resources.append({'dataset_id': dataset, 'resource': item['file'], 'official_link': item['official_link'],
+                'local_path': item['local_path'], 'status': 'verified_publisher_document', 'local_bytes': item['bytes'],
+                'sha256': item['sha256'], 'expected_files': 1, 'actual_files': 1, 'extraction_state': 'standalone',
+                'verification': f"{item['pages']} PDF pages parsed; SHA-256 recorded",
+                'attempt_evidence': rel(ESIBANK_SUPPLEMENT_RECEIPT)})
+    if not release:
+        return resources
+    for item in release['verified_source_revisions']:
+        path = ROOT / item['local_path']
+        if not path.is_file() or digest(path) != item['sha256']:
+            raise ValueError(f"Zenodo source revision differs from receipt: {item['resource']}")
+        resources.append({'dataset_id': 'D04', 'status': 'publisher_verified', 'expected_files': 1, 'actual_files': 1,
+                          'local_bytes': item['bytes'], 'extraction_state': 'archive_in_place',
+                          'verification': f"Publisher MD5 plus {item['member_count']} member CRCs",
+                          'attempt_evidence': rel(ESIBANK_RELEASE_AUDIT), **item})
+    entry, = release['publisher_versions']['17129896']
+    status_path = ROOT / release['september_zip_transfer_status']
+    status = load(status_path, {})
+    target = status_path.parent / entry['name']
+    complete = (status.get('status') == 'publisher_verified' and status.get('zip_member_crc_verified') is True
+                and target.is_file() and target.stat().st_size == entry['bytes'])
+    resources.append({'dataset_id': 'D04', 'resource': entry['name'] + ' (Zenodo 17129896)', 'official_link': entry['url'],
+                      'expected_bytes': entry['bytes'], 'publisher_checksum': entry['checksum'], 'expected_files': 1,
+                      'actual_files': int(complete), 'status': 'publisher_verified' if complete else 'range_verified_incomplete',
+                      'local_path': rel(target), 'local_bytes': entry['bytes'] if complete else status.get('retained_range_bytes', 0),
+                      'sha256': status.get('sha256', ''), 'attempt_evidence': rel(ESIBANK_RELEASE_AUDIT) + ' | ' + rel(status_path),
+                      'extraction_state': 'archive_in_place' if complete else 'central directory checked; archive incomplete',
+                      'reason': 'Author HaloS features and legacy checkpoints; full ESIBank structure archive absent',
+                      'verification': 'Publisher MD5, whole-archive SHA-256 and member CRCs' if complete else
+                                      'Complete ZIP central directory checked and verified transfer progress recorded'})
+    seven, = release['publisher_versions']['17451062']
+    listing = SOURCE_CHECKS / 'D04_202510_7z_members.txt'
+    resources.append({'dataset_id': 'D04', 'resource': seven['name'] + ' (Zenodo 17451062)', 'official_link': seven['url'],
+                      'local_path': rel(listing), 'local_bytes': listing.stat().st_size, 'expected_bytes': seven['bytes'],
+                      'expected_files': 1, 'actual_files': 0, 'status': 'verified_alternate_directory',
+                      'extraction_state': 'directory evidence only', 'publisher_checksum': seven['checksum'],
+                      'sha256': release['seven_zip_inventory']['listing_sha256'], 'attempt_evidence': rel(ESIBANK_RELEASE_AUDIT),
+                      'reason': 'Full directory inspected; published LMDB files are HaloS only'})
+    october, = release['publisher_versions']['17459741']
+    october_status = SOURCE_CHECKS / 'esibank_zenodo_17459741/status.json'
+    october_transfer = load(october_status, {})
+    tar = october_status.parent / october['name']
+    tar_complete = (october_transfer.get('status') == 'publisher_verified' and october_transfer.get('gzip_stream_crc_verified') is True
+                    and tar.is_file() and tar.stat().st_size == october['bytes'])
+    transfer_note = october_transfer.get('status', 'only prefix verified')
+    resources.append({'dataset_id': 'D04', 'resource': october['name'] + ' (Zenodo 17459741)', 'official_link': october['url'],
+                      'local_path': rel(tar), 'local_bytes': october['bytes'] if tar_complete else october_transfer.get('retained_range_bytes', 0),
+                      'expected_bytes': october['bytes'], 'expected_files': 1, 'actual_files': int(tar_complete),
+                      'status': 'publisher_verified' if tar_complete else 'range_verified_incomplete',
+                      'extraction_state': 'archive_in_place' if tar_complete else 'resumable transfer',
+                      'publisher_checksum': october['checksum'], 'sha256': october_transfer.get('sha256', ''),
+                      'attempt_evidence': rel(ESIBANK_RELEASE_AUDIT) + ' | ' + rel(october_status),
+                      'reason': 'Entire archive verified' if tar_complete else f'Full archive remains unverified ({transfer_note})'})
+    halo_receipt = status_path.parent / 'halos_verified_members/verified_members.json'
+    for member in load(halo_receipt, []):
+        path = ROOT / member['local_path']
+        if not path.is_file() or digest(path) != member['sha256']:
+            raise ValueError(f"HaloS member hash mismatch: {member['member']}")
+        resources.append({'dataset_id': 'A11', 'resource': member['member'], 'official_link': entry['url'],
+                          'status': 'verified_complete_archive_member', 'local_path': rel(path), 'local_bytes': member['bytes'],
+                          'sha256': member['sha256'], 'expected_files': 1, 'actual_files': 1, 'extraction_state': 'extracted',
+                          'verification': f"Verified byte range and member CRC {member['crc32']}", 'attempt_evidence': rel(halo_receipt)})
+    return resources
 
 
 def load(path, default=None):
@@ -48,7 +123,7 @@ def associate(path):
 def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
-    resources = []
+    resources = esibank_release_resources()
     previous = read_csv(PREVIOUS / 'dataset_download_manifest.csv')
     drive_retries = load(SOURCE_CHECKS / 'drive/retry_results.json', [])
     alternate_receipt = SOURCE_CHECKS / 'D04_alternate_source_checks.json'
@@ -292,7 +367,8 @@ def all_inventory(resources):
                'bytes': row['bytes'], 'digest': row['sha256'], 'digest_type': 'SHA-256',
                'check_state': row['inspection'], 'availability': 'verified_local_archive_member', 'extracted': False}
     seen = set()
-    shared = {'D02-D03_EnzymeCAGE_dataset.zip': 'D02|D03', 'A14_cyp_reference_current.tsv': 'A14|A15'}
+    shared = {'D02-D03_EnzymeCAGE_dataset.zip': 'D02|D03', 'A14_cyp_reference_current.tsv': 'A14|A15',
+              'D04_springer_MOESM1.pdf': 'A11|D04', 'D04_springer_MOESM2.pdf': 'A11|D04'}
     for item in resources:
         if not item.get('local_path') or '#' in item['local_path']:
             continue
@@ -312,10 +388,21 @@ def all_inventory(resources):
                 for member in source.infolist():
                     if member.is_dir():
                         continue
+                    extracted = dataset == 'D04' and file.name.startswith('D04_ESIBank') and member.filename.endswith('.csv')
+                    if file.parent.name == 'esibank_zenodo_17129896':
+                        relative = PurePosixPath(member.filename)
+                        if '..' not in relative.parts:
+                            staged = (OUTPUT / 'model_inputs/A11/halos_original_fold0').joinpath(*relative.parts[1:])
+                            extracted = staged.is_file() and staged.stat().st_size == member.file_size
                     yield {'dataset_ids': dataset, 'archive': rel(file), 'member': member.filename, 'bytes': member.file_size,
                         'digest': f'{member.CRC:08x}', 'digest_type': 'CRC32', 'check_state': 'ZIP member of verified release',
-                        'availability': 'verified_local_archive_member',
-                        'extracted': dataset == 'D04' and file.name.startswith('D04_ESIBank') and member.filename.endswith('.csv')}
+                        'availability': 'verified_local_archive_member', 'extracted': extracted}
+        elif file.name.endswith('.tar.gz') and file.parent.name == 'esibank_zenodo_17459741':
+            for member in load(file.parent / 'verified_members.json', []):
+                yield {'dataset_ids': dataset, 'archive': rel(file), 'member': member['member'], 'bytes': member['bytes'],
+                       'digest': member.get('sha256', ''), 'digest_type': 'SHA-256' if member.get('sha256') else '',
+                       'check_state': 'TAR header and GZIP stream verified', 'availability': 'verified_local_archive_member',
+                       'extracted': False}
 
 
 def write_inventory(resources):
@@ -346,6 +433,8 @@ DEPENDENCIES = {
 def readiness():
     previous = {(r['dataset_id'], r['method']): r for r in read_csv(PREVIOUS / 'benchmark_readiness_matrix.csv')}
     inputs = Counter(r['dataset_id'] for r in read_csv(OUTPUT / 'model_input_validation.csv'))
+    native_model = load(OUTPUT / 'esibank_native_model_receipt.json', {})
+    strict_loaded = sum(checkpoint['strict_loaded'] for checkpoint in native_model.get('checkpoints', []))
     result = []
     for dataset in DATASETS:
         for method, dependency in DEPENDENCIES.items():
@@ -353,8 +442,12 @@ def readiness():
             old = [previous[dataset, name] for name in names]
             past = sum(int(r['assays_with_recorded_results']) for r in old)
             state, why = 'incomplete_for_full_dataset', old[0]['reason']
-            if dataset == 'D04' and method == 'EZSpecificity':
-                state, why = 'blocked_features_and_runtime', '57 source tables extracted and checked; 5 state dictionaries decoded; full feature stores and author runtime needed'
+            if dataset == 'D04' and method == 'EZSpecificity' and strict_loaded:
+                state = 'blocked_full_feature_stores'
+                why = f'57 source tables checked and {strict_loaded} strict CPU model loads verified; full ESIBank features missing'
+            elif dataset == 'D04' and method == 'EZSpecificity':
+                state, why = ('blocked_features_and_runtime',
+                              '57 source tables extracted and checked; full feature stores and author runtime needed')
             elif dataset == 'B02' or all(r['status'] == 'not_applicable' for r in old):
                 state, why = 'not_applicable_to_original_evaluation', old[0]['reason']
             elif method in {'R0-Fixed', 'R1', 'R4'} and inputs[dataset]:
@@ -377,6 +470,16 @@ def readiness():
             'input_status': 'input_validated_and_native_inference_executed_for_subset',
             'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': True,
             'reason': f"Both original prediction modes executed on {native['selected_test_rows']} author holdout rows; full evaluation remains unrun"})
+    halos_native = load(OUTPUT / 'halos_native_run_receipt.json', {})
+    if halos_native.get('native_model_inference_executed'):
+        predictions = OUTPUT / 'halos_native_l_tryptophan_scores.csv'
+        if not predictions.is_file() or digest(predictions) != halos_native['result_sha256']:
+            raise ValueError('HaloS native predictions differ from the original run receipt')
+        result.append({'dataset_id': 'A11', 'method': 'EZSpecificity HaloS (author fold 0)',
+            'required_inputs': 'verified author Zenodo ZIP, original HaloS checkpoint, source split and precomputed LMDB/NPY features',
+            'input_status': 'input_validated_and_native_inference_executed_for_subset',
+            'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': True,
+            'reason': f"Native CPU results for {halos_native['scored_rows']} L-tryptophan holdout pairs; both full benchmark evaluations remain unrun"})
     write_csv(OUTPUT / 'dataset_method_readiness.csv', result)
     write_csv(OUTPUT / 'model_dependency_manifest.csv', result)
     return result
@@ -443,6 +546,11 @@ def main():
     excel_json(records, method_table, misses, resources)
     run = load(OUTPUT / 'data_completion_receipt.json')
     esibank = load(OUTPUT / 'esibank_validation.json')
+    native_model = load(OUTPUT / 'esibank_native_model_receipt.json', {})
+    halos_lmdb = load(OUTPUT / 'halos_lmdb_key_receipt.json', {})
+    halos_native = load(OUTPUT / 'halos_native_run_receipt.json', {})
+    halo_release_equivalence = load(OUTPUT / 'halos_release_feature_equivalence.json', [])
+    old_releases = load(ESIBANK_RELEASE_AUDIT, {})
     cypstrate = load(OUTPUT / 'cypstrate_native_receipt.json', {})
     followup = load(SOURCE_CHECKS / 'A14_A15_publisher_followup.json', {})
     pmc_downloads = load(SOURCE_CHECKS / 'pmc_cloud_download_receipt.json', [])
@@ -507,6 +615,31 @@ def main():
     if run.get('A14_A15_human_cyp_references_verified'):
         report.extend([f"A14 与 A15 的 {run['A14_A15_human_cyp_references_verified']} 条人源 CYP 参考记录已核验编号、长度、序列版本和 SHA-256。"
                         '具体实验构建体仍需作者或供应商的独立序列证据。', ''])
+    if old_releases:
+        first = old_releases['first_zip_inventory']
+        seven = old_releases['seven_zip_inventory']
+        october = old_releases['october_tar_record']
+        report.extend(['## D04 早期原版归档与运行环境', '',
+            f"已核查 Zenodo 的 {len(old_releases['publisher_versions'])} 个公开版本。"
+            f"早期 ZIP 和 7z 的目录分别有 {first['member_count']:,} 和 {seven['member_count']:,} 个成员。"
+            '这两版的 LMDB 均属于 HaloS，目录中没有 ESIBank 全量结构归档。', ''])
+        if october['inventory_scope'] == 'verified complete tar archive':
+            report.extend([f"十月版 TAR 已按发布者 MD5 及 GZIP 校验完整检查，记录 {october['member_count']:,} 个文件。", ''])
+            if october['all_lmdb_members_in_halos'] and not october['full_esibank_structure_archive_members']:
+                report.extend(['十月版的 LMDB 同样属于 HaloS。归档中没有全量 ESIBank 的结构包。', ''])
+    if native_model:
+        checkpoints = native_model['checkpoints']
+        report.extend([f"原版模型类已经在隔离的本机 CPU 环境中严格加载 {len(checkpoints)} 个检查点。"
+                        '逐张量一致性检查已通过。完整推理和正式评估仍需要 D04 原版特征。', ''])
+    if halos_lmdb:
+        report.extend([f"HaloS 反应 LMDB 已按只读模式打开，{halos_lmdb['catalogue_index_keys_matched']} 个目录索引全部找到，"
+                        f"另有 {len(halos_lmdb['extra_numeric_indices'])} 个附加键。原版文件和标签均保留。", ''])
+    if halo_release_equivalence and all(row['both_releases_byte_identical'] for row in halo_release_equivalence):
+        report.extend([f'首版 ZIP 和十月版 TAR 的 {len(halo_release_equivalence)} 个 HaloS LMDB 均逐文件匹配 SHA-256。', ''])
+    if halos_native.get('native_model_inference_executed'):
+        report.extend([f"A11 使用首版归档中的 HaloS 权重、原始数据读取器和预计算特征，完成作者第 0 折留出集的 "
+                        f"{halos_native['scored_rows']} 条 L-色氨酸配对推理。"
+                        '完整 HaloS 和全量 ESIBank 评价均未完成。', ''])
     (OUTPUT / 'final_completion_report.md').write_text('\n'.join(report), encoding='utf-8', newline='\n')
     print(json.dumps({'independent_manifests': len(records), 'inventory_rows_by_dataset': counts,
                       'resource_records': len(resources), 'resource_review_records': len(misses)}))

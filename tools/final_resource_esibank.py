@@ -127,7 +127,6 @@ def weights_check():
             except Exception as exc:
                 attempt.update(load_status='safe_loader_rejected', error=f'{type(exc).__name__}: {str(exc)[:500]}')
             native.append(attempt)
-    write_csv(OUTPUT / 'esibank_checkpoint_check.csv', native)
     return resources, native
 
 
@@ -153,6 +152,25 @@ def lmdb_check():
 SPACE = OUTPUT / 'source_checks/drive'
 
 
+def merge_native_validation(status):
+    receipt = OUTPUT / 'esibank_native_model_receipt.json'
+    if not receipt.is_file():
+        return status
+    tested = json.loads(receipt.read_bytes())
+    strict = {run['checkpoint']: run for run in tested['checkpoints'] if run['strict_loaded']}
+    if strict.keys() != {run['member'] for run in status['original_weights']}:
+        raise ValueError('Native EZSpecificity validation covers different checkpoint files')
+    for entry in status['original_weights']:
+        checked = strict[entry['member']]
+        if checked['tensor_count'] != entry['tensors'] or checked['bitwise_value_matched_tensors'] != entry['tensors']:
+            raise ValueError(f"Native EZSpecificity parameter check differs from archive: {entry['member']}")
+        entry['native_model_instantiated'] = True
+        entry['native_strict_tensor_count'] = checked['tensor_count']
+    status['isolated_native_model_validation'] = {'device': tested['device'], 'versions': tested['versions'],
+        'checkpoints_strictly_loaded': len(strict), 'receipt': receipt.relative_to(ROOT).as_posix()}
+    return status
+
+
 def main():
     EZ_INPUTS.mkdir(parents=True, exist_ok=True)
     tables = table_check()
@@ -162,6 +180,8 @@ def main():
     status = {'original_tables': tables, 'original_archives': resources, 'original_weights': weights,
               'feature_stores': lmdb_check(), 'inference_executed': False,
               'formal_evaluation_executed': False}
+    status = merge_native_validation(status)
+    write_csv(OUTPUT / 'esibank_checkpoint_check.csv', status['original_weights'])
     write_json(OUTPUT / 'esibank_validation.json', status)
     print(json.dumps({'tables': tables, 'native_weights_decoded': sum(x['load_status'] == 'decoded_state_dictionary' for x in weights),
                       'weights_total': len(weights), 'feature_stores': len(status['feature_stores'])}))

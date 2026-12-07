@@ -1,0 +1,42 @@
+[
+  {
+    "filename": "enzyme_features.lmdb",
+    "september_path": "results/final_data_completion/model_inputs/A11/halos_original_fold0/data/small_family/halogenase/enzyme_features.lmdb",
+    "september_sha256": "2f86dfdc478d9933dd0b44aec75ac945ceceba5ee29ac537475e3ec755d33436",
+    "october_tar_member": "enzyme_specificity_public/data/small_family/halogenase/enzyme_features.lmdb",
+    "october_sha256": "2f86dfdc478d9933dd0b44aec75ac945ceceba5ee29ac537475e3ec755d33436",
+    "both_releases_byte_identical": true
+  },
+  {
+    "filename": "grover_fingerprint.lmdb",
+    "september_path": "results/final_data_completion/model_inputs/A11/halos_original_fold0/data/small_family/halogenase/grover_fingerprint.lmdb",
+    "september_sha256": "d640e3a3b4dc48c3e9afd1a15e72c2467a9965d75d3add66ad05a0f7cab602b1",
+    "october_tar_member": "enzyme_specificity_public/data/small_family/halogenase/grover_fingerprint.lmdb",
+    "october_sha256": "d640e3a3b4dc48c3e9afd1a15e72c2467a9965d75d3add66ad05a0f7cab602b1",
+    "both_releases_byte_identical": true
+  },
+  {
+    "filename": "reaction_features.lmdb",
+    "september_path": "results/final_data_completion/model_inputs/A11/halos_original_fold0/data/small_family/halogenase/reaction_features.lmdb",
+    "september_sha256": "f30876a183a39d8c2b20861c2c00d41af7d075cd6b12de1176c4013365bd3948",
+    "october_tar_member": "enzyme_specificity_public/data/small_family/halogenase/reaction_features.lmdb",
+    "october_sha256": "f30876a183a39d8c2b20861c2c00d41af7d075cd6b12de1176c4013365bd3948",
+    "both_releases_byte_identical": true
+  },
+  {
+    "filename": "str_features.lmdb",
+    "september_path": "results/final_data_completion/model_inputs/A11/halos_original_fold0/data/small_family/halogenase/structure/str_features.lmdb",
+    "september_sha256": "13299b752f5a0a6eabc564e22c369cf49ea60089729b76f633ebe138f7423bfc",
+    "october_tar_member": "enzyme_specificity_public/data/small_family/halogenase/str_features.lmdb",
+    "october_sha256": "13299b752f5a0a6eabc564e22c369cf49ea60089729b76f633ebe138f7423bfc",
+    "both_releases_byte_identical": true
+  },
+  {
+    "filename": "structure_features.lmdb",
+    "september_path": "results/final_data_completion/model_inputs/A11/halos_original_fold0/data/small_family/halogenase/structure/structure_features.lmdb",
+    "september_sha256": "46bde35845f2a3df57aabbbee8de7b63ddd3d12408a087095eecc26644a1adf1",
+    "october_tar_member": "enzyme_specificity_public/data/small_family/halogenase/structure_features.lmdb",
+    "october_sha256": "46bde35845f2a3df57aabbbee8de7b63ddd3d12408a087095eecc26644a1adf1",
+    "both_releases_byte_identical": true
+  }
+]

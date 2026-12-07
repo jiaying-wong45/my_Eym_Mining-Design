@@ -1,0 +1,16 @@
+[
+  {
+    "member": "enzyme_specificity_public/data/small_family/halogenase/substrates.csv",
+    "bytes": 30155,
+    "crc32": "00cc46fd",
+    "sha256": "ebe3b5b5dbeab352634aa35b03e255f2a5ef4c41774496ee855aa8040f464d86",
+    "local_path": "results/final_data_completion/source_checks/esibank_zenodo_17129896/halos_verified_members/substrates.csv"
+  },
+  {
+    "member": "enzyme_specificity_public/data/small_family/halogenase/reaction_features.lmdb",
+    "bytes": 4435968,
+    "crc32": "5e8fd77e",
+    "sha256": "f30876a183a39d8c2b20861c2c00d41af7d075cd6b12de1176c4013365bd3948",
+    "local_path": "results/final_data_completion/source_checks/esibank_zenodo_17129896/halos_verified_members/reaction_features.lmdb"
+  }
+]

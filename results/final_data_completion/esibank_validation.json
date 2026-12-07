@@ -36,51 +36,56 @@
       "member": "saved_model/model/run_0/models/best-checkpoint-v1.ckpt",
       "loader": "torch.load(weights_only=True, map_location=cpu)",
       "torch_version": "2.15.0+cpu",
-      "native_model_instantiated": false,
+      "native_model_instantiated": true,
       "prediction_executed": false,
       "load_status": "decoded_state_dictionary",
       "tensors": 76,
-      "parameters": 1846660
+      "parameters": 1846660,
+      "native_strict_tensor_count": 76
     },
     {
       "member": "saved_model/model/run_0/models/best-checkpoint-v2.ckpt",
       "loader": "torch.load(weights_only=True, map_location=cpu)",
       "torch_version": "2.15.0+cpu",
-      "native_model_instantiated": false,
+      "native_model_instantiated": true,
       "prediction_executed": false,
       "load_status": "decoded_state_dictionary",
       "tensors": 76,
-      "parameters": 1846660
+      "parameters": 1846660,
+      "native_strict_tensor_count": 76
     },
     {
       "member": "saved_model/model/run_0/models/best-checkpoint-v3.ckpt",
       "loader": "torch.load(weights_only=True, map_location=cpu)",
       "torch_version": "2.15.0+cpu",
-      "native_model_instantiated": false,
+      "native_model_instantiated": true,
       "prediction_executed": false,
       "load_status": "decoded_state_dictionary",
       "tensors": 76,
-      "parameters": 1846660
+      "parameters": 1846660,
+      "native_strict_tensor_count": 76
     },
     {
       "member": "saved_model/model/run_0/models/best-checkpoint-v4.ckpt",
       "loader": "torch.load(weights_only=True, map_location=cpu)",
       "torch_version": "2.15.0+cpu",
-      "native_model_instantiated": false,
+      "native_model_instantiated": true,
       "prediction_executed": false,
       "load_status": "decoded_state_dictionary",
       "tensors": 76,
-      "parameters": 1846660
+      "parameters": 1846660,
+      "native_strict_tensor_count": 76
     },
     {
       "member": "saved_model/model/run_0/models/best-checkpoint.ckpt",
       "loader": "torch.load(weights_only=True, map_location=cpu)",
       "torch_version": "2.15.0+cpu",
-      "native_model_instantiated": false,
+      "native_model_instantiated": true,
       "prediction_executed": false,
       "load_status": "decoded_state_dictionary",
       "tensors": 76,
-      "parameters": 1846660
+      "parameters": 1846660,
+      "native_strict_tensor_count": 76
     }
   ],
   "feature_stores": [
@@ -140,5 +145,19 @@
     }
   ],
   "inference_executed": false,
-  "formal_evaluation_executed": false
+  "formal_evaluation_executed": false,
+  "isolated_native_model_validation": {
+    "device": "cpu",
+    "versions": {
+      "torch": "2.1.0+cpu",
+      "torch-scatter": "2.1.2+pt21cpu",
+      "torch-cluster": "1.6.3+pt21cpu",
+      "torch-geometric": "2.4.0",
+      "pytorch-lightning": "1.9.0",
+      "lmdb": "1.4.1",
+      "rdkit": "2023.9.2"
+    },
+    "checkpoints_strictly_loaded": 5,
+    "receipt": "results/final_data_completion/esibank_native_model_receipt.json"
+  }
 }

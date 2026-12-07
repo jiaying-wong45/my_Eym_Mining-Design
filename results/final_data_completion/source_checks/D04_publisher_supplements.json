@@ -1,0 +1,28 @@
+[
+  {
+    "file": "D04_springer_MOESM1.pdf",
+    "pages": 78,
+    "bytes": 20642752,
+    "decoded_pages": 78,
+    "sha256": "d50b367dc00e6cf382a668a40b778ab844b615265999df47c531aa4f8fca6ac9",
+    "local_path": "results/final_data_completion/source_checks/D04_springer_MOESM1.pdf",
+    "official_link": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-025-09697-2/MediaObjects/41586_2025_9697_MOESM1_ESM.pdf",
+    "kind": "primary supplementary information",
+    "includes_halos_and_esibank_scope": [
+      "HaloS",
+      "ESIBank"
+    ],
+    "existing_A11_archive_member": "A11_HaloS/supplement/41586_2025_9697_MOESM1_ESM.pdf",
+    "matches_existing_A11_supplement_bytes": true
+  },
+  {
+    "file": "D04_springer_MOESM2.pdf",
+    "pages": 3,
+    "bytes": 1077497,
+    "decoded_pages": 0,
+    "sha256": "577f5ca9d47bd7a6d26eb2de26ba41c5216718907fab76187533348501a7b06a",
+    "local_path": "results/final_data_completion/source_checks/D04_springer_MOESM2.pdf",
+    "official_link": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-025-09697-2/MediaObjects/41586_2025_9697_MOESM2_ESM.pdf",
+    "kind": "publisher supplementary document 2"
+  }
+]

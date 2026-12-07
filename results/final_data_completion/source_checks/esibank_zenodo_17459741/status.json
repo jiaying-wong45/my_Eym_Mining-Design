@@ -1,0 +1,11 @@
+{
+  "status": "publisher_verified",
+  "expected_bytes": 3460428529,
+  "sha256": "5129855b53103202c0aadccf1c55a342ff64b8db3a2d809fda2537efd115de83",
+  "publisher_md5": "0b874f98a160cfd0ca2b7d9198448c5c",
+  "member_count": 23400,
+  "official_url": "https://zenodo.org/api/records/17459741/files/enzyme_specificity_public.tar.gz/content",
+  "tar_headers_verified": true,
+  "gzip_stream_crc_verified": true,
+  "tar_member_sha256_recorded": true
+}

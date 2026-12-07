@@ -1,0 +1,48 @@
+{
+  "device": "cpu",
+  "native_model_class": "Models.ss.SS",
+  "checkpoints": [
+    {
+      "checkpoint": "saved_model/model/run_0/models/best-checkpoint-v1.ckpt",
+      "strict_loaded": true,
+      "tensor_count": 76,
+      "bitwise_value_matched_tensors": 76
+    },
+    {
+      "checkpoint": "saved_model/model/run_0/models/best-checkpoint-v2.ckpt",
+      "strict_loaded": true,
+      "tensor_count": 76,
+      "bitwise_value_matched_tensors": 76
+    },
+    {
+      "checkpoint": "saved_model/model/run_0/models/best-checkpoint-v3.ckpt",
+      "strict_loaded": true,
+      "tensor_count": 76,
+      "bitwise_value_matched_tensors": 76
+    },
+    {
+      "checkpoint": "saved_model/model/run_0/models/best-checkpoint-v4.ckpt",
+      "strict_loaded": true,
+      "tensor_count": 76,
+      "bitwise_value_matched_tensors": 76
+    },
+    {
+      "checkpoint": "saved_model/model/run_0/models/best-checkpoint.ckpt",
+      "strict_loaded": true,
+      "tensor_count": 76,
+      "bitwise_value_matched_tensors": 76
+    }
+  ],
+  "inference_executed": false,
+  "formal_evaluation_executed": false,
+  "python": "3.10.11",
+  "versions": {
+    "torch": "2.1.0+cpu",
+    "torch-scatter": "2.1.2+pt21cpu",
+    "torch-cluster": "1.6.3+pt21cpu",
+    "torch-geometric": "2.4.0",
+    "pytorch-lightning": "1.9.0",
+    "lmdb": "1.4.1",
+    "rdkit": "2023.9.2"
+  }
+}
