@@ -1,0 +1,1194 @@
+{
+  "library": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "catalogue_sha256": "7cb42ecbbef2d2e120541b13639a8ee2c3292bc438d4ab13de0e4e56b0032c2f",
+  "source_assays_sha256": "31dacd687f43a9d26814358baf01c2e619374eefc718e901dd0e6a78ca95e13d",
+  "runs": [
+    {
+      "dataset_id": "A00",
+      "assay_id": "cellobiose_hydrolysis",
+      "source_assay_id": "cellobiose_hydrolysis",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "30680",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "sophorose_hydrolysis",
+      "source_assay_id": "sophorose_hydrolysis",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "laminaribiose_hydrolysis",
+      "source_assay_id": "laminaribiose_hydrolysis",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "xylobiose_hydrolysis",
+      "source_assay_id": "xylobiose_hydrolysis",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "pnp_beta_glucoside_hydrolysis",
+      "source_assay_id": "pnp_beta_glucoside_hydrolysis",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Hexyl acetate",
+      "source_assay_id": "Hexyl acetate",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Octyl acetate",
+      "source_assay_id": "Octyl acetate",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Ethyl acetate",
+      "source_assay_id": "Ethyl acetate",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "58149",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "candidates": 1,
+      "total_retrieved": 1,
+      "outcome_joined_candidates": 0,
+      "positive_hits": 0,
+      "experimental_negatives": 0,
+      "positives_known": 9,
+      "positives_in_scope": 0,
+      "positives_outside_scope": 9,
+      "search_space_recall": null,
+      "overall_recall": null,
+      "execution_status": "completed",
+      "wall_seconds": 6.690000009257346e-05,
+      "evaluation_state": "set_retrieval_no_native_rank",
+      "candidate_evidence": {
+        "2f1e1bbc6223dbd669596cafda23868e398390710e26afe877c8cb1a01606b60": [
+          {
+            "source_record": {
+              "accession": "P53208",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=ethanol + acetyl-CoA = ethyl acetate + CoA; Xref=Rhea:RHEA:55972, ChEBI:CHEBI:16236, ChEBI:CHEBI:27750, ChEBI:CHEBI:57287, ChEBI:CHEBI:57288; EC=2.3.1.268; Evidence={ECO:0000269|PubMed:28356220}; CATALYTIC ACTIVITY: Reaction=acetyl-CoA + H2O = acetate + CoA + H(+); Xref=Rhea:RHEA:20289, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:30089, ChEBI:CHEBI:57287, ChEBI:CHEBI:57288; EC=3.1.2.1; Evidence={ECO:0000250|UniProtKB:A0A1E3P8S6}; CATALYTIC ACTIVITY: Reaction=ethyl acetate + H2O = ethanol + acetate + H(+); Xref=Rhea:RHEA:58148, ChEBI:CHEBI:15377, ChEBI:CHEBI:15378, ChEBI:CHEBI:16236, ChEBI:CHEBI:27750, ChEBI:CHEBI:30089; Evidence={ECO:0000250|UniProtKB:A0A1E3P8S6};",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.3.1.268; 3.1.1.-; 3.1.2.1",
+              "entry_version": "144",
+              "fragment": false,
+              "genbank": "Z72800;BK006941;",
+              "interpro": [
+                "IPR000073",
+                "IPR029058",
+                ""
+              ],
+              "length": 328,
+              "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+              "pfam": [
+                "PF00561",
+                ""
+              ],
+              "protein_name": "Ethanol acetyltransferase 1 (EC 2.3.1.268) (Acetyl-CoA hydrolase) (EC 3.1.2.1) (Acetyl-CoA thioesterase) (Alcohol acetyltransferase) (AAT) (Ethyl acetate esterase) (EC 3.1.1.-)",
+              "record_id": "4ed81f3dc5ab8e2d2ad7777b197d0265926a5dc36b85c9b7c9e9b708f7db66c4",
+              "refseq": "NP_011529.1;",
+              "reviewed": true,
+              "rhea": "RHEA:55972 RHEA:20289 RHEA:58148",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "559292"
+            },
+            "matched_rhea": [
+              58148
+            ],
+            "matched_ec": []
+          }
+        ]
+      },
+      "ec": [
+        "3.1.1.113"
+      ],
+      "rhea_dir": 58149
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Propyl acetate",
+      "source_assay_id": "Propyl acetate",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Butyl acetate",
+      "source_assay_id": "Butyl acetate",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "H12",
+      "source_assay_id": "H12",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "29471",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "candidates": 0,
+      "total_retrieved": 0,
+      "outcome_joined_candidates": 0,
+      "positive_hits": 0,
+      "experimental_negatives": 0,
+      "positives_known": 54,
+      "positives_in_scope": 6,
+      "positives_outside_scope": 48,
+      "search_space_recall": 0.0,
+      "overall_recall": 0.0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 2.3399999918183312e-05,
+      "evaluation_state": "set_retrieval_no_native_rank",
+      "candidate_evidence": {},
+      "ec": [],
+      "rhea_dir": 29472
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "E19",
+      "source_assay_id": "E19",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "G19",
+      "source_assay_id": "G19",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "16689",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "candidates": 0,
+      "total_retrieved": 0,
+      "outcome_joined_candidates": 0,
+      "positive_hits": 0,
+      "experimental_negatives": 0,
+      "positives_known": 48,
+      "positives_in_scope": 6,
+      "positives_outside_scope": 42,
+      "search_space_recall": 0.0,
+      "overall_recall": 0.0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 2.190000031987438e-05,
+      "evaluation_state": "set_retrieval_no_native_rank",
+      "candidate_evidence": {},
+      "ec": [
+        "3.1.3.58",
+        "3.1.3.9"
+      ],
+      "rhea_dir": 16690
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "H19",
+      "source_assay_id": "H19",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "28554",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "candidates": 0,
+      "total_retrieved": 0,
+      "outcome_joined_candidates": 0,
+      "positive_hits": 0,
+      "experimental_negatives": 0,
+      "positives_known": 47,
+      "positives_in_scope": 6,
+      "positives_outside_scope": 41,
+      "search_space_recall": 0.0,
+      "overall_recall": 0.0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.629999951546779e-05,
+      "evaluation_state": "set_retrieval_no_native_rank",
+      "candidate_evidence": {},
+      "ec": [],
+      "rhea_dir": 28555
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "F20",
+      "source_assay_id": "F20",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "28558",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "candidates": 0,
+      "total_retrieved": 0,
+      "outcome_joined_candidates": 0,
+      "positive_hits": 0,
+      "experimental_negatives": 0,
+      "positives_known": 54,
+      "positives_in_scope": 7,
+      "positives_outside_scope": 47,
+      "search_space_recall": 0.0,
+      "overall_recall": 0.0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.7600000319362152e-05,
+      "evaluation_state": "set_retrieval_no_native_rank",
+      "candidate_evidence": {},
+      "ec": [],
+      "rhea_dir": 28559
+    },
+    {
+      "dataset_id": "A03",
+      "assay_id": "aminotransferase/RHEA:19454",
+      "source_assay_id": "aminotransferase",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "19454",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "candidates": 3,
+      "total_retrieved": 3,
+      "outcome_joined_candidates": 0,
+      "positive_hits": 0,
+      "experimental_negatives": 0,
+      "positives_known": 19,
+      "positives_in_scope": 2,
+      "positives_outside_scope": 17,
+      "search_space_recall": 0.0,
+      "overall_recall": 0.0,
+      "execution_status": "completed",
+      "wall_seconds": 7.059999916236848e-05,
+      "evaluation_state": "set_retrieval_no_native_rank",
+      "candidate_evidence": {
+        "c3e6acd081e15eca83379ae5b0dc19f2be288b1711346f443f12b89b49c19ac1": [
+          {
+            "source_record": {
+              "accession": "P52893",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-alanine + 2-oxoglutarate = pyruvate + L-glutamate; Xref=Rhea:RHEA:19453, ChEBI:CHEBI:15361, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:57972; EC=2.6.1.2; Evidence={ECO:0000269|PubMed:19396236}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:19454; Evidence={ECO:0000269|PubMed:19396236}; PhysiologicalDirection=right-to-left; Xref=Rhea:RHEA:19455; Evidence={ECO:0000269|PubMed:19396236};",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.2",
+              "entry_version": "188",
+              "fragment": false,
+              "genbank": "U53880;Z73261;BK006945;",
+              "interpro": [
+                "IPR045088",
+                "IPR004839",
+                "IPR015424",
+                "IPR015421",
+                "IPR015422",
+                ""
+              ],
+              "length": 592,
+              "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+              "pfam": [
+                "PF00155",
+                ""
+              ],
+              "protein_name": "Alanine aminotransferase, mitochondrial (EC 2.6.1.2) (Glutamate pyruvate transaminase) (GPT) (Glutamic--alanine transaminase) (Glutamic--pyruvic transaminase)",
+              "record_id": "1ce459d90ecf13afa7c899a749d36b0d19b0b505020ed40028988bafa0c33bae",
+              "refseq": "NP_013190.1;",
+              "reviewed": true,
+              "rhea": "RHEA:19453",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "559292"
+            },
+            "matched_rhea": [
+              19453
+            ],
+            "matched_ec": [
+              "2.6.1.2"
+            ]
+          }
+        ],
+        "d37ba791a085a2085d15a64b8f1410ddf364447de9472db2e074fd32dcf2d4fb": [
+          {
+            "source_record": {
+              "accession": "Q8NLU2",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-alanine + 2-oxoglutarate = pyruvate + L-glutamate; Xref=Rhea:RHEA:19453, ChEBI:CHEBI:15361, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:57972; EC=2.6.1.2; Evidence={ECO:0000256|ARBA:ARBA00047412};",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.2",
+              "entry_version": "106",
+              "fragment": false,
+              "genbank": "BA000036;",
+              "interpro": [
+                "IPR051926",
+                "IPR004839",
+                "IPR015424",
+                "IPR015421",
+                "IPR015422",
+                ""
+              ],
+              "length": 419,
+              "organism": "Corynebacterium glutamicum (strain ATCC 13032 / DSM 20300 / JCM 1318 / BCRC 11384 / CCUG 27702 / LMG 3730 / NBRC 12168 / NCIMB 10025 / NRRL B-2784 / 534)",
+              "pfam": [
+                "PF00155",
+                ""
+              ],
+              "protein_name": "Alanine aminotransferase (EC 2.6.1.2) (Alanine transaminase) (Transaminase A)",
+              "record_id": "c2e733d9d59f5d20bb192c42cc79dbe8dbe56525f5799396f05434204ca765b5",
+              "refseq": "",
+              "reviewed": false,
+              "rhea": "RHEA:19453",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "196627"
+            },
+            "matched_rhea": [
+              19453
+            ],
+            "matched_ec": [
+              "2.6.1.2"
+            ]
+          }
+        ],
+        "a607bb24956036e8944f97fd8eec92854a2530c602bd3782f31823730cbef388": [
+          {
+            "source_record": {
+              "accession": "F4GYR2",
+              "catalytic_activity": "",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.2",
+              "entry_version": "58",
+              "fragment": false,
+              "genbank": "CP002666;",
+              "interpro": [
+                "IPR051926",
+                "IPR004839",
+                "IPR015424",
+                "IPR015421",
+                "IPR015422",
+                ""
+              ],
+              "length": 407,
+              "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+              "pfam": [
+                "PF00155",
+                ""
+              ],
+              "protein_name": "alanine transaminase (EC 2.6.1.2)",
+              "record_id": "804cfeded400b003a70d36c5168f635becbc28218543ffedccf0b1306b4b78c3",
+              "refseq": "WP_013769810.1;",
+              "reviewed": false,
+              "rhea": "",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "590998"
+            },
+            "matched_rhea": [],
+            "matched_ec": [
+              "2.6.1.2"
+            ]
+          }
+        ]
+      },
+      "ec": [
+        "2.6.1.2"
+      ],
+      "rhea_dir": 19454
+    },
+    {
+      "dataset_id": "A03",
+      "assay_id": "aminotransferase/RHEA:24814",
+      "source_assay_id": "aminotransferase",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "24814",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "candidates": 7,
+      "total_retrieved": 7,
+      "outcome_joined_candidates": 2,
+      "positive_hits": 2,
+      "experimental_negatives": 0,
+      "positives_known": 12,
+      "positives_in_scope": 2,
+      "positives_outside_scope": 10,
+      "search_space_recall": 1.0,
+      "overall_recall": 0.16666666666666666,
+      "execution_status": "completed",
+      "wall_seconds": 0.00015239999993355013,
+      "evaluation_state": "set_retrieval_no_native_rank",
+      "candidate_evidence": {
+        "a32d5f6d181bc3410c3646451b8bcd310b5be06a85897e6a50506b2851a1d938": [
+          {
+            "source_record": {
+              "accession": "O31461",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-leucine + 2-oxoglutarate = 4-methyl-2-oxopentanoate + L-glutamate; Xref=Rhea:RHEA:18321, ChEBI:CHEBI:16810, ChEBI:CHEBI:17865, ChEBI:CHEBI:29985, ChEBI:CHEBI:57427; EC=2.6.1.42; CATALYTIC ACTIVITY: Reaction=L-isoleucine + 2-oxoglutarate = (S)-3-methyl-2-oxopentanoate + L-glutamate; Xref=Rhea:RHEA:24801, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:35146, ChEBI:CHEBI:58045; EC=2.6.1.42; CATALYTIC ACTIVITY: Reaction=L-valine + 2-oxoglutarate = 3-methyl-2-oxobutanoate + L-glutamate; Xref=Rhea:RHEA:24813, ChEBI:CHEBI:11851, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:57762; EC=2.6.1.42;",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.42",
+              "entry_version": "158",
+              "fragment": false,
+              "genbank": "AB006424;AL009126;",
+              "interpro": [
+                "IPR001544",
+                "IPR018300",
+                "IPR036038",
+                "IPR005786",
+                "IPR043132",
+                "IPR043131",
+                "IPR033939",
+                ""
+              ],
+              "length": 356,
+              "organism": "Bacillus subtilis (strain 168)",
+              "pfam": [
+                "PF01063",
+                ""
+              ],
+              "protein_name": "Branched-chain-amino-acid transaminase 1 (BCAT 1) (EC 2.6.1.42)",
+              "record_id": "b544443061291d6719ed8938352d7d0cc8ec24ac37cde13c41bec6942d9c5eb3",
+              "refseq": "NP_388121.1;WP_003246499.1;",
+              "reviewed": true,
+              "rhea": "RHEA:18321 RHEA:24801 RHEA:24813",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "224308"
+            },
+            "matched_rhea": [
+              24813
+            ],
+            "matched_ec": [
+              "2.6.1.42"
+            ]
+          }
+        ],
+        "acefd324ec1c2e300ee507df8a3768886f9e48c8d2c657528f32859aebd5426e": [
+          {
+            "source_record": {
+              "accession": "F4H6R0",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-isoleucine + 2-oxoglutarate = (S)-3-methyl-2-oxopentanoate + L-glutamate; Xref=Rhea:RHEA:24801, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:35146, ChEBI:CHEBI:58045; EC=2.6.1.42; Evidence={ECO:0000256|ARBA:ARBA00048798}; CATALYTIC ACTIVITY: Reaction=L-leucine + 2-oxoglutarate = 4-methyl-2-oxopentanoate + L-glutamate; Xref=Rhea:RHEA:18321, ChEBI:CHEBI:16810, ChEBI:CHEBI:17865, ChEBI:CHEBI:29985, ChEBI:CHEBI:57427; EC=2.6.1.42; Evidence={ECO:0000256|ARBA:ARBA00049229}; CATALYTIC ACTIVITY: Reaction=L-valine + 2-oxoglutarate = 3-methyl-2-oxobutanoate + L-glutamate; Xref=Rhea:RHEA:24813, ChEBI:CHEBI:11851, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:57762; EC=2.6.1.42; Evidence={ECO:0000256|ARBA:ARBA00048212};",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.42",
+              "entry_version": "69",
+              "fragment": false,
+              "genbank": "CP002666;",
+              "interpro": [
+                "IPR001544",
+                "IPR036038",
+                "IPR005786",
+                "IPR043132",
+                "IPR043131",
+                "IPR033939",
+                ""
+              ],
+              "length": 369,
+              "organism": "Cellulomonas fimi (strain ATCC 484 / DSM 20113 / JCM 1341 / CCUG 24087 / LMG 16345 / NBRC 15513 / NCIMB 8980 / NCTC 7547 / NRS-133)",
+              "pfam": [
+                "PF01063",
+                ""
+              ],
+              "protein_name": "branched-chain-amino-acid transaminase (EC 2.6.1.42)",
+              "record_id": "cabe4702b7c873993f187ff6859405cada1b056572ef0db5a819c34ddbf38278",
+              "refseq": "WP_013771847.1;",
+              "reviewed": false,
+              "rhea": "RHEA:24801 RHEA:18321 RHEA:24813",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "590998"
+            },
+            "matched_rhea": [
+              24813
+            ],
+            "matched_ec": [
+              "2.6.1.42"
+            ]
+          }
+        ],
+        "bcbd4d7c228a17ac4656bb9f57febecbe5bee1ac0b6636c2bfa4a4c23b30b298": [
+          {
+            "source_record": {
+              "accession": "Q79VE5",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-isoleucine + 2-oxoglutarate = (S)-3-methyl-2-oxopentanoate + L-glutamate; Xref=Rhea:RHEA:24801, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:35146, ChEBI:CHEBI:58045; EC=2.6.1.42; Evidence={ECO:0000256|ARBA:ARBA00048798}; CATALYTIC ACTIVITY: Reaction=L-leucine + 2-oxoglutarate = 4-methyl-2-oxopentanoate + L-glutamate; Xref=Rhea:RHEA:18321, ChEBI:CHEBI:16810, ChEBI:CHEBI:17865, ChEBI:CHEBI:29985, ChEBI:CHEBI:57427; EC=2.6.1.42; Evidence={ECO:0000256|ARBA:ARBA00049229}; CATALYTIC ACTIVITY: Reaction=L-valine + 2-oxoglutarate = 3-methyl-2-oxobutanoate + L-glutamate; Xref=Rhea:RHEA:24813, ChEBI:CHEBI:11851, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:57762; EC=2.6.1.42; Evidence={ECO:0000256|ARBA:ARBA00048212};",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.42",
+              "entry_version": "135",
+              "fragment": false,
+              "genbank": "BA000036;",
+              "interpro": [
+                "IPR001544",
+                "IPR036038",
+                "IPR005786",
+                "IPR043132",
+                "IPR043131",
+                "IPR033939",
+                ""
+              ],
+              "length": 379,
+              "organism": "Corynebacterium glutamicum (strain ATCC 13032 / DSM 20300 / JCM 1318 / BCRC 11384 / CCUG 27702 / LMG 3730 / NBRC 12168 / NCIMB 10025 / NRRL B-2784 / 534)",
+              "pfam": [
+                "PF01063",
+                ""
+              ],
+              "protein_name": "branched-chain-amino-acid transaminase (EC 2.6.1.42)",
+              "record_id": "84a6ffb6395860aa83f89e9bb70c36d2f50d8f520abf769bd819b4ef6114c01e",
+              "refseq": "",
+              "reviewed": false,
+              "rhea": "RHEA:24801 RHEA:18321 RHEA:24813",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "196627"
+            },
+            "matched_rhea": [
+              24813
+            ],
+            "matched_ec": [
+              "2.6.1.42"
+            ]
+          }
+        ],
+        "c50715023e9295db76057feccfc45a5fe323d8d65961b111737041531f231868": [
+          {
+            "source_record": {
+              "accession": "P38891",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-leucine + 2-oxoglutarate = 4-methyl-2-oxopentanoate + L-glutamate; Xref=Rhea:RHEA:18321, ChEBI:CHEBI:16810, ChEBI:CHEBI:17865, ChEBI:CHEBI:29985, ChEBI:CHEBI:57427; EC=2.6.1.42; Evidence={ECO:0000305|PubMed:8798704}; PhysiologicalDirection=right-to-left; Xref=Rhea:RHEA:18323; Evidence={ECO:0000305|PubMed:8798704}; CATALYTIC ACTIVITY: Reaction=L-isoleucine + 2-oxoglutarate = (S)-3-methyl-2-oxopentanoate + L-glutamate; Xref=Rhea:RHEA:24801, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:35146, ChEBI:CHEBI:58045; EC=2.6.1.42; Evidence={ECO:0000305|PubMed:8798704}; PhysiologicalDirection=right-to-left; Xref=Rhea:RHEA:24803; Evidence={ECO:0000305|PubMed:8798704}; CATALYTIC ACTIVITY: Reaction=L-valine + 2-oxoglutarate = 3-methyl-2-oxobutanoate + L-glutamate; Xref=Rhea:RHEA:24813, ChEBI:CHEBI:11851, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:57762; EC=2.6.1.42; Evidence={ECO:0000305|PubMed:8798704}; PhysiologicalDirection=right-to-left; Xref=Rhea:RHEA:24815; Evidence={ECO:0000305|PubMed:8798704}; CATALYTIC ACTIVITY: Reaction=a 2-oxocarboxylate + L-methionine = 4-methylsulfanyl-2-oxobutanoate + an L-alpha-amino acid; Xref=Rhea:RHEA:31763, ChEBI:CHEBI:16723, ChEBI:CHEBI:35179, ChEBI:CHEBI:57844, ChEBI:CHEBI:59869; Evidence={ECO:0000305|PubMed:18625006}; PhysiologicalDirection=right-to-left; Xref=Rhea:RHEA:31765; Evidence={ECO:0000305|PubMed:18625006};",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.42",
+              "entry_version": "203",
+              "fragment": false,
+              "genbank": "X78961;U00029;AY558111;BK006934;",
+              "interpro": [
+                "IPR001544",
+                "IPR018300",
+                "IPR036038",
+                "IPR005786",
+                "IPR043132",
+                "IPR043131",
+                "IPR033939",
+                ""
+              ],
+              "length": 393,
+              "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+              "pfam": [
+                "PF01063",
+                ""
+              ],
+              "protein_name": "Branched-chain-amino-acid aminotransferase, mitochondrial (BCAT) (EC 2.6.1.42) (Protein ECA39) (Protein TWT1)",
+              "record_id": "a4ab42da646abda89a11cfc1934ac9fc4fc0aba337a3e2823daecb9b92557642",
+              "refseq": "NP_012078.3;",
+              "reviewed": true,
+              "rhea": "RHEA:18321 RHEA:24801 RHEA:24813 RHEA:31763",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "559292"
+            },
+            "matched_rhea": [
+              24813
+            ],
+            "matched_ec": [
+              "2.6.1.42"
+            ]
+          }
+        ],
+        "c53c6aeb691fcd23173e4ab38f93fd8d082d9310bcb4cb0b52dd3f1b71e68de2": [
+          {
+            "source_record": {
+              "accession": "P47176",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-leucine + 2-oxoglutarate = 4-methyl-2-oxopentanoate + L-glutamate; Xref=Rhea:RHEA:18321, ChEBI:CHEBI:16810, ChEBI:CHEBI:17865, ChEBI:CHEBI:29985, ChEBI:CHEBI:57427; EC=2.6.1.42; Evidence={ECO:0000305|PubMed:8798704}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:18322; Evidence={ECO:0000305|PubMed:8798704}; CATALYTIC ACTIVITY: Reaction=L-isoleucine + 2-oxoglutarate = (S)-3-methyl-2-oxopentanoate + L-glutamate; Xref=Rhea:RHEA:24801, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:35146, ChEBI:CHEBI:58045; EC=2.6.1.42; Evidence={ECO:0000305|PubMed:8798704}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:24802; Evidence={ECO:0000305|PubMed:8798704}; CATALYTIC ACTIVITY: Reaction=L-valine + 2-oxoglutarate = 3-methyl-2-oxobutanoate + L-glutamate; Xref=Rhea:RHEA:24813, ChEBI:CHEBI:11851, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:57762; EC=2.6.1.42; Evidence={ECO:0000305|PubMed:8798704}; PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:24814; Evidence={ECO:0000305|PubMed:8798704}; CATALYTIC ACTIVITY: Reaction=a 2-oxocarboxylate + L-methionine = 4-methylsulfanyl-2-oxobutanoate + an L-alpha-amino acid; Xref=Rhea:RHEA:31763, ChEBI:CHEBI:16723, ChEBI:CHEBI:35179, ChEBI:CHEBI:57844, ChEBI:CHEBI:59869; Evidence={ECO:0000305|PubMed:18625006}; PhysiologicalDirection=right-to-left; Xref=Rhea:RHEA:31765; Evidence={ECO:0000305|PubMed:18625006};",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.42",
+              "entry_version": "204",
+              "fragment": false,
+              "genbank": "X86568;Z49648;BK006943;",
+              "interpro": [
+                "IPR001544",
+                "IPR018300",
+                "IPR036038",
+                "IPR005786",
+                "IPR043132",
+                "IPR043131",
+                "IPR033939",
+                ""
+              ],
+              "length": 376,
+              "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+              "pfam": [
+                "PF01063",
+                ""
+              ],
+              "protein_name": "Branched-chain-amino-acid aminotransferase, cytosolic (BCAT) (EC 2.6.1.42) (Protein TWT2)",
+              "record_id": "a3c90b8e3fc4169a558c0af5f48ee396392fccfeb4e85866e721c64891c2e5d6",
+              "refseq": "NP_012682.1;",
+              "reviewed": true,
+              "rhea": "RHEA:18321 RHEA:24801 RHEA:24813 RHEA:31763",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "559292"
+            },
+            "matched_rhea": [
+              24813
+            ],
+            "matched_ec": [
+              "2.6.1.42"
+            ]
+          }
+        ],
+        "f2580a005db145ececd2b2afbdcdac179aa9892c0567c824ff1f9cef15792786": [
+          {
+            "source_record": {
+              "accession": "P39576",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-leucine + 2-oxoglutarate = 4-methyl-2-oxopentanoate + L-glutamate; Xref=Rhea:RHEA:18321, ChEBI:CHEBI:16810, ChEBI:CHEBI:17865, ChEBI:CHEBI:29985, ChEBI:CHEBI:57427; EC=2.6.1.42; CATALYTIC ACTIVITY: Reaction=L-isoleucine + 2-oxoglutarate = (S)-3-methyl-2-oxopentanoate + L-glutamate; Xref=Rhea:RHEA:24801, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:35146, ChEBI:CHEBI:58045; EC=2.6.1.42; CATALYTIC ACTIVITY: Reaction=L-valine + 2-oxoglutarate = 3-methyl-2-oxobutanoate + L-glutamate; Xref=Rhea:RHEA:24813, ChEBI:CHEBI:11851, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:57762; EC=2.6.1.42;",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.42",
+              "entry_version": "165",
+              "fragment": false,
+              "genbank": "Z49992;AL009126;X73124;",
+              "interpro": [
+                "IPR001544",
+                "IPR018300",
+                "IPR036038",
+                "IPR005786",
+                "IPR043132",
+                "IPR043131",
+                "IPR033939",
+                ""
+              ],
+              "length": 363,
+              "organism": "Bacillus subtilis (strain 168)",
+              "pfam": [
+                "PF01063",
+                ""
+              ],
+              "protein_name": "Branched-chain-amino-acid aminotransferase 2 (BCAT 2) (EC 2.6.1.42) (Vegetative protein 85) (VEG85)",
+              "record_id": "05b1f80f9cb658c362632ebd43fe9f83eb166b4c6e3c639021b6643a8ef2d1c5",
+              "refseq": "NP_391734.2;WP_003244231.1;",
+              "reviewed": true,
+              "rhea": "RHEA:18321 RHEA:24801 RHEA:24813",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "5",
+              "taxonomy_id": "224308"
+            },
+            "matched_rhea": [
+              24813
+            ],
+            "matched_ec": [
+              "2.6.1.42"
+            ]
+          }
+        ],
+        "c99670130f7bfd43788296cbcb88bc7e1efee58847dd7d3a3a01244cd8da6597": [
+          {
+            "source_record": {
+              "accession": "Q8NMJ3",
+              "catalytic_activity": "",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.42",
+              "entry_version": "120",
+              "fragment": false,
+              "genbank": "BA000036;",
+              "interpro": [
+                "IPR001544",
+                "IPR036038",
+                "IPR043132",
+                "IPR043131",
+                "IPR050571",
+                ""
+              ],
+              "length": 314,
+              "organism": "Corynebacterium glutamicum (strain ATCC 13032 / DSM 20300 / JCM 1318 / BCRC 11384 / CCUG 27702 / LMG 3730 / NBRC 12168 / NCIMB 10025 / NRRL B-2784 / 534)",
+              "pfam": [
+                "PF01063",
+                ""
+              ],
+              "protein_name": "Branched-chain amino acid aminotransferase/4-amino-4-deoxychorismate lyase (EC 2.6.1.42)",
+              "record_id": "bbe6a8f5f808fcd0595bf4f42f50588d20741b125d3f636a149d5982889c3024",
+              "refseq": "WP_011015228.1;",
+              "reviewed": false,
+              "rhea": "",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "196627"
+            },
+            "matched_rhea": [],
+            "matched_ec": [
+              "2.6.1.42"
+            ]
+          }
+        ]
+      },
+      "ec": [
+        "2.6.1.42"
+      ],
+      "rhea_dir": 24814
+    },
+    {
+      "dataset_id": "A03",
+      "assay_id": "aminotransferase/RHEA:21825",
+      "source_assay_id": "aminotransferase",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "21825",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "candidates": 7,
+      "total_retrieved": 7,
+      "outcome_joined_candidates": 0,
+      "positive_hits": 0,
+      "experimental_negatives": 0,
+      "positives_known": 8,
+      "positives_in_scope": 0,
+      "positives_outside_scope": 8,
+      "search_space_recall": null,
+      "overall_recall": null,
+      "execution_status": "completed",
+      "wall_seconds": 0.00012090000018361025,
+      "evaluation_state": "set_retrieval_no_native_rank",
+      "candidate_evidence": {
+        "11c9efdabd324804d58a3bc964ee26884c7e3badec3a2005157bf711179a75d6": [
+          {
+            "source_record": {
+              "accession": "P53001",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-aspartate + 2-oxoglutarate = oxaloacetate + L-glutamate; Xref=Rhea:RHEA:21824, ChEBI:CHEBI:16452, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:29991; EC=2.6.1.1;",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.1",
+              "entry_version": "149",
+              "fragment": false,
+              "genbank": "L47709;AL009126;",
+              "interpro": [
+                "IPR004839",
+                "IPR050596",
+                "IPR004838",
+                "IPR015424",
+                "IPR015421",
+                "IPR015422",
+                ""
+              ],
+              "length": 393,
+              "organism": "Bacillus subtilis (strain 168)",
+              "pfam": [
+                "PF00155",
+                ""
+              ],
+              "protein_name": "Aspartate aminotransferase (AspAT) (EC 2.6.1.1) (Transaminase A)",
+              "record_id": "fd30388252a912b508a8b79548dab08b92d51e3ca87d84fe12fa90fadbc4b29b",
+              "refseq": "NP_390118.1;WP_004398489.1;",
+              "reviewed": true,
+              "rhea": "RHEA:21824",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "224308"
+            },
+            "matched_rhea": [
+              21824
+            ],
+            "matched_ec": [
+              "2.6.1.1"
+            ]
+          }
+        ],
+        "43bbe93dd71d0c548259e1c40456e492ec8bb8c75451fdb26add4671ae3de421": [
+          {
+            "source_record": {
+              "accession": "O07587",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-aspartate + 2-oxoglutarate = oxaloacetate + L-glutamate; Xref=Rhea:RHEA:21824, ChEBI:CHEBI:16452, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:29991; EC=2.6.1.1;",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.1",
+              "entry_version": "143",
+              "fragment": false,
+              "genbank": "Y14082;AL009126;",
+              "interpro": [
+                "IPR004839",
+                "IPR004838",
+                "IPR015424",
+                "IPR015421",
+                ""
+              ],
+              "length": 393,
+              "organism": "Bacillus subtilis (strain 168)",
+              "pfam": [
+                "PF00155",
+                ""
+              ],
+              "protein_name": "Putative aspartate aminotransferase YhdR (AspAT) (EC 2.6.1.1) (Transaminase A)",
+              "record_id": "96f5d71c480decf1918fe44e43c27da550f6e3b5291077e7a67f15a31106e595",
+              "refseq": "NP_388838.1;WP_003245683.1;",
+              "reviewed": true,
+              "rhea": "RHEA:21824",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "224308"
+            },
+            "matched_rhea": [
+              21824
+            ],
+            "matched_ec": [
+              "2.6.1.1"
+            ]
+          }
+        ],
+        "9fa930753882b29539c188fdffa9970af10842916c75b3a9a708b8821345f2fc": [
+          {
+            "source_record": {
+              "accession": "Q8NTR2",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-aspartate + 2-oxoglutarate = oxaloacetate + L-glutamate; Xref=Rhea:RHEA:21824, ChEBI:CHEBI:16452, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:29991; EC=2.6.1.1; Evidence={ECO:0000269|PubMed:27355211};",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.1",
+              "entry_version": "108",
+              "fragment": false,
+              "genbank": "BA000036;",
+              "interpro": [
+                "IPR024551",
+                "IPR015424",
+                "IPR015421",
+                "IPR015422",
+                ""
+              ],
+              "length": 432,
+              "organism": "Corynebacterium glutamicum (strain ATCC 13032 / DSM 20300 / JCM 1318 / BCRC 11384 / CCUG 27702 / LMG 3730 / NBRC 12168 / NCIMB 10025 / NRRL B-2784 / 534)",
+              "pfam": [
+                "PF12897",
+                ""
+              ],
+              "protein_name": "Aspartate aminotransferase (AspAT) (EC 2.6.1.1)",
+              "record_id": "bd26581fce9acb09b3479a51d5047ab22dacba581f7934372495f0ce8efc1a58",
+              "refseq": "WP_217994320.1;",
+              "reviewed": true,
+              "rhea": "RHEA:21824",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "196627"
+            },
+            "matched_rhea": [
+              21824
+            ],
+            "matched_ec": [
+              "2.6.1.1"
+            ]
+          }
+        ],
+        "f3b0cda10d9f51087b0d49626948bb3a4d1a4ee558809a22fd8a201d7b88f079": [
+          {
+            "source_record": {
+              "accession": "Q01802",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-aspartate + 2-oxoglutarate = oxaloacetate + L-glutamate; Xref=Rhea:RHEA:21824, ChEBI:CHEBI:16452, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:29991; EC=2.6.1.1; Evidence={ECO:0000269|PubMed:1482685};",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.1",
+              "entry_version": "195",
+              "fragment": false,
+              "genbank": "X68052;X71133;Z28106;BK006944;",
+              "interpro": [
+                "IPR004839",
+                "IPR000796",
+                "IPR004838",
+                "IPR015424",
+                "IPR015421",
+                "IPR015422",
+                ""
+              ],
+              "length": 451,
+              "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+              "pfam": [
+                "PF00155",
+                ""
+              ],
+              "protein_name": "Aspartate aminotransferase, mitochondrial (EC 2.6.1.1) (Transaminase A)",
+              "record_id": "d32d4701170df90d9dd18291d62602552a66f76528358b964cbf32f67a3ded27",
+              "refseq": "NP_012816.1;",
+              "reviewed": true,
+              "rhea": "RHEA:21824",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "2",
+              "taxonomy_id": "559292"
+            },
+            "matched_rhea": [
+              21824
+            ],
+            "matched_ec": [
+              "2.6.1.1"
+            ]
+          }
+        ],
+        "fd8c94d37d295be9822b09302ba280edb1344e490f2ecc37eb7a60815e7a6274": [
+          {
+            "source_record": {
+              "accession": "P23542",
+              "catalytic_activity": "CATALYTIC ACTIVITY: Reaction=L-aspartate + 2-oxoglutarate = oxaloacetate + L-glutamate; Xref=Rhea:RHEA:21824, ChEBI:CHEBI:16452, ChEBI:CHEBI:16810, ChEBI:CHEBI:29985, ChEBI:CHEBI:29991; EC=2.6.1.1; Evidence={ECO:0000269|PubMed:1859361, ECO:0000269|PubMed:6811576, ECO:0000269|PubMed:9288922};",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.1",
+              "entry_version": "222",
+              "fragment": false,
+              "genbank": "Z73199;BK006945;",
+              "interpro": [
+                "IPR004839",
+                "IPR000796",
+                "IPR004838",
+                "IPR015424",
+                "IPR015421",
+                "IPR015422",
+                ""
+              ],
+              "length": 418,
+              "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+              "pfam": [
+                "PF00155",
+                ""
+              ],
+              "protein_name": "Aspartate aminotransferase, cytoplasmic (EC 2.6.1.1) (Transaminase A)",
+              "record_id": "e395c9bb366f8a143d98b004376dc07c29f9c475f95344c456bf73b5a73a0413",
+              "refseq": "NP_013127.2;",
+              "reviewed": true,
+              "rhea": "RHEA:21824",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "3",
+              "taxonomy_id": "559292"
+            },
+            "matched_rhea": [
+              21824
+            ],
+            "matched_ec": [
+              "2.6.1.1"
+            ]
+          }
+        ],
+        "019f2a569c623a82cf681a1c81f3ab808b52f9b0fd78ccfc4723651fb7a58c71": [
+          {
+            "source_record": {
+              "accession": "Q8NMH4",
+              "catalytic_activity": "",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.1",
+              "entry_version": "112",
+              "fragment": false,
+              "genbank": "BA000036;",
+              "interpro": [
+                "IPR004839",
+                "IPR050596",
+                "IPR015424",
+                "IPR015421",
+                ""
+              ],
+              "length": 386,
+              "organism": "Corynebacterium glutamicum (strain ATCC 13032 / DSM 20300 / JCM 1318 / BCRC 11384 / CCUG 27702 / LMG 3730 / NBRC 12168 / NCIMB 10025 / NRRL B-2784 / 534)",
+              "pfam": [
+                "PF00155",
+                ""
+              ],
+              "protein_name": "PLP-dependent aminotransferases (EC 2.6.1.1)",
+              "record_id": "75484444035dc458e0871444018d5962721f119f76196636fc1d040fc40f31b6",
+              "refseq": "",
+              "reviewed": false,
+              "rhea": "",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "196627"
+            },
+            "matched_rhea": [],
+            "matched_ec": [
+              "2.6.1.1"
+            ]
+          }
+        ],
+        "9e2576247c266ad1173f6f061eb9620a146e927756794731cffb1a8ace80c31d": [
+          {
+            "source_record": {
+              "accession": "Q8NRE6",
+              "catalytic_activity": "",
+              "database": "UniProtKB",
+              "database_release": "2026_04",
+              "ec": "2.6.1.1",
+              "entry_version": "137",
+              "fragment": false,
+              "genbank": "BA000036;",
+              "interpro": [
+                "IPR004839",
+                "IPR050881",
+                "IPR019880",
+                "IPR015424",
+                "IPR015421",
+                "IPR015422",
+                ""
+              ],
+              "length": 367,
+              "organism": "Corynebacterium glutamicum (strain ATCC 13032 / DSM 20300 / JCM 1318 / BCRC 11384 / CCUG 27702 / LMG 3730 / NBRC 12168 / NCIMB 10025 / NRRL B-2784 / 534)",
+              "pfam": [
+                "PF00155",
+                ""
+              ],
+              "protein_name": "PLP-dependent aminotransferases (EC 2.6.1.1)",
+              "record_id": "2f99271042d30cdb81c8505861a3db7e247157b7afd29d8410218607155964a7",
+              "refseq": "WP_011014123.1;",
+              "reviewed": false,
+              "rhea": "",
+              "sequence_completeness": "complete",
+              "sequence_flag": null,
+              "sequence_version": "1",
+              "taxonomy_id": "196627"
+            },
+            "matched_rhea": [],
+            "matched_ec": [
+              "2.6.1.1"
+            ]
+          }
+        ]
+      },
+      "ec": [
+        "2.6.1.1"
+      ],
+      "rhea_dir": 21825
+    },
+    {
+      "dataset_id": "B01",
+      "assay_id": "pNP butyrate",
+      "source_assay_id": "pNP butyrate",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    },
+    {
+      "dataset_id": "B01",
+      "assay_id": "pNP acetate",
+      "source_assay_id": "pNP acetate",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    },
+    {
+      "dataset_id": "B01",
+      "assay_id": "pNP octanoate",
+      "source_assay_id": "pNP octanoate",
+      "method": "R0-Fixed",
+      "mode": "open",
+      "view": "archived_exact_frozen_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "evidence": "results/benchmark_data_completion/annotation_actual_run.json",
+      "execution_status": "blocked_no_verified_exact_rhea_direction"
+    }
+  ]
+}

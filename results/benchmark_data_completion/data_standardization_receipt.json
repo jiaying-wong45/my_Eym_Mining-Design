@@ -1,0 +1,33 @@
+{
+  "archive_sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+  "baseline_observations_sha256": "2313b895174ed51adb3954e845e049f597ee2a73631a1231ca5ecd1f7cf22ad2",
+  "openadmet_structure_table_sha256": "19e537166a17a42dd50cc262dd6eb0a963c181830fdc52db0fba98533e01c9c6",
+  "rhea_named_compound_inputs": {
+    "rhea-reactions.tsv": "27990d42d00d30d029e986c8773234ecae541dd5253929936ca6f4a81395ea18",
+    "rhea-chebi-smiles.tsv": "7576f26464c3755c47154ae99340a86d417066b312519c5ba3ec0f095bdd877a"
+  },
+  "a10_overlay_sha256": "488aaff21e5e38fa1ee4c1bcb0ecf9357ca866b6815df61f9c7bd305a14196d1",
+  "rdkit_version": "2026.09.2",
+  "normalized_observations": 151736,
+  "protein_mappings": 4413,
+  "compound_mappings": 6459,
+  "reaction_mappings": 21,
+  "outputs": {
+    "sequence_mapping.csv": "ab295229051eb93bd4df64ad24980f8c39ae6e5c5d39ea58ae83f7ddbc2ed528",
+    "chemical_structure_mapping.csv": "bdf5ec767eb230faf23d116a5c08ac774cccca08fa20b675c861163b907293b7",
+    "substrate_mapping.csv": "26648e810a1933bfeb0bc9c8a239faad92bd904f1139af72badf4a835fb7edc9",
+    "product_mapping.csv": "009ef90490fb61834f06f9e34cf2ccb8163908e6a1f5263b2b5d6a77980d556b",
+    "reaction_mapping.csv": "8e95118bfacc0fca9d265642ccc7211b0a952c0f79fe743133573003b3f121f3",
+    "standardized_reactions.jsonl": "7fd84bdd8cedf53396ac3bd99efcb7bbaacc2b7a9c2fdbb98a6deeb33b67c419",
+    "standardized_assays.csv": "31dacd687f43a9d26814358baf01c2e619374eefc718e901dd0e6a78ca95e13d",
+    "unresolved_records.csv": "61daad42e4c53d3789de45e7ba66c3458076f17ac781cde989bbdebe6adfd0fe",
+    "unresolved_sequences.csv": "a4a2f5112b73da5a687dfc76ed3272c6cf29a3d2c97c2c2fc98bd3df47f0bb3e",
+    "unresolved_compounds.csv": "7d964dde4147ef6ffadebf4071c095badf8b57defb9e3b3a460c27db467c9da7",
+    "unresolved_reactions.csv": "98fb9e577c277228491e021343e2cf5090bfed1a6b77ec628792cf593f524e05",
+    "data_coverage_before_after.csv": "a4ab9325b85b4064e26a473ad5d0bb8272d43497fdbc8ae3298c1a335fdfda7e",
+    "sequence_coverage_before_after.csv": "41d686bf62e8c365f85dfdd7b9ab28b967cbf2b86e9c4ed7049395091ec700a9",
+    "chemical_structure_coverage.csv": "676b396b2f909c4dd523bf2f033062f0b43450dcd0cd7d8b5de8841217421ad1",
+    "reaction_coverage_before_after.csv": "72c22cbb91c619dfb055b6ba94a1e7c4d15cd3567ff0e89759b3b3625b6f6c0a",
+    "assay_coverage.csv": "f72a12d0464fad7d16a89e44fa621ca9f6a93b542dba10c2d83e3a15b0dafbd2"
+  }
+}

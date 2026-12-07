@@ -1,0 +1,52 @@
+[
+  {
+    "member": "data/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "data/pretrain_model/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "data/pretrain_model/grover_large.pt",
+    "bytes": 428605550,
+    "zip_crc32": "63ce753c"
+  },
+  {
+    "member": "data/toy_example/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "data/toy_example/data.csv",
+    "bytes": 9475,
+    "zip_crc32": "5d50a6d5"
+  },
+  {
+    "member": "data/toy_example/Enzymes.csv",
+    "bytes": 6184,
+    "zip_crc32": "03e245f6"
+  },
+  {
+    "member": "data/toy_example/Structure/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "data/toy_example/Structure/complex.tar.gz",
+    "bytes": 60548620,
+    "zip_crc32": "32c6b925"
+  },
+  {
+    "member": "data/toy_example/Substrates.csv",
+    "bytes": 682,
+    "zip_crc32": "39da2c52"
+  },
+  {
+    "member": "data/toy_example/testing_datas.csv",
+    "bytes": 1733,
+    "zip_crc32": "34df7833"
+  }
+]

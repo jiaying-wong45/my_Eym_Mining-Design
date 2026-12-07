@@ -1,0 +1,1214 @@
+{
+  "library": {
+    "version": "phase3-industrial-four-species-v2",
+    "sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+    "manifest_sha256": "ec68af0b8ad3864dab35a7a78bf2f905404c2460b9342a19b6f79461e799bacc",
+    "sequences": 18050,
+    "source_records": 29736,
+    "complete": true
+  },
+  "catalogue_sha256": "7cb42ecbbef2d2e120541b13639a8ee2c3292bc438d4ab13de0e4e56b0032c2f",
+  "seed_free": true,
+  "minimum_drfp_tanimoto": 0.3,
+  "legacy_evidence_index_sha256": "dc9609cae3125ba2bbbda86f31e48ded0b0336c974693876a1a3307b3d721949",
+  "searched_directional_records": 26250,
+  "config_sha256": "a5f810e48b15686e10e9361b580bd1079d167807e43c677e0476fe9a1ea7741f",
+  "source_assays_sha256": "31dacd687f43a9d26814358baf01c2e619374eefc718e901dd0e6a78ca95e13d",
+  "association_policy": "production curated industrial associations in frozen library",
+  "runs": [
+    {
+      "dataset_id": "A00",
+      "assay_id": "cellobiose_hydrolysis",
+      "source_assay_id": "cellobiose_hydrolysis",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "30680",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 2.01349,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "4cf7332131c30c861b0d8c9a07d4ce7ea7d34295b3c725875d8a30aea85f345d",
+      "query": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 15,
+      "curated_neighbours": [
+        {
+          "rhea": 30680,
+          "tanimoto": 0.7236842105263158
+        },
+        {
+          "rhea": 10077,
+          "tanimoto": 0.5632183908045977
+        },
+        {
+          "rhea": 68797,
+          "tanimoto": 0.5529411764705883
+        },
+        {
+          "rhea": 69612,
+          "tanimoto": 0.5145631067961165
+        },
+        {
+          "rhea": 68805,
+          "tanimoto": 0.4318181818181818
+        },
+        {
+          "rhea": 78724,
+          "tanimoto": 0.3504273504273504
+        }
+      ],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "cellobiose_hydrolysis",
+      "source_assay_id": "cellobiose_hydrolysis",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "30680",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 2.022031,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "4cf7332131c30c861b0d8c9a07d4ce7ea7d34295b3c725875d8a30aea85f345d",
+      "query": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 15,
+      "curated_neighbours": [
+        {
+          "rhea": 30680,
+          "tanimoto": 0.7236842105263158
+        },
+        {
+          "rhea": 10077,
+          "tanimoto": 0.5632183908045977
+        },
+        {
+          "rhea": 68797,
+          "tanimoto": 0.5529411764705883
+        },
+        {
+          "rhea": 69612,
+          "tanimoto": 0.5145631067961165
+        },
+        {
+          "rhea": 68805,
+          "tanimoto": 0.4318181818181818
+        },
+        {
+          "rhea": 78724,
+          "tanimoto": 0.3504273504273504
+        }
+      ],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "sophorose_hydrolysis",
+      "source_assay_id": "sophorose_hydrolysis",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.828162,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "54dd091f2cc3ba2c528d2bfaa83afec47d7effbeab64044acd8afca49151ccd5",
+      "query": "O.OC[C@H]1O[C@@H](O[C@H]2C(O)O[C@H](CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 17,
+      "curated_neighbours": [
+        {
+          "rhea": 69612,
+          "tanimoto": 0.5833333333333334
+        },
+        {
+          "rhea": 68805,
+          "tanimoto": 0.5061728395061729
+        },
+        {
+          "rhea": 30680,
+          "tanimoto": 0.47674418604651164
+        },
+        {
+          "rhea": 68797,
+          "tanimoto": 0.45454545454545453
+        },
+        {
+          "rhea": 10077,
+          "tanimoto": 0.375
+        }
+      ],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "sophorose_hydrolysis",
+      "source_assay_id": "sophorose_hydrolysis",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.833843,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "54dd091f2cc3ba2c528d2bfaa83afec47d7effbeab64044acd8afca49151ccd5",
+      "query": "O.OC[C@H]1O[C@@H](O[C@H]2C(O)O[C@H](CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 17,
+      "curated_neighbours": [
+        {
+          "rhea": 69612,
+          "tanimoto": 0.5833333333333334
+        },
+        {
+          "rhea": 68805,
+          "tanimoto": 0.5061728395061729
+        },
+        {
+          "rhea": 30680,
+          "tanimoto": 0.47674418604651164
+        },
+        {
+          "rhea": 68797,
+          "tanimoto": 0.45454545454545453
+        },
+        {
+          "rhea": 10077,
+          "tanimoto": 0.375
+        }
+      ],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "laminaribiose_hydrolysis",
+      "source_assay_id": "laminaribiose_hydrolysis",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.903593,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "1c6a69ddf8a0d90aba9001772eadab4f50b103db91867093c3cfdd49f3d299c1",
+      "query": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](CO)OC(O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 2,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "laminaribiose_hydrolysis",
+      "source_assay_id": "laminaribiose_hydrolysis",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.90466,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "1c6a69ddf8a0d90aba9001772eadab4f50b103db91867093c3cfdd49f3d299c1",
+      "query": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](CO)OC(O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 2,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "xylobiose_hydrolysis",
+      "source_assay_id": "xylobiose_hydrolysis",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.667345,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "5dbc836ffba6059159c9d81af8feb66529302b2907a16d8ba1ffbfc0fa2688fd",
+      "query": "O.OC1OC[C@@H](O[C@@H]2OC[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>OC1OC[C@@H](O)[C@H](O)[C@H]1O.OC1OC[C@@H](O)[C@H](O)[C@H]1O",
+      "matched_structures_in_catalogue": 0,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "xylobiose_hydrolysis",
+      "source_assay_id": "xylobiose_hydrolysis",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.668782,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "5dbc836ffba6059159c9d81af8feb66529302b2907a16d8ba1ffbfc0fa2688fd",
+      "query": "O.OC1OC[C@@H](O[C@@H]2OC[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>OC1OC[C@@H](O)[C@H](O)[C@H]1O.OC1OC[C@@H](O)[C@H](O)[C@H]1O",
+      "matched_structures_in_catalogue": 0,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "pnp_beta_glucoside_hydrolysis",
+      "source_assay_id": "pnp_beta_glucoside_hydrolysis",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.947573,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "5b71cd841726b196024aaa57e80af8c0e0952f6029ef8a43efcc1e67f0b569d5",
+      "query": "O.O=[N+]([O-])c1ccc(O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)cc1>>O=[N+]([O-])c1ccc(O)cc1.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 82,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A00",
+      "assay_id": "pnp_beta_glucoside_hydrolysis",
+      "source_assay_id": "pnp_beta_glucoside_hydrolysis",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "Cellulomonas fimi",
+      "database_size": 3760,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.948661,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "5b71cd841726b196024aaa57e80af8c0e0952f6029ef8a43efcc1e67f0b569d5",
+      "query": "O.O=[N+]([O-])c1ccc(O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)cc1>>O=[N+]([O-])c1ccc(O)cc1.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 82,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Hexyl acetate",
+      "source_assay_id": "Hexyl acetate",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 1,
+      "execution_status": "completed",
+      "wall_seconds": 1.932505,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "6e5e4951e92fb49f6110ab1030b89b59a3e65e6d9641e3fcfdbd1819fd4ed115",
+      "query": "CCCCCCOC(C)=O.O>>CC(=O)O.CCCCCCO",
+      "matched_structures_in_catalogue": 2,
+      "curated_neighbours": [
+        {
+          "rhea": 60437,
+          "tanimoto": 0.41379310344827586
+        }
+      ],
+      "native_candidate_evidence": {
+        "74e68b3e1fb9bb430edeab47a4f57a22eb6efea40849311a0c6833a21d51fd1b": [
+          {
+            "source_rhea": 60437,
+            "source": "https://www.rhea-db.org/rhea/60437",
+            "source_database": "UniProtKB",
+            "accession": "P41734",
+            "refseq": "NP_014769.3;",
+            "genbank": "X82930;X94335;X92662;X90518;Z75034;AY557754;BK006948;",
+            "ec": [
+              "3.1.1.112"
+            ],
+            "direction": "LR",
+            "drfp_tanimoto": 0.41379310344827586,
+            "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+            "match_type": "rhea_annotation",
+            "catalytic_annotations": [
+              {
+                "rhea_ids": [
+                  60436
+                ],
+                "evidence": [
+                  "ECO:0000269|PubMed:10855721",
+                  "ECO:0000269|PubMed:21069734",
+                  "ECO:0000269|Ref.2"
+                ],
+                "experimental_pubmed_for_source_reaction": [
+                  "10855721",
+                  "21069734"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Hexyl acetate",
+      "source_assay_id": "Hexyl acetate",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 1,
+      "execution_status": "completed",
+      "wall_seconds": 1.939454,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "6e5e4951e92fb49f6110ab1030b89b59a3e65e6d9641e3fcfdbd1819fd4ed115",
+      "query": "CCCCCCOC(C)=O.O>>CC(=O)O.CCCCCCO",
+      "matched_structures_in_catalogue": 2,
+      "curated_neighbours": [
+        {
+          "rhea": 60437,
+          "tanimoto": 0.41379310344827586
+        }
+      ],
+      "native_candidate_evidence": {
+        "74e68b3e1fb9bb430edeab47a4f57a22eb6efea40849311a0c6833a21d51fd1b": [
+          {
+            "source_rhea": 60437,
+            "source": "https://www.rhea-db.org/rhea/60437",
+            "source_database": "UniProtKB",
+            "accession": "P41734",
+            "refseq": "NP_014769.3;",
+            "genbank": "X82930;X94335;X92662;X90518;Z75034;AY557754;BK006948;",
+            "ec": [
+              "3.1.1.112"
+            ],
+            "direction": "LR",
+            "drfp_tanimoto": 0.41379310344827586,
+            "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+            "match_type": "rhea_annotation",
+            "catalytic_annotations": [
+              {
+                "rhea_ids": [
+                  60436
+                ],
+                "evidence": [
+                  "ECO:0000269|PubMed:10855721",
+                  "ECO:0000269|PubMed:21069734",
+                  "ECO:0000269|Ref.2"
+                ],
+                "experimental_pubmed_for_source_reaction": [
+                  "10855721",
+                  "21069734"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Octyl acetate",
+      "source_assay_id": "Octyl acetate",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 1,
+      "execution_status": "completed",
+      "wall_seconds": 2.237161,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "20210359b59cf2121c4de59088f51d77b6735baf7a9dbfba16456a558d6a7228",
+      "query": "CCCCCCCCOC(C)=O.O>>CC(=O)O.CCCCCCCCO",
+      "matched_structures_in_catalogue": 2,
+      "curated_neighbours": [
+        {
+          "rhea": 60437,
+          "tanimoto": 0.41379310344827586
+        }
+      ],
+      "native_candidate_evidence": {
+        "74e68b3e1fb9bb430edeab47a4f57a22eb6efea40849311a0c6833a21d51fd1b": [
+          {
+            "source_rhea": 60437,
+            "source": "https://www.rhea-db.org/rhea/60437",
+            "source_database": "UniProtKB",
+            "accession": "P41734",
+            "refseq": "NP_014769.3;",
+            "genbank": "X82930;X94335;X92662;X90518;Z75034;AY557754;BK006948;",
+            "ec": [
+              "3.1.1.112"
+            ],
+            "direction": "LR",
+            "drfp_tanimoto": 0.41379310344827586,
+            "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+            "match_type": "rhea_annotation",
+            "catalytic_annotations": [
+              {
+                "rhea_ids": [
+                  60436
+                ],
+                "evidence": [
+                  "ECO:0000269|PubMed:10855721",
+                  "ECO:0000269|PubMed:21069734",
+                  "ECO:0000269|Ref.2"
+                ],
+                "experimental_pubmed_for_source_reaction": [
+                  "10855721",
+                  "21069734"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Octyl acetate",
+      "source_assay_id": "Octyl acetate",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 1,
+      "execution_status": "completed",
+      "wall_seconds": 2.24593,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "20210359b59cf2121c4de59088f51d77b6735baf7a9dbfba16456a558d6a7228",
+      "query": "CCCCCCCCOC(C)=O.O>>CC(=O)O.CCCCCCCCO",
+      "matched_structures_in_catalogue": 2,
+      "curated_neighbours": [
+        {
+          "rhea": 60437,
+          "tanimoto": 0.41379310344827586
+        }
+      ],
+      "native_candidate_evidence": {
+        "74e68b3e1fb9bb430edeab47a4f57a22eb6efea40849311a0c6833a21d51fd1b": [
+          {
+            "source_rhea": 60437,
+            "source": "https://www.rhea-db.org/rhea/60437",
+            "source_database": "UniProtKB",
+            "accession": "P41734",
+            "refseq": "NP_014769.3;",
+            "genbank": "X82930;X94335;X92662;X90518;Z75034;AY557754;BK006948;",
+            "ec": [
+              "3.1.1.112"
+            ],
+            "direction": "LR",
+            "drfp_tanimoto": 0.41379310344827586,
+            "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+            "match_type": "rhea_annotation",
+            "catalytic_annotations": [
+              {
+                "rhea_ids": [
+                  60436
+                ],
+                "evidence": [
+                  "ECO:0000269|PubMed:10855721",
+                  "ECO:0000269|PubMed:21069734",
+                  "ECO:0000269|Ref.2"
+                ],
+                "experimental_pubmed_for_source_reaction": [
+                  "10855721",
+                  "21069734"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Ethyl acetate",
+      "source_assay_id": "Ethyl acetate",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "58149",
+      "total_retrieved": 1,
+      "execution_status": "completed",
+      "wall_seconds": 2.084184,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "38550d8859ef99cfc43dbdf8798a81e42167d4cee9feab2e54221147a1d4efbd",
+      "query": "CCOC(C)=O.O>>CC(=O)O.CCO",
+      "matched_structures_in_catalogue": 1,
+      "curated_neighbours": [
+        {
+          "rhea": 58149,
+          "tanimoto": 0.5238095238095238
+        }
+      ],
+      "native_candidate_evidence": {
+        "2f1e1bbc6223dbd669596cafda23868e398390710e26afe877c8cb1a01606b60": [
+          {
+            "source_rhea": 58149,
+            "source": "https://www.rhea-db.org/rhea/58149",
+            "source_database": "UniProtKB",
+            "accession": "P53208",
+            "refseq": "NP_011529.1;",
+            "genbank": "Z72800;BK006941;",
+            "ec": [
+              "3.1.1.113"
+            ],
+            "direction": "LR",
+            "drfp_tanimoto": 0.5238095238095238,
+            "reaction_smiles": "CCOC(C)=O.O>>CC(=O)[O-].CCO.[H+]",
+            "match_type": "rhea_annotation",
+            "catalytic_annotations": [
+              {
+                "rhea_ids": [
+                  58148
+                ],
+                "evidence": [
+                  "ECO:0000250|UniProtKB:A0A1E3P8S6"
+                ],
+                "experimental_pubmed_for_source_reaction": []
+              }
+            ]
+          }
+        ]
+      },
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Ethyl acetate",
+      "source_assay_id": "Ethyl acetate",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "58149",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 2.091354,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "38550d8859ef99cfc43dbdf8798a81e42167d4cee9feab2e54221147a1d4efbd",
+      "query": "CCOC(C)=O.O>>CC(=O)O.CCO",
+      "matched_structures_in_catalogue": 1,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Propyl acetate",
+      "source_assay_id": "Propyl acetate",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 1,
+      "execution_status": "completed",
+      "wall_seconds": 2.177996,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "9096e4bd0985e485bca5f9a46413dbcc46ed2c93315458973d08b2271b628f8f",
+      "query": "CCCOC(C)=O.O>>CC(=O)O.CCCO",
+      "matched_structures_in_catalogue": 2,
+      "curated_neighbours": [
+        {
+          "rhea": 60437,
+          "tanimoto": 0.4444444444444444
+        }
+      ],
+      "native_candidate_evidence": {
+        "74e68b3e1fb9bb430edeab47a4f57a22eb6efea40849311a0c6833a21d51fd1b": [
+          {
+            "source_rhea": 60437,
+            "source": "https://www.rhea-db.org/rhea/60437",
+            "source_database": "UniProtKB",
+            "accession": "P41734",
+            "refseq": "NP_014769.3;",
+            "genbank": "X82930;X94335;X92662;X90518;Z75034;AY557754;BK006948;",
+            "ec": [
+              "3.1.1.112"
+            ],
+            "direction": "LR",
+            "drfp_tanimoto": 0.4444444444444444,
+            "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+            "match_type": "rhea_annotation",
+            "catalytic_annotations": [
+              {
+                "rhea_ids": [
+                  60436
+                ],
+                "evidence": [
+                  "ECO:0000269|PubMed:10855721",
+                  "ECO:0000269|PubMed:21069734",
+                  "ECO:0000269|Ref.2"
+                ],
+                "experimental_pubmed_for_source_reaction": [
+                  "10855721",
+                  "21069734"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Propyl acetate",
+      "source_assay_id": "Propyl acetate",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 1,
+      "execution_status": "completed",
+      "wall_seconds": 2.185487,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "9096e4bd0985e485bca5f9a46413dbcc46ed2c93315458973d08b2271b628f8f",
+      "query": "CCCOC(C)=O.O>>CC(=O)O.CCCO",
+      "matched_structures_in_catalogue": 2,
+      "curated_neighbours": [
+        {
+          "rhea": 60437,
+          "tanimoto": 0.4444444444444444
+        }
+      ],
+      "native_candidate_evidence": {
+        "74e68b3e1fb9bb430edeab47a4f57a22eb6efea40849311a0c6833a21d51fd1b": [
+          {
+            "source_rhea": 60437,
+            "source": "https://www.rhea-db.org/rhea/60437",
+            "source_database": "UniProtKB",
+            "accession": "P41734",
+            "refseq": "NP_014769.3;",
+            "genbank": "X82930;X94335;X92662;X90518;Z75034;AY557754;BK006948;",
+            "ec": [
+              "3.1.1.112"
+            ],
+            "direction": "LR",
+            "drfp_tanimoto": 0.4444444444444444,
+            "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+            "match_type": "rhea_annotation",
+            "catalytic_annotations": [
+              {
+                "rhea_ids": [
+                  60436
+                ],
+                "evidence": [
+                  "ECO:0000269|PubMed:10855721",
+                  "ECO:0000269|PubMed:21069734",
+                  "ECO:0000269|Ref.2"
+                ],
+                "experimental_pubmed_for_source_reaction": [
+                  "10855721",
+                  "21069734"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Butyl acetate",
+      "source_assay_id": "Butyl acetate",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 1,
+      "execution_status": "completed",
+      "wall_seconds": 1.884196,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "b96ab654b1d6edfd7cc9f0c195214c54a3e7736b96f057ea2a55fb1d924e8d8c",
+      "query": "CCCCOC(C)=O.O>>CC(=O)O.CCCCO",
+      "matched_structures_in_catalogue": 2,
+      "curated_neighbours": [
+        {
+          "rhea": 60437,
+          "tanimoto": 0.42857142857142855
+        }
+      ],
+      "native_candidate_evidence": {
+        "74e68b3e1fb9bb430edeab47a4f57a22eb6efea40849311a0c6833a21d51fd1b": [
+          {
+            "source_rhea": 60437,
+            "source": "https://www.rhea-db.org/rhea/60437",
+            "source_database": "UniProtKB",
+            "accession": "P41734",
+            "refseq": "NP_014769.3;",
+            "genbank": "X82930;X94335;X92662;X90518;Z75034;AY557754;BK006948;",
+            "ec": [
+              "3.1.1.112"
+            ],
+            "direction": "LR",
+            "drfp_tanimoto": 0.42857142857142855,
+            "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+            "match_type": "rhea_annotation",
+            "catalytic_annotations": [
+              {
+                "rhea_ids": [
+                  60436
+                ],
+                "evidence": [
+                  "ECO:0000269|PubMed:10855721",
+                  "ECO:0000269|PubMed:21069734",
+                  "ECO:0000269|Ref.2"
+                ],
+                "experimental_pubmed_for_source_reaction": [
+                  "10855721",
+                  "21069734"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A01",
+      "assay_id": "Butyl acetate",
+      "source_assay_id": "Butyl acetate",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 1,
+      "execution_status": "completed",
+      "wall_seconds": 1.890855,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "b96ab654b1d6edfd7cc9f0c195214c54a3e7736b96f057ea2a55fb1d924e8d8c",
+      "query": "CCCCOC(C)=O.O>>CC(=O)O.CCCCO",
+      "matched_structures_in_catalogue": 2,
+      "curated_neighbours": [
+        {
+          "rhea": 60437,
+          "tanimoto": 0.42857142857142855
+        }
+      ],
+      "native_candidate_evidence": {
+        "74e68b3e1fb9bb430edeab47a4f57a22eb6efea40849311a0c6833a21d51fd1b": [
+          {
+            "source_rhea": 60437,
+            "source": "https://www.rhea-db.org/rhea/60437",
+            "source_database": "UniProtKB",
+            "accession": "P41734",
+            "refseq": "NP_014769.3;",
+            "genbank": "X82930;X94335;X92662;X90518;Z75034;AY557754;BK006948;",
+            "ec": [
+              "3.1.1.112"
+            ],
+            "direction": "LR",
+            "drfp_tanimoto": 0.42857142857142855,
+            "reaction_smiles": "CC(=O)OCCC(C)C.O>>CC(=O)[O-].CC(C)CCO.[H+]",
+            "match_type": "rhea_annotation",
+            "catalytic_annotations": [
+              {
+                "rhea_ids": [
+                  60436
+                ],
+                "evidence": [
+                  "ECO:0000269|PubMed:10855721",
+                  "ECO:0000269|PubMed:21069734",
+                  "ECO:0000269|Ref.2"
+                ],
+                "experimental_pubmed_for_source_reaction": [
+                  "10855721",
+                  "21069734"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "H12",
+      "source_assay_id": "H12",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "29471",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.925457,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "252b2b4422083adb285e34b4ffa68596c71e153350f136f8edfaae2b71a06c75",
+      "query": "O.O=P([O-])([O-])OC[C@H]1OC(O)[C@H](O)[C@@H]1O>>O=P([O-])([O-])O.OC[C@H]1OC(O)[C@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 63,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "H12",
+      "source_assay_id": "H12",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "29471",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.930236,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "252b2b4422083adb285e34b4ffa68596c71e153350f136f8edfaae2b71a06c75",
+      "query": "O.O=P([O-])([O-])OC[C@H]1OC(O)[C@H](O)[C@@H]1O>>O=P([O-])([O-])O.OC[C@H]1OC(O)[C@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 63,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "E19",
+      "source_assay_id": "E19",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.906936,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "589a056c4afe7e0bc67e17e872df1bae3eca4777870053eb70060e400a9d8d4b",
+      "query": "O.O=P([O-])([O-])OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@H]1O>>O=P([O-])([O-])O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@H]1O",
+      "matched_structures_in_catalogue": 56,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "E19",
+      "source_assay_id": "E19",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.913484,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "589a056c4afe7e0bc67e17e872df1bae3eca4777870053eb70060e400a9d8d4b",
+      "query": "O.O=P([O-])([O-])OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@H]1O>>O=P([O-])([O-])O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@H]1O",
+      "matched_structures_in_catalogue": 56,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "G19",
+      "source_assay_id": "G19",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "16689",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.796245,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "fd680accc78ebd17708a2b6e4d77df9878fa17a77fcfb2450e3d7a34e90ddc40",
+      "query": "O.O=P([O-])([O-])OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O>>O=P([O-])([O-])O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 63,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "G19",
+      "source_assay_id": "G19",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "16689",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.800567,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "fd680accc78ebd17708a2b6e4d77df9878fa17a77fcfb2450e3d7a34e90ddc40",
+      "query": "O.O=P([O-])([O-])OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O>>O=P([O-])([O-])O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 63,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "H19",
+      "source_assay_id": "H19",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "28554",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.484748,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "7d6cd5dacdde6a64294061be1411d74cbc823116767c46818a3b1981aec1cf6c",
+      "query": "O.O=P([O-])([O-])OC[C@H]1OC(O)[C@@H](O)[C@@H](O)[C@@H]1O>>O=P([O-])([O-])O.OC[C@H]1OC(O)[C@@H](O)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 63,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "H19",
+      "source_assay_id": "H19",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "28554",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.489499,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "7d6cd5dacdde6a64294061be1411d74cbc823116767c46818a3b1981aec1cf6c",
+      "query": "O.O=P([O-])([O-])OC[C@H]1OC(O)[C@@H](O)[C@@H](O)[C@@H]1O>>O=P([O-])([O-])O.OC[C@H]1OC(O)[C@@H](O)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 63,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "F20",
+      "source_assay_id": "F20",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "28558",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.964633,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "2d81ef84ea751dd34b5d45358558a10e319f6018ab9f5a4b916c8e2fd34199bc",
+      "query": "O.O=P([O-])([O-])OC[C@H]1OC(O)(CO)[C@@H](O)[C@@H]1O>>O=P([O-])([O-])O.OC[C@H]1OC(O)(CO)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 62,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A02",
+      "assay_id": "F20",
+      "source_assay_id": "F20",
+      "method": "R1",
+      "mode": "open",
+      "view": "leave_exact_reaction_and_study_out",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "28558",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.971041,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "2d81ef84ea751dd34b5d45358558a10e319f6018ab9f5a4b916c8e2fd34199bc",
+      "query": "O.O=P([O-])([O-])OC[C@H]1OC(O)(CO)[C@@H](O)[C@@H]1O>>O=P([O-])([O-])O.OC[C@H]1OC(O)(CO)[C@@H](O)[C@@H]1O",
+      "matched_structures_in_catalogue": 62,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A03",
+      "assay_id": "aminotransferase/RHEA:19454",
+      "source_assay_id": "aminotransferase",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "19454",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.655038,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "7eaabdd4f5ea10db3a3695b1f568ad6f5e9badbe00d48beea732f542a3ccd6b1",
+      "query": "C[C@H]([NH3+])C(=O)[O-].O=C([O-])CCC(=O)C(=O)[O-]>>CC(=O)C(=O)[O-].[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]",
+      "matched_structures_in_catalogue": 76,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A03",
+      "assay_id": "aminotransferase/RHEA:24814",
+      "source_assay_id": "aminotransferase",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "24814",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.506336,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "e82f33ff260d3dcadd1d91ef282b9c8ec44b3f0f3f16bb5a4816529023557c9c",
+      "query": "CC(C)[C@H]([NH3+])C(=O)[O-].O=C([O-])CCC(=O)C(=O)[O-]>>CC(C)C(=O)C(=O)[O-].[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]",
+      "matched_structures_in_catalogue": 46,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "A03",
+      "assay_id": "aminotransferase/RHEA:21825",
+      "source_assay_id": "aminotransferase",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "21825",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.692757,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "303dec50089ef83d104ff425b518d8576f80d743ec1f8b7bcdbdab46e26a575a",
+      "query": "O=C([O-])CCC(=O)C(=O)[O-].[NH3+][C@@H](CC(=O)[O-])C(=O)[O-]>>O=C([O-])CC(=O)C(=O)[O-].[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]",
+      "matched_structures_in_catalogue": 5,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "B01",
+      "assay_id": "pNP butyrate",
+      "source_assay_id": "pNP butyrate",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.51742,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "82d5f175b4d350484bc9b6b5c2b97cf5c9806eb230a22ae1fc63824cea24841c",
+      "query": "CCCC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CCCC(=O)O.O=[N+]([O-])c1ccc(O)cc1",
+      "matched_structures_in_catalogue": 0,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "B01",
+      "assay_id": "pNP acetate",
+      "source_assay_id": "pNP acetate",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.685829,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "d3ed8d7cd002059cf9e62d7d65bf4d91404acd76c6024e1b9e5502cba988d2b1",
+      "query": "CC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CC(=O)O.O=[N+]([O-])c1ccc(O)cc1",
+      "matched_structures_in_catalogue": 2,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    },
+    {
+      "dataset_id": "B01",
+      "assay_id": "pNP octanoate",
+      "source_assay_id": "pNP octanoate",
+      "method": "R1",
+      "mode": "open",
+      "view": "retrospective_annotations",
+      "frozen_scope": "phase3-industrial-four-species-v2",
+      "database_size": 18050,
+      "rhea": "",
+      "total_retrieved": 0,
+      "execution_status": "completed_no_candidates",
+      "wall_seconds": 1.811366,
+      "evidence": "results/benchmark_data_completion/drfp_actual_run.json",
+      "reaction_id": "5f614a8c13e2823ebd73eac75d0b802866c928584c89dea4d5177ecce4774219",
+      "query": "CCCCCCCC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CCCCCCCC(=O)O.O=[N+]([O-])c1ccc(O)cc1",
+      "matched_structures_in_catalogue": 0,
+      "curated_neighbours": [],
+      "native_candidate_evidence": {},
+      "experiment_labels_used_for_retrieval": false
+    }
+  ]
+}

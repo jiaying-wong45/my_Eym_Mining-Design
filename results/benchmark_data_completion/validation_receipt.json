@@ -1,0 +1,17 @@
+{
+  "benchmark_columns": 24,
+  "retrieval_method_rows": 9,
+  "readiness_records": 240,
+  "verified_assay_records": 151736,
+  "test_count": 180,
+  "test_status": "passed",
+  "original_assembly_and_output_hashes_verified": true,
+  "files": {
+    "enzyme_retrieval_benchmark.xlsx": "0d6d02a4eb31b54a04ecba2c13793f92ad6ff3b8e135e8fe9a3582b076c49039",
+    "retrieval_benchmark_results.csv": "76b28e739c140b974b8a81c29d3d8009858c0abe0db94707d39ed5760b528cd4",
+    "benchmark_readiness_matrix.csv": "316987621422a26d0acbbd26e29304b7d0c38cc84d146615036c42048570e368",
+    "completion_report.md": "1ad279cafb1d4f3672d617c05ff14b7fa90f86d3929beba5bcf201205a408281",
+    "dataset_download_manifest.csv": "3c4afc87d8a4f38be23151bd173c332f4a01167d897a729ddcb4600f6ef93777",
+    "model_inference_manifest.csv": "cdb1155fea54df908fba6471563795bb640f703a9d125340cab7a3180c9131a3"
+  }
+}

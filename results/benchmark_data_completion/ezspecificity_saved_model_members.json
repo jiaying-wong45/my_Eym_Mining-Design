@@ -1,0 +1,87 @@
+[
+  {
+    "member": "saved_model/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "saved_model/model/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "saved_model/model/log.txt",
+    "bytes": 9446,
+    "zip_crc32": "74192411"
+  },
+  {
+    "member": "saved_model/model/run_0/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "saved_model/model/run_0/complete-full-random-all-0-complex.yml",
+    "bytes": 9043,
+    "zip_crc32": "12f70cf1"
+  },
+  {
+    "member": "saved_model/model/run_0/lightning_logs/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "saved_model/model/run_0/lightning_logs/version_0/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "saved_model/model/run_0/lightning_logs/version_0/events.out.tfevents.1703968542.gpub044.delta.ncsa.illinois.edu.2310869.0",
+    "bytes": 491504,
+    "zip_crc32": "939237ac"
+  },
+  {
+    "member": "saved_model/model/run_0/lightning_logs/version_0/events.out.tfevents.1704019980.gpub044.delta.ncsa.illinois.edu.2310869.1",
+    "bytes": 2139,
+    "zip_crc32": "ace81ed6"
+  },
+  {
+    "member": "saved_model/model/run_0/lightning_logs/version_0/hparams.yaml",
+    "bytes": 3,
+    "zip_crc32": "dda1b006"
+  },
+  {
+    "member": "saved_model/model/run_0/log.txt",
+    "bytes": 9446,
+    "zip_crc32": "74192411"
+  },
+  {
+    "member": "saved_model/model/run_0/models/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "saved_model/model/run_0/models/best-checkpoint-v1.ckpt",
+    "bytes": 22260678,
+    "zip_crc32": "1d6e1840"
+  },
+  {
+    "member": "saved_model/model/run_0/models/best-checkpoint-v2.ckpt",
+    "bytes": 22260678,
+    "zip_crc32": "d87494cf"
+  },
+  {
+    "member": "saved_model/model/run_0/models/best-checkpoint-v3.ckpt",
+    "bytes": 22260678,
+    "zip_crc32": "b9064538"
+  },
+  {
+    "member": "saved_model/model/run_0/models/best-checkpoint-v4.ckpt",
+    "bytes": 22260678,
+    "zip_crc32": "3b126531"
+  },
+  {
+    "member": "saved_model/model/run_0/models/best-checkpoint.ckpt",
+    "bytes": 22260678,
+    "zip_crc32": "b05efea3"
+  }
+]

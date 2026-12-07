@@ -1,0 +1,64 @@
+{
+  "minimum_similarity": 0.3,
+  "catalogue_sha256": "7cb42ecbbef2d2e120541b13639a8ee2c3292bc438d4ab13de0e4e56b0032c2f",
+  "cage_sha256": "de4cbb307580c5cae4731f808cc43ccac327e52d2808934620d94b38482ddbc0",
+  "reactzyme_sha256": {
+    "time_split.zip": "ce41bf52341c378c52dd3e618fdfd6d762dd953576a8b1b03652847940463000",
+    "enzyme_smi_split.zip": "80e00f03c8d934af20cab872c9b1df00f093c47524a00b1af8d7743d91841312",
+    "reaction_smi_split.zip": "7e260ad1e6c56c24da31f7ea3e6786b72fd1bc8b3659c89b6ac224bf5eb78e01"
+  },
+  "approved_rhea_masters": [
+    19289,
+    29471,
+    29775,
+    30680,
+    68808,
+    69611,
+    78719,
+    80811
+  ],
+  "exact_test_reactions_excluded_from_reference_associations": true,
+  "reactzyme_match_policy": "unique participant signature via official released Rhea table; structural direction independently verified",
+  "results": [
+    {
+      "dataset_id": "D02",
+      "split": "Orphan-335",
+      "query_id": "80811",
+      "query_smiles": "O.O=P(O)(O)OC[C@H]1O[C@H](OP(=O)(O)OP(=O)(O)O)[C@H](O)[C@@H]1O>>O=P(O)(O)O.O=P(O)(O)OC[C@H]1O[C@H](OP(=O)(O)O)[C@H](O)[C@@H]1O",
+      "sources": [],
+      "scores": {}
+    },
+    {
+      "dataset_id": "D03",
+      "split": "Enzyme-405",
+      "query_id": "68808",
+      "query_smiles": "O.OC[C@H]1O[C@H](OC[C@H]2OC(O)(CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)(CO)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "sources": [],
+      "scores": {}
+    },
+    {
+      "dataset_id": "D03",
+      "split": "Enzyme-405",
+      "query_id": "78719",
+      "query_smiles": "O.O=C1[C@@H](O)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)O[C@H](CO)[C@H]1O>>O=C1[C@@H](O)C(O)O[C@H](CO)[C@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "sources": [],
+      "scores": {}
+    },
+    {
+      "dataset_id": "D03",
+      "split": "Enzyme-405",
+      "query_id": "29775",
+      "query_smiles": "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]1O.O=P(O)(O)O[C@H]1O[C@H](CO)[C@@H](O)[C@H]1O>>Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]1O.O=P(O)(O)OC[C@H]1O[C@H](OP(=O)(O)O)[C@H](O)[C@@H]1O",
+      "sources": [],
+      "scores": {}
+    },
+    {
+      "dataset_id": "D03",
+      "split": "Enzyme-405",
+      "query_id": "69611",
+      "query_smiles": "O.OC[C@H]1O[C@H](O[C@H]2C(O)O[C@H](CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "sources": [],
+      "scores": {}
+    }
+  ]
+}

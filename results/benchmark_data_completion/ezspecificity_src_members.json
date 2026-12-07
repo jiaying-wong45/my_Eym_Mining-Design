@@ -1,0 +1,452 @@
+[
+  {
+    "member": "src/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/Datasets/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/Datasets/brenda.py",
+    "bytes": 3023,
+    "zip_crc32": "6f3df771"
+  },
+  {
+    "member": "src/Datasets/const.py",
+    "bytes": 4856,
+    "zip_crc32": "10122ac7"
+  },
+  {
+    "member": "src/Datasets/create_features.py",
+    "bytes": 27473,
+    "zip_crc32": "81750fb4"
+  },
+  {
+    "member": "src/Datasets/data_representer.py",
+    "bytes": 11104,
+    "zip_crc32": "eafc7f2e"
+  },
+  {
+    "member": "src/Datasets/preprocess.ipynb",
+    "bytes": 33006,
+    "zip_crc32": "e961072b"
+  },
+  {
+    "member": "src/Datasets/preprocess_full_brenda.ipynb",
+    "bytes": 21592,
+    "zip_crc32": "2a894f57"
+  },
+  {
+    "member": "src/Datasets/Structure/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/Datasets/Structure/collator.py",
+    "bytes": 5668,
+    "zip_crc32": "ce4ef084"
+  },
+  {
+    "member": "src/Datasets/Structure/preprocess.ipynb",
+    "bytes": 482058,
+    "zip_crc32": "8f282059"
+  },
+  {
+    "member": "src/Datasets/Structure/protein_ligand.py",
+    "bytes": 14563,
+    "zip_crc32": "1a887f50"
+  },
+  {
+    "member": "src/Datasets/Structure/structure.py",
+    "bytes": 13486,
+    "zip_crc32": "a6b9cec8"
+  },
+  {
+    "member": "src/Datasets/Structure/transforms.py",
+    "bytes": 7875,
+    "zip_crc32": "66706cc8"
+  },
+  {
+    "member": "src/Datasets/Structure/utils.py",
+    "bytes": 1934,
+    "zip_crc32": "7e7018f4"
+  },
+  {
+    "member": "src/Datasets/Structure/__init__.py",
+    "bytes": 106,
+    "zip_crc32": "8cb69709"
+  },
+  {
+    "member": "src/Datasets/utils.py",
+    "bytes": 13610,
+    "zip_crc32": "497ed725"
+  },
+  {
+    "member": "src/environment.yml",
+    "bytes": 7707,
+    "zip_crc32": "7b00ac07"
+  },
+  {
+    "member": "src/example.ipynb",
+    "bytes": 30002,
+    "zip_crc32": "971480d0"
+  },
+  {
+    "member": "src/example_out.csv",
+    "bytes": 4931,
+    "zip_crc32": "e7ded784"
+  },
+  {
+    "member": "src/main_testing.py",
+    "bytes": 2473,
+    "zip_crc32": "98638d29"
+  },
+  {
+    "member": "src/Models/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/Models/common.py",
+    "bytes": 11502,
+    "zip_crc32": "ac7e8a22"
+  },
+  {
+    "member": "src/Models/cpi.py",
+    "bytes": 8567,
+    "zip_crc32": "2234ebc3"
+  },
+  {
+    "member": "src/Models/ss.py",
+    "bytes": 12853,
+    "zip_crc32": "3c5f5ec5"
+  },
+  {
+    "member": "src/Models/Structure/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/Models/Structure/algos.pyx",
+    "bytes": 5633,
+    "zip_crc32": "1be1f545"
+  },
+  {
+    "member": "src/Models/Structure/egnn.py",
+    "bytes": 2858,
+    "zip_crc32": "daa97173"
+  },
+  {
+    "member": "src/Models/Structure/gnn.py",
+    "bytes": 1616,
+    "zip_crc32": "d9b5ce3a"
+  },
+  {
+    "member": "src/Models/Structure/structure.py",
+    "bytes": 3332,
+    "zip_crc32": "94e778ea"
+  },
+  {
+    "member": "src/Models/Structure/__init__.py",
+    "bytes": 44,
+    "zip_crc32": "48759941"
+  },
+  {
+    "member": "src/Models/utils.py",
+    "bytes": 1239,
+    "zip_crc32": "eb998835"
+  },
+  {
+    "member": "src/other_softwares/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/other_softwares/grover_software/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/data/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/data/dist_sampler.py",
+    "bytes": 4982,
+    "zip_crc32": "1010308f"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/data/groverdataset.py",
+    "bytes": 7951,
+    "zip_crc32": "375e02ca"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/data/moldataset.py",
+    "bytes": 8625,
+    "zip_crc32": "7356247b"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/data/molfeaturegenerator.py",
+    "bytes": 5497,
+    "zip_crc32": "b64878a0"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/data/molgraph.py",
+    "bytes": 15938,
+    "zip_crc32": "23244d95"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/data/scaler.py",
+    "bytes": 2854,
+    "zip_crc32": "fceec50c"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/data/task_labels.py",
+    "bytes": 4585,
+    "zip_crc32": "d7879908"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/data/torchvocab.py",
+    "bytes": 6636,
+    "zip_crc32": "26d99813"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/data/__init__.py",
+    "bytes": 427,
+    "zip_crc32": "4b28e7b2"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/model/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/model/layers.py",
+    "bytes": 39294,
+    "zip_crc32": "87aebca9"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/model/models.py",
+    "bytes": 22143,
+    "zip_crc32": "740ad5bd"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/util/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/util/metrics.py",
+    "bytes": 4207,
+    "zip_crc32": "ce825538"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/util/multi_gpu_wrapper.py",
+    "bytes": 3059,
+    "zip_crc32": "628c2aca"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/util/nn_utils.py",
+    "bytes": 3492,
+    "zip_crc32": "50173677"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/util/parsing.py",
+    "bytes": 23328,
+    "zip_crc32": "b103a1c1"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/util/scheduler.py",
+    "bytes": 4499,
+    "zip_crc32": "39c411a5"
+  },
+  {
+    "member": "src/other_softwares/grover_software/grover/util/utils.py",
+    "bytes": 28757,
+    "zip_crc32": "b6916c84"
+  },
+  {
+    "member": "src/other_softwares/grover_software/LICENSE",
+    "bytes": 2594,
+    "zip_crc32": "5b31d3a5"
+  },
+  {
+    "member": "src/other_softwares/grover_software/main.py",
+    "bytes": 1865,
+    "zip_crc32": "fc1c34e7"
+  },
+  {
+    "member": "src/other_softwares/grover_software/scripts/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/other_softwares/grover_software/scripts/build_vocab.py",
+    "bytes": 1704,
+    "zip_crc32": "eb0a37aa"
+  },
+  {
+    "member": "src/other_softwares/grover_software/scripts/save_features.py",
+    "bytes": 4808,
+    "zip_crc32": "cc8324eb"
+  },
+  {
+    "member": "src/other_softwares/grover_software/scripts/split_data.py",
+    "bytes": 2606,
+    "zip_crc32": "ae1f2706"
+  },
+  {
+    "member": "src/other_softwares/grover_software/scripts/__init__.py",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/cross_validate.py",
+    "bytes": 2514,
+    "zip_crc32": "212d9650"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/fingerprint.py",
+    "bytes": 3113,
+    "zip_crc32": "59921841"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/grovertrainer.py",
+    "bytes": 11317,
+    "zip_crc32": "89376078"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/predict.py",
+    "bytes": 10630,
+    "zip_crc32": "9378ace7"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/pretrain.py",
+    "bytes": 9571,
+    "zip_crc32": "205c3e37"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/run_evaluation.py",
+    "bytes": 5581,
+    "zip_crc32": "c958ba25"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/train.py",
+    "bytes": 16779,
+    "zip_crc32": "0aa67b1b"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__init__.py",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/",
+    "bytes": 0,
+    "zip_crc32": "00000000"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/cross_validate.cpython-310.pyc",
+    "bytes": 2122,
+    "zip_crc32": "868f7d6d"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/cross_validate.cpython-37.pyc",
+    "bytes": 2115,
+    "zip_crc32": "fd13319c"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/fingerprint.cpython-310.pyc",
+    "bytes": 2877,
+    "zip_crc32": "86a28a8d"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/fingerprint.cpython-37.pyc",
+    "bytes": 2808,
+    "zip_crc32": "55b4cea5"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/grovertrainer.cpython-310.pyc",
+    "bytes": 7960,
+    "zip_crc32": "b381c66b"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/grovertrainer.cpython-37.pyc",
+    "bytes": 7908,
+    "zip_crc32": "7659891e"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/predict.cpython-310.pyc",
+    "bytes": 7998,
+    "zip_crc32": "5100b7d8"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/predict.cpython-37.pyc",
+    "bytes": 8028,
+    "zip_crc32": "36f4739a"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/pretrain.cpython-310.pyc",
+    "bytes": 5580,
+    "zip_crc32": "0077f15c"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/pretrain.cpython-37.pyc",
+    "bytes": 5550,
+    "zip_crc32": "6a5609bf"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/run_evaluation.cpython-310.pyc",
+    "bytes": 3814,
+    "zip_crc32": "520b7ef6"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/run_evaluation.cpython-37.pyc",
+    "bytes": 3774,
+    "zip_crc32": "860ed18f"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/train.cpython-310.pyc",
+    "bytes": 10032,
+    "zip_crc32": "7eed655e"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/train.cpython-37.pyc",
+    "bytes": 9942,
+    "zip_crc32": "ad22e672"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/__init__.cpython-310.pyc",
+    "bytes": 195,
+    "zip_crc32": "a880350d"
+  },
+  {
+    "member": "src/other_softwares/grover_software/task/__pycache__/__init__.cpython-37.pyc",
+    "bytes": 182,
+    "zip_crc32": "0e9e36a7"
+  },
+  {
+    "member": "src/readme.md",
+    "bytes": 2058,
+    "zip_crc32": "f4813f61"
+  },
+  {
+    "member": "src/utils.py",
+    "bytes": 1337,
+    "zip_crc32": "e326ff6c"
+  }
+]
