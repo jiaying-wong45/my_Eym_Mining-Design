@@ -50,6 +50,9 @@ def current_resources():
     resources = []
     previous = read_csv(PREVIOUS / 'dataset_download_manifest.csv')
     drive_retries = load(SOURCE_CHECKS / 'drive/retry_results.json', [])
+    alternate_receipt = SOURCE_CHECKS / 'D04_alternate_source_checks.json'
+    alternate_checks = load(alternate_receipt, {})
+    static_checks = {attempt['resource']: attempt for attempt in alternate_checks.get('google_static_probes', [])}
     for row in previous:
         status = row['status']
         title = row['resource']
@@ -60,11 +63,16 @@ def current_resources():
             'attempt_evidence': rel(PREVIOUS / 'dataset_download_manifest.csv'), 'reason': row.get('limitation'),
             'expected_files': row.get('members') or 1, 'actual_files': (row.get('members') or 1) if status.startswith(('verified', 'publisher')) else 0}
         if row['dataset_id'] == 'D04' and status == 'blocked':
-            matched = [x for x in drive_retries if x['resource'] == title.split(' author ')[0]]
+            filename = title.split(' author ')[0]
+            matched = [x for x in drive_retries if x['resource'] == filename]
             resource['status'] = 'blocked_network'
             if matched:
-                resource.update(reason='; '.join(f"{x['entry']} curl={x['exit']}" for x in matched),
-                    attempt_evidence=rel(SOURCE_CHECKS / 'drive/retry_results.json'), actual_files=0)
+                attempts = [f"{x['entry']} curl={x['exit']}" for x in matched]
+                evidence = rel(SOURCE_CHECKS / 'drive/retry_results.json')
+                if filename in static_checks:
+                    attempts.append(f"static Google endpoint HTTP {static_checks[filename]['http_status']}")
+                    evidence += ' | ' + rel(alternate_receipt)
+                resource.update(reason='; '.join(attempts), attempt_evidence=evidence, actual_files=0)
         elif 'D04_ESIBank' in row['local_path']:
             resource['extraction_state'] = '57 author tables extracted unchanged'
         path = ROOT / row['local_path'].split('#')[0] if row['local_path'] else None
@@ -73,6 +81,15 @@ def current_resources():
         if path and path.is_file():
             resource['local_bytes'] = path.stat().st_size
         resources.append(resource)
+    for alternate in alternate_checks.get('alternate_materials', []):
+        path = ROOT / alternate['local_path']
+        if not path.is_file() or digest(path) != alternate['sha256']:
+            raise ValueError(f"D04 alternate source evidence changed: {alternate['name']}")
+        resources.append({'dataset_id': 'D04', 'resource': alternate['name'], 'official_link': alternate['url'],
+            'status': 'verified_alternate_metadata', 'local_path': rel(path), 'local_bytes': path.stat().st_size,
+            'expected_files': 1, 'actual_files': 1, 'sha256': alternate['sha256'],
+            'verification': alternate['classification'], 'extraction_state': 'source metadata only',
+            'reason': alternate['reason'], 'attempt_evidence': rel(alternate_receipt)})
 
     third = load(SOURCE_CHECKS / 'archive_fallback_receipt.json', [])
     by_name = {row['resource']: row for row in third}
@@ -363,6 +380,9 @@ def main():
                              and row.get('verification', '').endswith('ZIP member CRCs')), None)
     spectra_report = ('A15 的 8.91 GB 公共原始谱图归档已完整下载。已核验发布者 MD5、本地 SHA-256 及全部 ZIP 文件成员 CRC。'
                       if spectra_verified else 'A15 的 8.91 GB 公共原始谱图归档仍待整包和成员校验。')
+    d04_alternate_report = ('已复核 Enzoria 和 FlashBind。前者的公开仓库只有 ESIBank 结果表，后者发布的是自身模型的处理产物。'
+                            '作者归档和三个特征库的静态入口均返回 HTTP 404。' if
+                            load(SOURCE_CHECKS / 'D04_alternate_source_checks.json', {}) else '')
     report = [ '# 24 组酶数据资源验收', '',
         '验收分为源文件下载与校验、实验记录补齐、原版工具可运行性。三项分别见工作簿与逐组清单。', '',
         f"- 已建立 {len(records)} 组独立清单。文件级清单可按 `dataset_ids` 检查共享档案和各成员。",
@@ -376,7 +396,7 @@ def main():
         f"作者发布的 {esibank['original_tables']['table_count']} 张表已原样解压。"
         f"验证 {esibank['original_tables']['split_file_count']} 个训练、验证和测试表的序列及底物索引范围。"
         f"原版 {len(esibank['original_weights'])} 个检查点做了安全权重读取。",
-        'Google Drive 完整结构归档和特征库仍受连通性阻碍。折表中 `structure_index=-1` 是作者原值。'
+        'Google Drive 完整结构归档和特征库仍受连通性阻碍。折表中 `structure_index=-1` 是作者原值。' + d04_alternate_report +
         '检查点读取和索引检查已经完成，完整模型推理与正式划分评价尚未执行。', '',
         '## 复核和剩余问题', '',
         '本轮未达到全部资源和全部模型可运行的总验收条件。下载受阻、数据源身份无法落实和模型输入缺失均有独立记录。'

@@ -7,15 +7,19 @@
   "A15_raw_spectra_member_crcs_verified": 10,
   "A15_raw_spectra_publisher_md5": "0f24b0f7870ca29735ea04ec67e922be",
   "A15_raw_spectra_sha256": "11b0cabee2d9b391c8d0a91a3ab7374b45f73a929288c0be11978c789a49d4fb",
+  "resource_ledger_rows": 102,
+  "remaining_resource_review_rows": 14,
+  "resource_review_rows_with_attempt_and_reason": 14,
+  "D04_static_endpoint_attempts": 4,
   "official_ESIBank_splits": 48,
   "native_ESIBank_weights_loaded": 5,
   "artifacts": {
-    "dataset_download_manifest.csv": "781f4952e331f8905efa9edb9792bc85c4394220a584dc1520859f4d60af3d03",
-    "file_level_inventory.csv": "e0ca9fd3d9d485041c26c079bd42250c948cdd531b8173f5f3b948367e37b863",
+    "dataset_download_manifest.csv": "dc3db40257f3be1d9c90b5228ec1ad640b996f38bdf3e669cd11a646298ac178",
+    "file_level_inventory.csv": "2c7e39a392e1402d0d6d5b53b9768790d49cb5074baa67b1690cd1b667404770",
     "assay_label_audit.csv": "d510b4ec99dc3beb9d7e525da02c3f3d7c8ea43b2103ab9ed752e2a9b1ecf667",
     "dataset_method_readiness.csv": "02704444b743ad60db42e063473a9cc5a58b5d776ca1f33abec8b652458b70fd",
-    "all_missing_resources.csv": "2e1276266499586e0be01fcfeaccfdf7142604b57e8f78046d6ff7e49ed10604",
-    "final_completion_report.md": "11173e5562d44fea1ffcbeee8217942611f147bff55fe9f1bf5f49af0fc792e8",
-    "24组最终资源验收.xlsx": "0664c7fabd891cfdf172df04d8d7f986804994c7cf1acc0583919bfc98e7e992"
+    "all_missing_resources.csv": "f30eca16d2ed7a921a3e05be166a60ff61e7aa3dee2de337016a74904f4492f4",
+    "final_completion_report.md": "bfe3a652d2ea29abaa2be25d3dcd63f155e9d3977011701d14f28637600993b5",
+    "24组最终资源验收.xlsx": "7836f1a070c0683194b877fa90cc2504b3a21fdde5f954e83079f7fdce359020"
   }
 }

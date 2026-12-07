@@ -2,7 +2,7 @@
 D01,17,11,0,"time_split=12,287 / enzyme_smi_split=8,739 / reaction_smi_split=14,692",0,0,0,0,0,作者 Benchmark 标签,见方法表,见方法表,results/final_data_completion/source_checks/D01_ReactZyme_author_tree.json,0
 D02,250061,3,0,335 条作者孤儿反应测试配对,0,0,0,0,0,作者 Benchmark 标签,见方法表,R1,results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_author_tree.json,0
 D03,250059,2,0,"15,921 条作者固定测试配对",0,0,0,0,0,作者 Benchmark 标签,见方法表,R1,results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_author_tree.json,0
-D04,156,10,0,"48 张原始划分表，计入跨折重复后 8,442,580 行",0,0,0,0,0,作者 Benchmark 标签,见方法表,见方法表,results/final_data_completion/source_checks/D04_original_tree.json,5
+D04,158,12,0,"48 张原始划分表，计入跨折重复后 8,442,580 行",0,0,0,0,0,作者 Benchmark 标签,见方法表,见方法表,results/final_data_completion/source_checks/D04_original_tree.json,5
 A00,7,2,25,,25,25,25,25,0,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4、R7,results/final_data_completion/source_checks/A00_Gao_BioC.json,0
 A01,5,2,14112,,14112,14112,735,3087,2352,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4、R7,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
 A02,13,2,36406,,36406,16786,1090,1090,0,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0

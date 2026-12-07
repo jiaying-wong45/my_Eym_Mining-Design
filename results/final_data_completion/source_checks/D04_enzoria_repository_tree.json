@@ -1,0 +1,610 @@
+{
+  "sha": "f6403fcf9a3e3b824da806ec6fc4f5299ade6cfa",
+  "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/f6403fcf9a3e3b824da806ec6fc4f5299ade6cfa",
+  "tree": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfe0770424b2a19faf507a501ebfc23be8f54e7b",
+      "size": 66,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/dfe0770424b2a19faf507a501ebfc23be8f54e7b"
+    },
+    {
+      "path": ".naming-output.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26bfcf656062e13b51e50f41fffb94d17b923c6c",
+      "size": 1171,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/26bfcf656062e13b51e50f41fffb94d17b923c6c"
+    },
+    {
+      "path": "Enzoria",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "eddffaeee4672ca7c476d7d76b07b5d21bcb09f8",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/eddffaeee4672ca7c476d7d76b07b5d21bcb09f8"
+    },
+    {
+      "path": "Enzoria/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "caf5082b8f04279f9b72d12517a30315b606e210",
+      "size": 885,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/caf5082b8f04279f9b72d12517a30315b606e210"
+    },
+    {
+      "path": "Enzoria/.idea",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2ba3de8a594d58ac1284fcdcca672dbdd5d9489d",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/2ba3de8a594d58ac1284fcdcca672dbdd5d9489d"
+    },
+    {
+      "path": "Enzoria/.idea/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78423b932af9a72b55fb012ae7867a42689e5b71",
+      "size": 341,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/78423b932af9a72b55fb012ae7867a42689e5b71"
+    },
+    {
+      "path": "Enzoria/LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17c518f1a20ad213b1d7d7138eefd600913c98f1",
+      "size": 1070,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/17c518f1a20ad213b1d7d7138eefd600913c98f1"
+    },
+    {
+      "path": "Enzoria/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d24e183fea125db44416b9a32f9db3206f7b982",
+      "size": 948,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/1d24e183fea125db44416b9a32f9db3206f7b982"
+    },
+    {
+      "path": "Enzoria/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "926747f081176a604ca7b8e3cab0fce0a69ae639",
+      "size": 31,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/926747f081176a604ca7b8e3cab0fce0a69ae639"
+    },
+    {
+      "path": "Enzoria/bin",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3f9f429d2f56e70b3820185e7a87623b13c17ffe",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/3f9f429d2f56e70b3820185e7a87623b13c17ffe"
+    },
+    {
+      "path": "Enzoria/bin/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0991fa6a317d48513ac894684c6513cbfe22b832",
+      "size": 37,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/0991fa6a317d48513ac894684c6513cbfe22b832"
+    },
+    {
+      "path": "Enzoria/demo",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e0d645c351adeb7a232b822561e44128dfb510f4",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/e0d645c351adeb7a232b822561e44128dfb510f4"
+    },
+    {
+      "path": "Enzoria/demo/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "Enzoria/demo/backend",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6cb573581856ded36dd9acd086d3ad26aa8129e3",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/6cb573581856ded36dd9acd086d3ad26aa8129e3"
+    },
+    {
+      "path": "Enzoria/demo/backend/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "Enzoria/demo/backend/server_manager.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "968da17c41818bdf04ac59cf97cba005d35cd6f4",
+      "size": 4781,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/968da17c41818bdf04ac59cf97cba005d35cd6f4"
+    },
+    {
+      "path": "Enzoria/demo/backend/server_monitor.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85cff556fa14a3326a9f1bb13437246aeb5f6ba8",
+      "size": 2957,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/85cff556fa14a3326a9f1bb13437246aeb5f6ba8"
+    },
+    {
+      "path": "Enzoria/demo/backend/servers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "35194c53f7bc991a69c5e62801620c0cd69b4a56",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/35194c53f7bc991a69c5e62801620c0cd69b4a56"
+    },
+    {
+      "path": "Enzoria/demo/backend/servers/embedding_generation",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ea57041a98511eaf175db518914afe5fab066454",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/ea57041a98511eaf175db518914afe5fab066454"
+    },
+    {
+      "path": "Enzoria/demo/backend/servers/embedding_generation/server.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76156aff6523a80481483c5b91a2584dc9316e79",
+      "size": 3034,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/76156aff6523a80481483c5b91a2584dc9316e79"
+    },
+    {
+      "path": "Enzoria/demo/backend/servers/retrieval",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "57c1babdcd833d17158daee284d84df8d6958a0d",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/57c1babdcd833d17158daee284d84df8d6958a0d"
+    },
+    {
+      "path": "Enzoria/demo/backend/servers/retrieval/init_index.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c853e93f4e3b81a64285727be2f2841282d9540",
+      "size": 4940,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/9c853e93f4e3b81a64285727be2f2841282d9540"
+    },
+    {
+      "path": "Enzoria/demo/backend/servers/retrieval/server.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da89d81c0f13387ce0ae6efc295e49d7f16b8e98",
+      "size": 6294,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/da89d81c0f13387ce0ae6efc295e49d7f16b8e98"
+    },
+    {
+      "path": "Enzoria/demo/config.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b81d2705974ee47db67b22fc9333e0d23768315",
+      "size": 1551,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/2b81d2705974ee47db67b22fc9333e0d23768315"
+    },
+    {
+      "path": "Enzoria/demo/modules",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b1e77e9d2dbcb431a281a6955d796650a3f61e2b",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/b1e77e9d2dbcb431a281a6955d796650a3f61e2b"
+    },
+    {
+      "path": "Enzoria/demo/modules/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8792f531f734bc3c3adbda6de9ce2324b51ce93",
+      "size": 217,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/e8792f531f734bc3c3adbda6de9ce2324b51ce93"
+    },
+    {
+      "path": "Enzoria/demo/modules/blocks.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de2a369223b193b67131ef24eeaf85298c8b7ec4",
+      "size": 2238,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/de2a369223b193b67131ef24eeaf85298c8b7ec4"
+    },
+    {
+      "path": "Enzoria/demo/modules/cli.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06fdd639f8497f26e222b3da0955b83e5f4ffd2e",
+      "size": 714,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/06fdd639f8497f26e222b3da0955b83e5f4ffd2e"
+    },
+    {
+      "path": "Enzoria/demo/modules/compute_score.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4653bf9b63eefbb8c051d014f396f97a8057f5fc",
+      "size": 7576,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/4653bf9b63eefbb8c051d014f396f97a8057f5fc"
+    },
+    {
+      "path": "Enzoria/demo/modules/init_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "accc0eceda335338e46a2d8cdff57b720df6ed1e",
+      "size": 4404,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/accc0eceda335338e46a2d8cdff57b720df6ed1e"
+    },
+    {
+      "path": "Enzoria/demo/modules/search.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f6ac0c6d7d4dff8d7b59d0aafba67544e0cc527",
+      "size": 20635,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/8f6ac0c6d7d4dff8d7b59d0aafba67544e0cc527"
+    },
+    {
+      "path": "Enzoria/demo/modules/tmalign.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39d2a1801b373cc6a6024c097fbe69e2d837fb67",
+      "size": 3371,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/39d2a1801b373cc6a6024c097fbe69e2d837fb67"
+    },
+    {
+      "path": "Enzoria/demo/run.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "438a740c8890991a40a7e1ac739df18a48fa17c5",
+      "size": 588,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/438a740c8890991a40a7e1ac739df18a48fa17c5"
+    },
+    {
+      "path": "Enzoria/demo/run_pipeline.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b42b97f2f8ab246ceb2dd1bb094a3b3327ade46",
+      "size": 1600,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/3b42b97f2f8ab246ceb2dd1bb094a3b3327ade46"
+    },
+    {
+      "path": "Enzoria/environment.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d121306ce30afd11de2b92935e6967e352e6407c",
+      "size": 91,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/d121306ce30afd11de2b92935e6967e352e6407c"
+    },
+    {
+      "path": "Enzoria/example",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "adbff0c2b5a7ae0f3ec4508d2b2e5f0518b83f68",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/adbff0c2b5a7ae0f3ec4508d2b2e5f0518b83f68"
+    },
+    {
+      "path": "Enzoria/example/8ac8.cif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c239edb3febf22eac2ef0a85f896cbd038bf74ca",
+      "size": 981514,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/c239edb3febf22eac2ef0a85f896cbd038bf74ca"
+    },
+    {
+      "path": "Enzoria/example/custom_db.fasta",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32b61003fb8d67d2d413f6b47b9372c3b8fb95b3",
+      "size": 2496,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/32b61003fb8d67d2d413f6b47b9372c3b8fb95b3"
+    },
+    {
+      "path": "Enzoria/faiss_index",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a8d7153819f6b1b4b12636961f8dd9d2157c0fa7",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/a8d7153819f6b1b4b12636961f8dd9d2157c0fa7"
+    },
+    {
+      "path": "Enzoria/faiss_index/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56474a14510d644351f3ee92308d48d370751c32",
+      "size": 35,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/56474a14510d644351f3ee92308d48d370751c32"
+    },
+    {
+      "path": "Enzoria/figure",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "67c6f8adba29a633157396b52004283e5a564fbf",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/67c6f8adba29a633157396b52004283e5a564fbf"
+    },
+    {
+      "path": "Enzoria/figure/colab-badge.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5830d5332975c03acc2a9715bd880097083e91d",
+      "size": 2369,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/e5830d5332975c03acc2a9715bd880097083e91d"
+    },
+    {
+      "path": "Enzoria/figure/img.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "357ea6eea635626b69142b0029dc0b4e239e4c52",
+      "size": 205595,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/357ea6eea635626b69142b0029dc0b4e239e4c52"
+    },
+    {
+      "path": "Enzoria/model",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a285f419fd5c9d9ec252e184faf6a6e479245064",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/a285f419fd5c9d9ec252e184faf6a6e479245064"
+    },
+    {
+      "path": "Enzoria/model/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cedc69b152d3bbc908d3a8606616b54531f0748",
+      "size": 33,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/0cedc69b152d3bbc908d3a8606616b54531f0748"
+    },
+    {
+      "path": "Enzoria/model/abstract_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a9d9f27b0a61104bf1b8003d1e67746cc449fa4",
+      "size": 14608,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/1a9d9f27b0a61104bf1b8003d1e67746cc449fa4"
+    },
+    {
+      "path": "Enzoria/model/enzoria",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fd71e2b2522bc9dacab3b643496a3a824d01e441",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/fd71e2b2522bc9dacab3b643496a3a824d01e441"
+    },
+    {
+      "path": "Enzoria/model/enzoria/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25956962f801e19e3fd33632cf6afa761dc75f44",
+      "size": 114,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/25956962f801e19e3fd33632cf6afa761dc75f44"
+    },
+    {
+      "path": "Enzoria/model/enzoria/enzoria_affinity_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9109d3bcd00cc8f6b309c9f99d3475b63a17ec5b",
+      "size": 36637,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/9109d3bcd00cc8f6b309c9f99d3475b63a17ec5b"
+    },
+    {
+      "path": "Enzoria/model/enzoria/enzoria_trimodal_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94b9106ae3f99923d1feeb8e9309f7e717dad106",
+      "size": 35639,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/94b9106ae3f99923d1feeb8e9309f7e717dad106"
+    },
+    {
+      "path": "Enzoria/model/enzoria/protein_encoder.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dea9a12855c71f15d5b7bff8ad7a01ec48a9fa55",
+      "size": 3685,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/dea9a12855c71f15d5b7bff8ad7a01ec48a9fa55"
+    },
+    {
+      "path": "Enzoria/model/enzoria/structure_encoder.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "299511fdc1acd32b6cceb84b357812abf5f15a23",
+      "size": 3413,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/299511fdc1acd32b6cceb84b357812abf5f15a23"
+    },
+    {
+      "path": "Enzoria/model/enzoria/text_encoder.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c33e397a6bee3d25467a952341b39c53f247a1f2",
+      "size": 3121,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/c33e397a6bee3d25467a952341b39c53f247a1f2"
+    },
+    {
+      "path": "Enzoria/model/model_interface.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7fc3f7a1637eb05017ace9e97ee112ac16bd9b1",
+      "size": 2936,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/c7fc3f7a1637eb05017ace9e97ee112ac16bd9b1"
+    },
+    {
+      "path": "Enzoria/model/聚类锚点对比学习参考代码.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10da9410ec831d64f44226d36ed744c555465ffc",
+      "size": 67715,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/10da9410ec831d64f44226d36ed744c555465ffc"
+    },
+    {
+      "path": "Enzoria/requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9dfc2a239e1003c79f155d64e0dba7b356c716d",
+      "size": 266,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/f9dfc2a239e1003c79f155d64e0dba7b356c716d"
+    },
+    {
+      "path": "Enzoria/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "12d5293475b49b74bf988a4cba1fde3ff17ede39",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/12d5293475b49b74bf988a4cba1fde3ff17ede39"
+    },
+    {
+      "path": "Enzoria/scripts/generate_database.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ee966f459ba89cb795afd0d756654f65cbbd6b0",
+      "size": 5125,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/6ee966f459ba89cb795afd0d756654f65cbbd6b0"
+    },
+    {
+      "path": "Enzoria/utils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e51298be671033333e281d2e7a6c94bb29c0a1fb",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/e51298be671033333e281d2e7a6c94bb29c0a1fb"
+    },
+    {
+      "path": "Enzoria/utils/constants.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f23be523a33d5a6f7d57a2cf6746e5099d9215b",
+      "size": 2545,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/2f23be523a33d5a6f7d57a2cf6746e5099d9215b"
+    },
+    {
+      "path": "Enzoria/utils/downloader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6cbe489cb62d4c3ab7b477b921dc1b23d5a1b01",
+      "size": 5752,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/c6cbe489cb62d4c3ab7b477b921dc1b23d5a1b01"
+    },
+    {
+      "path": "Enzoria/utils/faiss_index.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b44cff6d19238b83b631088157af38585588949a",
+      "size": 3962,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/b44cff6d19238b83b631088157af38585588949a"
+    },
+    {
+      "path": "Enzoria/utils/file_reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb4f48051124314b8e4c6b525b944dc8ec8e15ac",
+      "size": 2088,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/fb4f48051124314b8e4c6b525b944dc8ec8e15ac"
+    },
+    {
+      "path": "Enzoria/utils/foldseek_util.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abe3ebf1f7dd0caed95cbe50a6f0ee6b43cb6956",
+      "size": 4237,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/abe3ebf1f7dd0caed95cbe50a6f0ee6b43cb6956"
+    },
+    {
+      "path": "Enzoria/utils/lr_scheduler.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26f43b62caca4bfa13e6b753c7c38f5796052885",
+      "size": 6600,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/26f43b62caca4bfa13e6b753c7c38f5796052885"
+    },
+    {
+      "path": "Enzoria/utils/mpr.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0459b15c01a0561c24d36aab467a2b7178c0d8c",
+      "size": 15239,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/d0459b15c01a0561c24d36aab467a2b7178c0d8c"
+    },
+    {
+      "path": "Enzoria/utils/server_tool.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ebde49120f700af0df2d8e9931175f9f0058c2f",
+      "size": 983,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/0ebde49120f700af0df2d8e9931175f9f0058c2f"
+    },
+    {
+      "path": "Enzoria/weights",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c41395d422def00fc2f1b15a0ff777d0a62feebf",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/c41395d422def00fc2f1b15a0ff777d0a62feebf"
+    },
+    {
+      "path": "Enzoria/weights/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc11781048af8bbf7524fae3894364eb6c50c5e0",
+      "size": 30,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/bc11781048af8bbf7524fae3894364eb6c50c5e0"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e6be1711f1c23157eae952f4fff376d3c076f6c",
+      "size": 2972,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/0e6be1711f1c23157eae952f4fff376d3c076f6c"
+    },
+    {
+      "path": "dataset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0b38bfe5ea4d24f7aa809f728f55604a7e260a46",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/0b38bfe5ea4d24f7aa809f728f55604a7e260a46"
+    },
+    {
+      "path": "dataset/alphafold.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ab37963a85d918aec188d05b15fce96a372e366",
+      "size": 14667,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/6ab37963a85d918aec188d05b15fce96a372e366"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f6158eff0685ed3f9746a08de90f3578a175a585",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/f6158eff0685ed3f9746a08de90f3578a175a585"
+    },
+    {
+      "path": "docs/plans",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "de778c27490f3c09b2b006a38cf48fded9784db0",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/de778c27490f3c09b2b006a38cf48fded9784db0"
+    },
+    {
+      "path": "docs/plans/2026-04-19-enzoria-renaming.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26f04ba59abc3c054af0fb3a40afffabf4a0ef78",
+      "size": 3146,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/26f04ba59abc3c054af0fb3a40afffabf4a0ef78"
+    },
+    {
+      "path": "result",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ee866bf151787f74a6ad61d414b326c65e14f300",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/ee866bf151787f74a6ad61d414b326c65e14f300"
+    },
+    {
+      "path": "result/esibank.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45535c2c1766f82d1f698fdea1e1c29f340c8aaf",
+      "size": 1853,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/45535c2c1766f82d1f698fdea1e1c29f340c8aaf"
+    },
+    {
+      "path": "train_esi_function.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f44bc3246a13fa4eebf48d116785572c81fdde4e",
+      "size": 34715,
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/f44bc3246a13fa4eebf48d116785572c81fdde4e"
+    }
+  ],
+  "truncated": false
+}

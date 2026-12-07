@@ -1,0 +1,68 @@
+{
+  "original_source": "https://www.nature.com/articles/s41586-025-09697-2",
+  "google_static_probes": [
+    {
+      "resource": "2023_brenda.tar.gz",
+      "url": "https://lh3.googleusercontent.com/d/1plXDdyUssH1W5UcZpALAVYY2U3IoCuRT",
+      "http_status": 404,
+      "response_headers": "results/final_data_completion/source_checks/drive/structure_googleusercontent.headers",
+      "headers_sha256": "7771903883dc50863889b88c80e340f0ba866dd083ddf39f8021067e785999e2"
+    },
+    {
+      "resource": "enzyme_features.lmdb",
+      "url": "https://lh3.googleusercontent.com/d/1fD6IawEthHlrK7EUWeucWGQZ6KYx7veL",
+      "http_status": 404,
+      "response_headers": "results/final_data_completion/source_checks/drive/enzyme_features.lmdb.googleusercontent.headers",
+      "headers_sha256": "11ffa33c908ce9c2490f31259b692c1d6c6dce1bd17410bbb058cdd332546ce1"
+    },
+    {
+      "resource": "reaction_features.lmdb",
+      "url": "https://lh3.googleusercontent.com/d/1TUH68lllGPvZ11lUM8TigbX4XC-Pz3pf",
+      "http_status": 404,
+      "response_headers": "results/final_data_completion/source_checks/drive/reaction_features.lmdb.googleusercontent.headers",
+      "headers_sha256": "11ffa33c908ce9c2490f31259b692c1d6c6dce1bd17410bbb058cdd332546ce1"
+    },
+    {
+      "resource": "grover_fingerprint.lmdb",
+      "url": "https://lh3.googleusercontent.com/d/14CHN_t-PqJKB2LkH9msO-UxglhrC94t-",
+      "http_status": 404,
+      "response_headers": "results/final_data_completion/source_checks/drive/grover_fingerprint.lmdb.googleusercontent.headers",
+      "headers_sha256": "bdff1391f3341a7ccd7bc77abe33c6af1dc31fc47260493e9ea767d8848bb2a6"
+    }
+  ],
+  "alternate_materials": [
+    {
+      "name": "Enzoria repository index",
+      "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/trees/main?recursive=1",
+      "local_path": "results/final_data_completion/source_checks/D04_enzoria_repository_tree.json",
+      "sha256": "605d8c4fbd51a2537e401e2156ae1f3530cb848a502a489f5bdfcded78b27a6f",
+      "bytes": 22942,
+      "classification": "result_table_only",
+      "tree_sha": "f6403fcf9a3e3b824da806ec6fc4f5299ade6cfa",
+      "matching_files": [
+        {
+          "path": "result/esibank.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "45535c2c1766f82d1f698fdea1e1c29f340c8aaf",
+          "size": 1853,
+          "url": "https://api.github.com/repos/shadowbatcode/Enzoria/git/blobs/45535c2c1766f82d1f698fdea1e1c29f340c8aaf"
+        }
+      ],
+      "reason": "Complete public Git tree has only an ESIBank result CSV among the named resources."
+    },
+    {
+      "name": "FlashBind ESIBank archive format",
+      "url": "https://api.github.com/repos/AIDD-Lab/FlashBind/contents/docs/data_process.md",
+      "local_path": "results/final_data_completion/source_checks/D04_flashbind_data_format.json",
+      "sha256": "3aa5a56508c8a43666ac302b60819b7ab45b4324c68803de07dd063a67fe07b5",
+      "bytes": 3763,
+      "classification": "derived_format_not_author_original",
+      "archive_downloaded": false,
+      "archive_inventory": "https://huggingface.co/datasets/clorf6/FlashBind/commit/4c0520b6a10628d2b5d1581b306205693c157f57",
+      "archive_declared_bytes": 49979096634,
+      "archive_declared_sha256": "f5f3497ec4ab6eab8d36559106ea020a901ea771e8c83510b746d93ea48f1bec",
+      "reason": "FlashBind documents its own docking poses, pocket indices, ESM3, TorchDrug, Morgan and UniMol features; cannot substitute for the required EZSpecificity originals."
+    }
+  ]
+}
