@@ -122,6 +122,16 @@ def current_resources():
             'local_path': rel(target), 'sha256': transfer.get('sha256', ''), 'attempt_evidence': rel(status_path),
             'reason': '' if verified else 'resumable transfer in progress or incomplete; model inputs use author tables',
             'extraction_state': 'archive_in_place' if verified else 'not_extracted'})
+    spectra_tables = SOURCE_CHECKS / 'A15_spectra_tables_verification.json'
+    for index in load(spectra_tables, []):
+        if not index.get('complete_member_crc_verified'):
+            continue
+        file = SOURCE_CHECKS / 'openadmet_spectra_tables' / index['resource']
+        resources.append({'dataset_id': 'A15', 'resource': index['resource'], 'official_link': index['official_link'],
+            'status': 'verified_complete_archive_member', 'local_path': rel(file), 'local_bytes': index['bytes'],
+            'sha256': index['sha256'], 'expected_files': 1, 'actual_files': 1,
+            'verification': f"complete member verified by provider byte range and ZIP CRC {index['member_crc32']}",
+            'extraction_state': 'extracted', 'attempt_evidence': rel(spectra_tables)})
     # Include the attachments and reference registries discovered during the task,
     # with the last actual outcome for each unchanged source filename.
     discoveries = {}
@@ -361,6 +371,10 @@ def main():
         f"A13 从作者附表确认 {run.get('A13_assay_identities_resolved_in_supplement', 0)} 个原未匹配编号的身份。"
         'Mendeley v1 与 v2 的序列表 SHA-256 相同，仍缺这些记录的确切实验序列。', '',
         'A15 另有约 8.91 GB 的公开谱图归档，完整性以源文件清单和续传状态为准。现有模型使用作者原始表和孔级读数。', '',
+        f"已从原始谱图归档独立提取化合物与板图文件，并核对 {run.get('a15_official_well_rows', 0):,} 条原作者孔级记录。"
+        f"其中 {run.get('a15_wells_linked_to_acquisition', 0):,} 条唯一关联到采集批次。"
+        f"{run.get('a15_independent_well_agreement_with_previous_crosswalk', 0):,} 个原模型配对的标准结构均得到作者孔级表确认。"
+        f"归档化合物表中的 {run.get('a15_pair_structure_disagreements', 0)} 个差异配对保留独立标记。", '',
         '- `unresolved_sequences.csv` 为需要继续核对的实验构建体。',
         '- `unresolved_compounds.csv` 与 `unresolved_reactions.csv` 保留缺项、来源和受影响行数。',
         '- `all_missing_resources.csv` 保留下载或源核查缺项与尝试记录。',

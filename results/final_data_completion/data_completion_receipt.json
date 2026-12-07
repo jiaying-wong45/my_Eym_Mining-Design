@@ -8,5 +8,13 @@
   "confirmed_reagent_rows": 2446,
   "A13_assay_identities_resolved_in_supplement": 10,
   "proposed_labels_preserved": 15,
-  "checked_native_target_inputs": 37
+  "checked_native_target_inputs": 37,
+  "a15_official_well_rows": 19344,
+  "a15_wells_linked_to_acquisition": 19344,
+  "a15_pair_structure_agreements": 2378,
+  "a15_pair_structure_disagreements": 68,
+  "a15_independent_well_agreement_with_previous_crosswalk": 2446,
+  "a15_disagreement_classes": {
+    "different_connectivity_or_combined_structure_changes": 68
+  }
 }

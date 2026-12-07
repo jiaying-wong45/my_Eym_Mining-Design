@@ -3,13 +3,18 @@
 from collections import Counter, defaultdict
 import csv
 import json
+from io import TextIOWrapper
 from hashlib import sha256
 from pathlib import Path
 import re
 import shutil
+from zipfile import ZipFile
+
+from rdkit import Chem
+from rdkit.Chem.MolStandardize import rdMolStandardize
 
 from tools.benchmark_data_completion import (
-    DATASETS, OUTPUT as PREVIOUS, ROOT, compound, digest, read_csv, reaction_quality, write_csv, write_json,
+    ASSAYS, DATASETS, OUTPUT as PREVIOUS, ROOT, compound, digest, read_csv, reaction_quality, write_csv, write_json,
 )
 
 
@@ -108,6 +113,70 @@ def checked_sources():
         if digest(PREVIOUS / name) != expected:
             raise ValueError(f'Previous verified data artifact has changed: {name}')
     return artifact
+
+
+def verify_openadmet_sources():
+    """Link the deposited acquisition annotations to the existing well-level observations."""
+    directory = SOURCE_CHECKS / 'openadmet_spectra_tables'
+    evidence = SOURCE_CHECKS / 'A15_spectra_tables_verification.json'
+    if not evidence.is_file() or not all((directory / n).is_file() for n in ('analytes.csv', 'platemap.csv')):
+        return {}
+    receipt = {r['resource']: r for r in json.loads(evidence.read_bytes())}
+    for name in ('analytes.csv', 'platemap.csv'):
+        if not receipt[name]['complete_member_crc_verified'] or digest(directory / name) != receipt[name]['sha256']:
+            raise ValueError(f'OpenADMET source member differs from its published range receipt: {name}')
+    analytes = defaultdict(set)
+    wells = defaultdict(set)
+    for row in read_csv(directory / 'analytes.csv'):
+        if parsed := compound(row['smiles']):
+            analytes[row['compound_id']].add(parsed[0])
+    for row in read_csv(directory / 'platemap.csv'):
+        key = (row['compound_id'], row['enzyme'], row['condition'], row['plate'], row['well'])
+        wells[key].add(row['acquisition'])
+    facts = defaultdict(lambda: {'well_entries': 0, 'matched_well_acquisition': 0, 'well_structure': set()})
+    with ZipFile(ASSAYS) as archive, archive.open('A15_OpenADMET_CYP/reactivity_wells.tsv') as original:
+        with TextIOWrapper(original, encoding='utf-8-sig', newline='') as stream:
+            for row in csv.DictReader(stream, delimiter='\t'):
+                key = tuple(row[field] for field in ('ocnt_batch', 'enzyme', 'condition', 'plate', 'well'))
+                item = facts[key[:2]]
+                item['well_entries'] += 1
+                item['matched_well_acquisition'] += len(wells.get(key, ())) == 1
+                if structure := compound(row['standardized_smiles']):
+                    item['well_structure'].add(structure[0])
+    comparison = []
+    processed = {r['compound_id']: r['standardized_smiles'] for r in read_csv(PREVIOUS / 'chemical_structure_mapping.csv')
+                 if r['dataset_id'] == 'A15' and r['role'] == 'substrate'}
+    for (compound_id, enzyme), detail in sorted(facts.items()):
+        raw = analytes.get(compound_id, set())
+        structures = detail.pop('well_structure')
+        unequal = bool(structures and raw and raw != structures)
+        state = 'identical_author_structure' if len(structures) == 1 and raw == structures else 'structural_representation_requires_review' if unequal else 'missing_unique_structure_crosscheck'
+        graph_reason = structure_difference(raw, structures) if unequal else ''
+        comparison.append({'compound_id': compound_id, 'enzyme': enzyme, 'canonical_structures_in_deposit': len(raw),
+            'canonical_structures_in_author_wells': len(structures), 'join_status': state, 'structure_difference_type': graph_reason,
+            'previous_inhibition_crosswalk_agrees_with_author_well': len(structures) == 1 and processed.get(compound_id) in structures,
+            **detail})
+    write_csv(OUTPUT / 'a15_well_and_structure_crosscheck.csv', comparison)
+    return {'a15_official_well_rows': sum(row['well_entries'] for row in comparison),
+            'a15_wells_linked_to_acquisition': sum(row['matched_well_acquisition'] for row in comparison),
+            'a15_pair_structure_agreements': sum(row['join_status'] == 'identical_author_structure' for row in comparison),
+            'a15_pair_structure_disagreements': sum(row['join_status'] == 'structural_representation_requires_review' for row in comparison),
+            'a15_independent_well_agreement_with_previous_crosswalk': sum(row['previous_inhibition_crosswalk_agrees_with_author_well'] for row in comparison),
+            'a15_disagreement_classes': dict(Counter(row['structure_difference_type'] for row in comparison if row['structure_difference_type']))}
+
+
+def structure_difference(left, right):
+    if len(left) != 1 or len(right) != 1:
+        return 'multiple_source_representations'
+    first, second = (Chem.MolFromSmiles(next(iter(items))) for items in (left, right))
+    uncharge = rdMolStandardize.Uncharger()
+    if Chem.MolToSmiles(uncharge.uncharge(rdMolStandardize.FragmentParent(first))) == Chem.MolToSmiles(uncharge.uncharge(rdMolStandardize.FragmentParent(second))):
+        return 'salt_or_protonation_representation'
+    Chem.RemoveStereochemistry(first)
+    Chem.RemoveStereochemistry(second)
+    if Chem.MolToSmiles(first) == Chem.MolToSmiles(second):
+        return 'stereochemistry_representation'
+    return 'different_connectivity_or_combined_structure_changes'
 
 
 def write_native_inputs(reactions):
@@ -267,7 +336,7 @@ def run():
               'new_A01_rule_derived_reaction_mappings': len(a01), 'confirmed_reagent_rows': coverage['A15']['exact_reagent'],
               'A13_assay_identities_resolved_in_supplement': len(ired_identities),
               'proposed_labels_preserved': sum(c['proposed'] for c in labels.values()),
-              'checked_native_target_inputs': len(prepared)}
+              'checked_native_target_inputs': len(prepared), **verify_openadmet_sources()}
     write_json(OUTPUT / 'data_completion_receipt.json', result)
     print(json.dumps(result))
 
