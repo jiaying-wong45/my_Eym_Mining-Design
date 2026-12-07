@@ -1,0 +1,87 @@
+{
+  "paper": "https://doi.org/10.1039/C4CC06021K",
+  "publisher_supplement_listed": true,
+  "listed_size": "1915K",
+  "supplement_bytes_verified": false,
+  "download_attempts": [
+    {
+      "entry": "publisher article landing",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2015/cc/c4cc06021k",
+      "http_status": 403,
+      "result": "http_error",
+      "complete_file_retrieved": false
+    },
+    {
+      "entry": "publisher supplemental media",
+      "url": "https://pubs.rsc.org/suppdata/c4/cc/c4cc06021k/c4cc06021k1.pdf",
+      "http_status": 403,
+      "result": "http_error",
+      "complete_file_retrieved": false
+    },
+    {
+      "entry": "publisher alternative static media",
+      "url": "https://www.rsc.org/suppdata/c4/cc/c4cc06021k/c4cc06021k1.pdf",
+      "http_status": 404,
+      "result": "http_error",
+      "complete_file_retrieved": false
+    },
+    {
+      "entry": "publisher legacy static media",
+      "url": "https://www.rsc.org/suppdata/cc/c4/c4cc06021k/c4cc06021k1.pdf",
+      "http_status": 404,
+      "result": "http_error",
+      "complete_file_retrieved": false
+    },
+    {
+      "entry": "publisher author version",
+      "url": "https://pubs.rsc.org/en/content/getauthorversionpdf/C4CC06021K",
+      "http_status": 403,
+      "result": "http_error",
+      "complete_file_retrieved": false
+    },
+    {
+      "entry": "institutional article mirror",
+      "url": "https://researchportal.northumbria.ac.uk/files/2987425/screening_method_nitrilases.pdf",
+      "http_status": 403,
+      "result": "http_error",
+      "complete_file_retrieved": false
+    },
+    {
+      "entry": "university repository file endpoint",
+      "url": "https://researchportal.northumbria.ac.uk/ws/portalfiles/portal/2987425/screening_method_nitrilases.pdf",
+      "http_status": 200,
+      "result": "published_article_verified",
+      "complete_file_retrieved": true
+    },
+    {
+      "entry": "institution repository alternate file endpoint",
+      "url": "https://northumbria.elsevierpure.com/ws/portalfiles/portal/2987425/screening_method_nitrilases.pdf",
+      "http_status": 200,
+      "result": "identical_published_article_verified",
+      "complete_file_retrieved": true
+    },
+    {
+      "entry": "RSC supplemental static URL without numeric suffix",
+      "url": "https://www.rsc.org/suppdata/c4/cc/c4cc06021k/c4cc06021k.pdf",
+      "http_status": 404,
+      "result": "http_error",
+      "complete_file_retrieved": false
+    }
+  ],
+  "available_alternate_evidence": "verified source-observation workbook and author data processing Git object",
+  "article_document": {
+    "resource": "A04 Black et al. final published article",
+    "official_link": "https://researchportal.northumbria.ac.uk/ws/portalfiles/portal/2987425/screening_method_nitrilases.pdf",
+    "alternate_retrieval": "https://northumbria.elsevierpure.com/ws/portalfiles/portal/2987425/screening_method_nitrilases.pdf",
+    "both_copies_byte_identical": true,
+    "article_doi": "10.1039/C4CC06021K",
+    "pdf_pages": 4,
+    "bytes": 254717,
+    "local_path": "results/final_data_completion/source_checks/A04_Black_published_article.pdf",
+    "sha256": "d9690d6a0a57a1e46811b4e5aeba5c119e68d6767ba7372419eaed972ac7649c",
+    "reported_total_panel_enzymes": 23,
+    "reported_panel_substrates": 38,
+    "screening_readout": "semiquantitative ammonia-related colorimetric signal",
+    "distinct_per_pair_product_identity_published_in_this_article": false
+  }
+}

@@ -407,6 +407,7 @@ def current_resources():
             resource['attempt_evidence'] += ' | ' + rel(ENDPOINT_RECHECK)
     reconcile_catnip_resources(resources)
     reconcile_ppest_resources(resources)
+    reconcile_nitrilase_resources(resources)
     corroborate_failed_asset_sources(resources)
     return sources, resources
 
@@ -462,6 +463,42 @@ def reconcile_ppest_resources(resources):
             'extraction_state': 'archive_in_place' if cached_member else 'standalone', 'attempt_evidence': rel(receipt_path)})
 
 
+def reconcile_nitrilase_resources(resources):
+    receipt_path = OUTPUT / 'a04_ordinal_reconciliation_receipt.json'
+    receipt = load(receipt_path, {})
+    for item in receipt.get('original_asset_records', []):
+        resources.append({'dataset_id': 'A04', 'resource': Path(item['member']).name, 'official_link': item['official_link'],
+            'status': 'publisher_verified', 'local_path': rel(ASSAYS) + '#' + item['member'], 'local_bytes': item['bytes'],
+            'sha256': item['sha256'], 'publisher_checksum': 'git:' + item['git_blob'], 'expected_files': 1, 'actual_files': 1,
+            'verification': 'full ZIP member matched author Git object', 'extraction_state': 'archive_in_place',
+            'attempt_evidence': rel(receipt_path)})
+    for item in receipt.get('verified_independent_resources', []):
+        path = ROOT / item['local_path']
+        if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+            raise ValueError(f'A04 source artifact differs from the verified file: {path.name}')
+        resources.append({'dataset_id': 'A04', 'resource': path.name, 'official_link': item['official_link'],
+            'status': 'verified_source_metadata', 'local_path': item['local_path'], 'local_bytes': item['bytes'],
+            'sha256': item['sha256'], 'expected_files': 1, 'actual_files': 1, 'extraction_state': 'standalone',
+            'verification': 'pinned code object or accession and exact sequence verified', 'attempt_evidence': rel(receipt_path)})
+    failed_path = SOURCE_CHECKS / 'A04_black_publisher_attempts.json'
+    failed = load(failed_path, {})
+    if article := failed.get('article_document'):
+        path = ROOT / article['local_path']
+        if path.stat().st_size != article['bytes'] or digest(path) != article['sha256']:
+            raise ValueError('A04 downloaded article differs from its verified institutional copy')
+        resources.append({'dataset_id': 'A04', 'resource': article['resource'], 'official_link': article['official_link'],
+            'local_path': article['local_path'], 'status': 'verified_publisher_document', 'local_bytes': article['bytes'],
+            'sha256': article['sha256'], 'expected_files': 1, 'actual_files': 1, 'extraction_state': 'standalone PDF',
+            'verification': f"{article['pdf_pages']} pages; two independent institutional routes returned identical article bytes",
+            'attempt_evidence': rel(failed_path)})
+    if failed and not failed['supplement_bytes_verified']:
+        resources.append({'dataset_id': 'A04', 'resource': 'Black et al. RSC supplementary PDF',
+            'official_link': failed['paper'], 'status': 'source_transfer_failed', 'expected_files': 1, 'actual_files': 0,
+            'extraction_state': 'not_extracted', 'attempt_evidence': rel(failed_path),
+            'reason': 'Publisher lists the supplement; official and alternative file requests returned HTTP 403 or 404. '
+                      'The frozen observations were reconciled using the verified workbook and curator code.'})
+
+
 def corroborate_failed_asset_sources(resources):
     corning_receipt = SOURCE_CHECKS / 'A15_corning_official_read_audit.json'
     corning = load(corning_receipt, {})
@@ -478,6 +515,20 @@ def corroborate_failed_asset_sources(resources):
         if mirror and mirror['curl_exit'] != 0:
             row['attempt_evidence'] += ' | ' + rel(archive_receipt)
             row['reason'] += f"; alternate archival lookup curl={mirror['curl_exit']}"
+    coauthor_path = SOURCE_CHECKS / 'D04_coauthor_public_scope_receipt.json'
+    coauthor = load(coauthor_path, {})
+    if coauthor:
+        for item in coauthor['verified_downloads']:
+            path = ROOT / item['local_path']
+            if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+                raise ValueError(f'D04 coauthor evidence differs from its pinned source: {path.name}')
+            resources.append({**item, 'dataset_id': 'D04', 'status': 'verified_source_metadata', 'local_bytes': item['bytes'],
+                'expected_files': 1, 'actual_files': 1, 'extraction_state': 'standalone', 'verification': 'author source directory and README',
+                'attempt_evidence': rel(coauthor_path), 'reason': coauthor['coverage']})
+        for row in resources:
+            if row['dataset_id'] == 'D04' and row['status'] == 'blocked_network':
+                row['attempt_evidence'] += ' | ' + rel(coauthor_path)
+                row['reason'] += '; the coauthor repository explicitly excludes the original full stores and structure files'
 
 
 def all_inventory(resources):
@@ -696,6 +747,7 @@ def main():
     pmc_downloads = load(SOURCE_CHECKS / 'pmc_cloud_download_receipt.json', [])
     catnip_hub = load(SOURCE_CHECKS / 'A12_catnip_hub_receipt.json', {})
     ppest = load(OUTPUT / 'b01_csiro_release_verification.json', {})
+    a04_source = load(OUTPUT / 'a04_ordinal_reconciliation_receipt.json', {})
     spectra_verified = next((row for row in resources if row['dataset_id'] == 'A15'
                              and row['status'] == 'publisher_verified'
                              and row.get('verification', '').endswith('ZIP member CRCs')), None)
@@ -723,7 +775,8 @@ def main():
         '本轮未达到全部资源和全部模型可运行的总验收条件。下载受阻、数据源身份无法落实和模型输入缺失均有独立记录。'
         'A12 的 CATNIP 发布包、A13 同版本作者源代码包、两篇论文的原始补充 PDF 已下载并校验。',
         f"A13 从作者附表确认 {run.get('A13_assay_identities_resolved_in_supplement', 0)} 个原未匹配编号的身份。"
-        'Mendeley v1 与 v2 的序列表 SHA-256 相同，仍缺这些记录的确切实验序列。', '',
+        f"Mendeley v1 与 v2 的序列表 SHA-256 相同，均没有这些编号的确切构建体序列，涉及 "
+        f"{run.get('A13_assays_with_unpublished_construct_sequence_in_source_table', 0):,} 条实验记录。", '',
         spectra_report + '现有模型使用作者原始表和孔级读数。', '',
         f"已从原始谱图归档独立提取化合物与板图文件，并核对 {run.get('a15_official_well_rows', 0):,} 条原作者孔级记录。"
         f"其中 {run.get('a15_wells_linked_to_acquisition', 0):,} 条唯一关联到采集批次。"
@@ -753,6 +806,16 @@ def main():
             '逐条证据见 `a02_author_substrate_crosswalk.csv` 与 `a02_author_structure_conflicts.csv`。'
             '复现时从下载清单的 NIST 链接获取 PDF，保存到 `source_checks/A02_nist_alditol_locants.pdf`，'
             '然后运行 `python -m tools.final_resource_data` 和 `python -m tools.final_resource_inventory`。', ''])
+    if a04_source:
+        report.extend(['## A04 Black 腈水解酶原始读数', '',
+            f"恢复 {a04_source['source_accessions']} 个公开蛋白编号和 {a04_source['source_substrates']} 种底物对应的 "
+            f"{a04_source['frozen_rows_reconciled']} 条半定量读数。"
+            f"其中 {a04_source['archived_uniparc_references']} 个已停用编号由 UniParc 历史条目确认。"
+            f"保留 {a04_source['author_sheet_maximum_disagreement_rows']} 处原始工作表与整理工作表的数值差异。"
+            '重现二值化后，既有标签逐条一致。', '',
+            f"论文报告 {a04_source['published_screen_total_enzymes']} 种酶的筛选，项目继续使用可确证序列的 18 种。"
+            '本次补入的是比色读数，未新增产物鉴定或模型预测。原论文已通过两个机构入口取得相同 PDF。'
+            '出版方补充 PDF 的失败入口已归档。', ''])
     if catnip_hub:
         report.extend(['## A12 CATNIP 文件补齐', '',
             f"作者当前发布目录的 {catnip_hub['current_release_files_verified']} 个文件全部核验。"

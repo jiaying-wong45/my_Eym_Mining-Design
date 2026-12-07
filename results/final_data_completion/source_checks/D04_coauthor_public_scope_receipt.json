@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/tjdean1/enzyme_specificity",
+  "tree_sha": "20ef078f00b3c7c0b237ad83d98cd94e4476c724",
+  "tree_entries": 179,
+  "tree_files": 149,
+  "archive_or_checkpoint_paths": [],
+  "readme_blob_sha1": "6015be4a9f69bd2629a1c75cef9312db96fa0e71",
+  "declared_data_destination": "https://doi.org/10.5281/zenodo.17861036",
+  "coverage": "Author README explicitly excludes full ESIBank, LMDBs and docking/structure-generation assets",
+  "verified_downloads": [
+    {
+      "resource": "D04 coauthor public source directory",
+      "local_path": "results/final_data_completion/source_checks/D04_author_dean_tree.json",
+      "bytes": 57144,
+      "sha256": "9e75191f44b7dbbefeb58b50e5a6b8336c0f7bde2df6cf65eaaf2f4d3bf56205",
+      "official_link": "https://api.github.com/repos/tjdean1/enzyme_specificity/git/trees/20ef078f00b3c7c0b237ad83d98cd94e4476c724?recursive=1"
+    },
+    {
+      "resource": "D04 coauthor README Git object",
+      "local_path": "results/final_data_completion/source_checks/D04_author_dean_readme.json",
+      "bytes": 4045,
+      "sha256": "de8085c96ad3a312730c974d64b33bb04b1c52ef8fc89fdc882ce206ba77596f",
+      "official_link": "https://api.github.com/repos/tjdean1/enzyme_specificity/git/blobs/6015be4a9f69bd2629a1c75cef9312db96fa0e71"
+    }
+  ]
+}

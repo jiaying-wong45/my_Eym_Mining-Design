@@ -18,6 +18,7 @@ from tools.benchmark_data_completion import (
     ASSAYS, DATASETS, OUTPUT as PREVIOUS, ROOT, compound, digest, read_csv, reaction_quality, write_csv, write_json,
 )
 from tools.final_resource_a02 import reconcile_a02
+from tools.final_resource_nitrilase import reconcile_ordinal_readouts
 from tools.final_resource_ppest import verify_ppest_release
 
 
@@ -282,6 +283,40 @@ def additional_sequence_evidence(row, lot_data, lot_certificates, ired_identitie
             **(reference if dataset == 'A14' else {})}
 
 
+def audit_unresolved_ired_sequences(rows, identities):
+    versions_path = SOURCE_CHECKS / 'A13_release_sequences_crosscheck.json'
+    if not versions_path.is_file():
+        return {}
+    member = 'A13_IRED_RedAm/mendeley_v2/IRED_sequences_cavities.csv'
+    filename = 'IRED_sequences_cavities.csv'
+    with ZipFile(ASSAYS) as archive:
+        data = archive.read(member)
+    checksum = sha256(data).hexdigest()
+    versions = {}
+    for source in json.loads(versions_path.read_bytes()):
+        entry, = [item for item in source['members'] if item[0] == filename]
+        if entry[1:] != [len(data), checksum]:
+            raise ValueError('A13 local sequence table differs from a verified author release')
+        versions[source['version']] = f"https://doi.org/10.17632/jn4sfsrz8x.{source['version']}"
+    records = list(csv.DictReader(data.decode('utf-8-sig').splitlines(), delimiter=';'))
+    present = {record['enzyme'].strip() for record in records if record['sequence'].strip()}
+    gaps = Counter()
+    for row in rows:
+        if row['dataset_id'] == 'A13':
+            gaps[row['id']] += int(row['assay_rows'])
+    if present & gaps.keys() or not gaps.keys() <= identities.keys() or set(versions) != {1, 2}:
+        raise ValueError('A13 construct availability differs from the author release and identity receipts')
+    result = {'release_dois': versions, 'release_sequence_file_sha256': checksum,
+              'source_member': member, 'unique_explicit_sequence_ids': len(present),
+              'source_identifiers_audited_but_unresolved': len(gaps), 'assay_observations_affected': sum(gaps.values()),
+              'panel_ids': [{'panel_id': key, 'assay_rows': count, 'source_alias': identities[key]['source_alias_and_organism'],
+                             'publication_appendix_page': identities[key]['appendix_page'],
+                             'exact_id_occurrences_in_versioned_sequence_table': 0}
+                            for key, count in sorted(gaps.items())]}
+    write_json(OUTPUT / 'a13_construct_sequence_availability.json', result)
+    return result
+
+
 def get_a14_parser_audit():
     path = OUTPUT / 'a14_author_structure_parser_audit.csv'
     if not path.is_file():
@@ -301,10 +336,13 @@ def run():
     cyp_references = get_cyp_references()
     ired_map = SOURCE_CHECKS / 'A13_identity_table_crosswalk.json'
     ired_identities = json.loads(ired_map.read_bytes()) if ired_map.is_file() else {}
+    sequence_gaps = read_csv(PREVIOUS / 'unresolved_sequences.csv')
+    ired_availability = audit_unresolved_ired_sequences(sequence_gaps, ired_identities)
     baseline_reactions = read_csv(PREVIOUS / 'reaction_mapping.csv')
     baseline_compounds = read_csv(PREVIOUS / 'chemical_structure_mapping.csv')
     ppest = verify_ppest_release(OUTPUT, baseline_reactions)
     a02_additions = reconcile_a02(OUTPUT, baseline_compounds, structure_difference)
+    a04_readouts = reconcile_ordinal_readouts(OUTPUT)
     a02_repaired_groups = Counter()
     a14_parser_audit = get_a14_parser_audit()
     a14_audited_groups = Counter()
@@ -405,7 +443,7 @@ def run():
                 'source': thermal['source_reference'], 'assay_rows': thermal['assay_rows']}
     shutil.copyfile(PREVIOUS / 'sequence_mapping.csv', OUTPUT / 'sequence_mapping.csv')
     write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots, lot_certificates, ired_identities, cyp_references)}
-                                                     for row in read_csv(PREVIOUS / 'unresolved_sequences.csv')])
+                                                     for row in sequence_gaps])
     if cyp_references:
         write_csv(OUTPUT / 'cyp_canonical_references.csv', [{'gene': gene, **fields} for gene, fields in sorted(cyp_references.items())])
     write_csv(OUTPUT / 'chemical_structure_mapping.csv', [*baseline_compounds, *a02_additions.values(), *added_compounds.values()])
@@ -476,9 +514,11 @@ def run():
               'A02_added_substrate_structures': len(a02_additions), 'A02_added_substrate_observations': a02_repaired,
               'A02_observations_with_substrates': coverage['A02']['substrate_structures'],
               'A02_observations_with_complete_reaction_mapping': coverage['A02']['complete_reactions'],
+              'A04_original_ordinal_observations_reconciled': a04_readouts.get('frozen_rows_reconciled', 0),
               'B01_thermal_assays_mapped_to_known_target': b01_repaired,
               'B01_summary_replicate_counts_reproduced': sum(thermal['author_summary_replicates'] for thermal in ppest.values()),
               'A13_assay_identities_resolved_in_supplement': len(ired_identities),
+              'A13_assays_with_unpublished_construct_sequence_in_source_table': ired_availability.get('assay_observations_affected', 0),
               'A14_native_only_structure_rows_audited': a14_audited,
               'A14_A15_human_cyp_references_verified': len(cyp_references),
               'A15_exact_lot_supplier_certificates_verified': len(lot_certificates),

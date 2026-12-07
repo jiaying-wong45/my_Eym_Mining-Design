@@ -1,0 +1,83 @@
+{
+  "release_dois": {
+    "1": "https://doi.org/10.17632/jn4sfsrz8x.1",
+    "2": "https://doi.org/10.17632/jn4sfsrz8x.2"
+  },
+  "release_sequence_file_sha256": "43ee82048b19111bc0f93d51500e76fbcecb7412c7ca11190c37389a472e24b1",
+  "source_member": "A13_IRED_RedAm/mendeley_v2/IRED_sequences_cavities.csv",
+  "unique_explicit_sequence_ids": 1555,
+  "source_identifiers_audited_but_unresolved": 10,
+  "assay_observations_affected": 1276,
+  "panel_ids": [
+    {
+      "panel_id": "IR0041",
+      "assay_rows": 239,
+      "source_alias": "NfRedAm Neosartorya fumigata",
+      "publication_appendix_page": 62,
+      "exact_id_occurrences_in_versioned_sequence_table": 0
+    },
+    {
+      "panel_id": "IR0068",
+      "assay_rows": 236,
+      "source_alias": "IR-59 Blastomyces dermatitidis ER-3",
+      "publication_appendix_page": 62,
+      "exact_id_occurrences_in_versioned_sequence_table": 0
+    },
+    {
+      "panel_id": "IR0096",
+      "assay_rows": 54,
+      "source_alias": "Escherichia coli",
+      "publication_appendix_page": 62,
+      "exact_id_occurrences_in_versioned_sequence_table": 0
+    },
+    {
+      "panel_id": "IR0097",
+      "assay_rows": 54,
+      "source_alias": "Candida parapsilosis",
+      "publication_appendix_page": 62,
+      "exact_id_occurrences_in_versioned_sequence_table": 0
+    },
+    {
+      "panel_id": "IR0107",
+      "assay_rows": 54,
+      "source_alias": "IRED-I Streptomyces sp. GF3546",
+      "publication_appendix_page": 62,
+      "exact_id_occurrences_in_versioned_sequence_table": 0
+    },
+    {
+      "panel_id": "IR0205",
+      "assay_rows": 54,
+      "source_alias": "pIR5",
+      "publication_appendix_page": 62,
+      "exact_id_occurrences_in_versioned_sequence_table": 0
+    },
+    {
+      "panel_id": "IR0392",
+      "assay_rows": 54,
+      "source_alias": "IR_7 Streptomyces aurantiacus",
+      "publication_appendix_page": 63,
+      "exact_id_occurrences_in_versioned_sequence_table": 0
+    },
+    {
+      "panel_id": "IR0393",
+      "assay_rows": 238,
+      "source_alias": "IRED-A Streptomyces sp. GF3587",
+      "publication_appendix_page": 63,
+      "exact_id_occurrences_in_versioned_sequence_table": 0
+    },
+    {
+      "panel_id": "IR0394",
+      "assay_rows": 54,
+      "source_alias": "IR45-W191A Streptomyces aurantiacus",
+      "publication_appendix_page": 63,
+      "exact_id_occurrences_in_versioned_sequence_table": 0
+    },
+    {
+      "panel_id": "IR0395",
+      "assay_rows": 239,
+      "source_alias": "IR2 Actinomadura madurae",
+      "publication_appendix_page": 63,
+      "exact_id_occurrences_in_versioned_sequence_table": 0
+    }
+  ]
+}

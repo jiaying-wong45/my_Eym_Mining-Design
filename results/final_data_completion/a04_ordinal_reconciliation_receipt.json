@@ -1,0 +1,116 @@
+{
+  "official_paper": "https://doi.org/10.1039/C4CC06021K",
+  "frozen_rows_reconciled": 684,
+  "source_accessions": 18,
+  "source_substrates": 38,
+  "archived_uniparc_references": 4,
+  "repeated_accessions_audited_against_unedited_columns": [
+    "Q5LLB2",
+    "Q6N284",
+    "Q89GE3"
+  ],
+  "author_sheet_maximum_disagreement_rows": 1,
+  "ordinal_score_counts": {
+    "0": 599,
+    "1": 37,
+    "2": 10,
+    "3": 6,
+    "4": 9,
+    "5": 3,
+    "6": 3,
+    "7": 5,
+    "8": 9,
+    "9": 1,
+    "10": 2
+  },
+  "binary_threshold_strict_gt": 0,
+  "published_screen_total_enzymes": 23,
+  "label_values_changed": false,
+  "original_asset_records": [
+    {
+      "member": "A04_Nitrilase/raw/nitrilase_data.xlsx",
+      "git_blob": "986bfa640aa833586d8f876bd5598c3429564854",
+      "sha256": "b49d1f997d29d5c86bf58c00f329b1bdcca08ec28aba2c02007b0e3501b66f5c",
+      "bytes": 16491,
+      "official_link": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/986bfa640aa833586d8f876bd5598c3429564854"
+    },
+    {
+      "member": "A04_Nitrilase/goldman_processed/nitrilase_binary.csv",
+      "git_blob": "6c9da7d3c556a21ff92c8c8ab5571b54c028a44e",
+      "sha256": "879af177bc6820eb0c6f6a7192ddfa0c46b177c6ee57ff143a2d68f48ddf5887",
+      "bytes": 239051,
+      "official_link": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/6c9da7d3c556a21ff92c8c8ab5571b54c028a44e"
+    },
+    {
+      "member": "A04_Nitrilase/raw/nitrilase.cdxml",
+      "git_blob": "2fb54303dfef319a8a73fc5ed9036e050c5113d4",
+      "sha256": "31c490974e1fe9901339bd2ebcd72c08df6a15560e74ee707a56f6a54b80e5fb",
+      "bytes": 79153,
+      "official_link": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/2fb54303dfef319a8a73fc5ed9036e050c5113d4"
+    }
+  ],
+  "verified_independent_resources": [
+    {
+      "local_path": "results/final_data_completion/source_checks/A04_goldman_reformat_blob.json",
+      "official_link": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/34922289890f4e4825d3b2136a180f9ef041f3a1",
+      "bytes": 3423,
+      "sha256": "1dbed1b2c2b46b546c754123f19ba96843ce473bec9a4b63d6bb5e85bf3b943c"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/A04_uniprot_accession_reference.tsv",
+      "official_link": "https://rest.uniprot.org/uniprotkb/search?query=%28accession%3AA0LKP2+OR+accession%3AA5EKU8+OR+accession%3AA5ETE9+OR+accession%3AA5MYU1+OR+accession%3AA7TP07+OR+accession%3AB4AL96+OR+accession%3AC5DH06+OR+accession%3AD1C8L7+OR+accession%3AE3HN55+OR+accession%3AF0Q9Y1+OR+accession%3AG8CXY5+OR+accession%3AP20960+OR+accession%3AQ2GR86+OR+accession%3AQ2J474+OR+accession%3AQ5LLB2+OR+accession%3AQ6N284+OR+accession%3AQ819F0+OR+accession%3AQ89GE3%29&fields=accession%2Cid%2Corganism_id%2Csequence%2Csequence_version&format=tsv&size=500",
+      "bytes": 5121,
+      "sha256": "1533f307642791736c9d2fd45b4b694f617e009f1d942cb1d8cd7f1722de91e3"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/A04_inactive_A5EKU8.json",
+      "official_link": "https://rest.uniprot.org/uniprotkb/A5EKU8.json",
+      "bytes": 252,
+      "sha256": "31f18813d58d2f38ee085b7f5ff32e5b0c96770da58038f0d702ca43c4ef329e"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/A04_uniparc_A5EKU8.json",
+      "official_link": "https://rest.uniprot.org/uniparc/UPI00005E03B2.json",
+      "bytes": 13222,
+      "sha256": "8b83d1becf4962c6963fcf9f868b557fb3580da594bcd4e73c20fd40454acfbb"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/A04_inactive_A5ETE9.json",
+      "official_link": "https://rest.uniprot.org/uniprotkb/A5ETE9.json",
+      "bytes": 252,
+      "sha256": "2a8cb2f3d4f6a41d9bc70895248bda71acb797a9eb15c4e20b3325b652caf3e0"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/A04_uniparc_A5ETE9.json",
+      "official_link": "https://rest.uniprot.org/uniparc/UPI00005DDCFF.json",
+      "bytes": 9991,
+      "sha256": "15b8d4f23f1d26aa88dbbb363b99df7bb736324aa8afea92e16bda1a23c2614c"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/A04_inactive_B4AL96.json",
+      "official_link": "https://rest.uniprot.org/uniprotkb/B4AL96.json",
+      "bytes": 252,
+      "sha256": "550c1f1277a91e3147e0fdeba240501aec8d58a16dda0c16415907bfc90c2e90"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/A04_uniparc_B4AL96.json",
+      "official_link": "https://rest.uniprot.org/uniparc/UPI00017A6AEA.json",
+      "bytes": 4708,
+      "sha256": "99b52f943065ef59f44ffd373ae93a238b374ba78f0668910de8fa3b2800ca89"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/A04_inactive_E3HN55.json",
+      "official_link": "https://rest.uniprot.org/uniprotkb/E3HN55.json",
+      "bytes": 252,
+      "sha256": "631521cb54591239f5cfcc18379cef3b99bae892069115762b3caad9d5aba132"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/A04_uniparc_E3HN55.json",
+      "official_link": "https://rest.uniprot.org/uniparc/UPI0001E776D3.json",
+      "bytes": 4141,
+      "sha256": "66b44e05e67ea2f5d1820c310d6595e45862777ddbd28f9f07addaa46de55ee7"
+    }
+  ],
+  "artifact": "a04_original_ordinal_readouts.csv",
+  "artifact_sha256": "f9f909250a4f5226cef68d2bfd4aa64bef90b501c2056092275c793c8ef33850"
+}
