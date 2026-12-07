@@ -22,6 +22,9 @@ PUBLISHED_HYDROLYSES = {
     'p-nitrophenyl beta-d-glucopyranoside', 'p-nitrophenyl beta-d-xylopyranoside',
     '4-methylumbelliferyl oleate', '4-methylumbelliferyl butyrate',
 }
+ESTER_ACIDS = {'propionate': 3, 'butyrate': 4, 'hexanoate': 6, 'octanoate': 8,
+               'decanoate': 10, 'dodecanoate': 12, 'myristate': 14}
+ESTER_ALCOHOLS = {'methyl': 1, 'ethyl': 2, 'propyl': 3}
 SOURCE_PROTOCOL = ('https://github.com/OpenADMET/Octant_CYP_blog_post/blob/'
                    '58b3d6a63d25b18bee0b68af07cf1a5b30e6cf0d/protocols/cyp_reactivity_assay.md')
 
@@ -56,6 +59,28 @@ def repair_published_hydrolysis(record):
             'raw_reaction_smiles': f'{substrate}>>{product}', 'quality': quality,
             'construction': 'author products, original multi-product delimiter restored, hydrolysis water balanced',
             'reaction_center_validation': 'author product identities and conservation; water inferred; no atom mapping'}
+
+
+def esterase_reference_reaction(record):
+    """Assign neutral-molecule target reactions for defined simple food esters."""
+    name = record.get('substrate_id', '').strip().casefold().split()
+    if len(name) != 2 or name[0] not in ESTER_ALCOHOLS or name[1] not in ESTER_ACIDS:
+        return None
+    alcohol = 'C' * ESTER_ALCOHOLS[name[0]]
+    acid = 'C' * ESTER_ACIDS[name[1]] + '(=O)O'
+    expected_ester = acid + alcohol
+    actual = compound(record.get('substrate_smiles'))
+    if not actual or actual[0] != compound(expected_ester)[0]:
+        return None
+    canonical, quality = reaction_quality(f'{actual[0]}.O>>{acid}.{alcohol}O')
+    if quality != 'element_and_charge_balanced':
+        raise ValueError('Expected conservative ester hydrolysis is not balanced')
+    return {'reaction_id': sha256(canonical.encode()).hexdigest(), 'reaction_smiles': canonical,
+            'reactants_smiles': canonical.split('>>')[0], 'product_smiles': canonical.split('>>')[1],
+            'raw_reaction_smiles': '', 'quality': quality,
+            'construction': 'rule-derived simple ester hydrolysis target; original assay uses pH indicator',
+            'reaction_center_validation': 'exact source substrate and balanced chemistry; products not confirmed by the assay',
+            'rule_reference': 'https://iubmb.qmul.ac.uk/enzyme/EC3/1/1/1.html'}
 
 
 def endpoint(dataset, record):
@@ -160,6 +185,15 @@ def run():
             if source['experiment_id'] != row['experiment_id']:
                 raise ValueError('Assay identifier no longer matches source snapshot')
             reaction_id, product_valid = row['reaction_id'], bool(row['product_smiles'])
+            if dataset == 'A01' and not reaction_id and (reference := esterase_reference_reaction(source)):
+                reaction_id = reference['reaction_id']
+                key = (dataset, row['assay_id'], row['substrate_id'], reaction_id, '')
+                entry = reactions.setdefault(key, {**reference, 'dataset_id': dataset, 'assay_id': row['assay_id'],
+                    'substrate_id': row['substrate_id'], 'rhea': '', 'ec': '', 'direction': 'rule_hydrolysis',
+                    'literature': source.get('literature'), 'source_file': row['source_file'],
+                    'source_url': row['source_url'], 'assay_rows': 0})
+                entry['assay_rows'] += 1
+                coverage[dataset]['rule_derived_reactions'] += 1
             if dataset == 'B03' and (repair := repair_published_hydrolysis(source)):
                 reaction_id = repair['reaction_id']
                 key = dataset, row['assay_id'], row['substrate_id'], reaction_id, source.get('ec')
@@ -195,14 +229,17 @@ def run():
                                                      for row in read_csv(PREVIOUS / 'unresolved_sequences.csv')])
     write_csv(OUTPUT / 'chemical_structure_mapping.csv', [*baseline_compounds, *products.values()])
     write_csv(OUTPUT / 'reaction_mapping.csv', [*baseline_reactions, *reactions.values()])
-    write_csv(OUTPUT / 'new_b03_reaction_mappings.csv', reactions.values())
+    b03 = [row for row in reactions.values() if row['dataset_id'] == 'B03']
+    a01 = [row for row in reactions.values() if row['dataset_id'] == 'A01']
+    write_csv(OUTPUT / 'new_b03_reaction_mappings.csv', b03)
+    write_csv(OUTPUT / 'new_a01_rule_derived_reactions.csv', a01)
     repaired_groups = Counter()
     for key, row in reactions.items():
-        repaired_groups[key[1], key[2], row['source_file']] += row['assay_rows']
+        repaired_groups[key[0], key[1], key[2], row['source_file']] += row['assay_rows']
     missing_reactions = []
     for row in read_csv(PREVIOUS / 'unresolved_reactions.csv'):
-        key = row['id'], row['related_id'], row['source_file']
-        if row['dataset_id'] == 'B03' and key in repaired_groups and int(row['assay_rows']) >= repaired_groups[key]:
+        key = row['dataset_id'], row['id'], row['related_id'], row['source_file']
+        if key in repaired_groups and int(row['assay_rows']) >= repaired_groups[key]:
             row['assay_rows'] = int(row['assay_rows']) - repaired_groups.pop(key)
         if int(row['assay_rows']):
             missing_reactions.append(row)
@@ -223,10 +260,11 @@ def run():
     write_csv(OUTPUT / 'unresolved_compounds.csv', missing_compounds)
     write_csv(OUTPUT / 'assay_label_counts.csv', [{ 'dataset_id': d, **{s: labels[d][s] for s in sorted(STATUS)}} for d in DATASETS])
     write_csv(OUTPUT / 'data_completion_coverage.csv', [{'dataset_id': d, **coverage[d]} for d in DATASETS])
-    prepared = write_native_inputs(baseline_reactions)
+    prepared = write_native_inputs([*baseline_reactions, *a01])
     result = {'prior_receipt_sha256': digest(PREVIOUS / 'data_standardization_receipt.json'),
-              'assays': count, 'new_B03_reaction_rows': sum(r['assay_rows'] for r in reactions.values()),
-              'new_B03_reaction_mappings': len(reactions), 'confirmed_reagent_rows': coverage['A15']['exact_reagent'],
+              'assays': count, 'new_B03_reaction_rows': sum(r['assay_rows'] for r in b03),
+              'new_B03_reaction_mappings': len(b03), 'new_A01_rule_derived_reaction_rows': sum(r['assay_rows'] for r in a01),
+              'new_A01_rule_derived_reaction_mappings': len(a01), 'confirmed_reagent_rows': coverage['A15']['exact_reagent'],
               'A13_assay_identities_resolved_in_supplement': len(ired_identities),
               'proposed_labels_preserved': sum(c['proposed'] for c in labels.values()),
               'checked_native_target_inputs': len(prepared)}

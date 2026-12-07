@@ -319,6 +319,7 @@ def main():
             '确证实验序列': int(coverage.get('exact_assay_sequences') or 0),
             '可解析底物': int(coverage.get('substrate_structures') or 0), '可解析产物': int(coverage.get('product_structures') or 0),
             '完整反应': int(coverage.get('complete_reactions') or 0),
+            '其中规则推断反应': int(coverage.get('rule_derived_reactions') or 0),
             '实验标签范围': '作者 Benchmark 标签' if d.startswith('D') else '共享 A05/A06 来源，不重复计数' if d == 'B02' else '原始端点及六类状态',
             '已验证输入的检索子集': '、'.join(validated) or '见方法表', '已有历史运行': '、'.join(old) or '见方法表',
             '源文件核查': rel(document) if document.exists() else '已查目录或官链，见下载重试记录',
@@ -344,6 +345,8 @@ def main():
         f"- 已建立 {len(records)} 组独立清单。文件级清单可按 `dataset_ids` 检查共享档案和各成员。",
         f"- 保留 {run['assays']:,} 条源实验观察。B03 新增 {run['new_B03_reaction_rows']} 条有原始产物和守恒验证的反应记录。"
         f"A15 新核对 {run['confirmed_reagent_rows']:,} 条实验的试剂与批次。作者未在协议中提供对应构建体序列。",
+        f"- A01 对 {run.get('new_A01_rule_derived_reaction_rows', 0):,} 条已确认底物的简单酯记录补充了守恒的水解目标反应。"
+        '规则推断字段独立标注；这些反应产物未计入实验确认产物。',
         f"- 恢复 {run['proposed_labels_preserved']} 条 `proposed` 标签，保留作者来源、原端点及实测数值。",
         f"- 为 {run['checked_native_target_inputs']} 个有既有实验依据的目标实际完成输入解析与 DRFP 特征生成。子集结果保留相应口径。", '',
         '## D04 ESIBank', '',
