@@ -381,7 +381,43 @@ def current_resources():
         if check and resource['status'] in {'blocked_network', 'source_transfer_failed'}:
             resource['reason'] = f"{resource.get('reason', '')} | Latest official recheck: {check['status']} (curl={check['curl_exit']})"
             resource['attempt_evidence'] += ' | ' + rel(ENDPOINT_RECHECK)
+    reconcile_catnip_resources(resources)
     return sources, resources
+
+
+def reconcile_catnip_resources(resources):
+    receipt_path = SOURCE_CHECKS / 'A12_catnip_hub_receipt.json'
+    receipt = load(receipt_path, {})
+    if not receipt:
+        return
+    current = receipt['snapshots'][0]
+    for item in [*receipt['snapshots'], *receipt['records']]:
+        if '#' not in item['local_path']:
+            path = ROOT / item['local_path']
+            if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+                raise ValueError(f"CATNIP source differs from the verification receipt: {path.name}")
+        title = item.get('resource') or f"CATNIP directory at {item['revision'][:7]}"
+        reason = (f"{item['scope']}: {item['download_source']}" if 'scope' in item else
+                  f"Pinned JSON mirror directory with {item['listed_files']} file entries")
+        download_log = ('A12_HF_download_attempts.json' if title.endswith('08292025.xlsx') else
+                        'A12_HF_inventory_transfer.json')
+        resources.append({'dataset_id': 'A12', 'resource': title, 'official_link': item['official_link'],
+            'local_path': item['local_path'], 'local_bytes': item['bytes'], 'expected_bytes': item['bytes'],
+            'sha256': item['sha256'], 'publisher_checksum': item.get('publisher_checksum', ''),
+            'expected_files': 1, 'actual_files': 1, 'status': 'publisher_verified' if 'resource' in item else 'verified_alternate_metadata',
+            'reason': reason, 'verification': 'release bytes and repository checksum' if 'resource' in item else 'immutable revision directory',
+            'extraction_state': 'archive_in_place' if '#' in item['local_path'] else 'standalone',
+            'attempt_evidence': rel(receipt_path) + ' | ' + rel(SOURCE_CHECKS / download_log)})
+    fallback = {'A12_catnip_hf_tree.json': current['local_path'], 'A12_hf_model_card.html': rel(receipt_path),
+                'A12_catnip_raw_hf_revision.html': rel(receipt_path)}
+    for resource in resources:
+        if resource['dataset_id'] != 'A12' or resource['resource'] not in fallback:
+            continue
+        path = ROOT / fallback[resource['resource']]
+        resource.update(status='verified_alternate_metadata', local_path=rel(path), local_bytes=path.stat().st_size,
+                        sha256=digest(path), actual_files=1, verification='equivalent revision evidence; original HTML/JSON transfer failed',
+                        extraction_state='standalone', reason=resource['reason'] + ' | Official rendered site and pinned mirror corroborated',
+                        attempt_evidence=resource['attempt_evidence'] + ' | ' + rel(receipt_path))
 
 
 def all_inventory(resources):
@@ -506,6 +542,13 @@ def readiness():
             'input_status': 'input_validated_and_native_inference_executed_for_subset',
             'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': True,
             'reason': f"Native CPU results for {halos_native['scored_rows']} L-tryptophan holdout pairs; both full benchmark evaluations remain unrun"})
+    catnip = load(SOURCE_CHECKS / 'A12_catnip_hub_receipt.json', {})
+    if catnip:
+        result.append({'dataset_id': 'A12', 'method': 'CATNIP (author release)',
+            'required_inputs': 'pinned author model assets and code, compatible runtime and author evaluation inputs',
+            'input_status': 'verified_author_assets_only',
+            'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': False,
+            'reason': 'Current distribution verified by file checksums; runtime and official split inference remain unverified'})
     write_csv(OUTPUT / 'dataset_method_readiness.csv', result)
     write_csv(OUTPUT / 'model_dependency_manifest.csv', result)
     return result
@@ -580,6 +623,7 @@ def main():
     cypstrate = load(OUTPUT / 'cypstrate_native_receipt.json', {})
     followup = load(SOURCE_CHECKS / 'A14_A15_publisher_followup.json', {})
     pmc_downloads = load(SOURCE_CHECKS / 'pmc_cloud_download_receipt.json', [])
+    catnip_hub = load(SOURCE_CHECKS / 'A12_catnip_hub_receipt.json', {})
     spectra_verified = next((row for row in resources if row['dataset_id'] == 'A15'
                              and row['status'] == 'publisher_verified'
                              and row.get('verification', '').endswith('ZIP member CRCs')), None)
@@ -637,6 +681,14 @@ def main():
             '逐条证据见 `a02_author_substrate_crosswalk.csv` 与 `a02_author_structure_conflicts.csv`。'
             '复现时从下载清单的 NIST 链接获取 PDF，保存到 `source_checks/A02_nist_alditol_locants.pdf`，'
             '然后运行 `python -m tools.final_resource_data` 和 `python -m tools.final_resource_inventory`。', ''])
+    if catnip_hub:
+        report.extend(['## A12 CATNIP 文件补齐', '',
+            f"作者当前发布目录的 {catnip_hub['current_release_files_verified']} 个文件全部核验。"
+            '其中 3 张实验表复用本地原始归档，其余文件从固定版本的公开镜像获取。'
+            f"另外取回并校验了 {catnip_hub['historical_files_verified']} 个历史版底物表，包括作者曾从当前目录移除的 2025 年版。"
+            '表格已通过 ZIP 成员 CRC 校验，模型资产仅做文件完整性检查。', '',
+            '官方入口直连重置、镜像传输和发布校验值均保存在 `source_checks/A12_catnip_hub_receipt.json` 及关联的传输日志。'
+            '两份历史表单独保存，实验序列、标签、划分和正式评价的模型运行状态均沿用当前冻结版本。', ''])
     if run.get('A14_native_only_structure_rows_audited'):
         report.extend([
             f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"

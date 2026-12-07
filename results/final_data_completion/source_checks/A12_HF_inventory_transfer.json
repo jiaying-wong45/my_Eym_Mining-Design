@@ -1,0 +1,65 @@
+[
+    {
+        "path":  ".gitattributes",
+        "url":  "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/.gitattributes",
+        "revision":  "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+        "http_status":  "200",
+        "curl_exit":  0,
+        "local_path":  "results/final_data_completion/source_checks/A12_HF_.gitattributes.part",
+        "bytes":  1750
+    },
+    {
+        "path":  "dataset.pkl",
+        "url":  "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/dataset.pkl",
+        "revision":  "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+        "http_status":  "200",
+        "curl_exit":  0,
+        "local_path":  "results/final_data_completion/source_checks/A12_HF_dataset.pkl.part",
+        "bytes":  109171
+    },
+    {
+        "path":  "interactions.pkl",
+        "url":  "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/interactions.pkl",
+        "revision":  "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+        "http_status":  "200",
+        "curl_exit":  0,
+        "local_path":  "results/final_data_completion/source_checks/A12_HF_interactions.pkl.part",
+        "bytes":  46590
+    },
+    {
+        "path":  "pca.pkl",
+        "url":  "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/pca.pkl",
+        "revision":  "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+        "http_status":  "200",
+        "curl_exit":  0,
+        "local_path":  "results/final_data_completion/source_checks/A12_HF_pca.pkl.part",
+        "bytes":  2191
+    },
+    {
+        "path":  "scaler.pkl",
+        "url":  "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/scaler.pkl",
+        "revision":  "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+        "http_status":  "200",
+        "curl_exit":  0,
+        "local_path":  "results/final_data_completion/source_checks/A12_HF_scaler.pkl.part",
+        "bytes":  1285
+    },
+    {
+        "path":  "scoring_formula_50_2.cb",
+        "url":  "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/scoring_formula_50_2.cb",
+        "revision":  "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+        "http_status":  "200",
+        "curl_exit":  0,
+        "local_path":  "results/final_data_completion/source_checks/A12_HF_scoring_formula_50_2.cb.part",
+        "bytes":  11040
+    },
+    {
+        "path":  "raw_data/SI_SubstrateTable_10012024.xlsx",
+        "url":  "https://hf-mirror.com/gomesgroup/catnip/resolve/ec1a9298ebf276148d58ff5265d2579ab92841cb/raw_data/SI_SubstrateTable_10012024.xlsx",
+        "revision":  "ec1a9298ebf276148d58ff5265d2579ab92841cb",
+        "http_status":  "200",
+        "curl_exit":  0,
+        "local_path":  "results/final_data_completion/source_checks/A12_HF_SI_SubstrateTable_10012024.xlsx.part",
+        "bytes":  3086497
+    }
+]

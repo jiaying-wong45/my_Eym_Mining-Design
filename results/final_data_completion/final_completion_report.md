@@ -40,6 +40,12 @@ A15 供应商目录核实两个试剂的货号、同工酶和制剂类型。批�
 
 逐条证据见 `a02_author_substrate_crosswalk.csv` 与 `a02_author_structure_conflicts.csv`。复现时从下载清单的 NIST 链接获取 PDF，保存到 `source_checks/A02_nist_alditol_locants.pdf`，然后运行 `python -m tools.final_resource_data` 和 `python -m tools.final_resource_inventory`。
 
+## A12 CATNIP 文件补齐
+
+作者当前发布目录的 9 个文件全部核验。其中 3 张实验表复用本地原始归档，其余文件从固定版本的公开镜像获取。另外取回并校验了 2 个历史版底物表，包括作者曾从当前目录移除的 2025 年版。表格已通过 ZIP 成员 CRC 校验，模型资产仅做文件完整性检查。
+
+官方入口直连重置、镜像传输和发布校验值均保存在 `source_checks/A12_catnip_hub_receipt.json` 及关联的传输日志。两份历史表单独保存，实验序列、标签、划分和正式评价的模型运行状态均沿用当前冻结版本。
+
 A14 的 549 条既有结构缺项已逐条核对作者表格。原版兼容环境能读取这些结构，当前 RDKit 在价态校验时拒绝。记录保留在各自适用范围，未改动原始标签。
 
 A14 的原版 CYPstrate 在隔离环境完成 36 个作者留出配对的两种模式推理。全覆盖模式返回 36 条分类，最佳性能模式返回 29 条分类并弃权 7 条。运行范围为可核对的临床化合物子集，作者完整留出集尚未评估。

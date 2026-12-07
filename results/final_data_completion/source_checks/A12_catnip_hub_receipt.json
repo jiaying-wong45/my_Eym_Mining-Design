@@ -1,0 +1,284 @@
+{
+  "official_current_tree": "https://huggingface.co/gomesgroup/catnip/tree/main",
+  "official_first_raw_commit": "https://huggingface.co/gomesgroup/catnip/commit/ec1a9298ebf276148d58ff5265d2579ab92841cb",
+  "official_deleted_file_commit": "https://huggingface.co/gomesgroup/catnip/commit/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+  "snapshots": [
+    {
+      "revision": "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+      "official_link": "https://huggingface.co/api/models/gomesgroup/catnip/tree/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35?recursive=true",
+      "mirror_link": "https://hf-mirror.com/api/models/gomesgroup/catnip/tree/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35?recursive=true",
+      "local_path": "results/final_data_completion/source_checks/catnip_hub/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35.json",
+      "sha256": "068afe2f426b8a88a1b9eb70bb3db0e5217e135d12accb84b0a8a743923b281e",
+      "bytes": 2034,
+      "listed_files": 9
+    },
+    {
+      "revision": "ee5b619cf746515b011f49476ea206f12e703ca1",
+      "official_link": "https://huggingface.co/api/models/gomesgroup/catnip/tree/ee5b619cf746515b011f49476ea206f12e703ca1?recursive=true",
+      "mirror_link": "https://hf-mirror.com/api/models/gomesgroup/catnip/tree/ee5b619cf746515b011f49476ea206f12e703ca1?recursive=true",
+      "local_path": "results/final_data_completion/source_checks/catnip_hub/ee5b619cf746515b011f49476ea206f12e703ca1.json",
+      "sha256": "2927b666c09d351dd885dc6ce753f5eb599c9fcf0ea411f1d5e75cdc171c69cf",
+      "bytes": 2355,
+      "listed_files": 10
+    }
+  ],
+  "records": [
+    {
+      "resource": ".gitattributes",
+      "revision": "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+      "official_link": "https://huggingface.co/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/.gitattributes",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/.gitattributes",
+      "local_path": "results/final_data_completion/source_checks/catnip_hub/.gitattributes",
+      "bytes": 1750,
+      "sha256": "6c5a87a0757cdfd86dd99811ba1a898ab3edec20d1ea870277a798d70c3135ae",
+      "publisher_checksum": "git:3ca5f337efbd2b8bae0cb629b5e22b6b5d1925df",
+      "checksum_crosschecked_on_official_site": false,
+      "download_source": "downloaded from pinned mirror",
+      "scope": "current_author_release"
+    },
+    {
+      "resource": "dataset.pkl",
+      "revision": "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+      "official_link": "https://huggingface.co/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/dataset.pkl",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/dataset.pkl",
+      "local_path": "results/final_data_completion/source_checks/catnip_hub/dataset.pkl",
+      "bytes": 109171,
+      "sha256": "3b6306a51c3b0ee7701c50b93ef9382dcedc0e44dd6dd2b4681cf8b988205c70",
+      "publisher_checksum": "sha256:3b6306a51c3b0ee7701c50b93ef9382dcedc0e44dd6dd2b4681cf8b988205c70",
+      "checksum_crosschecked_on_official_site": true,
+      "download_source": "downloaded from pinned mirror",
+      "scope": "current_author_release"
+    },
+    {
+      "resource": "interactions.pkl",
+      "revision": "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+      "official_link": "https://huggingface.co/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/interactions.pkl",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/interactions.pkl",
+      "local_path": "results/final_data_completion/source_checks/catnip_hub/interactions.pkl",
+      "bytes": 46590,
+      "sha256": "18324122c83b308ccd97fb088297092418d0ca6b769e18198c0e8416664eee83",
+      "publisher_checksum": "sha256:18324122c83b308ccd97fb088297092418d0ca6b769e18198c0e8416664eee83",
+      "checksum_crosschecked_on_official_site": true,
+      "download_source": "downloaded from pinned mirror",
+      "scope": "current_author_release"
+    },
+    {
+      "resource": "pca.pkl",
+      "revision": "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+      "official_link": "https://huggingface.co/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/pca.pkl",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/pca.pkl",
+      "local_path": "results/final_data_completion/source_checks/catnip_hub/pca.pkl",
+      "bytes": 2191,
+      "sha256": "510e6abb86cab4edc90bed8c66d7730022a19ccca358373aa49a1a88fb9794a2",
+      "publisher_checksum": "sha256:510e6abb86cab4edc90bed8c66d7730022a19ccca358373aa49a1a88fb9794a2",
+      "checksum_crosschecked_on_official_site": true,
+      "download_source": "downloaded from pinned mirror",
+      "scope": "current_author_release"
+    },
+    {
+      "resource": "raw_data/SI_EnzymeTable_10012024.xlsx",
+      "revision": "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+      "official_link": "https://huggingface.co/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/raw_data/SI_EnzymeTable_10012024.xlsx",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/raw_data/SI_EnzymeTable_10012024.xlsx",
+      "local_path": "output/测试集.zip#A12_CATNIP_BioCatSet1/raw/SI_EnzymeTable_10012024.xlsx",
+      "bytes": 366310,
+      "sha256": "0dc60393c938bd89a758f9d4f8cda4bf6e9b38cb353de89ffb433a5f85c674f9",
+      "publisher_checksum": "git:2c0d2797be845ab33c1766c4dee7851f519441e3",
+      "checksum_crosschecked_on_official_site": false,
+      "download_source": "reused verified ZIP member",
+      "scope": "current_author_release",
+      "workbook_members_crc_verified": 22,
+      "worksheet_names": [
+        "Enzyme Table",
+        "alignment_scores",
+        "Oxidation",
+        "Desaturation",
+        "Demethylation",
+        "Rearrangement"
+      ],
+      "worksheet_dimensions": {
+        "Enzyme Table": [
+          372,
+          12
+        ],
+        "alignment_scores": [
+          14469,
+          3
+        ],
+        "Oxidation": [
+          317,
+          374
+        ],
+        "Desaturation": [
+          315,
+          378
+        ],
+        "Demethylation": [
+          315,
+          148
+        ],
+        "Rearrangement": [
+          315,
+          368
+        ]
+      }
+    },
+    {
+      "resource": "raw_data/SI_ReactionTable_10012024.xlsx",
+      "revision": "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+      "official_link": "https://huggingface.co/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/raw_data/SI_ReactionTable_10012024.xlsx",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/raw_data/SI_ReactionTable_10012024.xlsx",
+      "local_path": "output/测试集.zip#A12_CATNIP_BioCatSet1/raw/SI_ReactionTable_10012024.xlsx",
+      "bytes": 85850,
+      "sha256": "0cce9d2b2ed6bd8d2820610c8661d9e57bf33ac71e8d97cfeb54d13aed3d239a",
+      "publisher_checksum": "git:0dbabd010578748d5ba4b891f5fe1310b38ce25f",
+      "checksum_crosschecked_on_official_site": false,
+      "download_source": "reused verified ZIP member",
+      "scope": "current_author_release",
+      "workbook_members_crc_verified": 19,
+      "worksheet_names": [
+        "Reaction Table",
+        "Oxidation",
+        "Desaturation",
+        "Demethylation",
+        "Rearrangement"
+      ],
+      "worksheet_dimensions": {
+        "Reaction Table": [
+          371,
+          8
+        ],
+        "Oxidation": [
+          317,
+          374
+        ],
+        "Desaturation": [
+          315,
+          378
+        ],
+        "Demethylation": [
+          315,
+          148
+        ],
+        "Rearrangement": [
+          315,
+          368
+        ]
+      }
+    },
+    {
+      "resource": "raw_data/SI_SubstrateTable_10242024.xlsx",
+      "revision": "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+      "official_link": "https://huggingface.co/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/raw_data/SI_SubstrateTable_10242024.xlsx",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/raw_data/SI_SubstrateTable_10242024.xlsx",
+      "local_path": "output/测试集.zip#A12_CATNIP_BioCatSet1/raw/SI_SubstrateTable_10242024.xlsx",
+      "bytes": 3123434,
+      "sha256": "1c16b269c640582f23674cc9f84bb9ac0aa1d7ddf0591be28eaa6de712e8282f",
+      "publisher_checksum": "sha256:1c16b269c640582f23674cc9f84bb9ac0aa1d7ddf0591be28eaa6de712e8282f",
+      "checksum_crosschecked_on_official_site": true,
+      "download_source": "reused verified ZIP member",
+      "scope": "current_author_release",
+      "workbook_members_crc_verified": 474,
+      "worksheet_names": [
+        "Summary",
+        "MORFEUS_PCs"
+      ],
+      "worksheet_dimensions": {
+        "Summary": [
+          455,
+          16
+        ],
+        "MORFEUS_PCs": [
+          454,
+          23
+        ]
+      }
+    },
+    {
+      "resource": "scaler.pkl",
+      "revision": "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+      "official_link": "https://huggingface.co/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/scaler.pkl",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/scaler.pkl",
+      "local_path": "results/final_data_completion/source_checks/catnip_hub/scaler.pkl",
+      "bytes": 1285,
+      "sha256": "b5c8fb81d89af653828df278607dc3ad5f708b07408a6f1bc99252e0b2c3c240",
+      "publisher_checksum": "sha256:b5c8fb81d89af653828df278607dc3ad5f708b07408a6f1bc99252e0b2c3c240",
+      "checksum_crosschecked_on_official_site": false,
+      "download_source": "downloaded from pinned mirror",
+      "scope": "current_author_release"
+    },
+    {
+      "resource": "scoring_formula_50_2.cb",
+      "revision": "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+      "official_link": "https://huggingface.co/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/scoring_formula_50_2.cb",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/scoring_formula_50_2.cb",
+      "local_path": "results/final_data_completion/source_checks/catnip_hub/scoring_formula_50_2.cb",
+      "bytes": 11040,
+      "sha256": "f9cd552d4d34bbed9f1d23d5cebe823c73313f9522c2f89aea0d88bddba33545",
+      "publisher_checksum": "git:005a753682d12c5ab1a5fb8a637da52e135ce1e7",
+      "checksum_crosschecked_on_official_site": false,
+      "download_source": "downloaded from pinned mirror",
+      "scope": "current_author_release"
+    },
+    {
+      "resource": "raw_data/SI_SubstrateTable_08292025.xlsx",
+      "revision": "ee5b619cf746515b011f49476ea206f12e703ca1",
+      "official_link": "https://huggingface.co/gomesgroup/catnip/resolve/ee5b619cf746515b011f49476ea206f12e703ca1/raw_data/SI_SubstrateTable_08292025.xlsx",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ee5b619cf746515b011f49476ea206f12e703ca1/raw_data/SI_SubstrateTable_08292025.xlsx",
+      "local_path": "results/final_data_completion/source_checks/catnip_hub/SI_SubstrateTable_08292025.xlsx",
+      "bytes": 3123951,
+      "sha256": "0bd90b9cc6f444a10094f9c86a1d6d4d39e4cba6f0f13b307cd5d69cb93be6f2",
+      "publisher_checksum": "sha256:0bd90b9cc6f444a10094f9c86a1d6d4d39e4cba6f0f13b307cd5d69cb93be6f2",
+      "checksum_crosschecked_on_official_site": false,
+      "download_source": "downloaded from pinned mirror",
+      "scope": "historical_only",
+      "workbook_members_crc_verified": 474,
+      "worksheet_names": [
+        "Summary",
+        "MORFEUS_PCs"
+      ],
+      "worksheet_dimensions": {
+        "Summary": [
+          455,
+          16
+        ],
+        "MORFEUS_PCs": [
+          454,
+          23
+        ]
+      }
+    },
+    {
+      "resource": "raw_data/SI_SubstrateTable_10012024.xlsx",
+      "revision": "ec1a9298ebf276148d58ff5265d2579ab92841cb",
+      "official_link": "https://huggingface.co/gomesgroup/catnip/resolve/ec1a9298ebf276148d58ff5265d2579ab92841cb/raw_data/SI_SubstrateTable_10012024.xlsx",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ec1a9298ebf276148d58ff5265d2579ab92841cb/raw_data/SI_SubstrateTable_10012024.xlsx",
+      "local_path": "results/final_data_completion/source_checks/catnip_hub/SI_SubstrateTable_10012024.xlsx",
+      "bytes": 3086497,
+      "sha256": "6bc471c4c2fcb6f45bc6a8d5526e1f9240387a7ed7db5d9f873dfd958247de05",
+      "publisher_checksum": "sha256:6bc471c4c2fcb6f45bc6a8d5526e1f9240387a7ed7db5d9f873dfd958247de05",
+      "checksum_crosschecked_on_official_site": true,
+      "download_source": "downloaded from pinned mirror",
+      "scope": "historical_only",
+      "workbook_members_crc_verified": 474,
+      "worksheet_names": [
+        "Summary",
+        "MORFEUS_PCs"
+      ],
+      "worksheet_dimensions": {
+        "Summary": [
+          456,
+          16
+        ],
+        "MORFEUS_PCs": [
+          230,
+          28
+        ]
+      }
+    }
+  ],
+  "current_release_files_verified": 9,
+  "historical_files_verified": 2,
+  "original_assets_deserialized_or_executed": false,
+  "experimental_sequences_or_assays_changed": false
+}

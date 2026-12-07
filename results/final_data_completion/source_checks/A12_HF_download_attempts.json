@@ -1,0 +1,26 @@
+[
+    {
+        "artifact":  "current_substrate_mirror",
+        "url":  "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/raw_data/SI_SubstrateTable_10242024.xlsx",
+        "http_status":  "000",
+        "curl_exit":  28,
+        "bytes":  0,
+        "sha256":  ""
+    },
+    {
+        "artifact":  "historical_substrate_official",
+        "url":  "https://huggingface.co/gomesgroup/catnip/resolve/ee5b619cf746515b011f49476ea206f12e703ca1/raw_data/SI_SubstrateTable_08292025.xlsx",
+        "http_status":  "000",
+        "curl_exit":  35,
+        "bytes":  0,
+        "sha256":  ""
+    },
+    {
+        "artifact":  "historical_substrate_mirror",
+        "url":  "https://hf-mirror.com/gomesgroup/catnip/resolve/ee5b619cf746515b011f49476ea206f12e703ca1/raw_data/SI_SubstrateTable_08292025.xlsx",
+        "http_status":  "200",
+        "curl_exit":  0,
+        "bytes":  3123951,
+        "sha256":  "0bd90b9cc6f444a10094f9c86a1d6d4d39e4cba6f0f13b307cd5d69cb93be6f2"
+    }
+]
