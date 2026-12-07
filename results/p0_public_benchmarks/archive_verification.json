@@ -7,7 +7,8 @@
         "source": "https://zenodo.org/api/records/13635807/files/cleaned_uniprot_rhea.tsv/content",
         "expected_bytes": 87396123,
         "publisher_md5": "669bdd627c946114e87f06bffb4f33d9",
-        "status": "pending"
+        "status": "verified",
+        "sha256": "c2d1807562e1e296796820499733bdacab8d4e18ce753e499be558512a927359"
       },
       {
         "filename": "deepchem_vocab.txt",
@@ -54,7 +55,8 @@
         "source": "https://zenodo.org/api/records/13635807/files/saprot_seq.pt/content",
         "expected_bytes": 121535221,
         "publisher_md5": "d3dc7341c26e1258b0293a524d293df1",
-        "status": "pending"
+        "status": "verified",
+        "sha256": "317f06e259f532a697a8f1caba26eabcdf97fdce50d02e2e1ce5c1420f805a03"
       },
       {
         "filename": "time_split.zip",
@@ -77,7 +79,8 @@
         "source": "https://zenodo.org/api/records/13635807/files/uniprot_rhea.tsv/content",
         "expected_bytes": 100738213,
         "publisher_md5": "5b9d384c96a597680b140c3a333f1600",
-        "status": "pending"
+        "status": "verified",
+        "sha256": "db5dcc35c764ed1a1813102cb7d0785ad738d2acd13aadee4a4eb48cc10c8833"
       }
     ]
   },
