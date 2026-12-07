@@ -1,0 +1,62 @@
+{
+  "IR0041": {
+    "source_alias_and_organism": "NfRedAm Neosartorya fumigata",
+    "appendix_page": 62,
+    "source": "A13 Nature supplement Table S30",
+    "proof": "author reports assay identity; panel FASTA still unresolved"
+  },
+  "IR0068": {
+    "source_alias_and_organism": "IR-59 Blastomyces dermatitidis ER-3",
+    "appendix_page": 62,
+    "source": "A13 Nature supplement Table S30",
+    "proof": "author reports assay identity; panel FASTA still unresolved"
+  },
+  "IR0096": {
+    "source_alias_and_organism": "Escherichia coli",
+    "appendix_page": 62,
+    "source": "A13 Nature supplement Table S30",
+    "proof": "author reports assay identity; panel FASTA still unresolved"
+  },
+  "IR0097": {
+    "source_alias_and_organism": "Candida parapsilosis",
+    "appendix_page": 62,
+    "source": "A13 Nature supplement Table S30",
+    "proof": "author reports assay identity; panel FASTA still unresolved"
+  },
+  "IR0107": {
+    "source_alias_and_organism": "IRED-I Streptomyces sp. GF3546",
+    "appendix_page": 62,
+    "source": "A13 Nature supplement Table S30",
+    "proof": "author reports assay identity; panel FASTA still unresolved"
+  },
+  "IR0205": {
+    "source_alias_and_organism": "pIR5",
+    "appendix_page": 62,
+    "source": "A13 Nature supplement Table S30",
+    "proof": "author reports assay identity; panel FASTA still unresolved"
+  },
+  "IR0392": {
+    "source_alias_and_organism": "IR_7 Streptomyces aurantiacus",
+    "appendix_page": 63,
+    "source": "A13 Nature supplement Table S30",
+    "proof": "author reports assay identity; panel FASTA still unresolved"
+  },
+  "IR0393": {
+    "source_alias_and_organism": "IRED-A Streptomyces sp. GF3587",
+    "appendix_page": 63,
+    "source": "A13 Nature supplement Table S30",
+    "proof": "author reports assay identity; panel FASTA still unresolved"
+  },
+  "IR0394": {
+    "source_alias_and_organism": "IR45-W191A Streptomyces aurantiacus",
+    "appendix_page": 63,
+    "source": "A13 Nature supplement Table S30",
+    "proof": "author reports assay identity; panel FASTA still unresolved"
+  },
+  "IR0395": {
+    "source_alias_and_organism": "IR2 Actinomadura madurae",
+    "appendix_page": 63,
+    "source": "A13 Nature supplement Table S30",
+    "proof": "author reports assay identity; panel FASTA still unresolved"
+  }
+}

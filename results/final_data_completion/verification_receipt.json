@@ -6,12 +6,12 @@
   "official_ESIBank_splits": 48,
   "native_ESIBank_weights_loaded": 5,
   "artifacts": {
-    "dataset_download_manifest.csv": "f8701e9f8d02a8e872c1b12c8a10308d8271ce2a54c35a94a06eb09f6f0b6f6e",
-    "file_level_inventory.csv": "48e15e37781d058f9083a99bfc6b31c7212b5c3fe13e708186367b0a99d16397",
+    "dataset_download_manifest.csv": "5b76ce2dd8fcce4112915e3453090e0f6c429060b90018a433539cbdbdfc3f73",
+    "file_level_inventory.csv": "60de32d3706e74a78c99aef62236e546e654072bc253c5be20f179b15496320c",
     "assay_label_audit.csv": "aed2c13635d8bd99e8135f1b8263347344f9a4186759ae8627d481a5329915cd",
     "dataset_method_readiness.csv": "02704444b743ad60db42e063473a9cc5a58b5d776ca1f33abec8b652458b70fd",
-    "all_missing_resources.csv": "9deed51aa2c8d6d666a0390609513d78f4957dc787cb8099d32fa389db42ce2c",
-    "final_completion_report.md": "e0819284912ac947d577920d94faf4f7ff504e3d7af199b04e002a6828d84f50",
-    "24组最终资源验收.xlsx": "4e4c1ce9b718fbc30e6c74ff364c12cf420772df1eafb7ee5c9dac2f63e94400"
+    "all_missing_resources.csv": "458c0c485d10048dff341c250b6eedb783152bed80b41c7c23e2e081f281b9d9",
+    "final_completion_report.md": "2b8ac200a77263553621ade363eefdb7a1a9bc3a75f3cdd70c63e27ab8f2033c",
+    "24组最终资源验收.xlsx": "974d26770285a23638849d1349df5600cd94d02a31821486e5e5ab0d5025c700"
   }
 }

@@ -138,7 +138,7 @@
       "expected_bytes": 8909457672,
       "publisher_checksum": "md5:0f24b0f7870ca29735ea04ec67e922be",
       "expected_files": 1,
-      "local_bytes": 109051904,
+      "local_bytes": 1275068416,
       "actual_files": 0,
       "status": "range_verified_incomplete",
       "local_path": "results/final_data_completion/source_checks/openadmet_raw_spectra/20260424_CYP3A4,2J2_1300-CBR-cpds.zip",

@@ -114,14 +114,19 @@ def write_native_inputs(reactions):
     return prepared
 
 
-def additional_sequence_evidence(row, lot_data):
+def additional_sequence_evidence(row, lot_data, ired_identities):
     dataset, enzyme = row['dataset_id'], row['id']
     if dataset == 'A15' and enzyme in lot_data:
         catalogue, lot = lot_data[enzyme]
         return {'exact_source_identity': f'DLS Gentest Supersomes, human {enzyme}, catalogue {catalogue}, lot {lot}',
                 'evidence': SOURCE_PROTOCOL,
                 'outcome': 'confirmed assay reagent; lot-specific construct sequence not supplied'}
-    evidence = {'A12': ('https://pmc.ncbi.nlm.nih.gov/articles/PMC12488478/', 'author accession retained; exact experimental construct unresolved'),
+    if dataset == 'A13' and enzyme in ired_identities:
+        identity = ired_identities[enzyme]
+        return {'exact_source_identity': identity['source_alias_and_organism'],
+                'evidence': f"Nature Communications supplementary Table S30, PDF page {identity['appendix_page']}",
+                'outcome': 'author assay identity confirmed; release v1 and v2 do not resolve the exact sequence'}
+    evidence = {'A12': ('https://pmc.ncbi.nlm.nih.gov/articles/PMC12488478/', 'author Supplementary Table S4 confirms source accession where available; actual experimental sequence not supplied there'),
                 'A13': ('https://doi.org/10.17632/jn4sfsrz8x.2', 'author sequence table checked by exact enzyme identifier'),
                 'A14': ('https://doi.org/10.3390/molecules26154678', 'human isoform known; source assays do not establish a shared construct')}
     link, outcome = evidence.get(dataset, ('', row['reason']))
@@ -132,6 +137,8 @@ def run():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     checked = checked_sources()
     lots = protein_lots()
+    ired_map = SOURCE_CHECKS / 'A13_identity_table_crosswalk.json'
+    ired_identities = json.loads(ired_map.read_bytes()) if ired_map.is_file() else {}
     baseline_reactions = read_csv(PREVIOUS / 'reaction_mapping.csv')
     baseline_compounds = read_csv(PREVIOUS / 'chemical_structure_mapping.csv')
     labels = defaultdict(Counter)
@@ -184,7 +191,7 @@ def run():
     if count != checked['normalized_observations']:
         raise ValueError('Historical assay observation count changed')
     shutil.copyfile(PREVIOUS / 'sequence_mapping.csv', OUTPUT / 'sequence_mapping.csv')
-    write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots)}
+    write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots, ired_identities)}
                                                      for row in read_csv(PREVIOUS / 'unresolved_sequences.csv')])
     write_csv(OUTPUT / 'chemical_structure_mapping.csv', [*baseline_compounds, *products.values()])
     write_csv(OUTPUT / 'reaction_mapping.csv', [*baseline_reactions, *reactions.values()])
@@ -220,6 +227,7 @@ def run():
     result = {'prior_receipt_sha256': digest(PREVIOUS / 'data_standardization_receipt.json'),
               'assays': count, 'new_B03_reaction_rows': sum(r['assay_rows'] for r in reactions.values()),
               'new_B03_reaction_mappings': len(reactions), 'confirmed_reagent_rows': coverage['A15']['exact_reagent'],
+              'A13_assay_identities_resolved_in_supplement': len(ired_identities),
               'proposed_labels_preserved': sum(c['proposed'] for c in labels.values()),
               'checked_native_target_inputs': len(prepared)}
     write_json(OUTPUT / 'data_completion_receipt.json', result)

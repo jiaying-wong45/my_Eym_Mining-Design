@@ -3,8 +3,8 @@
   "official_reference": "https://doi.org/10.17632/jn4sfsrz8x.2",
   "summary": {
     "数据集": "A13",
-    "原始数据及档案内文件": 29933,
-    "配套下载和证据项": 9,
+    "原始数据及档案内文件": 29935,
+    "配套下载和证据项": 12,
     "实验记录": 27866,
     "作者评估范围": "",
     "确证实验序列": 26590,
@@ -15,7 +15,7 @@
     "已验证输入的检索子集": "见方法表",
     "已有历史运行": "见方法表",
     "源文件核查": "results/final_data_completion/source_checks/A13_github_release_tree.json",
-    "下载受阻资源数": 3
+    "下载受阻资源数": 2
   },
   "resources": [
     {
@@ -101,29 +101,29 @@
       "dataset_id": "A13",
       "resource": "A13_ired_paper_supplement.pdf",
       "official_link": "https://static-content.springer-cdn.net/esm/art%3A10.1038%2Fs41467-026-76869-7/MediaObjects/41467_2026_76869_MOESM1_ESM.pdf",
-      "status": "source_transfer_failed",
-      "local_path": "results/final_data_completion/source_checks/A13_ired_paper_supplement.pdf",
-      "sha256": "",
-      "local_bytes": 0,
+      "status": "verified_alternate_release",
+      "local_path": "results/final_data_completion/source_checks/A13_nature_media_supplement.pdf",
+      "sha256": "98f03ba2a99d077636b3dbdc762e7a3b3e2b4dee3b3af0e6a95c20389221b317",
+      "local_bytes": 41038259,
       "expected_files": 1,
-      "actual_files": 0,
-      "extraction_state": "not_extracted",
+      "actual_files": 1,
+      "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/first_official_downloads.json",
-      "reason": "curl: (6) Could not resolve host: static-content.springer-cdn.net"
+      "reason": ""
     },
     {
       "dataset_id": "A13",
       "resource": "A13_PMC_supplement.pdf",
       "official_link": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13594329/bin/41467_2026_76869_MOESM1_ESM.pdf",
-      "status": "source_transfer_failed",
-      "local_path": "results/final_data_completion/source_checks/A13_PMC_supplement.pdf",
-      "sha256": "",
-      "local_bytes": 0,
+      "status": "verified_alternate_release",
+      "local_path": "results/final_data_completion/source_checks/A13_nature_media_supplement.pdf",
+      "sha256": "98f03ba2a99d077636b3dbdc762e7a3b3e2b4dee3b3af0e6a95c20389221b317",
+      "local_bytes": 41038259,
       "expected_files": 1,
-      "actual_files": 0,
-      "extraction_state": "not_extracted",
+      "actual_files": 1,
+      "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/second_official_downloads.json",
-      "reason": "unexpected response content"
+      "reason": ""
     },
     {
       "dataset_id": "A13",
@@ -141,6 +141,34 @@
     },
     {
       "dataset_id": "A13",
+      "resource": "A13_nature_media_supplement.pdf",
+      "official_link": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-026-76869-7/MediaObjects/41467_2026_76869_MOESM1_ESM.pdf",
+      "status": "verified_source_metadata",
+      "local_path": "results/final_data_completion/source_checks/A13_nature_media_supplement.pdf",
+      "sha256": "98f03ba2a99d077636b3dbdc762e7a3b3e2b4dee3b3af0e6a95c20389221b317",
+      "local_bytes": 41038259,
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/publisher_supplement_fallbacks.json",
+      "reason": ""
+    },
+    {
+      "dataset_id": "A13",
+      "resource": "A13_europepmc_supplements.zip",
+      "official_link": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13594329/supplementaryFiles",
+      "status": "source_transfer_failed",
+      "local_path": "results/final_data_completion/source_checks/A13_europepmc_supplements.zip",
+      "sha256": "",
+      "local_bytes": 0,
+      "expected_files": 1,
+      "actual_files": 0,
+      "extraction_state": "not_extracted",
+      "attempt_evidence": "results/final_data_completion/source_checks/publisher_supplement_fallbacks.json",
+      "reason": "curl: (22) The requested URL returned error: 500"
+    },
+    {
+      "dataset_id": "A13",
       "resource": "A13_github_release_tree.json",
       "official_link": "https://doi.org/10.17632/jn4sfsrz8x.2",
       "status": "verified_source_metadata",
@@ -152,6 +180,20 @@
       "verification": "parsed source index or author metadata",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/A13_github_release_tree.json"
+    },
+    {
+      "dataset_id": "A13",
+      "resource": "Mendeley v1/v2 sequence inventories",
+      "official_link": "https://doi.org/10.17632/jn4sfsrz8x.2",
+      "status": "verified_source_metadata",
+      "local_path": "results/final_data_completion/source_checks/A13_release_sequences_crosscheck.json",
+      "local_bytes": 737,
+      "sha256": "f1696a1137615d9ad958c63c0c9bf34b0a2875a51f969c30ba08e33921df8f37",
+      "expected_files": 1,
+      "actual_files": 1,
+      "verification": "versions have identical published sequence table SHA-256",
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/A13_release_sequences_crosscheck.json"
     }
   ],
   "file_inventory_selector": "A13",

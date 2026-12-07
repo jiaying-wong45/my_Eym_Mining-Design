@@ -1,0 +1,42 @@
+[
+  {
+    "resource": "A13_release_codeload.zip",
+    "url": "https://codeload.github.com/saberger/Screening_for_Generality/zip/a773a01b8a067665b364724f5f09de2c3ec475f5",
+    "status": "verified_downloaded",
+    "bytes": 96088752,
+    "error": "",
+    "verification": "CRC read and 29923 Git blob SHA-1s verified against pinned source tree"
+  },
+  {
+    "resource": "A15_raw_spectra.zip.tail",
+    "url": "https://zenodo.org/api/records/21463034/files/20260424_CYP3A4,2J2_1300-CBR-cpds.zip/content",
+    "status": "range_verified_incomplete",
+    "bytes": 65536,
+    "error": "curl: (22) The requested URL returned error: 500",
+    "verification": "publisher byte range only; complete raw archive not present"
+  },
+  {
+    "resource": "A13_publisher_supplement.pdf",
+    "url": "https://static-content.springer-cdn.net/esm/art%3A10.1038%2Fs41467-026-76869-7/MediaObjects/41467_2026_76869_MOESM1_ESM.pdf",
+    "status": "transfer_unresolved",
+    "bytes": 0,
+    "error": "curl: (6) Could not resolve host: static-content.springer-cdn.net\ncurl: (6) Could not resolve host: static-content.springer-cdn.net\ncurl: (6) Could not resolve host: static-content.springer-cdn.net",
+    "verification": ""
+  },
+  {
+    "resource": "A12_publisher_supplement.pdf",
+    "url": "https://static-content.springer-cdn.net/esm/art%3A10.1038%2Fs41586-025-09519-5/MediaObjects/41586_2025_9519_MOESM1_ESM.pdf",
+    "status": "transfer_unresolved",
+    "bytes": 0,
+    "error": "curl: (6) Could not resolve host: static-content.springer-cdn.net\ncurl: (6) Could not resolve host: static-content.springer-cdn.net\ncurl: (6) Could not resolve host: static-content.springer-cdn.net",
+    "verification": ""
+  },
+  {
+    "resource": "A13_author_readme.md",
+    "url": "https://raw.githubusercontent.com/saberger/Screening_for_Generality/a773a01b8a067665b364724f5f09de2c3ec475f5/README.md",
+    "status": "transfer_unresolved",
+    "bytes": 0,
+    "error": "curl: (56) Recv failure: Connection was reset",
+    "verification": ""
+  }
+]

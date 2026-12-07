@@ -1,0 +1,34 @@
+[
+  {
+    "version": 1,
+    "folder": "sequences",
+    "members": [
+      [
+        "IRED_sequences_cavities.csv",
+        495119,
+        "43ee82048b19111bc0f93d51500e76fbcecb7412c7ca11190c37389a472e24b1"
+      ],
+      [
+        "README.txt",
+        1103,
+        "ba94068c239e37dcd8b60db406144a0a7fc89f3f584e85d4f75e16dd9104bc84"
+      ]
+    ]
+  },
+  {
+    "version": 2,
+    "folder": "sequences",
+    "members": [
+      [
+        "IRED_sequences_cavities.csv",
+        495119,
+        "43ee82048b19111bc0f93d51500e76fbcecb7412c7ca11190c37389a472e24b1"
+      ],
+      [
+        "README.txt",
+        1103,
+        "ba94068c239e37dcd8b60db406144a0a7fc89f3f584e85d4f75e16dd9104bc84"
+      ]
+    ]
+  }
+]

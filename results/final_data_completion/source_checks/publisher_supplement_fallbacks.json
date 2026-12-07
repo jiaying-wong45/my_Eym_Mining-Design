@@ -1,0 +1,26 @@
+[
+  {
+    "resource": "A12_nature_media_supplement.pdf",
+    "url": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-025-09519-5/MediaObjects/41586_2025_9519_MOESM1_ESM.pdf",
+    "downloaded": true,
+    "error": ""
+  },
+  {
+    "resource": "A13_nature_media_supplement.pdf",
+    "url": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-026-76869-7/MediaObjects/41467_2026_76869_MOESM1_ESM.pdf",
+    "downloaded": true,
+    "error": ""
+  },
+  {
+    "resource": "A12_europepmc_supplements.zip",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12488478/supplementaryFiles",
+    "downloaded": true,
+    "error": ""
+  },
+  {
+    "resource": "A13_europepmc_supplements.zip",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13594329/supplementaryFiles",
+    "downloaded": false,
+    "error": "curl: (22) The requested URL returned error: 500"
+  }
+]

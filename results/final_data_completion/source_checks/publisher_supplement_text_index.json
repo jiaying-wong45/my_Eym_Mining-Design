@@ -1,0 +1,193 @@
+[
+  {
+    "dataset": "A12",
+    "file": "A12_nature_media_supplement.pdf",
+    "pages": 775,
+    "pages_mentioning_missing_ids": {},
+    "contextual_matches": {
+      "construct": [
+        8,
+        22,
+        532,
+        774
+      ],
+      "jgi": [
+        8,
+        532,
+        533
+      ],
+      "uniprot": [
+        11,
+        20,
+        469,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        758,
+        760,
+        762
+      ],
+      "accession": [
+        532
+      ],
+      "genbank": [
+        533,
+        534
+      ],
+      "amino acid sequence": [
+        746
+      ]
+    },
+    "query_hits": {
+      "construct": 4,
+      "jgi": 23,
+      "uniprot": 297,
+      "accession": 2,
+      "genbank": 2,
+      "amino acid sequence": 1
+    }
+  },
+  {
+    "dataset": "A13",
+    "file": "A13_nature_media_supplement.pdf",
+    "pages": 392,
+    "pages_mentioning_missing_ids": {
+      "IR0041": [
+        20,
+        21,
+        25,
+        29,
+        30,
+        31,
+        33,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        49,
+        50,
+        51,
+        52,
+        53,
+        62,
+        67,
+        134,
+        141,
+        151,
+        152,
+        186,
+        187,
+        191,
+        202,
+        206,
+        229
+      ],
+      "IR0068": [
+        31,
+        32,
+        33,
+        39,
+        40,
+        41,
+        42,
+        49,
+        50,
+        51,
+        53,
+        62,
+        67,
+        190,
+        205,
+        218
+      ],
+      "IR0395": [
+        33,
+        38,
+        40,
+        44,
+        48,
+        49,
+        52,
+        63,
+        68
+      ],
+      "IR0392": [
+        37,
+        63,
+        68
+      ],
+      "IR0107": [
+        39,
+        62,
+        68
+      ],
+      "IR0393": [
+        42,
+        45,
+        51,
+        63,
+        68,
+        220
+      ],
+      "IR0205": [
+        62,
+        68
+      ],
+      "IR0097": [
+        62,
+        68
+      ],
+      "IR0096": [
+        62,
+        67
+      ],
+      "IR0394": [
+        63,
+        68
+      ]
+    },
+    "contextual_matches": {
+      "construct": [
+        1,
+        17,
+        61
+      ],
+      "supplementary data": [
+        1,
+        3
+      ],
+      "accession": [
+        11
+      ],
+      "protein sequences": [
+        58
+      ],
+      "fasta": [
+        58,
+        61,
+        65
+      ],
+      "jgi": [
+        61
+      ]
+    },
+    "query_hits": {
+      "construct": 3,
+      "supplementary data": 2,
+      "accession": 1,
+      "protein sequences": 2,
+      "fasta": 3,
+      "jgi": 1
+    }
+  }
+]

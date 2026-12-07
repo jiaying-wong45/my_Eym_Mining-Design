@@ -3,8 +3,8 @@
   "official_reference": "https://huggingface.co/gomesgroup/catnip/tree/main/raw_data",
   "summary": {
     "数据集": "A12",
-    "原始数据及档案内文件": 62,
-    "配套下载和证据项": 9,
+    "原始数据及档案内文件": 76,
+    "配套下载和证据项": 11,
     "实验记录": 356,
     "作者评估范围": "",
     "确证实验序列": 0,
@@ -15,7 +15,7 @@
     "已验证输入的检索子集": "见方法表",
     "已有历史运行": "见方法表",
     "源文件核查": "results/final_data_completion/source_checks/A12_catnip_git_tree.json",
-    "下载受阻资源数": 5
+    "下载受阻资源数": 4
   },
   "resources": [
     {
@@ -83,15 +83,15 @@
       "dataset_id": "A12",
       "resource": "A12_PMC_supplement.pdf",
       "official_link": "https://pmc.ncbi.nlm.nih.gov/articles/instance/12488478/bin/41586_2025_9519_MOESM1_ESM.pdf",
-      "status": "source_transfer_failed",
-      "local_path": "results/final_data_completion/source_checks/A12_PMC_supplement.pdf",
-      "sha256": "",
-      "local_bytes": 0,
+      "status": "verified_alternate_release",
+      "local_path": "results/final_data_completion/source_checks/A12_nature_media_supplement.pdf",
+      "sha256": "3eb6517922d68c4ec7701aa394a2be02a8c0663498117c75c2626e6f7141a29f",
+      "local_bytes": 28421131,
       "expected_files": 1,
-      "actual_files": 0,
-      "extraction_state": "not_extracted",
+      "actual_files": 1,
+      "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/second_official_downloads.json",
-      "reason": "unexpected response content"
+      "reason": ""
     },
     {
       "dataset_id": "A12",
@@ -134,6 +134,34 @@
       "extraction_state": "not_extracted",
       "attempt_evidence": "results/final_data_completion/source_checks/corrected_source_probes.json",
       "reason": "curl: (35) Recv failure: Connection was reset"
+    },
+    {
+      "dataset_id": "A12",
+      "resource": "A12_nature_media_supplement.pdf",
+      "official_link": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-025-09519-5/MediaObjects/41586_2025_9519_MOESM1_ESM.pdf",
+      "status": "verified_source_metadata",
+      "local_path": "results/final_data_completion/source_checks/A12_nature_media_supplement.pdf",
+      "sha256": "3eb6517922d68c4ec7701aa394a2be02a8c0663498117c75c2626e6f7141a29f",
+      "local_bytes": 28421131,
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/publisher_supplement_fallbacks.json",
+      "reason": ""
+    },
+    {
+      "dataset_id": "A12",
+      "resource": "A12_europepmc_supplements.zip",
+      "official_link": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12488478/supplementaryFiles",
+      "status": "verified_source_metadata",
+      "local_path": "results/final_data_completion/source_checks/A12_europepmc_supplements.zip",
+      "sha256": "d22870242d931ccd8edadbba237d10d5cc4e71469e7319a35f3b450b056757ba",
+      "local_bytes": 27726330,
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/publisher_supplement_fallbacks.json",
+      "reason": ""
     },
     {
       "dataset_id": "A12",

@@ -126,7 +126,7 @@ def current_resources():
     # with the last actual outcome for each unchanged source filename.
     discoveries = {}
     for receipt in ('first_official_downloads.json', 'second_official_downloads.json',
-                    'dataset_source_verification.json', 'corrected_source_probes.json'):
+                    'dataset_source_verification.json', 'corrected_source_probes.json', 'publisher_supplement_fallbacks.json'):
         for probe in load(SOURCE_CHECKS / receipt, []):
             name = probe.get('resource') or probe.get('name')
             if name:
@@ -135,9 +135,14 @@ def current_resources():
         if name in TABLE_DOCUMENTS.values() or not re.match(r'[ABD]\d{2}_', name):
             continue
         file = SOURCE_CHECKS / name
+        alternate = name in {'A12_PMC_supplement.pdf', 'A13_PMC_supplement.pdf', 'A13_ired_paper_supplement.pdf'}
+        alternate_path = SOURCE_CHECKS / f'{name[:3]}_nature_media_supplement.pdf'
+        if not file.is_file() and alternate and alternate_path.is_file():
+            file = alternate_path
         ok = file.is_file()
         resources.append({'dataset_id': name[:3], 'resource': name, 'official_link': probe['url'],
-            'status': 'verified_source_metadata' if ok else 'source_transfer_failed', 'local_path': rel(file),
+            'status': ('verified_alternate_release' if file.name != name else 'verified_source_metadata') if ok else 'source_transfer_failed',
+            'local_path': rel(file),
             'sha256': digest(file) if ok else '', 'local_bytes': file.stat().st_size if ok else 0,
             'expected_files': 1, 'actual_files': int(ok),
             'extraction_state': 'standalone' if ok else 'not_extracted', 'attempt_evidence': rel(SOURCE_CHECKS / receipt),
@@ -149,6 +154,13 @@ def current_resources():
                 'status': 'verified_source_metadata', 'local_path': rel(path), 'local_bytes': path.stat().st_size, 'sha256': digest(path),
                 'expected_files': 1, 'actual_files': 1, 'verification': 'parsed source index or author metadata',
                 'extraction_state': 'standalone', 'attempt_evidence': rel(path)})
+    a13_versions = SOURCE_CHECKS / 'A13_release_sequences_crosscheck.json'
+    if a13_versions.is_file():
+        resources.append({'dataset_id': 'A13', 'resource': 'Mendeley v1/v2 sequence inventories',
+            'official_link': 'https://doi.org/10.17632/jn4sfsrz8x.2', 'status': 'verified_source_metadata',
+            'local_path': rel(a13_versions), 'local_bytes': a13_versions.stat().st_size, 'sha256': digest(a13_versions),
+            'expected_files': 1, 'actual_files': 1, 'verification': 'versions have identical published sequence table SHA-256',
+            'extraction_state': 'standalone', 'attempt_evidence': rel(a13_versions)})
     b04_release = load(SOURCE_CHECKS / 'B04_Zenodo_release.json', {})
     if b04_release:
         with ZipFile(ASSAYS) as archive:
@@ -342,7 +354,9 @@ def main():
         '检查点读取和索引检查已经完成，完整模型推理与正式划分评价尚未执行。', '',
         '## 复核和剩余问题', '',
         '本轮未达到全部资源和全部模型可运行的总验收条件。下载受阻、数据源身份无法落实和模型输入缺失均有独立记录。'
-        'A12 的 CATNIP 发布包和 A13 同版本作者源代码包已下载并校验；A13 仓库归档中没有可供精确映射的新 FASTA。', '',
+        'A12 的 CATNIP 发布包、A13 同版本作者源代码包、两篇论文的原始补充 PDF 已下载并校验。',
+        f"A13 从作者附表确认 {run.get('A13_assay_identities_resolved_in_supplement', 0)} 个原未匹配编号的身份。"
+        'Mendeley v1 与 v2 的序列表 SHA-256 相同，仍缺这些记录的确切实验序列。', '',
         'A15 另有约 8.91 GB 的公开谱图归档，完整性以源文件清单和续传状态为准。现有模型使用作者原始表和孔级读数。', '',
         '- `unresolved_sequences.csv` 为需要继续核对的实验构建体。',
         '- `unresolved_compounds.csv` 与 `unresolved_reactions.csv` 保留缺项、来源和受影响行数。',
