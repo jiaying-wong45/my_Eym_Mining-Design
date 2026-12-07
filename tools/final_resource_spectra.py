@@ -1,11 +1,13 @@
 """Resume the author-published OpenADMET raw spectra archive."""
 
 import concurrent.futures
+import argparse
 import json
 from pathlib import Path
 import re
 import shutil
 import subprocess
+from zipfile import ZipFile
 
 from tools.benchmark_data_completion import digest, write_json
 from tools.final_resource_data import SOURCE_CHECKS
@@ -14,18 +16,43 @@ from tools.final_resource_data import SOURCE_CHECKS
 BLOCK = 8 * 1024 * 1024
 
 
-def fetch():
+def commit_status(path, status):
+    stage = path.with_suffix('.tmp')
+    write_json(stage, status)
+    stage.replace(path)
+
+
+def verify_complete(target, entry, publish_to=None):
+    expected = entry['checksum'].removeprefix('md5:')
+    if target.stat().st_size != entry['size'] or digest(target, 'md5') != expected:
+        raise ValueError('Archive bytes or MD5 do not match the publisher')
+    with ZipFile(target) as archive:
+        if failed := archive.testzip():
+            raise ValueError(f'Archive ZIP member CRC failed: {failed}')
+        members = [{'member': info.filename, 'bytes': info.file_size, 'crc32': f'{info.CRC:08x}'}
+                   for info in archive.infolist() if not info.is_dir()]
+    report = {'status': 'publisher_verified', 'expected_bytes': entry['size'], 'sha256': digest(target),
+              'publisher_md5': expected, 'member_count': len(members), 'zip_member_crc_verified': True,
+              'official_url': entry['links']['self']}
+    if publish_to:
+        target.replace(publish_to)
+        target = publish_to
+    write_json(target.parent / 'verified_members.json', members)
+    commit_status(target.parent / 'status.json', report)
+    print(json.dumps(report), flush=True)
+
+
+def fetch(verify_only=False):
     metadata = json.loads((SOURCE_CHECKS / 'A15_spectra_zenodo.json').read_bytes())
     entry, = metadata['files']
     size = entry['size']
     url = entry['links']['self']
     key = Path(entry['key']).name
-    checksum = entry['checksum'].removeprefix('md5:')
     directory = SOURCE_CHECKS / 'openadmet_raw_spectra'
     directory.mkdir(parents=True, exist_ok=True)
     target, status_file = directory / key, directory / 'status.json'
-    if target.is_file() and target.stat().st_size == size and digest(target, 'md5') == checksum:
-        write_json(status_file, {'status': 'publisher_verified', 'expected_bytes': size, 'sha256': digest(target)})
+    if verify_only or target.is_file():
+        verify_complete(target, entry)
         return
 
     def transfer(start):
@@ -57,7 +84,7 @@ def fetch():
         return part if part.is_file() and part.stat().st_size == end - start else None
 
     starts = range(0, size, BLOCK)
-    write_json(status_file, {'status': 'resumable_transfer_active', 'expected_bytes': size, 'ranges': len(starts), 'official_url': url})
+    commit_status(status_file, {'status': 'resumable_transfer_active', 'expected_bytes': size, 'ranges': len(starts), 'official_url': url})
     print(f'OpenADMET: transferring {len(starts)} checked ranges of up to {BLOCK} bytes', flush=True)
     paths = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as executor:
@@ -66,23 +93,22 @@ def fetch():
             paths[transfers[future]] = future.result()
             if done % 8 == 0 or done == len(starts):
                 present = sum(item.stat().st_size for item in directory.glob('*.block'))
-                write_json(status_file, {'status': 'resumable_transfer_active', 'expected_bytes': size,
+                commit_status(status_file, {'status': 'resumable_transfer_active', 'expected_bytes': size,
                     'retained_range_bytes': present, 'complete_ranges': sum(x is not None for x in paths.values()), 'ranges': len(starts)})
                 print(f'Retained {present} of {size} bytes across checked responses', flush=True)
     gaps = sum(x is None for x in paths.values())
     if gaps:
-        write_json(status_file, {'status': 'transfer_needs_retry', 'expected_bytes': size, 'ranges_without_complete_data': gaps})
+        commit_status(status_file, {'status': 'transfer_needs_retry', 'expected_bytes': size, 'ranges_without_complete_data': gaps})
         return
     assembling = target.with_suffix('.assembling')
     with assembling.open('wb') as output:
         for start in starts:
             with paths[start].open('rb') as source:
                 shutil.copyfileobj(source, output)
-    if assembling.stat().st_size != size or digest(assembling, 'md5') != checksum:
-        raise ValueError('Assembled spectra archive differs from publisher checksum; checkpoints retained')
-    assembling.replace(target)
-    write_json(status_file, {'status': 'publisher_verified', 'expected_bytes': size, 'sha256': digest(target)})
+    verify_complete(assembling, entry, publish_to=target)
 
 
 if __name__ == '__main__':
-    fetch()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--verify-only', action='store_true', help='validate a complete local archive without network requests')
+    fetch(parser.parse_args().verify_only)

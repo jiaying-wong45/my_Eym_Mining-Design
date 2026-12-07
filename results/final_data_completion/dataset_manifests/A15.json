@@ -3,7 +3,7 @@
   "official_reference": "https://zenodo.org/records/21450795",
   "summary": {
     "数据集": "A15",
-    "原始数据及档案内文件": 13,
+    "原始数据及档案内文件": 24,
     "配套下载和证据项": 14,
     "实验记录": 2446,
     "作者评估范围": "",
@@ -16,7 +16,7 @@
     "已验证输入的检索子集": "见方法表",
     "已有历史运行": "见方法表",
     "源文件核查": "results/final_data_completion/source_checks/A15_admet_zenodo.json",
-    "下载受阻资源数": 3
+    "下载受阻资源数": 1
   },
   "resources": [
     {
@@ -121,8 +121,8 @@
       "dataset_id": "A15",
       "resource": "A15_raw_spectra.zip.tail",
       "official_link": "https://zenodo.org/api/records/21463034/files/20260424_CYP3A4,2J2_1300-CBR-cpds.zip/content",
-      "status": "range_verified_incomplete",
-      "reason": "publisher byte range only; complete raw archive not present curl: (22) The requested URL returned error: 500",
+      "status": "historical_range_sample",
+      "reason": "Initial byte-range probe; full verified archive recorded separately",
       "local_path": "results/final_data_completion/source_checks/A15_raw_spectra.zip.tail",
       "local_bytes": 65536,
       "expected_files": 1,
@@ -139,14 +139,15 @@
       "expected_bytes": 8909457672,
       "publisher_checksum": "md5:0f24b0f7870ca29735ea04ec67e922be",
       "expected_files": 1,
-      "local_bytes": 2994733056,
-      "actual_files": 0,
-      "status": "range_verified_incomplete",
+      "local_bytes": 8909457672,
+      "actual_files": 1,
+      "status": "publisher_verified",
+      "verification": "publisher MD5, local SHA-256, and 10 ZIP member CRCs",
       "local_path": "results/final_data_completion/source_checks/openadmet_raw_spectra/20260424_CYP3A4,2J2_1300-CBR-cpds.zip",
-      "sha256": "",
+      "sha256": "11b0cabee2d9b391c8d0a91a3ab7374b45f73a929288c0be11978c789a49d4fb",
       "attempt_evidence": "results/final_data_completion/source_checks/openadmet_raw_spectra/status.json",
-      "reason": "resumable transfer in progress or incomplete; model inputs use author tables",
-      "extraction_state": "not_extracted"
+      "reason": "",
+      "extraction_state": "archive_in_place"
     },
     {
       "dataset_id": "A15",

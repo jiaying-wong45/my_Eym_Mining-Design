@@ -114,11 +114,19 @@ def current_resources():
         target = SOURCE_CHECKS / 'openadmet_raw_spectra' / Path(entry['key']).name
         status_path = target.parent / 'status.json'
         transfer = load(status_path, {})
-        verified = transfer.get('status') == 'publisher_verified' and target.is_file()
+        verified = (transfer.get('status') == 'publisher_verified'
+                    and transfer.get('zip_member_crc_verified') is True
+                    and target.is_file() and target.stat().st_size == entry['size'])
+        if verified:
+            for sample in resources:
+                if sample['resource'] == 'A15_raw_spectra.zip.tail':
+                    sample.update(status='historical_range_sample',
+                                  reason='Initial byte-range probe; full verified archive recorded separately')
         resources.append({'dataset_id': 'A15', 'resource': target.name, 'official_link': entry['links']['self'],
             'expected_bytes': entry['size'], 'publisher_checksum': entry['checksum'], 'expected_files': 1,
             'local_bytes': target.stat().st_size if verified else sum(p.stat().st_size for p in target.parent.glob('*.block')),
             'actual_files': int(verified), 'status': 'publisher_verified' if verified else 'range_verified_incomplete',
+            'verification': f"publisher MD5, local SHA-256, and {transfer['member_count']} ZIP member CRCs" if verified else '',
             'local_path': rel(target), 'sha256': transfer.get('sha256', ''), 'attempt_evidence': rel(status_path),
             'reason': '' if verified else 'resumable transfer in progress or incomplete; model inputs use author tables',
             'extraction_state': 'archive_in_place' if verified else 'not_extracted'})
@@ -350,6 +358,11 @@ def main():
     excel_json(records, method_table, misses, resources)
     run = load(OUTPUT / 'data_completion_receipt.json')
     esibank = load(OUTPUT / 'esibank_validation.json')
+    spectra_verified = next((row for row in resources if row['dataset_id'] == 'A15'
+                             and row['status'] == 'publisher_verified'
+                             and row.get('verification', '').endswith('ZIP member CRCs')), None)
+    spectra_report = ('A15 的 8.91 GB 公共原始谱图归档已完整下载。已核验发布者 MD5、本地 SHA-256 及全部 ZIP 文件成员 CRC。'
+                      if spectra_verified else 'A15 的 8.91 GB 公共原始谱图归档仍待整包和成员校验。')
     report = [ '# 24 组酶数据资源验收', '',
         '验收分为源文件下载与校验、实验记录补齐、原版工具可运行性。三项分别见工作簿与逐组清单。', '',
         f"- 已建立 {len(records)} 组独立清单。文件级清单可按 `dataset_ids` 检查共享档案和各成员。",
@@ -370,7 +383,7 @@ def main():
         'A12 的 CATNIP 发布包、A13 同版本作者源代码包、两篇论文的原始补充 PDF 已下载并校验。',
         f"A13 从作者附表确认 {run.get('A13_assay_identities_resolved_in_supplement', 0)} 个原未匹配编号的身份。"
         'Mendeley v1 与 v2 的序列表 SHA-256 相同，仍缺这些记录的确切实验序列。', '',
-        'A15 另有约 8.91 GB 的公开谱图归档，完整性以源文件清单和续传状态为准。现有模型使用作者原始表和孔级读数。', '',
+        spectra_report + '现有模型使用作者原始表和孔级读数。', '',
         f"已从原始谱图归档独立提取化合物与板图文件，并核对 {run.get('a15_official_well_rows', 0):,} 条原作者孔级记录。"
         f"其中 {run.get('a15_wells_linked_to_acquisition', 0):,} 条唯一关联到采集批次。"
         f"{run.get('a15_independent_well_agreement_with_previous_crosswalk', 0):,} 个原模型配对的标准结构均得到作者孔级表确认。"

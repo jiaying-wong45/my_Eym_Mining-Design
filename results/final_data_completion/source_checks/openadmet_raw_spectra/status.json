@@ -1,0 +1,9 @@
+{
+  "status": "publisher_verified",
+  "expected_bytes": 8909457672,
+  "sha256": "11b0cabee2d9b391c8d0a91a3ab7374b45f73a929288c0be11978c789a49d4fb",
+  "publisher_md5": "0f24b0f7870ca29735ea04ec67e922be",
+  "member_count": 10,
+  "zip_member_crc_verified": true,
+  "official_url": "https://zenodo.org/api/records/21463034/files/20260424_CYP3A4,2J2_1300-CBR-cpds.zip/content"
+}
