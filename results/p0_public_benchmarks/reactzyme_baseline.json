@@ -1,0 +1,85 @@
+{
+  "method": "training-validation positive-pair frequency, reaction-to-enzyme ranking on fixed test positives",
+  "scope": "positive-only retrieval; test enzyme pool from the official split",
+  "pending_splits": [],
+  "splits": {
+    "time_split.zip": {
+      "archive_sha256": "ce41bf52341c378c52dd3e618fdfd6d762dd953576a8b1b03652847940463000",
+      "positive_test_rows": 12287,
+      "positive_training_validation_rows": 166175,
+      "test_candidate_enzymes": 12277,
+      "test_enzymes_seen_in_training_validation": 34,
+      "exact_test_pairs_in_training_validation": 0,
+      "ranking": {
+        "queries": 2634,
+        "candidate_count_mean": 12277,
+        "catalogue_coverage": 1.0,
+        "mrr": 0.0023824850750479723,
+        "hit_at_1": 0.00037965072133637056,
+        "macro_recall_at_1": 4.2183413481818946e-05,
+        "hit_at_3": 0.0011389521640091116,
+        "macro_recall_at_3": 0.00035855901459546106,
+        "hit_at_5": 0.0018982536066818527,
+        "macro_recall_at_5": 0.0006749346157091031,
+        "hit_at_10": 0.0037965072133637054,
+        "macro_recall_at_10": 0.0009763156085010567,
+        "hit_at_20": 0.007593014426727411,
+        "macro_recall_at_20": 0.0028187613451728013,
+        "hit_at_50": 0.015945330296127564,
+        "macro_recall_at_50": 0.006888950880730368
+      }
+    },
+    "enzyme_smi_split.zip": {
+      "archive_sha256": "80e00f03c8d934af20cab872c9b1df00f093c47524a00b1af8d7743d91841312",
+      "positive_test_rows": 8739,
+      "positive_training_validation_rows": 169724,
+      "test_candidate_enzymes": 8734,
+      "test_enzymes_seen_in_training_validation": 3,
+      "exact_test_pairs_in_training_validation": 0,
+      "ranking": {
+        "queries": 1573,
+        "candidate_count_mean": 8734,
+        "catalogue_coverage": 1.0,
+        "mrr": 0.004125893193839127,
+        "hit_at_1": 0.0006357279084551812,
+        "macro_recall_at_1": 4.5409136318227226e-05,
+        "hit_at_3": 0.0025429116338207248,
+        "macro_recall_at_3": 0.00163472890745618,
+        "hit_at_5": 0.003814367450731087,
+        "macro_recall_at_5": 0.0018254472799927345,
+        "hit_at_10": 0.006357279084551812,
+        "macro_recall_at_10": 0.0021209329249336504,
+        "hit_at_20": 0.012078830260648443,
+        "macro_recall_at_20": 0.004243557774831227,
+        "hit_at_50": 0.02542911633820725,
+        "macro_recall_at_50": 0.007480817190488581
+      }
+    },
+    "reaction_smi_split.zip": {
+      "archive_sha256": "7e260ad1e6c56c24da31f7ea3e6786b72fd1bc8b3659c89b6ac224bf5eb78e01",
+      "positive_test_rows": 14692,
+      "positive_training_validation_rows": 163771,
+      "test_candidate_enzymes": 14688,
+      "test_enzymes_seen_in_training_validation": 12,
+      "exact_test_pairs_in_training_validation": 0,
+      "ranking": {
+        "queries": 386,
+        "candidate_count_mean": 14688,
+        "catalogue_coverage": 1.0,
+        "mrr": 0.011115221277063915,
+        "hit_at_1": 0.0025906735751295338,
+        "macro_recall_at_1": 0.0004317789291882556,
+        "hit_at_3": 0.007772020725388601,
+        "macro_recall_at_3": 0.003540587219343696,
+        "hit_at_5": 0.012953367875647668,
+        "macro_recall_at_5": 0.0038063835991297133,
+        "hit_at_10": 0.023316062176165803,
+        "macro_recall_at_10": 0.012614673754570128,
+        "hit_at_20": 0.04404145077720207,
+        "macro_recall_at_20": 0.018377278807836985,
+        "hit_at_50": 0.08031088082901554,
+        "macro_recall_at_50": 0.025556555236888216
+      }
+    }
+  }
+}
