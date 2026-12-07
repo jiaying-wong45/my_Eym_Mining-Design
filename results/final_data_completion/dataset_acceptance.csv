@@ -2,7 +2,7 @@
 D01,17,11,0,"time_split=12,287 / enzyme_smi_split=8,739 / reaction_smi_split=14,692",0,0,0,0,0,作者 Benchmark 标签,见方法表,见方法表,results/final_data_completion/source_checks/D01_ReactZyme_author_tree.json,0
 D02,250061,3,0,335 条作者孤儿反应测试配对,0,0,0,0,0,作者 Benchmark 标签,见方法表,R1,results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_author_tree.json,0
 D03,250059,2,0,"15,921 条作者固定测试配对",0,0,0,0,0,作者 Benchmark 标签,见方法表,R1,results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_author_tree.json,0
-D04,39900,19,0,"48 张原始划分表，计入跨折重复后 8,442,580 行",0,0,0,0,0,作者 Benchmark 标签,见方法表,见方法表,results/final_data_completion/source_checks/D04_original_tree.json,5
+D04,63299,19,0,"48 张原始划分表，计入跨折重复后 8,442,580 行",0,0,0,0,0,作者 Benchmark 标签,见方法表,见方法表,results/final_data_completion/source_checks/D04_original_tree.json,5
 A00,7,2,25,,25,25,25,25,0,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4、R7,results/final_data_completion/source_checks/A00_Gao_BioC.json,0
 A01,5,2,14112,,14112,14112,735,3087,2352,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4、R7,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
 A02,16,9,36406,,36406,36406,1090,1090,0,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
@@ -18,7 +18,7 @@ A11,13,5,664,,664,664,0,0,0,原始端点及六类状态,EZSpecificity HaloS (aut
 A12,97,35,356,,0,355,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/A12_catnip_git_tree.json,0
 A13,29948,26,27866,,26590,27866,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/A13_github_release_tree.json,0
 A14,78,7,15508,,0,14959,0,0,0,原始端点及六类状态,CYPstrate 0.1.6 (author release),见方法表,results/final_data_completion/source_checks/A14_DOI_metadata.json,0
-A15,27,17,2446,,0,2446,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/A15_admet_zenodo.json,1
+A15,29,19,2446,,0,2446,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/A15_admet_zenodo.json,1
 B01,31,32,27872,,27872,27495,27495,27495,0,原始端点及六类状态,R1、R4,R1、R2/R3、R4,results/final_data_completion/source_checks/B01_CSIRO_author_metadata.json,0
 B02,8,2,0,与 A05/A06 共享来源,0,0,0,0,0,共享 A05/A06 来源，不重复计数,见方法表,见方法表,results/final_data_completion/source_checks/B02_DOI_metadata.json,0
 B03,2,2,9761,,9761,6470,4947,1113,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/B03_official_download.html,0

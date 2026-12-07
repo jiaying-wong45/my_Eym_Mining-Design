@@ -102,7 +102,7 @@
     "record_id": 17129896
   },
   "seven_zip_inventory": {
-    "member_count": 23756,
+    "member_count": 23399,
     "lmdb_members": [
       "enzyme_specificity_public/data/small_family/halogenase/enzyme_features.lmdb",
       "enzyme_specificity_public/data/small_family/halogenase/grover_fingerprint.lmdb",
@@ -115,7 +115,13 @@
     "model_checkpoint_count": 45,
     "halos_official_test_csv_count": 4,
     "listing_sha256": "5bb7bf42e65ed4d29c5314d05faf7df7912eae119aa21b034953d10d9162f7cc",
-    "record_id": 17451062
+    "record_id": 17451062,
+    "inventory_scope": "verified complete seven zip archive",
+    "transfer_status_path": "results/final_data_completion/source_checks/esibank_zenodo_17451062/status.json",
+    "member_inventory_sha256": "5ac3608bda89b428ed00ff08c07221088ca90c74c19e150529cffb3ff7ec9258",
+    "recovered_matches_prior_directory": true,
+    "names_absent_in_tar_release": 0,
+    "names_only_in_tar_release": 1
   },
   "september_zip_transfer_status": "results/final_data_completion/source_checks/esibank_zenodo_17129896/status.json",
   "october_tar_record": {

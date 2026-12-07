@@ -25,6 +25,19 @@ def commit_status(path, status):
     stage.replace(path)
 
 
+def seven_zip_members(reader, target):
+    names = subprocess.run([reader, '-tf', str(target)], capture_output=True, check=True).stdout
+    details = subprocess.run([reader, '-tvf', str(target)], capture_output=True, check=True).stdout
+    members = []
+    for raw_name, detail in zip(names.splitlines(), details.splitlines(), strict=True):
+        name = raw_name.decode('utf-8-sig')
+        if name and not name.endswith('/'):
+            members.append({'member': name, 'bytes': int(detail.split(None, 5)[4])})
+    if not members or len({item['member'] for item in members}) != len(members):
+        raise ValueError('7-Zip read produced an empty or duplicate member listing')
+    return members
+
+
 def verify_complete(target, entry, publish_to=None):
     expected = entry['checksum'].removeprefix('md5:')
     if target.stat().st_size != entry['size'] or digest(target, 'md5') != expected:
@@ -41,6 +54,17 @@ def verify_complete(target, entry, publish_to=None):
             while stream.read(BLOCK):
                 pass
         checks = {'tar_headers_verified': True, 'gzip_stream_crc_verified': True, 'tar_member_sha256_recorded': True}
+    elif entry['key'].endswith('.7z'):
+        # libarchive checks the 7-Zip stream and member CRCs when it reads member data.
+        reader = shutil.which('bsdtar') or shutil.which('tar')
+        if reader is None:
+            raise RuntimeError('A libarchive tar executable is needed to verify this 7-Zip archive')
+        full = subprocess.run([reader, '-xOf', str(target)], stdout=subprocess.DEVNULL,
+                              capture_output=False, stderr=subprocess.PIPE, check=True)
+        if full.stderr:
+            raise ValueError(f'7-Zip member verification returned diagnostics: {full.stderr.decode(errors="replace")}')
+        members = seven_zip_members(reader, target)
+        checks = {'seven_zip_stream_verified': True, 'seven_zip_member_sizes_recorded': True}
     else:
         with ZipFile(target) as archive:
             if failed := archive.testzip():
@@ -114,11 +138,14 @@ def fetch_zenodo_archive(entry, directory, record_id, verify_only=False):
         commit_status(status_file, {'status': 'transfer_needs_retry', 'expected_bytes': size,
             'ranges_without_complete_data': gaps, 'retained_range_bytes': sum(item.stat().st_size for item in directory.glob('*.block'))})
         return
+    commit_status(status_file, {'status': 'assembling_checked_ranges', 'expected_bytes': size,
+                                'retained_range_bytes': size, 'complete_ranges': len(paths), 'ranges': len(paths)})
     assembling = target.with_suffix('.assembling')
     with assembling.open('wb') as output:
         for start in starts:
             with paths[start].open('rb') as source:
                 shutil.copyfileobj(source, output)
+    commit_status(status_file, {'status': 'verifying_complete_archive', 'expected_bytes': size, 'retained_range_bytes': size})
     verify_complete(assembling, entry, publish_to=target)
 
 

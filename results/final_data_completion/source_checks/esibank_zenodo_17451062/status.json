@@ -1,0 +1,10 @@
+{
+  "status": "publisher_verified",
+  "expected_bytes": 1873765781,
+  "sha256": "e9a5e468e42ab8e9995d219f6e3e4f898a695ac6855788e7229f7d238315533f",
+  "publisher_md5": "333bde336ebb2559f1b14c84f715be96",
+  "member_count": 23399,
+  "official_url": "https://zenodo.org/api/records/17451062/files/enzyme_specificity_public.7z/content",
+  "seven_zip_stream_verified": true,
+  "seven_zip_member_sizes_recorded": true
+}

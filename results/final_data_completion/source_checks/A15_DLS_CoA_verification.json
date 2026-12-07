@@ -1,0 +1,54 @@
+{
+  "records": {
+    "CYP3A4": {
+      "isoform": "CYP3A4",
+      "product_number": "456202",
+      "lot_number": "2408083",
+      "provider": "Discovery Life Sciences",
+      "certificate_release_month": "2024-08",
+      "certificate_form_version": "2.1",
+      "pdf_pages": 2,
+      "pages_visually_reviewed": 2,
+      "identity_fields_page": 1,
+      "scanned_identity_confirmed_visually": false,
+      "coformulated_components": [
+        "P450 reductase",
+        "cytochrome b5"
+      ],
+      "lot_specific_construct_sequence_reported": false,
+      "official_search": "https://dls.com/certificates-of-analysis/",
+      "official_certificate_link": "https://dls.com/wp-content/uploads/2024/11/456202_2408083.pdf",
+      "verified_download_url": "https://dls.com/wp-content/uploads/2024/11/456202_2408083.pdf",
+      "local_path": "results/final_data_completion/source_checks/A15_DLS_CoA_2408083.pdf",
+      "bytes": 154982,
+      "sha256": "093aed5799ac86fb1106d729924b2bfef47d4d11325222e30adb9bf3f316b35b"
+    },
+    "CYP2J2": {
+      "isoform": "CYP2J2",
+      "product_number": "456264",
+      "lot_number": "2211291",
+      "provider": "Discovery Life Sciences",
+      "certificate_release_month": "2023-02",
+      "certificate_form_version": "1.1",
+      "pdf_pages": 2,
+      "pages_visually_reviewed": 2,
+      "identity_fields_page": 1,
+      "scanned_identity_confirmed_visually": true,
+      "coformulated_components": [
+        "P450 reductase",
+        "cytochrome b5"
+      ],
+      "lot_specific_construct_sequence_reported": false,
+      "official_search": "https://dls.com/certificates-of-analysis/",
+      "official_certificate_link": "https://go.dls.com/l/997171/2023-02-21/82z4/997171/1676987834pdTzVvFW/456264_2211291.pdf",
+      "verified_download_url": "https://storage.pardot.com/997171/1676987834pdTzVvFW/456264_2211291.pdf",
+      "local_path": "results/final_data_completion/source_checks/A15_DLS_CoA_2211291.pdf",
+      "bytes": 66966,
+      "sha256": "222219b6d708d784e667dcbd2caf68bc0a60429f8be55b94ff22fb4e44be10d2"
+    }
+  },
+  "direct_tracker_curl_exit": 28,
+  "vendor_wrapper_was_html": true,
+  "vendor_host_fallback_reference": "https://help.salesforce.com/s/articleView?id=000383558&language=en_US&type=1",
+  "exact_experimental_sequence_confirmed": 0
+}

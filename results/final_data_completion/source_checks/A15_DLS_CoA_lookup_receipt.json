@@ -1,0 +1,67 @@
+{
+  "official_search": "https://dls.com/certificates-of-analysis/",
+  "status": "queries_returned",
+  "queries": [
+    {
+      "term": "2408083",
+      "http_request_succeeded": true,
+      "curl_exit": 0,
+      "search_succeeded": true,
+      "matching_others_on_first_page": 0,
+      "total_pages": 1,
+      "total_results": 1,
+      "exact_experimental_lot_rows": [
+        {
+          "product_type": "Supersomes®",
+          "product_number": "456202",
+          "lot_number": "2408083",
+          "link": "https://dls.com/wp-content/uploads/2024/11/456202_2408083.pdf"
+        }
+      ]
+    },
+    {
+      "term": "2211291",
+      "http_request_succeeded": true,
+      "curl_exit": 0,
+      "search_succeeded": true,
+      "matching_others_on_first_page": 0,
+      "total_pages": 1,
+      "total_results": 1,
+      "exact_experimental_lot_rows": [
+        {
+          "product_type": "Supersomes®",
+          "product_number": "456264",
+          "lot_number": "2211291",
+          "link": "https://go.dls.com/l/997171/2023-02-21/82z4/997171/1676987834pdTzVvFW/456264_2211291.pdf"
+        }
+      ]
+    },
+    {
+      "term": "456202",
+      "http_request_succeeded": true,
+      "curl_exit": 0,
+      "search_succeeded": true,
+      "matching_others_on_first_page": 24,
+      "total_pages": 2,
+      "total_results": 28,
+      "exact_experimental_lot_rows": [
+        {
+          "product_type": "Supersomes®",
+          "product_number": "456202",
+          "lot_number": "2408083",
+          "link": "https://dls.com/wp-content/uploads/2024/11/456202_2408083.pdf"
+        }
+      ]
+    },
+    {
+      "term": "456264",
+      "http_request_succeeded": true,
+      "curl_exit": 0,
+      "search_succeeded": true,
+      "matching_others_on_first_page": 25,
+      "total_pages": 2,
+      "total_results": 26,
+      "exact_experimental_lot_rows": []
+    }
+  ]
+}

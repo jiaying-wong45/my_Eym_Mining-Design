@@ -3,8 +3,8 @@
   "official_reference": "https://zenodo.org/records/21450795",
   "summary": {
     "数据集": "A15",
-    "原始数据及档案内文件": 27,
-    "配套下载和证据项": 17,
+    "原始数据及档案内文件": 29,
+    "配套下载和证据项": 19,
     "实验记录": 2446,
     "作者评估范围": "",
     "确证实验序列": 0,
@@ -95,6 +95,36 @@
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/A14_cyp_reference_current.headers",
       "reason": "Canonical reference sequences only; experimental construct sequence remains unresolved"
+    },
+    {
+      "dataset_id": "A15",
+      "resource": "DLS original certificate for lot 2408083",
+      "official_link": "https://dls.com/wp-content/uploads/2024/11/456202_2408083.pdf",
+      "local_path": "results/final_data_completion/source_checks/A15_DLS_CoA_2408083.pdf",
+      "local_bytes": 154982,
+      "expected_files": 1,
+      "actual_files": 1,
+      "sha256": "093aed5799ac86fb1106d729924b2bfef47d4d11325222e30adb9bf3f316b35b",
+      "status": "verified_publisher_document",
+      "extraction_state": "standalone PDF",
+      "verification": "2 PDF pages read; exact assay lot, catalogue and formulation confirmed",
+      "attempt_evidence": "results/final_data_completion/source_checks/A15_DLS_CoA_verification.json | results/final_data_completion/source_checks/A15_DLS_CoA_lookup_receipt.json",
+      "reason": "Original supplier certificate does not disclose the complete construct sequence"
+    },
+    {
+      "dataset_id": "A15",
+      "resource": "DLS original certificate for lot 2211291",
+      "official_link": "https://storage.pardot.com/997171/1676987834pdTzVvFW/456264_2211291.pdf",
+      "local_path": "results/final_data_completion/source_checks/A15_DLS_CoA_2211291.pdf",
+      "local_bytes": 66966,
+      "expected_files": 1,
+      "actual_files": 1,
+      "sha256": "222219b6d708d784e667dcbd2caf68bc0a60429f8be55b94ff22fb4e44be10d2",
+      "status": "verified_publisher_document",
+      "extraction_state": "standalone PDF",
+      "verification": "2 PDF pages read; exact assay lot, catalogue and formulation confirmed",
+      "attempt_evidence": "results/final_data_completion/source_checks/A15_DLS_CoA_verification.json | results/final_data_completion/source_checks/A15_DLS_CoA_lookup_receipt.json",
+      "reason": "Original supplier certificate does not disclose the complete construct sequence"
     },
     {
       "dataset_id": "A15",

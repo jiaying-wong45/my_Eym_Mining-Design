@@ -16,6 +16,7 @@ from tools.final_resource_spectra import fetch_zenodo_archive
 
 
 EARLIEST = 17129896
+SEVEN_ZIP = 17451062
 VERSION_INVENTORY = SOURCE_CHECKS / 'D04_Zenodo_all_versions.json'
 COLLECTION = SOURCE_CHECKS / f'esibank_zenodo_{EARLIEST}'
 
@@ -108,6 +109,20 @@ def main(download=False, extract_halos_audit_sample=False, record=EARLIEST):
     with ZipFile(view) as archive:
         summary = count_assets(archive.namelist())
     seven_listing = SOURCE_CHECKS / 'D04_202510_7z_members.txt'
+    seven_directory = SOURCE_CHECKS / f'esibank_zenodo_{SEVEN_ZIP}'
+    seven_record = {**count_assets(seven_listing.read_text(encoding='utf-8-sig').splitlines()),
+                    'listing_sha256': digest(seven_listing), 'record_id': SEVEN_ZIP,
+                    'inventory_scope': 'directory only',
+                    'transfer_status_path': (seven_directory / 'status.json').relative_to(ROOT).as_posix()}
+    seven_status = seven_directory / 'status.json'
+    if seven_status.is_file() and json.loads(seven_status.read_bytes()).get('seven_zip_stream_verified'):
+        seven_members = json.loads((seven_directory / 'verified_members.json').read_bytes())
+        seven_names = {row['member'] for row in seven_members}
+        if seven_names != {name for name in seven_listing.read_text(encoding='utf-8-sig').splitlines() if not name.endswith('/')}:
+            raise ValueError('Fully extracted 7-Zip member names differ from the earlier directory check')
+        seven_record.update(count_assets(sorted(seven_names)), inventory_scope='verified complete seven zip archive',
+                            member_inventory_sha256=digest(seven_directory / 'verified_members.json'),
+                            recovered_matches_prior_directory=True)
     sources = []
     for number in (17861036, 17860476):
         entry, = [entry for entry in releases[number]['files'] if entry['key'] == 'src.zip']
@@ -126,11 +141,14 @@ def main(download=False, extract_halos_audit_sample=False, record=EARLIEST):
     if (october / 'verified_members.json').is_file():
         names = [row['member'] for row in json.loads((october / 'verified_members.json').read_bytes())]
         october_record.update(count_assets(names), inventory_scope='verified complete tar archive')
+        if seven_record.get('recovered_matches_prior_directory'):
+            tar_names = set(names)
+            seven_record['names_absent_in_tar_release'] = len(seven_names - tar_names)
+            seven_record['names_only_in_tar_release'] = len(tar_names - seven_names)
     report = {'publisher_versions': {str(number): [{'name': item['key'], 'bytes': item['size'], 'checksum': item['checksum'],
         'url': item['links']['self']} for item in release['files']] for number, release in releases.items()},
         'first_zip_inventory': {**summary, 'index_sha256': digest(zip_index), 'record_id': EARLIEST},
-        'seven_zip_inventory': {**count_assets(seven_listing.read_text(encoding='utf-8-sig').splitlines()),
-                                'listing_sha256': digest(seven_listing), 'record_id': 17451062},
+        'seven_zip_inventory': seven_record,
         'september_zip_transfer_status': (COLLECTION / 'status.json').relative_to(ROOT).as_posix(),
         'october_tar_record': october_record,
         'verified_source_revisions': sources}
@@ -142,7 +160,7 @@ def main(download=False, extract_halos_audit_sample=False, record=EARLIEST):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--download', action='store_true')
-    parser.add_argument('--record', type=int, choices=(EARLIEST, 17459741), default=EARLIEST)
+    parser.add_argument('--record', type=int, choices=(EARLIEST, SEVEN_ZIP, 17459741), default=EARLIEST)
     parser.add_argument('--extract-halos-audit-sample', action='store_true')
     args = parser.parse_args()
     main(args.download, args.extract_halos_audit_sample, args.record)

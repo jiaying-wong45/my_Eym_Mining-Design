@@ -23,6 +23,7 @@ from tools.final_resource_ppest import verify_ppest_release
 
 OUTPUT = ROOT / 'results/final_data_completion'
 SOURCE_CHECKS = OUTPUT / 'source_checks'
+DLS_COA_RECEIPT = SOURCE_CHECKS / 'A15_DLS_CoA_verification.json'
 STATUS = {'detected', 'not_detected', 'unmeasured', 'proposed', 'ambiguous', 'invalid'}
 PUBLISHED_HYDROLYSES = {
     'p-nitrophenol acetate', 'p-nitrophenyl acetate', 'p-nitrophenyl butyrate', 'p-nitrophenyl caprylate',
@@ -52,6 +53,23 @@ def protein_lots():
     if len(entries) != 2 or len({entry[0] for entry in entries}) != 2:
         raise ValueError('OpenADMET manufacturer identifiers are ambiguous')
     return {key: (catalogue, lot) for key, catalogue, lot in entries}
+
+
+def verified_lot_certificates(lots):
+    if not DLS_COA_RECEIPT.is_file():
+        return {}
+    receipt = json.loads(DLS_COA_RECEIPT.read_bytes())
+    documents = receipt['records']
+    if documents.keys() != lots.keys() or receipt['exact_experimental_sequence_confirmed'] != 0:
+        raise ValueError('A15 supplier certificate inventory differs from the assay protocol')
+    for isoform, certificate in documents.items():
+        key = (certificate['product_number'], certificate['lot_number'])
+        path = ROOT / certificate['local_path']
+        if (key != lots[isoform] or certificate['isoform'] != isoform or certificate['lot_specific_construct_sequence_reported']
+                or certificate['pdf_pages'] != certificate['pages_visually_reviewed']
+                or path.stat().st_size != certificate['bytes'] or digest(path) != certificate['sha256']):
+            raise ValueError(f'A15 certificate is incompatible with the verified supplier evidence: {isoform}')
+    return documents
 
 
 def repair_published_hydrolysis(record):
@@ -239,14 +257,18 @@ def get_cyp_references():
     return references
 
 
-def additional_sequence_evidence(row, lot_data, ired_identities, cyp_references):
+def additional_sequence_evidence(row, lot_data, lot_certificates, ired_identities, cyp_references):
     dataset, enzyme = row['dataset_id'], row['id']
     reference = cyp_references.get(enzyme if enzyme.startswith('CYP') else f'CYP{enzyme}', {})
     if dataset == 'A15' and enzyme in lot_data:
         catalogue, lot = lot_data[enzyme]
+        certificate = lot_certificates.get(enzyme)
+        verified = {'lot_certificate': certificate['official_certificate_link'],
+                    'lot_certificate_sha256': certificate['sha256'],
+                    'lot_identity_validation': 'supplier certificate confirms exact experimental lot, catalogue and coformulation'} if certificate else {}
         return {'exact_source_identity': f'DLS Gentest Supersomes, human {enzyme}, catalogue {catalogue}, lot {lot}',
                 'evidence': SOURCE_PROTOCOL,
-                'outcome': 'confirmed assay reagent; lot-specific construct sequence not supplied', **reference}
+                'outcome': 'confirmed assay reagent; lot-specific construct sequence not supplied', **reference, **verified}
     if dataset == 'A13' and enzyme in ired_identities:
         identity = ired_identities[enzyme]
         return {'exact_source_identity': identity['source_alias_and_organism'],
@@ -275,6 +297,7 @@ def run():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     checked = checked_sources()
     lots = protein_lots()
+    lot_certificates = verified_lot_certificates(lots)
     cyp_references = get_cyp_references()
     ired_map = SOURCE_CHECKS / 'A13_identity_table_crosswalk.json'
     ired_identities = json.loads(ired_map.read_bytes()) if ired_map.is_file() else {}
@@ -381,7 +404,7 @@ def run():
                 'standardized_smiles': smiles, 'inchi': inchi, 'inchikey': inchikey,
                 'source': thermal['source_reference'], 'assay_rows': thermal['assay_rows']}
     shutil.copyfile(PREVIOUS / 'sequence_mapping.csv', OUTPUT / 'sequence_mapping.csv')
-    write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots, ired_identities, cyp_references)}
+    write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots, lot_certificates, ired_identities, cyp_references)}
                                                      for row in read_csv(PREVIOUS / 'unresolved_sequences.csv')])
     if cyp_references:
         write_csv(OUTPUT / 'cyp_canonical_references.csv', [{'gene': gene, **fields} for gene, fields in sorted(cyp_references.items())])
@@ -458,6 +481,7 @@ def run():
               'A13_assay_identities_resolved_in_supplement': len(ired_identities),
               'A14_native_only_structure_rows_audited': a14_audited,
               'A14_A15_human_cyp_references_verified': len(cyp_references),
+              'A15_exact_lot_supplier_certificates_verified': len(lot_certificates),
               'proposed_labels_preserved': sum(c['proposed'] for c in labels.values()),
               'checked_native_target_inputs': len(prepared), **verify_openadmet_sources()}
     write_json(OUTPUT / 'data_completion_receipt.json', result)

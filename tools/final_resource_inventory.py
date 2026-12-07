@@ -10,7 +10,8 @@ from zipfile import ZipFile
 
 from tools.benchmark_data_completion import ARCHIVES, ASSAYS, AUDIT, DATASETS, ROOT, digest, read_csv, write_csv, write_json
 from tools.final_resource_a02 import AUTHOR_BLOBS
-from tools.final_resource_data import CYP_REFERENCE_QUERY, OUTPUT, PREVIOUS, SOURCE_CHECKS, get_cyp_references
+from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUTPUT, PREVIOUS, SOURCE_CHECKS,
+                                       get_cyp_references, protein_lots, verified_lot_certificates)
 from tools.final_resource_ppest import CSIRO_API
 
 
@@ -68,12 +69,26 @@ def esibank_release_resources():
                                       'Complete ZIP central directory checked and verified transfer progress recorded'})
     seven, = release['publisher_versions']['17451062']
     listing = SOURCE_CHECKS / 'D04_202510_7z_members.txt'
+    seven_path = SOURCE_CHECKS / 'esibank_zenodo_17451062' / seven['name']
+    seven_status = seven_path.parent / 'status.json'
+    seven_transfer = load(seven_status, {})
+    seven_complete = seven_transfer.get('status') == 'publisher_verified' and seven_transfer.get('seven_zip_stream_verified')
+    if seven_complete:
+        if (seven_path.stat().st_size != seven['bytes'] or digest(seven_path) != seven_transfer['sha256']
+                or seven['checksum'] != 'md5:' + seven_transfer['publisher_md5']):
+            raise ValueError('Zenodo 7-Zip release differs from the verified local copy')
+        selected, verification = seven_path, 'Publisher MD5, whole-archive SHA-256 and complete 7-Zip member read'
+    else:
+        selected, verification = listing, 'Verified archive directory only'
     resources.append({'dataset_id': 'D04', 'resource': seven['name'] + ' (Zenodo 17451062)', 'official_link': seven['url'],
-                      'local_path': rel(listing), 'local_bytes': listing.stat().st_size, 'expected_bytes': seven['bytes'],
-                      'expected_files': 1, 'actual_files': 0, 'status': 'verified_alternate_directory',
-                      'extraction_state': 'directory evidence only', 'publisher_checksum': seven['checksum'],
-                      'sha256': release['seven_zip_inventory']['listing_sha256'], 'attempt_evidence': rel(ESIBANK_RELEASE_AUDIT),
-                      'reason': 'Full directory inspected; published LMDB files are HaloS only'})
+                      'local_path': rel(selected), 'local_bytes': selected.stat().st_size, 'expected_bytes': seven['bytes'],
+                      'expected_files': 1, 'actual_files': int(bool(seven_complete)),
+                      'status': 'publisher_verified' if seven_complete else 'verified_alternate_directory',
+                      'extraction_state': 'archive_in_place' if seven_complete else 'directory evidence only',
+                      'publisher_checksum': seven['checksum'], 'verification': verification,
+                      'sha256': seven_transfer['sha256'] if seven_complete else release['seven_zip_inventory']['listing_sha256'],
+                      'attempt_evidence': rel(ESIBANK_RELEASE_AUDIT) + (' | ' + rel(seven_status) if seven_status.is_file() else ''),
+                      'reason': 'Published LMDB files are scoped to HaloS; the ESIBank full structure archive is absent'})
     october, = release['publisher_versions']['17459741']
     october_status = SOURCE_CHECKS / 'esibank_zenodo_17459741/status.json'
     october_transfer = load(october_status, {})
@@ -229,6 +244,14 @@ def current_resources():
                 'verification': f'{len(cyp_references)} reviewed human entries, sequence length and version checked',
                 'extraction_state': 'standalone', 'attempt_evidence': rel(path.with_suffix('.headers')),
                 'reason': 'Canonical reference sequences only; experimental construct sequence remains unresolved'})
+    for item in verified_lot_certificates(protein_lots()).values():
+        resources.append({'dataset_id': 'A15', 'resource': f"DLS original certificate for lot {item['lot_number']}",
+            'official_link': item['verified_download_url'], 'local_path': item['local_path'],
+            'local_bytes': item['bytes'], 'expected_files': 1, 'actual_files': 1, 'sha256': item['sha256'],
+            'status': 'verified_publisher_document', 'extraction_state': 'standalone PDF',
+            'verification': f"{item['pdf_pages']} PDF pages read; exact assay lot, catalogue and formulation confirmed",
+            'attempt_evidence': rel(DLS_COA_RECEIPT) + ' | ' + rel(SOURCE_CHECKS / 'A15_DLS_CoA_lookup_receipt.json'),
+            'reason': 'Original supplier certificate does not disclose the complete construct sequence'})
 
     third = load(SOURCE_CHECKS / 'archive_fallback_receipt.json', [])
     by_name = {row['resource']: row for row in third}
@@ -502,6 +525,11 @@ def all_inventory(resources):
                        'digest': member.get('sha256', ''), 'digest_type': 'SHA-256' if member.get('sha256') else '',
                        'check_state': 'TAR header and GZIP stream verified', 'availability': 'verified_local_archive_member',
                        'extracted': False}
+        elif file.suffix == '.7z' and file.parent.name == 'esibank_zenodo_17451062':
+            for member in load(file.parent / 'verified_members.json', []):
+                yield {'dataset_ids': dataset, 'archive': rel(file), 'member': member['member'], 'bytes': member['bytes'],
+                       'check_state': 'Decoded without 7-Zip archive verification errors',
+                       'availability': 'verified_local_archive_member', 'extracted': False}
 
 
 def write_inventory(resources):
@@ -748,6 +776,10 @@ def main():
     if load(SOURCE_CHECKS / 'A15_corning_official_read_audit.json', {}):
         report.extend(['A15 在线核对了 Corning 原始四页公告，两项货号及共配组分与现有来源一致。'
                        '公告的 PDF 字节下载仍返回 HTTP 403，批次特定的构建体序列仍缺。', ''])
+    if run.get('A15_exact_lot_supplier_certificates_verified'):
+        report.extend([f"A15 另已下载并核验 {run['A15_exact_lot_supplier_certificates_verified']} 份 DLS 原始批次证书。"
+                       '两份证书均明确标出与实验协议一致的货号、批次及共配组分。'
+                       '证书不含完整构建体序列，实验序列仍保持未确认。', ''])
     if run.get('A14_native_only_structure_rows_audited'):
         report.extend([
             f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"
@@ -776,6 +808,10 @@ def main():
             f"已核查 Zenodo 的 {len(old_releases['publisher_versions'])} 个公开版本。"
             f"早期 ZIP 和 7z 的目录分别有 {first['member_count']:,} 和 {seven['member_count']:,} 个成员。"
             '这两版的 LMDB 均属于 HaloS，目录中没有 ESIBank 全量结构归档。', ''])
+        if seven.get('inventory_scope') == 'verified complete seven zip archive':
+            report.extend([f"Zenodo 17451062 的 7z 已完整下载，MD5 与发布者一致。"
+                           f"流式解包校验覆盖 {seven['member_count']:,} 个文件成员。"
+                           '结果与先前仅通过目录得到的内容清单一致。', ''])
         if october['inventory_scope'] == 'verified complete tar archive':
             report.extend([f"十月版 TAR 已按发布者 MD5 及 GZIP 校验完整检查，记录 {october['member_count']:,} 个文件。", ''])
             if october['all_lmdb_members_in_halos'] and not october['full_esibank_structure_archive_members']:
