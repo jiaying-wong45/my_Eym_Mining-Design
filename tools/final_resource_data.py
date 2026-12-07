@@ -10,7 +10,7 @@ import re
 import shutil
 from zipfile import ZipFile
 
-from rdkit import Chem
+from rdkit import Chem, rdBase
 from rdkit.Chem.MolStandardize import rdMolStandardize
 
 from tools.benchmark_data_completion import (
@@ -227,6 +227,17 @@ def additional_sequence_evidence(row, lot_data, ired_identities):
     return {'exact_source_identity': '', 'evidence': link, 'outcome': outcome}
 
 
+def get_a14_parser_audit():
+    path = OUTPUT / 'a14_author_structure_parser_audit.csv'
+    if not path.is_file():
+        return {}
+    normalized = read_csv(path)
+    by_id = {row['experiment_id']: row for row in normalized}
+    if len(by_id) != len(normalized) or any(row['author_structure_roundtrip'] != 'True' for row in normalized):
+        raise ValueError('A14 author-compatible structure parser audit is incomplete or contains duplicate records')
+    return by_id
+
+
 def run():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     checked = checked_sources()
@@ -235,6 +246,8 @@ def run():
     ired_identities = json.loads(ired_map.read_bytes()) if ired_map.is_file() else {}
     baseline_reactions = read_csv(PREVIOUS / 'reaction_mapping.csv')
     baseline_compounds = read_csv(PREVIOUS / 'chemical_structure_mapping.csv')
+    a14_parser_audit = get_a14_parser_audit()
+    a14_audited_groups = Counter()
     labels = defaultdict(Counter)
     reactions, products, coverage = {}, {}, defaultdict(Counter)
     repaired_missing_products = Counter()
@@ -253,6 +266,17 @@ def run():
             source = json.loads(row['structured_source_record'])
             if source['experiment_id'] != row['experiment_id']:
                 raise ValueError('Assay identifier no longer matches source snapshot')
+            if dataset == 'A14' and row['experiment_id'] in a14_parser_audit:
+                compatibility = a14_parser_audit.pop(row['experiment_id'])
+                if (row['substrate_smiles'] or row['source_file'] != compatibility['source_file'] or
+                        row['source_record'] != compatibility['source_record']):
+                    raise ValueError('A14 parser evidence no longer matches the original missing source record')
+                with rdBase.BlockLogs():
+                    molecule = Chem.MolFromSmiles(source['substrate_smiles'], sanitize=False)
+                    failure = Chem.SanitizeMol(molecule, catchErrors=True) if molecule else None
+                if failure != Chem.SanitizeFlags.SANITIZE_PROPERTIES:
+                    raise ValueError('A14 modern parser result differs from the recorded valence check')
+                a14_audited_groups[row['substrate_id'], row['assay_id'], row['source_file']] += 1
             reaction_id, product_valid = row['reaction_id'], bool(row['product_smiles'])
             if dataset == 'A01' and not reaction_id and (reference := esterase_reference_reaction(source)):
                 reaction_id = reference['reaction_id']
@@ -293,6 +317,8 @@ def run():
     count = sum(sum(states.values()) for states in labels.values())
     if count != checked['normalized_observations']:
         raise ValueError('Historical assay observation count changed')
+    if a14_parser_audit:
+        raise ValueError('A14 parser audit contains record identifiers absent from the normalized baseline')
     shutil.copyfile(PREVIOUS / 'sequence_mapping.csv', OUTPUT / 'sequence_mapping.csv')
     write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots, ired_identities)}
                                                      for row in read_csv(PREVIOUS / 'unresolved_sequences.csv')])
@@ -316,8 +342,14 @@ def run():
         raise ValueError('A remapped reaction was not reconciled to the original unresolved group')
     write_csv(OUTPUT / 'unresolved_reactions.csv', missing_reactions)
     missing_compounds = []
+    a14_audited = sum(a14_audited_groups.values())
     for row in read_csv(PREVIOUS / 'unresolved_compounds.csv'):
         key = row['id'], row['related_id'], row['source_file']
+        if row['dataset_id'] == 'A14' and row['kind'] == 'substrate' and key in a14_audited_groups:
+            if int(row['assay_rows']) != a14_audited_groups.pop(key):
+                raise ValueError('A14 parser evidence count disagrees with the original missing-structure group')
+            row['reason'] = (f'Exact worksheet structure round-trips with RDKit 2022.9.5; RDKit {rdBase.rdkitVersion} '
+                             'rejects the original during valence sanitization; retained as native-parser-compatible only')
         if row['dataset_id'] == 'B03' and row['kind'] == 'product' and key in repaired_missing_products:
             row['assay_rows'] = int(row['assay_rows']) - repaired_missing_products.pop(key)
             if row['assay_rows'] < 0:
@@ -326,6 +358,8 @@ def run():
             missing_compounds.append(row)
     if repaired_missing_products:
         raise ValueError('A remapped product was not reconciled to the original unresolved group')
+    if a14_audited_groups:
+        raise ValueError('A14 audited parser cases were not reconciled to the original unresolved groups')
     write_csv(OUTPUT / 'unresolved_compounds.csv', missing_compounds)
     write_csv(OUTPUT / 'assay_label_counts.csv', [{ 'dataset_id': d, **{s: labels[d][s] for s in sorted(STATUS)}} for d in DATASETS])
     write_csv(OUTPUT / 'data_completion_coverage.csv', [{'dataset_id': d, **coverage[d]} for d in DATASETS])
@@ -335,6 +369,7 @@ def run():
               'new_B03_reaction_mappings': len(b03), 'new_A01_rule_derived_reaction_rows': sum(r['assay_rows'] for r in a01),
               'new_A01_rule_derived_reaction_mappings': len(a01), 'confirmed_reagent_rows': coverage['A15']['exact_reagent'],
               'A13_assay_identities_resolved_in_supplement': len(ired_identities),
+              'A14_native_only_structure_rows_audited': a14_audited,
               'proposed_labels_preserved': sum(c['proposed'] for c in labels.values()),
               'checked_native_target_inputs': len(prepared), **verify_openadmet_sources()}
     write_json(OUTPUT / 'data_completion_receipt.json', result)

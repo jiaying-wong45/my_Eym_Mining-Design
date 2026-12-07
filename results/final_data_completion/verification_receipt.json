@@ -7,19 +7,39 @@
   "A15_raw_spectra_member_crcs_verified": 10,
   "A15_raw_spectra_publisher_md5": "0f24b0f7870ca29735ea04ec67e922be",
   "A15_raw_spectra_sha256": "11b0cabee2d9b391c8d0a91a3ab7374b45f73a929288c0be11978c789a49d4fb",
-  "resource_ledger_rows": 102,
+  "A14_native_holdout_rows": 36,
+  "A14_native_holdout_results_by_mode": {
+    "best_performance": {
+      "requested": 36,
+      "classified": 29,
+      "abstained": 7,
+      "agreement": 21
+    },
+    "full_coverage": {
+      "requested": 36,
+      "classified": 36,
+      "abstained": 0,
+      "agreement": 26
+    }
+  },
+  "A14_native_only_structure_rows": 549,
+  "A15_independently_verified_catalogue_ids": 2,
+  "resource_ledger_rows": 107,
   "remaining_resource_review_rows": 14,
   "resource_review_rows_with_attempt_and_reason": 14,
   "D04_static_endpoint_attempts": 4,
   "official_ESIBank_splits": 48,
   "native_ESIBank_weights_loaded": 5,
   "artifacts": {
-    "dataset_download_manifest.csv": "dc3db40257f3be1d9c90b5228ec1ad640b996f38bdf3e669cd11a646298ac178",
-    "file_level_inventory.csv": "2c7e39a392e1402d0d6d5b53b9768790d49cb5074baa67b1690cd1b667404770",
+    "dataset_download_manifest.csv": "04f0534f70b147ef0f4c95e67c2e189dab29fe4840f02463d2244026a5af0c78",
+    "file_level_inventory.csv": "8c2137b49905cc6535cc55700b708ea15934dfd45ac00cd62be6978ed0f5d3b3",
     "assay_label_audit.csv": "d510b4ec99dc3beb9d7e525da02c3f3d7c8ea43b2103ab9ed752e2a9b1ecf667",
-    "dataset_method_readiness.csv": "02704444b743ad60db42e063473a9cc5a58b5d776ca1f33abec8b652458b70fd",
-    "all_missing_resources.csv": "f30eca16d2ed7a921a3e05be166a60ff61e7aa3dee2de337016a74904f4492f4",
-    "final_completion_report.md": "bfe3a652d2ea29abaa2be25d3dcd63f155e9d3977011701d14f28637600993b5",
-    "24组最终资源验收.xlsx": "7836f1a070c0683194b877fa90cc2504b3a21fdde5f954e83079f7fdce359020"
+    "dataset_method_readiness.csv": "a5428e866e05b4fb70acc32c0d388a624104b2883c880fee937f813e49b856b5",
+    "all_missing_resources.csv": "170ff4b99c5b297cb9cf70c7a65aef3659c024aa113a42aa61d0190f95726a12",
+    "final_completion_report.md": "1162e900ee3cb4cc7466839b6b371104ec78b2684ec3111e6344c3a9878762fc",
+    "24组最终资源验收.xlsx": "5361b773d777a6b5ea675c326eb680acadc0dc809af2c51c7a7ad2ff5fea81ac",
+    "cypstrate_native_receipt.json": "7894a10a15916826519fad07554a5f2d6606988c9f723c183581641f489dcdaa",
+    "cypstrate_native_holdout_subset.csv": "e83c00a7b2638a1229b9dbf912a00f518adc2a5ab38694fccac5fa997cecb328",
+    "a14_author_structure_parser_audit.csv": "d702e67461aa24f5f2b319e4d16b1aaf9994a8d5438d866ca4a4e52f449b05e1"
   }
 }

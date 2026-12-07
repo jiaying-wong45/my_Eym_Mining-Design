@@ -53,6 +53,8 @@ def current_resources():
     alternate_receipt = SOURCE_CHECKS / 'D04_alternate_source_checks.json'
     alternate_checks = load(alternate_receipt, {})
     static_checks = {attempt['resource']: attempt for attempt in alternate_checks.get('google_static_probes', [])}
+    publisher_followup = SOURCE_CHECKS / 'A14_A15_publisher_followup.json'
+    followup = load(publisher_followup, {})
     for row in previous:
         status = row['status']
         title = row['resource']
@@ -72,6 +74,9 @@ def current_resources():
                 if filename in static_checks:
                     attempts.append(f"static Google endpoint HTTP {static_checks[filename]['http_status']}")
                     evidence += ' | ' + rel(alternate_receipt)
+                if filename == '2023_brenda.tar.gz' and followup.get('d04_additional_probes'):
+                    attempts.extend(f"{x['target']} curl={x['curl_exit']}" for x in followup['d04_additional_probes'])
+                    evidence += ' | ' + rel(publisher_followup)
                 resource.update(reason='; '.join(attempts), attempt_evidence=evidence, actual_files=0)
         elif 'D04_ESIBank' in row['local_path']:
             resource['extraction_state'] = '57 author tables extracted unchanged'
@@ -90,6 +95,12 @@ def current_resources():
             'expected_files': 1, 'actual_files': 1, 'sha256': alternate['sha256'],
             'verification': alternate['classification'], 'extraction_state': 'source metadata only',
             'reason': alternate['reason'], 'attempt_evidence': rel(alternate_receipt)})
+    for item in followup.get('resources', []):
+        path = ROOT / item['local_path']
+        if not path.is_file() or path.stat().st_size != item['local_bytes'] or digest(path) != item['sha256']:
+            raise ValueError(f"Publisher evidence changed: {item['resource']}")
+        resources.append({**item, 'attempt_evidence': rel(publisher_followup),
+                          'extraction_state': 'validated in archive' if path.suffix in {'.zip', '.whl'} else 'standalone'})
 
     third = load(SOURCE_CHECKS / 'archive_fallback_receipt.json', [])
     by_name = {row['resource']: row for row in third}
@@ -313,6 +324,16 @@ def readiness():
                 state, why = 'historical_subset_only', 'verified earlier runs in original fixed scope'
             result.append({'dataset_id': dataset, 'method': method, 'required_inputs': dependency, 'input_status': state,
                 'earlier_assays_with_recorded_results': past, 'new_model_inference_executed': False, 'reason': why})
+    native = load(OUTPUT / 'cypstrate_native_receipt.json', {})
+    if native.get('native_inference_executed'):
+        predictions = OUTPUT / 'cypstrate_native_holdout_subset.csv'
+        if not predictions.is_file() or digest(predictions) != native['results_sha256']:
+            raise ValueError('CYPstrate native output no longer matches the successful run receipt')
+        result.append({'dataset_id': 'A14', 'method': 'CYPstrate 0.1.6 (author release)',
+            'required_inputs': 'author wheel and weights; CPython 3.8 with pinned dependencies; test SMILES and isozyme labels',
+            'input_status': 'input_validated_and_native_inference_executed_for_subset',
+            'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': True,
+            'reason': f"Both original prediction modes executed on {native['selected_test_rows']} author holdout rows; full evaluation remains unrun"})
     write_csv(OUTPUT / 'dataset_method_readiness.csv', result)
     write_csv(OUTPUT / 'model_dependency_manifest.csv', result)
     return result
@@ -375,6 +396,8 @@ def main():
     excel_json(records, method_table, misses, resources)
     run = load(OUTPUT / 'data_completion_receipt.json')
     esibank = load(OUTPUT / 'esibank_validation.json')
+    cypstrate = load(OUTPUT / 'cypstrate_native_receipt.json', {})
+    followup = load(SOURCE_CHECKS / 'A14_A15_publisher_followup.json', {})
     spectra_verified = next((row for row in resources if row['dataset_id'] == 'A15'
                              and row['status'] == 'publisher_verified'
                              and row.get('verification', '').endswith('ZIP member CRCs')), None)
@@ -412,6 +435,21 @@ def main():
         '- `unresolved_compounds.csv` 与 `unresolved_reactions.csv` 保留缺项、来源和受影响行数。',
         '- `all_missing_resources.csv` 保留下载或源核查缺项与尝试记录。',
         '- `dataset_method_readiness.csv` 分别说明原有运行、新制备输入和剩余依赖。', '']
+    if followup:
+        report.extend(['## A14 与 A15 发布者材料复核', '',
+            'A14 从出版方重新取得的 3 个附件均与原始副本逐字节一致。CYPstrate 原版权重由 PyPI 发布的 0.1.6 软件包提供。',
+            'A15 供应商目录核实两个试剂的货号、同工酶和制剂类型。批次由作者协议确认，批次对应的完整构建体序列仍缺。', ''])
+    if run.get('A14_native_only_structure_rows_audited'):
+        report.extend([
+            f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"
+            '原版兼容环境能读取这些结构，当前 RDKit 在价态校验时拒绝。记录保留在各自适用范围，未改动原始标签。', ''])
+    if cypstrate.get('native_inference_executed'):
+        full = cypstrate['results_by_mode']['full_coverage']
+        best = cypstrate['results_by_mode']['best_performance']
+        report.extend([
+            f"A14 的原版 CYPstrate 在隔离环境完成 {cypstrate['selected_test_rows']} 个作者留出配对的两种模式推理。"
+            f"全覆盖模式返回 {full['classified']} 条分类，最佳性能模式返回 {best['classified']} 条分类并弃权 {best['abstained']} 条。"
+            '运行范围为可核对的临床化合物子集，作者完整留出集尚未评估。', ''])
     (OUTPUT / 'final_completion_report.md').write_text('\n'.join(report), encoding='utf-8', newline='\n')
     print(json.dumps({'independent_manifests': len(records), 'inventory_rows_by_dataset': counts,
                       'resource_records': len(resources), 'resource_review_records': len(misses)}))

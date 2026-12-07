@@ -3,8 +3,8 @@
   "official_reference": "https://zenodo.org/records/21450795",
   "summary": {
     "数据集": "A15",
-    "原始数据及档案内文件": 24,
-    "配套下载和证据项": 14,
+    "原始数据及档案内文件": 26,
+    "配套下载和证据项": 16,
     "实验记录": 2446,
     "作者评估范围": "",
     "确证实验序列": 0,
@@ -52,6 +52,34 @@
       "expected_files": 1,
       "actual_files": 1,
       "local_bytes": 251930
+    },
+    {
+      "resource": "A15_gentest_supersomes_distributor.pdf",
+      "dataset_id": "A15",
+      "official_link": "https://www.hongjing.com.tw/upload/doc2/202307131418521.pdf",
+      "status": "verified_alternate_metadata",
+      "verification": "four readable pages; both reagent catalogue numbers independently verified on page 2",
+      "local_path": "results/final_data_completion/source_checks/A15_gentest_supersomes_distributor.pdf",
+      "local_bytes": 760594,
+      "sha256": "43a57ec7b61a17c42fc533c12eb606719be39d93f27409557818e1bb19d9664f",
+      "expected_files": 1,
+      "actual_files": 1,
+      "attempt_evidence": "results/final_data_completion/source_checks/A14_A15_publisher_followup.json",
+      "extraction_state": "standalone"
+    },
+    {
+      "resource": "A15_gentest_manufacturer.html",
+      "dataset_id": "A15",
+      "official_link": "https://dls.com/gentest/products/gentest-supersomes/",
+      "status": "verified_source_metadata",
+      "verification": "manufacturer Supersomes product page verified",
+      "local_path": "results/final_data_completion/source_checks/A15_gentest_manufacturer.html",
+      "local_bytes": 209111,
+      "sha256": "c04f080b1c8a5ea5a8717522bfca96042adb2e9286df92104edb10db7dc5b427",
+      "expected_files": 1,
+      "actual_files": 1,
+      "attempt_evidence": "results/final_data_completion/source_checks/A14_A15_publisher_followup.json",
+      "extraction_state": "standalone"
     },
     {
       "dataset_id": "A15",

@@ -1,0 +1,127 @@
+{
+  "resources": [
+    {
+      "resource": "A14_mdpi_supplement.zip",
+      "dataset_id": "A14",
+      "official_link": "https://mdpi-res.com/d_attachment/molecules/molecules-26-04678/article_deploy/molecules-26-04678-s001.zip",
+      "status": "publisher_verified",
+      "verification": "publisher download; all 3 member CRCs and cached members match",
+      "local_path": "results/final_data_completion/source_checks/A14_mdpi_supplement.zip",
+      "local_bytes": 451783,
+      "sha256": "14f9836e68ba1c7a2ace29faeebfa51200f99854fe59da3194f9cfb02b54bb07",
+      "expected_files": 1,
+      "actual_files": 1
+    },
+    {
+      "resource": "cypstrate-0.1.6-py3-none-any.whl",
+      "dataset_id": "A14",
+      "official_link": "https://pypi.org/project/cypstrate/0.1.6/#files",
+      "status": "publisher_verified",
+      "verification": "PyPI SHA-256, 62 ZIP member CRCs, 18 model checkpoints and original embeddings",
+      "local_path": "results/final_data_completion/source_checks/cypstrate-0.1.6-py3-none-any.whl",
+      "local_bytes": 99053424,
+      "sha256": "7346a1a8cd1d7cd0f3114766dd59b03f2d495d773b24aaee8956952fed92efec",
+      "expected_files": 1,
+      "actual_files": 1
+    },
+    {
+      "resource": "A14_nerdd_module_history.zip",
+      "dataset_id": "A14",
+      "official_link": "https://github.com/molinfo-vienna/nerdd-module/tree/b21a99829c38c89360c1f327a8434f50eba481a9",
+      "status": "verified_source_archive",
+      "verification": "all 67 archive files match Git blobs at the selected author commit",
+      "local_path": "results/final_data_completion/source_checks/A14_nerdd_module_history.zip",
+      "local_bytes": 50630,
+      "sha256": "d9f8bacf90084a61e1832a2a77327329f663e3138857ac8c9c8a9ed38807407f",
+      "expected_files": 1,
+      "actual_files": 1
+    },
+    {
+      "resource": "A15_gentest_supersomes_distributor.pdf",
+      "dataset_id": "A15",
+      "official_link": "https://www.hongjing.com.tw/upload/doc2/202307131418521.pdf",
+      "status": "verified_alternate_metadata",
+      "verification": "four readable pages; both reagent catalogue numbers independently verified on page 2",
+      "local_path": "results/final_data_completion/source_checks/A15_gentest_supersomes_distributor.pdf",
+      "local_bytes": 760594,
+      "sha256": "43a57ec7b61a17c42fc533c12eb606719be39d93f27409557818e1bb19d9664f",
+      "expected_files": 1,
+      "actual_files": 1
+    },
+    {
+      "resource": "A15_gentest_manufacturer.html",
+      "dataset_id": "A15",
+      "official_link": "https://dls.com/gentest/products/gentest-supersomes/",
+      "status": "verified_source_metadata",
+      "verification": "manufacturer Supersomes product page verified",
+      "local_path": "results/final_data_completion/source_checks/A15_gentest_manufacturer.html",
+      "local_bytes": 209111,
+      "sha256": "c04f080b1c8a5ea5a8717522bfca96042adb2e9286df92104edb10db7dc5b427",
+      "expected_files": 1,
+      "actual_files": 1
+    }
+  ],
+  "a14_supplement_members": [
+    {
+      "member": "Supplementary Material-1.xls",
+      "bytes": 314880,
+      "sha256": "4ff6fbfdbc9e6574a2b92f835ee267ad35eefb5c70f8ad9fc55641b6c356a4aa",
+      "previous_member": "A14_CYPstrate/author_supplement/Supplementary Material-1.xls"
+    },
+    {
+      "member": "Supplementary Material-2.xls",
+      "bytes": 905216,
+      "sha256": "375749d86247aa56bb62697af79ddf79057fc5d22d52062f60c93bdc1ba03349",
+      "previous_member": "A14_CYPstrate/author_supplement/Supplementary Material-2.xls"
+    },
+    {
+      "member": "supporting information.pdf",
+      "bytes": 199886,
+      "sha256": "95a70766474c520eead8fcbe05c087bd2280c961e182849abb20ba98c6fa376f",
+      "previous_member": "A14_CYPstrate/author_supplement/supporting information.pdf"
+    }
+  ],
+  "a14_author_model_assets": {
+    "wheel_members": 62,
+    "checkpoint_members": 18,
+    "native_embedding_models": 1
+  },
+  "a14_nerdd_history_verified_blobs": 67,
+  "a14_nerdd_commit": "b21a99829c38c89360c1f327a8434f50eba481a9",
+  "a14_nerdd_version": "0.1.11",
+  "a15_protocol": "https://github.com/OpenADMET/Octant_CYP_blog_post/blob/58b3d6a63d25b18bee0b68af07cf1a5b30e6cf0d/protocols/cyp_reactivity_assay.md",
+  "a15_catalogue_matches": [
+    {
+      "isozyme": "CYP3A4",
+      "manufacturer_catalogue": "456202",
+      "assay_lot_from_protocol": "2408083",
+      "catalogue_pdf_pages": [
+        2
+      ],
+      "lot_specific_protein_sequence_available": false
+    },
+    {
+      "isozyme": "CYP2J2",
+      "manufacturer_catalogue": "456264",
+      "assay_lot_from_protocol": "2211291",
+      "catalogue_pdf_pages": [
+        2
+      ],
+      "lot_specific_protein_sequence_available": false
+    }
+  ],
+  "d04_additional_probes": [
+    {
+      "target": "official Drive embedded folder",
+      "url": "https://drive.google.com/embeddedfolderview?id=1-lfpKPhmf_P837UBfgUt_7R00_f45DtA",
+      "curl_exit": 28,
+      "bytes": 0
+    },
+    {
+      "target": "official structure Drive file view",
+      "url": "https://drive.google.com/file/d/1plXDdyUssH1W5UcZpALAVYY2U3IoCuRT/view",
+      "curl_exit": 28,
+      "bytes": 0
+    }
+  ]
+}

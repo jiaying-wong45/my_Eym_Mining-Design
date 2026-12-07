@@ -1,0 +1,60 @@
+{
+  "source": "https://doi.org/10.3390/molecules26154678",
+  "dataset_id": "A14",
+  "prediction_scope": "selected clinical compounds from the author holdout in the official test workbook",
+  "native_inference_executed": true,
+  "formal_full_holdout_evaluation_executed": false,
+  "wheel_sha256": "7346a1a8cd1d7cd0f3114766dd59b03f2d495d773b24aaee8956952fed92efec",
+  "installed_release_files_verified": 41,
+  "author_test_rows": 3105,
+  "author_train_rows": 12403,
+  "selected_test_rows": 36,
+  "selected_compounds": 19,
+  "selected_rows_per_isozyme": {
+    "1A2": 5,
+    "2A6": 5,
+    "2C19": 7,
+    "2C8": 2,
+    "2C9": 3,
+    "2D6": 4,
+    "2E1": 4,
+    "3A4": 6
+  },
+  "exact_intra_isozyme_training_overlap": 0,
+  "returned_rows": 72,
+  "results_by_mode": {
+    "best_performance": {
+      "requested": 36,
+      "classified": 29,
+      "abstained": 7,
+      "agreement": 21
+    },
+    "full_coverage": {
+      "requested": 36,
+      "classified": 36,
+      "abstained": 0,
+      "agreement": 26
+    }
+  },
+  "prediction_modes": [
+    "best_performance",
+    "full_coverage"
+  ],
+  "seconds_by_mode": {
+    "best_performance": 11.086,
+    "full_coverage": 5.498
+  },
+  "total_seconds": 16.585,
+  "python": "3.8.10",
+  "versions": {
+    "cypstrate": "0.1.6",
+    "nerdd-module": "0.1.11",
+    "numpy": "1.19.2",
+    "scikit-learn": "0.23.2",
+    "scipy": "1.9.3",
+    "rdkit": "2022.9.5",
+    "gensim": "3.8.3",
+    "pandas": "1.2.1"
+  },
+  "results_sha256": "e83c00a7b2638a1229b9dbf912a00f518adc2a5ab38694fccac5fa997cecb328"
+}

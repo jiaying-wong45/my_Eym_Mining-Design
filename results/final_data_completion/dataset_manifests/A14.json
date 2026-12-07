@@ -3,8 +3,8 @@
   "official_reference": "https://doi.org/10.3390/molecules26154678",
   "summary": {
     "数据集": "A14",
-    "原始数据及档案内文件": 4,
-    "配套下载和证据项": 3,
+    "原始数据及档案内文件": 77,
+    "配套下载和证据项": 6,
     "实验记录": 15508,
     "作者评估范围": "",
     "确证实验序列": 0,
@@ -13,7 +13,7 @@
     "完整反应": 0,
     "其中规则推断反应": 0,
     "实验标签范围": "原始端点及六类状态",
-    "已验证输入的检索子集": "见方法表",
+    "已验证输入的检索子集": "CYPstrate 0.1.6 (author release)",
     "已有历史运行": "见方法表",
     "源文件核查": "results/final_data_completion/source_checks/A14_DOI_metadata.json",
     "下载受阻资源数": 1
@@ -35,6 +35,48 @@
       "expected_files": "3",
       "actual_files": "3",
       "local_bytes": 87590392
+    },
+    {
+      "resource": "A14_mdpi_supplement.zip",
+      "dataset_id": "A14",
+      "official_link": "https://mdpi-res.com/d_attachment/molecules/molecules-26-04678/article_deploy/molecules-26-04678-s001.zip",
+      "status": "publisher_verified",
+      "verification": "publisher download; all 3 member CRCs and cached members match",
+      "local_path": "results/final_data_completion/source_checks/A14_mdpi_supplement.zip",
+      "local_bytes": 451783,
+      "sha256": "14f9836e68ba1c7a2ace29faeebfa51200f99854fe59da3194f9cfb02b54bb07",
+      "expected_files": 1,
+      "actual_files": 1,
+      "attempt_evidence": "results/final_data_completion/source_checks/A14_A15_publisher_followup.json",
+      "extraction_state": "validated in archive"
+    },
+    {
+      "resource": "cypstrate-0.1.6-py3-none-any.whl",
+      "dataset_id": "A14",
+      "official_link": "https://pypi.org/project/cypstrate/0.1.6/#files",
+      "status": "publisher_verified",
+      "verification": "PyPI SHA-256, 62 ZIP member CRCs, 18 model checkpoints and original embeddings",
+      "local_path": "results/final_data_completion/source_checks/cypstrate-0.1.6-py3-none-any.whl",
+      "local_bytes": 99053424,
+      "sha256": "7346a1a8cd1d7cd0f3114766dd59b03f2d495d773b24aaee8956952fed92efec",
+      "expected_files": 1,
+      "actual_files": 1,
+      "attempt_evidence": "results/final_data_completion/source_checks/A14_A15_publisher_followup.json",
+      "extraction_state": "validated in archive"
+    },
+    {
+      "resource": "A14_nerdd_module_history.zip",
+      "dataset_id": "A14",
+      "official_link": "https://github.com/molinfo-vienna/nerdd-module/tree/b21a99829c38c89360c1f327a8434f50eba481a9",
+      "status": "verified_source_archive",
+      "verification": "all 67 archive files match Git blobs at the selected author commit",
+      "local_path": "results/final_data_completion/source_checks/A14_nerdd_module_history.zip",
+      "local_bytes": 50630,
+      "sha256": "d9f8bacf90084a61e1832a2a77327329f663e3138857ac8c9c8a9ed38807407f",
+      "expected_files": 1,
+      "actual_files": 1,
+      "attempt_evidence": "results/final_data_completion/source_checks/A14_A15_publisher_followup.json",
+      "extraction_state": "validated in archive"
     },
     {
       "dataset_id": "A14",
