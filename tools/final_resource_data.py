@@ -18,6 +18,7 @@ from tools.benchmark_data_completion import (
     ASSAYS, DATASETS, OUTPUT as PREVIOUS, ROOT, compound, digest, read_csv, reaction_quality, write_csv, write_json,
 )
 from tools.final_resource_a02 import reconcile_a02
+from tools.final_resource_ppest import verify_ppest_release
 
 
 OUTPUT = ROOT / 'results/final_data_completion'
@@ -279,12 +280,14 @@ def run():
     ired_identities = json.loads(ired_map.read_bytes()) if ired_map.is_file() else {}
     baseline_reactions = read_csv(PREVIOUS / 'reaction_mapping.csv')
     baseline_compounds = read_csv(PREVIOUS / 'chemical_structure_mapping.csv')
+    ppest = verify_ppest_release(OUTPUT, baseline_reactions)
     a02_additions = reconcile_a02(OUTPUT, baseline_compounds, structure_difference)
     a02_repaired_groups = Counter()
     a14_parser_audit = get_a14_parser_audit()
     a14_audited_groups = Counter()
     labels = defaultdict(Counter)
-    reactions, products, coverage = {}, {}, defaultdict(Counter)
+    reactions, added_compounds, coverage = {}, {}, defaultdict(Counter)
+    ppest_groups = Counter()
     repaired_missing_products = Counter()
     flags = ('dataset_id', 'assay_id', 'experiment_id', 'source_file', 'source_record', 'status', 'prior_status',
              'raw_label', 'label_rule', 'measurement', 'units', 'ph', 'temperature_c', 'endpoint', 'enzyme_form',
@@ -313,6 +316,14 @@ def run():
                     raise ValueError('A14 modern parser result differs from the recorded valence check')
                 a14_audited_groups[row['substrate_id'], row['assay_id'], row['source_file']] += 1
             reaction_id, product_valid = row['reaction_id'], bool(row['product_smiles'])
+            source_endpoint = endpoint(dataset, source)
+            if dataset == 'B01' and (thermal := ppest.get(row['assay_id'])):
+                if reaction_id or row['substrate_smiles'] or product_valid or stat == 'unmeasured':
+                    raise ValueError('B01 thermal supplement overlaps or reclassifies an existing observation')
+                reaction_id = thermal['reaction_id']
+                product_valid = True
+                source_endpoint = 'post_thermal_treatment_max_velocity'
+                ppest_groups[row['substrate_id'], row['assay_id'], row['source_file']] += 1
             if dataset == 'A01' and not reaction_id and (reference := esterase_reference_reaction(source)):
                 reaction_id = reference['reaction_id']
                 key = (dataset, row['assay_id'], row['substrate_id'], reaction_id, '')
@@ -333,7 +344,7 @@ def run():
                 prod = repair['product_smiles']
                 smiles, inchikey_source, inchikey = compound(prod)
                 key = dataset, 'product', row['substrate_id'], smiles, row['source_file']
-                entry = products.setdefault(key, {'dataset_id': dataset, 'role': 'product', 'compound_id': row['substrate_id'],
+                entry = added_compounds.setdefault(key, {'dataset_id': dataset, 'role': 'product', 'compound_id': row['substrate_id'],
                     'raw_smiles': source['product_smiles'], 'standardized_smiles': smiles, 'inchi': inchikey_source,
                     'inchikey': inchikey, 'source': row['source_file'], 'assay_rows': 0})
                 entry['assay_rows'] += 1
@@ -342,10 +353,10 @@ def run():
                     repaired_missing_products[row['substrate_id'], row['assay_id'], row['source_file']] += 1
             reagent = ' / '.join(lots.get(row['enzyme_id'], ())) if dataset == 'A15' else ''
             out = {name: row.get(name) for name in flags}
-            out.update(status=stat, endpoint=endpoint(dataset, source), known_reagent=reagent, reaction_id=reaction_id)
+            out.update(status=stat, endpoint=source_endpoint, known_reagent=reagent, reaction_id=reaction_id)
             writer.writerow(out)
             labels[dataset][stat] += 1
-            substrate_valid = bool(row['substrate_smiles'])
+            substrate_valid = bool(row['substrate_smiles']) or (dataset == 'B01' and row['assay_id'] in ppest)
             if dataset == 'A02' and not substrate_valid and row['substrate_id'] in a02_additions:
                 substrate_valid = True
                 a02_repaired_groups[row['substrate_id'], row['assay_id'], row['source_file']] += 1
@@ -358,15 +369,28 @@ def run():
         raise ValueError('Historical assay observation count changed')
     if a14_parser_audit:
         raise ValueError('A14 parser audit contains record identifiers absent from the normalized baseline')
+    for assay, thermal in ppest.items():
+        group = (assay, assay, thermal['source_file'])
+        if thermal['assay_rows'] != ppest_groups[group]:
+            raise ValueError('B01 thermal reaction count differs from the original well records')
+        reactions['B01', assay, assay, thermal['reaction_id'], ''] = thermal
+        for role, raw_smiles in (('substrate', thermal['substrate_smiles']), ('product', thermal['product_smiles'])):
+            smiles, inchi, inchikey = compound(raw_smiles)
+            added_compounds['B01', role, assay, smiles, thermal['source_reference']] = {
+                'dataset_id': 'B01', 'role': role, 'compound_id': assay, 'raw_smiles': raw_smiles,
+                'standardized_smiles': smiles, 'inchi': inchi, 'inchikey': inchikey,
+                'source': thermal['source_reference'], 'assay_rows': thermal['assay_rows']}
     shutil.copyfile(PREVIOUS / 'sequence_mapping.csv', OUTPUT / 'sequence_mapping.csv')
     write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots, ired_identities, cyp_references)}
                                                      for row in read_csv(PREVIOUS / 'unresolved_sequences.csv')])
     if cyp_references:
         write_csv(OUTPUT / 'cyp_canonical_references.csv', [{'gene': gene, **fields} for gene, fields in sorted(cyp_references.items())])
-    write_csv(OUTPUT / 'chemical_structure_mapping.csv', [*baseline_compounds, *a02_additions.values(), *products.values()])
+    write_csv(OUTPUT / 'chemical_structure_mapping.csv', [*baseline_compounds, *a02_additions.values(), *added_compounds.values()])
     write_csv(OUTPUT / 'reaction_mapping.csv', [*baseline_reactions, *reactions.values()])
     b03 = [row for row in reactions.values() if row['dataset_id'] == 'B03']
     a01 = [row for row in reactions.values() if row['dataset_id'] == 'A01']
+    if ppest:
+        write_csv(OUTPUT / 'b01_thermal_assay_mappings.csv', ppest.values())
     write_csv(OUTPUT / 'new_b03_reaction_mappings.csv', b03)
     write_csv(OUTPUT / 'new_a01_rule_derived_reactions.csv', a01)
     repaired_groups = Counter()
@@ -385,10 +409,16 @@ def run():
     missing_compounds = []
     a14_audited = sum(a14_audited_groups.values())
     a02_repaired = sum(a02_repaired_groups.values())
+    b01_repaired = sum(ppest_groups.values())
+    b01_unresolved_groups = {(role, *key): count for role in ('substrate', 'product') for key, count in ppest_groups.items()}
     if a02_repaired != sum(r['assay_rows'] for r in a02_additions.values()):
         raise ValueError('A02 reconciled assay count differs from the verified substrate mapping')
     for row in read_csv(PREVIOUS / 'unresolved_compounds.csv'):
         key = row['id'], row['related_id'], row['source_file']
+        if row['dataset_id'] == 'B01' and (thermal_key := (row['kind'], *key)) in b01_unresolved_groups:
+            if int(row['assay_rows']) != b01_unresolved_groups.pop(thermal_key):
+                raise ValueError('B01 thermal mapped compounds differ in count from the original unresolved group')
+            continue
         if row['dataset_id'] == 'A02' and row['kind'] == 'substrate' and key in a02_repaired_groups:
             if int(row['assay_rows']) != a02_repaired_groups.pop(key):
                 raise ValueError('A02 reconciled count differs from the original missing-structure group')
@@ -410,6 +440,8 @@ def run():
         raise ValueError('A14 audited parser cases were not reconciled to the original unresolved groups')
     if a02_repaired_groups:
         raise ValueError('A02 reconciled structures were not matched to the original unresolved groups')
+    if b01_unresolved_groups:
+        raise ValueError('B01 reconciled structures were not matched to the original unresolved groups')
     write_csv(OUTPUT / 'unresolved_compounds.csv', missing_compounds)
     write_csv(OUTPUT / 'assay_label_counts.csv', [{ 'dataset_id': d, **{s: labels[d][s] for s in sorted(STATUS)}} for d in DATASETS])
     write_csv(OUTPUT / 'data_completion_coverage.csv', [{'dataset_id': d, **coverage[d]} for d in DATASETS])
@@ -421,6 +453,8 @@ def run():
               'A02_added_substrate_structures': len(a02_additions), 'A02_added_substrate_observations': a02_repaired,
               'A02_observations_with_substrates': coverage['A02']['substrate_structures'],
               'A02_observations_with_complete_reaction_mapping': coverage['A02']['complete_reactions'],
+              'B01_thermal_assays_mapped_to_known_target': b01_repaired,
+              'B01_summary_replicate_counts_reproduced': sum(thermal['author_summary_replicates'] for thermal in ppest.values()),
               'A13_assay_identities_resolved_in_supplement': len(ired_identities),
               'A14_native_only_structure_rows_audited': a14_audited,
               'A14_A15_human_cyp_references_verified': len(cyp_references),

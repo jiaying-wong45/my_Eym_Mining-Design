@@ -1,0 +1,30 @@
+[
+  {
+    "resource": "D04_structure",
+    "source": "https://drive.google.com/file/d/1plXDdyUssH1W5UcZpALAVYY2U3IoCuRT/view",
+    "archive_lookup": "https://archive.org/wayback/available?url=https%3A%2F%2Fdrive.google.com%2Ffile%2Fd%2F1plXDdyUssH1W5UcZpALAVYY2U3IoCuRT%2Fview",
+    "curl_exit": 28,
+    "archived_snapshots": {}
+  },
+  {
+    "resource": "D04_original_folder",
+    "source": "https://drive.google.com/drive/folders/1-lfpKPhmf_P837UBfgUt_7R00_f45DtA",
+    "archive_lookup": "https://archive.org/wayback/available?url=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F1-lfpKPhmf_P837UBfgUt_7R00_f45DtA",
+    "curl_exit": 28,
+    "archived_snapshots": {}
+  },
+  {
+    "resource": "A11_original_folder",
+    "source": "https://drive.google.com/drive/folders/1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev",
+    "archive_lookup": "https://archive.org/wayback/available?url=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev",
+    "curl_exit": 28,
+    "archived_snapshots": {}
+  },
+  {
+    "resource": "A15_Corning_PDF",
+    "source": "https://www.corning.com/content/dam/corning/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+    "archive_lookup": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.corning.com%2Fcontent%2Fdam%2Fcorning%2Fmedia%2Fjp%2Fcls%2Fdocuments%2Fjp-literature%2Fjp_info%2Fcorning_gentest_discon_20230228.pdf",
+    "curl_exit": 28,
+    "archived_snapshots": {}
+  }
+]

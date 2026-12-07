@@ -1,0 +1,38 @@
+[
+  {
+    "file": "Creative Commons Attribution.html",
+    "origin": "s3.data.csiro.au via CSIRO download list",
+    "http_status": "200",
+    "curl_exit": 0,
+    "downloaded": true,
+    "bytes": 660,
+    "sha256": "5c83051f1efa3875174624b630521a3552ee1b377033a3658f06bfa0955147b3"
+  },
+  {
+    "file": "collection_import_sha256sum.txt",
+    "origin": "s3.data.csiro.au via CSIRO download list",
+    "http_status": "200",
+    "curl_exit": 0,
+    "downloaded": true,
+    "bytes": 2637,
+    "sha256": "a8b150d31fcc1b8569a23da7bb860e1986805559a97391d3bede883089ca7ba3"
+  },
+  {
+    "file": "dublincore-000074912v001.xml",
+    "origin": "s3.data.csiro.au via CSIRO download list",
+    "http_status": "200",
+    "curl_exit": 0,
+    "downloaded": true,
+    "bytes": 1662,
+    "sha256": "4aefa51936158851e9539dc9f37e9b72f469c38f6f887bdea1e3e833d6344c85"
+  },
+  {
+    "file": "readme-help.md",
+    "origin": "s3.data.csiro.au via CSIRO download list",
+    "http_status": "200",
+    "curl_exit": 0,
+    "downloaded": true,
+    "bytes": 4175,
+    "sha256": "ac765fc1d7cb0bda9bf5a435fc2475aaed13b20755f2a09bf7c1b476925401f5"
+  }
+]

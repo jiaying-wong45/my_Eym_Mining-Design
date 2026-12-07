@@ -10,6 +10,8 @@
   "A02_added_substrate_observations": 19620,
   "A02_observations_with_substrates": 36406,
   "A02_observations_with_complete_reaction_mapping": 1090,
+  "B01_thermal_assays_mapped_to_known_target": 11013,
+  "B01_summary_replicate_counts_reproduced": 7364,
   "A13_assay_identities_resolved_in_supplement": 10,
   "A14_native_only_structure_rows_audited": 549,
   "A14_A15_human_cyp_references_verified": 10,

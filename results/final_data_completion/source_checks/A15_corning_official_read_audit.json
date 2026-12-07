@@ -1,0 +1,61 @@
+{
+  "official_announcement_index": "https://www.corning.com/jp/jp/products/life-sciences/news-events/cls-info1/2023-cls-info.html",
+  "official_pdf_viewed": "https://www.corning.com/content/dam/corning/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf#page=1",
+  "published_date": "2023-02-28",
+  "pdf_pages_verified_in_public_index": 4,
+  "official_pdf_transfer_verified": false,
+  "downloads": [
+    {
+      "url": "https://www.corning.com/content/dam/corning/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+      "http_status": 403,
+      "downloaded": false,
+      "response_server": "AkamaiGHost"
+    },
+    {
+      "url": "https://www.corning.com/content/dam/corning/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf?download=1",
+      "http_status": 403,
+      "downloaded": false,
+      "response_server": "AkamaiGHost"
+    },
+    {
+      "url": "https://www.corning.com/content/dam/corning/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf?cache=20230228",
+      "http_status": 403,
+      "downloaded": false,
+      "response_server": "AkamaiGHost"
+    },
+    {
+      "url": "https://catalog.corning.com/content/dam/corning/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+      "http_status": 403,
+      "downloaded": false,
+      "response_server": "AkamaiGHost"
+    },
+    {
+      "url": "https://www.corning.com/content/dam/corning/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_transition_20230228.pdf",
+      "http_status": 403,
+      "downloaded": false,
+      "response_server": "AkamaiGHost"
+    }
+  ],
+  "product_identity": [
+    {
+      "catalogue": "456202",
+      "human_isozyme": "CYP3A4",
+      "coformulated_components": [
+        "P450 reductase",
+        "cytochrome b5"
+      ],
+      "pdf_page": 3
+    },
+    {
+      "catalogue": "456264",
+      "human_isozyme": "CYP2J2",
+      "coformulated_components": [
+        "P450 reductase",
+        "cytochrome b5"
+      ],
+      "pdf_page": 3
+    }
+  ],
+  "lot_specific_construct_sequence_reported": false,
+  "release_scope": "supplier series and formulation only"
+}

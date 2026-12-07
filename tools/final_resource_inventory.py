@@ -11,6 +11,7 @@ from zipfile import ZipFile
 from tools.benchmark_data_completion import ARCHIVES, ASSAYS, AUDIT, DATASETS, ROOT, digest, read_csv, write_csv, write_json
 from tools.final_resource_a02 import AUTHOR_BLOBS
 from tools.final_resource_data import CYP_REFERENCE_QUERY, OUTPUT, PREVIOUS, SOURCE_CHECKS, get_cyp_references
+from tools.final_resource_ppest import CSIRO_API
 
 
 PUBLIC = {'D01': 'https://zenodo.org/records/13635807',
@@ -382,6 +383,8 @@ def current_resources():
             resource['reason'] = f"{resource.get('reason', '')} | Latest official recheck: {check['status']} (curl={check['curl_exit']})"
             resource['attempt_evidence'] += ' | ' + rel(ENDPOINT_RECHECK)
     reconcile_catnip_resources(resources)
+    reconcile_ppest_resources(resources)
+    corroborate_failed_asset_sources(resources)
     return sources, resources
 
 
@@ -418,6 +421,40 @@ def reconcile_catnip_resources(resources):
                         sha256=digest(path), actual_files=1, verification='equivalent revision evidence; original HTML/JSON transfer failed',
                         extraction_state='standalone', reason=resource['reason'] + ' | Official rendered site and pinned mirror corroborated',
                         attempt_evidence=resource['attempt_evidence'] + ' | ' + rel(receipt_path))
+
+
+def reconcile_ppest_resources(resources):
+    receipt_path = OUTPUT / 'b01_csiro_release_verification.json'
+    receipt = load(receipt_path, {})
+    for row in receipt.get('records', []):
+        cached_member = '#' in row['local_path']
+        if not cached_member and digest(ROOT / row['local_path']) != row['sha256']:
+            raise ValueError(f"CSIRO sidecar differs from the verification receipt: {row['file']}")
+        resources.append({'dataset_id': 'B01', 'resource': row['file'],
+            'official_link': CSIRO_API + '/files/list',
+            'status': 'publisher_verified' if cached_member else 'verified_publisher_document', 'local_path': row['local_path'],
+            'expected_bytes': row['bytes'], 'local_bytes': row['bytes'], 'sha256': row['sha256'],
+            'publisher_checksum': f"sha256:{row['sha256']}" if cached_member else '',
+            'expected_files': 1, 'actual_files': 1, 'verification': row['validation'],
+            'extraction_state': 'archive_in_place' if cached_member else 'standalone', 'attempt_evidence': rel(receipt_path)})
+
+
+def corroborate_failed_asset_sources(resources):
+    corning_receipt = SOURCE_CHECKS / 'A15_corning_official_read_audit.json'
+    corning = load(corning_receipt, {})
+    archive_receipt = SOURCE_CHECKS / 'archive_directory_alternate_attempts.json'
+    archive = {row['resource']: row for row in load(archive_receipt, [])}
+    archive_names = {'2023_brenda.tar.gz author structure archive': 'D04_structure',
+                     'Complete original split model feature stores': 'D04_original_folder',
+                     'A15_gentest_catalog.pdf': 'A15_Corning_PDF'}
+    for row in resources:
+        if row['dataset_id'] == 'A15' and row['resource'] == 'A15_gentest_catalog.pdf' and corning:
+            row['attempt_evidence'] += ' | ' + rel(corning_receipt)
+            row['reason'] += '; four-page official Corning notice inspected online, file transfer at the current path also returned HTTP 403'
+        mirror = archive.get(archive_names.get(row['resource']))
+        if mirror and mirror['curl_exit'] != 0:
+            row['attempt_evidence'] += ' | ' + rel(archive_receipt)
+            row['reason'] += f"; alternate archival lookup curl={mirror['curl_exit']}"
 
 
 def all_inventory(resources):
@@ -603,11 +640,17 @@ def main():
                   'resources': by_dataset[d], 'file_inventory_selector': d, 'verification_table': 'file_level_inventory.csv'})
         if not document.exists():
             check = rechecks.get((d, TABLE_DOCUMENTS[d]))
+            extra = SOURCE_CHECKS / 'archive_directory_alternate_attempts.json'
+            archive_lookup = next((row for row in load(extra, []) if row['resource'] == 'A11_original_folder'), {}) if d == 'A11' else {}
+            evidence = rel(ENDPOINT_RECHECK if check else SOURCE_CHECKS / 'dataset_source_verification.json')
+            reason = (f"Latest official recheck: {check['status']} (curl={check['curl_exit']})" if check else
+                      'publisher URL or registry probe did not yield a locally verified document')
+            if archive_lookup and archive_lookup['curl_exit'] != 0:
+                evidence += ' | ' + rel(extra)
+                reason += f"; alternate archival lookup curl={archive_lookup['curl_exit']}"
             misses.append({'dataset_id': d, 'resource': TABLE_DOCUMENTS[d], 'status': 'source_metadata_requires_review',
                 'official_link': check['url'] if check else sources[d],
-                'attempt_evidence': rel(ENDPOINT_RECHECK if check else SOURCE_CHECKS / 'dataset_source_verification.json'),
-                'reason': f"Latest official recheck: {check['status']} (curl={check['curl_exit']})" if check else
-                          'publisher URL or registry probe did not yield a locally verified document'})
+                'attempt_evidence': evidence, 'reason': reason})
     write_csv(OUTPUT / 'dataset_download_manifest.csv', resources)
     write_csv(OUTPUT / 'download_verification.csv', [r for r in resources if r.get('attempt_evidence')])
     write_csv(OUTPUT / 'all_missing_resources.csv', misses)
@@ -624,6 +667,7 @@ def main():
     followup = load(SOURCE_CHECKS / 'A14_A15_publisher_followup.json', {})
     pmc_downloads = load(SOURCE_CHECKS / 'pmc_cloud_download_receipt.json', [])
     catnip_hub = load(SOURCE_CHECKS / 'A12_catnip_hub_receipt.json', {})
+    ppest = load(OUTPUT / 'b01_csiro_release_verification.json', {})
     spectra_verified = next((row for row in resources if row['dataset_id'] == 'A15'
                              and row['status'] == 'publisher_verified'
                              and row.get('verification', '').endswith('ZIP member CRCs')), None)
@@ -689,6 +733,21 @@ def main():
             '表格已通过 ZIP 成员 CRC 校验，模型资产仅做文件完整性检查。', '',
             '官方入口直连重置、镜像传输和发布校验值均保存在 `source_checks/A12_catnip_hub_receipt.json` 及关联的传输日志。'
             '两份历史表单独保存，实验序列、标签、划分和正式评价的模型运行状态均沿用当前冻结版本。', ''])
+    if ppest:
+        b01_reads = run['B01_thermal_assays_mapped_to_known_target']
+        b01_summary = run['B01_summary_replicate_counts_reproduced']
+        report.extend(['## B01 PpEST 发布文件与残余活性', '',
+            f"CSIRO 固定版本列出 {ppest['official_files']} 个文件。"
+            f"复用的 {ppest['publisher_sha256_verified_data_files']} 个原始文件已逐个匹配发布者 SHA-256，"
+            f"新增下载并核验 {ppest['supporting_files_downloaded']} 个辅助文件。", '',
+            f"将 {b01_reads:,} 条热处理后残余 MaxV 读数连接到已验证的 pNP 丁酸酯水解目标。"
+            '60℃ 与 90℃ 均为预处理条件，补全的产物结构对应反应靶标。'
+            f"按作者汇总表复现了 {b01_summary:,} 次进入汇总的重复测量及每个蛋白的均值。"
+            f"其余 {b01_reads - b01_summary:,} 条原始读数仍保留，未生成阳性或阴性标签。"
+            '377 条没有底物与测量值的占位记录继续标为未测。', ''])
+    if load(SOURCE_CHECKS / 'A15_corning_official_read_audit.json', {}):
+        report.extend(['A15 在线核对了 Corning 原始四页公告，两项货号及共配组分与现有来源一致。'
+                       '公告的 PDF 字节下载仍返回 HTTP 403，批次特定的构建体序列仍缺。', ''])
     if run.get('A14_native_only_structure_rows_audited'):
         report.extend([
             f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"
