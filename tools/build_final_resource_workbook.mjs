@@ -1,0 +1,40 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { SpreadsheetFile, Workbook } from "@oai/artifact-tool";
+
+const directory = path.resolve(process.argv[2] ?? "results/final_data_completion");
+const data = JSON.parse(await fs.readFile(path.join(directory, "workbook_input.json"), "utf8"));
+const book = Workbook.create();
+
+for (const { name, headers, rows } of data) {
+  if (headers.length > 26) throw new Error("Worksheet columns exceed the supported layout");
+  const sheet = book.worksheets.add(name);
+  const end = String.fromCharCode(64 + headers.length);
+  const head = sheet.getRange(`A1:${end}1`);
+  head.values = [headers];
+  head.format.fill = "#17475B";
+  head.format.font.color = "#FFFFFF";
+  head.format.font.bold = true;
+  head.format.wrapText = true;
+  head.format.rowHeight = 34;
+  if (rows.length) sheet.getRange(`A2:${end}${rows.length + 1}`).values = rows;
+  sheet.freezePanes.freezeRows(1);
+  headers.forEach((title, index) => {
+    const letter = String.fromCharCode(65 + index);
+    const explanation = /reason|verification|required_inputs|官方|核查|目录/.test(title);
+    sheet.getRange(`${letter}:${letter}`).format.columnWidth = explanation ? 36 : index === 0 ? 13 : 20;
+  });
+  if (name === "24组验收") {
+    rows.forEach((row, index) => {
+      const line = index + 2;
+      if (index % 2 === 0) sheet.getRange(`A${line}:${end}${line}`).format.fill = "#EEF4F8";
+      sheet.getRange(`A${line}`).format.font.bold = true;
+      if (row.at(-1) > 0) sheet.getRange(`${end}${line}`).format.fill = "#FFE5CB";
+    });
+  }
+}
+
+const file = await SpreadsheetFile.exportXlsx(book);
+await file.save(path.join(directory, "24组最终资源验收.xlsx"));
+const preview = await book.render({ sheetName: "24组验收", range: "A1:J12", format: "png" });
+await fs.writeFile(path.join(directory, "workbook_preview.png"), new Uint8Array(await preview.arrayBuffer()));

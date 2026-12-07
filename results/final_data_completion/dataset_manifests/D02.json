@@ -1,0 +1,69 @@
+{
+  "dataset_id": "D02",
+  "official_reference": "https://github.com/GENTEL-lab/EnzymeCAGE",
+  "summary": {
+    "数据集": "D02",
+    "原始数据及档案内文件": 250061,
+    "配套下载和证据项": 3,
+    "实验记录": 0,
+    "作者评估范围": "335 条作者孤儿反应测试配对",
+    "确证实验序列": 0,
+    "可解析底物": 0,
+    "可解析产物": 0,
+    "完整反应": 0,
+    "实验标签范围": "作者 Benchmark 标签",
+    "已验证输入的检索子集": "见方法表",
+    "已有历史运行": "R1",
+    "源文件核查": "results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_author_tree.json",
+    "下载受阻资源数": 0
+  },
+  "resources": [
+    {
+      "dataset_id": "D02",
+      "resource": "D02-D03_EnzymeCAGE_dataset.zip",
+      "official_link": "https://github.com/GENTEL-lab/EnzymeCAGE#dataset",
+      "local_path": "output/P0-benchmarks/archives/D02-D03_EnzymeCAGE_dataset.zip",
+      "status": "verified_prior_archive",
+      "expected_bytes": "2415934952",
+      "publisher_checksum": "",
+      "sha256": "de4cbb307580c5cae4731f808cc43ccac327e52d2808934620d94b38482ddbc0",
+      "verification": "",
+      "extraction_state": "archive_in_place",
+      "attempt_evidence": "results/benchmark_data_completion/dataset_download_manifest.csv",
+      "reason": "",
+      "expected_files": "250125",
+      "actual_files": "250125",
+      "local_bytes": 2415934952
+    },
+    {
+      "dataset_id": "D02",
+      "resource": "D02_D03_EnzymeCAGE_zenodo.json",
+      "official_link": "https://zenodo.org/api/records/14499040",
+      "status": "verified_source_metadata",
+      "local_path": "results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_zenodo.json",
+      "sha256": "406da4fb29254528561af2004833960c357578bd4618a463d206c76deee382a6",
+      "local_bytes": 3350,
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/corrected_source_probes.json",
+      "reason": ""
+    },
+    {
+      "dataset_id": "D02",
+      "resource": "D02_D03_EnzymeCAGE_author_tree.json",
+      "official_link": "https://github.com/GENTEL-lab/EnzymeCAGE",
+      "status": "verified_source_metadata",
+      "local_path": "results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_author_tree.json",
+      "local_bytes": 35473,
+      "sha256": "5182c77fd4365bf240f06b9db4caa9e9dca651a1df18cc242261a8aec4154ba2",
+      "expected_files": 1,
+      "actual_files": 1,
+      "verification": "parsed source index or author metadata",
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_author_tree.json"
+    }
+  ],
+  "file_inventory_selector": "D02",
+  "verification_table": "file_level_inventory.csv"
+}

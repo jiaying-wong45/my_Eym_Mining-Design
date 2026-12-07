@@ -1,0 +1,55 @@
+{
+  "dataset_id": "B03",
+  "official_reference": "https://organizymedb.org/download",
+  "summary": {
+    "数据集": "B03",
+    "原始数据及档案内文件": 2,
+    "配套下载和证据项": 2,
+    "实验记录": 9761,
+    "作者评估范围": "",
+    "确证实验序列": 9761,
+    "可解析底物": 6470,
+    "可解析产物": 4947,
+    "完整反应": 1113,
+    "实验标签范围": "原始端点及六类状态",
+    "已验证输入的检索子集": "见方法表",
+    "已有历史运行": "见方法表",
+    "源文件核查": "results/final_data_completion/source_checks/B03_official_download.html",
+    "下载受阻资源数": 0
+  },
+  "resources": [
+    {
+      "dataset_id": "B03",
+      "resource": "OrganiZymeDB",
+      "official_link": "https://organizymedb.org/download",
+      "local_path": "output/测试集.zip",
+      "status": "verified_source_archive",
+      "expected_bytes": "",
+      "publisher_checksum": "",
+      "sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+      "verification": "verified prior snapshot and full SHA-256",
+      "extraction_state": "archive_in_place",
+      "attempt_evidence": "results/benchmark_data_completion/dataset_download_manifest.csv",
+      "reason": "",
+      "expected_files": "1",
+      "actual_files": "1",
+      "local_bytes": 87590392
+    },
+    {
+      "dataset_id": "B03",
+      "resource": "B03_official_download.html",
+      "official_link": "https://organizymedb.org/download",
+      "status": "verified_source_metadata",
+      "local_path": "results/final_data_completion/source_checks/B03_official_download.html",
+      "local_bytes": 157401,
+      "sha256": "2674fede5d4756fa2da9e8c924948309dba01fe234242effbb9200ad972a701f",
+      "expected_files": 1,
+      "actual_files": 1,
+      "verification": "parsed source index or author metadata",
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/B03_official_download.html"
+    }
+  ],
+  "file_inventory_selector": "B03",
+  "verification_table": "file_level_inventory.csv"
+}

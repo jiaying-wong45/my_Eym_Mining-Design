@@ -1,0 +1,55 @@
+{
+  "dataset_id": "A02",
+  "official_reference": "https://github.com/samgoldman97/enzyme-datasets",
+  "summary": {
+    "数据集": "A02",
+    "原始数据及档案内文件": 13,
+    "配套下载和证据项": 2,
+    "实验记录": 36406,
+    "作者评估范围": "",
+    "确证实验序列": 36406,
+    "可解析底物": 16786,
+    "可解析产物": 1090,
+    "完整反应": 1090,
+    "实验标签范围": "原始端点及六类状态",
+    "已验证输入的检索子集": "R0-Fixed、R1、R4",
+    "已有历史运行": "R0-Fixed、R1、R2/R3、R4",
+    "源文件核查": "results/final_data_completion/source_checks/Goldman_author_git_tree.json",
+    "下载受阻资源数": 0
+  },
+  "resources": [
+    {
+      "dataset_id": "A02",
+      "resource": "Phosphatase",
+      "official_link": "https://github.com/samgoldman97/enzyme-datasets",
+      "local_path": "output/测试集.zip",
+      "status": "verified_source_archive",
+      "expected_bytes": "",
+      "publisher_checksum": "",
+      "sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+      "verification": "verified prior snapshot and full SHA-256",
+      "extraction_state": "archive_in_place",
+      "attempt_evidence": "results/benchmark_data_completion/dataset_download_manifest.csv",
+      "reason": "",
+      "expected_files": "12",
+      "actual_files": "12",
+      "local_bytes": 87590392
+    },
+    {
+      "dataset_id": "A02",
+      "resource": "Goldman_author_git_tree.json",
+      "official_link": "https://github.com/samgoldman97/enzyme-datasets",
+      "status": "verified_source_metadata",
+      "local_path": "results/final_data_completion/source_checks/Goldman_author_git_tree.json",
+      "local_bytes": 186403,
+      "sha256": "c9dd182d007c0c146a639c93951b0983e52688c33ccf560a9e0801b820a5f3e6",
+      "expected_files": 1,
+      "actual_files": 1,
+      "verification": "parsed source index or author metadata",
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/Goldman_author_git_tree.json"
+    }
+  ],
+  "file_inventory_selector": "A02",
+  "verification_table": "file_level_inventory.csv"
+}

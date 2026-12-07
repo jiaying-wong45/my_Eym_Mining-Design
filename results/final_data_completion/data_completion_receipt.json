@@ -1,0 +1,9 @@
+{
+  "prior_receipt_sha256": "b74bd5da8ffd9c9d235927623a42836616b2d6546da0e6d68df8544b6c793953",
+  "assays": 151736,
+  "new_B03_reaction_rows": 1113,
+  "new_B03_reaction_mappings": 16,
+  "confirmed_reagent_rows": 2446,
+  "proposed_labels_preserved": 15,
+  "checked_native_target_inputs": 21
+}

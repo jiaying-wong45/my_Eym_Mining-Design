@@ -1,0 +1,55 @@
+{
+  "dataset_id": "B02",
+  "official_reference": "https://doi.org/10.1021/acscentsci.9b00835",
+  "summary": {
+    "数据集": "B02",
+    "原始数据及档案内文件": 8,
+    "配套下载和证据项": 2,
+    "实验记录": 0,
+    "作者评估范围": "与 A05/A06 共享来源",
+    "确证实验序列": 0,
+    "可解析底物": 0,
+    "可解析产物": 0,
+    "完整反应": 0,
+    "实验标签范围": "共享 A05/A06 来源，不重复计数",
+    "已验证输入的检索子集": "见方法表",
+    "已有历史运行": "见方法表",
+    "源文件核查": "results/final_data_completion/source_checks/B02_DOI_metadata.json",
+    "下载受阻资源数": 0
+  },
+  "resources": [
+    {
+      "dataset_id": "B02",
+      "resource": "Lewis Halogenase",
+      "official_link": "https://doi.org/10.1021/acscentsci.9b00835",
+      "local_path": "output/测试集.zip",
+      "status": "verified_source_archive",
+      "expected_bytes": "",
+      "publisher_checksum": "",
+      "sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+      "verification": "verified prior snapshot and full SHA-256",
+      "extraction_state": "archive_in_place",
+      "attempt_evidence": "results/benchmark_data_completion/dataset_download_manifest.csv",
+      "reason": "",
+      "expected_files": "7",
+      "actual_files": "7",
+      "local_bytes": 87590392
+    },
+    {
+      "dataset_id": "B02",
+      "resource": "B02_DOI_metadata.json",
+      "official_link": "https://doi.org/10.1021/acscentsci.9b00835",
+      "status": "verified_source_metadata",
+      "local_path": "results/final_data_completion/source_checks/B02_DOI_metadata.json",
+      "local_bytes": 12250,
+      "sha256": "0cc0d41506a91a731d00ad435783e6604e1547dca5737f2bfeadcd0ed1b1e33a",
+      "expected_files": 1,
+      "actual_files": 1,
+      "verification": "parsed source index or author metadata",
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/B02_DOI_metadata.json"
+    }
+  ],
+  "file_inventory_selector": "B02",
+  "verification_table": "file_level_inventory.csv"
+}

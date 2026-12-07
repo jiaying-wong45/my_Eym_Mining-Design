@@ -1,0 +1,230 @@
+"""Prepare provenance-linked assay inputs from the verified historical release."""
+
+from collections import Counter, defaultdict
+import csv
+import json
+from hashlib import sha256
+from pathlib import Path
+import re
+import shutil
+
+from tools.benchmark_data_completion import (
+    DATASETS, OUTPUT as PREVIOUS, ROOT, compound, digest, read_csv, reaction_quality, write_csv, write_json,
+)
+
+
+OUTPUT = ROOT / 'results/final_data_completion'
+SOURCE_CHECKS = OUTPUT / 'source_checks'
+STATUS = {'detected', 'not_detected', 'unmeasured', 'proposed', 'ambiguous', 'invalid'}
+PUBLISHED_HYDROLYSES = {
+    'p-nitrophenol acetate', 'p-nitrophenyl acetate', 'p-nitrophenyl butyrate', 'p-nitrophenyl caprylate',
+    'p-nitrophenyl octanoate', 'p-nitrophenyl decanoate', 'p-nitrophenyl dodecanoate', 'p-nitrophenyl palmitate',
+    'p-nitrophenyl beta-d-glucopyranoside', 'p-nitrophenyl beta-d-xylopyranoside',
+    '4-methylumbelliferyl oleate', '4-methylumbelliferyl butyrate',
+}
+SOURCE_PROTOCOL = ('https://github.com/OpenADMET/Octant_CYP_blog_post/blob/'
+                   '58b3d6a63d25b18bee0b68af07cf1a5b30e6cf0d/protocols/cyp_reactivity_assay.md')
+
+
+def protein_lots():
+    path = SOURCE_CHECKS / 'cyp_reactivity_assay.md'
+    if not path.is_file():
+        return {}
+    entries = re.findall(r'^- (CYP3A4|CYP2J2): Cat\. (\d+), Lot (\d+)\s*$', path.read_text(encoding='utf-8'), re.M)
+    if len(entries) != 2 or len({entry[0] for entry in entries}) != 2:
+        raise ValueError('OpenADMET manufacturer identifiers are ambiguous')
+    return {key: (catalogue, lot) for key, catalogue, lot in entries}
+
+
+def repair_published_hydrolysis(record):
+    """Restore the format of reported compounds for the vetted hydrolysis panel."""
+    if (record.get('substrate_id', '').casefold() not in PUBLISHED_HYDROLYSES
+            or not (record.get('ec') or '').startswith(('3.1.1.', '3.2.1.'))):
+        return None
+    substrate, product = record.get('substrate_smiles'), record.get('product_smiles')
+    if not substrate or not product or ' | ' not in product:
+        return None
+    parts = [part.strip() for part in product.split(' | ')]
+    if len(parts) != 2 or not all(compound(part) for part in parts):
+        return None
+    directed = substrate + '.O>>' + '.'.join(parts)
+    canonical, quality = reaction_quality(directed)
+    if quality != 'element_and_charge_balanced':
+        return None
+    return {'reaction_id': sha256(canonical.encode()).hexdigest(), 'reaction_smiles': canonical,
+            'reactants_smiles': canonical.split('>>')[0], 'product_smiles': canonical.split('>>')[1],
+            'raw_reaction_smiles': f'{substrate}>>{product}', 'quality': quality,
+            'construction': 'author products, original multi-product delimiter restored, hydrolysis water balanced',
+            'reaction_center_validation': 'author product identities and conservation; water inferred; no atom mapping'}
+
+
+def endpoint(dataset, record):
+    if dataset == 'A15':
+        return 'compound_depletion_percent_remaining'
+    if dataset == 'A14':
+        return 'author_substrate_classification'
+    if dataset == 'A12':
+        return 'observed_or_proposed_reaction'
+    source = str(record.get('assay_id') or '').casefold() + ' ' + str(record.get('units') or '').casefold()
+    if 'melting' in source or 'thermo' in source or 'residual' in source:
+        return 'thermal_endpoint'
+    if 'solub' in source:
+        return 'solubility'
+    if 'selectivity' in source or 'enantio' in source:
+        return 'selectivity'
+    if 'transformation' in source or 'conversion' in source:
+        return 'conversion'
+    return 'native_assay_endpoint'
+
+
+def checked_sources():
+    artifact = json.loads((PREVIOUS / 'data_standardization_receipt.json').read_bytes())
+    for name, expected in artifact['outputs'].items():
+        if digest(PREVIOUS / name) != expected:
+            raise ValueError(f'Previous verified data artifact has changed: {name}')
+    return artifact
+
+
+def write_native_inputs(reactions):
+    from enzyme_miner.mining_similarity import normalized_reaction
+
+    validated = {'A00', 'A01', 'A02', 'A03', 'B01'}
+    prepared = []
+    for dataset in sorted(validated):
+        directory = OUTPUT / 'model_inputs' / dataset
+        directory.mkdir(parents=True, exist_ok=True)
+        records = [r for r in reactions if r['dataset_id'] == dataset]
+        distinct = {r['reaction_id']: r for r in records}
+        queries = []
+        for key, row in sorted(distinct.items()):
+            try:
+                smiles, features = normalized_reaction(row['reaction_smiles'])
+            except ValueError:
+                continue
+            queries.append({'id': key, 'reaction_smiles': smiles})
+            prepared.append({'dataset_id': dataset, 'reaction_id': key, 'assay_id': row['assay_id'],
+                'DRFP_feature_length': len(features['drfp']), 'rhea': row.get('rhea'), 'ec': row.get('ec'),
+                'ezhit_input_file': (directory / 'reaction_queries.json').relative_to(ROOT).as_posix(),
+                'input_check': 'normalized_reaction_and_native_fingerprint_executed',
+                'prediction_executed': False, 'labels_used_for_query_construction': False})
+        write_json(directory / 'reaction_queries.json', queries)
+        write_csv(directory / 'annotation_queries.csv', [{'id': r['reaction_id'], 'rhea': r.get('rhea'), 'ec': r.get('ec')}
+                   for r in distinct.values() if r.get('rhea') or r.get('ec')], ['id', 'rhea', 'ec'])
+    write_csv(OUTPUT / 'model_input_validation.csv', prepared)
+    return prepared
+
+
+def additional_sequence_evidence(row, lot_data):
+    dataset, enzyme = row['dataset_id'], row['id']
+    if dataset == 'A15' and enzyme in lot_data:
+        catalogue, lot = lot_data[enzyme]
+        return {'exact_source_identity': f'DLS Gentest Supersomes, human {enzyme}, catalogue {catalogue}, lot {lot}',
+                'evidence': SOURCE_PROTOCOL,
+                'outcome': 'confirmed assay reagent; lot-specific construct sequence not supplied'}
+    evidence = {'A12': ('https://pmc.ncbi.nlm.nih.gov/articles/PMC12488478/', 'author accession retained; exact experimental construct unresolved'),
+                'A13': ('https://doi.org/10.17632/jn4sfsrz8x.2', 'author sequence table checked by exact enzyme identifier'),
+                'A14': ('https://doi.org/10.3390/molecules26154678', 'human isoform known; source assays do not establish a shared construct')}
+    link, outcome = evidence.get(dataset, ('', row['reason']))
+    return {'exact_source_identity': '', 'evidence': link, 'outcome': outcome}
+
+
+def run():
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    checked = checked_sources()
+    lots = protein_lots()
+    baseline_reactions = read_csv(PREVIOUS / 'reaction_mapping.csv')
+    baseline_compounds = read_csv(PREVIOUS / 'chemical_structure_mapping.csv')
+    labels = defaultdict(Counter)
+    reactions, products, coverage = {}, {}, defaultdict(Counter)
+    repaired_missing_products = Counter()
+    flags = ('dataset_id', 'assay_id', 'experiment_id', 'source_file', 'source_record', 'status', 'prior_status',
+             'raw_label', 'label_rule', 'measurement', 'units', 'ph', 'temperature_c', 'endpoint', 'enzyme_form',
+             'mutation', 'source_url', 'sequence_sha256', 'reaction_id', 'known_reagent')
+    with (PREVIOUS / 'standardized_assays.csv').open(encoding='utf-8', newline='') as raw, (
+            OUTPUT / 'assay_label_audit.csv').open('w', encoding='utf-8', newline='') as result:
+        writer = csv.DictWriter(result, flags, lineterminator='\n')
+        writer.writeheader()
+        for row in csv.DictReader(raw):
+            dataset = row['dataset_id']
+            stat = row['prior_status'] if row['prior_status'] == 'proposed' else row['status']
+            if stat not in STATUS:
+                raise ValueError(f'Unexpected assay label {stat}')
+            source = json.loads(row['structured_source_record'])
+            if source['experiment_id'] != row['experiment_id']:
+                raise ValueError('Assay identifier no longer matches source snapshot')
+            reaction_id, product_valid = row['reaction_id'], bool(row['product_smiles'])
+            if dataset == 'B03' and (repair := repair_published_hydrolysis(source)):
+                reaction_id = repair['reaction_id']
+                key = dataset, row['assay_id'], row['substrate_id'], reaction_id, source.get('ec')
+                entry = reactions.setdefault(key, {**repair, 'dataset_id': dataset, 'assay_id': row['assay_id'],
+                    'substrate_id': row['substrate_id'], 'rhea': '', 'ec': source.get('ec'), 'direction': 'as_reported',
+                    'literature': source.get('literature'), 'source_file': row['source_file'],
+                    'source_url': row['source_url'], 'assay_rows': 0})
+                entry['assay_rows'] += 1
+                prod = repair['product_smiles']
+                smiles, inchikey_source, inchikey = compound(prod)
+                key = dataset, 'product', row['substrate_id'], smiles, row['source_file']
+                entry = products.setdefault(key, {'dataset_id': dataset, 'role': 'product', 'compound_id': row['substrate_id'],
+                    'raw_smiles': source['product_smiles'], 'standardized_smiles': smiles, 'inchi': inchikey_source,
+                    'inchikey': inchikey, 'source': row['source_file'], 'assay_rows': 0})
+                entry['assay_rows'] += 1
+                product_valid = True
+                if not row['product_smiles']:
+                    repaired_missing_products[row['substrate_id'], row['assay_id'], row['source_file']] += 1
+            reagent = ' / '.join(lots.get(row['enzyme_id'], ())) if dataset == 'A15' else ''
+            out = {name: row.get(name) for name in flags}
+            out.update(status=stat, endpoint=endpoint(dataset, source), known_reagent=reagent, reaction_id=reaction_id)
+            writer.writerow(out)
+            labels[dataset][stat] += 1
+            counts = coverage[dataset]
+            counts.update(observations=1, exact_assay_sequences=int(bool(row['sequence_sha256'])),
+                          substrate_structures=int(bool(row['substrate_smiles'])), product_structures=int(product_valid),
+                          complete_reactions=int(bool(reaction_id)), exact_reagent=int(bool(reagent)))
+    count = sum(sum(states.values()) for states in labels.values())
+    if count != checked['normalized_observations']:
+        raise ValueError('Historical assay observation count changed')
+    shutil.copyfile(PREVIOUS / 'sequence_mapping.csv', OUTPUT / 'sequence_mapping.csv')
+    write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots)}
+                                                     for row in read_csv(PREVIOUS / 'unresolved_sequences.csv')])
+    write_csv(OUTPUT / 'chemical_structure_mapping.csv', [*baseline_compounds, *products.values()])
+    write_csv(OUTPUT / 'reaction_mapping.csv', [*baseline_reactions, *reactions.values()])
+    write_csv(OUTPUT / 'new_b03_reaction_mappings.csv', reactions.values())
+    repaired_groups = Counter()
+    for key, row in reactions.items():
+        repaired_groups[key[1], key[2], row['source_file']] += row['assay_rows']
+    missing_reactions = []
+    for row in read_csv(PREVIOUS / 'unresolved_reactions.csv'):
+        key = row['id'], row['related_id'], row['source_file']
+        if row['dataset_id'] == 'B03' and key in repaired_groups and int(row['assay_rows']) >= repaired_groups[key]:
+            row['assay_rows'] = int(row['assay_rows']) - repaired_groups.pop(key)
+        if int(row['assay_rows']):
+            missing_reactions.append(row)
+    if repaired_groups:
+        raise ValueError('A remapped reaction was not reconciled to the original unresolved group')
+    write_csv(OUTPUT / 'unresolved_reactions.csv', missing_reactions)
+    missing_compounds = []
+    for row in read_csv(PREVIOUS / 'unresolved_compounds.csv'):
+        key = row['id'], row['related_id'], row['source_file']
+        if row['dataset_id'] == 'B03' and row['kind'] == 'product' and key in repaired_missing_products:
+            row['assay_rows'] = int(row['assay_rows']) - repaired_missing_products.pop(key)
+            if row['assay_rows'] < 0:
+                raise ValueError('Repaired product count exceeds the original unresolved count')
+        if int(row['assay_rows']):
+            missing_compounds.append(row)
+    if repaired_missing_products:
+        raise ValueError('A remapped product was not reconciled to the original unresolved group')
+    write_csv(OUTPUT / 'unresolved_compounds.csv', missing_compounds)
+    write_csv(OUTPUT / 'assay_label_counts.csv', [{ 'dataset_id': d, **{s: labels[d][s] for s in sorted(STATUS)}} for d in DATASETS])
+    write_csv(OUTPUT / 'data_completion_coverage.csv', [{'dataset_id': d, **coverage[d]} for d in DATASETS])
+    prepared = write_native_inputs(baseline_reactions)
+    result = {'prior_receipt_sha256': digest(PREVIOUS / 'data_standardization_receipt.json'),
+              'assays': count, 'new_B03_reaction_rows': sum(r['assay_rows'] for r in reactions.values()),
+              'new_B03_reaction_mappings': len(reactions), 'confirmed_reagent_rows': coverage['A15']['exact_reagent'],
+              'proposed_labels_preserved': sum(c['proposed'] for c in labels.values()),
+              'checked_native_target_inputs': len(prepared)}
+    write_json(OUTPUT / 'data_completion_receipt.json', result)
+    print(json.dumps(result))
+
+
+if __name__ == '__main__':
+    run()

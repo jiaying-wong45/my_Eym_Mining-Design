@@ -1,0 +1,14 @@
+[
+  {
+    "id": "5f614a8c13e2823ebd73eac75d0b802866c928584c89dea4d5177ecce4774219",
+    "reaction_smiles": "CCCCCCCC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CCCCCCCC(=O)O.O=[N+]([O-])c1ccc(O)cc1"
+  },
+  {
+    "id": "82d5f175b4d350484bc9b6b5c2b97cf5c9806eb230a22ae1fc63824cea24841c",
+    "reaction_smiles": "CCCC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CCCC(=O)O.O=[N+]([O-])c1ccc(O)cc1"
+  },
+  {
+    "id": "d3ed8d7cd002059cf9e62d7d65bf4d91404acd76c6024e1b9e5502cba988d2b1",
+    "reaction_smiles": "CC(=O)Oc1ccc([N+](=O)[O-])cc1.O>>CC(=O)O.O=[N+]([O-])c1ccc(O)cc1"
+  }
+]

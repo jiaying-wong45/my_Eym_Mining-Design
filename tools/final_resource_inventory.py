@@ -1,0 +1,357 @@
+"""Join published file checks, repaired assay records, and model input validation."""
+
+from collections import Counter, defaultdict
+import csv
+from hashlib import file_digest
+import json
+from pathlib import Path, PurePosixPath
+import re
+from zipfile import ZipFile
+
+from tools.benchmark_data_completion import ARCHIVES, ASSAYS, AUDIT, DATASETS, ROOT, digest, read_csv, write_csv, write_json
+from tools.final_resource_data import OUTPUT, PREVIOUS, SOURCE_CHECKS
+
+
+PUBLIC = {'D01': 'https://zenodo.org/records/13635807',
+          'D02': 'https://github.com/GENTEL-lab/EnzymeCAGE', 'D03': 'https://github.com/GENTEL-lab/EnzymeCAGE',
+          'D04': 'https://www.nature.com/articles/s41586-025-09697-2'}
+TABLE_DOCUMENTS = {'D01': 'D01_ReactZyme_author_tree.json', 'D02': 'D02_D03_EnzymeCAGE_author_tree.json',
+    'D03': 'D02_D03_EnzymeCAGE_author_tree.json', 'D04': 'D04_original_tree.json', 'A00': 'A00_Gao_BioC.json',
+    **{f'A{i:02}': 'Goldman_author_git_tree.json' for i in range(1, 11)}, 'A11': 'A11_HaloS_source_listing.html',
+    'A12': 'A12_catnip_git_tree.json', 'A13': 'A13_github_release_tree.json', 'A14': 'A14_DOI_metadata.json',
+    'A15': 'A15_admet_zenodo.json', 'B01': 'B01_CSIRO_author_metadata.json', 'B02': 'B02_DOI_metadata.json',
+    'B03': 'B03_official_download.html', 'B04': 'B04_Zenodo_release.json'}
+
+
+def load(path, default=None):
+    return json.loads(path.read_bytes()) if path.is_file() else default
+
+
+def rel(path):
+    return path.relative_to(ROOT).as_posix()
+
+
+def associate(path):
+    if (match := re.match(r'([AB]\d{2})_', path)) and match[1] in DATASETS:
+        return match[1]
+    lower = path.casefold()
+    if path.startswith('Goldman_shared/'):
+        if 'gt_' in lower or '/gt_' in lower:
+            return 'A09|A10'
+        if 'halogenase' in lower:
+            return 'A05|A06|B02'
+        return '|'.join(f'A{i:02}' for i in range(1, 11))
+    return 'shared_metadata'
+
+
+def current_resources():
+    datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
+    sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
+    resources = []
+    previous = read_csv(PREVIOUS / 'dataset_download_manifest.csv')
+    drive_retries = load(SOURCE_CHECKS / 'drive/retry_results.json', [])
+    for row in previous:
+        status = row['status']
+        title = row['resource']
+        resource = {'dataset_id': row['dataset_id'], 'resource': title, 'official_link': row['official_link'],
+            'local_path': row['local_path'], 'status': status, 'expected_bytes': row.get('expected_bytes'),
+            'publisher_checksum': f"md5:{row['publisher_md5']}" if row.get('publisher_md5') else '', 'sha256': row['sha256'],
+            'verification': row.get('verification'), 'extraction_state': 'archive_in_place' if '.zip' in row['local_path'] else 'standalone',
+            'attempt_evidence': rel(PREVIOUS / 'dataset_download_manifest.csv'), 'reason': row.get('limitation'),
+            'expected_files': row.get('members') or 1, 'actual_files': (row.get('members') or 1) if status.startswith(('verified', 'publisher')) else 0}
+        if row['dataset_id'] == 'D04' and status == 'blocked':
+            matched = [x for x in drive_retries if x['resource'] == title.split(' author ')[0]]
+            resource['status'] = 'blocked_network'
+            if matched:
+                resource.update(reason='; '.join(f"{x['entry']} curl={x['exit']}" for x in matched),
+                    attempt_evidence=rel(SOURCE_CHECKS / 'drive/retry_results.json'), actual_files=0)
+        elif 'D04_ESIBank' in row['local_path']:
+            resource['extraction_state'] = '57 author tables extracted unchanged'
+        path = ROOT / row['local_path'].split('#')[0] if row['local_path'] else None
+        if path and path.is_file() and not row['sha256']:
+            resource['sha256'] = digest(path)
+        if path and path.is_file():
+            resource['local_bytes'] = path.stat().st_size
+        resources.append(resource)
+
+    third = load(SOURCE_CHECKS / 'archive_fallback_receipt.json', [])
+    by_name = {row['resource']: row for row in third}
+    for row in load(SOURCE_CHECKS / 'verified_author_assets.json', []):
+        dataset = row['study'][:3]
+        resource_path = SOURCE_CHECKS / row['resource']
+        if 'verified_reused' == row['status'] and not resource_path.is_file():
+            continue  # these entries are already tracked as source archive members
+        status, reason = row['status'], ''
+        if status == 'transfer_unresolved':
+            observed = by_name.get('A13_release_codeload.zip', {})
+            status = 'verified_alternate_release' if observed.get('status') == 'verified_downloaded' else 'blocked_network'
+            if status == 'verified_alternate_release':
+                resource_path = SOURCE_CHECKS / observed['resource']
+                reason = 'Zenodo transfer stalled; same author v1.0.0 Git tree downloaded and all blobs verified'
+            else:
+                reason = (row.get('attempts') or [{}])[-1].get('error', '')
+        resources.append({'dataset_id': dataset, 'resource': row['resource'], 'official_link': row['url'],
+            'status': status, 'reason': reason, 'local_path': rel(resource_path),
+            'local_bytes': resource_path.stat().st_size if resource_path.is_file() else 0,
+            'expected_files': 1, 'actual_files': int(resource_path.is_file()), 'publisher_checksum': row.get('publisher_checksum'),
+            'sha256': digest(resource_path) if resource_path.is_file() else '',
+            'verification': 'verified pinned Git contents' if status == 'verified_alternate_release' else 'source receipt and local digest',
+            'extraction_state': 'validated in original archive' if resource_path.suffix == '.zip' else 'standalone',
+            'attempt_evidence': rel(SOURCE_CHECKS / 'verified_author_assets.json')})
+    for entry in third:
+        if entry['resource'] in {'A13_release_codeload.zip', 'A15_raw_spectra.zip.tail'}:
+            dataset = entry['resource'][:3]
+            file = SOURCE_CHECKS / entry['resource']
+            resources.append({'dataset_id': dataset, 'resource': entry['resource'], 'official_link': entry['url'],
+                'status': entry['status'], 'reason': entry['verification'] + (' ' + entry['error'] if entry['error'] else ''),
+                'local_path': rel(file), 'local_bytes': entry['bytes'], 'expected_files': 1,
+                'actual_files': int(entry['status'] == 'verified_downloaded'), 'sha256': digest(file) if file.is_file() else '',
+                'verification': entry['verification'], 'extraction_state': 'archive in place' if file.suffix == '.zip' else 'range sample',
+                'attempt_evidence': rel(SOURCE_CHECKS / 'archive_fallback_receipt.json')})
+    raw_spectra = load(SOURCE_CHECKS / 'A15_spectra_zenodo.json', {})
+    if raw_spectra:
+        entry, = raw_spectra['files']
+        target = SOURCE_CHECKS / 'openadmet_raw_spectra' / Path(entry['key']).name
+        status_path = target.parent / 'status.json'
+        transfer = load(status_path, {})
+        verified = transfer.get('status') == 'publisher_verified' and target.is_file()
+        resources.append({'dataset_id': 'A15', 'resource': target.name, 'official_link': entry['links']['self'],
+            'expected_bytes': entry['size'], 'publisher_checksum': entry['checksum'], 'expected_files': 1,
+            'local_bytes': target.stat().st_size if verified else sum(p.stat().st_size for p in target.parent.glob('*.block')),
+            'actual_files': int(verified), 'status': 'publisher_verified' if verified else 'range_verified_incomplete',
+            'local_path': rel(target), 'sha256': transfer.get('sha256', ''), 'attempt_evidence': rel(status_path),
+            'reason': '' if verified else 'resumable transfer in progress or incomplete; model inputs use author tables',
+            'extraction_state': 'archive_in_place' if verified else 'not_extracted'})
+    # Include the attachments and reference registries discovered during the task,
+    # with the last actual outcome for each unchanged source filename.
+    discoveries = {}
+    for receipt in ('first_official_downloads.json', 'second_official_downloads.json',
+                    'dataset_source_verification.json', 'corrected_source_probes.json'):
+        for probe in load(SOURCE_CHECKS / receipt, []):
+            name = probe.get('resource') or probe.get('name')
+            if name:
+                discoveries[name] = probe, receipt
+    for name, (probe, receipt) in discoveries.items():
+        if name in TABLE_DOCUMENTS.values() or not re.match(r'[ABD]\d{2}_', name):
+            continue
+        file = SOURCE_CHECKS / name
+        ok = file.is_file()
+        resources.append({'dataset_id': name[:3], 'resource': name, 'official_link': probe['url'],
+            'status': 'verified_source_metadata' if ok else 'source_transfer_failed', 'local_path': rel(file),
+            'sha256': digest(file) if ok else '', 'local_bytes': file.stat().st_size if ok else 0,
+            'expected_files': 1, 'actual_files': int(ok),
+            'extraction_state': 'standalone' if ok else 'not_extracted', 'attempt_evidence': rel(SOURCE_CHECKS / receipt),
+            'reason': '' if ok else probe.get('error') or 'source response did not match expected attachment type'})
+    for dataset, file in TABLE_DOCUMENTS.items():
+        path = SOURCE_CHECKS / file
+        if path.is_file():
+            resources.append({'dataset_id': dataset, 'resource': file, 'official_link': sources[dataset],
+                'status': 'verified_source_metadata', 'local_path': rel(path), 'local_bytes': path.stat().st_size, 'sha256': digest(path),
+                'expected_files': 1, 'actual_files': 1, 'verification': 'parsed source index or author metadata',
+                'extraction_state': 'standalone', 'attempt_evidence': rel(path)})
+    b04_release = load(SOURCE_CHECKS / 'B04_Zenodo_release.json', {})
+    if b04_release:
+        with ZipFile(ASSAYS) as archive:
+            for entry in b04_release['files']:
+                key = entry['key']
+                if key == 'Code.zip':
+                    path = SOURCE_CHECKS / 'B04_Code.zip'
+                    receipt = load(SOURCE_CHECKS / 'b04_code_receipt.json', {})
+                    valid = path.is_file() and digest(path, 'md5') == entry['checksum'].split(':')[1]
+                    resources.append({'dataset_id': 'B04', 'resource': 'Code.zip', 'official_link': entry['links']['self'],
+                        'status': 'publisher_verified' if valid else 'blocked_network', 'local_path': rel(path),
+                        'expected_bytes': entry['size'], 'publisher_checksum': entry['checksum'],
+                        'local_bytes': path.stat().st_size if valid else receipt.get('verified_range_bytes', 0),
+                        'expected_files': 1, 'actual_files': int(valid), 'sha256': digest(path) if valid else '',
+                        'verification': 'published MD5 verified' if valid else '',
+                        'reason': '' if valid else 'publisher transfer has not yielded all verified byte ranges',
+                        'extraction_state': 'archive_in_place' if valid else 'not_extracted',
+                        'attempt_evidence': rel(SOURCE_CHECKS / 'b04_code_receipt.json'),})
+                    continue
+                member = 'B04_EnzEngDB/' + key
+                with archive.open(member) as stream:
+                    computed = file_digest(stream, 'md5').hexdigest()
+                if computed != entry['checksum'].split(':')[1]:
+                    raise ValueError(f'EnzEngDB cached author archive failed MD5: {key}')
+                resources.append({'dataset_id': 'B04', 'resource': key, 'official_link': entry['links']['self'],
+                    'status': 'publisher_verified', 'local_path': rel(ASSAYS) + '#' + member,
+                    'expected_bytes': entry['size'], 'local_bytes': archive.getinfo(member).file_size,
+                    'expected_files': 1, 'actual_files': 1, 'publisher_checksum': entry['checksum'],
+                    'verification': 'published MD5 verified by reading cached member', 'extraction_state': 'archive_in_place',
+                    'attempt_evidence': rel(SOURCE_CHECKS / 'B04_Zenodo_release.json')})
+    return sources, resources
+
+
+def all_inventory(resources):
+    path_receipt = AUDIT / 'archive_receipt.json'
+    if digest(ASSAYS) not in load(path_receipt).values():
+        raise ValueError('Assay archive no longer matches the prior verified source inventory')
+    for row in read_csv(AUDIT / 'archive_inventory.csv'):
+        yield {'dataset_ids': associate(row['path']), 'archive': rel(ASSAYS), 'member': row['path'],
+               'bytes': row['bytes'], 'digest': row['sha256'], 'digest_type': 'SHA-256',
+               'check_state': row['inspection'], 'availability': 'verified_local_archive_member', 'extracted': False}
+    seen = set()
+    shared = {'D02-D03_EnzymeCAGE_dataset.zip': 'D02|D03'}
+    for item in resources:
+        if not item.get('local_path') or '#' in item['local_path']:
+            continue
+        file = ROOT / item['local_path']
+        if file == ASSAYS or not file.is_file() or not item['status'].startswith(('verified', 'publisher')):
+            continue
+        dataset = shared.get(file.name, item['dataset_id'])
+        if file in seen:
+            continue
+        seen.add(file)
+        yield {'dataset_ids': dataset, 'archive': rel(file), 'member': '', 'bytes': file.stat().st_size,
+               'digest': item.get('sha256') or digest(file), 'digest_type': 'SHA-256',
+               'check_state': item.get('verification') or 'verified source release SHA-256',
+               'availability': 'verified_resource', 'extracted': False}
+        if file.suffix.casefold() == '.zip':
+            with ZipFile(file) as source:
+                for member in source.infolist():
+                    if member.is_dir():
+                        continue
+                    yield {'dataset_ids': dataset, 'archive': rel(file), 'member': member.filename, 'bytes': member.file_size,
+                        'digest': f'{member.CRC:08x}', 'digest_type': 'CRC32', 'check_state': 'ZIP member of verified release',
+                        'availability': 'verified_local_archive_member',
+                        'extracted': dataset == 'D04' and file.name.startswith('D04_ESIBank') and member.filename.endswith('.csv')}
+
+
+def write_inventory(resources):
+    fields = ('dataset_ids', 'archive', 'member', 'bytes', 'digest', 'digest_type', 'check_state', 'availability', 'extracted')
+    counts = Counter()
+    with (OUTPUT / 'file_level_inventory.csv').open('w', encoding='utf-8', newline='') as result:
+        writer = csv.DictWriter(result, fields, lineterminator='\n')
+        writer.writeheader()
+        for row in all_inventory(resources):
+            for dataset in row['dataset_ids'].split('|'):
+                counts[dataset] += 1
+            writer.writerow(row)
+    return counts
+
+
+DEPENDENCIES = {
+    'R0-Fixed': 'exact reaction ID or EC, archived UniProt/NCBI annotation, independently selected frozen scope',
+    'R1': 'fully specified directed Reaction SMILES, RDKit/DRFP, approved reference reaction index',
+    'R2/R3': 'independent reference proteins or supported families, frozen sequences, MMseqs2/Pfam-A',
+    'R4': 'exact query reaction, fixed protein database and five checkpoint outputs validated per query',
+    'R5': 'author EnzymeCAGE weights and sequence/structure feature layout',
+    'R6': 'matching official RIVER run environment and input release',
+    'R7': 'matching candidate scope for all applicable component outputs',
+    'EZSpecificity': 'publisher pair/structure IDs, matching LMDB data, compatibility runtime and native checkpoint',
+}
+
+
+def readiness():
+    previous = {(r['dataset_id'], r['method']): r for r in read_csv(PREVIOUS / 'benchmark_readiness_matrix.csv')}
+    inputs = Counter(r['dataset_id'] for r in read_csv(OUTPUT / 'model_input_validation.csv'))
+    result = []
+    for dataset in DATASETS:
+        for method, dependency in DEPENDENCIES.items():
+            names = ('R2', 'R3') if method == 'R2/R3' else (method,)
+            old = [previous[dataset, name] for name in names]
+            past = sum(int(r['assays_with_recorded_results']) for r in old)
+            state, why = 'incomplete_for_full_dataset', old[0]['reason']
+            if dataset == 'D04' and method == 'EZSpecificity':
+                state, why = 'blocked_features_and_runtime', '57 source tables extracted and checked; 5 state dictionaries decoded; full feature stores and author runtime needed'
+            elif dataset == 'B02' or all(r['status'] == 'not_applicable' for r in old):
+                state, why = 'not_applicable_to_original_evaluation', old[0]['reason']
+            elif method in {'R0-Fixed', 'R1', 'R4'} and inputs[dataset]:
+                state, why = 'input_validated_for_documented_subset', 'model_inputs target files and feature parser receipt; entire dataset still has unmet inputs'
+                if method == 'R0-Fixed':
+                    n = len(read_csv(OUTPUT / 'model_inputs' / dataset / 'annotation_queries.csv'))
+                    if not n:
+                        state, why = 'blocked_exact_annotation_ids', 'No validated exact Rhea or EC input entry in this subset'
+            elif past:
+                state, why = 'historical_subset_only', 'verified earlier runs in original fixed scope'
+            result.append({'dataset_id': dataset, 'method': method, 'required_inputs': dependency, 'input_status': state,
+                'earlier_assays_with_recorded_results': past, 'new_model_inference_executed': False, 'reason': why})
+    write_csv(OUTPUT / 'dataset_method_readiness.csv', result)
+    write_csv(OUTPUT / 'model_dependency_manifest.csv', result)
+    return result
+
+
+def excel_json(summary, method_table, missing, compact_resources):
+    def sheet(name, data):
+        headings = list(dict.fromkeys(key for row in data for key in row))
+        return {'name': name, 'headers': headings, 'rows': [[row.get(k, '') for k in headings] for row in data]}
+
+    write_json(OUTPUT / 'workbook_input.json', [sheet('24组验收', summary), sheet('模型可运行性', method_table),
+                                                sheet('下载和校验', compact_resources), sheet('缺项与处理', missing)])
+
+
+def main():
+    sources, resources = current_resources()
+    counts = write_inventory(resources)
+    overviews = {r['dataset_id']: r for r in read_csv(OUTPUT / 'data_completion_coverage.csv')}
+    method_table = readiness()
+    records = []
+    by_dataset = defaultdict(list)
+    for row in resources:
+        by_dataset[row['dataset_id']].append(row)
+    misses = [r for r in resources if r['status'] in {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed'}]
+    reactzyme = load(ROOT / 'results/p0_public_benchmarks/reactzyme_baseline.json', {})
+    native_meta = {
+        'D01': ' / '.join(f"{key.removesuffix('.zip')}={value['positive_test_rows']:,}" for key, value in reactzyme.get('splits', {}).items()),
+        'D02': '335 条作者孤儿反应测试配对', 'D03': '15,921 条作者固定测试配对',
+        'D04': '48 张原始划分表，计入跨折重复后 8,442,580 行', 'B02': '与 A05/A06 共享来源',
+    }
+    for d in DATASETS:
+        state_counts = Counter(r['status'] for r in by_dataset[d])
+        coverage = overviews[d]
+        document = SOURCE_CHECKS / TABLE_DOCUMENTS[d]
+        validated = [r['method'] for r in method_table if r['dataset_id'] == d and r['input_status'].startswith('input_validated')]
+        old = [r['method'] for r in method_table if r['dataset_id'] == d and r['earlier_assays_with_recorded_results']]
+        dataset_record = {'数据集': d, '原始数据及档案内文件': counts[d], '配套下载和证据项': len(by_dataset[d]),
+            '实验记录': int(coverage.get('observations') or 0), '作者评估范围': native_meta.get(d, ''),
+            '确证实验序列': int(coverage.get('exact_assay_sequences') or 0),
+            '可解析底物': int(coverage.get('substrate_structures') or 0), '可解析产物': int(coverage.get('product_structures') or 0),
+            '完整反应': int(coverage.get('complete_reactions') or 0),
+            '实验标签范围': '作者 Benchmark 标签' if d.startswith('D') else '共享 A05/A06 来源，不重复计数' if d == 'B02' else '原始端点及六类状态',
+            '已验证输入的检索子集': '、'.join(validated) or '见方法表', '已有历史运行': '、'.join(old) or '见方法表',
+            '源文件核查': rel(document) if document.exists() else '已查目录或官链，见下载重试记录',
+            '下载受阻资源数': sum(state_counts[s] for s in ('blocked_network', 'range_verified_incomplete', 'source_transfer_failed'))}
+        records.append(dataset_record)
+        folder = OUTPUT / 'dataset_manifests'
+        folder.mkdir(exist_ok=True)
+        write_json(folder / f'{d}.json', {'dataset_id': d, 'official_reference': sources[d], 'summary': dataset_record,
+                  'resources': by_dataset[d], 'file_inventory_selector': d, 'verification_table': 'file_level_inventory.csv'})
+        if not document.exists():
+            misses.append({'dataset_id': d, 'resource': TABLE_DOCUMENTS[d], 'status': 'source_metadata_requires_review',
+                'official_link': sources[d], 'attempt_evidence': rel(SOURCE_CHECKS / 'dataset_source_verification.json'),
+                'reason': 'publisher URL or registry probe did not yield a locally verified document'})
+    write_csv(OUTPUT / 'dataset_download_manifest.csv', resources)
+    write_csv(OUTPUT / 'download_verification.csv', [r for r in resources if r.get('attempt_evidence')])
+    write_csv(OUTPUT / 'all_missing_resources.csv', misses)
+    write_csv(OUTPUT / 'dataset_acceptance.csv', records)
+    excel_json(records, method_table, misses, resources)
+    run = load(OUTPUT / 'data_completion_receipt.json')
+    esibank = load(OUTPUT / 'esibank_validation.json')
+    report = [ '# 24 组酶数据资源验收', '',
+        '验收分为源文件下载与校验、实验记录补齐、原版工具可运行性。三项分别见工作簿与逐组清单。', '',
+        f"- 已建立 {len(records)} 组独立清单。文件级清单可按 `dataset_ids` 检查共享档案和各成员。",
+        f"- 保留 {run['assays']:,} 条源实验观察。B03 新增 {run['new_B03_reaction_rows']} 条有原始产物和守恒验证的反应记录。"
+        f"A15 新核对 {run['confirmed_reagent_rows']:,} 条实验的试剂与批次。作者未在协议中提供对应构建体序列。",
+        f"- 恢复 {run['proposed_labels_preserved']} 条 `proposed` 标签，保留作者来源、原端点及实测数值。",
+        f"- 为 {run['checked_native_target_inputs']} 个有既有实验依据的目标实际完成输入解析与 DRFP 特征生成。子集结果保留相应口径。", '',
+        '## D04 ESIBank', '',
+        f"作者发布的 {esibank['original_tables']['table_count']} 张表已原样解压。"
+        f"验证 {esibank['original_tables']['split_file_count']} 个训练、验证和测试表的序列及底物索引范围。"
+        f"原版 {len(esibank['original_weights'])} 个检查点做了安全权重读取。",
+        'Google Drive 完整结构归档和特征库仍受连通性阻碍。折表中 `structure_index=-1` 是作者原值。'
+        '检查点读取和索引检查已经完成，完整模型推理与正式划分评价尚未执行。', '',
+        '## 复核和剩余问题', '',
+        '本轮未达到全部资源和全部模型可运行的总验收条件。下载受阻、数据源身份无法落实和模型输入缺失均有独立记录。'
+        'A12 的 CATNIP 发布包和 A13 同版本作者源代码包已下载并校验；A13 仓库归档中没有可供精确映射的新 FASTA。', '',
+        'A15 另有约 8.91 GB 的公开谱图归档，完整性以源文件清单和续传状态为准。现有模型使用作者原始表和孔级读数。', '',
+        '- `unresolved_sequences.csv` 为需要继续核对的实验构建体。',
+        '- `unresolved_compounds.csv` 与 `unresolved_reactions.csv` 保留缺项、来源和受影响行数。',
+        '- `all_missing_resources.csv` 保留下载或源核查缺项与尝试记录。',
+        '- `dataset_method_readiness.csv` 分别说明原有运行、新制备输入和剩余依赖。', '']
+    (OUTPUT / 'final_completion_report.md').write_text('\n'.join(report), encoding='utf-8', newline='\n')
+    print(json.dumps({'independent_manifests': len(records), 'inventory_rows_by_dataset': counts,
+                      'resource_records': len(resources), 'resource_review_records': len(misses)}))
+
+
+if __name__ == '__main__':
+    main()

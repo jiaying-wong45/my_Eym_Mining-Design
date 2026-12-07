@@ -1,0 +1,25 @@
+数据集,原始数据及档案内文件,配套下载和证据项,实验记录,作者评估范围,确证实验序列,可解析底物,可解析产物,完整反应,实验标签范围,已验证输入的检索子集,已有历史运行,源文件核查,下载受阻资源数
+D01,17,11,0,"time_split=12,287 / enzyme_smi_split=8,739 / reaction_smi_split=14,692",0,0,0,0,作者 Benchmark 标签,见方法表,见方法表,results/final_data_completion/source_checks/D01_ReactZyme_author_tree.json,0
+D02,250061,3,0,335 条作者孤儿反应测试配对,0,0,0,0,作者 Benchmark 标签,见方法表,R1,results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_author_tree.json,0
+D03,250059,2,0,"15,921 条作者固定测试配对",0,0,0,0,作者 Benchmark 标签,见方法表,R1,results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_author_tree.json,0
+D04,156,10,0,"48 张原始划分表，计入跨折重复后 8,442,580 行",0,0,0,0,作者 Benchmark 标签,见方法表,见方法表,results/final_data_completion/source_checks/D04_original_tree.json,5
+A00,7,2,25,,25,25,25,25,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4、R7,results/final_data_completion/source_checks/A00_Gao_BioC.json,0
+A01,5,2,14112,,14112,14112,735,735,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4、R7,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
+A02,13,2,36406,,36406,16786,1090,1090,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
+A03,5,2,450,,450,450,75,75,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
+A04,4,2,684,,684,684,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
+A05,3,2,2604,,2604,2604,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
+A06,3,2,2604,,2604,2604,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
+A07,13,2,1095,,1095,1095,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
+A08,7,2,2737,,2737,2737,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
+A09,10,2,702,,702,702,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
+A10,10,2,4914,,4914,4914,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0
+A11,9,1,664,,664,664,0,0,原始端点及六类状态,见方法表,见方法表,已查目录或官链，见下载重试记录,0
+A12,62,9,356,,0,355,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/A12_catnip_git_tree.json,5
+A13,29933,9,27866,,26590,27866,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/A13_github_release_tree.json,3
+A14,4,3,15508,,0,14959,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/A14_DOI_metadata.json,1
+A15,11,12,2446,,0,2446,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/A15_admet_zenodo.json,3
+B01,27,2,27872,,27872,16482,16482,16482,原始端点及六类状态,R1、R4,R1、R2/R3、R4,results/final_data_completion/source_checks/B01_CSIRO_author_metadata.json,0
+B02,8,2,0,与 A05/A06 共享来源,0,0,0,0,共享 A05/A06 来源，不重复计数,见方法表,见方法表,results/final_data_completion/source_checks/B02_DOI_metadata.json,0
+B03,2,2,9761,,9761,6470,4947,1113,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/B03_official_download.html,0
+B04,3918,5,930,,930,930,930,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/B04_Zenodo_release.json,0

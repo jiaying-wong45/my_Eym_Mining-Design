@@ -1,0 +1,144 @@
+{
+  "original_tables": {
+    "sha256": "18e7eaf8c7d7b2da6144856647260ef3173335a10fb4704713dff621cdc90fec",
+    "table_count": 57,
+    "split_file_count": 48,
+    "rows_counting_each_fold": 8442580,
+    "enzyme_catalogue": 25225,
+    "substrate_catalogue": 39635,
+    "extraction_directory": "results/final_data_completion/model_inputs/D04"
+  },
+  "original_archives": [
+    {
+      "name": "src.zip",
+      "bytes": 372946,
+      "author_md5": "md5:c50d9728dfc17ffbbf02a9b81049b41b",
+      "sha256": "c695e21c55ce098a9e1104baaba065bfe20fbd752a2b9040552b1349ece3afb0",
+      "member_count": 90
+    },
+    {
+      "name": "data.zip",
+      "bytes": 458796531,
+      "author_md5": "md5:8adabfd6d479621499745c71a1e08250",
+      "sha256": "99b0e18f8e2a97eb8e88c9c4ee4fe1c4cc3018aab46331458f99990901ee8a7b",
+      "member_count": 10
+    },
+    {
+      "name": "saved_model.zip",
+      "bytes": 97032822,
+      "author_md5": "md5:91c4e72bad0f2676a7eee3eaaa714e43",
+      "sha256": "61c3d6fd69e92c4a58045866b86b734070b935309f9ce377aaff48210c966225",
+      "member_count": 17
+    }
+  ],
+  "original_weights": [
+    {
+      "member": "saved_model/model/run_0/models/best-checkpoint-v1.ckpt",
+      "loader": "torch.load(weights_only=True, map_location=cpu)",
+      "torch_version": "2.15.0+cpu",
+      "native_model_instantiated": false,
+      "prediction_executed": false,
+      "load_status": "decoded_state_dictionary",
+      "tensors": 76,
+      "parameters": 1846660
+    },
+    {
+      "member": "saved_model/model/run_0/models/best-checkpoint-v2.ckpt",
+      "loader": "torch.load(weights_only=True, map_location=cpu)",
+      "torch_version": "2.15.0+cpu",
+      "native_model_instantiated": false,
+      "prediction_executed": false,
+      "load_status": "decoded_state_dictionary",
+      "tensors": 76,
+      "parameters": 1846660
+    },
+    {
+      "member": "saved_model/model/run_0/models/best-checkpoint-v3.ckpt",
+      "loader": "torch.load(weights_only=True, map_location=cpu)",
+      "torch_version": "2.15.0+cpu",
+      "native_model_instantiated": false,
+      "prediction_executed": false,
+      "load_status": "decoded_state_dictionary",
+      "tensors": 76,
+      "parameters": 1846660
+    },
+    {
+      "member": "saved_model/model/run_0/models/best-checkpoint-v4.ckpt",
+      "loader": "torch.load(weights_only=True, map_location=cpu)",
+      "torch_version": "2.15.0+cpu",
+      "native_model_instantiated": false,
+      "prediction_executed": false,
+      "load_status": "decoded_state_dictionary",
+      "tensors": 76,
+      "parameters": 1846660
+    },
+    {
+      "member": "saved_model/model/run_0/models/best-checkpoint.ckpt",
+      "loader": "torch.load(weights_only=True, map_location=cpu)",
+      "torch_version": "2.15.0+cpu",
+      "native_model_instantiated": false,
+      "prediction_executed": false,
+      "load_status": "decoded_state_dictionary",
+      "tensors": 76,
+      "parameters": 1846660
+    }
+  ],
+  "feature_stores": [
+    {
+      "name": "enzyme_features.lmdb",
+      "file_present": false,
+      "kind": "author full ESIBank",
+      "reader_available": false,
+      "key_count": "",
+      "keys_verified": false,
+      "verified_readable": false
+    },
+    {
+      "name": "reaction_features.lmdb",
+      "file_present": false,
+      "kind": "author full ESIBank",
+      "reader_available": false,
+      "key_count": "",
+      "keys_verified": false,
+      "verified_readable": false
+    },
+    {
+      "name": "grover_fingerprint.lmdb",
+      "file_present": false,
+      "kind": "author full ESIBank",
+      "reader_available": false,
+      "key_count": "",
+      "keys_verified": false,
+      "verified_readable": false
+    },
+    {
+      "name": "complex.lmdb",
+      "file_present": false,
+      "kind": "author full ESIBank",
+      "reader_available": false,
+      "key_count": "",
+      "keys_verified": false,
+      "verified_readable": false
+    },
+    {
+      "name": "ligand.lmdb",
+      "file_present": false,
+      "kind": "author full ESIBank",
+      "reader_available": false,
+      "key_count": "",
+      "keys_verified": false,
+      "verified_readable": false
+    },
+    {
+      "name": "pocket.lmdb",
+      "file_present": false,
+      "kind": "author full ESIBank",
+      "reader_available": false,
+      "key_count": "",
+      "keys_verified": false,
+      "verified_readable": false
+    }
+  ],
+  "inference_executed": false,
+  "formal_evaluation_executed": false
+}

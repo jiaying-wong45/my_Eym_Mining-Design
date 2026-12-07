@@ -1,0 +1,22 @@
+[
+  {
+    "id": "1c6a69ddf8a0d90aba9001772eadab4f50b103db91867093c3cfdd49f3d299c1",
+    "reaction_smiles": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](CO)OC(O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+  },
+  {
+    "id": "4cf7332131c30c861b0d8c9a07d4ce7ea7d34295b3c725875d8a30aea85f345d",
+    "reaction_smiles": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+  },
+  {
+    "id": "54dd091f2cc3ba2c528d2bfaa83afec47d7effbeab64044acd8afca49151ccd5",
+    "reaction_smiles": "O.OC[C@H]1O[C@@H](O[C@H]2C(O)O[C@H](CO)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+  },
+  {
+    "id": "5b71cd841726b196024aaa57e80af8c0e0952f6029ef8a43efcc1e67f0b569d5",
+    "reaction_smiles": "O.O=[N+]([O-])c1ccc(O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)cc1>>O=[N+]([O-])c1ccc(O)cc1.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+  },
+  {
+    "id": "5dbc836ffba6059159c9d81af8feb66529302b2907a16d8ba1ffbfc0fa2688fd",
+    "reaction_smiles": "O.OC1OC[C@@H](O[C@@H]2OC[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>OC1OC[C@@H](O)[C@H](O)[C@H]1O.OC1OC[C@@H](O)[C@H](O)[C@H]1O"
+  }
+]
