@@ -94,5 +94,13 @@
     }
   ],
   "file_inventory_selector": "A11",
-  "verification_table": "file_level_inventory.csv"
+  "verification_table": "file_level_inventory.csv",
+  "source_metadata_gap": {
+    "dataset_id": "A11",
+    "resource": "A11_HaloS_source_listing.html",
+    "status": "source_metadata_requires_review",
+    "official_link": "https://drive.google.com/embeddedfolderview?id=1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev",
+    "attempt_evidence": "results/final_data_completion/source_checks/official_endpoint_recheck.json | results/final_data_completion/source_checks/archive_directory_alternate_attempts.json | results/final_data_completion/source_checks/public_asset_endpoint_recheck.json",
+    "reason": "Latest official recheck: connection_timeout (curl=28); alternate archival lookup curl=28; direct and alternate endpoint recheck: curl=28 (2)"
+  }
 }

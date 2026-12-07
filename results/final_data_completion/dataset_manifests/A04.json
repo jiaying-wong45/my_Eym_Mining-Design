@@ -257,8 +257,8 @@
       "expected_files": 1,
       "actual_files": 0,
       "extraction_state": "not_extracted",
-      "attempt_evidence": "results/final_data_completion/source_checks/A04_black_publisher_attempts.json",
-      "reason": "Publisher lists the supplement; official and alternative file requests returned HTTP 403 or 404. The frozen observations were reconciled using the verified workbook and curator code."
+      "attempt_evidence": "results/final_data_completion/source_checks/A04_black_publisher_attempts.json | results/final_data_completion/source_checks/public_asset_endpoint_recheck.json",
+      "reason": "Publisher lists the supplement; official and alternative file requests returned HTTP 403 or 404. The frozen observations were reconciled using the verified workbook and curator code.; direct and alternate endpoint recheck: HTTP 403 (3)"
     }
   ],
   "file_inventory_selector": "A04",

@@ -25,8 +25,32 @@ TABLE_DOCUMENTS = {'D01': 'D01_ReactZyme_author_tree.json', 'D02': 'D02_D03_Enzy
     'A15': 'A15_admet_zenodo.json', 'B01': 'B01_CSIRO_author_metadata.json', 'B02': 'B02_DOI_metadata.json',
     'B03': 'B03_official_download.html', 'B04': 'B04_Zenodo_release.json'}
 ENDPOINT_RECHECK = SOURCE_CHECKS / 'official_endpoint_recheck.json'
+PUBLIC_ASSET_RECHECK = SOURCE_CHECKS / 'public_asset_endpoint_recheck.json'
 ESIBANK_RELEASE_AUDIT = SOURCE_CHECKS / 'D04_zenodo_release_audit.json'
 ESIBANK_SUPPLEMENT_RECEIPT = SOURCE_CHECKS / 'D04_publisher_supplements.json'
+RECHECK_PROBES_BY_RESOURCE = {
+    'Black et al. RSC supplementary PDF': ('RSC_publisher_',),
+    'A15_gentest_catalog.pdf': ('A15_Corning_',),
+    'A11_HaloS_source_listing.html': ('A11_drive_',),
+    'Complete original split model feature stores': ('D04_drive_', 'D04_author_group'),
+    '2023_brenda.tar.gz author structure archive': ('D04_structure_usercontent',),
+    'enzyme_features.lmdb': ('D04_enzyme_usercontent',),
+    'reaction_features.lmdb': ('D04_reaction_usercontent',),
+    'grover_fingerprint.lmdb': ('D04_grover_usercontent',),
+}
+
+
+def attach_public_endpoint_recheck(resource, rechecks):
+    prefixes = RECHECK_PROBES_BY_RESOURCE.get(resource['resource'], ())
+    matches = [row for row in rechecks if row['probe'].startswith(prefixes)
+               and (row['http_status'] >= 400 or row['curl_exit'])]
+    if not matches:
+        return
+    failures = Counter(f"HTTP {row['http_status']}" if row['http_status'] else f"curl={row['curl_exit']}"
+                       for row in matches)
+    resource['attempt_evidence'] += ' | ' + rel(PUBLIC_ASSET_RECHECK)
+    resource['reason'] += '; direct and alternate endpoint recheck: ' + ', '.join(
+        f'{status} ({count})' for status, count in sorted(failures.items()))
 
 
 def esibank_release_resources():
@@ -716,6 +740,10 @@ def excel_json(summary, method_table, missing, compact_resources):
 
 def main():
     sources, resources = current_resources()
+    public_rechecks = load(PUBLIC_ASSET_RECHECK, [])
+    for resource in resources:
+        if resource['status'] in {'blocked_network', 'source_transfer_failed'}:
+            attach_public_endpoint_recheck(resource, public_rechecks)
     counts = write_inventory(resources)
     overviews = {r['dataset_id']: r for r in read_csv(OUTPUT / 'data_completion_coverage.csv')}
     method_table = readiness()
@@ -750,8 +778,8 @@ def main():
         records.append(dataset_record)
         folder = OUTPUT / 'dataset_manifests'
         folder.mkdir(exist_ok=True)
-        write_json(folder / f'{d}.json', {'dataset_id': d, 'official_reference': sources[d], 'summary': dataset_record,
-                  'resources': by_dataset[d], 'file_inventory_selector': d, 'verification_table': 'file_level_inventory.csv'})
+        manifest = {'dataset_id': d, 'official_reference': sources[d], 'summary': dataset_record,
+                    'resources': by_dataset[d], 'file_inventory_selector': d, 'verification_table': 'file_level_inventory.csv'}
         if not document.exists():
             check = rechecks.get((d, TABLE_DOCUMENTS[d]))
             extra = SOURCE_CHECKS / 'archive_directory_alternate_attempts.json'
@@ -762,9 +790,13 @@ def main():
             if archive_lookup and archive_lookup['curl_exit'] != 0:
                 evidence += ' | ' + rel(extra)
                 reason += f"; alternate archival lookup curl={archive_lookup['curl_exit']}"
-            misses.append({'dataset_id': d, 'resource': TABLE_DOCUMENTS[d], 'status': 'source_metadata_requires_review',
+            gap = {'dataset_id': d, 'resource': TABLE_DOCUMENTS[d], 'status': 'source_metadata_requires_review',
                 'official_link': check['url'] if check else sources[d],
-                'attempt_evidence': evidence, 'reason': reason})
+                'attempt_evidence': evidence, 'reason': reason}
+            attach_public_endpoint_recheck(gap, public_rechecks)
+            misses.append(gap)
+            manifest['source_metadata_gap'] = gap
+        write_json(folder / f'{d}.json', manifest)
     write_csv(OUTPUT / 'dataset_download_manifest.csv', resources)
     write_csv(OUTPUT / 'download_verification.csv', [r for r in resources if r.get('attempt_evidence')])
     write_csv(OUTPUT / 'all_missing_resources.csv', misses)
