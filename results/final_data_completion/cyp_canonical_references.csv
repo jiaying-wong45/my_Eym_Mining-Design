@@ -1,0 +1,11 @@
+gene,reference_accession,reference_sequence_version,reference_sequence_sha256,reference_length,reference_status,reference_source
+CYP1A2,P05177,4,db82445986c3c5c7bcb87120e3f23fa9423893de8fb554f183c5c666088f41ef,516,reviewed human UniProt canonical reference only,https://www.uniprot.org/uniprotkb/P05177/entry
+CYP2A6,P11509,4,e8587f525d48f71034ad52da3d15936718b5af3a4918222cde420884f24ee3a6,494,reviewed human UniProt canonical reference only,https://www.uniprot.org/uniprotkb/P11509/entry
+CYP2B6,P20813,1,1acd4018cfb7c8413675ddcb546e4b146c424daad5812198efefd87cdd5d554d,491,reviewed human UniProt canonical reference only,https://www.uniprot.org/uniprotkb/P20813/entry
+CYP2C19,P33261,4,7b6cfcfa50f9a9a5152dd688648fb19728833345fe619e1837946ea5df4987bb,490,reviewed human UniProt canonical reference only,https://www.uniprot.org/uniprotkb/P33261/entry
+CYP2C8,P10632,2,c981f603f1b9d88ee56203b5bf857eaffd6a7e854feb10d8face4a77d2847ab4,490,reviewed human UniProt canonical reference only,https://www.uniprot.org/uniprotkb/P10632/entry
+CYP2C9,P11712,3,3f891626b6684fc43355f4146b0d0aad6273d9d39670b42340a49cff79fa8d24,490,reviewed human UniProt canonical reference only,https://www.uniprot.org/uniprotkb/P11712/entry
+CYP2D6,P10635,2,14269a668e47805768f1348ff23615c5d03b336599133e2ca35d447338f677a4,497,reviewed human UniProt canonical reference only,https://www.uniprot.org/uniprotkb/P10635/entry
+CYP2E1,P05181,1,2357a72fbe2395cf0ece6f4d903b528ba0fe918807ff5c598ed54414e27839a4,493,reviewed human UniProt canonical reference only,https://www.uniprot.org/uniprotkb/P05181/entry
+CYP2J2,P51589,2,f564a44324d90f58ffeeb59e3b73f18eb5169ccd9fdd41b7628e3074aeb0364a,502,reviewed human UniProt canonical reference only,https://www.uniprot.org/uniprotkb/P51589/entry
+CYP3A4,P08684,4,d98b2269ed529294b838f8aa92181c343c8be8aaa38704c019ad61866028ee6d,503,reviewed human UniProt canonical reference only,https://www.uniprot.org/uniprotkb/P08684/entry

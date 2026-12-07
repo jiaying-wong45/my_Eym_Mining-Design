@@ -9,7 +9,7 @@ import re
 from zipfile import ZipFile
 
 from tools.benchmark_data_completion import ARCHIVES, ASSAYS, AUDIT, DATASETS, ROOT, digest, read_csv, write_csv, write_json
-from tools.final_resource_data import OUTPUT, PREVIOUS, SOURCE_CHECKS
+from tools.final_resource_data import CYP_REFERENCE_QUERY, OUTPUT, PREVIOUS, SOURCE_CHECKS, get_cyp_references
 
 
 PUBLIC = {'D01': 'https://zenodo.org/records/13635807',
@@ -21,6 +21,7 @@ TABLE_DOCUMENTS = {'D01': 'D01_ReactZyme_author_tree.json', 'D02': 'D02_D03_Enzy
     'A12': 'A12_catnip_git_tree.json', 'A13': 'A13_github_release_tree.json', 'A14': 'A14_DOI_metadata.json',
     'A15': 'A15_admet_zenodo.json', 'B01': 'B01_CSIRO_author_metadata.json', 'B02': 'B02_DOI_metadata.json',
     'B03': 'B03_official_download.html', 'B04': 'B04_Zenodo_release.json'}
+ENDPOINT_RECHECK = SOURCE_CHECKS / 'official_endpoint_recheck.json'
 
 
 def load(path, default=None):
@@ -101,6 +102,31 @@ def current_resources():
             raise ValueError(f"Publisher evidence changed: {item['resource']}")
         resources.append({**item, 'attempt_evidence': rel(publisher_followup),
                           'extraction_state': 'validated in archive' if path.suffix in {'.zip', '.whl'} else 'standalone'})
+    pmc_receipt = SOURCE_CHECKS / 'pmc_cloud_download_receipt.json'
+    pmc_downloads = load(pmc_receipt, [])
+    pmc_datasets = set()
+    for release in pmc_downloads:
+        index_path = ROOT / release['index_path']
+        if digest(index_path) != release['index_sha256'] or release['jats_supplement_refs_match'] is not True:
+            raise ValueError(f"Incomplete PMC release evidence for {release['pmcid']}")
+        for item in release['files']:
+            path = ROOT / item['local_path']
+            if not path.is_file() or path.stat().st_size != item['expected_bytes'] or digest(path) != item['sha256']:
+                raise ValueError(f"PMC source file no longer matches verified receipt: {item['key']}")
+            resources.append({**item, 'resource': Path(item['key']).name, 'publisher_checksum': f"etag:{item['s3_etag']}",
+                              'status': 'publisher_verified', 'expected_files': 1, 'actual_files': 1,
+                              'extraction_state': 'standalone', 'attempt_evidence': rel(pmc_receipt)})
+        pmc_datasets.add(release['dataset_id'])
+    cyp_references = get_cyp_references()
+    if cyp_references:
+        path = SOURCE_CHECKS / 'A14_cyp_reference_current.tsv'
+        for dataset in ('A14', 'A15'):
+            resources.append({'dataset_id': dataset, 'resource': path.name, 'official_link': CYP_REFERENCE_QUERY,
+                'status': 'verified_source_metadata', 'local_path': rel(path), 'local_bytes': path.stat().st_size,
+                'sha256': digest(path), 'expected_files': 1, 'actual_files': 1,
+                'verification': f'{len(cyp_references)} reviewed human entries, sequence length and version checked',
+                'extraction_state': 'standalone', 'attempt_evidence': rel(path.with_suffix('.headers')),
+                'reason': 'Canonical reference sequences only; experimental construct sequence remains unresolved'})
 
     third = load(SOURCE_CHECKS / 'archive_fallback_receipt.json', [])
     by_name = {row['resource']: row for row in third}
@@ -180,6 +206,17 @@ def current_resources():
     for name, (probe, receipt) in discoveries.items():
         if name in TABLE_DOCUMENTS.values() or not re.match(r'[ABD]\d{2}_', name):
             continue
+        replaced = (name in {'A12_Author_PMC_oa.xml', 'A13_Author_PMC_oa.xml', 'A13_europepmc_supplements.zip'}
+                    and name[:3] in pmc_datasets)
+        corrected_cyp = name == 'A14_cyp_reference.tsv' and cyp_references
+        if replaced or corrected_cyp:
+            resources.append({'dataset_id': name[:3], 'resource': name, 'official_link': probe['url'],
+                'status': 'historical_source_replaced', 'expected_files': 1, 'actual_files': 0,
+                'attempt_evidence': rel(SOURCE_CHECKS / receipt) + ' | ' + rel(
+                    pmc_receipt if replaced else SOURCE_CHECKS / 'A14_cyp_reference_current.headers'),
+                'reason': 'Verified versioned PMC full text and all author attachments recorded separately' if replaced else
+                          'Corrected UniProt accessions and API fields verified in A14_cyp_reference_current.tsv'})
+            continue
         file = SOURCE_CHECKS / name
         alternate = name in {'A12_PMC_supplement.pdf', 'A13_PMC_supplement.pdf', 'A13_ired_paper_supplement.pdf'}
         alternate_path = SOURCE_CHECKS / f'{name[:3]}_nature_media_supplement.pdf'
@@ -237,6 +274,12 @@ def current_resources():
                     'expected_files': 1, 'actual_files': 1, 'publisher_checksum': entry['checksum'],
                     'verification': 'published MD5 verified by reading cached member', 'extraction_state': 'archive_in_place',
                     'attempt_evidence': rel(SOURCE_CHECKS / 'B04_Zenodo_release.json')})
+    rechecked = {(row['dataset_id'], row['resource']): row for row in load(ENDPOINT_RECHECK, [])}
+    for resource in resources:
+        check = rechecked.get((resource['dataset_id'], resource['resource']))
+        if check and resource['status'] in {'blocked_network', 'source_transfer_failed'}:
+            resource['reason'] = f"{resource.get('reason', '')} | Latest official recheck: {check['status']} (curl={check['curl_exit']})"
+            resource['attempt_evidence'] += ' | ' + rel(ENDPOINT_RECHECK)
     return sources, resources
 
 
@@ -249,7 +292,7 @@ def all_inventory(resources):
                'bytes': row['bytes'], 'digest': row['sha256'], 'digest_type': 'SHA-256',
                'check_state': row['inspection'], 'availability': 'verified_local_archive_member', 'extracted': False}
     seen = set()
-    shared = {'D02-D03_EnzymeCAGE_dataset.zip': 'D02|D03'}
+    shared = {'D02-D03_EnzymeCAGE_dataset.zip': 'D02|D03', 'A14_cyp_reference_current.tsv': 'A14|A15'}
     for item in resources:
         if not item.get('local_path') or '#' in item['local_path']:
             continue
@@ -364,6 +407,7 @@ def main():
         'D02': '335 条作者孤儿反应测试配对', 'D03': '15,921 条作者固定测试配对',
         'D04': '48 张原始划分表，计入跨折重复后 8,442,580 行', 'B02': '与 A05/A06 共享来源',
     }
+    rechecks = {(row['dataset_id'], row['resource']): row for row in load(ENDPOINT_RECHECK, [])}
     for d in DATASETS:
         state_counts = Counter(r['status'] for r in by_dataset[d])
         coverage = overviews[d]
@@ -386,9 +430,12 @@ def main():
         write_json(folder / f'{d}.json', {'dataset_id': d, 'official_reference': sources[d], 'summary': dataset_record,
                   'resources': by_dataset[d], 'file_inventory_selector': d, 'verification_table': 'file_level_inventory.csv'})
         if not document.exists():
+            check = rechecks.get((d, TABLE_DOCUMENTS[d]))
             misses.append({'dataset_id': d, 'resource': TABLE_DOCUMENTS[d], 'status': 'source_metadata_requires_review',
-                'official_link': sources[d], 'attempt_evidence': rel(SOURCE_CHECKS / 'dataset_source_verification.json'),
-                'reason': 'publisher URL or registry probe did not yield a locally verified document'})
+                'official_link': check['url'] if check else sources[d],
+                'attempt_evidence': rel(ENDPOINT_RECHECK if check else SOURCE_CHECKS / 'dataset_source_verification.json'),
+                'reason': f"Latest official recheck: {check['status']} (curl={check['curl_exit']})" if check else
+                          'publisher URL or registry probe did not yield a locally verified document'})
     write_csv(OUTPUT / 'dataset_download_manifest.csv', resources)
     write_csv(OUTPUT / 'download_verification.csv', [r for r in resources if r.get('attempt_evidence')])
     write_csv(OUTPUT / 'all_missing_resources.csv', misses)
@@ -398,6 +445,7 @@ def main():
     esibank = load(OUTPUT / 'esibank_validation.json')
     cypstrate = load(OUTPUT / 'cypstrate_native_receipt.json', {})
     followup = load(SOURCE_CHECKS / 'A14_A15_publisher_followup.json', {})
+    pmc_downloads = load(SOURCE_CHECKS / 'pmc_cloud_download_receipt.json', [])
     spectra_verified = next((row for row in resources if row['dataset_id'] == 'A15'
                              and row['status'] == 'publisher_verified'
                              and row.get('verification', '').endswith('ZIP member CRCs')), None)
@@ -450,6 +498,15 @@ def main():
             f"A14 的原版 CYPstrate 在隔离环境完成 {cypstrate['selected_test_rows']} 个作者留出配对的两种模式推理。"
             f"全覆盖模式返回 {full['classified']} 条分类，最佳性能模式返回 {best['classified']} 条分类并弃权 {best['abstained']} 条。"
             '运行范围为可核对的临床化合物子集，作者完整留出集尚未评估。', ''])
+    if pmc_downloads:
+        total_objects = sum(len(release['files']) for release in pmc_downloads)
+        total_supplements = sum(len(release['supplement_keys']) for release in pmc_downloads)
+        report.extend(['## PMC 现行接口与 UniProt 参考', '',
+            f'A12 与 A13 的现行 PMC 云归档共核验 {total_objects} 个文件。原文 XML 引用的 {total_supplements} 个补件全部对应成功。'
+            'A13 作者源数据工作簿已校验并读取。', ''])
+    if run.get('A14_A15_human_cyp_references_verified'):
+        report.extend([f"A14 与 A15 的 {run['A14_A15_human_cyp_references_verified']} 条人源 CYP 参考记录已核验编号、长度、序列版本和 SHA-256。"
+                        '具体实验构建体仍需作者或供应商的独立序列证据。', ''])
     (OUTPUT / 'final_completion_report.md').write_text('\n'.join(report), encoding='utf-8', newline='\n')
     print(json.dumps({'independent_manifests': len(records), 'inventory_rows_by_dataset': counts,
                       'resource_records': len(resources), 'resource_review_records': len(misses)}))

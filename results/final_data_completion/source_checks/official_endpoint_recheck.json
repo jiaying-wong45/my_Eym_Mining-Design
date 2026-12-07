@@ -1,0 +1,57 @@
+[
+  {
+    "dataset_id": "A11",
+    "resource": "A11_HaloS_source_listing.html",
+    "url": "https://drive.google.com/embeddedfolderview?id=1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev",
+    "status": "connection_timeout",
+    "curl_exit": 28,
+    "payload_bytes": 0,
+    "headers": "results/final_data_completion/source_checks/A11_HaloS_drive_current.headers",
+    "headers_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "dataset_id": "D04",
+    "resource": "2023_brenda.tar.gz author structure archive",
+    "url": "https://drive.usercontent.google.com/download?id=1plXDdyUssH1W5UcZpALAVYY2U3IoCuRT&export=download&confirm=t",
+    "status": "connection_timeout",
+    "curl_exit": 28,
+    "payload_bytes": 0,
+    "headers": "results/final_data_completion/source_checks/drive/d04_brenda_range_dec8.headers",
+    "headers_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "dataset_id": "A15",
+    "resource": "A15_gentest_catalog.pdf",
+    "url": "https://www.corning.com/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+    "status": "http_forbidden",
+    "curl_exit": 22,
+    "http_status": 403,
+    "payload_bytes": 0,
+    "headers": "results/final_data_completion/source_checks/A15_gentest_catalog_retry.headers",
+    "headers_sha256": "0057302c56111a2b9ad505155a77f00d1feedef0918e296ef26c827474698eed"
+  },
+  {
+    "dataset_id": "A12",
+    "resource": "A12_catnip_hf_tree.json",
+    "url": "https://huggingface.co/api/models/gomesgroup/catnip/tree/main?recursive=true",
+    "status": "connection_reset",
+    "curl_exit": 35,
+    "payload_bytes": 0
+  },
+  {
+    "dataset_id": "A12",
+    "resource": "A12_hf_model_card.html",
+    "url": "https://huggingface.co/gomesgroup/catnip/tree/main",
+    "status": "connection_reset",
+    "curl_exit": 35,
+    "payload_bytes": 0
+  },
+  {
+    "dataset_id": "A12",
+    "resource": "A12_catnip_raw_hf_revision.html",
+    "url": "https://huggingface.co/gomesgroup/catnip/tree/ec1a9298ebf276148d58ff5265d2579ab92841cb/raw_data",
+    "status": "connection_reset",
+    "curl_exit": 35,
+    "payload_bytes": 0
+  }
+]

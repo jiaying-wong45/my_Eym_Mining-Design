@@ -3,8 +3,8 @@
   "official_reference": "https://doi.org/10.3390/molecules26154678",
   "summary": {
     "数据集": "A14",
-    "原始数据及档案内文件": 77,
-    "配套下载和证据项": 6,
+    "原始数据及档案内文件": 78,
+    "配套下载和证据项": 7,
     "实验记录": 15508,
     "作者评估范围": "",
     "确证实验序列": 0,
@@ -16,7 +16,7 @@
     "已验证输入的检索子集": "CYPstrate 0.1.6 (author release)",
     "已有历史运行": "见方法表",
     "源文件核查": "results/final_data_completion/source_checks/A14_DOI_metadata.json",
-    "下载受阻资源数": 1
+    "下载受阻资源数": 0
   },
   "resources": [
     {
@@ -80,17 +80,28 @@
     },
     {
       "dataset_id": "A14",
+      "resource": "A14_cyp_reference_current.tsv",
+      "official_link": "https://rest.uniprot.org/uniprotkb/search?query=%28accession%3AP08684+OR+accession%3AP11509+OR+accession%3AP11712+OR+accession%3AP10632+OR+accession%3AP20813+OR+accession%3AP10635+OR+accession%3AP05177+OR+accession%3AP33261+OR+accession%3AP05181+OR+accession%3AP51589%29&format=tsv&fields=accession%2Cgene_primary%2Corganism_id%2Creviewed%2Clength%2Csequence_version%2Csequence",
+      "status": "verified_source_metadata",
+      "local_path": "results/final_data_completion/source_checks/A14_cyp_reference_current.tsv",
+      "local_bytes": 5400,
+      "sha256": "8d62ca447f87d9a2047a95e44998b305427ff2dc7a2aa52a6ecfa4ba5e59245b",
+      "expected_files": 1,
+      "actual_files": 1,
+      "verification": "10 reviewed human entries, sequence length and version checked",
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/A14_cyp_reference_current.headers",
+      "reason": "Canonical reference sequences only; experimental construct sequence remains unresolved"
+    },
+    {
+      "dataset_id": "A14",
       "resource": "A14_cyp_reference.tsv",
       "official_link": "https://rest.uniprot.org/uniprotkb/search?query=%28accession%3AP08684%20OR%20accession%3AP11509%20OR%20accession%3AP11712%20OR%20accession%3AP10632%20OR%20accession%3AP20815%20OR%20accession%3AP10635%20OR%20accession%3AP05177%20OR%20accession%3AP33261%20OR%20accession%3AP05181%20OR%20accession%3AP51589%29&format=tsv&fields=accession,gene_primary,organism_name,sequence,reviewed,version",
-      "status": "source_transfer_failed",
-      "local_path": "results/final_data_completion/source_checks/A14_cyp_reference.tsv",
-      "sha256": "",
-      "local_bytes": 0,
+      "status": "historical_source_replaced",
       "expected_files": 1,
       "actual_files": 0,
-      "extraction_state": "not_extracted",
-      "attempt_evidence": "results/final_data_completion/source_checks/second_official_downloads.json",
-      "reason": "curl: (28) Connection timed out after 8005 milliseconds\ncurl: (28) Connection timed out after 8013 milliseconds"
+      "attempt_evidence": "results/final_data_completion/source_checks/second_official_downloads.json | results/final_data_completion/source_checks/A14_cyp_reference_current.headers",
+      "reason": "Corrected UniProt accessions and API fields verified in A14_cyp_reference_current.tsv"
     },
     {
       "dataset_id": "A14",

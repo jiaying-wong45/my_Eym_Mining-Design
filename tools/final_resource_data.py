@@ -8,6 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 import re
 import shutil
+from urllib.parse import urlencode
 from zipfile import ZipFile
 
 from rdkit import Chem, rdBase
@@ -32,6 +33,13 @@ ESTER_ACIDS = {'propionate': 3, 'butyrate': 4, 'hexanoate': 6, 'octanoate': 8,
 ESTER_ALCOHOLS = {'methyl': 1, 'ethyl': 2, 'propyl': 3}
 SOURCE_PROTOCOL = ('https://github.com/OpenADMET/Octant_CYP_blog_post/blob/'
                    '58b3d6a63d25b18bee0b68af07cf1a5b30e6cf0d/protocols/cyp_reactivity_assay.md')
+CYP_REFERENCE_IDS = {'CYP3A4': 'P08684', 'CYP2A6': 'P11509', 'CYP2C9': 'P11712', 'CYP2C8': 'P10632',
+                     'CYP2B6': 'P20813', 'CYP2D6': 'P10635', 'CYP1A2': 'P05177', 'CYP2C19': 'P33261',
+                     'CYP2E1': 'P05181', 'CYP2J2': 'P51589'}
+CYP_REFERENCE_QUERY = 'https://rest.uniprot.org/uniprotkb/search?' + urlencode({
+    'query': '(' + ' OR '.join(f'accession:{accession}' for accession in CYP_REFERENCE_IDS.values()) + ')',
+    'format': 'tsv', 'fields': 'accession,gene_primary,organism_id,reviewed,length,sequence_version,sequence',
+})
 
 
 def protein_lots():
@@ -208,13 +216,35 @@ def write_native_inputs(reactions):
     return prepared
 
 
-def additional_sequence_evidence(row, lot_data, ired_identities):
+def get_cyp_references():
+    path = SOURCE_CHECKS / 'A14_cyp_reference_current.tsv'
+    if not path.is_file():
+        return {}
+    references = {}
+    with path.open(encoding='utf-8', newline='') as stream:
+        for row in csv.DictReader(stream, delimiter='\t'):
+            gene, sequence = row['Gene Names (primary)'], row['Sequence']
+            if (gene in references or row['Entry'] != CYP_REFERENCE_IDS.get(gene) or row['Organism (ID)'] != '9606'
+                    or row['Reviewed'] != 'reviewed' or len(sequence) != int(row['Length'])
+                    or re.fullmatch('[ACDEFGHIKLMNPQRSTVWY]+', sequence) is None):
+                raise ValueError(f'Unexpected human CYP reference record: {gene}')
+            references[gene] = {'reference_accession': row['Entry'], 'reference_sequence_version': int(row['Sequence version']),
+                'reference_sequence_sha256': sha256(sequence.encode('ascii')).hexdigest(), 'reference_length': len(sequence),
+                'reference_status': 'reviewed human UniProt canonical reference only',
+                'reference_source': f"https://www.uniprot.org/uniprotkb/{row['Entry']}/entry"}
+    if references.keys() != CYP_REFERENCE_IDS.keys():
+        raise ValueError('Requested human CYP canonical reference set is incomplete')
+    return references
+
+
+def additional_sequence_evidence(row, lot_data, ired_identities, cyp_references):
     dataset, enzyme = row['dataset_id'], row['id']
+    reference = cyp_references.get(enzyme if enzyme.startswith('CYP') else f'CYP{enzyme}', {})
     if dataset == 'A15' and enzyme in lot_data:
         catalogue, lot = lot_data[enzyme]
         return {'exact_source_identity': f'DLS Gentest Supersomes, human {enzyme}, catalogue {catalogue}, lot {lot}',
                 'evidence': SOURCE_PROTOCOL,
-                'outcome': 'confirmed assay reagent; lot-specific construct sequence not supplied'}
+                'outcome': 'confirmed assay reagent; lot-specific construct sequence not supplied', **reference}
     if dataset == 'A13' and enzyme in ired_identities:
         identity = ired_identities[enzyme]
         return {'exact_source_identity': identity['source_alias_and_organism'],
@@ -224,7 +254,8 @@ def additional_sequence_evidence(row, lot_data, ired_identities):
                 'A13': ('https://doi.org/10.17632/jn4sfsrz8x.2', 'author sequence table checked by exact enzyme identifier'),
                 'A14': ('https://doi.org/10.3390/molecules26154678', 'human isoform known; source assays do not establish a shared construct')}
     link, outcome = evidence.get(dataset, ('', row['reason']))
-    return {'exact_source_identity': '', 'evidence': link, 'outcome': outcome}
+    return {'exact_source_identity': '', 'evidence': link, 'outcome': outcome,
+            **(reference if dataset == 'A14' else {})}
 
 
 def get_a14_parser_audit():
@@ -242,6 +273,7 @@ def run():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     checked = checked_sources()
     lots = protein_lots()
+    cyp_references = get_cyp_references()
     ired_map = SOURCE_CHECKS / 'A13_identity_table_crosswalk.json'
     ired_identities = json.loads(ired_map.read_bytes()) if ired_map.is_file() else {}
     baseline_reactions = read_csv(PREVIOUS / 'reaction_mapping.csv')
@@ -320,8 +352,10 @@ def run():
     if a14_parser_audit:
         raise ValueError('A14 parser audit contains record identifiers absent from the normalized baseline')
     shutil.copyfile(PREVIOUS / 'sequence_mapping.csv', OUTPUT / 'sequence_mapping.csv')
-    write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots, ired_identities)}
+    write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots, ired_identities, cyp_references)}
                                                      for row in read_csv(PREVIOUS / 'unresolved_sequences.csv')])
+    if cyp_references:
+        write_csv(OUTPUT / 'cyp_canonical_references.csv', [{'gene': gene, **fields} for gene, fields in sorted(cyp_references.items())])
     write_csv(OUTPUT / 'chemical_structure_mapping.csv', [*baseline_compounds, *products.values()])
     write_csv(OUTPUT / 'reaction_mapping.csv', [*baseline_reactions, *reactions.values()])
     b03 = [row for row in reactions.values() if row['dataset_id'] == 'B03']
@@ -370,6 +404,7 @@ def run():
               'new_A01_rule_derived_reaction_mappings': len(a01), 'confirmed_reagent_rows': coverage['A15']['exact_reagent'],
               'A13_assay_identities_resolved_in_supplement': len(ired_identities),
               'A14_native_only_structure_rows_audited': a14_audited,
+              'A14_A15_human_cyp_references_verified': len(cyp_references),
               'proposed_labels_preserved': sum(c['proposed'] for c in labels.values()),
               'checked_native_target_inputs': len(prepared), **verify_openadmet_sources()}
     write_json(OUTPUT / 'data_completion_receipt.json', result)
