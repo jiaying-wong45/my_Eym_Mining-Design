@@ -17,6 +17,7 @@ from rdkit.Chem.MolStandardize import rdMolStandardize
 from tools.benchmark_data_completion import (
     ASSAYS, DATASETS, OUTPUT as PREVIOUS, ROOT, compound, digest, read_csv, reaction_quality, write_csv, write_json,
 )
+from tools.final_resource_a02 import reconcile_a02
 
 
 OUTPUT = ROOT / 'results/final_data_completion'
@@ -278,6 +279,8 @@ def run():
     ired_identities = json.loads(ired_map.read_bytes()) if ired_map.is_file() else {}
     baseline_reactions = read_csv(PREVIOUS / 'reaction_mapping.csv')
     baseline_compounds = read_csv(PREVIOUS / 'chemical_structure_mapping.csv')
+    a02_additions = reconcile_a02(OUTPUT, baseline_compounds, structure_difference)
+    a02_repaired_groups = Counter()
     a14_parser_audit = get_a14_parser_audit()
     a14_audited_groups = Counter()
     labels = defaultdict(Counter)
@@ -342,9 +345,13 @@ def run():
             out.update(status=stat, endpoint=endpoint(dataset, source), known_reagent=reagent, reaction_id=reaction_id)
             writer.writerow(out)
             labels[dataset][stat] += 1
+            substrate_valid = bool(row['substrate_smiles'])
+            if dataset == 'A02' and not substrate_valid and row['substrate_id'] in a02_additions:
+                substrate_valid = True
+                a02_repaired_groups[row['substrate_id'], row['assay_id'], row['source_file']] += 1
             counts = coverage[dataset]
             counts.update(observations=1, exact_assay_sequences=int(bool(row['sequence_sha256'])),
-                          substrate_structures=int(bool(row['substrate_smiles'])), product_structures=int(product_valid),
+                          substrate_structures=int(substrate_valid), product_structures=int(product_valid),
                           complete_reactions=int(bool(reaction_id)), exact_reagent=int(bool(reagent)))
     count = sum(sum(states.values()) for states in labels.values())
     if count != checked['normalized_observations']:
@@ -356,7 +363,7 @@ def run():
                                                      for row in read_csv(PREVIOUS / 'unresolved_sequences.csv')])
     if cyp_references:
         write_csv(OUTPUT / 'cyp_canonical_references.csv', [{'gene': gene, **fields} for gene, fields in sorted(cyp_references.items())])
-    write_csv(OUTPUT / 'chemical_structure_mapping.csv', [*baseline_compounds, *products.values()])
+    write_csv(OUTPUT / 'chemical_structure_mapping.csv', [*baseline_compounds, *a02_additions.values(), *products.values()])
     write_csv(OUTPUT / 'reaction_mapping.csv', [*baseline_reactions, *reactions.values()])
     b03 = [row for row in reactions.values() if row['dataset_id'] == 'B03']
     a01 = [row for row in reactions.values() if row['dataset_id'] == 'A01']
@@ -377,8 +384,15 @@ def run():
     write_csv(OUTPUT / 'unresolved_reactions.csv', missing_reactions)
     missing_compounds = []
     a14_audited = sum(a14_audited_groups.values())
+    a02_repaired = sum(a02_repaired_groups.values())
+    if a02_repaired != sum(r['assay_rows'] for r in a02_additions.values()):
+        raise ValueError('A02 reconciled assay count differs from the verified substrate mapping')
     for row in read_csv(PREVIOUS / 'unresolved_compounds.csv'):
         key = row['id'], row['related_id'], row['source_file']
+        if row['dataset_id'] == 'A02' and row['kind'] == 'substrate' and key in a02_repaired_groups:
+            if int(row['assay_rows']) != a02_repaired_groups.pop(key):
+                raise ValueError('A02 reconciled count differs from the original missing-structure group')
+            continue
         if row['dataset_id'] == 'A14' and row['kind'] == 'substrate' and key in a14_audited_groups:
             if int(row['assay_rows']) != a14_audited_groups.pop(key):
                 raise ValueError('A14 parser evidence count disagrees with the original missing-structure group')
@@ -394,6 +408,8 @@ def run():
         raise ValueError('A remapped product was not reconciled to the original unresolved group')
     if a14_audited_groups:
         raise ValueError('A14 audited parser cases were not reconciled to the original unresolved groups')
+    if a02_repaired_groups:
+        raise ValueError('A02 reconciled structures were not matched to the original unresolved groups')
     write_csv(OUTPUT / 'unresolved_compounds.csv', missing_compounds)
     write_csv(OUTPUT / 'assay_label_counts.csv', [{ 'dataset_id': d, **{s: labels[d][s] for s in sorted(STATUS)}} for d in DATASETS])
     write_csv(OUTPUT / 'data_completion_coverage.csv', [{'dataset_id': d, **coverage[d]} for d in DATASETS])
@@ -402,6 +418,9 @@ def run():
               'assays': count, 'new_B03_reaction_rows': sum(r['assay_rows'] for r in b03),
               'new_B03_reaction_mappings': len(b03), 'new_A01_rule_derived_reaction_rows': sum(r['assay_rows'] for r in a01),
               'new_A01_rule_derived_reaction_mappings': len(a01), 'confirmed_reagent_rows': coverage['A15']['exact_reagent'],
+              'A02_added_substrate_structures': len(a02_additions), 'A02_added_substrate_observations': a02_repaired,
+              'A02_observations_with_substrates': coverage['A02']['substrate_structures'],
+              'A02_observations_with_complete_reaction_mapping': coverage['A02']['complete_reactions'],
               'A13_assay_identities_resolved_in_supplement': len(ired_identities),
               'A14_native_only_structure_rows_audited': a14_audited,
               'A14_A15_human_cyp_references_verified': len(cyp_references),

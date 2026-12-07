@@ -1,0 +1,62 @@
+{
+  "source_archive_members": [
+    {
+      "member": "A02_Phosphatase/goldman_processed/phosphatase_chiral.csv",
+      "git_blob": "c897b770ca53ae7314d2d7339496168659318ddd",
+      "sha256": "3f3c4948e217249f8efa1bc3565432ae2dd0ab0c20f28ca1b85e7b90d5db8758",
+      "bytes": 11263203
+    },
+    {
+      "member": "A02_Phosphatase/goldman_processed/phosphatase_chiral_binary.csv",
+      "git_blob": "6e995ea5e836ef531dde44a95ea1598efdb38705",
+      "sha256": "0d9c0b8b6083a81637575a5a58dadeace8ec769445b09f851bfee12060db4963",
+      "bytes": 10900065
+    },
+    {
+      "member": "A02_Phosphatase/raw/smiles.dat",
+      "git_blob": "0d6aeb36e0f58b1b74f94dc82b4242712ef020e6",
+      "sha256": "095e713c3602c3d6e2daf1726e8b50dc74bd1b7c44c0b712301ffe6b91f95ac5",
+      "bytes": 5827
+    },
+    {
+      "member": "A02_Phosphatase/raw/pnas.1423570112.sd02.xlsx",
+      "git_blob": "bb41936ead374a34a4c6bf3537474f9076693162",
+      "sha256": "9ea3391616d35476c20da631ce19f2e17bed3bb164917baeb399e204e5047de1",
+      "bytes": 3068847
+    }
+  ],
+  "author_script_git_blob": "0e2fa10105bbf7cb914963957f2198c75f385326",
+  "author_script_json_sha256": "7d81361044e77fbd1e9673ede0c31d58a6f376af7daf8c7211d4bce1bb098ea6",
+  "author_binary_threshold_strict_gt": 0.2,
+  "proteins_exact_sequence_hash_join": 218,
+  "original_assay_columns": 167,
+  "published_distinct_structure_rows": 165,
+  "unique_full_conversion_profile_matches": 163,
+  "assay_columns_linked_via_author_max_with_independent_identity": 4,
+  "source_structure_conflicts_kept": 8,
+  "source_structure_conflict_classes": {
+    "salt_or_protonation_representation": 4,
+    "different_connectivity_or_combined_structure_changes": 4
+  },
+  "assay_columns_with_added_structures": 90,
+  "observations_with_added_structures": 19620,
+  "independent_sources": [
+    {
+      "file": "A02_nist_alditol_locants.pdf",
+      "url": "https://nvlpubs.nist.gov/nistpubs/jres/64A/jresv64An5p433_A1b.pdf",
+      "sha256": "f93e2098fa8552f2cd8c0b79b2c7695e0efb1d33f1cdff06b6e94a8bd401e32b",
+      "bytes": 13389253
+    },
+    {
+      "file": "A02_PubChem_alditols.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/439255,6251/property/SMILES,InChIKey/JSON",
+      "sha256": "b7d7bd0931482899f79a0c3953584ff3c835505586b5fc9d03a1588759c23b1f",
+      "bytes": 343
+    }
+  ],
+  "source_measurements_labels_and_model_inputs_unchanged": true,
+  "outputs": {
+    "a02_author_substrate_crosswalk.csv": "af67ebc6892142095ff1f39c04176d1b12e949b1fa5cdf8463374dc25234ae3f",
+    "a02_author_structure_conflicts.csv": "45f4e14cd89d3974dc722995efecb16a1f5a20c4ce341d57bd78cf2f235ec041"
+  }
+}

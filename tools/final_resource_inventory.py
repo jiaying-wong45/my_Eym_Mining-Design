@@ -9,6 +9,7 @@ import re
 from zipfile import ZipFile
 
 from tools.benchmark_data_completion import ARCHIVES, ASSAYS, AUDIT, DATASETS, ROOT, digest, read_csv, write_csv, write_json
+from tools.final_resource_a02 import AUTHOR_BLOBS
 from tools.final_resource_data import CYP_REFERENCE_QUERY, OUTPUT, PREVIOUS, SOURCE_CHECKS, get_cyp_references
 
 
@@ -124,6 +125,31 @@ def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
     resources = esibank_release_resources()
+    a02_receipt_path = OUTPUT / 'a02_structure_reconciliation_receipt.json'
+    a02_receipt = load(a02_receipt_path, {})
+    if a02_receipt:
+        base = {'dataset_id': 'A02', 'expected_files': 1, 'actual_files': 1, 'attempt_evidence': rel(a02_receipt_path)}
+        path = SOURCE_CHECKS / 'A02_goldman_reformat_blob.json'
+        if digest(path) != a02_receipt['author_script_json_sha256']:
+            raise ValueError('A02 reprocessor source file differs from receipt')
+        script_git = a02_receipt['author_script_git_blob']
+        resources.append({**base, 'resource': 'reformat_phosphatase.py', 'official_link': AUTHOR_BLOBS + script_git,
+                          'local_path': rel(path), 'local_bytes': path.stat().st_size, 'sha256': digest(path),
+                          'publisher_checksum': f'git:{script_git}', 'status': 'publisher_verified',
+                          'verification': 'decoded author script verified against Git blob', 'extraction_state': 'Git API response'})
+        for item in a02_receipt['source_archive_members']:
+            resources.append({**base, 'resource': item['member'], 'official_link': AUTHOR_BLOBS + item['git_blob'],
+                              'local_path': rel(ASSAYS) + '#' + item['member'], 'local_bytes': item['bytes'],
+                              'sha256': item['sha256'], 'publisher_checksum': f"git:{item['git_blob']}",
+                              'status': 'publisher_verified', 'verification': 'full ZIP member matched author Git blob',
+                              'extraction_state': 'archive_in_place'})
+        for item in a02_receipt['independent_sources']:
+            path = SOURCE_CHECKS / item['file']
+            if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+                raise ValueError(f"A02 additional source file differs from receipt: {item['file']}")
+            resources.append({**base, 'resource': item['file'], 'official_link': item['url'], 'local_path': rel(path),
+                              'local_bytes': item['bytes'], 'sha256': item['sha256'], 'status': 'verified_source_metadata',
+                              'verification': 'independent chemical identity source and local SHA-256', 'extraction_state': 'standalone'})
     previous = read_csv(PREVIOUS / 'dataset_download_manifest.csv')
     drive_retries = load(SOURCE_CHECKS / 'drive/retry_results.json', [])
     alternate_receipt = SOURCE_CHECKS / 'D04_alternate_source_checks.json'
@@ -595,6 +621,22 @@ def main():
         report.extend(['## A14 与 A15 发布者材料复核', '',
             'A14 从出版方重新取得的 3 个附件均与原始副本逐字节一致。CYPstrate 原版权重由 PyPI 发布的 0.1.6 软件包提供。',
             'A15 供应商目录核实两个试剂的货号、同工酶和制剂类型。批次由作者协议确认，批次对应的完整构建体序列仍缺。', ''])
+    if run.get('A02_added_substrate_structures'):
+        a02 = load(OUTPUT / 'a02_structure_reconciliation_receipt.json')
+        report.extend(['## A02 Huang 2015 底物结构恢复', '',
+            f"核验原始读数、原始结构、作者重处理脚本及两份结构表的 Git 对象。"
+            f"在原始酶序列一致的前提下逐列核对 {a02['proteins_exact_sequence_hash_join']} 个实测值。"
+            f"原表 {a02['original_assay_columns']} 个底物名称有 {a02['unique_full_conversion_profile_matches']} 个唯一实测谱匹配。"
+            '其余四个名称形成两对化学同义名，作者表的逐酶最大值与原表两列的最大值完全一致。'
+            '每个原始实验列及其读数独立保留。', '',
+            f"补齐 {run['A02_added_substrate_structures']} 种缺失底物，对应 {run['A02_added_substrate_observations']:,} 条观察。"
+            f"底物结构覆盖达到 {run['A02_observations_with_substrates']:,} 条。"
+            f"保留 {a02['source_structure_conflicts_kept']} 个已有结构与重处理表差异的原始值并单独存档。"
+            f"完整反应映射仍为 {run['A02_observations_with_complete_reaction_mapping']:,} 条。"
+            '本次沿用已有反应映射和实验标签，未增加产物和模型推理。', '',
+            '逐条证据见 `a02_author_substrate_crosswalk.csv` 与 `a02_author_structure_conflicts.csv`。'
+            '复现时从下载清单的 NIST 链接获取 PDF，保存到 `source_checks/A02_nist_alditol_locants.pdf`，'
+            '然后运行 `python -m tools.final_resource_data` 和 `python -m tools.final_resource_inventory`。', ''])
     if run.get('A14_native_only_structure_rows_audited'):
         report.extend([
             f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"

@@ -1,0 +1,16 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 439255,
+        "SMILES": "C([C@@H](C([C@H](CO)O)O)O)O",
+        "InChIKey": "HEBKCHPVOIAQTA-IMJSIDKUSA-N"
+      },
+      {
+        "CID": 6251,
+        "SMILES": "C([C@H]([C@H]([C@@H]([C@@H](CO)O)O)O)O)O",
+        "InChIKey": "FBPFZTCFMRRESA-KVTDHHQDSA-N"
+      }
+    ]
+  }
+}
