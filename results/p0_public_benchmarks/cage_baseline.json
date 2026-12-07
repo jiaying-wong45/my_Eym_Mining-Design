@@ -1,0 +1,66 @@
+{
+  "archive_sha256": "de4cbb307580c5cae4731f808cc43ccac327e52d2808934620d94b38482ddbc0",
+  "D02": {
+    "method": "author-recorded single nearest reaction, historical annotation frequency ordering",
+    "candidate_source": "Rhea 2023-07-12 from the author archive",
+    "evaluation_labels": "Orphan-335 positive pairs and exact reaction matches in Rhea 2025-02-05",
+    "test_list_positives_missing_in_later_snapshot": 0,
+    "ranking": {
+      "queries": 335,
+      "candidate_count_mean": 31.623880597014924,
+      "catalogue_coverage": 0.3641791044776119,
+      "mrr": 0.29015738301082433,
+      "hit_at_1": 0.2656716417910448,
+      "macro_recall_at_1": 0.11863583838891126,
+      "hit_at_3": 0.31044776119402984,
+      "macro_recall_at_3": 0.22468031782013345,
+      "hit_at_5": 0.3194029850746269,
+      "macro_recall_at_5": 0.2450578936740043,
+      "hit_at_10": 0.3373134328358209,
+      "macro_recall_at_10": 0.275652336205453,
+      "hit_at_20": 0.34626865671641793,
+      "macro_recall_at_20": 0.29458083970612275,
+      "hit_at_50": 0.35522388059701493,
+      "macro_recall_at_50": 0.31426803066676456
+    }
+  },
+  "D03": {
+    "method": "historical enzyme annotation frequency",
+    "candidate_source": "official Enzyme-405 fixed pairs; historical frequency from Rhea 2023-07-12",
+    "raw_rows": 15921,
+    "positive_enzyme_accessions": 405,
+    "positive_enzyme_accessions_seen_in_2023": 0,
+    "matching": {
+      "pairs": 15921,
+      "positives": 961,
+      "benchmark_negatives": 14960,
+      "auroc": 0.0058823529411764705,
+      "average_precision": 0.06036053011745494
+    },
+    "deduplicated_pair_matching": {
+      "pairs": 15524,
+      "positives": 564,
+      "benchmark_negatives": 14960,
+      "auroc": 0.0058823529411764705,
+      "average_precision": 0.03633084256634888
+    },
+    "ranking": {
+      "queries": 295,
+      "candidate_count_mean": 52.623728813559325,
+      "catalogue_coverage": 1.0,
+      "mrr": 0.019670121943207487,
+      "hit_at_1": 0,
+      "macro_recall_at_1": 0.0,
+      "hit_at_3": 0,
+      "macro_recall_at_3": 0.0,
+      "hit_at_5": 0,
+      "macro_recall_at_5": 0.0,
+      "hit_at_10": 0,
+      "macro_recall_at_10": 0.0,
+      "hit_at_20": 0,
+      "macro_recall_at_20": 0.0,
+      "hit_at_50": 0.16271186440677965,
+      "macro_recall_at_50": 0.14378531073446327
+    }
+  }
+}
