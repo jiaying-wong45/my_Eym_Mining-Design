@@ -408,6 +408,7 @@ def current_resources():
     reconcile_catnip_resources(resources)
     reconcile_ppest_resources(resources)
     reconcile_nitrilase_resources(resources)
+    reconcile_enzengdb_sources(resources)
     corroborate_failed_asset_sources(resources)
     return sources, resources
 
@@ -497,6 +498,31 @@ def reconcile_nitrilase_resources(resources):
             'extraction_state': 'not_extracted', 'attempt_evidence': rel(failed_path),
             'reason': 'Publisher lists the supplement; official and alternative file requests returned HTTP 403 or 404. '
                       'The frozen observations were reconciled using the verified workbook and curator code.'})
+
+
+def reconcile_enzengdb_sources(resources):
+    article_path = SOURCE_CHECKS / 'B04_article_archive_receipt.json'
+    article = load(article_path, {})
+    if article and (not article['jats_supplement_refs_match'] or
+                    digest(ROOT / article['repository_index']) != article['index_sha256']):
+        raise ValueError('EnzEngDB article archive and source XML attachments differ from the verified record')
+    study_path = SOURCE_CHECKS / 'B04_TrpB_source_receipt.json'
+    for receipt_path, source_rows in ((article_path, article.get('files', [])),
+                                      (study_path, load(study_path, {}).get('files', []))):
+        for item in source_rows:
+            path = ROOT / item['local_path']
+            expected_bytes = item.get('bytes', item.get('expected_bytes'))
+            if path.stat().st_size != expected_bytes or digest(path) != item['sha256']:
+                raise ValueError(f'EnzEngDB source file differs from its verified copy: {path.name}')
+            validation = item.get('verification', 'institutional size, publisher MD5 and local SHA-256')
+            if count := item.get('member_crcs_verified'):
+                validation += f'; {count} supplemental ZIP members CRC-verified'
+            resources.append({'dataset_id': 'B04', 'resource': item['resource'], 'official_link': item['official_link'],
+                'expected_bytes': expected_bytes, 'local_bytes': expected_bytes, 'sha256': item['sha256'],
+                'publisher_checksum': item.get('publisher_checksum') or 'etag:' + item['s3_etag'],
+                'local_path': item['local_path'], 'status': 'publisher_verified', 'expected_files': 1, 'actual_files': 1,
+                'extraction_state': 'verified nested ZIP' if item.get('member_crcs_verified') else 'standalone',
+                'verification': validation, 'attempt_evidence': rel(receipt_path)})
 
 
 def corroborate_failed_asset_sources(resources):
@@ -611,6 +637,7 @@ DEPENDENCIES = {
 def readiness():
     previous = {(r['dataset_id'], r['method']): r for r in read_csv(PREVIOUS / 'benchmark_readiness_matrix.csv')}
     inputs = Counter(r['dataset_id'] for r in read_csv(OUTPUT / 'model_input_validation.csv'))
+    p0_inputs = load(OUTPUT / 'public_benchmark_query_preparation.json', {}).get('datasets', {})
     native_model = load(OUTPUT / 'esibank_native_model_receipt.json', {})
     strict_loaded = sum(checkpoint['strict_loaded'] for checkpoint in native_model.get('checkpoints', []))
     result = []
@@ -628,6 +655,14 @@ def readiness():
                               '57 source tables extracted and checked; full feature stores and author runtime needed')
             elif dataset == 'B02' or all(r['status'] == 'not_applicable' for r in old):
                 state, why = 'not_applicable_to_original_evaluation', old[0]['reason']
+            elif method == 'R1' and dataset in p0_inputs:
+                splits = p0_inputs[dataset]['splits']
+                for split in splits:
+                    if digest(ROOT / split['query_path']) != split['query_sha256']:
+                        raise ValueError(f"Prepared official reaction query file changed: {split['query_path']}")
+                quantities = ', '.join(f"{r['split']} {r['strict_native_input_queries']}/{r['official_query_groups']}" for r in splits)
+                state = 'input_validated_for_frozen_benchmark_subset'
+                why = f'Native DRFP query inputs verified: {quantities}. Benchmark ranking or new inference not executed.'
             elif method in {'R0-Fixed', 'R1', 'R4'} and inputs[dataset]:
                 state, why = 'input_validated_for_documented_subset', 'model_inputs target files and feature parser receipt; entire dataset still has unmet inputs'
                 if method == 'R0-Fixed':
@@ -748,6 +783,7 @@ def main():
     catnip_hub = load(SOURCE_CHECKS / 'A12_catnip_hub_receipt.json', {})
     ppest = load(OUTPUT / 'b01_csiro_release_verification.json', {})
     a04_source = load(OUTPUT / 'a04_ordinal_reconciliation_receipt.json', {})
+    special_queries = load(OUTPUT / 'public_benchmark_query_preparation.json', {}).get('datasets', {})
     spectra_verified = next((row for row in resources if row['dataset_id'] == 'A15'
                              and row['status'] == 'publisher_verified'
                              and row.get('verification', '').endswith('ZIP member CRCs')), None)
@@ -836,6 +872,24 @@ def main():
             f"按作者汇总表复现了 {b01_summary:,} 次进入汇总的重复测量及每个蛋白的均值。"
             f"其余 {b01_reads - b01_summary:,} 条原始读数仍保留，未生成阳性或阴性标签。"
             '377 条没有底物与测量值的占位记录继续标为未测。', ''])
+    if run.get('B04_primary_source_confirmed_reaction_rows'):
+        proof = load(SOURCE_CHECKS / 'B04_article_archive_receipt.json', {})
+        trpb = load(SOURCE_CHECKS / 'B04_TrpB_source_receipt.json', {})
+        report.extend(['## B04 EnzEngDB 反应还原', '',
+            f"已校验 EnzEngDB 论文归档的 {len(proof['files'])} 个文件及 TrpB 原始研究的 {len(trpb['files'])} 个机构文件。"
+            f"按原图补水并修正 {run['B04_primary_source_substrate_corrections']} 条遗漏 N-甲基的底物条目。"
+            f"{run['B04_primary_source_confirmed_reaction_rows']} 条记录映射到 {run['B04_distinct_verified_TrpB_reaction_targets']} 个守恒的有向反应。"
+            '均已生成 DRFP 输入特征，实验标签保持原样。', ''])
+    if special_queries:
+        report.extend(['## D01–D03 官方划分输入验证', '',
+            'D01 用原作者分侧 Rhea 表从分子集合恢复反应，映射只读取分子结构。'
+            'D02 和 D03 采用作者原始 SMILES 字段，同一检索任务中的原始表示需相互一致。'
+            '以下仅统计实际生成 DRFP 特征的查询。', ''])
+        for dataset, summary in special_queries.items():
+            covered = '、'.join(f"{row['split']} {row['strict_native_input_queries']}/{row['official_query_groups']}"
+                               for row in summary['splits'])
+            report.append(f'- {dataset} {covered}')
+        report.extend(['', '原官方正例与二值匹配标签保留。这里的输入覆盖未计为新基线或推理完成。', ''])
     if load(SOURCE_CHECKS / 'A15_corning_official_read_audit.json', {}):
         report.extend(['A15 在线核对了 Corning 原始四页公告，两项货号及共配组分与现有来源一致。'
                        '公告的 PDF 字节下载仍返回 HTTP 403，批次特定的构建体序列仍缺。', ''])

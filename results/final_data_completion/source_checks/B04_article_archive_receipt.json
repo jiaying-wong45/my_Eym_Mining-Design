@@ -1,0 +1,133 @@
+{
+  "pmcid": "PMC12807667",
+  "index_sha256": "6aac0e6365bdb240ab6253c699da2c0a0b095ae7e04fe93ec97405ab68278894",
+  "repository_index": "results/final_data_completion/source_checks/PMC12807667.s3-index.xml",
+  "jats_supplement_refs_match": true,
+  "files": [
+    {
+      "dataset_id": "B04",
+      "key": "PMC12807667.1/PMC12807667.1.json",
+      "resource": "PMC12807667.1.json",
+      "local_path": "results/final_data_completion/source_checks/pmc_cloud/PMC12807667.1/PMC12807667.1.json",
+      "official_link": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807667.1/PMC12807667.1.json",
+      "expected_bytes": 1384,
+      "local_bytes": 1384,
+      "s3_etag": "b2b76517905574e1225e7138b4031d97",
+      "verification": "S3 ETag MD5 and SHA-256",
+      "sha256": "d363665b677e22a9be94e0c72ca3b4cccf9dc52a923ce3ba06f2ae29a8346bb4"
+    },
+    {
+      "dataset_id": "B04",
+      "key": "PMC12807667.1/PMC12807667.1.pdf",
+      "resource": "PMC12807667.1.pdf",
+      "local_path": "results/final_data_completion/source_checks/pmc_cloud/PMC12807667.1/PMC12807667.1.pdf",
+      "official_link": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807667.1/PMC12807667.1.pdf",
+      "expected_bytes": 1807657,
+      "local_bytes": 1807657,
+      "s3_etag": "e82378ad7a7c8de768b24ffa314ff933",
+      "verification": "S3 ETag MD5 and SHA-256",
+      "sha256": "bf19b87e66840de4222e013a7ebdfc58de579e10afc8c4a34bd2f5356acba495"
+    },
+    {
+      "dataset_id": "B04",
+      "key": "PMC12807667.1/PMC12807667.1.txt",
+      "resource": "PMC12807667.1.txt",
+      "local_path": "results/final_data_completion/source_checks/pmc_cloud/PMC12807667.1/PMC12807667.1.txt",
+      "official_link": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807667.1/PMC12807667.1.txt",
+      "expected_bytes": 37047,
+      "local_bytes": 37047,
+      "s3_etag": "094d29816dfa147447c6fcd75bf911bd",
+      "verification": "S3 ETag MD5 and SHA-256",
+      "sha256": "ce73a6e289601a69d7859c9f84d74cbbb027aa16c83c74bba7ae1afe866e9538"
+    },
+    {
+      "dataset_id": "B04",
+      "key": "PMC12807667.1/PMC12807667.1.xml",
+      "resource": "PMC12807667.1.xml",
+      "local_path": "results/final_data_completion/source_checks/pmc_cloud/PMC12807667.1/PMC12807667.1.xml",
+      "official_link": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807667.1/PMC12807667.1.xml",
+      "expected_bytes": 76451,
+      "local_bytes": 76451,
+      "s3_etag": "6bcac4ea8246a6bb2f57a64cc4be6179",
+      "verification": "S3 ETag MD5 and SHA-256",
+      "sha256": "d4cb86d0bdd2705fd10fbcc3af557e4d6dd99e436795a416b2acf25b84552f19"
+    },
+    {
+      "dataset_id": "B04",
+      "key": "PMC12807667.1/gkaf1142_supplemental_files.zip",
+      "resource": "gkaf1142_supplemental_files.zip",
+      "local_path": "results/final_data_completion/source_checks/pmc_cloud/PMC12807667.1/gkaf1142_supplemental_files.zip",
+      "official_link": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807667.1/gkaf1142_supplemental_files.zip",
+      "expected_bytes": 2486733,
+      "local_bytes": 2486733,
+      "s3_etag": "92f50d38181f9b236f00bb3a5defced0",
+      "verification": "S3 ETag MD5 and SHA-256",
+      "sha256": "cc56495de9a740bc8f639615c9f3527934a481c805cefee226cfe6a88250a6da",
+      "member_crcs_verified": 2,
+      "archive_members": [
+        "EnzEngDB_SI_20250922.pdf",
+        "SupplementalTables_20250922.xlsx"
+      ]
+    },
+    {
+      "dataset_id": "B04",
+      "key": "PMC12807667.1/gkaf1142fig1.jpg",
+      "resource": "gkaf1142fig1.jpg",
+      "local_path": "results/final_data_completion/source_checks/pmc_cloud/PMC12807667.1/gkaf1142fig1.jpg",
+      "official_link": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807667.1/gkaf1142fig1.jpg",
+      "expected_bytes": 41481,
+      "local_bytes": 41481,
+      "s3_etag": "c12a8f3e2b18432d93dbd2c39fb91a27",
+      "verification": "S3 ETag MD5 and SHA-256",
+      "sha256": "383e0b7a74325b31b185c5e721a6d8cfb6e72f990e23f93d815221d40e2691d1"
+    },
+    {
+      "dataset_id": "B04",
+      "key": "PMC12807667.1/gkaf1142fig2.jpg",
+      "resource": "gkaf1142fig2.jpg",
+      "local_path": "results/final_data_completion/source_checks/pmc_cloud/PMC12807667.1/gkaf1142fig2.jpg",
+      "official_link": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807667.1/gkaf1142fig2.jpg",
+      "expected_bytes": 103131,
+      "local_bytes": 103131,
+      "s3_etag": "d2af254b7e68c8aba452d966cd340aa7",
+      "verification": "S3 ETag MD5 and SHA-256",
+      "sha256": "82e0783ee6dae82961672a0a6e22d2793675500c451e735f08aba0928f81df7a"
+    },
+    {
+      "dataset_id": "B04",
+      "key": "PMC12807667.1/gkaf1142fig3.jpg",
+      "resource": "gkaf1142fig3.jpg",
+      "local_path": "results/final_data_completion/source_checks/pmc_cloud/PMC12807667.1/gkaf1142fig3.jpg",
+      "official_link": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807667.1/gkaf1142fig3.jpg",
+      "expected_bytes": 82599,
+      "local_bytes": 82599,
+      "s3_etag": "09a74460d38fb0de4a61576a0987d0ca",
+      "verification": "S3 ETag MD5 and SHA-256",
+      "sha256": "8e70a7feed6ab3654c77f2aaf26249024c04b716b2290d0556bb3c609118e1ee"
+    },
+    {
+      "dataset_id": "B04",
+      "key": "PMC12807667.1/gkaf1142fig4.jpg",
+      "resource": "gkaf1142fig4.jpg",
+      "local_path": "results/final_data_completion/source_checks/pmc_cloud/PMC12807667.1/gkaf1142fig4.jpg",
+      "official_link": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807667.1/gkaf1142fig4.jpg",
+      "expected_bytes": 72316,
+      "local_bytes": 72316,
+      "s3_etag": "c0e12639ff018f0bd5c0a294998d323b",
+      "verification": "S3 ETag MD5 and SHA-256",
+      "sha256": "23a9d017aeaf6af06af4e0676d57f1169db1578bd465b35fe334cb74ff956d73"
+    },
+    {
+      "dataset_id": "B04",
+      "key": "PMC12807667.1/gkaf1142figgra1.jpg",
+      "resource": "gkaf1142figgra1.jpg",
+      "local_path": "results/final_data_completion/source_checks/pmc_cloud/PMC12807667.1/gkaf1142figgra1.jpg",
+      "official_link": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807667.1/gkaf1142figgra1.jpg",
+      "expected_bytes": 56004,
+      "local_bytes": 56004,
+      "s3_etag": "b4e2ab81022a0d059c43bcbc7c08b3d9",
+      "verification": "S3 ETag MD5 and SHA-256",
+      "sha256": "b61c205afd6295b44d0274d0daec5ef53caf3961ffaf7a612e59c27ac753cb51"
+    }
+  ]
+}

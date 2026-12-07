@@ -1,0 +1,70 @@
+{
+  "study_doi": "https://doi.org/10.1021/jacs.9b09864",
+  "institutional_record": "https://authors.library.caltech.edu/records/zmftn-w8995",
+  "files": [
+    {
+      "resource": "ja9b09864_si_003.cif",
+      "official_link": "https://authors.library.caltech.edu/api/records/zmftn-w8995/files/ja9b09864_si_003.cif/content",
+      "publisher_checksum": "md5:804355fdb25f17b947d2d59829e8c495",
+      "bytes": 93924,
+      "sha256": "6905f71488f7bc8a206f194034e3271fa093a41ac28903bf575520f8e1a3955a",
+      "local_path": "results/final_data_completion/source_checks/B04_TrpB_primary_study/ja9b09864_si_003.cif"
+    },
+    {
+      "resource": "ja9b09864_si_001.pdf",
+      "official_link": "https://authors.library.caltech.edu/api/records/zmftn-w8995/files/ja9b09864_si_001.pdf/content",
+      "publisher_checksum": "md5:b4c0761599db147a624b9a6d6bffbee1",
+      "bytes": 1822101,
+      "sha256": "f91f50f4e3b85f970bd2b715ff27d26028f3c817c32123a63f5a8f75271753f3",
+      "local_path": "results/final_data_completion/source_checks/B04_TrpB_primary_study/ja9b09864_si_001.pdf"
+    },
+    {
+      "resource": "ja9b09864_si_002.pdf",
+      "official_link": "https://authors.library.caltech.edu/api/records/zmftn-w8995/files/ja9b09864_si_002.pdf/content",
+      "publisher_checksum": "md5:950b5ef7366a55e1e656a5738f3885e1",
+      "bytes": 910279,
+      "sha256": "aa6e97103b5e6dbbff3205b49621107ba40cf9d1068f52495df8129a50039715",
+      "local_path": "results/final_data_completion/source_checks/B04_TrpB_primary_study/ja9b09864_si_002.pdf"
+    },
+    {
+      "resource": "nihms-1060749.pdf",
+      "official_link": "https://authors.library.caltech.edu/api/records/zmftn-w8995/files/nihms-1060749.pdf/content",
+      "publisher_checksum": "md5:87c271bad7cf6a16eabd46d10dafe99e",
+      "bytes": 923006,
+      "sha256": "e7288528d9a38ce81c329c3b40640b820bc889a3c978fbd1fb170e70bd959513",
+      "local_path": "results/final_data_completion/source_checks/B04_TrpB_primary_study/nihms-1060749.pdf"
+    },
+    {
+      "resource": "ja9b09864_si_004.cif",
+      "official_link": "https://authors.library.caltech.edu/api/records/zmftn-w8995/files/ja9b09864_si_004.cif/content",
+      "publisher_checksum": "md5:ec37e5adb97eb68adc7a2f4a13932a06",
+      "bytes": 137707,
+      "sha256": "634b6068721073fff426230a45f7f890d2b9f762abc014dd28a81752aa30e1f4",
+      "local_path": "results/final_data_completion/source_checks/B04_TrpB_primary_study/ja9b09864_si_004.cif"
+    },
+    {
+      "resource": "Dick_2019_chemarxiv.pdf",
+      "official_link": "https://authors.library.caltech.edu/api/records/zmftn-w8995/files/Dick_2019_chemarxiv.pdf/content",
+      "publisher_checksum": "md5:a8cb001da02a305e0fa6f3e187314192",
+      "bytes": 5017958,
+      "sha256": "0d2a56ee1056592473a80a082d30c6febcef3799a6d247f6838916ad1edd6e26",
+      "local_path": "results/final_data_completion/source_checks/B04_TrpB_primary_study/Dick_2019_chemarxiv.pdf"
+    },
+    {
+      "resource": "NMR_Spectra.pdf",
+      "official_link": "https://authors.library.caltech.edu/api/records/zmftn-w8995/files/NMR_Spectra.pdf/content",
+      "publisher_checksum": "md5:950b5ef7366a55e1e656a5738f3885e1",
+      "bytes": 910279,
+      "sha256": "aa6e97103b5e6dbbff3205b49621107ba40cf9d1068f52495df8129a50039715",
+      "local_path": "results/final_data_completion/source_checks/B04_TrpB_primary_study/NMR_Spectra.pdf"
+    },
+    {
+      "resource": "Supporting_Information.pdf",
+      "official_link": "https://authors.library.caltech.edu/api/records/zmftn-w8995/files/Supporting_Information.pdf/content",
+      "publisher_checksum": "md5:bbdd939ed85daf4e0ff3143eafafda70",
+      "bytes": 1144527,
+      "sha256": "c93b0f4d79f0feffb794186e8bb041e772d0ecf0560389b386a00a3ec2889e28",
+      "local_path": "results/final_data_completion/source_checks/B04_TrpB_primary_study/Supporting_Information.pdf"
+    }
+  ]
+}

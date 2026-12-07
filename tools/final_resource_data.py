@@ -18,6 +18,7 @@ from tools.benchmark_data_completion import (
     ASSAYS, DATASETS, OUTPUT as PREVIOUS, ROOT, compound, digest, read_csv, reaction_quality, write_csv, write_json,
 )
 from tools.final_resource_a02 import reconcile_a02
+from tools.final_resource_enzengdb import recover_trpb_reaction, verified_trpb_rows
 from tools.final_resource_nitrilase import reconcile_ordinal_readouts
 from tools.final_resource_ppest import verify_ppest_release
 
@@ -211,7 +212,7 @@ def structure_difference(left, right):
 def write_native_inputs(reactions):
     from enzyme_miner.mining_similarity import normalized_reaction
 
-    validated = {'A00', 'A01', 'A02', 'A03', 'B01'}
+    validated = {'A00', 'A01', 'A02', 'A03', 'B01', 'B04'}
     prepared = []
     for dataset in sorted(validated):
         directory = OUTPUT / 'model_inputs' / dataset
@@ -343,6 +344,8 @@ def run():
     ppest = verify_ppest_release(OUTPUT, baseline_reactions)
     a02_additions = reconcile_a02(OUTPUT, baseline_compounds, structure_difference)
     a04_readouts = reconcile_ordinal_readouts(OUTPUT)
+    trpb_source_rows, trpb_document = verified_trpb_rows(OUTPUT)
+    trpb_overlays = []
     a02_repaired_groups = Counter()
     a14_parser_audit = get_a14_parser_audit()
     a14_audited_groups = Counter()
@@ -385,6 +388,25 @@ def run():
                 product_valid = True
                 source_endpoint = 'post_thermal_treatment_max_velocity'
                 ppest_groups[row['substrate_id'], row['assay_id'], row['source_file']] += 1
+            if dataset == 'B04' and row['assay_id'] == 'exp_28' and trpb_source_rows:
+                original = trpb_source_rows[int(row['source_record'])]
+                repair = recover_trpb_reaction(source, original, trpb_document)
+                if repair:
+                    reaction_id = repair['reaction_id']
+                    trpb_overlays.append({'experiment_id': row['experiment_id'], 'source_record': row['source_record'], **repair})
+                    key = (dataset, row['assay_id'], row['substrate_id'], reaction_id, '')
+                    entry = reactions.setdefault(key, {**repair, 'dataset_id': dataset, 'assay_id': row['assay_id'],
+                        'substrate_id': row['substrate_id'], 'source_file': row['source_file'], 'source_url': row['source_url'],
+                        'assay_rows': 0})
+                    entry['assay_rows'] += 1
+                    if corrected := repair['corrected_substrate_smiles']:
+                        canonical, identifier, compound_key = compound(corrected)
+                        key = dataset, 'substrate', row['assay_id'], canonical, trpb_document
+                        corrected_record = added_compounds.setdefault(key, {'dataset_id': dataset, 'role': 'substrate',
+                            'compound_id': row['assay_id'], 'raw_smiles': repair['original_nucleophile_smiles'],
+                            'standardized_smiles': canonical, 'inchi': identifier, 'inchikey': compound_key,
+                            'source': trpb_document + '#page=13', 'assay_rows': 0})
+                        corrected_record['assay_rows'] += 1
             if dataset == 'A01' and not reaction_id and (reference := esterase_reference_reaction(source)):
                 reaction_id = reference['reaction_id']
                 key = (dataset, row['assay_id'], row['substrate_id'], reaction_id, '')
@@ -450,6 +472,9 @@ def run():
     write_csv(OUTPUT / 'reaction_mapping.csv', [*baseline_reactions, *reactions.values()])
     b03 = [row for row in reactions.values() if row['dataset_id'] == 'B03']
     a01 = [row for row in reactions.values() if row['dataset_id'] == 'A01']
+    b04 = [row for row in reactions.values() if row['dataset_id'] == 'B04']
+    if trpb_overlays:
+        write_csv(OUTPUT / 'b04_trpb_reaction_evidence.csv', trpb_overlays)
     if ppest:
         write_csv(OUTPUT / 'b01_thermal_assay_mappings.csv', ppest.values())
     write_csv(OUTPUT / 'new_b03_reaction_mappings.csv', b03)
@@ -506,7 +531,7 @@ def run():
     write_csv(OUTPUT / 'unresolved_compounds.csv', missing_compounds)
     write_csv(OUTPUT / 'assay_label_counts.csv', [{ 'dataset_id': d, **{s: labels[d][s] for s in sorted(STATUS)}} for d in DATASETS])
     write_csv(OUTPUT / 'data_completion_coverage.csv', [{'dataset_id': d, **coverage[d]} for d in DATASETS])
-    prepared = write_native_inputs([*baseline_reactions, *a01])
+    prepared = write_native_inputs([*baseline_reactions, *a01, *b04])
     result = {'prior_receipt_sha256': digest(PREVIOUS / 'data_standardization_receipt.json'),
               'assays': count, 'new_B03_reaction_rows': sum(r['assay_rows'] for r in b03),
               'new_B03_reaction_mappings': len(b03), 'new_A01_rule_derived_reaction_rows': sum(r['assay_rows'] for r in a01),
@@ -517,6 +542,9 @@ def run():
               'A04_original_ordinal_observations_reconciled': a04_readouts.get('frozen_rows_reconciled', 0),
               'B01_thermal_assays_mapped_to_known_target': b01_repaired,
               'B01_summary_replicate_counts_reproduced': sum(thermal['author_summary_replicates'] for thermal in ppest.values()),
+              'B04_primary_source_confirmed_reaction_rows': len(trpb_overlays),
+              'B04_distinct_verified_TrpB_reaction_targets': len(b04),
+              'B04_primary_source_substrate_corrections': sum(bool(r['corrected_substrate_smiles']) for r in trpb_overlays),
               'A13_assay_identities_resolved_in_supplement': len(ired_identities),
               'A13_assays_with_unpublished_construct_sequence_in_source_table': ired_availability.get('assay_observations_affected', 0),
               'A14_native_only_structure_rows_audited': a14_audited,
