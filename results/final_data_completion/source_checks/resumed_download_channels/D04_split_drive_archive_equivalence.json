@@ -1,0 +1,874 @@
+{
+  "source_archive": "output/P0-benchmarks/archives/D04_ESIBank_BRENDA_benchmark_tables.zip",
+  "counts": {
+    "verified": 48,
+    "unverified": 0,
+    "different": 0
+  },
+  "tables": [
+    {
+      "scenario": "all",
+      "remote_name": "testing_datas_0.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1tq9vMSawqzzKL07W2Mwg7Zt1jUvPPYmW&export=download&confirm=t",
+      "archive_member": "esisplit_all_testing_datas_0.csv",
+      "local_bytes": 620893,
+      "local_crc32c": "crc32c=xqbpnw==",
+      "local_sha256": "8b0f2bdea534a5a4586b30d0d38e4d47ed5b9aed267dcfc0578fccd1f4790698",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1tq9vMSawqzzKL07W2Mwg7Zt1jUvPPYmW&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 620893,
+        "publisher_hash": "crc32c=xqbpnw==",
+        "disposition": "attachment; filename=\"testing_datas_0.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:19 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "all",
+      "remote_name": "testing_datas_1.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1bY81ikeXQI4lRMzbA23Zuf4SP1ik3UNN&export=download&confirm=t",
+      "archive_member": "esisplit_all_testing_datas_1.csv",
+      "local_bytes": 640970,
+      "local_crc32c": "crc32c=OcZp7w==",
+      "local_sha256": "f148c7b82ccbf0d7509948fee30fa52fa94fc43ee9b4adc099e8510e86081b12",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1bY81ikeXQI4lRMzbA23Zuf4SP1ik3UNN&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 640970,
+        "publisher_hash": "crc32c=OcZp7w==",
+        "disposition": "attachment; filename=\"testing_datas_1.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:23 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "all",
+      "remote_name": "testing_datas_2.csv",
+      "url": "https://drive.usercontent.google.com/download?id=11PMdDX4YTcknSVDJE3kpgGbddQrZS8YH&export=download&confirm=t",
+      "archive_member": "esisplit_all_testing_datas_2.csv",
+      "local_bytes": 756169,
+      "local_crc32c": "crc32c=4kVHTA==",
+      "local_sha256": "2bbc5790110c02c550927e3256e1f5584efd02de8df1b27cfc46ebe74423b04e",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=11PMdDX4YTcknSVDJE3kpgGbddQrZS8YH&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 756169,
+        "publisher_hash": "crc32c=4kVHTA==",
+        "disposition": "attachment; filename=\"testing_datas_2.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:24 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "all",
+      "remote_name": "testing_datas_3.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1QzGDjchkp4P7KG4cYYibdsRjYh6TOqqz&export=download&confirm=t",
+      "archive_member": "esisplit_all_testing_datas_3.csv",
+      "local_bytes": 709241,
+      "local_crc32c": "crc32c=DQUpeg==",
+      "local_sha256": "d05f9be186c84cf8141e11ab30db9afb247f0f30cd48feba90ac1388dc68a31e",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1QzGDjchkp4P7KG4cYYibdsRjYh6TOqqz&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 709241,
+        "publisher_hash": "crc32c=DQUpeg==",
+        "disposition": "attachment; filename=\"testing_datas_3.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:29 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "all",
+      "remote_name": "training_datas_0.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1ys5tCDH3hV6ySEGDwQhKaXB9YRrNyEPy&export=download&confirm=t",
+      "archive_member": "esisplit_all_training_datas_0.csv",
+      "local_bytes": 12939556,
+      "local_crc32c": "crc32c=HW8LNg==",
+      "local_sha256": "f9589da5f32af8730f182288ae48b7ac5128764b73ec24369d224a00b1080939",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1ys5tCDH3hV6ySEGDwQhKaXB9YRrNyEPy&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 12939556,
+        "publisher_hash": "crc32c=HW8LNg==",
+        "disposition": "attachment; filename=\"training_datas_0.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:32 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "all",
+      "remote_name": "training_datas_1.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1Dz8imI-Xri1RdNfeVhhM3nc8hPjGN1pH&export=download&confirm=t",
+      "archive_member": "esisplit_all_training_datas_1.csv",
+      "local_bytes": 12437290,
+      "local_crc32c": "crc32c=keLkhA==",
+      "local_sha256": "99228a6e4bbcadff8511e3dc6249e9a32ebe5862f113ff287345678b082ab7b2",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1Dz8imI-Xri1RdNfeVhhM3nc8hPjGN1pH&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 12437290,
+        "publisher_hash": "crc32c=keLkhA==",
+        "disposition": "attachment; filename=\"training_datas_1.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:37 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "all",
+      "remote_name": "training_datas_2.csv",
+      "url": "https://drive.usercontent.google.com/download?id=10Ubye6AKdqJCJ8EhmrjB4Weu4Jo7TV14&export=download&confirm=t",
+      "archive_member": "esisplit_all_training_datas_2.csv",
+      "local_bytes": 12284787,
+      "local_crc32c": "crc32c=7hVfAA==",
+      "local_sha256": "a12458622ac4a1eb2c71ebe83f06bc1c007dcd67ec81d7849ed8eb84fb17c17d",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=10Ubye6AKdqJCJ8EhmrjB4Weu4Jo7TV14&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 12284787,
+        "publisher_hash": "crc32c=7hVfAA==",
+        "disposition": "attachment; filename=\"training_datas_2.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:39 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "all",
+      "remote_name": "training_datas_3.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1O3nyKgciptm5f-beMBBRySc_laz0lQ-v&export=download&confirm=t",
+      "archive_member": "esisplit_all_training_datas_3.csv",
+      "local_bytes": 12448600,
+      "local_crc32c": "crc32c=jhPrsA==",
+      "local_sha256": "ecbe1f6fba9f49c0912ecf36cb912b2056bc3e7a7ad0e9299fa46d58198f2db2",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1O3nyKgciptm5f-beMBBRySc_laz0lQ-v&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 12448600,
+        "publisher_hash": "crc32c=jhPrsA==",
+        "disposition": "attachment; filename=\"training_datas_3.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:44 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "all",
+      "remote_name": "val_datas_0.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1-m-ext7Fr71OyqGRBonKCt3Pk2rAC1e3&export=download&confirm=t",
+      "archive_member": "esisplit_all_val_datas_0.csv",
+      "local_bytes": 108776,
+      "local_crc32c": "crc32c=XXW0Xw==",
+      "local_sha256": "567cfb8d90bf49fe2c4478fa012129f99fe16e5d0f3d73470bb3f39da9bf154b",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1-m-ext7Fr71OyqGRBonKCt3Pk2rAC1e3&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 108776,
+        "publisher_hash": "crc32c=XXW0Xw==",
+        "disposition": "attachment; filename=\"val_datas_0.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:48 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "all",
+      "remote_name": "val_datas_1.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1to9Z3CM_e4_zoC7IKYkoDHXxLH7fhmx5&export=download&confirm=t",
+      "archive_member": "esisplit_all_val_datas_1.csv",
+      "local_bytes": 149033,
+      "local_crc32c": "crc32c=1ic1ZA==",
+      "local_sha256": "9b45609cc33157a8262742b5b3f8ca09f3b7f8a300295aaac8b7ab780c5e4560",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1to9Z3CM_e4_zoC7IKYkoDHXxLH7fhmx5&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 149033,
+        "publisher_hash": "crc32c=1ic1ZA==",
+        "disposition": "attachment; filename=\"val_datas_1.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:51 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "all",
+      "remote_name": "val_datas_2.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1WFajZvaOCwbmNvEBr-2jSSOoIGkUUrVk&export=download&confirm=t",
+      "archive_member": "esisplit_all_val_datas_2.csv",
+      "local_bytes": 116469,
+      "local_crc32c": "crc32c=5zBZww==",
+      "local_sha256": "fcea72ed8f1618edf78cb322df799f1b3bf70ae3731c43947d7e166f2a7118f6",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1WFajZvaOCwbmNvEBr-2jSSOoIGkUUrVk&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 116469,
+        "publisher_hash": "crc32c=5zBZww==",
+        "disposition": "attachment; filename=\"val_datas_2.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:53 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "all",
+      "remote_name": "val_datas_3.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1Ck9oLNCkfQA6RZWlA6djtVnun_DR_mbK&export=download&confirm=t",
+      "archive_member": "esisplit_all_val_datas_3.csv",
+      "local_bytes": 124163,
+      "local_crc32c": "crc32c=q9DqnQ==",
+      "local_sha256": "c3d36e059fb33bdb30a0c8be428faa2b7b995882ad802c2b2ef5a9b27029afc6",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1Ck9oLNCkfQA6RZWlA6djtVnun_DR_mbK&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 124163,
+        "publisher_hash": "crc32c=q9DqnQ==",
+        "disposition": "attachment; filename=\"val_datas_3.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:54 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "enzyme",
+      "remote_name": "testing_datas_0.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1tUqzTKGaOZGRbZk01i7Y3RjI0Tub5cuS&export=download&confirm=t",
+      "archive_member": "esisplit_enzyme_testing_datas_0.csv",
+      "local_bytes": 3912187,
+      "local_crc32c": "crc32c=feWTYA==",
+      "local_sha256": "95b79fce1ff219b109db98126a187712fbed4b50eec37a5d427312a7077892fa",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1tUqzTKGaOZGRbZk01i7Y3RjI0Tub5cuS&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 3912187,
+        "publisher_hash": "crc32c=feWTYA==",
+        "disposition": "attachment; filename=\"testing_datas_0.csv\"",
+        "date": "Tue, 08 Dec 2026 16:13:57 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "enzyme",
+      "remote_name": "testing_datas_1.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1TJ9lPAhLsPSnHnYmo6UNCBDSHVhkigMM&export=download&confirm=t",
+      "archive_member": "esisplit_enzyme_testing_datas_1.csv",
+      "local_bytes": 3837556,
+      "local_crc32c": "crc32c=TRy42Q==",
+      "local_sha256": "7bb650d46719ad45d010c074f50134d2ba66595bdb14e2575bcd35fe5eb7e39c",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1TJ9lPAhLsPSnHnYmo6UNCBDSHVhkigMM&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 3837556,
+        "publisher_hash": "crc32c=TRy42Q==",
+        "disposition": "attachment; filename=\"testing_datas_1.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:02 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "enzyme",
+      "remote_name": "testing_datas_2.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1PkNlglREK1yJfh34pm2paziUoJ5kJTK7&export=download&confirm=t",
+      "archive_member": "esisplit_enzyme_testing_datas_2.csv",
+      "local_bytes": 4022376,
+      "local_crc32c": "crc32c=zXyNcw==",
+      "local_sha256": "810dd5fb5875cbe0a22ad8d44bed6c554b004b1d4e3f0fbda38d8864938c32b5",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1PkNlglREK1yJfh34pm2paziUoJ5kJTK7&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 4022376,
+        "publisher_hash": "crc32c=zXyNcw==",
+        "disposition": "attachment; filename=\"testing_datas_2.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:07 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "enzyme",
+      "remote_name": "testing_datas_3.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1bPedYMy_yzqvsFJjguivtiWVnxkD7XMJ&export=download&confirm=t",
+      "archive_member": "esisplit_enzyme_testing_datas_3.csv",
+      "local_bytes": 3869917,
+      "local_crc32c": "crc32c=qV/x5Q==",
+      "local_sha256": "049b7d1a07d08795198515c731b28932ebac74632a0496f6c66903454fc971ee",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1bPedYMy_yzqvsFJjguivtiWVnxkD7XMJ&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 3869917,
+        "publisher_hash": "crc32c=qV/x5Q==",
+        "disposition": "attachment; filename=\"testing_datas_3.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:12 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "enzyme",
+      "remote_name": "training_datas_0.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1m527pNcGWvW67GV6p4In8TDAPqxOgAW5&export=download&confirm=t",
+      "archive_member": "esisplit_enzyme_training_datas_0.csv",
+      "local_bytes": 16723020,
+      "local_crc32c": "crc32c=Ataqlg==",
+      "local_sha256": "e07b13b4c4b53db8ac62c0fc6c74434895cd85ae5001a6e4c745540a093465ab",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1m527pNcGWvW67GV6p4In8TDAPqxOgAW5&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 16723020,
+        "publisher_hash": "crc32c=Ataqlg==",
+        "disposition": "attachment; filename=\"training_datas_0.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:17 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "enzyme",
+      "remote_name": "training_datas_1.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1pA35bucc8wBT_XqlYg9oDJyyYHMhq5RP&export=download&confirm=t",
+      "archive_member": "esisplit_enzyme_training_datas_1.csv",
+      "local_bytes": 16818071,
+      "local_crc32c": "crc32c=IztwjQ==",
+      "local_sha256": "031c69c18875d778a79636b9f69da6bdad1c432592c24e4285a960352be8a7a9",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1pA35bucc8wBT_XqlYg9oDJyyYHMhq5RP&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 16818071,
+        "publisher_hash": "crc32c=IztwjQ==",
+        "disposition": "attachment; filename=\"training_datas_1.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:23 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "enzyme",
+      "remote_name": "training_datas_2.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1k-eIsEx58apSLjYe-7P3p7wju0bIU6Al&export=download&confirm=t",
+      "archive_member": "esisplit_enzyme_training_datas_2.csv",
+      "local_bytes": 16562671,
+      "local_crc32c": "crc32c=mCKRwQ==",
+      "local_sha256": "e29d18ebfc683c2243d28f959b115c8fb1b49d9730ea8338a24aebaad34631ae",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1k-eIsEx58apSLjYe-7P3p7wju0bIU6Al&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 16562671,
+        "publisher_hash": "crc32c=mCKRwQ==",
+        "disposition": "attachment; filename=\"training_datas_2.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:28 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "enzyme",
+      "remote_name": "training_datas_3.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1W573CobKWZ6SvROMHGjWln1jMijs8e6z&export=download&confirm=t",
+      "archive_member": "esisplit_enzyme_training_datas_3.csv",
+      "local_bytes": 16717590,
+      "local_crc32c": "crc32c=9hMHyg==",
+      "local_sha256": "7ed34ae0711992c5244b6167419f91245b6be3077fd2274d43595b38e32e82a5",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1W573CobKWZ6SvROMHGjWln1jMijs8e6z&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 16717590,
+        "publisher_hash": "crc32c=9hMHyg==",
+        "disposition": "attachment; filename=\"training_datas_3.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:33 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "enzyme",
+      "remote_name": "val_datas_0.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1JG-7oV06uQQnh5GHJPIHEvFimkH-Uug6&export=download&confirm=t",
+      "archive_member": "esisplit_enzyme_val_datas_0.csv",
+      "local_bytes": 1638697,
+      "local_crc32c": "crc32c=KRyR0Q==",
+      "local_sha256": "1ff655d60d48035880e100b97c3b2230f12f852fc309c0bbcbfc11455e97bd3f",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1JG-7oV06uQQnh5GHJPIHEvFimkH-Uug6&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 1638697,
+        "publisher_hash": "crc32c=KRyR0Q==",
+        "disposition": "attachment; filename=\"val_datas_0.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:37 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "enzyme",
+      "remote_name": "val_datas_1.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1z03faSzVQQgKfuhEG74kmoR-vjifgwWt&export=download&confirm=t",
+      "archive_member": "esisplit_enzyme_val_datas_1.csv",
+      "local_bytes": 1618277,
+      "local_crc32c": "crc32c=cqXk7w==",
+      "local_sha256": "ee0fe6966c11d88b0a29104b387f24b7e34959c3194f4d3c105b25d28291fe6e",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1z03faSzVQQgKfuhEG74kmoR-vjifgwWt&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 1618277,
+        "publisher_hash": "crc32c=cqXk7w==",
+        "disposition": "attachment; filename=\"val_datas_1.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:39 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "enzyme",
+      "remote_name": "val_datas_2.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1uQpdbOtnMzaNkmCszfDIXKGD5r0-vYhf&export=download&confirm=t",
+      "archive_member": "esisplit_enzyme_val_datas_2.csv",
+      "local_bytes": 1688857,
+      "local_crc32c": "crc32c=Vw+f5Q==",
+      "local_sha256": "cf1928c1727dd527ae9421810797b939119bdc55517f4dbde278ee3ca9b00f75",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1uQpdbOtnMzaNkmCszfDIXKGD5r0-vYhf&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 1688857,
+        "publisher_hash": "crc32c=Vw+f5Q==",
+        "disposition": "attachment; filename=\"val_datas_2.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:42 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "enzyme",
+      "remote_name": "val_datas_3.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1DwTWhQ5qQw5qJKEGKUDn6MrbWjGAhs_P&export=download&confirm=t",
+      "archive_member": "esisplit_enzyme_val_datas_3.csv",
+      "local_bytes": 1686397,
+      "local_crc32c": "crc32c=qMXsGw==",
+      "local_sha256": "da15e72edecf2b01af6d8acc4a6bc9712e18e1d9b64c4c01ad285d06e1cbb921",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1DwTWhQ5qQw5qJKEGKUDn6MrbWjGAhs_P&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 1686397,
+        "publisher_hash": "crc32c=qMXsGw==",
+        "disposition": "attachment; filename=\"val_datas_3.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:46 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "random",
+      "remote_name": "testing_datas_0.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1hP9qJ3cuWVIx3nhE1VO8GqLP0a3ViYao&export=download&confirm=t",
+      "archive_member": "esisplit_random_testing_datas_0.csv",
+      "local_bytes": 3898040,
+      "local_crc32c": "crc32c=Jv0QzA==",
+      "local_sha256": "7881e9078cca188cd37f3addbf74f5736cb48274355d2dcfbe951c107cd335a3",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1hP9qJ3cuWVIx3nhE1VO8GqLP0a3ViYao&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 3898040,
+        "publisher_hash": "crc32c=Jv0QzA==",
+        "disposition": "attachment; filename=\"testing_datas_0.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:50 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "random",
+      "remote_name": "testing_datas_1.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1L6YXHs1gfGBuHgjzuG2eLLgjvOXLrrHV&export=download&confirm=t",
+      "archive_member": "esisplit_random_testing_datas_1.csv",
+      "local_bytes": 3896977,
+      "local_crc32c": "crc32c=FEmpAg==",
+      "local_sha256": "49400887403628aae2d1ee3ad8cfe71624e485c04f0b94303718a9950957ee2a",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1L6YXHs1gfGBuHgjzuG2eLLgjvOXLrrHV&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 3896977,
+        "publisher_hash": "crc32c=FEmpAg==",
+        "disposition": "attachment; filename=\"testing_datas_1.csv\"",
+        "date": "Tue, 08 Dec 2026 16:14:55 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "random",
+      "remote_name": "testing_datas_2.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1taYSg2drJXVyOxYpqAZ5tLVTLxwj0Qy-&export=download&confirm=t",
+      "archive_member": "esisplit_random_testing_datas_2.csv",
+      "local_bytes": 3897395,
+      "local_crc32c": "crc32c=om59qQ==",
+      "local_sha256": "967b1e657775e12cdc59f316199291ac7236717ea489e3fbb347eb8d35718d97",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1taYSg2drJXVyOxYpqAZ5tLVTLxwj0Qy-&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 3897395,
+        "publisher_hash": "crc32c=om59qQ==",
+        "disposition": "attachment; filename=\"testing_datas_2.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:01 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "random",
+      "remote_name": "testing_datas_3.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1NmatrqfSZL3l3k8xOy41RGJa-ANByjNk&export=download&confirm=t",
+      "archive_member": "esisplit_random_testing_datas_3.csv",
+      "local_bytes": 3898081,
+      "local_crc32c": "crc32c=d0evoQ==",
+      "local_sha256": "48ad5db13434c1058c6e1f82d6478003c2c85dcbee2c732d15e82b66ffac1d68",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1NmatrqfSZL3l3k8xOy41RGJa-ANByjNk&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 3898081,
+        "publisher_hash": "crc32c=d0evoQ==",
+        "disposition": "attachment; filename=\"testing_datas_3.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:05 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "random",
+      "remote_name": "training_datas_0.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1MbgjkiGLzaaQR5qBtz4ZNaUBpzegzlZk&export=download&confirm=t",
+      "archive_member": "esisplit_random_training_datas_0.csv",
+      "local_bytes": 16706052,
+      "local_crc32c": "crc32c=thmLDQ==",
+      "local_sha256": "e7bdc7d94ef61dee0b5511f7115e8219f88e976c9b014c5c9957fea281bf0da7",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1MbgjkiGLzaaQR5qBtz4ZNaUBpzegzlZk&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 16706052,
+        "publisher_hash": "crc32c=thmLDQ==",
+        "disposition": "attachment; filename=\"training_datas_0.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:09 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "random",
+      "remote_name": "training_datas_1.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1OAVkbYCKAsR7NiF35Uyw7e0THfujmnqd&export=download&confirm=t",
+      "archive_member": "esisplit_random_training_datas_1.csv",
+      "local_bytes": 16705225,
+      "local_crc32c": "crc32c=FwgOBg==",
+      "local_sha256": "6cb5a3f1999f76bdb559be6c1d2dc7e5681a5edbe7a26fb118389b938b4fff9d",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1OAVkbYCKAsR7NiF35Uyw7e0THfujmnqd&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 16705225,
+        "publisher_hash": "crc32c=FwgOBg==",
+        "disposition": "attachment; filename=\"training_datas_1.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:14 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "random",
+      "remote_name": "training_datas_2.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1quI-LYTg2Tj294VA8vWq9Oh5kxadt5Dn&export=download&confirm=t",
+      "archive_member": "esisplit_random_training_datas_2.csv",
+      "local_bytes": 16705370,
+      "local_crc32c": "crc32c=JmDqeQ==",
+      "local_sha256": "1f8074913532039a6a69820e134cc4ffd0d7584333846fd677b77cdfa8037d6e",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1quI-LYTg2Tj294VA8vWq9Oh5kxadt5Dn&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 16705370,
+        "publisher_hash": "crc32c=JmDqeQ==",
+        "disposition": "attachment; filename=\"training_datas_2.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:20 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "random",
+      "remote_name": "training_datas_3.csv",
+      "url": "https://drive.usercontent.google.com/download?id=195-ZhX-4OqihouaEtf0TwxRfaUDJueCA&export=download&confirm=t",
+      "archive_member": "esisplit_random_training_datas_3.csv",
+      "local_bytes": 16704705,
+      "local_crc32c": "crc32c=mOvTqg==",
+      "local_sha256": "ef7c64a02d5d25270a89922132ff4a31eb475c9b8f0df50e7e9a2587fb41c466",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=195-ZhX-4OqihouaEtf0TwxRfaUDJueCA&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 16704705,
+        "publisher_hash": "crc32c=mOvTqg==",
+        "disposition": "attachment; filename=\"training_datas_3.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:25 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "random",
+      "remote_name": "val_datas_0.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1xNaijNH49wmH62vtWCGAIKk0xCR_ae-W&export=download&confirm=t",
+      "archive_member": "esisplit_random_val_datas_0.csv",
+      "local_bytes": 1669812,
+      "local_crc32c": "crc32c=ps2sjw==",
+      "local_sha256": "c141fc7c3fc23ee6511b4c1bff1392bee8dfc7dbc879ae6d865cab93a6d4e4a1",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1xNaijNH49wmH62vtWCGAIKk0xCR_ae-W&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 1669812,
+        "publisher_hash": "crc32c=ps2sjw==",
+        "disposition": "attachment; filename=\"val_datas_0.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:28 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "random",
+      "remote_name": "val_datas_1.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1uqnfetM-Qt7Xsk8hoNvUxH8EYPXEVuYk&export=download&confirm=t",
+      "archive_member": "esisplit_random_val_datas_1.csv",
+      "local_bytes": 1671702,
+      "local_crc32c": "crc32c=me+OPQ==",
+      "local_sha256": "b8b31a2190eb1e6dbed0ba23c58efa2cc88c5782ccda753f32082d2ed5b656a4",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1uqnfetM-Qt7Xsk8hoNvUxH8EYPXEVuYk&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 1671702,
+        "publisher_hash": "crc32c=me+OPQ==",
+        "disposition": "attachment; filename=\"val_datas_1.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:31 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "random",
+      "remote_name": "val_datas_2.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1srlHGPq8NXpQWNNMY7zdBiocWgg-Mg70&export=download&confirm=t",
+      "archive_member": "esisplit_random_val_datas_2.csv",
+      "local_bytes": 1671139,
+      "local_crc32c": "crc32c=rJGG3w==",
+      "local_sha256": "77ded7d270c02c10130b741ef6d3af6ef402527e1ebaddce5e57a58d3f0c5856",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1srlHGPq8NXpQWNNMY7zdBiocWgg-Mg70&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 1671139,
+        "publisher_hash": "crc32c=rJGG3w==",
+        "disposition": "attachment; filename=\"val_datas_2.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:35 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "random",
+      "remote_name": "val_datas_3.csv",
+      "url": "https://drive.usercontent.google.com/download?id=12s1j5D9QAdWgjfbLqqv70jqDe315ZxUy&export=download&confirm=t",
+      "archive_member": "esisplit_random_val_datas_3.csv",
+      "local_bytes": 1671118,
+      "local_crc32c": "crc32c=m7ranw==",
+      "local_sha256": "ae1f116498358b8fb5d7499c06f404fb0ddd2e43c30e3296db24716116f81ce3",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=12s1j5D9QAdWgjfbLqqv70jqDe315ZxUy&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 1671118,
+        "publisher_hash": "crc32c=m7ranw==",
+        "disposition": "attachment; filename=\"val_datas_3.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:39 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "reaction",
+      "remote_name": "testing_datas_0.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1cckUjcgnp6xL69y93I5hyz3hKIMkjNrU&export=download&confirm=t",
+      "archive_member": "esisplit_reaction_testing_datas_0.csv",
+      "local_bytes": 3546316,
+      "local_crc32c": "crc32c=kFg9gg==",
+      "local_sha256": "3b5d7b493fdbc099f89331acd594d25fb4dc0d44bb12b60fcc0f8aec7fefe1a4",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1cckUjcgnp6xL69y93I5hyz3hKIMkjNrU&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 3546316,
+        "publisher_hash": "crc32c=kFg9gg==",
+        "disposition": "attachment; filename=\"testing_datas_0.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:45 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "reaction",
+      "remote_name": "testing_datas_1.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1yn_oOmiVXTfYfXXVcRD2S5shv7NaT79f&export=download&confirm=t",
+      "archive_member": "esisplit_reaction_testing_datas_1.csv",
+      "local_bytes": 3746780,
+      "local_crc32c": "crc32c=f/rrTg==",
+      "local_sha256": "6b47e635217ab149b3443797c540bde29a246d13d69e5690fd685653b67d45a6",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1yn_oOmiVXTfYfXXVcRD2S5shv7NaT79f&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 3746780,
+        "publisher_hash": "crc32c=f/rrTg==",
+        "disposition": "attachment; filename=\"testing_datas_1.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:49 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "reaction",
+      "remote_name": "testing_datas_2.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1E0Gww8Ml6U5yoM2tr_ijwTUQKvUwtJlp&export=download&confirm=t",
+      "archive_member": "esisplit_reaction_testing_datas_2.csv",
+      "local_bytes": 4181834,
+      "local_crc32c": "crc32c=DPCuzg==",
+      "local_sha256": "81c2d0374c54ff98d3470df256a73efb1fc8f079f65d543b2adbdefc27cbb56f",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1E0Gww8Ml6U5yoM2tr_ijwTUQKvUwtJlp&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 4181834,
+        "publisher_hash": "crc32c=DPCuzg==",
+        "disposition": "attachment; filename=\"testing_datas_2.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:51 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "reaction",
+      "remote_name": "testing_datas_3.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1uXWyLEX1thrBGNWtElEeqAMB78gYbHVo&export=download&confirm=t",
+      "archive_member": "esisplit_reaction_testing_datas_3.csv",
+      "local_bytes": 4081393,
+      "local_crc32c": "crc32c=PEjIig==",
+      "local_sha256": "891e210ebbb89284686ee0ea9b14a0b32bfd6f743b2a81b096478e95e6450994",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1uXWyLEX1thrBGNWtElEeqAMB78gYbHVo&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 4081393,
+        "publisher_hash": "crc32c=PEjIig==",
+        "disposition": "attachment; filename=\"testing_datas_3.csv\"",
+        "date": "Tue, 08 Dec 2026 16:15:56 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "reaction",
+      "remote_name": "training_datas_0.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1AiDdExhSsvyZOJ92ekWv6-hygO7BNif5&export=download&confirm=t",
+      "archive_member": "esisplit_reaction_training_datas_0.csv",
+      "local_bytes": 17240474,
+      "local_crc32c": "crc32c=idkQBA==",
+      "local_sha256": "a97cc021109ce8f8ec80b559719eebde4ac522f850774ce3c797407d56dc099a",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1AiDdExhSsvyZOJ92ekWv6-hygO7BNif5&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 17240474,
+        "publisher_hash": "crc32c=idkQBA==",
+        "disposition": "attachment; filename=\"training_datas_0.csv\"",
+        "date": "Tue, 08 Dec 2026 16:16:00 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "reaction",
+      "remote_name": "training_datas_1.csv",
+      "url": "https://drive.usercontent.google.com/download?id=11cvO20frJZWThfmymbo7970wd744poAe&export=download&confirm=t",
+      "archive_member": "esisplit_reaction_training_datas_1.csv",
+      "local_bytes": 16474833,
+      "local_crc32c": "crc32c=WpZsdA==",
+      "local_sha256": "802e564896eae43167b5a5aef327da292f85495f59ec8890ad8133c543bad963",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=11cvO20frJZWThfmymbo7970wd744poAe&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 16474833,
+        "publisher_hash": "crc32c=WpZsdA==",
+        "disposition": "attachment; filename=\"training_datas_1.csv\"",
+        "date": "Tue, 08 Dec 2026 16:16:05 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "reaction",
+      "remote_name": "training_datas_2.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1w1qiIloYZZhWkU7WSXt5OQTnYI2fAdNU&export=download&confirm=t",
+      "archive_member": "esisplit_reaction_training_datas_2.csv",
+      "local_bytes": 16522957,
+      "local_crc32c": "crc32c=E4Q8+A==",
+      "local_sha256": "e4659f8ceffcdb8922130a08be2ddd41fe7cb40af7406726bf89b6eb2b38c68e",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1w1qiIloYZZhWkU7WSXt5OQTnYI2fAdNU&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 16522957,
+        "publisher_hash": "crc32c=E4Q8+A==",
+        "disposition": "attachment; filename=\"training_datas_2.csv\"",
+        "date": "Tue, 08 Dec 2026 16:16:08 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "reaction",
+      "remote_name": "training_datas_3.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1nM8a96m29eoWArjKHT9Lt6Qi-zsq94N6&export=download&confirm=t",
+      "archive_member": "esisplit_reaction_training_datas_3.csv",
+      "local_bytes": 16583088,
+      "local_crc32c": "crc32c=J2qPWA==",
+      "local_sha256": "6446e809a71cd286193cb771f910d1cbc49208f8d4c70e9992a1d899e7ae8c2d",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1nM8a96m29eoWArjKHT9Lt6Qi-zsq94N6&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 16583088,
+        "publisher_hash": "crc32c=J2qPWA==",
+        "disposition": "attachment; filename=\"training_datas_3.csv\"",
+        "date": "Tue, 08 Dec 2026 16:16:12 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "reaction",
+      "remote_name": "val_datas_0.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1OvUlrXUGE2R0IWR7ESho9W-gBn-Rp4X0&export=download&confirm=t",
+      "archive_member": "esisplit_reaction_val_datas_0.csv",
+      "local_bytes": 1487114,
+      "local_crc32c": "crc32c=eG/9TA==",
+      "local_sha256": "582f3df04e6d956883ca0ac47808ac163393d1a897ee10f22313f444693e5d97",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1OvUlrXUGE2R0IWR7ESho9W-gBn-Rp4X0&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 1487114,
+        "publisher_hash": "crc32c=eG/9TA==",
+        "disposition": "attachment; filename=\"val_datas_0.csv\"",
+        "date": "Tue, 08 Dec 2026 16:16:15 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "reaction",
+      "remote_name": "val_datas_1.csv",
+      "url": "https://drive.usercontent.google.com/download?id=17l3JAvm_gjCft4c6vob1_kl5WsWdE9ut&export=download&confirm=t",
+      "archive_member": "esisplit_reaction_val_datas_1.csv",
+      "local_bytes": 2052291,
+      "local_crc32c": "crc32c=5yxljg==",
+      "local_sha256": "6e0042431a25f0a5185ecf418aebdd8f0b502b8d7633456d891565205eea728e",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=17l3JAvm_gjCft4c6vob1_kl5WsWdE9ut&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 2052291,
+        "publisher_hash": "crc32c=5yxljg==",
+        "disposition": "attachment; filename=\"val_datas_1.csv\"",
+        "date": "Tue, 08 Dec 2026 16:16:19 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "reaction",
+      "remote_name": "val_datas_2.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1m8YNnTJ26O3ZxLLB1IGLha-xH9jODfnc&export=download&confirm=t",
+      "archive_member": "esisplit_reaction_val_datas_2.csv",
+      "local_bytes": 1569113,
+      "local_crc32c": "crc32c=HKnQ0Q==",
+      "local_sha256": "32acf3bc10849417d53dbf05eb0c6c6a10ce4e5b0657769c782da29e12dbbef1",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1m8YNnTJ26O3ZxLLB1IGLha-xH9jODfnc&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 1569113,
+        "publisher_hash": "crc32c=HKnQ0Q==",
+        "disposition": "attachment; filename=\"val_datas_2.csv\"",
+        "date": "Tue, 08 Dec 2026 16:16:21 GMT"
+      },
+      "status": "verified"
+    },
+    {
+      "scenario": "reaction",
+      "remote_name": "val_datas_3.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1cKEQLbJQ4FWu1FgikMJ6vPXJAeAaBf3W&export=download&confirm=t",
+      "archive_member": "esisplit_reaction_val_datas_3.csv",
+      "local_bytes": 1609423,
+      "local_crc32c": "crc32c=dRzdNQ==",
+      "local_sha256": "4d8ac9171a2b516c5c3be00246a0b63db84e884dfa1b751f8ad4eff8b6f94441",
+      "publisher_header": {
+        "url": "https://drive.usercontent.google.com/download?id=1cKEQLbJQ4FWu1FgikMJ6vPXJAeAaBf3W&export=download&confirm=t",
+        "http_status": 200,
+        "bytes": 1609423,
+        "publisher_hash": "crc32c=dRzdNQ==",
+        "disposition": "attachment; filename=\"val_datas_3.csv\"",
+        "date": "Tue, 08 Dec 2026 16:16:24 GMT"
+      },
+      "status": "verified"
+    }
+  ]
+}

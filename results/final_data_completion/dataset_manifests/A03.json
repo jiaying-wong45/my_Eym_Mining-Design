@@ -3,7 +3,7 @@
   "official_reference": "https://github.com/samgoldman97/enzyme-datasets",
   "summary": {
     "数据集": "A03",
-    "原始数据及档案内文件": 20,
+    "原始数据及档案内文件": 21,
     "配套下载和证据项": 18,
     "实验记录": 450,
     "作者评估范围": "专利原表核对 234 条",
@@ -16,7 +16,7 @@
     "已验证输入的检索子集": "R0-Fixed、R1、R4",
     "已有历史运行": "R0-Fixed、R1、R2/R3、R4",
     "源文件核查": "results/final_data_completion/a03_curator_release_receipt.json",
-    "下载受阻资源数": 1
+    "下载受阻资源数": 0
   },
   "resources": [
     {
@@ -50,13 +50,19 @@
     {
       "dataset_id": "A03",
       "resource": "cs0c01895_si_001.pdf",
-      "official_link": "https://pubs.acs.org/doi/suppl/10.1021/acscatal.0c01895/suppl_file/cs0c01895_si_001.pdf",
+      "official_link": "https://ndownloader.figshare.com/files/23710912",
       "expected_files": 1,
-      "actual_files": 0,
-      "status": "source_transfer_failed",
-      "extraction_state": "not_extracted",
-      "attempt_evidence": "results/final_data_completion/source_checks/A03_publisher_supplement_receipt.json | results/final_data_completion/a03_patent_source_receipt.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/publisher_supplement_alternate_routes.json | results/final_data_completion/source_checks/original_access_recheck/receipt.json",
-      "reason": "Publisher and Figshare API returned HTTP 403. Figshare DOI returned an empty HTTP 202. The Chinese Academy of Sciences catalog confirms the article DOI but links no supporting PDF. Two new ACS catalogue routes returned HTTP 403. OpenAlex lists no full-text repository.; Public archive index timed out before HTTP; an exact-title BioStudies query returned no matching study; alternate publisher/catalogue routes returned HTTP 403; original access retry returned HTTP 403 HTML"
+      "actual_files": 1,
+      "status": "publisher_verified",
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/A03_publisher_supplement_receipt.json | results/final_data_completion/a03_patent_source_receipt.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/publisher_supplement_alternate_routes.json | results/final_data_completion/source_checks/original_access_recheck/receipt.json | results/final_data_completion/source_checks/verified_resumed_original_downloads.json",
+      "reason": "",
+      "local_path": "results/final_data_completion/source_checks/resumed_download_channels/cs0c01895_si_001.pdf",
+      "sha256": "d34330f088f7a50d61dfb156a8dad674e3dba68d98319b482a1716421943fb7d",
+      "local_bytes": 3096428,
+      "expected_bytes": 3096428,
+      "publisher_checksum": "md5:9fd731487619f886a1b94a2765427c36",
+      "verification": "ACS Figshare file size and MD5 matched; PDF signature and supplement DOI verified"
     },
     {
       "dataset_id": "A03",

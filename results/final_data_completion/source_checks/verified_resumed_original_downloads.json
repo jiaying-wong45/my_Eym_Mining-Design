@@ -21,6 +21,20 @@
     "url": "https://drive.google.com/embeddedfolderview?id=1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev"
   },
   {
+    "dataset_id": "A03",
+    "resource": "cs0c01895_si_001.pdf",
+    "verification": "ACS Figshare file size and MD5 matched; PDF signature and supplement DOI verified",
+    "path": "results/final_data_completion/source_checks/resumed_download_channels/cs0c01895_si_001.pdf",
+    "url": "https://ndownloader.figshare.com/files/23710912",
+    "bytes": 3096428,
+    "publisher_md5": "9fd731487619f886a1b94a2765427c36",
+    "sha256": "d34330f088f7a50d61dfb156a8dad674e3dba68d98319b482a1716421943fb7d",
+    "supplement_doi": "10.1021/acscatal.0c01895.s001",
+    "resource_doi": "10.1021/acscatal.0c01895",
+    "metadata": "https://api.figshare.com/v2/articles/12615430",
+    "metadata_sha256": "55f9133072e2c38279754efeb8b3c6a47656a39c77e35dc83ba546b55679b399"
+  },
+  {
     "dataset_id": "D04",
     "resource": "Official ESIBank BRENDA source directory",
     "path": "results/final_data_completion/source_checks/resumed_download_channels/D04_brenda_official_listing.html",

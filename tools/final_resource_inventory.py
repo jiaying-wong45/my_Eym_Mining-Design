@@ -82,6 +82,7 @@ FLASHBIND_INDEX_RECEIPT = OUTPUT / 'esibank_flashbind_index_receipt.json'
 CATNIP_WORKBOOK_AUDIT = OUTPUT / 'a12_catnip_workbook_crosscheck_receipt.json'
 MODEL_DIRECTORY_FOLLOWUP = SOURCE_CHECKS / 'd01_d04_source_directory_followup.json'
 VERIFIED_ORIGINAL_DOWNLOADS = SOURCE_CHECKS / 'verified_resumed_original_downloads.json'
+ESIBANK_SPLIT_PUBLISHER_CHECKSUMS = SOURCE_CHECKS / 'resumed_download_channels/D04_split_drive_archive_equivalence.json'
 RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed',
                           'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'}
 RESOURCE_MANIFEST_COLUMNS = ('dataset_id', 'resource', 'official_link', 'local_path', 'status', 'local_bytes', 'sha256',
@@ -1111,9 +1112,15 @@ def current_resources():
         row.update(official_link=item['url'], local_path=item['path'], status='publisher_verified',
                    sha256=item['sha256'], local_bytes=item['bytes'], expected_bytes=item['bytes'],
                    expected_files=1, actual_files=1, extraction_state='standalone',
-                   publisher_checksum=item.get('publisher_crc32c', ''),
+                   publisher_checksum=item.get('publisher_crc32c') or (f"md5:{item['publisher_md5']}" if item.get('publisher_md5') else ''),
                    verification=item['verification'], reason=item.get('reason', ''),
                    attempt_evidence=' | '.join(filter(None, (previous, rel(VERIFIED_ORIGINAL_DOWNLOADS)))))
+    split_checksums = load(ESIBANK_SPLIT_PUBLISHER_CHECKSUMS, {})
+    if split_checksums.get('counts') == {'verified': 48, 'unverified': 0, 'different': 0}:
+        key = 'D04', 'ESIBank official split table membership'
+        if row := resources_by_id.get(key):
+            row['verification'] += '; all 48 archived split CSVs match the author Drive file sizes and CRC32C'
+            row['attempt_evidence'] += ' | ' + rel(ESIBANK_SPLIT_PUBLISHER_CHECKSUMS)
     if any(item['resource'] == 'Official ESIBank BRENDA source directory' for item in new_downloads):
         if row := resources_by_id.get(('D04', 'Complete original split model feature stores')):
             row['reason'] = 'The official BRENDA directory has been downloaded. Some original feature stores are still pending.'

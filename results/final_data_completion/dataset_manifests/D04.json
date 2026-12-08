@@ -73,9 +73,9 @@
       "actual_files": 1,
       "status": "verified_source_metadata",
       "extraction_state": "derived partition or identity crosscheck",
-      "verification": "Source rows checked across 48 original split tables",
+      "verification": "Source rows checked across 48 original split tables; all 48 archived split CSVs match the author Drive file sizes and CRC32C",
       "reason": "Diagnostic evidence only; official labels and splits preserved.",
-      "attempt_evidence": "results/final_data_completion/esibank_split_integrity_receipt.json"
+      "attempt_evidence": "results/final_data_completion/esibank_split_integrity_receipt.json | results/final_data_completion/source_checks/resumed_download_channels/D04_split_drive_archive_equivalence.json"
     },
     {
       "dataset_id": "D04",
