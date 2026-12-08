@@ -55,8 +55,8 @@
       "actual_files": 0,
       "status": "source_transfer_failed",
       "extraction_state": "not_extracted",
-      "attempt_evidence": "results/final_data_completion/source_checks/A03_publisher_supplement_receipt.json | results/final_data_completion/source_checks/original_download_followup.json",
-      "reason": "Publisher and Figshare API returned HTTP 403. Figshare DOI returned an empty HTTP 202. The Chinese Academy of Sciences catalog confirms the article DOI but links no supporting PDF.; Public archive index timed out before HTTP; an exact-title BioStudies query returned no matching study"
+      "attempt_evidence": "results/final_data_completion/source_checks/A03_publisher_supplement_receipt.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/publisher_supplement_alternate_routes.json",
+      "reason": "Publisher and Figshare API returned HTTP 403. Figshare DOI returned an empty HTTP 202. The Chinese Academy of Sciences catalog confirms the article DOI but links no supporting PDF.; Public archive index timed out before HTTP; an exact-title BioStudies query returned no matching study; alternate publisher/catalogue routes returned HTTP 403"
     },
     {
       "dataset_id": "A03",

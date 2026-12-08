@@ -43,6 +43,7 @@ SUPPLIER_DOCUMENT_RECHECK = SOURCE_CHECKS / 'A15_supplier_document_followup.json
 ESTERASE_SOURCE_RECEIPT = SOURCE_CHECKS / 'A01_publisher_supplement_receipt.json'
 A03_PUBLISHER_RECEIPT = SOURCE_CHECKS / 'A03_publisher_supplement_receipt.json'
 ORIGINAL_DOWNLOAD_FOLLOWUP = SOURCE_CHECKS / 'original_download_followup.json'
+SUPPLEMENT_ALTERNATE_ROUTES = SOURCE_CHECKS / 'publisher_supplement_alternate_routes.json'
 ESTERASE_ACTIVITY_RECEIPT = OUTPUT / 'a01_esterase_activity_units.json'
 ESMC_POCKET_AUDIT = OUTPUT / 'enzymecage_d03_esmc_pocket_audit.json'
 KOJIBIOSE_CLASSIFIER = OUTPUT / 'enzymecage_d03_kojibiose_classifier_audit.json'
@@ -60,6 +61,7 @@ ESIBANK_FULL_CONFIG = OUTPUT / 'esibank_config_feature_inventory_receipt.json'
 ESIBANK_DEMO_OVERLAP = OUTPUT / 'esibank_author_demo_a04_overlap.json'
 HALOS_KEYS = OUTPUT / 'halos_original_split_key_audit.json'
 D04_PROVIDER_RECHECK = SOURCE_CHECKS / 'D04_public_provider_recheck.json'
+YANG_DONOR_FIGURE_RECEIPT = OUTPUT / 'a09_yang_donor_figure_receipt.json'
 RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed',
                           'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'}
 RECHECK_PROBES_BY_RESOURCE = {
@@ -176,7 +178,36 @@ def oxford_gt_resources():
             'status': 'verified_complete_archive_member', 'extraction_state': 'archive_in_place',
             'verification': 'Measured and predicted cells distinguished; external figure confusion counts reproduced',
             'attempt_evidence': receipt, 'reason': 'External author validation experiment; frozen A10 labels preserved'})
+    if donor := verified_yang_donor_figure():
+        crosswalk = ROOT / donor['crosswalk']
+        resources.append({'dataset_id': 'A09', 'resource': 'Donor assay grades from publisher Figure S3A',
+            'official_link': donor['official_link'], 'local_path': rel(crosswalk), 'local_bytes': crosswalk.stat().st_size,
+            'sha256': donor['crosswalk_sha256'], 'expected_files': 1, 'actual_files': 1,
+            'status': 'verified_source_metadata', 'extraction_state': 'publisher figure cell crosswalk',
+            'verification': f"{donor['grades_agree']}/{donor['matched_coordinates']} figure grades match the workbook",
+            'attempt_evidence': rel(YANG_DONOR_FIGURE_RECEIPT),
+            'reason': 'Provenance attachment; frozen observations preserved. White cells give no result.'})
+        sequences = donor['author_reference_sequences']
+        for dataset, counts in sequences['comparison_counts'].items():
+            resources.append({'dataset_id': dataset, 'resource': 'GT-Predict author reference FASTA',
+                'official_link': sequences['official_link'], 'local_path': sequences['archive'] + '#' + sequences['member'],
+                'sha256': sequences['member_sha256'], 'expected_files': 1, 'actual_files': 1,
+                'status': 'verified_complete_archive_member', 'extraction_state': 'archive_in_place',
+                'verification': f"{counts.get('exact_match', 0)} exact sequence matches after removing terminal stop symbols",
+                'reason': 'Published reference sequences; physical assay construct sequences remain unverified',
+                'attempt_evidence': rel(YANG_DONOR_FIGURE_RECEIPT)})
     return resources
+
+
+def verified_yang_donor_figure():
+    receipt = load(YANG_DONOR_FIGURE_RECEIPT, {})
+    if receipt and (digest(ROOT / receipt['crosswalk']) != receipt['crosswalk_sha256']
+                    or digest(ROOT / receipt['author_reference_sequences']['crosswalk'])
+                    != receipt['author_reference_sequences']['crosswalk_sha256']
+                    or digest(ROOT / receipt['frozen_observations']) != receipt['frozen_observations_sha256']
+                    or receipt['frozen_observations_modified']):
+        raise ValueError('A09 published donor crosswalk or frozen observations differ from the verified receipt')
+    return receipt
 
 
 def verified_halos_keys():
@@ -1118,10 +1149,16 @@ def corroborate_failed_asset_sources(resources):
                      'Complete original split model feature stores': 'D04_original_folder',
                      'A15_gentest_catalog.pdf': 'A15_Corning_PDF'}
     followups = {(r['dataset_id'], r['resource']): r for r in load(ORIGINAL_DOWNLOAD_FOLLOWUP, [])}
+    alternatives = defaultdict(list)
+    for attempt in load(SUPPLEMENT_ALTERNATE_ROUTES, []):
+        alternatives[attempt['dataset_id'], attempt['resource']].append(attempt['http_status'])
     for row in resources:
         if followup := followups.get((row['dataset_id'], row['resource'])):
             row['attempt_evidence'] += ' | ' + rel(ORIGINAL_DOWNLOAD_FOLLOWUP)
             row['reason'] += '; ' + followup['outcome']
+        if statuses := alternatives.get((row['dataset_id'], row['resource'])):
+            row['attempt_evidence'] += ' | ' + rel(SUPPLEMENT_ALTERNATE_ROUTES)
+            row['reason'] += '; alternate publisher/catalogue routes returned HTTP ' + ', '.join(map(str, statuses))
         if row['dataset_id'] == 'D04' and row['resource'] == 'Complete original split model feature stores' and D04_PROVIDER_RECHECK.is_file():
             row['attempt_evidence'] += ' | ' + rel(D04_PROVIDER_RECHECK)
             row['reason'] += '; the official full directory timed out before HTTP on the latest recheck'
@@ -1953,6 +1990,21 @@ def main():
             f"已下载共享归档，大小 {oxford['bytes']:,} 字节，与机构目录一致。"
             f"全部 {oxford['members']} 个文件通过 ZIP CRC 检查。"
             '两份原始工作簿与此前本地校验本一致。归档包含原版软件和验证资料。', ''])
+        if donor := verified_yang_donor_figure():
+            states = donor['frozen_figure_state_counts']
+            report.extend([f"从出版方补图 S3A 提取 {donor['matched_coordinates']} 个供体筛选格，"
+                f"其中 {donor['grades_agree']} 格与归档工作簿等级一致。"
+                f"冻结 A09 的 {donor['frozen_observations_matched']} 条记录可逐条追溯，"
+                f"原图显示 {states['detected']} 条检出、{states['not_detected']} 条低于检测阈值和 "
+                f"{states['no_result_displayed']} 条未展示结果。白格保留为缺失。"
+                f"另有 {donor['worksheet_positions_absent_from_frozen_observations']} 个 vvGT1 位置不在冻结观测范围。"
+                '冻结标签、模型输入和历史结果保持原样。逐格证据见 `a09_yang_donor_figure_crosswalk.csv`。', ''])
+            refs = donor['author_reference_sequences']
+            report.extend([f"按冻结数据规则移除作者 FASTA 的 {refs['terminal_stop_marker_count']} 个末尾停止标记后，"
+                f"A09 有 {refs['comparison_counts']['A09']['exact_match']} 条、"
+                f"A10 有 {refs['comparison_counts']['A10']['exact_match']} 条参考序列与冻结序列完全一致。"
+                '核对范围为作者发表的参考序列，完整实验构建体及亲和标签仍待直接证据。'
+                '逐条对应见 `a09_a10_yang_reference_sequence_crosswalk.csv`。', ''])
         if external := oxford.get('a10_external_medicago_audit'):
             report.extend([f"原版 Medicago 外部验证工作簿保留 {external['measured_rows']} 条实测记录，"
                 f"其中 {external['detected']} 条检出及 {external['not_detected']} 条未检出。"

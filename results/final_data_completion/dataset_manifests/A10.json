@@ -4,7 +4,7 @@
   "summary": {
     "数据集": "A10",
     "原始数据及档案内文件": 313,
-    "配套下载和证据项": 7,
+    "配套下载和证据项": 8,
     "实验记录": 4914,
     "作者评估范围": "",
     "确证实验序列": 4914,
@@ -90,6 +90,20 @@
       "verification": "Measured and predicted cells distinguished; external figure confusion counts reproduced",
       "attempt_evidence": "results/final_data_completion/source_checks/A09_A10_oxford_release/archive_verification.json | results/final_data_completion/source_checks/A09_A10_oxford_release/download_attempts.json",
       "reason": "External author validation experiment; frozen A10 labels preserved"
+    },
+    {
+      "dataset_id": "A10",
+      "resource": "GT-Predict author reference FASTA",
+      "official_link": "https://ora.ox.ac.uk/objects/uuid:1b174bc0-4058-4057-8db4-59872c2b6d99/files/m96be5eb9bc4eb0b793297dba9e166051",
+      "local_path": "results/final_data_completion/source_checks/A09_A10_oxford_release/GTPredict_All_Data.zip#GTPredict_All_Data/GTPredict+code/PredictEnzymeInteraction/data/Active_enzymes_protein_sequences.txt",
+      "sha256": "dfb9fcc4bc609c3e165c216611a923e3dc4539f3f5d4d12a7b42e609bd4fdec5",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_complete_archive_member",
+      "extraction_state": "archive_in_place",
+      "verification": "52 exact sequence matches after removing terminal stop symbols",
+      "reason": "Published reference sequences; physical assay construct sequences remain unverified",
+      "attempt_evidence": "results/final_data_completion/a09_yang_donor_figure_receipt.json"
     },
     {
       "dataset_id": "A10",

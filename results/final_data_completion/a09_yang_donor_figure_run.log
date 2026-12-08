@@ -1,0 +1,71 @@
+Xref table not zero-indexed. ID numbers for objects will be corrected.
+{
+  "dataset_id": "A09",
+  "official_link": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41589-018-0154-9/MediaObjects/41589_2018_154_MOESM1_ESM.pdf",
+  "publisher_pdf": "results/final_data_completion/source_checks/A09_A10_oxford_release/41589_2018_154_MOESM1_ESM.pdf",
+  "publisher_pdf_sha256": "b45054e67df6756de61f93fc661bf31424eccfd3cbfbb40bcef1cf8fb1bde354",
+  "publisher_pdf_page": 23,
+  "figure": "S3A",
+  "frozen_archive": "results/phase3_ablation_final/testset_audit/\u6d4b\u8bd5\u96c6.zip",
+  "frozen_archive_sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+  "frozen_workbook": "Goldman_shared/GT_raw/gt_donor_data.xlsx",
+  "frozen_workbook_sha256": "17c541d4bfb2ad6642a542053c87458ffe5137b9d8cd36f632bc93ee8fe86e15",
+  "frozen_observations": "results/phase3_ablation_final/testset_audit/observations.jsonl",
+  "frozen_observations_sha256": "2313b895174ed51adb3954e845e049f597ee2a73631a1231ca5ecd1f7cf22ad2",
+  "enzymes": 55,
+  "donors": 13,
+  "matched_coordinates": 715,
+  "grades_agree": 715,
+  "figure_state_counts": {
+    "detected": 181,
+    "not_detected": 486,
+    "no_result_displayed": 48
+  },
+  "figure_color_counts": {
+    "green": 163,
+    "red": 486,
+    "white": 48,
+    "amber": 18
+  },
+  "frozen_observations_matched": 702,
+  "frozen_grades_agree": 702,
+  "frozen_figure_state_counts": {
+    "detected": 172,
+    "not_detected": 482,
+    "no_result_displayed": 48
+  },
+  "previous_state_counts": {
+    "detected": 172,
+    "ambiguous": 530
+  },
+  "worksheet_positions_absent_from_frozen_observations": 13,
+  "worksheet_enzymes_absent_from_frozen_observations": [
+    "vvGT1"
+  ],
+  "crosswalk": "results/final_data_completion/a09_yang_donor_figure_crosswalk.csv",
+  "crosswalk_sha256": "5716507ab83719401d96d7abd40b0ecd024e063d96c57d00e45f6e7b5a22d3e0",
+  "author_reference_sequences": {
+    "official_link": "https://ora.ox.ac.uk/objects/uuid:1b174bc0-4058-4057-8db4-59872c2b6d99/files/m96be5eb9bc4eb0b793297dba9e166051",
+    "archive": "results/final_data_completion/source_checks/A09_A10_oxford_release/GTPredict_All_Data.zip",
+    "member": "GTPredict_All_Data/GTPredict+code/PredictEnzymeInteraction/data/Active_enzymes_protein_sequences.txt",
+    "member_sha256": "dfb9fcc4bc609c3e165c216611a923e3dc4539f3f5d4d12a7b42e609bd4fdec5",
+    "author_reference_count": 53,
+    "terminal_stop_marker_count": 53,
+    "comparison_counts": {
+      "A09": {
+        "exact_match": 52,
+        "author_reference_absent": 2
+      },
+      "A10": {
+        "exact_match": 52,
+        "author_reference_absent": 2
+      }
+    },
+    "crosswalk": "results/final_data_completion/a09_a10_yang_reference_sequence_crosswalk.csv",
+    "crosswalk_sha256": "098ec7b3fdf2c9f8bc0be1f42ca079deb546cf5eb927720036f431568bb4f22b",
+    "scope": "Published GT-Predict reference sequences. Terminal stop symbols removed as in frozen preparation. This comparison does not verify the complete physical assay constructs or affinity tags."
+  },
+  "white_interpretation": "No GAR result is displayed; excluded from experimental negatives.",
+  "scope": "Ordinal activity from the published signal-to-noise legend. White is not a detection result. The figure does not identify the physical construct sequence or fully resolve reaction products.",
+  "frozen_observations_modified": false
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "dataset_id": "A03",
+    "resource": "cs0c01895_si_001.pdf",
+    "method": "POST",
+    "url": "https://api.figshare.com/v2/articles/search",
+    "detail": "Exact study-title query sent to the public Figshare discovery API.",
+    "http_status": 403,
+    "response_bytes": 118,
+    "response_sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+    "local_response": "results/final_data_completion/source_checks/A03_alternate_filing/figshare_search.json.part",
+    "headers_sha256": "c6c4a8aee5edbfcad6d7a48529bd443486fb1fd5891f1a2da971293ed93f5012",
+    "local_headers": "results/final_data_completion/source_checks/A03_alternate_filing/figshare_search.headers",
+    "download_verified": false,
+    "public_search_body": {
+      "search_for": "Exploration of Transaminase Diversity for the Oxidative Conversion"
+    }
+  },
+  {
+    "dataset_id": "A04",
+    "resource": "Black et al. RSC supplementary PDF",
+    "method": "GET",
+    "url": "https://www.rsc.org/suppdata/c4/cc/c4cc06021k/c4cc06021k1.pdf",
+    "detail": "Alternative DOI-ordered publisher path.",
+    "http_status": 404,
+    "response_bytes": 155371,
+    "response_sha256": "d19eb039fbf5eb345b8b92425e0b4ad810493ee329bdd54baba9c90df999ec99",
+    "local_response": "results/final_data_completion/source_checks/A04_rsc_forward_pattern_0.part",
+    "headers_sha256": "09a7cdd8b6757d85513d59f4b4bd0fb55716f3915b24f232e59fcf08296026aa",
+    "local_headers": "results/final_data_completion/source_checks/A04_rsc_forward_pattern_0.headers",
+    "download_verified": false
+  },
+  {
+    "dataset_id": "A04",
+    "resource": "Black et al. RSC supplementary PDF",
+    "method": "GET",
+    "url": "https://pubs.rsc.org/suppdata/c4/cc/c4cc06021k/c4cc06021k1.pdf",
+    "detail": "Alternative DOI-ordered publications host path.",
+    "http_status": 403,
+    "response_bytes": 5137,
+    "response_sha256": "d7312d6175a2ecabf91a0f8632cf1f678492d969a8fa246525b1a68949138efb",
+    "local_response": "results/final_data_completion/source_checks/A04_rsc_forward_pattern_1.part",
+    "headers_sha256": "3321d42a67389168987a58b9e49e01c9e1ad69bd4fe9deb010397d35e2c6de25",
+    "local_headers": "results/final_data_completion/source_checks/A04_rsc_forward_pattern_1.headers",
+    "download_verified": false
+  }
+]

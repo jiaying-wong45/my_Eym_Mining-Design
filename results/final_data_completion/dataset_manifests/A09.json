@@ -3,8 +3,8 @@
   "official_reference": "https://github.com/samgoldman97/enzyme-datasets",
   "summary": {
     "数据集": "A09",
-    "原始数据及档案内文件": 313,
-    "配套下载和证据项": 6,
+    "原始数据及档案内文件": 314,
+    "配套下载和证据项": 8,
     "实验记录": 702,
     "作者评估范围": "",
     "确证实验序列": 702,
@@ -76,6 +76,35 @@
       "extraction_state": "standalone PDF",
       "verification": "41 PDF pages decoded and SHA-256 verified; publisher ETag matches MD5",
       "attempt_evidence": "results/final_data_completion/source_checks/A09_A10_oxford_release/archive_verification.json | results/final_data_completion/source_checks/A09_A10_oxford_release/download_attempts.json"
+    },
+    {
+      "dataset_id": "A09",
+      "resource": "Donor assay grades from publisher Figure S3A",
+      "official_link": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41589-018-0154-9/MediaObjects/41589_2018_154_MOESM1_ESM.pdf",
+      "local_path": "results/final_data_completion/a09_yang_donor_figure_crosswalk.csv",
+      "local_bytes": 74634,
+      "sha256": "5716507ab83719401d96d7abd40b0ecd024e063d96c57d00e45f6e7b5a22d3e0",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_source_metadata",
+      "extraction_state": "publisher figure cell crosswalk",
+      "verification": "715/715 figure grades match the workbook",
+      "attempt_evidence": "results/final_data_completion/a09_yang_donor_figure_receipt.json",
+      "reason": "Provenance attachment; frozen observations preserved. White cells give no result."
+    },
+    {
+      "dataset_id": "A09",
+      "resource": "GT-Predict author reference FASTA",
+      "official_link": "https://ora.ox.ac.uk/objects/uuid:1b174bc0-4058-4057-8db4-59872c2b6d99/files/m96be5eb9bc4eb0b793297dba9e166051",
+      "local_path": "results/final_data_completion/source_checks/A09_A10_oxford_release/GTPredict_All_Data.zip#GTPredict_All_Data/GTPredict+code/PredictEnzymeInteraction/data/Active_enzymes_protein_sequences.txt",
+      "sha256": "dfb9fcc4bc609c3e165c216611a923e3dc4539f3f5d4d12a7b42e609bd4fdec5",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_complete_archive_member",
+      "extraction_state": "archive_in_place",
+      "verification": "52 exact sequence matches after removing terminal stop symbols",
+      "reason": "Published reference sequences; physical assay construct sequences remain unverified",
+      "attempt_evidence": "results/final_data_completion/a09_yang_donor_figure_receipt.json"
     },
     {
       "dataset_id": "A09",
