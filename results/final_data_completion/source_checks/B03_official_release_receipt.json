@@ -1,0 +1,110 @@
+{
+  "dataset_id": "B03",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "published_counts": {
+    "proteins": 704,
+    "measurements": 28121,
+    "articles": 646,
+    "mutations": 3341,
+    "solvents": 137,
+    "compounds": 696
+  },
+  "archive_measurement_member": "B03_OrganiZymeDB/measurements.csv",
+  "archive_measurement_sha256": "eeca4dae3089fb079416f028b906a0a6b8cdee8d80c14bd4a410823bffa6cda3",
+  "matches_frozen_archive_field_for_field": true,
+  "matches_frozen_archive_byte_for_byte": true,
+  "frozen_assay_audit_sha256": "e751b7eb02ebb5eb0c4848728a31ea385700bc2d53c54232b16528f92f8adf69",
+  "frozen_assay_rows_matched": 9761,
+  "frozen_sequence_evidence": {
+    "publication_provided_accession": 3105,
+    "inferred_by_database": 3703,
+    "database_marks_sequence_explicitly_provided": 1612,
+    "database_marks_explicit_with_additional_notes": 1341
+  },
+  "sequence_evidence_path": "results/final_data_completion/b03_frozen_sequence_evidence.csv",
+  "sequence_evidence_sha256": "e217f6283428011b6323c8adc10c7de751c2131fcb15af7bdde0e9b181e22d2c",
+  "missing_smiles_catalog_review": {
+    "substrate": {
+      "source_smiles_missing": 847,
+      "catalog_identity_without_machine_readable_structure": 770,
+      "catalog_identifiers_only": 77
+    },
+    "product": {
+      "source_smiles_missing": 3230,
+      "catalog_identity_without_machine_readable_structure": 3230
+    }
+  },
+  "catalog_compounds_with_smiles": 346,
+  "non_discrete_substrates": [
+    {
+      "name": "Olive oil",
+      "assays": 11,
+      "catalog_identifier": "8001-25-0",
+      "identifier_type": "CAS",
+      "cas_number": "8001-25-0",
+      "reason": "mixture with varying triglyceride composition",
+      "reference": "https://echa.europa.eu/substance-information/-/substanceinfo/100.029.342"
+    },
+    {
+      "name": "Pullulan",
+      "assays": 66,
+      "catalog_identifier": "232-945-1",
+      "identifier_type": "EINECS",
+      "cas_number": "9057-02-7",
+      "reason": "polymer with variable repeat count",
+      "reference": "https://www.fao.org/4/i2358e/i2358e00.pdf#page=98"
+    }
+  ],
+  "new_reaction_or_label_count": 0,
+  "model_inference_executed": false,
+  "files": [
+    {
+      "file": "B03_full_measurements.csv",
+      "official_link": "https://organizymedb.org/download/measurements.csv",
+      "local_path": "results/final_data_completion/source_checks/B03_full_measurements.csv",
+      "local_bytes": 43498758,
+      "sha256": "eeca4dae3089fb079416f028b906a0a6b8cdee8d80c14bd4a410823bffa6cda3",
+      "verification": "Parsed all distinct measurement IDs, matched API count and every archived field"
+    },
+    {
+      "file": "B03_official_stats.json",
+      "official_link": "https://organizymedb.org/api/stats",
+      "local_path": "results/final_data_completion/source_checks/B03_official_stats.json",
+      "local_bytes": 101,
+      "sha256": "894b352c974fbae09895a8108d766c1bfdf07f65f8f57c2cb1d5719f67a48361",
+      "verification": "Validated measurement and compound totals against the official exports"
+    },
+    {
+      "file": "B03_official_compounds_page1.json",
+      "official_link": "https://organizymedb.org/api/compounds?per_page=200&page=1",
+      "local_path": "results/final_data_completion/source_checks/B03_official_compounds_page1.json",
+      "local_bytes": 26530,
+      "sha256": "e174b7fd0e1204d9350b0380c88675e4950d0f68d37cda099bccd3994366f2a6",
+      "verification": "API page 1/4 with 200 unique records"
+    },
+    {
+      "file": "B03_official_compounds_page2.json",
+      "official_link": "https://organizymedb.org/api/compounds?per_page=200&page=2",
+      "local_path": "results/final_data_completion/source_checks/B03_official_compounds_page2.json",
+      "local_bytes": 25906,
+      "sha256": "48843e4abf50fba933c380d8b7c5db9d38ae9202a2715d9b85883cffcd953541",
+      "verification": "API page 2/4 with 200 unique records"
+    },
+    {
+      "file": "B03_official_compounds_page3.json",
+      "official_link": "https://organizymedb.org/api/compounds?per_page=200&page=3",
+      "local_path": "results/final_data_completion/source_checks/B03_official_compounds_page3.json",
+      "local_bytes": 26871,
+      "sha256": "14f19e572e40fdf24c128129542981a70af147a94ebc69bcb03c0e7d2f261b86",
+      "verification": "API page 3/4 with 200 unique records"
+    },
+    {
+      "file": "B03_official_compounds_page4.json",
+      "official_link": "https://organizymedb.org/api/compounds?per_page=200&page=4",
+      "local_path": "results/final_data_completion/source_checks/B03_official_compounds_page4.json",
+      "local_bytes": 12642,
+      "sha256": "d35bdbe7dd7a13c09d4ad2794d34fe16b534627f89bba90f63962189d4c09702",
+      "verification": "API page 4/4 with 96 unique records"
+    }
+  ]
+}

@@ -12,6 +12,7 @@ from tools.benchmark_data_completion import ARCHIVES, ASSAYS, AUDIT, DATASETS, R
 from tools.final_resource_a02 import AUTHOR_BLOBS
 from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUTPUT, PREVIOUS, SOURCE_CHECKS,
                                        get_cyp_references, protein_lots, verified_lot_certificates)
+from tools.final_resource_organizyme import RECEIPT as ORGANIZYME_RELEASE
 from tools.final_resource_ppest import CSIRO_API
 
 
@@ -176,6 +177,13 @@ def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
     resources = esibank_release_resources()
+    for item in load(ORGANIZYME_RELEASE, {}).get('files', []):
+        path = ROOT / item['local_path']
+        if not path.is_file() or path.stat().st_size != item['local_bytes'] or digest(path) != item['sha256']:
+            raise ValueError(f"OrganiZymeDB source file does not match its receipt: {item['file']}")
+        resources.append({'dataset_id': 'B03', 'resource': item['file'], 'status': 'publisher_verified',
+            'expected_files': 1, 'actual_files': 1, 'extraction_state': 'standalone',
+            'attempt_evidence': rel(ORGANIZYME_RELEASE), **{key: value for key, value in item.items() if key != 'file'}})
     a02_receipt_path = OUTPUT / 'a02_structure_reconciliation_receipt.json'
     a02_receipt = load(a02_receipt_path, {})
     if a02_receipt:
@@ -927,6 +935,10 @@ def main():
             attach_public_endpoint_recheck(resource, public_rechecks)
     counts = write_inventory(resources)
     overviews = {r['dataset_id']: r for r in read_csv(OUTPUT / 'data_completion_coverage.csv')}
+    organi = load(ORGANIZYME_RELEASE, {})
+    if organi and (digest(OUTPUT / 'assay_label_audit.csv') != organi['frozen_assay_audit_sha256']
+                   or digest(ROOT / organi['sequence_evidence_path']) != organi['sequence_evidence_sha256']):
+        raise ValueError('B03 sequence evidence was generated from a different frozen assay table')
     method_table = readiness()
     records = []
     by_dataset = defaultdict(list)
@@ -956,11 +968,23 @@ def main():
             '已验证输入的检索子集': '、'.join(validated) or '见方法表', '已有历史运行': '、'.join(old) or '见方法表',
             '源文件核查': rel(document) if document.exists() else '已查目录或官链，见下载重试记录',
             '下载受阻资源数': sum(state_counts[s] for s in ('blocked_network', 'range_verified_incomplete', 'source_transfer_failed'))}
+        if d == 'B03' and organi:
+            if dataset_record['实验记录'] != organi['frozen_assay_rows_matched']:
+                raise ValueError('B03 frozen assay coverage differs from the official source audit')
+            dataset_record['确证实验序列'] = ''
+            counts_by_evidence = organi['frozen_sequence_evidence']
+            dataset_record['B03 序列证据'] = (
+                f"数据库标记明确提供 {counts_by_evidence.get('database_marks_sequence_explicitly_provided', 0):,}，"
+                f"文献提供编号 {counts_by_evidence.get('publication_provided_accession', 0):,}，"
+                f"明确来源并有附注 {counts_by_evidence.get('database_marks_explicit_with_additional_notes', 0):,}，"
+                f"数据库推断 {counts_by_evidence.get('inferred_by_database', 0):,}。见逐条证据审计。")
         records.append(dataset_record)
         folder = OUTPUT / 'dataset_manifests'
         folder.mkdir(exist_ok=True)
         manifest = {'dataset_id': d, 'official_reference': sources[d], 'summary': dataset_record,
                     'resources': by_dataset[d], 'file_inventory_selector': d, 'verification_table': 'file_level_inventory.csv'}
+        if d == 'B03' and organi:
+            manifest['official_release_audit'] = rel(ORGANIZYME_RELEASE)
         if not document.exists():
             check = rechecks.get((d, TABLE_DOCUMENTS[d]))
             extra = SOURCE_CHECKS / 'archive_directory_alternate_attempts.json'
@@ -1044,6 +1068,22 @@ def main():
         report.extend(['## A14 与 A15 发布者材料复核', '',
             'A14 从出版方重新取得的 3 个附件均与原始副本逐字节一致。CYPstrate 原版权重由 PyPI 发布的 0.1.6 软件包提供。',
             'A15 供应商目录核实两个试剂的货号、同工酶和制剂类型。批次由作者协议确认，批次对应的完整构建体序列仍缺。', ''])
+    if organi:
+        seq_evidence = organi['frozen_sequence_evidence']
+        report.extend(['## B03 OrganiZymeDB 官方全表复核', '',
+            f"从官网重新下载 {organi['published_counts']['measurements']:,} 条测量，数据与项目原始归档逐字节一致。"
+            f"官方总数与完整导出相符。化合物 API 全部四页共 {organi['published_counts']['compounds']:,} 项。",
+            f"逐条核对冻结子集的 {organi['frozen_assay_rows_matched']:,} 条测量。"
+            f"数据库标记明确提供 {seq_evidence.get('database_marks_sequence_explicitly_provided', 0):,} 条，"
+            f"文献提供编号 {seq_evidence.get('publication_provided_accession', 0):,} 条，"
+            f"明确来源并附序列调整等说明 {seq_evidence.get('database_marks_explicit_with_additional_notes', 0):,} 条，"
+            f"数据库推断 {seq_evidence.get('inferred_by_database', 0):,} 条。"
+            '已从验收表撤下原有的统称确证构建体数字。作者证据类别、测量编号和序列哈希见逐条核对表。',
+            '以化合物 API 核对原表缺失结构的记录，未发现可直接补入的结构。普鲁兰多糖的 232-945-1 为 EINECS 编号。'
+            '橄榄油为混合物。两者只补充物质身份依据。冻结测量与历史标签保持原样。',
+            '复现时将官方 CSV、统计 JSON 和四页化合物 JSON 保存至回执列出的相对路径，'
+            '执行 `python -m tools.final_resource_organizyme` 核对已准备的历史数据及下载文件。',
+            '`source_checks/B03_official_release_receipt.json` 保留官方下载入口、SHA-256 和核对结果。', ''])
     if run.get('A02_added_substrate_structures'):
         a02 = load(OUTPUT / 'a02_structure_reconciliation_receipt.json')
         report.extend(['## A02 Huang 2015 底物结构恢复', '',

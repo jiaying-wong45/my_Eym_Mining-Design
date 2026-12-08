@@ -3,11 +3,11 @@
   "official_reference": "https://organizymedb.org/download",
   "summary": {
     "数据集": "B03",
-    "原始数据及档案内文件": 2,
-    "配套下载和证据项": 2,
+    "原始数据及档案内文件": 8,
+    "配套下载和证据项": 8,
     "实验记录": 9761,
     "作者评估范围": "",
-    "确证实验序列": 9761,
+    "确证实验序列": "",
     "可解析底物": 6470,
     "可解析产物": 4947,
     "完整反应": 1113,
@@ -16,9 +16,94 @@
     "已验证输入的检索子集": "见方法表",
     "已有历史运行": "见方法表",
     "源文件核查": "results/final_data_completion/source_checks/B03_official_download.html",
-    "下载受阻资源数": 0
+    "下载受阻资源数": 0,
+    "B03 序列证据": "数据库标记明确提供 1,612，文献提供编号 3,105，明确来源并有附注 1,341，数据库推断 3,703。见逐条证据审计。"
   },
   "resources": [
+    {
+      "dataset_id": "B03",
+      "resource": "B03_full_measurements.csv",
+      "status": "publisher_verified",
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/B03_official_release_receipt.json",
+      "official_link": "https://organizymedb.org/download/measurements.csv",
+      "local_path": "results/final_data_completion/source_checks/B03_full_measurements.csv",
+      "local_bytes": 43498758,
+      "sha256": "eeca4dae3089fb079416f028b906a0a6b8cdee8d80c14bd4a410823bffa6cda3",
+      "verification": "Parsed all distinct measurement IDs, matched API count and every archived field"
+    },
+    {
+      "dataset_id": "B03",
+      "resource": "B03_official_stats.json",
+      "status": "publisher_verified",
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/B03_official_release_receipt.json",
+      "official_link": "https://organizymedb.org/api/stats",
+      "local_path": "results/final_data_completion/source_checks/B03_official_stats.json",
+      "local_bytes": 101,
+      "sha256": "894b352c974fbae09895a8108d766c1bfdf07f65f8f57c2cb1d5719f67a48361",
+      "verification": "Validated measurement and compound totals against the official exports"
+    },
+    {
+      "dataset_id": "B03",
+      "resource": "B03_official_compounds_page1.json",
+      "status": "publisher_verified",
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/B03_official_release_receipt.json",
+      "official_link": "https://organizymedb.org/api/compounds?per_page=200&page=1",
+      "local_path": "results/final_data_completion/source_checks/B03_official_compounds_page1.json",
+      "local_bytes": 26530,
+      "sha256": "e174b7fd0e1204d9350b0380c88675e4950d0f68d37cda099bccd3994366f2a6",
+      "verification": "API page 1/4 with 200 unique records"
+    },
+    {
+      "dataset_id": "B03",
+      "resource": "B03_official_compounds_page2.json",
+      "status": "publisher_verified",
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/B03_official_release_receipt.json",
+      "official_link": "https://organizymedb.org/api/compounds?per_page=200&page=2",
+      "local_path": "results/final_data_completion/source_checks/B03_official_compounds_page2.json",
+      "local_bytes": 25906,
+      "sha256": "48843e4abf50fba933c380d8b7c5db9d38ae9202a2715d9b85883cffcd953541",
+      "verification": "API page 2/4 with 200 unique records"
+    },
+    {
+      "dataset_id": "B03",
+      "resource": "B03_official_compounds_page3.json",
+      "status": "publisher_verified",
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/B03_official_release_receipt.json",
+      "official_link": "https://organizymedb.org/api/compounds?per_page=200&page=3",
+      "local_path": "results/final_data_completion/source_checks/B03_official_compounds_page3.json",
+      "local_bytes": 26871,
+      "sha256": "14f19e572e40fdf24c128129542981a70af147a94ebc69bcb03c0e7d2f261b86",
+      "verification": "API page 3/4 with 200 unique records"
+    },
+    {
+      "dataset_id": "B03",
+      "resource": "B03_official_compounds_page4.json",
+      "status": "publisher_verified",
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/B03_official_release_receipt.json",
+      "official_link": "https://organizymedb.org/api/compounds?per_page=200&page=4",
+      "local_path": "results/final_data_completion/source_checks/B03_official_compounds_page4.json",
+      "local_bytes": 12642,
+      "sha256": "d35bdbe7dd7a13c09d4ad2794d34fe16b534627f89bba90f63962189d4c09702",
+      "verification": "API page 4/4 with 96 unique records"
+    },
     {
       "dataset_id": "B03",
       "resource": "OrganiZymeDB",
@@ -52,5 +137,6 @@
     }
   ],
   "file_inventory_selector": "B03",
-  "verification_table": "file_level_inventory.csv"
+  "verification_table": "file_level_inventory.csv",
+  "official_release_audit": "results/final_data_completion/source_checks/B03_official_release_receipt.json"
 }

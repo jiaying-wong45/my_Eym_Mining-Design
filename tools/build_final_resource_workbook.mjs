@@ -25,11 +25,21 @@ for (const { name, headers, rows } of data) {
     sheet.getRange(`${letter}:${letter}`).format.columnWidth = explanation ? 36 : index === 0 ? 13 : 20;
   });
   if (name === "24组验收") {
+    const missingIndex = headers.indexOf("下载受阻资源数");
+    const missingColumn = String.fromCharCode(65 + missingIndex);
+    const evidenceIndex = headers.indexOf("B03 序列证据");
+    const evidenceColumn = String.fromCharCode(65 + evidenceIndex);
+    if (evidenceIndex >= 0) sheet.getRange(`${evidenceColumn}:${evidenceColumn}`).format.columnWidth = 46;
     rows.forEach((row, index) => {
       const line = index + 2;
       if (index % 2 === 0) sheet.getRange(`A${line}:${end}${line}`).format.fill = "#EEF4F8";
       sheet.getRange(`A${line}`).format.font.bold = true;
-      if (row.at(-1) > 0) sheet.getRange(`${end}${line}`).format.fill = "#FFE5CB";
+      if (row[missingIndex] > 0) sheet.getRange(`${missingColumn}${line}`).format.fill = "#FFE5CB";
+      if (row[evidenceIndex]) {
+        const cell = sheet.getRange(`${evidenceColumn}${line}`);
+        cell.format.wrapText = true;
+        cell.format.rowHeight = 65;
+      }
     });
   }
   if (name === "模型可运行性") {
