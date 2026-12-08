@@ -1,0 +1,9 @@
+scope,fold,archived_training_member,experimental_rows,exact_training_overlap,overlap_experimental_positives,overlap_contains_same_label,overlap_only_different_label
+publisher_table_s9,0,enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_0.csv,624,33,21,14,19
+all_frozen_labels,0,enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_0.csv,664,39,23,19,20
+publisher_table_s9,1,enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_1.csv,624,36,24,17,19
+all_frozen_labels,1,enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_1.csv,664,41,26,21,20
+publisher_table_s9,2,enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_2.csv,624,34,22,18,16
+all_frozen_labels,2,enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_2.csv,664,41,26,25,16
+publisher_table_s9,3,enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_3.csv,624,32,23,17,15
+all_frozen_labels,3,enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_3.csv,664,40,27,24,16

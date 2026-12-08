@@ -1,0 +1,130 @@
+Xref table not zero-indexed. ID numbers for objects will be corrected.
+{
+  "publisher_table_s9_verified_structures": 78,
+  "frozen_rows": 664,
+  "published_scope_labels": {
+    "0": 517,
+    "1": 107
+  },
+  "outside_published_scope_labels": {
+    "1": 11,
+    "0": 29
+  },
+  "catalogue_alias_groups": [
+    {
+      "substrate_index": 8,
+      "short_names": [
+        "Sub1D1",
+        "Sub1D2"
+      ],
+      "enzyme_rows_with_label_disagreement": 3
+    },
+    {
+      "substrate_index": 36,
+      "short_names": [
+        "Sub1C8",
+        "Sub1C9"
+      ],
+      "enzyme_rows_with_label_disagreement": 1
+    },
+    {
+      "substrate_index": 42,
+      "short_names": [
+        "Sub1D8",
+        "Sub2A9"
+      ],
+      "enzyme_rows_with_label_disagreement": 0
+    },
+    {
+      "substrate_index": 48,
+      "short_names": [
+        "Sub1A8",
+        "Sub1C7"
+      ],
+      "enzyme_rows_with_label_disagreement": 2
+    }
+  ],
+  "indexed_rows_without_experimental_label": 72,
+  "training_overlap_rows": [
+    {
+      "scope": "publisher_table_s9",
+      "fold": 0,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_0.csv",
+      "experimental_rows": 624,
+      "exact_training_overlap": 33,
+      "overlap_experimental_positives": 21,
+      "overlap_contains_same_label": 14,
+      "overlap_only_different_label": 19
+    },
+    {
+      "scope": "all_frozen_labels",
+      "fold": 0,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_0.csv",
+      "experimental_rows": 664,
+      "exact_training_overlap": 39,
+      "overlap_experimental_positives": 23,
+      "overlap_contains_same_label": 19,
+      "overlap_only_different_label": 20
+    },
+    {
+      "scope": "publisher_table_s9",
+      "fold": 1,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_1.csv",
+      "experimental_rows": 624,
+      "exact_training_overlap": 36,
+      "overlap_experimental_positives": 24,
+      "overlap_contains_same_label": 17,
+      "overlap_only_different_label": 19
+    },
+    {
+      "scope": "all_frozen_labels",
+      "fold": 1,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_1.csv",
+      "experimental_rows": 664,
+      "exact_training_overlap": 41,
+      "overlap_experimental_positives": 26,
+      "overlap_contains_same_label": 21,
+      "overlap_only_different_label": 20
+    },
+    {
+      "scope": "publisher_table_s9",
+      "fold": 2,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_2.csv",
+      "experimental_rows": 624,
+      "exact_training_overlap": 34,
+      "overlap_experimental_positives": 22,
+      "overlap_contains_same_label": 18,
+      "overlap_only_different_label": 16
+    },
+    {
+      "scope": "all_frozen_labels",
+      "fold": 2,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_2.csv",
+      "experimental_rows": 664,
+      "exact_training_overlap": 41,
+      "overlap_experimental_positives": 26,
+      "overlap_contains_same_label": 25,
+      "overlap_only_different_label": 16
+    },
+    {
+      "scope": "publisher_table_s9",
+      "fold": 3,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_3.csv",
+      "experimental_rows": 624,
+      "exact_training_overlap": 32,
+      "overlap_experimental_positives": 23,
+      "overlap_contains_same_label": 17,
+      "overlap_only_different_label": 15
+    },
+    {
+      "scope": "all_frozen_labels",
+      "fold": 3,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_3.csv",
+      "experimental_rows": 664,
+      "exact_training_overlap": 40,
+      "overlap_experimental_positives": 27,
+      "overlap_contains_same_label": 24,
+      "overlap_only_different_label": 16
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "resource": "ESIBank original article institutional copy",
+  "official_link": "https://zhaogroup.chbe.illinois.edu/publications/HZ472.pdf",
+  "doi": "10.1038/s41586-025-09697-2",
+  "path": "results/final_data_completion/source_checks/A11_D04_primary_paper/Cui2025_ESIBank_author_institution.pdf",
+  "bytes": 6160003,
+  "sha256": "804029de3d7eb1d8279ad8dbb1579cca4cf1921b35dd7a527dfc7c276294d4b7",
+  "pages": 17,
+  "text_pages": 14,
+  "all_page_content_streams_decoded": true,
+  "http_length_verified": true,
+  "range_resume_verified": true,
+  "initial_bytes": 2167996,
+  "resumed_bytes": 3992007,
+  "initial_curl_exit": 28,
+  "resume_http_status": 206,
+  "main_article_nature_pdf_route_status": "redirected to Nature HTML",
+  "publisher_provided_checksum": false,
+  "figure_5e_source_scope": {
+    "page": 6,
+    "published_substrates": 78,
+    "substrates_without_observed_activity": 55,
+    "novel_subset_count": 12,
+    "finetune_reported_top_1_novel_percent": 91.7
+  }
+}

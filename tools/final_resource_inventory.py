@@ -60,6 +60,8 @@ ESIBANK_DEMO_DEPS = SOURCE_CHECKS / 'D04_author_demo_dependency_receipt.json'
 ESIBANK_FULL_CONFIG = OUTPUT / 'esibank_config_feature_inventory_receipt.json'
 ESIBANK_DEMO_OVERLAP = OUTPUT / 'esibank_author_demo_a04_overlap.json'
 HALOS_KEYS = OUTPUT / 'halos_original_split_key_audit.json'
+HALOS_EXPERIMENT = OUTPUT / 'halos_experiment_scope_receipt.json'
+ESIBANK_ORIGINAL_ARTICLE = SOURCE_CHECKS / 'A11_D04_primary_paper/verified_receipt.json'
 D04_PROVIDER_RECHECK = SOURCE_CHECKS / 'D04_public_provider_recheck.json'
 YANG_DONOR_FIGURE_RECEIPT = OUTPUT / 'a09_yang_donor_figure_receipt.json'
 YANG_ACCEPTOR_FIGURE_RECEIPT = OUTPUT / 'a10_yang_acceptor_figure_receipt.json'
@@ -68,6 +70,9 @@ CATNIP_WORKBOOK_AUDIT = OUTPUT / 'a12_catnip_workbook_crosscheck_receipt.json'
 MODEL_DIRECTORY_FOLLOWUP = SOURCE_CHECKS / 'd01_d04_source_directory_followup.json'
 RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed',
                           'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'}
+RESOURCE_MANIFEST_COLUMNS = ('dataset_id', 'resource', 'official_link', 'local_path', 'status', 'local_bytes', 'sha256',
+    'expected_files', 'actual_files', 'extraction_state', 'verification', 'attempt_evidence', 'record_id', 'bytes',
+    'publisher_checksum', 'member_count', 'expected_bytes', 'reason', 'key', 's3_etag')
 RECHECK_PROBES_BY_RESOURCE = {
     'Black et al. RSC supplementary PDF': ('RSC_publisher_',),
     'A15_gentest_catalog.pdf': ('A15_Corning_',),
@@ -242,6 +247,16 @@ def verified_halos_keys():
         legacy = load(SOURCE_CHECKS / 'esibank_zenodo_17129896/status.json', {})
         if audit['source_archive_sha256'] != legacy.get('sha256') or audit['full_esibank_features_certified']:
             raise ValueError('The validated feature scope must match the early HaloS release')
+    return audit
+
+
+def verified_halos_experiment():
+    audit = load(HALOS_EXPERIMENT, {})
+    if audit and (digest(ROOT / audit['pair_crosswalk']) != audit['pair_crosswalk_sha256']
+                  or digest(ROOT / audit['overlap_table']) != audit['overlap_table_sha256']
+                  or digest(ROOT / audit['frozen_observations']) != audit['frozen_observations_sha256']
+                  or audit['frozen_observations_modified']):
+        raise ValueError('HaloS publication crosswalk, overlap evidence or frozen labels differ from the receipt')
     return audit
 
 
@@ -426,6 +441,26 @@ def esibank_release_resources():
                 'sha256': item['sha256'], 'expected_files': 1, 'actual_files': 1, 'extraction_state': 'standalone',
                 'verification': f"{item['pages']} PDF pages parsed; SHA-256 recorded",
                 'attempt_evidence': rel(ESIBANK_SUPPLEMENT_RECEIPT)})
+    if article := load(ESIBANK_ORIGINAL_ARTICLE, {}):
+        path = ROOT / article['path']
+        if path.stat().st_size != article['bytes'] or digest(path) != article['sha256']:
+            raise ValueError('Institutional copy of the ESIBank article differs from its verified receipt')
+        for dataset in ('D04', 'A11'):
+            resources.append({'dataset_id': dataset, 'resource': 'Cui et al. article PDF from the authors’ institution',
+                'official_link': article['official_link'], 'local_path': rel(path), 'local_bytes': article['bytes'],
+                'sha256': article['sha256'], 'expected_files': 1, 'actual_files': 1, 'status': 'verified_publisher_document',
+                'extraction_state': 'standalone institutional PDF', 'verification': f"{article['pages']} page streams decoded with article DOI and title verified",
+                'reason': 'Laboratory publication server copy; independent of the missing Drive files',
+                'attempt_evidence': rel(ESIBANK_ORIGINAL_ARTICLE)})
+    if halos := verified_halos_experiment():
+        path = ROOT / halos['pair_crosswalk']
+        resources.append({'dataset_id': 'A11', 'resource': 'HaloS Table S9 assay scope and archived training crosswalk',
+            'official_link': halos['publisher_supplement'], 'local_path': rel(path), 'local_bytes': path.stat().st_size,
+            'sha256': halos['pair_crosswalk_sha256'], 'expected_files': 1, 'actual_files': 1,
+            'status': 'verified_source_metadata', 'extraction_state': 'derived publication and archive crosswalk',
+            'verification': f"{halos['publisher_table_s9_verified_structures']} published substrate structures verified",
+            'reason': 'Assay labels retained independently from the numbered prediction-input placeholders',
+            'attempt_evidence': rel(HALOS_EXPERIMENT)})
     if not release:
         return resources + flashbind_index_resources()
     for item in release['verified_source_revisions']:
@@ -1705,8 +1740,9 @@ def main():
             misses.append(gap)
             manifest['source_metadata_gap'] = gap
         write_json(folder / f'{d}.json', manifest)
-    write_csv(OUTPUT / 'dataset_download_manifest.csv', resources)
-    write_csv(OUTPUT / 'download_verification.csv', [r for r in resources if r.get('attempt_evidence')])
+    resource_fields = list(dict.fromkeys([*RESOURCE_MANIFEST_COLUMNS, *(key for row in resources for key in row)]))
+    write_csv(OUTPUT / 'dataset_download_manifest.csv', resources, resource_fields)
+    write_csv(OUTPUT / 'download_verification.csv', [r for r in resources if r.get('attempt_evidence')], resource_fields)
     write_csv(OUTPUT / 'all_missing_resources.csv', misses)
     write_csv(OUTPUT / 'dataset_acceptance.csv', records)
     excel_json(records, method_table, misses, resources)
@@ -2272,6 +2308,29 @@ def main():
         report.extend([f"A11 使用首版归档中的 HaloS 权重、原始数据读取器和预计算特征，完成作者第 0 折留出集的 "
                         f"{halos_native['scored_rows']} 条 L-色氨酸配对推理。"
                         '完整 HaloS 和全量 ESIBank 评价均未完成。', ''])
+    if halos := verified_halos_experiment():
+        in_scope = halos['published_scope_labels']
+        extra = halos['outside_published_scope_labels']
+        fold0, = [row for row in halos['training_overlap_rows'] if row['scope'] == 'publisher_table_s9' and row['fold'] == 0]
+        report.extend(['## A11 正文实验范围、标签及存档训练重叠', '',
+            f"补表 S9 列出的 {halos['publisher_table_s9_verified_structures']} 个底物在本地目录中的结构逐一匹配。"
+            f"对应 {sum(in_scope.values())} 条冻结记录，其中 {in_scope['1']} 条阳性和 {in_scope['0']} 条阴性。"
+            f"另外 {sum(extra.values())} 条有实验标签的记录来自 {len(halos['outside_published_scope_short_names'])} 个补表之外的编号。"
+            '两种范围单独登记，保留原来的冻结评测。', '',
+            f"编号模型输入有 {halos['all_indexed_prediction_rows']} 行，标签列全为零。"
+            f"其中 {halos['indexed_rows_without_experimental_label']} 行无独立实验标签，"
+            '包括阳性的实验配对也可能在该输入表中为零。实验状态以 `experiment_label.csv` 为准。'
+            f"共有 {len(halos['catalogue_alias_groups'])} 组编号共享同一结构索引，"
+            f"其中 {sum(r['enzyme_rows_with_label_disagreement'] > 0 for r in halos['catalogue_alias_groups'])} 组存在标签差异。", '',
+            f"在论文补表范围内，存档第 0 折训练表有 {fold0['exact_training_overlap']} 条序列和底物结构同时精确匹配的记录。"
+            '重叠证据按折保存，标签差异不直接解释为实验错误。报告未用归档重叠推断其他版本权重的训练数据。'
+            '逐条记录见 `halos_experiment_pair_crosswalk.csv`，按折统计见 `halos_experiment_archived_overlap.csv`。', ''])
+        if primary := halos['main_article_count_crosscheck']:
+            report.extend([f"作者机构主文已完成断点续传及 PDF 校验。补表范围内有 "
+                f"{halos['published_substrates_without_positive_labels']} 个底物没有阳性配对，与正文一致。"
+                f"正文所报 {primary['article_scope_summary']['finetune_reported_top_1_novel_percent']}% Top-1 指标"
+                f"对应 {primary['article_scope_summary']['novel_subset_count']} 个新底物，不能套用到 624 或 664 条配对。"
+                '本次未复跑该指标。', ''])
     halos_keys = verified_halos_keys()
     if halos_keys:
         enzyme_comparison, substrate_comparison = halos_keys['same_offset_full_esibank_comparison']

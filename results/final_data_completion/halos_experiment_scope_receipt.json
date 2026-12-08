@@ -1,0 +1,168 @@
+{
+  "dataset_id": "A11",
+  "publisher_supplement": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-025-09697-2/MediaObjects/41586_2025_9697_MOESM1_ESM.pdf",
+  "supplement_sha256": "d50b367dc00e6cf382a668a40b778ab844b615265999df47c531aa4f8fca6ac9",
+  "publisher_table_s9_verified_structures": 78,
+  "frozen_rows": 664,
+  "published_substrates_with_positive_labels": 23,
+  "published_substrates_without_positive_labels": 55,
+  "main_article_count_crosscheck": {
+    "article_receipt": "results/final_data_completion/source_checks/A11_D04_primary_paper/verified_receipt.json",
+    "article_url": "https://zhaogroup.chbe.illinois.edu/publications/HZ472.pdf",
+    "article_scope_summary": {
+      "page": 6,
+      "published_substrates": 78,
+      "substrates_without_observed_activity": 55,
+      "novel_subset_count": 12,
+      "finetune_reported_top_1_novel_percent": 91.7
+    }
+  },
+  "published_scope_labels": {
+    "0": 517,
+    "1": 107
+  },
+  "outside_published_scope_labels": {
+    "1": 11,
+    "0": 29
+  },
+  "outside_published_scope_short_names": [
+    "Sub1C7",
+    "Sub1C9",
+    "Sub1D1",
+    "Sub1D8",
+    "Sub1E4"
+  ],
+  "catalogue_alias_groups": [
+    {
+      "substrate_index": 8,
+      "short_names": [
+        "Sub1D1",
+        "Sub1D2"
+      ],
+      "enzyme_rows_with_label_disagreement": 3
+    },
+    {
+      "substrate_index": 36,
+      "short_names": [
+        "Sub1C8",
+        "Sub1C9"
+      ],
+      "enzyme_rows_with_label_disagreement": 1
+    },
+    {
+      "substrate_index": 42,
+      "short_names": [
+        "Sub1D8",
+        "Sub2A9"
+      ],
+      "enzyme_rows_with_label_disagreement": 0
+    },
+    {
+      "substrate_index": 48,
+      "short_names": [
+        "Sub1A8",
+        "Sub1C7"
+      ],
+      "enzyme_rows_with_label_disagreement": 2
+    }
+  ],
+  "all_indexed_prediction_rows": 736,
+  "indexed_rows_without_experimental_label": 72,
+  "detailed_input_rows": 744,
+  "detailed_rows_without_numbered_input": 8,
+  "label_column_note": "The numbered model-input table contains only zeros, including rows with a positive experimental label. Experimental states are taken from experiment_label.csv.",
+  "training_overlap_definition": "Exact match of the sequence SHA-256 and isomeric RDKit structure. Overlap is with the archived training tables; different assay or curation labels remain separate.",
+  "archived_training_release": "https://zenodo.org/records/17129896",
+  "archived_training_archive": "results/final_data_completion/source_checks/esibank_zenodo_17129896/enzyme_specificity_public.zip",
+  "archived_training_archive_sha256": "e857d33f7a70155f00bf20d27a8fae638d89c8db8568a49cf467da73c657face",
+  "training_overlap_rows": [
+    {
+      "scope": "publisher_table_s9",
+      "fold": 0,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_0.csv",
+      "experimental_rows": 624,
+      "exact_training_overlap": 33,
+      "overlap_experimental_positives": 21,
+      "overlap_contains_same_label": 14,
+      "overlap_only_different_label": 19
+    },
+    {
+      "scope": "all_frozen_labels",
+      "fold": 0,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_0.csv",
+      "experimental_rows": 664,
+      "exact_training_overlap": 39,
+      "overlap_experimental_positives": 23,
+      "overlap_contains_same_label": 19,
+      "overlap_only_different_label": 20
+    },
+    {
+      "scope": "publisher_table_s9",
+      "fold": 1,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_1.csv",
+      "experimental_rows": 624,
+      "exact_training_overlap": 36,
+      "overlap_experimental_positives": 24,
+      "overlap_contains_same_label": 17,
+      "overlap_only_different_label": 19
+    },
+    {
+      "scope": "all_frozen_labels",
+      "fold": 1,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_1.csv",
+      "experimental_rows": 664,
+      "exact_training_overlap": 41,
+      "overlap_experimental_positives": 26,
+      "overlap_contains_same_label": 21,
+      "overlap_only_different_label": 20
+    },
+    {
+      "scope": "publisher_table_s9",
+      "fold": 2,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_2.csv",
+      "experimental_rows": 624,
+      "exact_training_overlap": 34,
+      "overlap_experimental_positives": 22,
+      "overlap_contains_same_label": 18,
+      "overlap_only_different_label": 16
+    },
+    {
+      "scope": "all_frozen_labels",
+      "fold": 2,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_2.csv",
+      "experimental_rows": 664,
+      "exact_training_overlap": 41,
+      "overlap_experimental_positives": 26,
+      "overlap_contains_same_label": 25,
+      "overlap_only_different_label": 16
+    },
+    {
+      "scope": "publisher_table_s9",
+      "fold": 3,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_3.csv",
+      "experimental_rows": 624,
+      "exact_training_overlap": 32,
+      "overlap_experimental_positives": 23,
+      "overlap_contains_same_label": 17,
+      "overlap_only_different_label": 15
+    },
+    {
+      "scope": "all_frozen_labels",
+      "fold": 3,
+      "archived_training_member": "enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_3.csv",
+      "experimental_rows": 664,
+      "exact_training_overlap": 40,
+      "overlap_experimental_positives": 27,
+      "overlap_contains_same_label": 24,
+      "overlap_only_different_label": 16
+    }
+  ],
+  "frozen_observations": "results/phase3_ablation_final/testset_audit/observations.jsonl",
+  "frozen_observations_sha256": "2313b895174ed51adb3954e845e049f597ee2a73631a1231ca5ecd1f7cf22ad2",
+  "frozen_archive_sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+  "frozen_observations_modified": false,
+  "pair_crosswalk": "results/final_data_completion/halos_experiment_pair_crosswalk.csv",
+  "pair_crosswalk_sha256": "6b75b6661ce477009095cc614ca98434480f30034a0d2ed4fa8a994b3a1511fe",
+  "overlap_table": "results/final_data_completion/halos_experiment_archived_overlap.csv",
+  "overlap_table_sha256": "61ee7c516212b8c93d72e25163c21c50b8a7aede466305223c2ce18ea45b6dd8"
+}

@@ -3,8 +3,8 @@
   "official_reference": "https://www.nature.com/articles/s41586-025-09697-2",
   "summary": {
     "数据集": "D04",
-    "原始数据及档案内文件": 63321,
-    "配套下载和证据项": 41,
+    "原始数据及档案内文件": 63322,
+    "配套下载和证据项": 42,
     "实验记录": 0,
     "作者评估范围": "48 张原始划分表，计入跨折重复后 8,442,580 行",
     "确证实验序列": 0,
@@ -46,6 +46,21 @@
       "extraction_state": "standalone",
       "verification": "3 PDF pages parsed; SHA-256 recorded",
       "attempt_evidence": "results/final_data_completion/source_checks/D04_publisher_supplements.json"
+    },
+    {
+      "dataset_id": "D04",
+      "resource": "Cui et al. article PDF from the authors’ institution",
+      "official_link": "https://zhaogroup.chbe.illinois.edu/publications/HZ472.pdf",
+      "local_path": "results/final_data_completion/source_checks/A11_D04_primary_paper/Cui2025_ESIBank_author_institution.pdf",
+      "local_bytes": 6160003,
+      "sha256": "804029de3d7eb1d8279ad8dbb1579cca4cf1921b35dd7a527dfc7c276294d4b7",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_publisher_document",
+      "extraction_state": "standalone institutional PDF",
+      "verification": "17 page streams decoded with article DOI and title verified",
+      "reason": "Laboratory publication server copy; independent of the missing Drive files",
+      "attempt_evidence": "results/final_data_completion/source_checks/A11_D04_primary_paper/verified_receipt.json"
     },
     {
       "dataset_id": "D04",

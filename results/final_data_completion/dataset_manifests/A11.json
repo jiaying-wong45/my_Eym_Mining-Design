@@ -3,8 +3,8 @@
   "official_reference": "https://drive.google.com/drive/folders/1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev",
   "summary": {
     "数据集": "A11",
-    "原始数据及档案内文件": 13,
-    "配套下载和证据项": 11,
+    "原始数据及档案内文件": 14,
+    "配套下载和证据项": 13,
     "实验记录": 664,
     "作者评估范围": "",
     "确证实验序列": 664,
@@ -46,6 +46,36 @@
       "extraction_state": "standalone",
       "verification": "3 PDF pages parsed; SHA-256 recorded",
       "attempt_evidence": "results/final_data_completion/source_checks/D04_publisher_supplements.json"
+    },
+    {
+      "dataset_id": "A11",
+      "resource": "Cui et al. article PDF from the authors’ institution",
+      "official_link": "https://zhaogroup.chbe.illinois.edu/publications/HZ472.pdf",
+      "local_path": "results/final_data_completion/source_checks/A11_D04_primary_paper/Cui2025_ESIBank_author_institution.pdf",
+      "local_bytes": 6160003,
+      "sha256": "804029de3d7eb1d8279ad8dbb1579cca4cf1921b35dd7a527dfc7c276294d4b7",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_publisher_document",
+      "extraction_state": "standalone institutional PDF",
+      "verification": "17 page streams decoded with article DOI and title verified",
+      "reason": "Laboratory publication server copy; independent of the missing Drive files",
+      "attempt_evidence": "results/final_data_completion/source_checks/A11_D04_primary_paper/verified_receipt.json"
+    },
+    {
+      "dataset_id": "A11",
+      "resource": "HaloS Table S9 assay scope and archived training crosswalk",
+      "official_link": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-025-09697-2/MediaObjects/41586_2025_9697_MOESM1_ESM.pdf",
+      "local_path": "results/final_data_completion/halos_experiment_pair_crosswalk.csv",
+      "local_bytes": 56136,
+      "sha256": "6b75b6661ce477009095cc614ca98434480f30034a0d2ed4fa8a994b3a1511fe",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_source_metadata",
+      "extraction_state": "derived publication and archive crosswalk",
+      "verification": "78 published substrate structures verified",
+      "reason": "Assay labels retained independently from the numbered prediction-input placeholders",
+      "attempt_evidence": "results/final_data_completion/halos_experiment_scope_receipt.json"
     },
     {
       "dataset_id": "A11",
