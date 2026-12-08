@@ -3,11 +3,11 @@
   "official_reference": "https://github.com/samgoldman97/enzyme-datasets",
   "summary": {
     "数据集": "A07",
-    "原始数据及档案内文件": 13,
-    "配套下载和证据项": 2,
+    "原始数据及档案内文件": 1261,
+    "配套下载和证据项": 3,
     "实验记录": 1095,
     "作者评估范围": "",
-    "确证实验序列": 1095,
+    "确证实验序列": 1080,
     "可解析底物": 1095,
     "可解析产物": 0,
     "完整反应": 0,
@@ -19,6 +19,21 @@
     "下载受阻资源数": 0
   },
   "resources": [
+    {
+      "dataset_id": "A07",
+      "resource": "thiolase-machine-learning-8f24cc82a84a8042ae57898745ccb15df942a3fa.zip",
+      "official_link": "https://codeload.github.com/serina-robinson/thiolase-machine-learning/zip/8f24cc82a84a8042ae57898745ccb15df942a3fa",
+      "local_path": "results/final_data_completion/source_checks/A07_original_author_release/thiolase-machine-learning-8f24cc82a84a8042ae57898745ccb15df942a3fa.zip",
+      "local_bytes": 134754164,
+      "sha256": "1fb9bdc90e73a9d2bb35acda30488996295b1e2e9e8a76b30436ed3a2da88ebd",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_downloaded",
+      "extraction_state": "archive_in_place",
+      "attempt_evidence": "results/final_data_completion/a07_original_author_release_receipt.json",
+      "verification": "1,247 member CRCs and frozen Git blob identities verified",
+      "reason": "Primary author release; assay measurement and label reconciliation recorded separately"
+    },
     {
       "dataset_id": "A07",
       "resource": "OleA",

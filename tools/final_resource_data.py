@@ -21,6 +21,7 @@ from tools.final_resource_a02 import reconcile_a02
 from tools.final_resource_enzengdb import recover_trpb_reaction, verified_trpb_rows
 from tools.final_resource_esterase import check_activity_row, original_activity_rows
 from tools.final_resource_nitrilase import reconcile_ordinal_readouts
+from tools.final_resource_olea import RECEIPT as OLEA_RECEIPT
 from tools.final_resource_ppest import verify_ppest_release
 
 
@@ -287,7 +288,8 @@ def additional_sequence_evidence(row, lot_data, lot_certificates, ired_identitie
         return {'exact_source_identity': identity,
                 'evidence': 'source_checks/A12_catnip_construct_source_audit.json',
                 'outcome': 'author panel identity verified by enzyme ID. Exact experimental construct remains unavailable.'}
-    evidence = {'A12': ('https://pmc.ncbi.nlm.nih.gov/articles/PMC12488478/', 'author Supplementary Table S4 confirms source accession where available; actual experimental sequence not supplied there'),
+    evidence = {'A07': ('a07_original_activity_crosscheck.csv', 'author FASTA identity differs from the frozen curated sequence; historical assay labels remain valid within their published scope'),
+                'A12': ('https://pmc.ncbi.nlm.nih.gov/articles/PMC12488478/', 'author Supplementary Table S4 confirms source accession where available; actual experimental sequence not supplied there'),
                 'A13': ('https://doi.org/10.17632/jn4sfsrz8x.2', 'author sequence table checked by exact enzyme identifier'),
                 'A14': ('https://doi.org/10.3390/molecules26154678', 'human isoform known; source assays do not establish a shared construct')}
     link, outcome = evidence.get(dataset, ('', row['reason']))
@@ -356,6 +358,22 @@ def get_a14_parser_audit():
     return by_id
 
 
+def olea_sequence_conflicts():
+    if not OLEA_RECEIPT.is_file():
+        return {}
+    receipt = json.loads(OLEA_RECEIPT.read_bytes())
+    path = ROOT / receipt['assay_crosscheck_path']
+    if digest(path) != receipt['assay_crosscheck_sha256']:
+        raise ValueError('OleA sequence identity evidence differs from its author-release audit')
+    rows = [row for row in read_csv(path) if row['curated_sequence_exactly_matches_author_fasta'] == 'False']
+    if len(rows) != receipt['assays_with_different_curated_sequence_from_primary_fasta']:
+        raise ValueError('OleA sequence conflict count differs from the author-release audit')
+    by_sequence = defaultdict(Counter)
+    for row in rows:
+        by_sequence[row['curated_sequence_sha256']][row['author_fasta_sequence_sha256']] += 1
+    return by_sequence
+
+
 def run():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     checked = checked_sources()
@@ -375,6 +393,8 @@ def run():
     a01_activity, a01_receipt = original_activity_rows(SOURCE_CHECKS)
     a01_units, a01_statuses = Counter(), defaultdict(Counter)
     a01_corrections = 0
+    a07_conflicts = olea_sequence_conflicts()
+    a07_observed = Counter()
     trpb_source_rows, trpb_document = verified_trpb_rows(OUTPUT)
     trpb_overlays = []
     a02_repaired_groups = Counter()
@@ -482,7 +502,11 @@ def run():
                 substrate_valid = True
                 a02_repaired_groups[row['substrate_id'], row['assay_id'], row['source_file']] += 1
             counts = coverage[dataset]
-            counts.update(observations=1, exact_assay_sequences=int(bool(row['sequence_sha256'])),
+            exact_assay_sequence = bool(row['sequence_sha256'])
+            if dataset == 'A07' and row['sequence_sha256'] in a07_conflicts:
+                exact_assay_sequence = False
+                a07_observed[row['sequence_sha256']] += 1
+            counts.update(observations=1, exact_assay_sequences=int(exact_assay_sequence),
                           substrate_structures=int(substrate_valid), product_structures=int(product_valid),
                           complete_reactions=int(bool(reaction_id)), exact_reagent=int(bool(reagent)))
     count = sum(sum(states.values()) for states in labels.values())
@@ -507,7 +531,21 @@ def run():
                 'dataset_id': 'B01', 'role': role, 'compound_id': assay, 'raw_smiles': raw_smiles,
                 'standardized_smiles': smiles, 'inchi': inchi, 'inchikey': inchikey,
                 'source': thermal['source_reference'], 'assay_rows': thermal['assay_rows']}
-    shutil.copyfile(PREVIOUS / 'sequence_mapping.csv', OUTPUT / 'sequence_mapping.csv')
+    if a07_conflicts:
+        if a07_observed != {key: sum(author.values()) for key, author in a07_conflicts.items()}:
+            raise ValueError('A07 conflict records did not match the frozen assay rows')
+        sequences = read_csv(PREVIOUS / 'sequence_mapping.csv')
+        for row in sequences:
+            if row['dataset_id'] != 'A07' or row['sequence_sha256'] not in a07_conflicts:
+                continue
+            author, = a07_conflicts[row['sequence_sha256']]
+            row['source_identity'] = 'curated_sequence_differs_from_primary_author_fasta'
+            sequence_gaps.append({'dataset_id': 'A07', 'kind': 'sequence', 'id': row['enzyme_id'] or row['sequence_sha256'],
+                'related_id': author, 'source_file': row['source_file'], 'assay_rows': row['assay_rows'],
+                'reason': 'Frozen curator sequence differs from the original author FASTA. Both hashes are retained in a07_original_activity_crosscheck.csv.'})
+        write_csv(OUTPUT / 'sequence_mapping.csv', sequences)
+    else:
+        shutil.copyfile(PREVIOUS / 'sequence_mapping.csv', OUTPUT / 'sequence_mapping.csv')
     write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots, lot_certificates, ired_identities,
                                                                                           cyp_references, catnip_constructs)}
                                                      for row in sequence_gaps])
@@ -583,6 +621,7 @@ def run():
               'new_A01_rule_derived_reaction_mappings': len(a01), 'confirmed_reagent_rows': coverage['A15']['exact_reagent'],
               'A01_original_activity_cells_verified': a01_receipt['observations'],
               'A01_commercial_control_unit_corrections': a01_corrections,
+              'A07_records_excluded_from_exact_sequence_coverage': sum(a07_observed.values()),
               'A02_added_substrate_structures': len(a02_additions), 'A02_added_substrate_observations': a02_repaired,
               'A02_observations_with_substrates': coverage['A02']['substrate_structures'],
               'A02_observations_with_complete_reaction_mapping': coverage['A02']['complete_reactions'],

@@ -8,6 +8,7 @@
   "confirmed_reagent_rows": 2446,
   "A01_original_activity_cells_verified": 14112,
   "A01_commercial_control_unit_corrections": 192,
+  "A07_records_excluded_from_exact_sequence_coverage": 15,
   "A02_added_substrate_structures": 90,
   "A02_added_substrate_observations": 19620,
   "A02_observations_with_substrates": 36406,

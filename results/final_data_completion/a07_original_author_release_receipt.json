@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/serina-robinson/thiolase-machine-learning",
+  "paper": "https://academic.oup.com/synbio/article/5/1/ysaa004/5847618",
+  "commit": "8f24cc82a84a8042ae57898745ccb15df942a3fa",
+  "tree": "d241ada0c7e4788b846f21a0529b0f8feca92926",
+  "official_archive_link": "https://codeload.github.com/serina-robinson/thiolase-machine-learning/zip/8f24cc82a84a8042ae57898745ccb15df942a3fa",
+  "archive_path": "results/final_data_completion/source_checks/A07_original_author_release/thiolase-machine-learning-8f24cc82a84a8042ae57898745ccb15df942a3fa.zip",
+  "archive_bytes": 134754164,
+  "archive_sha256": "1fb9bdc90e73a9d2bb35acda30488996295b1e2e9e8a76b30436ed3a2da88ebd",
+  "members_verified_by_zip_crc_and_git_blob": 1247,
+  "author_xlsx_members": 86,
+  "primary_assay_table": "data/machine_learning/20191218_all_cmpnds_avg_log_slopes_for_modeling.csv",
+  "primary_assay_table_git_blob": "0a524fc2e4400ed02c6c386850b73698797594bf",
+  "all_frozen_original_classifications_matched": true,
+  "assays": 1095,
+  "label_counts": {
+    "not_detected": 545,
+    "detected": 550
+  },
+  "quantitative_values_matched_without_treating_zero_as_a_rate": 550,
+  "assays_with_different_curated_sequence_from_primary_fasta": 15,
+  "frozen_measurements_and_labels_modified": false,
+  "complete_reactions_inferred": 0,
+  "legacy_curator_rewrite_is_not_proof_of_assay_construct_identity": true,
+  "assay_crosscheck_path": "results/final_data_completion/a07_original_activity_crosscheck.csv",
+  "assay_crosscheck_sha256": "bf48112986f531c3e35abb7be28c37075bd1c172e224a556caa64f906bf4443b"
+}

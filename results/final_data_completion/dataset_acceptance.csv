@@ -10,7 +10,7 @@ A03,5,2,450,,450,450,75,75,0,原始端点及六类状态,R0-Fixed、R1、R4,R0-F
 A04,15,17,684,,684,684,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,1,,
 A05,3,2,2604,,2604,2604,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
 A06,3,2,2604,,2604,2604,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
-A07,13,2,1095,,1095,1095,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
+A07,1261,3,1095,,1080,1095,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
 A08,7,2,2737,,2737,2737,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
 A09,313,6,702,,702,702,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
 A10,313,7,4914,,4914,4914,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,

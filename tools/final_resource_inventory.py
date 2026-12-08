@@ -14,6 +14,7 @@ from tools.final_resource_a02 import AUTHOR_BLOBS
 from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUTPUT, PREVIOUS, SOURCE_CHECKS,
                                        get_cyp_references, protein_lots, verified_lot_certificates)
 from tools.final_resource_esterase import ARTICLE as ESTERASE_DOI
+from tools.final_resource_olea import RECEIPT as OLEA_RECEIPT
 from tools.final_resource_organizyme import RECEIPT as ORGANIZYME_RELEASE
 from tools.final_resource_ppest import CSIRO_API
 from tools.final_resource_reactzyme_splits import RECEIPT as REACTZYME_SPLITS_RECEIPT
@@ -182,6 +183,23 @@ def verified_halos_keys():
     return audit
 
 
+def olea_release_resources():
+    release = load(OLEA_RECEIPT, {})
+    if not release:
+        return []
+    archive = ROOT / release['archive_path']
+    crosscheck = ROOT / release['assay_crosscheck_path']
+    if (archive.stat().st_size != release['archive_bytes'] or digest(archive) != release['archive_sha256']
+            or digest(crosscheck) != release['assay_crosscheck_sha256']):
+        raise ValueError('Original OleA archive or label evidence differs from its verified receipt')
+    return [{'dataset_id': 'A07', 'resource': archive.name, 'official_link': release['official_archive_link'],
+             'local_path': rel(archive), 'local_bytes': release['archive_bytes'], 'sha256': release['archive_sha256'],
+             'expected_files': 1, 'actual_files': 1, 'status': 'verified_downloaded',
+             'extraction_state': 'archive_in_place', 'attempt_evidence': rel(OLEA_RECEIPT),
+             'verification': f"{release['members_verified_by_zip_crc_and_git_blob']:,} member CRCs and frozen Git blob identities verified",
+             'reason': 'Primary author release; assay measurement and label reconciliation recorded separately'}]
+
+
 def esibank_release_resources():
     release = load(ESIBANK_RELEASE_AUDIT, {})
     resources = []
@@ -293,7 +311,7 @@ def associate(path):
 def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
-    resources = esibank_release_resources() + oxford_gt_resources()
+    resources = esibank_release_resources() + oxford_gt_resources() + olea_release_resources()
     halos_keys = verified_halos_keys()
     if halos_keys:
         for store in halos_keys['feature_stores']:
@@ -1621,6 +1639,17 @@ def main():
                 f"按编号及原名与冻结 A10 表匹配 {external['matched_frozen_a10_substrate_number_and_exact_name']} 条。"
                 '外部实验单独保留，原冻结标签保持原样。'
                 '出版方补充 PDF 的大小、MD5 和 41 页内容均已核验。', ''])
+    olea_release = load(OLEA_RECEIPT, {})
+    if olea_release:
+        report.extend(['## A07 OleA 作者归档及活性标签', '',
+            f"已下载论文关联作者归档，{olea_release['members_verified_by_zip_crc_and_git_blob']:,} 个文件通过 ZIP CRC 和固定 Git 对象校验。"
+            f"其中 {olea_release['author_xlsx_members']} 个文件为 Excel 工作簿。", '',
+            f"与项目整理表逐条对照后，{olea_release['assays']:,} 条分类标签和 "
+            f"{olea_release['quantitative_values_matched_without_treating_zero_as_a_rate']} 条定量值均一致。"
+            '作者的未检出编码保留在标签字段，定量值保持缺失。', '',
+            f"有 {olea_release['assays_with_different_curated_sequence_from_primary_fasta']} 条记录使用的整理版序列与作者 FASTA 不同，"
+            '已从确证序列计数扣除，并保留两套哈希。活性终点仍为试验报告分子响应，未构造完整反应。'
+            '来源与逐条核对记录见 `a07_original_author_release_receipt.json` 和 `a07_original_activity_crosscheck.csv`。', ''])
     if run.get('A14_native_only_structure_rows_audited'):
         report.extend([
             f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"
