@@ -1165,7 +1165,8 @@ def current_resources():
     if a04_links.get('status') == 200:
         key = 'A04', 'Black et al. RSC supplementary PDF'
         if row := resources_by_id.get(key):
-            row['reason'] += ' PubMed LinkOut for PMID 25574524 lists the publisher and the article mirror, with no separate supplement link.'
+            if row['status'] in RESOURCE_REVIEW_STATES:
+                row['reason'] += ' PubMed LinkOut for PMID 25574524 lists the publisher and the article mirror, with no separate supplement link.'
             row['attempt_evidence'] += ' | ' + rel(A04_PUBMED_LINKOUT)
     return sources, resources
 
@@ -2263,6 +2264,11 @@ def main():
             '本次补入的是比色读数，未新增产物鉴定或模型预测。原论文已通过两个机构入口取得相同 PDF。'
             '出版方补充 PDF 的失败入口已归档。', ''])
     if black_index:
+        archive_recovered = any(item['dataset_id'] == 'A04' and item['resource'] == 'Black et al. RSC supplementary PDF'
+                                for item in load(VERIFIED_ORIGINAL_DOWNLOADS, []))
+        supplement_note = ('RSC 原始补充 PDF 已从 2022 年的公开存档下载。10 页均可读取，已核对完整传输长度和 SHA-256。'
+                           '下载回执见 `source_checks/resumed_download_channels/A04_black_original_archive_verified.json`。'
+                           if archive_recovered else '原始补充 PDF 的文件传输仍待完成。见 `a04_rsc_index_reconciliation_receipt.json`。')
         report.extend(['### A04 出版社补件索引核对', '',
             f"RSC 的公开文本索引可读取原补件三张筛选表。核对 {black_index['raw_uniprot_cells_compared']} 个公开编号读数，"
             f"{black_index['raw_cells_exactly_match_legacy']} 个与旧工作簿原始列一致，"
@@ -2273,8 +2279,8 @@ def main():
             '原有评估继续使用冻结标签。', '',
             f"供应商表的 {black_index['supplier_identifiers_count']} 个商品编号及 "
             f"{black_index['supplier_measurement_cells_preserved_locally']} 个读数已另存，对应的历史实验蛋白序列待核。"
-            f"现行 {len(black_index['verified_current_supplier_product_catalog'])} 份供应商商品页均注明序列由工具包客户申请获取。"
-            '原始补充 PDF 的文件传输仍待完成。见 `a04_rsc_index_reconciliation_receipt.json`。', ''])
+            f"现行 {len(black_index['verified_current_supplier_product_catalog'])} 份供应商商品页均注明序列由工具包客户申请获取。",
+            supplement_note, ''])
     if catnip_hub:
         report.extend(['## A12 CATNIP 文件补齐', '',
             f"作者当前发布目录的 {catnip_hub['current_release_files_verified']} 个文件全部核验。"

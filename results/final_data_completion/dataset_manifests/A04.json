@@ -3,7 +3,7 @@
   "official_reference": "https://github.com/samgoldman97/enzyme-datasets",
   "summary": {
     "数据集": "A04",
-    "原始数据及档案内文件": 22,
+    "原始数据及档案内文件": 23,
     "配套下载和证据项": 24,
     "实验记录": 684,
     "作者评估范围": "原表另有 5 个供应商编号",
@@ -16,7 +16,7 @@
     "已验证输入的检索子集": "见方法表",
     "已有历史运行": "见方法表",
     "源文件核查": "results/final_data_completion/a04_rsc_index_reconciliation_receipt.json",
-    "下载受阻资源数": 1
+    "下载受阻资源数": 0
   },
   "resources": [
     {
@@ -355,13 +355,19 @@
     {
       "dataset_id": "A04",
       "resource": "Black et al. RSC supplementary PDF",
-      "official_link": "https://doi.org/10.1039/C4CC06021K",
-      "status": "source_transfer_failed",
+      "official_link": "https://www.rsc.org/suppdata/cc/c4/c4cc06021k/c4cc06021k1.pdf",
+      "status": "verified_publisher_document",
       "expected_files": 1,
-      "actual_files": 0,
-      "extraction_state": "not_extracted",
-      "attempt_evidence": "results/final_data_completion/source_checks/A04_black_publisher_attempts.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/publisher_supplement_alternate_routes.json | results/final_data_completion/source_checks/original_access_recheck/receipt.json | results/final_data_completion/source_checks/resumed_download_channels/A04_pubmed_linkout_receipt.json | results/final_data_completion/source_checks/public_asset_endpoint_recheck.json | results/final_data_completion/source_checks/resource_endpoint_continuation.json",
-      "reason": "Publisher lists the supplement; official and alternative file requests returned HTTP 403 or 404. The frozen observations were reconciled using the verified workbook and curator code.; RSC alternate returned HTTP 404; the public archive index timed out; the indexed ResearchGate supplementary PDF and publication listing both returned HTTP 403; an exact-title BioStudies query returned no matching study; the Crossref record linked the article and had no supplemental resource relationship; the indexed RSC tables are readable, but the PDF file request returned HTTP 404 and Arquivo.pt returned no capture; alternate publisher/catalogue routes returned HTTP 404, 403; original access retry returned HTTP 403 HTML PubMed LinkOut for PMID 25574524 lists the publisher and the article mirror, with no separate supplement link.; direct and alternate endpoint recheck: HTTP 403 (3); follow-up: HTTP 404"
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/A04_black_publisher_attempts.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/publisher_supplement_alternate_routes.json | results/final_data_completion/source_checks/original_access_recheck/receipt.json | results/final_data_completion/source_checks/verified_resumed_original_downloads.json | results/final_data_completion/source_checks/resumed_download_channels/A04_pubmed_linkout_receipt.json",
+      "reason": "The live publisher path was unavailable. The archive did not provide a publisher checksum.",
+      "local_path": "results/final_data_completion/source_checks/resumed_download_channels/A04_c4cc06021k1.pdf",
+      "sha256": "01ff831ed1a9828c9bb3262d0828a140513c97205766b0fc14f4ed38e17269d9",
+      "local_bytes": 1914240,
+      "expected_bytes": 1914240,
+      "publisher_checksum": "",
+      "verification": "Original RSC supplement from the public 2022 archive capture; complete HTTP length, ten readable pages and local SHA-256 verified"
     }
   ],
   "file_inventory_selector": "A04",

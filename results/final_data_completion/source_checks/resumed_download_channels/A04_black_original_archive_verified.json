@@ -1,0 +1,20 @@
+{
+  "source": "https://www.rsc.org/suppdata/cc/c4/c4cc06021k/c4cc06021k1.pdf",
+  "paper": "https://doi.org/10.1039/C4CC06021K",
+  "snapshot": "https://web.archive.org/web/20220620165508id_/https://www.rsc.org/suppdata/cc/c4/c4cc06021k/c4cc06021k1.pdf",
+  "retrieved_from": "https://web.archive.org/web/20220620165508id_/https://www.rsc.org/suppdata/cc/c4/c4cc06021k/c4cc06021k1.pdf",
+  "capture_timestamp": "20220620165508",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "bytes": 1914240,
+  "response_length": "1914240",
+  "local_file": "results/final_data_completion/source_checks/resumed_download_channels/A04_c4cc06021k1.pdf",
+  "sha256": "01ff831ed1a9828c9bb3262d0828a140513c97205766b0fc14f4ed38e17269d9",
+  "capture_index_sha256": "cd02335d01db8dece432aa28b0f1385b64c15ff8a8027951843cde3422994faa",
+  "pdf_pages": 10,
+  "verified_sections": [
+    "publisher supplement header",
+    "screening table S1a",
+    "final Nessler comparison section"
+  ]
+}

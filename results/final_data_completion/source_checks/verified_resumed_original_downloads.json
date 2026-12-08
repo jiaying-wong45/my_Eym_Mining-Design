@@ -35,6 +35,18 @@
     "metadata_sha256": "55f9133072e2c38279754efeb8b3c6a47656a39c77e35dc83ba546b55679b399"
   },
   {
+    "dataset_id": "A04",
+    "resource": "Black et al. RSC supplementary PDF",
+    "status": "verified_publisher_document",
+    "path": "results/final_data_completion/source_checks/resumed_download_channels/A04_c4cc06021k1.pdf",
+    "url": "https://web.archive.org/web/20220620165508id_/https://www.rsc.org/suppdata/cc/c4/c4cc06021k/c4cc06021k1.pdf",
+    "source_url": "https://www.rsc.org/suppdata/cc/c4/c4cc06021k/c4cc06021k1.pdf",
+    "bytes": 1914240,
+    "sha256": "01ff831ed1a9828c9bb3262d0828a140513c97205766b0fc14f4ed38e17269d9",
+    "verification": "Original RSC supplement from the public 2022 archive capture; complete HTTP length, ten readable pages and local SHA-256 verified",
+    "reason": "The live publisher path was unavailable. The archive did not provide a publisher checksum."
+  },
+  {
     "dataset_id": "A15",
     "resource": "A15_gentest_catalog.pdf",
     "status": "verified_publisher_document",
