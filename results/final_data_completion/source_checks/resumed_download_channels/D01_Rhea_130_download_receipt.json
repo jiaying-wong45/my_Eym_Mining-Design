@@ -1,0 +1,45 @@
+{
+  "url": "https://ftp.expasy.org/databases/rhea/old_releases/130.tar.bz2",
+  "bytes": 317762630,
+  "sha256": "9b66a7150543efbcb8db2dfb685c13a402565319a502d99326a93d86a26e5ab0",
+  "http_status": 200,
+  "content_type": "application/x-bzip2",
+  "last_modified": "Wed, 08 Nov 2023 08:03:56 GMT",
+  "local_path": "output/P0-benchmarks/archives/ReactZyme/Rhea-release-130.tar.bz2",
+  "release_properties": "rhea.release.number=130\nrhea.release.date=2023-11-08",
+  "release": "130",
+  "archive_member_count": 113,
+  "relevant_members": {
+    "rhea-directions.tsv": {
+      "member": "130/tsv/rhea-directions.tsv",
+      "bytes": 386736,
+      "sha256": "9b8d02000c2447ed0b317899893c2d8ecd3a7bb61b3b6682c5facc393b01646f"
+    },
+    "rhea2ec.tsv": {
+      "member": "130/tsv/rhea2ec.tsv",
+      "bytes": 185874,
+      "sha256": "99fd3bdf6d834b12c83845f3da7cf912c55d5bd5f60be9c68230c868209feb8f"
+    },
+    "rhea-reaction-smiles.tsv": {
+      "member": "130/tsv/rhea-reaction-smiles.tsv",
+      "bytes": 9584726,
+      "sha256": "2f485887f23de3b5a29839784393cfca78df4dd4c5dc4c5b1210cb14592bfc4d"
+    },
+    "rhea-chebi-smiles.tsv": {
+      "member": "130/tsv/rhea-chebi-smiles.tsv",
+      "bytes": 1083561,
+      "sha256": "567b85d9995267ebaeb2ddcadc6baf7125318e193669a325c57d48f8be6d9b4d"
+    },
+    "rhea2uniprot_sprot.tsv": {
+      "member": "130/tsv/rhea2uniprot_sprot.tsv",
+      "bytes": 7851877,
+      "sha256": "3711ca044e42b1eec3c54e8377ddb8d9d78733597d09b1846f1ec6d7089d0879"
+    },
+    "rhea-release.properties": {
+      "member": "130/rhea-release.properties",
+      "bytes": 53,
+      "sha256": "d71f4de55bb3318ba26148059540e84e005c1c6326f0d871ee5383b4444f59b5"
+    }
+  },
+  "role": "Official Rhea source at ReactZyme collection time for direction checks; authors original split mapping is a separate missing asset."
+}
