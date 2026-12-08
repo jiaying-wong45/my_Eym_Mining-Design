@@ -34,6 +34,9 @@ KOJIBIOSE_CLASSIFIER = OUTPUT / 'enzymecage_d03_kojibiose_classifier_audit.json'
 REACTZYME_ASSETS = SOURCE_CHECKS / 'D01_reactzyme_pretrained_assets.json'
 REACTZYME_MAT = SOURCE_CHECKS / 'D01_mat_download_attempts.json'
 REACTZYME_AVAILABILITY = SOURCE_CHECKS / 'D01_reactzyme_original_source_availability.json'
+CATNIP_CONSTRUCT_AUDIT = SOURCE_CHECKS / 'A12_catnip_construct_source_audit.json'
+CYPSTRATE_FULL_HOLDOUT = OUTPUT / 'cypstrate_full_holdout_receipt.json'
+OPENADMET_ENDPOINTS = OUTPUT / 'a15_openadmet_endpoint_reconciliation.json'
 ESIBANK_RELEASE_AUDIT = SOURCE_CHECKS / 'D04_zenodo_release_audit.json'
 ESIBANK_SUPPLEMENT_RECEIPT = SOURCE_CHECKS / 'D04_publisher_supplements.json'
 RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed',
@@ -181,6 +184,19 @@ def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
     resources = esibank_release_resources()
+    for item in load(OPENADMET_ENDPOINTS, {}).get('source_assets', []):
+        archive_path, member = item['local_path'].split('#', 1)
+        with ZipFile(ROOT / archive_path) as archive, archive.open(member) as stream:
+            if archive.getinfo(member).file_size != item['bytes'] or file_digest(stream, 'sha256').hexdigest() != item['sha256']:
+                raise ValueError(f"OpenADMET archived source differs from the endpoint receipt: {item['file']}")
+        checks = 'Publisher MD5, archive member CRC and SHA-256 verified'
+        if item.get('publisher_git_blob'):
+            checks += '. Git blob verified against the mirrored publisher listing'
+        resources.append({'dataset_id': 'A15', 'resource': item['file'], 'status': 'publisher_verified',
+            'expected_files': 1, 'actual_files': 1, 'expected_bytes': item['bytes'], 'local_bytes': item['bytes'],
+            'local_path': item['local_path'], 'sha256': item['sha256'], 'publisher_checksum': item['publisher_checksum'],
+            'official_link': item['official_link'], 'verification': checks, 'extraction_state': 'archive_in_place',
+            'attempt_evidence': rel(OPENADMET_ENDPOINTS)})
     for item in load(ORGANIZYME_RELEASE, {}).get('files', []):
         path = ROOT / item['local_path']
         if not path.is_file() or path.stat().st_size != item['local_bytes'] or digest(path) != item['sha256']:
@@ -587,6 +603,21 @@ def reconcile_catnip_resources(resources):
             'expected_files': 1, 'actual_files': 1, 'status': 'publisher_verified',
             'verification': 'canonical author Git blob, SHA-256 and byte match to frozen source ZIP member',
             'extraction_state': 'standalone', 'attempt_evidence': rel(split_path)})
+    constructs = load(CATNIP_CONSTRUCT_AUDIT, {})
+    for item in constructs.get('source_repository_probes', []):
+        path = ROOT / item['local_path']
+        if digest(path) != item['sha256']:
+            raise ValueError(f'CATNIP source metadata differs from its receipt: {path.name}')
+        resources.append({'dataset_id': 'A12', 'resource': path.name, 'official_link': item['url'],
+            'local_path': item['local_path'], 'local_bytes': path.stat().st_size, 'sha256': item['sha256'],
+            'expected_files': 1, 'actual_files': 1, 'status': 'verified_source_metadata', 'extraction_state': 'standalone',
+            'verification': f"Author GitHub API listing parsed with {item['entries']} entries",
+            'attempt_evidence': rel(CATNIP_CONSTRUCT_AUDIT)})
+    for item in constructs.get('author_sequence_asset_transfers', []):
+        resources.append({'dataset_id': 'A12', 'resource': item['resource'], 'official_link': item['official_link'],
+            'expected_files': 1, 'actual_files': 0, 'status': 'no_public_release_located',
+            'reason': 'Pinned author path returned HTTP 404. File history and release list had no entries.',
+            'attempt_evidence': rel(CATNIP_CONSTRUCT_AUDIT)})
     receipt_path = SOURCE_CHECKS / 'A12_catnip_hub_receipt.json'
     receipt = load(receipt_path, {})
     if not receipt:
@@ -922,7 +953,19 @@ def readiness():
             'reason': f'All three splits verified with {total:,} published test rows. Benchmark embeddings and '
                       'the trained retrieval checkpoints remain missing.'})
     native = load(OUTPUT / 'cypstrate_native_receipt.json', {})
-    if native.get('native_inference_executed'):
+    cypstrate_full = load(CYPSTRATE_FULL_HOLDOUT, {})
+    if cypstrate_full.get('full_author_holdout_evaluation_executed'):
+        for output_name in ('predictions', 'metrics'):
+            path = OUTPUT / cypstrate_full[f'{output_name}_path']
+            if digest(path) != cypstrate_full[f'{output_name}_sha256']:
+                raise ValueError(f'CYPstrate full holdout artifact differs from its verified receipt: {path.name}')
+        result.append({'dataset_id': 'A14', 'method': 'CYPstrate 0.1.6 (author release)',
+            'required_inputs': 'author wheel and weights, CPython 3.8 with pinned dependencies, official holdout XLS',
+            'input_status': 'input_validated_and_full_author_holdout_evaluated',
+            'earlier_assays_with_recorded_results': native.get('selected_test_rows', 0), 'new_model_inference_executed': True,
+            'reason': f"Both original modes evaluated {cypstrate_full['author_holdout_rows']:,} published pairs. "
+                      'Coverage and metrics report abstentions and preprocessing results by isozyme.'})
+    elif native.get('native_inference_executed'):
         predictions = OUTPUT / 'cypstrate_native_holdout_subset.csv'
         if not predictions.is_file() or digest(predictions) != native['results_sha256']:
             raise ValueError('CYPstrate native output no longer matches the successful run receipt')
@@ -1057,6 +1100,11 @@ def main():
     halo_release_equivalence = load(OUTPUT / 'halos_release_feature_equivalence.json', [])
     old_releases = load(ESIBANK_RELEASE_AUDIT, {})
     cypstrate = load(OUTPUT / 'cypstrate_native_receipt.json', {})
+    cypstrate_full = load(CYPSTRATE_FULL_HOLDOUT, {})
+    catnip_constructs = load(CATNIP_CONSTRUCT_AUDIT, {})
+    openadmet = load(OPENADMET_ENDPOINTS, {})
+    if openadmet and digest(ROOT / openadmet['arithmetic_table_path']) != openadmet['arithmetic_table_sha256']:
+        raise ValueError('OpenADMET arithmetic results do not match the endpoint receipt')
     followup = load(SOURCE_CHECKS / 'A14_A15_publisher_followup.json', {})
     pmc_downloads = load(SOURCE_CHECKS / 'pmc_cloud_download_receipt.json', [])
     catnip_hub = load(SOURCE_CHECKS / 'A12_catnip_hub_receipt.json', {})
@@ -1333,13 +1381,44 @@ def main():
         report.extend([
             f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"
             '原版兼容环境能读取这些结构，当前 RDKit 在价态校验时拒绝。记录保留在各自适用范围，未改动原始标签。', ''])
-    if cypstrate.get('native_inference_executed'):
+    if cypstrate_full.get('full_author_holdout_evaluation_executed'):
+        full = cypstrate_full['results_by_mode']['full_coverage']
+        best = cypstrate_full['results_by_mode']['best_performance']
+        report.extend(['## A14 原版 CYPstrate 完整留出集', '',
+            f"两种模式均覆盖作者提交的 {cypstrate_full['author_holdout_rows']:,} 条留出行。"
+            f"全覆盖模式返回 {full['classified']:,} 条分类，最佳性能模式返回 {best['classified']:,} 条分类。"
+            f"两种模式与此前子集的 {cypstrate_full['matched_previous_subset_outputs']} 个输出逐条一致。", '',
+            '| 模式 | 分类覆盖率 | 模型弃权 | 预处理失败 | 已分类准确率 | 已分类 MCC |',
+            '|---|---:|---:|---:|---:|---:|',
+            *(f"| {name} | {s['coverage']:.2%} | {s['model_abstained']:,} | {s['preprocess_failed']:,} | "
+              f"{s['accuracy_classified']:.2%} | {s['mcc_classified']:.3f} |"
+              for name, s in cypstrate_full['results_by_mode'].items()), '',
+            f"同工酶内，标准化前精确结构重叠 {cypstrate_full['same_isozyme_training_overlap_canonical']} 条，"
+            f"经过原版预处理后重叠 {cypstrate_full['same_isozyme_training_overlap_native_preprocessing']} 条。"
+            '按同工酶和是否排除可确认的训练重叠分别给出结果。',
+            '原版软件包返回的是 MACCS 指纹 Tanimoto 相似度。论文相似性分析采用 Morgan2 指纹。'
+            '任务报告按软件发布包的实际实现记录字段。精确构建体序列仍缺。',
+            '`cypstrate_full_holdout_metrics.csv`、逐条输出和回执记录了运行范围与校验值。', ''])
+    elif cypstrate.get('native_inference_executed'):
         full = cypstrate['results_by_mode']['full_coverage']
         best = cypstrate['results_by_mode']['best_performance']
         report.extend([
             f"A14 的原版 CYPstrate 在隔离环境完成 {cypstrate['selected_test_rows']} 个作者留出配对的两种模式推理。"
             f"全覆盖模式返回 {full['classified']} 条分类，最佳性能模式返回 {best['classified']} 条分类并弃权 {best['abstained']} 条。"
             '运行范围为可核对的临床化合物子集，作者完整留出集尚未评估。', ''])
+    if catnip_constructs:
+        report.extend(['## A12 CATNIP 实验身份追溯', '',
+            f"已把 {catnip_constructs['unresolved_ids_with_exact_panel_row']} 个酶编号逐条定位到原版清单，对应 "
+            f"{catnip_constructs['assay_rows_with_identity_evidence']} 条观察。原版工作簿的所有页均未找到完整构建体序列字段。"
+            '作者代码引用的序列表和对齐 FASTA 在冻结版本的下载均返回 HTTP 404，对应路径的 Git 历史为空。'
+            '清单编号只登记为来源身份。当前未恢复确证构建体。', ''])
+    if openadmet:
+        report.extend(['## A15 OpenADMET 孔级读数与汇总值', '',
+            '冻结归档中的两张反应性表及 README 均通过 Zenodo MD5 验证。'
+            '两张反应性表与发布仓库镜像所列 Git 对象一致。旧名 `reactivity_processed.tsv` 和当前 `reactivity.tsv` 内容相同。',
+            f"已从 {openadmet['matched_well_rows']:,} 条作者孔级读数复算全部 {openadmet['matched_assay_pairs']:,} 个配对的 7 项发布值。"
+            '对照和处理组先按算术平均聚合。对数计算加 1，残留百分比使用原始均值比值。'
+            f"其中 {openadmet['uncapped_percent_remaining_above_100']:,} 个配对的残留率超过 100%，保留原始值和标签。", ''])
     if pmc_downloads:
         total_objects = sum(len(release['files']) for release in pmc_downloads)
         total_supplements = sum(len(release['supplement_keys']) for release in pmc_downloads)

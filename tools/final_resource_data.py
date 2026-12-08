@@ -259,7 +259,7 @@ def get_cyp_references():
     return references
 
 
-def additional_sequence_evidence(row, lot_data, lot_certificates, ired_identities, cyp_references):
+def additional_sequence_evidence(row, lot_data, lot_certificates, ired_identities, cyp_references, catnip_constructs):
     dataset, enzyme = row['dataset_id'], row['id']
     reference = cyp_references.get(enzyme if enzyme.startswith('CYP') else f'CYP{enzyme}', {})
     if dataset == 'A15' and enzyme in lot_data:
@@ -276,12 +276,38 @@ def additional_sequence_evidence(row, lot_data, lot_certificates, ired_identitie
         return {'exact_source_identity': identity['source_alias_and_organism'],
                 'evidence': f"Nature Communications supplementary Table S30, PDF page {identity['appendix_page']}",
                 'outcome': 'author assay identity confirmed; release v1 and v2 do not resolve the exact sequence'}
+    if dataset == 'A12' and enzyme in catnip_constructs:
+        record = catnip_constructs[enzyme]
+        if row['assay_rows'] != record['assay_rows'] or record['exact_assayed_construct_recovered'] != 'False':
+            raise ValueError('Archived CATNIP assay matching disagrees with the unresolved construct audit')
+        identity = f"Enzyme Table row {record['panel_row']}, {record['repository']}"
+        if record['listed_accession']:
+            identity += f" {record['listed_accession']}"
+        return {'exact_source_identity': identity,
+                'evidence': 'source_checks/A12_catnip_construct_source_audit.json',
+                'outcome': 'author panel identity verified by enzyme ID. Exact experimental construct remains unavailable.'}
     evidence = {'A12': ('https://pmc.ncbi.nlm.nih.gov/articles/PMC12488478/', 'author Supplementary Table S4 confirms source accession where available; actual experimental sequence not supplied there'),
                 'A13': ('https://doi.org/10.17632/jn4sfsrz8x.2', 'author sequence table checked by exact enzyme identifier'),
                 'A14': ('https://doi.org/10.3390/molecules26154678', 'human isoform known; source assays do not establish a shared construct')}
     link, outcome = evidence.get(dataset, ('', row['reason']))
     return {'exact_source_identity': '', 'evidence': link, 'outcome': outcome,
             **(reference if dataset == 'A14' else {})}
+
+
+def audited_catnip_constructs(sequence_gaps):
+    receipt = SOURCE_CHECKS / 'A12_catnip_construct_source_audit.json'
+    if not receipt.is_file():
+        return {}
+    checked = json.loads(receipt.read_bytes())
+    path = ROOT / checked['crosswalk_path']
+    if digest(path) != checked['crosswalk_sha256']:
+        raise ValueError('CATNIP panel crosswalk differs from the verified source audit')
+    rows = read_csv(path)
+    by_id = {row['enzyme_id']: row for row in rows}
+    expected = {row['id'] for row in sequence_gaps if row['dataset_id'] == 'A12'}
+    if len(by_id) != len(rows) or by_id.keys() != expected:
+        raise ValueError('CATNIP panel crosswalk does not cover the frozen A12 identity gap list')
+    return by_id
 
 
 def audit_unresolved_ired_sequences(rows, identities):
@@ -338,6 +364,7 @@ def run():
     ired_map = SOURCE_CHECKS / 'A13_identity_table_crosswalk.json'
     ired_identities = json.loads(ired_map.read_bytes()) if ired_map.is_file() else {}
     sequence_gaps = read_csv(PREVIOUS / 'unresolved_sequences.csv')
+    catnip_constructs = audited_catnip_constructs(sequence_gaps)
     ired_availability = audit_unresolved_ired_sequences(sequence_gaps, ired_identities)
     baseline_reactions = read_csv(PREVIOUS / 'reaction_mapping.csv')
     baseline_compounds = read_csv(PREVIOUS / 'chemical_structure_mapping.csv')
@@ -464,7 +491,8 @@ def run():
                 'standardized_smiles': smiles, 'inchi': inchi, 'inchikey': inchikey,
                 'source': thermal['source_reference'], 'assay_rows': thermal['assay_rows']}
     shutil.copyfile(PREVIOUS / 'sequence_mapping.csv', OUTPUT / 'sequence_mapping.csv')
-    write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots, lot_certificates, ired_identities, cyp_references)}
+    write_csv(OUTPUT / 'unresolved_sequences.csv', [{**row, **additional_sequence_evidence(row, lots, lot_certificates, ired_identities,
+                                                                                          cyp_references, catnip_constructs)}
                                                      for row in sequence_gaps])
     if cyp_references:
         write_csv(OUTPUT / 'cyp_canonical_references.csv', [{'gene': gene, **fields} for gene, fields in sorted(cyp_references.items())])

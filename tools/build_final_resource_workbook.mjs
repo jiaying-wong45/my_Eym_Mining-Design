@@ -45,7 +45,8 @@ for (const { name, headers, rows } of data) {
   if (name === "模型可运行性") {
     rows.forEach((row, index) => {
       const detailMethod = String(row[1]);
-      if (!detailMethod.startsWith("EnzymeCAGE (kojibiose") && !detailMethod.startsWith("ReactZyme ")) return;
+      if (!detailMethod.startsWith("EnzymeCAGE (kojibiose") && !detailMethod.startsWith("ReactZyme ") &&
+          !detailMethod.startsWith("CYPstrate ")) return;
       const line = index + 2;
       const detail = sheet.getRange(`A${line}:${end}${line}`);
       detail.format.wrapText = true;

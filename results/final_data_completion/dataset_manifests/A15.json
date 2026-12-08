@@ -4,7 +4,7 @@
   "summary": {
     "数据集": "A15",
     "原始数据及档案内文件": 29,
-    "配套下载和证据项": 19,
+    "配套下载和证据项": 22,
     "实验记录": 2446,
     "作者评估范围": "",
     "确证实验序列": 0,
@@ -19,6 +19,54 @@
     "下载受阻资源数": 1
   },
   "resources": [
+    {
+      "dataset_id": "A15",
+      "resource": "reactivity.tsv",
+      "status": "publisher_verified",
+      "expected_files": 1,
+      "actual_files": 1,
+      "expected_bytes": 336928,
+      "local_bytes": 336928,
+      "local_path": "output/测试集.zip#A15_OpenADMET_CYP/reactivity.tsv",
+      "sha256": "efca9d85202f215edeb929d3786693359589ea83071a3ebcbe1de79318e24834",
+      "publisher_checksum": "md5:a6627aeaf900dba2825c484deac95f03",
+      "official_link": "https://zenodo.org/api/records/21450795/files/reactivity.tsv/content",
+      "verification": "Publisher MD5, archive member CRC and SHA-256 verified. Git blob verified against the mirrored publisher listing",
+      "extraction_state": "archive_in_place",
+      "attempt_evidence": "results/final_data_completion/a15_openadmet_endpoint_reconciliation.json"
+    },
+    {
+      "dataset_id": "A15",
+      "resource": "reactivity_wells.tsv",
+      "status": "publisher_verified",
+      "expected_files": 1,
+      "actual_files": 1,
+      "expected_bytes": 3417381,
+      "local_bytes": 3417381,
+      "local_path": "output/测试集.zip#A15_OpenADMET_CYP/reactivity_wells.tsv",
+      "sha256": "967c9589e19bc91d8a731adaa8feae038419d57bffe560be8242db87108d008f",
+      "publisher_checksum": "md5:a7d12cb3a7c156000c31150f618bd0bb",
+      "official_link": "https://zenodo.org/api/records/21450795/files/reactivity_wells.tsv/content",
+      "verification": "Publisher MD5, archive member CRC and SHA-256 verified. Git blob verified against the mirrored publisher listing",
+      "extraction_state": "archive_in_place",
+      "attempt_evidence": "results/final_data_completion/a15_openadmet_endpoint_reconciliation.json"
+    },
+    {
+      "dataset_id": "A15",
+      "resource": "README.md",
+      "status": "publisher_verified",
+      "expected_files": 1,
+      "actual_files": 1,
+      "expected_bytes": 9622,
+      "local_bytes": 9622,
+      "local_path": "output/测试集.zip#A15_OpenADMET_CYP/README_upstream.md",
+      "sha256": "8dafcfc7bb5f88a37c0ec79dcb5271067b6a2137f134b4410b3898aae82816ab",
+      "publisher_checksum": "md5:2ae66359ba460dcaa692e3dbcd97bbed",
+      "official_link": "https://zenodo.org/api/records/21450795/files/README.md/content",
+      "verification": "Publisher MD5, archive member CRC and SHA-256 verified",
+      "extraction_state": "archive_in_place",
+      "attempt_evidence": "results/final_data_completion/a15_openadmet_endpoint_reconciliation.json"
+    },
     {
       "dataset_id": "A15",
       "resource": "OpenADMET CYP",

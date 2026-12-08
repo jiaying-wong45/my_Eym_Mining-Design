@@ -1,0 +1,103 @@
+{
+  "dataset_id": "A12",
+  "original_workbook": "output/测试集.zip#A12_CATNIP_BioCatSet1/raw/SI_EnzymeTable_10012024.xlsx",
+  "workbook_public_url": "https://huggingface.co/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/raw_data/SI_EnzymeTable_10012024.xlsx",
+  "workbook_sha256": "0dc60393c938bd89a758f9d4f8cda4bf6e9b38cb353de89ffb433a5f85c674f9",
+  "sheet_audit": {
+    "Enzyme Table": {
+      "rows": 372,
+      "columns": 12,
+      "long_sequence_like_cells": 0
+    },
+    "alignment_scores": {
+      "rows": 14469,
+      "columns": 3,
+      "long_sequence_like_cells": 0
+    },
+    "Oxidation": {
+      "rows": 317,
+      "columns": 374,
+      "long_sequence_like_cells": 0
+    },
+    "Desaturation": {
+      "rows": 315,
+      "columns": 378,
+      "long_sequence_like_cells": 0
+    },
+    "Demethylation": {
+      "rows": 315,
+      "columns": 148,
+      "long_sequence_like_cells": 0
+    },
+    "Rearrangement": {
+      "rows": 315,
+      "columns": 368,
+      "long_sequence_like_cells": 0
+    }
+  },
+  "unique_panel_ids": 314,
+  "unresolved_ids_with_exact_panel_row": 163,
+  "assay_rows_with_identity_evidence": 356,
+  "panel_repositories": {
+    "UniProt": 138,
+    "JGI / UniProt": 4,
+    "JGI": 14,
+    "ASR": 4,
+    "genbank": 2,
+    "PATRIC": 1
+  },
+  "exact_constructs_recovered": 0,
+  "source_repository_probes": [
+    {
+      "url": "https://api.github.com/repos/gomesgroup/catnip/commits?path=catnip%2Fbackend%2Fenzyme_sequences.csv&per_page=10",
+      "entries": 0,
+      "branches": [],
+      "local_path": "results/final_data_completion/source_checks/A12_sequences_backend_history.json",
+      "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d"
+    },
+    {
+      "url": "https://api.github.com/repos/gomesgroup/catnip/commits?path=catnip%2Fworker%2FDataInput%2FEnzyme_Sequences.fasta&per_page=10",
+      "entries": 0,
+      "branches": [],
+      "local_path": "results/final_data_completion/source_checks/A12_aligned_fasta_history.json",
+      "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d"
+    },
+    {
+      "url": "https://api.github.com/repos/gomesgroup/catnip/releases",
+      "entries": 0,
+      "branches": [],
+      "local_path": "results/final_data_completion/source_checks/A12_author_release_list.json",
+      "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d"
+    },
+    {
+      "url": "https://api.github.com/repos/gomesgroup/catnip/branches?per_page=100",
+      "entries": 1,
+      "branches": [
+        "main"
+      ],
+      "local_path": "results/final_data_completion/source_checks/A12_author_branches.json",
+      "sha256": "162f276579a991419d184c1665a2fba93319b7976213065a76e2183882df68b4"
+    }
+  ],
+  "author_sequence_asset_transfers": [
+    {
+      "resource": "catnip/backend/enzyme_sequences.csv",
+      "official_link": "https://raw.githubusercontent.com/gomesgroup/catnip/7856b59840c2bd2aeaa156ec3a2826e5d862234d/catnip/backend/enzyme_sequences.csv",
+      "http_status": 404,
+      "error_response_bytes": 14,
+      "downloaded": false,
+      "response_headers_sha256": "8060bd9fea2e3c324466c0090134ac9370de3fab979ed1136e697d7b3a3711c5"
+    },
+    {
+      "resource": "catnip/worker/DataInput/Enzyme_Sequences.fasta",
+      "official_link": "https://raw.githubusercontent.com/gomesgroup/catnip/7856b59840c2bd2aeaa156ec3a2826e5d862234d/catnip/worker/DataInput/Enzyme_Sequences.fasta",
+      "http_status": 404,
+      "error_response_bytes": 14,
+      "downloaded": false,
+      "response_headers_sha256": "3a2bd77fbfc592ae3d7fa91223de72a73e3eb5737cedd9889c074e16e79eaca4"
+    }
+  ],
+  "crosswalk_path": "results/final_data_completion/a12_assay_construct_source_mapping.csv",
+  "crosswalk_sha256": "2232ad9cabe67304acf76b6d87004a83beccee3d03b18aa3eb7bcb1a8f66d89e",
+  "outcome": "Author workbook establishes the source panel ID. The construct sequence is still unverified."
+}

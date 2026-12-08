@@ -1,0 +1,58 @@
+{
+  "dataset_id": "A15",
+  "publisher_source": "https://zenodo.org/records/21450795",
+  "source_assets": [
+    {
+      "file": "reactivity.tsv",
+      "local_path": "output/测试集.zip#A15_OpenADMET_CYP/reactivity.tsv",
+      "bytes": 336928,
+      "official_link": "https://zenodo.org/api/records/21450795/files/reactivity.tsv/content",
+      "publisher_checksum": "md5:a6627aeaf900dba2825c484deac95f03",
+      "sha256": "efca9d85202f215edeb929d3786693359589ea83071a3ebcbe1de79318e24834",
+      "publisher_git_blob": "63f7a982c03ae6df82e6c9a8774bdae082f26177",
+      "hf_current_revision_url": "https://huggingface.co/datasets/openadmet/Octant_CYP_inhibition_reactivity_blog_release/blob/96dc1cceaa545a22041d1e16a9c2524a658403f8/reactivity.tsv"
+    },
+    {
+      "file": "reactivity_wells.tsv",
+      "local_path": "output/测试集.zip#A15_OpenADMET_CYP/reactivity_wells.tsv",
+      "bytes": 3417381,
+      "official_link": "https://zenodo.org/api/records/21450795/files/reactivity_wells.tsv/content",
+      "publisher_checksum": "md5:a7d12cb3a7c156000c31150f618bd0bb",
+      "sha256": "967c9589e19bc91d8a731adaa8feae038419d57bffe560be8242db87108d008f",
+      "publisher_git_blob": "e7fea47f94e963748bc8f3d0c7f7e76544cf785e",
+      "hf_current_revision_url": "https://huggingface.co/datasets/openadmet/Octant_CYP_inhibition_reactivity_blog_release/blob/96dc1cceaa545a22041d1e16a9c2524a658403f8/reactivity_wells.tsv"
+    },
+    {
+      "file": "README.md",
+      "local_path": "output/测试集.zip#A15_OpenADMET_CYP/README_upstream.md",
+      "bytes": 9622,
+      "official_link": "https://zenodo.org/api/records/21450795/files/README.md/content",
+      "publisher_checksum": "md5:2ae66359ba460dcaa692e3dbcd97bbed",
+      "sha256": "8dafcfc7bb5f88a37c0ec79dcb5271067b6a2137f134b4410b3898aae82816ab"
+    }
+  ],
+  "hf_revision": "96dc1cceaa545a22041d1e16a9c2524a658403f8",
+  "published_metadata_obtained_via_public_mirror": true,
+  "historical_path_only_rename": "https://huggingface.co/datasets/openadmet/Octant_CYP_inhibition_reactivity_blog_release/blob/3d31264bcc9358e04eea705aa03e2e6fa139ce23/reactivity_processed.tsv",
+  "matched_well_rows": 19344,
+  "matched_assay_pairs": 2446,
+  "well_rows_by_condition": {
+    "control": 9644,
+    "treatment": 9700
+  },
+  "reconstructed_author_values": {
+    "control": 2446,
+    "treatment": 2446,
+    "log10_control": 2446,
+    "log10_treatment": 2446,
+    "log10fc": 2446,
+    "log2fc": 2446,
+    "pct_remaining": 2446
+  },
+  "uncapped_percent_remaining_above_100": 996,
+  "endpoint_arithmetic": "Control and treatment are arithmetic means. Logs use +1. Percent remaining uses the raw ratio.",
+  "source_labels_or_values_changed": false,
+  "products_inferred": false,
+  "arithmetic_table_path": "results/final_data_completion/a15_well_to_reactivity_arithmetic.csv",
+  "arithmetic_table_sha256": "068a5230be10807bf5a8abfdc92216bebf28c2e9a74dd4d9bd128937a212f6a8"
+}
