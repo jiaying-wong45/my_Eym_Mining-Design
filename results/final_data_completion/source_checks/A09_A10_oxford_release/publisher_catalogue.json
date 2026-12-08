@@ -1,0 +1,14 @@
+{
+  "@type": "DataDownload",
+  "name": "GTPredict_All_Data.zip",
+  "contentUrl": "https://ora.ox.ac.uk/objects/uuid:1b174bc0-4058-4057-8db4-59872c2b6d99/files/m96be5eb9bc4eb0b793297dba9e166051",
+  "contentSize": "210014856",
+  "encodingFormat": "zip",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "ARK",
+    "value": "ark:/29072/ora_1b174bc0405840578db459872c2b6d99/files/m96be5eb9bc4eb0b793297dba9e166051",
+    "url": "https://n2t.net/ark:/29072/ora_1b174bc0405840578db459872c2b6d99/files/m96be5eb9bc4eb0b793297dba9e166051"
+  },
+  "dataset_doi": "10.5287/bodleian:zg5195kaE"
+}

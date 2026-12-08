@@ -1,0 +1,61 @@
+{
+  "official_archive": "https://ora.ox.ac.uk/objects/uuid:1b174bc0-4058-4057-8db4-59872c2b6d99/files/m96be5eb9bc4eb0b793297dba9e166051",
+  "archive_attempts": [
+    {
+      "requested_range": "25260017-25264112",
+      "http_status": 200,
+      "content_range_returned": false,
+      "received_bytes": 8192,
+      "curl_exit": 63,
+      "reason": "Server ignored the range. The diagnostic probe stopped at its size limit."
+    },
+    {
+      "http_status": 200,
+      "received_bytes": 46614325,
+      "elapsed_seconds": 280.015,
+      "curl_exit": 28,
+      "reason": "Client deadline expired. Partial bytes retained in GTPredict_All_Data.first_attempt.partial."
+    },
+    {
+      "http_status": 200,
+      "received_bytes": 210014856,
+      "elapsed_seconds": 1030.301,
+      "curl_exit": 0,
+      "reason": "Full transfer completed with a longer deadline."
+    }
+  ],
+  "publisher_supplement": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41589-018-0154-9/MediaObjects/41589_2018_154_MOESM1_ESM.pdf",
+  "supplement_attempts": [
+    {
+      "route": "static-content.springer-cdn.net",
+      "received_bytes": 0,
+      "curl_exit": 6,
+      "reason": "Host could not resolve."
+    },
+    {
+      "http_status": 200,
+      "received_bytes": 25000000,
+      "curl_exit": 63,
+      "reason": "Initial probe stopped at its size limit."
+    },
+    {
+      "requested_range": "25000000-",
+      "http_status": 200,
+      "received_bytes": 0,
+      "curl_exit": 33,
+      "reason": "Range continuation was not honored. The partial file was retained."
+    },
+    {
+      "http_status": 200,
+      "received_bytes": 55064427,
+      "curl_exit": 0,
+      "reason": "Full PDF transfer completed."
+    }
+  ],
+  "author_manuscript": {
+    "url": "https://eprints.whiterose.ac.uk/id/eprint/139200/1/20094_2_merged_1534342474.pdf",
+    "http_status": 200,
+    "received_bytes": 2661387,
+    "curl_exit": 0
+  }
+}

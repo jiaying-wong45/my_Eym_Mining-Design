@@ -1,0 +1,92 @@
+{
+  "status": "verified_downloaded",
+  "official_link": "https://ora.ox.ac.uk/objects/uuid:1b174bc0-4058-4057-8db4-59872c2b6d99/files/m96be5eb9bc4eb0b793297dba9e166051",
+  "bytes": 210014856,
+  "sha256": "e03114fface09af5c6cc4a0308a66e8fb8d1beb0ee51b59c5a743fa479d9575e",
+  "publisher_size_verified": true,
+  "publisher_checksum_available": false,
+  "zip_member_crcs_verified": true,
+  "members": 300,
+  "workbooks": [
+    {
+      "member": "GTPredict_All_Data/Arabidopsis dataset/Acceptor Activity Plots with Tree.xls",
+      "bytes": 424960,
+      "sha256": "4503aa6987eaec7dad6d0b96fead5613d169730e7e2952b3605ff110e0f45e30",
+      "crc32": "2e319f50",
+      "matches_cached_workbook": true
+    },
+    {
+      "member": "GTPredict_All_Data/Arabidopsis dataset/Donor Activity Plots with Tree.xls",
+      "bytes": 321024,
+      "sha256": "b54b1272914561a5bf3e2530fe31ddaa8c90462c2d11bb031286de6a17cb3601",
+      "crc32": "ca40b3fe",
+      "matches_cached_workbook": true
+    }
+  ],
+  "nested_zip_members_verified": {
+    "GTPredict_All_Data/GTPredict_exe_only.zip": 51
+  },
+  "member_extension_counts": {
+    "": 9,
+    ".asv": 2,
+    ".c": 6,
+    ".ctf": 3,
+    ".db": 1,
+    ".doc": 113,
+    ".docx": 6,
+    ".ds_store": 8,
+    ".exe": 4,
+    ".fig": 7,
+    ".flv": 2,
+    ".m": 14,
+    ".ppt": 75,
+    ".txt": 28,
+    ".xls": 5,
+    ".xlsx": 16,
+    ".zip": 1
+  },
+  "historical_acceptor_linked_cells": 4823,
+  "historical_acceptor_unresolved_cells": 91,
+  "archive_path": "results/final_data_completion/source_checks/A09_A10_oxford_release/GTPredict_All_Data.zip",
+  "documents": [
+    {
+      "official_link": "https://eprints.whiterose.ac.uk/id/eprint/139200/1/20094_2_merged_1534342474.pdf",
+      "local_path": "results/final_data_completion/source_checks/A09_A10_oxford_release/yang2018_author_manuscript.pdf",
+      "name": "yang2018_author_manuscript.pdf",
+      "pages": 50,
+      "bytes": 2661387,
+      "sha256": "0d719e3099a70bc73e9de9eaedea986c8f245cebe0173a9fed2b2d566ae30547",
+      "etag_verified_md5": null,
+      "supplementary_figure_13_pdf_page": null
+    },
+    {
+      "official_link": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41589-018-0154-9/MediaObjects/41589_2018_154_MOESM1_ESM.pdf",
+      "local_path": "results/final_data_completion/source_checks/A09_A10_oxford_release/41589_2018_154_MOESM1_ESM.pdf",
+      "name": "41589_2018_154_MOESM1_ESM.pdf",
+      "pages": 41,
+      "bytes": 55064427,
+      "sha256": "b45054e67df6756de61f93fc661bf31424eccfd3cbfbb40bcef1cf8fb1bde354",
+      "etag_verified_md5": "6526ed9b24d7cd2fea19ea40eb79fe10",
+      "supplementary_figure_13_pdf_page": 34
+    }
+  ],
+  "a10_external_medicago_audit": {
+    "author_workbook_member": "GTPredict_All_Data/Extending GT-Predict initial results/Medicago_GT-Predict.xlsx",
+    "author_workbook_sha256": "3af2c62d4afd7ff0e87fdf52aab755de62513c80a242c08e77638376fe6b87d8",
+    "measured_rows": 39,
+    "detected": 15,
+    "not_detected": 24,
+    "matched_frozen_a10_substrate_number_and_exact_name": 22,
+    "matched_frozen_a10_native_detections": 12,
+    "rows_with_identity_not_joined": 17,
+    "author_figure_confusion_counts": {
+      "TP": 13,
+      "FP": 1,
+      "FN": 2,
+      "TN": 23
+    },
+    "historical_a10_labels_modified": false,
+    "output": "results/final_data_completion/source_checks/A09_A10_oxford_release/medicago_external_label_audit.csv",
+    "output_sha256": "789ea8139dff4ba42dd0f2c3dc546d1c6f7aa771aeb766b01543cb3f7e379b8d"
+  }
+}

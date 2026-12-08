@@ -17,6 +17,7 @@ from tools.final_resource_esterase import ARTICLE as ESTERASE_DOI
 from tools.final_resource_organizyme import RECEIPT as ORGANIZYME_RELEASE
 from tools.final_resource_ppest import CSIRO_API
 from tools.final_resource_reactzyme_splits import RECEIPT as REACTZYME_SPLITS_RECEIPT
+from tools.final_resource_yang_release import ARCHIVE_NAME as OXFORD_GT_ARCHIVE, OUTPUT as OXFORD_GT_RELEASE
 
 
 PUBLIC = {'D01': 'https://zenodo.org/records/13635807',
@@ -117,6 +118,54 @@ def source_file_check(path, receipt):
     if suffix == '.tsv' and b'\t' in head.partition(b'\n')[0]:
         return 'Tab-delimited header verified'
     raise ValueError(f'Unexpected cached source content for {suffix}')
+
+
+def oxford_gt_resources():
+    receipt_path = OXFORD_GT_RELEASE / 'archive_verification.json'
+    release = load(receipt_path, {})
+    if not release:
+        return []
+    archive = ROOT / release['archive_path']
+    if (not release['publisher_size_verified'] or not release['zip_member_crcs_verified']
+            or archive.stat().st_size != release['bytes'] or digest(archive) != release['sha256']):
+        raise ValueError('Oxford GT-Predict archive differs from its verified receipt')
+    receipt = rel(receipt_path) + ' | ' + rel(OXFORD_GT_RELEASE / 'download_attempts.json')
+    resources = []
+    for dataset, book in zip(('A10', 'A09'), release['workbooks'], strict=True):
+        resources.append({'dataset_id': dataset, 'resource': archive.name, 'official_link': release['official_link'],
+            'local_path': rel(archive), 'expected_bytes': release['bytes'], 'local_bytes': release['bytes'],
+            'sha256': release['sha256'], 'expected_files': 1, 'actual_files': 1, 'status': 'verified_downloaded',
+            'extraction_state': 'archive_in_place', 'attempt_evidence': receipt,
+            'verification': f"Publisher byte count and {release['members']} ZIP member CRCs verified",
+            'reason': 'Shared Oxford author release for A09 and A10'})
+        resources.append({'dataset_id': dataset, 'resource': PurePosixPath(book['member']).name,
+            'official_link': release['official_link'], 'local_path': rel(archive) + '#' + book['member'],
+            'local_bytes': book['bytes'], 'sha256': book['sha256'], 'expected_files': 1, 'actual_files': 1,
+            'status': 'verified_complete_archive_member', 'extraction_state': 'archive_in_place',
+            'verification': 'CRC verified and bytes match the earlier standalone author workbook', 'attempt_evidence': receipt})
+        for item in release.get('documents', []):
+            path = ROOT / item['local_path']
+            if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+                raise ValueError(f'Oxford study PDF differs from its verified receipt: {path.name}')
+            verification = f"{item['pages']} PDF pages decoded and SHA-256 verified"
+            if item['etag_verified_md5']:
+                verification += '; publisher ETag matches MD5'
+            resources.append({'dataset_id': dataset, 'resource': item['name'], 'official_link': item['official_link'],
+                'local_path': item['local_path'], 'local_bytes': item['bytes'], 'sha256': item['sha256'],
+                'expected_files': 1, 'actual_files': 1, 'status': 'verified_publisher_document',
+                'extraction_state': 'standalone PDF', 'verification': verification, 'attempt_evidence': receipt})
+    external = release.get('a10_external_medicago_audit')
+    if external:
+        path = ROOT / external['output']
+        if digest(path) != external['output_sha256']:
+            raise ValueError('A10 external validation label audit differs from the verified receipt')
+        resources.append({'dataset_id': 'A10', 'resource': 'Independent Medicago author validation workbook',
+            'official_link': release['official_link'], 'local_path': rel(archive) + '#' + external['author_workbook_member'],
+            'sha256': external['author_workbook_sha256'], 'expected_files': 1, 'actual_files': 1,
+            'status': 'verified_complete_archive_member', 'extraction_state': 'archive_in_place',
+            'verification': 'Measured and predicted cells distinguished; external figure confusion counts reproduced',
+            'attempt_evidence': receipt, 'reason': 'External author validation experiment; frozen A10 labels preserved'})
+    return resources
 
 
 def esibank_release_resources():
@@ -230,7 +279,7 @@ def associate(path):
 def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
-    resources = esibank_release_resources()
+    resources = esibank_release_resources() + oxford_gt_resources()
     esterase_sources = load(ESTERASE_SOURCE_RECEIPT, {})
     if esterase_sources:
         for item in esterase_sources['verified_metadata_and_code'] + esterase_sources['verified_pdb_structures']:
@@ -892,6 +941,8 @@ def all_inventory(resources):
                'check_state': row['inspection'], 'availability': 'verified_local_archive_member', 'extracted': False}
     seen = set()
     shared = {'D02-D03_EnzymeCAGE_dataset.zip': 'D02|D03', 'A14_cyp_reference_current.tsv': 'A14|A15',
+              OXFORD_GT_ARCHIVE: 'A09|A10', 'yang2018_author_manuscript.pdf': 'A09|A10',
+              '41589_2018_154_MOESM1_ESM.pdf': 'A09|A10',
               'D04_springer_MOESM1.pdf': 'A11|D04', 'D04_springer_MOESM2.pdf': 'A11|D04',
               **{name: 'D02|D03' for name in ('cage_ckpts_drive.zip', 'cage_repo.zip', 'esmc_600m_2024_12_v0.pth',
                                              *(f'cage_seed{seed}.pth' for seed in range(40, 45)))}}
@@ -1527,6 +1578,18 @@ def main():
             '5DJ3 的 RCSB 条目分辨率为 2.227 Å，作者表给出 2.30 Å。两项值均已保存。'
             'ACS 补充 PDF 的文件请求仍受阻，班戈大学作者副本可在线查阅。'
             '逐格核验及下载证据见 `a01_esterase_activity_units.json` 和 `source_checks/A01_publisher_supplement_receipt.json`。', ''])
+    oxford = load(OXFORD_GT_RELEASE / 'archive_verification.json', {})
+    if oxford:
+        report.extend(['## A09 与 A10 牛津大学原版发布包', '',
+            f"已下载共享归档，大小 {oxford['bytes']:,} 字节，与机构目录一致。"
+            f"全部 {oxford['members']} 个文件通过 ZIP CRC 检查。"
+            '两份原始工作簿与此前本地校验本一致。归档包含原版软件和验证资料。', ''])
+        if external := oxford.get('a10_external_medicago_audit'):
+            report.extend([f"原版 Medicago 外部验证工作簿保留 {external['measured_rows']} 条实测记录，"
+                f"其中 {external['detected']} 条检出及 {external['not_detected']} 条未检出。"
+                f"按编号及原名与冻结 A10 表匹配 {external['matched_frozen_a10_substrate_number_and_exact_name']} 条。"
+                '外部实验单独保留，原冻结标签保持原样。'
+                '出版方补充 PDF 的大小、MD5 和 41 页内容均已核验。', ''])
     if run.get('A14_native_only_structure_rows_audited'):
         report.extend([
             f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"
