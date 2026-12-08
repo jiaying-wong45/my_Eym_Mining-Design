@@ -41,12 +41,42 @@
   },
   {
     "dataset_id": "D04",
+    "resource": "morgan_fingerprint.npy",
+    "path": "output/P0-benchmarks/archives/EZSpecificity/full_author_drive/morgan_fingerprint.npy",
+    "url": "https://drive.usercontent.google.com/download?id=1G-syhZkgcMrI7AUZ_NTpOVDmmUUtaedC&export=download&confirm=t",
+    "bytes": 324690048,
+    "sha256": "11c6b8ba55fcae61974feba70da3ae4a310662b12cee8e073488c48e915bb511",
+    "publisher_crc32c": "crc32c=JUQFrA==",
+    "verification": "Google Drive object length and CRC32C matched; local SHA-256 recorded"
+  },
+  {
+    "dataset_id": "D04",
     "resource": "reaction_features.lmdb",
     "path": "output/P0-benchmarks/archives/EZSpecificity/full_author_drive/reaction_features.lmdb",
     "url": "https://drive.usercontent.google.com/download?id=1TUH68lllGPvZ11lUM8TigbX4XC-Pz3pf&export=download&confirm=t",
     "bytes": 206630912,
     "sha256": "117507859314d15800b2892b2e71a9d0a4e8c77418d2f512b8b8c3e9f484c44d",
     "publisher_crc32c": "crc32c=ToqSRg==",
+    "verification": "Google Drive object length and CRC32C matched; local SHA-256 recorded"
+  },
+  {
+    "dataset_id": "D04",
+    "resource": "sequence_features.lmdb",
+    "path": "output/P0-benchmarks/archives/EZSpecificity/full_author_drive/sequence_features.lmdb",
+    "url": "https://drive.usercontent.google.com/download?id=1fiH2ORGrEcED-ZLL2rWzG0OS211bkRHl&export=download&confirm=t",
+    "bytes": 319324160,
+    "sha256": "bdb9da81807dcb1fddf9e9e0cf19ca3b6703955a25c6625018b5e49187cf8e88",
+    "publisher_crc32c": "crc32c=IkSBlQ==",
+    "verification": "Google Drive object length and CRC32C matched; local SHA-256 recorded"
+  },
+  {
+    "dataset_id": "D04",
+    "resource": "2023_brenda.tar.gz author structure archive",
+    "path": "output/P0-benchmarks/archives/EZSpecificity/full_author_drive/2023_brenda.tar.gz",
+    "url": "https://drive.usercontent.google.com/download?id=1plXDdyUssH1W5UcZpALAVYY2U3IoCuRT&export=download&confirm=t",
+    "bytes": 1981045363,
+    "sha256": "7adf7e588c70b2ae6f41912d46f80313e87234dc7795824b6a9ac1914154f1b8",
+    "publisher_crc32c": "crc32c=7q5iNw==",
     "verification": "Google Drive object length and CRC32C matched; local SHA-256 recorded"
   }
 ]
