@@ -3,8 +3,8 @@
   "official_reference": "https://drive.google.com/drive/folders/1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev",
   "summary": {
     "数据集": "A11",
-    "原始数据及档案内文件": 14,
-    "配套下载和证据项": 13,
+    "原始数据及档案内文件": 18,
+    "配套下载和证据项": 17,
     "实验记录": 664,
     "作者评估范围": "",
     "确证实验序列": 664,
@@ -104,6 +104,70 @@
       "extraction_state": "extracted",
       "verification": "Verified byte range and member CRC 5e8fd77e",
       "attempt_evidence": "results/final_data_completion/source_checks/esibank_zenodo_17129896/halos_verified_members/verified_members.json"
+    },
+    {
+      "dataset_id": "A11",
+      "resource": "README.md",
+      "official_link": "https://zenodo.org/records/22008070/files/README.md?download=1",
+      "local_path": "results/final_data_completion/source_checks/A11_review_zenodo_22008070/README.md",
+      "sha256": "91db71de0537a10e78a5af908d916d2367c1c79224fd0e31e4b7c8d279798f18",
+      "publisher_checksum": "md5:424c512b4aad68c93e5879e1bb5e39e4",
+      "status": "verified_downloaded",
+      "local_bytes": 4498,
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "verification": "Publisher MD5 and local SHA-256",
+      "attempt_evidence": "results/final_data_completion/halos_review_data_receipt.json",
+      "reason": "Independent review derived from the original HaloS experiments. Predicted values are not measurements."
+    },
+    {
+      "dataset_id": "A11",
+      "resource": "all_model_result.csv",
+      "official_link": "https://zenodo.org/records/22008070/files/all_model_result.csv?download=1",
+      "local_path": "results/final_data_completion/source_checks/A11_review_zenodo_22008070/all_model_result.csv",
+      "sha256": "764af9ff2d7bde717e469b801a4cb66307c1c974111e5db183b7301a8fb36638",
+      "publisher_checksum": "md5:165a8571bdf67c75ce914025e5dbe946",
+      "status": "verified_downloaded",
+      "local_bytes": 484619,
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "verification": "Publisher MD5 and local SHA-256",
+      "attempt_evidence": "results/final_data_completion/halos_review_data_receipt.json | results/final_data_completion/source_checks/official_resource_alternative/receipt.json",
+      "reason": "Independent review derived from the original HaloS experiments. Predicted values are not measurements."
+    },
+    {
+      "dataset_id": "A11",
+      "resource": "fig3_all_model.ipynb",
+      "official_link": "https://zenodo.org/records/22008070/files/fig3_all_model.ipynb?download=1",
+      "local_path": "results/final_data_completion/source_checks/A11_review_zenodo_22008070/fig3_all_model.ipynb",
+      "sha256": "20fa89e73780175ae50937156b0ae71444a0fd75b69af87ae4ce53c8caac8aee",
+      "publisher_checksum": "md5:f70cb366f9d3db73882eb1db9c6adc7b",
+      "status": "verified_downloaded",
+      "local_bytes": 274706,
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "verification": "Publisher MD5 and local SHA-256",
+      "attempt_evidence": "results/final_data_completion/halos_review_data_receipt.json",
+      "reason": "Independent review derived from the original HaloS experiments. Predicted values are not measurements."
+    },
+    {
+      "dataset_id": "A11",
+      "resource": "halogenase_experiment_yes_pairs.csv",
+      "official_link": "https://huggingface.co/datasets/ryan-aiforge/enzyme-kinetics-feasibility-analysis/resolve/b9f4e6fc0fcc32a16d7ad31a83cfd7b71dd2b01a/halogenase_experiment_yes_pairs.csv",
+      "local_path": "results/final_data_completion/source_checks/A11_review_zenodo_22008070/halogenase_experiment_yes_pairs.csv",
+      "sha256": "2cacd21e43d0de4c7567584d27cf5517681244492d9198c103fd39d0343faabd",
+      "publisher_checksum": "git:437bb8360b9f837b80aef4a1d36882fadc31a1e9",
+      "status": "verified_downloaded",
+      "local_bytes": 104138,
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "verification": "Pinned Hub file Git blob and local SHA-256",
+      "attempt_evidence": "results/final_data_completion/halos_review_data_receipt.json",
+      "reason": "Independent review derived from the original HaloS experiments. Predicted values are not measurements."
     },
     {
       "dataset_id": "A11",
@@ -220,7 +284,7 @@
     "resource": "A11_HaloS_source_listing.html",
     "status": "source_metadata_requires_review",
     "official_link": "https://drive.google.com/embeddedfolderview?id=1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev",
-    "attempt_evidence": "results/final_data_completion/source_checks/official_endpoint_recheck.json | results/final_data_completion/source_checks/archive_directory_alternate_attempts.json | results/final_data_completion/source_checks/public_asset_endpoint_recheck.json | results/final_data_completion/source_checks/resource_endpoint_continuation.json",
-    "reason": "Latest official recheck: connection_timeout (curl=28); alternate archival lookup curl=28; direct and alternate endpoint recheck: curl=28 (2); follow-up: curl=28"
+    "attempt_evidence": "results/final_data_completion/source_checks/official_endpoint_recheck.json | results/final_data_completion/source_checks/archive_directory_alternate_attempts.json | results/final_data_completion/source_checks/official_resource_alternative/receipt.json | results/final_data_completion/source_checks/public_asset_endpoint_recheck.json | results/final_data_completion/source_checks/resource_endpoint_continuation.json",
+    "reason": "Latest official recheck: connection_timeout (curl=28); alternate archival lookup curl=28; Connection timed out before response headers; no original directory listing received.; direct and alternate endpoint recheck: curl=28 (2); follow-up: curl=28"
   }
 }

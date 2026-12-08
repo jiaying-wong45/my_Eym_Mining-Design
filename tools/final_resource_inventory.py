@@ -61,9 +61,11 @@ ESIBANK_FULL_CONFIG = OUTPUT / 'esibank_config_feature_inventory_receipt.json'
 ESIBANK_DEMO_OVERLAP = OUTPUT / 'esibank_author_demo_a04_overlap.json'
 HALOS_KEYS = OUTPUT / 'halos_original_split_key_audit.json'
 HALOS_EXPERIMENT = OUTPUT / 'halos_experiment_scope_receipt.json'
+HALOS_REVIEW = OUTPUT / 'halos_review_data_receipt.json'
 ESIBANK_ORIGINAL_ARTICLE = SOURCE_CHECKS / 'A11_D04_primary_paper/verified_receipt.json'
 ESIBANK_SPLIT_INTEGRITY = OUTPUT / 'esibank_split_integrity_receipt.json'
 ORIGINAL_ACCESS_RECHECK = SOURCE_CHECKS / 'original_access_recheck/receipt.json'
+OFFICIAL_ALTERNATE_ACCESS = SOURCE_CHECKS / 'official_resource_alternative/receipt.json'
 D04_PROVIDER_RECHECK = SOURCE_CHECKS / 'D04_public_provider_recheck.json'
 YANG_DONOR_FIGURE_RECEIPT = OUTPUT / 'a09_yang_donor_figure_receipt.json'
 YANG_ACCEPTOR_FIGURE_RECEIPT = OUTPUT / 'a10_yang_acceptor_figure_receipt.json'
@@ -259,6 +261,24 @@ def verified_halos_experiment():
                   or digest(ROOT / audit['frozen_observations']) != audit['frozen_observations_sha256']
                   or audit['frozen_observations_modified']):
         raise ValueError('HaloS publication crosswalk, overlap evidence or frozen labels differ from the receipt')
+    return audit
+
+
+def verified_halos_review():
+    audit = load(HALOS_REVIEW, {})
+    if not audit:
+        return {}
+    hub = audit['hub_positive_subset']
+    for file in (*audit['verified_downloads'], hub):
+        path = ROOT / file['local_path']
+        if path.stat().st_size != file['bytes'] or digest(path) != file['sha256']:
+            raise ValueError(f"HaloS review file differs from its receipt: {file['resource']}")
+    for receipt in (audit, hub):
+        if digest(ROOT / receipt['crosswalk']) != receipt['crosswalk_sha256']:
+            raise ValueError('The HaloS review crosswalk differs from its receipt')
+    if (digest(ASSAYS) != audit['original_assay_archive_sha256'] or audit['replaces_original_archive']
+            or audit['predictions_run'] or audit['original_labels_modified']):
+        raise ValueError('Review artifacts cannot certify an altered original archive or a new inference run')
     return audit
 
 
@@ -614,6 +634,18 @@ def current_resources():
     resources = (esibank_release_resources() + oxford_gt_resources() + olea_release_resources()
                  + bkace_resources() + aminotransferase_resources() + gao_resources()
                  + huang_primary_resources() + lewis_primary_resources() + black_index_resources())
+    if review := verified_halos_review():
+        for file in (*review['verified_downloads'], review['hub_positive_subset']):
+            verification = ('Publisher MD5 and local SHA-256' if 'publisher_md5' in file
+                            else 'Pinned Hub file Git blob and local SHA-256')
+            checksum = (f"md5:{file['publisher_md5']}" if 'publisher_md5' in file else f"git:{file['git_blob_sha1']}")
+            resources.append({'dataset_id': 'A11', 'resource': file['resource'], 'official_link': file['official_link'],
+                'local_path': file['local_path'], 'sha256': file['sha256'], 'publisher_checksum': checksum,
+                'status': 'verified_downloaded', 'local_bytes': file['bytes'],
+                'expected_files': 1, 'actual_files': 1, 'extraction_state': 'standalone',
+                'verification': verification, 'attempt_evidence': rel(HALOS_REVIEW), 'reason': review['relationship']})
+            if file['resource'] == 'all_model_result.csv' and OFFICIAL_ALTERNATE_ACCESS.is_file():
+                resources[-1]['attempt_evidence'] += ' | ' + rel(OFFICIAL_ALTERNATE_ACCESS)
     halos_keys = verified_halos_keys()
     if halos_keys:
         for store in halos_keys['feature_stores']:
@@ -1292,7 +1324,11 @@ def corroborate_failed_asset_sources(resources):
     for attempt in load(SUPPLEMENT_ALTERNATE_ROUTES, []):
         alternatives[attempt['dataset_id'], attempt['resource']].append(attempt['http_status'])
     original_rechecks = {(item['dataset_id'], item['resource']): item for item in load(ORIGINAL_ACCESS_RECHECK, [])}
+    archive_retry = load(OFFICIAL_ALTERNATE_ACCESS, {}).get('D04_structure_archive', {})
     for row in resources:
+        if (row['dataset_id'], row['resource']) == (archive_retry.get('dataset_id'), archive_retry.get('resource')):
+            row['attempt_evidence'] += ' | ' + rel(OFFICIAL_ALTERNATE_ACCESS)
+            row['reason'] += '; ' + archive_retry['outcome']
         if followup := followups.get((row['dataset_id'], row['resource'])):
             row['attempt_evidence'] += ' | ' + rel(ORIGINAL_DOWNLOAD_FOLLOWUP)
             row['reason'] += '; ' + followup['outcome']
@@ -1633,6 +1669,7 @@ def main():
         'D04': '48 张原始划分表，计入跨折重复后 8,442,580 行', 'B02': '与 A05/A06 共享来源',
     }
     rechecks = {(row['dataset_id'], row['resource']): row for row in load(ENDPOINT_RECHECK, [])}
+    halos_directory_retry = load(OFFICIAL_ALTERNATE_ACCESS, {}).get('A11_official_directory', {})
     bkace = load(BKACE_RECEIPT, {})
     aminotransferase = load(A03_CURATOR_RECEIPT, {})
     gao_source = load(GAO_RECEIPT, {})
@@ -1764,6 +1801,9 @@ def main():
             if archive_lookup and archive_lookup['curl_exit'] != 0:
                 evidence += ' | ' + rel(extra)
                 reason += f"; alternate archival lookup curl={archive_lookup['curl_exit']}"
+            if d == halos_directory_retry.get('dataset_id'):
+                evidence += ' | ' + rel(OFFICIAL_ALTERNATE_ACCESS)
+                reason += '; ' + halos_directory_retry['outcome']
             gap = {'dataset_id': d, 'resource': TABLE_DOCUMENTS[d], 'status': 'source_metadata_requires_review',
                 'official_link': check['url'] if check else sources[d],
                 'attempt_evidence': evidence, 'reason': reason}
@@ -2376,6 +2416,17 @@ def main():
                 f"正文所报 {primary['article_scope_summary']['finetune_reported_top_1_novel_percent']}% Top-1 指标"
                 f"对应 {primary['article_scope_summary']['novel_subset_count']} 个新底物，不能套用到 624 或 664 条配对。"
                 '本次未复跑该指标。', ''])
+    if review := load(HALOS_REVIEW, {}):
+        hub = review['hub_positive_subset']
+        report.extend(['## A11 后续综述公开数据与原始标签核对', '',
+            f"已下载并校验 Zenodo 的 {len(review['verified_downloads'])} 个文件，以及综述作者固定 Hub 版本的阳性配对表。"
+            f"Zenodo 表内 {review['deposited_rows']} 条标签有 {review['review_rows_by_status'].get('agrees', 0)} 条"
+            '与原始表按完整序列和立体化学结构核对一致。'
+            f"其中 {review['review_rows_with_original_table_s9_pair']} 条对应论文补表 S9 的范围。", '',
+            f"Hub 阳性表与项目原始表全部 {hub['original_positive_rows']} 条阳性逐项比对，"
+            f"原始编号、完整序列、底物结构及标签均一致的有 {hub['exact_original_id_sequence_structure_label_matches']} 条。"
+            '已保存两份行号交叉表。综述所列动力学值属于模型输出，原始实验标签和冻结评测输入保持原样。'
+            'HaloS 原始 Drive 文件目录仍未获取。本轮无新增模型推理。见 `halos_review_data_receipt.json`。', ''])
     halos_keys = verified_halos_keys()
     if halos_keys:
         enzyme_comparison, substrate_comparison = halos_keys['same_offset_full_esibank_comparison']

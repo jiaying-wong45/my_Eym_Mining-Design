@@ -1,0 +1,31 @@
+{
+  "A11_official_directory": {
+    "dataset_id": "A11",
+    "resource": "A11_HaloS_source_listing.html",
+    "official_link": "https://drive.google.com/drive/folders/1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev",
+    "http_status": null,
+    "curl_exit": 28,
+    "returned_bytes": 0,
+    "outcome": "Connection timed out before response headers; no original directory listing received."
+  },
+  "D04_structure_archive": {
+    "dataset_id": "D04",
+    "resource": "2023_brenda.tar.gz author structure archive",
+    "official_link": "https://drive.usercontent.google.com/download?id=1plXDdyUssH1W5UcZpALAVYY2U3IoCuRT&export=download&confirm=t",
+    "requested_range": "0-65535",
+    "http_status": null,
+    "curl_exit": 28,
+    "returned_bytes": 0,
+    "outcome": "Connection timed out before response headers; no structure archive bytes received."
+  },
+  "A11_review_csv": {
+    "deposition_url": "https://zenodo.org/records/22008070/files/all_model_result.csv?download=1",
+    "first_transfer_curl_exit": 28,
+    "first_transfer_bytes": 466104,
+    "resume_http_status": 206,
+    "resume_content_range": "bytes 466104-484618/484619",
+    "resume_bytes": 18515,
+    "complete_bytes": 484619,
+    "publisher_md5": "165a8571bdf67c75ce914025e5dbe946"
+  }
+}

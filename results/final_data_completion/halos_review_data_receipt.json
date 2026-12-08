@@ -1,0 +1,64 @@
+{
+  "dataset_id": "A11",
+  "deposition_url": "https://zenodo.org/records/22008070",
+  "verified_downloads": [
+    {
+      "resource": "README.md",
+      "local_path": "results/final_data_completion/source_checks/A11_review_zenodo_22008070/README.md",
+      "bytes": 4498,
+      "publisher_md5": "424c512b4aad68c93e5879e1bb5e39e4",
+      "sha256": "91db71de0537a10e78a5af908d916d2367c1c79224fd0e31e4b7c8d279798f18",
+      "official_link": "https://zenodo.org/records/22008070/files/README.md?download=1"
+    },
+    {
+      "resource": "all_model_result.csv",
+      "local_path": "results/final_data_completion/source_checks/A11_review_zenodo_22008070/all_model_result.csv",
+      "bytes": 484619,
+      "publisher_md5": "165a8571bdf67c75ce914025e5dbe946",
+      "sha256": "764af9ff2d7bde717e469b801a4cb66307c1c974111e5db183b7301a8fb36638",
+      "official_link": "https://zenodo.org/records/22008070/files/all_model_result.csv?download=1"
+    },
+    {
+      "resource": "fig3_all_model.ipynb",
+      "local_path": "results/final_data_completion/source_checks/A11_review_zenodo_22008070/fig3_all_model.ipynb",
+      "bytes": 274706,
+      "publisher_md5": "f70cb366f9d3db73882eb1db9c6adc7b",
+      "sha256": "20fa89e73780175ae50937156b0ae71444a0fd75b69af87ae4ce53c8caac8aee",
+      "official_link": "https://zenodo.org/records/22008070/files/fig3_all_model.ipynb?download=1"
+    }
+  ],
+  "relationship": "Independent review derived from the original HaloS experiments. Predicted values are not measurements.",
+  "original_assay_archive": "output/测试集.zip",
+  "original_assay_archive_sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+  "deposited_rows": 626,
+  "deposited_labels": {
+    "yes": 101,
+    "no": 525
+  },
+  "unique_sequence_structure_pairs": 626,
+  "original_label_csv_rows": 664,
+  "review_rows_by_status": {
+    "agrees": 626
+  },
+  "original_rows_with_review_pair": 652,
+  "original_table_s9_rows_with_review_pair": 618,
+  "review_rows_with_original_table_s9_pair": 618,
+  "crosswalk": "results/final_data_completion/halos_review_label_crosswalk.csv",
+  "crosswalk_sha256": "52112c3cfbe30ffd843f1e7aaf242f8bd42e0655fe97c3698e222e49d9fa4751",
+  "hub_positive_subset": {
+    "resource": "halogenase_experiment_yes_pairs.csv",
+    "local_path": "results/final_data_completion/source_checks/A11_review_zenodo_22008070/halogenase_experiment_yes_pairs.csv",
+    "bytes": 104138,
+    "git_blob_sha1": "437bb8360b9f837b80aef4a1d36882fadc31a1e9",
+    "sha256": "2cacd21e43d0de4c7567584d27cf5517681244492d9198c103fd39d0343faabd",
+    "official_link": "https://huggingface.co/datasets/ryan-aiforge/enzyme-kinetics-feasibility-analysis/resolve/b9f4e6fc0fcc32a16d7ad31a83cfd7b71dd2b01a/halogenase_experiment_yes_pairs.csv",
+    "original_positive_rows": 118,
+    "exact_original_id_sequence_structure_label_matches": 118,
+    "matching_table_s9_rows": 107,
+    "crosswalk": "results/final_data_completion/halos_review_positive_crosswalk.csv",
+    "crosswalk_sha256": "dfda794b5172c8c67676ec333453d45d1d25466964fd3ed09b9adad9ae2018c8"
+  },
+  "replaces_original_archive": false,
+  "predictions_run": false,
+  "original_labels_modified": false
+}
