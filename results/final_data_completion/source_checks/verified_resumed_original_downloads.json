@@ -1,0 +1,52 @@
+[
+  {
+    "dataset_id": "D01",
+    "resource": "MAT original pretrained_weights.pt",
+    "verification": "Original publisher bytes verified against Google CRC32C",
+    "path": "output/P0-benchmarks/archives/ReactZyme/pretrained/pretrained_weights.pt",
+    "bytes": 168328332,
+    "sha256": "29a66847e989eda62bb37c470396c70f545b83945033d78a1eda8188ee38e317",
+    "publisher_crc32c": "crc32c=+KicGg==",
+    "url": "https://drive.usercontent.google.com/download?id=11-TZj8tlnD7ykQGliO9bCrySJNBnYD2k&export=download&confirm=t"
+  },
+  {
+    "dataset_id": "A11",
+    "resource": "A11_HaloS_source_listing.html",
+    "verification": "Official experiment folder title and 17 public entries verified",
+    "path": "results/final_data_completion/source_checks/resumed_download_channels/A11_author_listing.html",
+    "bytes": 13639,
+    "sha256": "c9c0423806cec4e79cfe30ff9cad074a56d0faf4be0d79a6ce89b52682712b14",
+    "directory_title": "experiment",
+    "links": 17,
+    "url": "https://drive.google.com/embeddedfolderview?id=1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev"
+  },
+  {
+    "dataset_id": "D04",
+    "resource": "Official ESIBank BRENDA source directory",
+    "path": "results/final_data_completion/source_checks/resumed_download_channels/D04_brenda_official_listing.html",
+    "bytes": 14332,
+    "sha256": "f6753cbcead593def9f0217d89e698be14152204678041d0bc1d4b3859111719",
+    "url": "https://drive.google.com/embeddedfolderview?id=1CvEiGhMJ11Rid8UWwunwK2OnupolZ02K",
+    "verification": "Official BRENDA folder title, 18 file or directory links and original feature names verified"
+  },
+  {
+    "dataset_id": "D04",
+    "resource": "Figure S17_SSN_Node_data.xlsx",
+    "path": "output/P0-benchmarks/archives/EZSpecificity/full_author_drive/Figure S17_SSN_Node_data.xlsx",
+    "url": "https://drive.usercontent.google.com/download?id=1RzvCDsxi7VLNM8qtdisGH8IOnNgymVFv&export=download&confirm=t",
+    "bytes": 70724,
+    "sha256": "7534833c7c1d916b8a0aaa079c32cdf88b464c70521f592ee008ca9588a80d24",
+    "publisher_crc32c": "crc32c=uIZfgg==",
+    "verification": "Google Drive object length and CRC32C matched; local SHA-256 recorded"
+  },
+  {
+    "dataset_id": "D04",
+    "resource": "reaction_features.lmdb",
+    "path": "output/P0-benchmarks/archives/EZSpecificity/full_author_drive/reaction_features.lmdb",
+    "url": "https://drive.usercontent.google.com/download?id=1TUH68lllGPvZ11lUM8TigbX4XC-Pz3pf&export=download&confirm=t",
+    "bytes": 206630912,
+    "sha256": "117507859314d15800b2892b2e71a9d0a4e8c77418d2f512b8b8c3e9f484c44d",
+    "publisher_crc32c": "crc32c=ToqSRg==",
+    "verification": "Google Drive object length and CRC32C matched; local SHA-256 recorded"
+  }
+]

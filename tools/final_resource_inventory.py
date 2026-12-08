@@ -81,6 +81,7 @@ YANG_ACCEPTOR_FIGURE_RECEIPT = OUTPUT / 'a10_yang_acceptor_figure_receipt.json'
 FLASHBIND_INDEX_RECEIPT = OUTPUT / 'esibank_flashbind_index_receipt.json'
 CATNIP_WORKBOOK_AUDIT = OUTPUT / 'a12_catnip_workbook_crosscheck_receipt.json'
 MODEL_DIRECTORY_FOLLOWUP = SOURCE_CHECKS / 'd01_d04_source_directory_followup.json'
+VERIFIED_ORIGINAL_DOWNLOADS = SOURCE_CHECKS / 'verified_resumed_original_downloads.json'
 RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed',
                           'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'}
 RESOURCE_MANIFEST_COLUMNS = ('dataset_id', 'resource', 'official_link', 'local_path', 'status', 'local_bytes', 'sha256',
@@ -1095,6 +1096,28 @@ def current_resources():
     reconcile_nitrilase_resources(resources)
     reconcile_enzengdb_sources(resources)
     corroborate_failed_asset_sources(resources)
+    resources_by_id = {(row['dataset_id'], row['resource']): row for row in resources}
+    new_downloads = load(VERIFIED_ORIGINAL_DOWNLOADS, [])
+    for item in new_downloads:
+        path = ROOT / item['path']
+        if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+            raise ValueError(f"Newly downloaded original changed after verification: {item['resource']}")
+        key = item['dataset_id'], item['resource']
+        row = resources_by_id.get(key)
+        if row is None:
+            row = {'dataset_id': key[0], 'resource': key[1]}
+            resources.append(row)
+        previous = row.get('attempt_evidence', '')
+        row.update(official_link=item['url'], local_path=item['path'], status='publisher_verified',
+                   sha256=item['sha256'], local_bytes=item['bytes'], expected_bytes=item['bytes'],
+                   expected_files=1, actual_files=1, extraction_state='standalone',
+                   publisher_checksum=item.get('publisher_crc32c', ''),
+                   verification=item['verification'], reason=item.get('reason', ''),
+                   attempt_evidence=' | '.join(filter(None, (previous, rel(VERIFIED_ORIGINAL_DOWNLOADS)))))
+    if any(item['resource'] == 'Official ESIBank BRENDA source directory' for item in new_downloads):
+        if row := resources_by_id.get(('D04', 'Complete original split model feature stores')):
+            row['reason'] = 'The official BRENDA directory has been downloaded. Some original feature stores are still pending.'
+            row['attempt_evidence'] += ' | ' + rel(VERIFIED_ORIGINAL_DOWNLOADS)
     return sources, resources
 
 
@@ -1484,7 +1507,8 @@ def all_inventory(resources):
         if file in seen:
             continue
         seen.add(file)
-        yield {'dataset_ids': dataset, 'archive': rel(file), 'member': '', 'bytes': file.stat().st_size,
+        location = rel(file) if file.is_relative_to(ROOT) else file.as_posix()
+        yield {'dataset_ids': dataset, 'archive': location, 'member': '', 'bytes': file.stat().st_size,
                'digest': item.get('sha256') or digest(file), 'digest_type': 'SHA-256',
                'check_state': item.get('verification') or 'verified source release SHA-256',
                'availability': 'verified_resource', 'extracted': item.get('extraction_state') == 'extracted and verified'}
@@ -1772,6 +1796,10 @@ def excel_json(summary, method_table, missing, compact_resources):
 
 def main():
     sources, resources = current_resources()
+    recovered_downloads = {(item['dataset_id'], item['resource']): item for item in load(VERIFIED_ORIGINAL_DOWNLOADS, [])}
+    recovered_mat = recovered_downloads.get(('D01', 'MAT original pretrained_weights.pt'))
+    recovered_halos_listing = recovered_downloads.get(('A11', 'A11_HaloS_source_listing.html'))
+    recovered_d04_directory = recovered_downloads.get(('D04', 'Official ESIBank BRENDA source directory'))
     public_rechecks = load(PUBLIC_ASSET_RECHECK, [])
     for resource in resources:
         if resource['status'] in {'blocked_network', 'source_transfer_failed'}:
@@ -1816,6 +1844,8 @@ def main():
         state_counts = Counter(r['status'] for r in by_dataset[d])
         coverage = overviews[d]
         document = SOURCE_CHECKS / TABLE_DOCUMENTS[d]
+        if d == 'A11' and recovered_halos_listing:
+            document = ROOT / recovered_halos_listing['path']
         validated = [r['method'] for r in method_table if r['dataset_id'] == d and r['input_status'].startswith('input_validated')]
         old = [r['method'] for r in method_table if r['dataset_id'] == d and r['earlier_assays_with_recorded_results']]
         dataset_record = {'数据集': d, '原始数据及档案内文件': counts[d], '配套下载和证据项': len(by_dataset[d]),
@@ -2032,7 +2062,7 @@ def main():
     spectra_report = ('A15 的 8.91 GB 公共原始谱图归档已完整下载。已核验发布者 MD5、本地 SHA-256 及全部 ZIP 文件成员 CRC。'
                       if spectra_verified else 'A15 的 8.91 GB 公共原始谱图归档仍待整包和成员校验。')
     d04_alternate_report = ('已复核 Enzoria 和 FlashBind。前者的公开仓库只有 ESIBank 结果表，后者发布的是自身模型的处理产物。'
-                            '作者归档和三个特征库的静态入口均返回 HTTP 404。' if
+                            '早先核查的四个静态备用入口均返回 HTTP 404。' if
                             load(SOURCE_CHECKS / 'D04_alternate_source_checks.json', {}) else '')
     report = [ '# 24 组酶数据资源验收', '',
         '验收分为源文件下载与校验、实验记录补齐、原版工具可运行性。三项分别见工作簿与逐组清单。', '',
@@ -2047,7 +2077,8 @@ def main():
         f"作者发布的 {esibank['original_tables']['table_count']} 张表已原样解压。"
         f"验证 {esibank['original_tables']['split_file_count']} 个训练、验证和测试表的序列及底物索引范围。"
         f"原版 {len(esibank['original_weights'])} 个检查点做了安全权重读取。",
-        'Google Drive 完整结构归档和特征库仍受连通性阻碍。折表中 `structure_index=-1` 是作者原值。' + d04_alternate_report +
+        ('已访问并保存 Google Drive 作者目录，原始结构和特征文件逐项校验。' if recovered_d04_directory else
+         'Google Drive 完整结构归档和特征库仍受连通性阻碍。') + '折表中 `structure_index=-1` 是作者原值。' + d04_alternate_report +
         '检查点读取和索引检查已经完成。完整 ESIBank 划分的原版推理与正式评价尚未执行。', '',
         '## 复核和剩余问题', '',
         '本轮未达到全部资源和全部模型可运行的总验收条件。下载受阻、数据源身份无法落实和模型输入缺失均有独立记录。'
@@ -2267,7 +2298,9 @@ def main():
             '在项目根目录运行 `python -m tools.final_resource_reactzyme_pretrained --download-esm150 '
             '--download-esm650 --download-saprot --download-unimol` 可补齐这批模型资源或复核已有文件。'
             'CPU 前向检查由 `tools.final_resource_reactzyme_runtime` 执行。', ''])
-        if load(REACTZYME_MAT, {}):
+        if recovered_mat:
+            report.extend([f"MAT 原版权重已完整下载，共 {recovered_mat['bytes']:,} 字节，Google Drive CRC32C 与本地文件一致。", ''])
+        elif load(REACTZYME_MAT, {}):
             report.extend(['MAT 已确认作者公开分享链接，两个正式下载入口均在接收字节前超时。'
                 '下载尝试见 `source_checks/D01_mat_download_attempts.json`。', ''])
     if mat_graphs:
@@ -2279,7 +2312,7 @@ def main():
             '图张量保留 28 维原版节点特征、邻接矩阵和二维坐标距离矩阵。', '',
             *(f"- `{row['split']}` 测试集共 {row['positive_pairs']:,} 条配对，"
               f"{row['graph_ready_positive_pairs']:,} 条已有完整的分子图输入。" for row in tests), '',
-            '原版权重仍未收到。没有生成 MAT 向量或正式检索分数。'
+            ('原版权重已校验。' if recovered_mat else '原版权重仍未收到。') + '没有生成 MAT 向量或正式检索分数。'
             '复跑用 `python -m tools.final_resource_reactzyme_mat_graphs`，缓存路径和失败记录见 '
             '`reactzyme_mat_graph_input_receipt.json`。', ''])
     if cage.get('author_drive_archive'):
@@ -2703,8 +2736,9 @@ def main():
             f"其中 {review['review_rows_with_original_table_s9_pair']} 条对应论文补表 S9 的范围。", '',
             f"Hub 阳性表与项目原始表全部 {hub['original_positive_rows']} 条阳性逐项比对，"
             f"原始编号、完整序列、底物结构及标签均一致的有 {hub['exact_original_id_sequence_structure_label_matches']} 条。"
-            '已保存两份行号交叉表。综述所列动力学值属于模型输出，原始实验标签和冻结评测输入保持原样。'
-            'HaloS 原始 Drive 文件目录仍未获取。本轮无新增模型推理。见 `halos_review_data_receipt.json`。', ''])
+            '已保存两份行号交叉表。综述所列动力学值属于模型输出，原始实验标签和冻结评测输入保持原样。' +
+            ('HaloS 原始 Drive 文件目录已下载并核对。' if recovered_halos_listing else 'HaloS 原始 Drive 文件目录仍未获取。') +
+            '本轮无新增模型推理。见 `halos_review_data_receipt.json`。', ''])
     halos_keys = verified_halos_keys()
     if halos_keys:
         enzyme_comparison, substrate_comparison = halos_keys['same_offset_full_esibank_comparison']

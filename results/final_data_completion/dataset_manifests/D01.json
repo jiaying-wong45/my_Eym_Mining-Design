@@ -3,7 +3,7 @@
   "official_reference": "https://zenodo.org/records/13635807",
   "summary": {
     "数据集": "D01",
-    "原始数据及档案内文件": 64,
+    "原始数据及档案内文件": 65,
     "配套下载和证据项": 34,
     "实验记录": 0,
     "作者评估范围": "time_split=12,287 / enzyme_smi_split=8,739 / reaction_smi_split=14,692",
@@ -16,7 +16,7 @@
     "已验证输入的检索子集": "R1",
     "已有历史运行": "见方法表",
     "源文件核查": "results/final_data_completion/source_checks/D01_ReactZyme_author_tree.json",
-    "下载受阻资源数": 1,
+    "下载受阻资源数": 0,
     "D01 未公开或待提供项": 3
   },
   "resources": [
@@ -492,12 +492,19 @@
     {
       "dataset_id": "D01",
       "resource": "MAT original pretrained_weights.pt",
-      "official_link": "https://drive.google.com/file/d/11-TZj8tlnD7ykQGliO9bCrySJNBnYD2k/view",
-      "status": "blocked_network",
+      "official_link": "https://drive.usercontent.google.com/download?id=11-TZj8tlnD7ykQGliO9bCrySJNBnYD2k&export=download&confirm=t",
+      "status": "publisher_verified",
       "expected_files": 1,
-      "actual_files": 0,
-      "attempt_evidence": "results/final_data_completion/source_checks/D01_mat_download_attempts.json | results/final_data_completion/source_checks/D01_reactzyme_original_source_availability.json | results/final_data_completion/reactzyme_mat_graph_input_receipt.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/d01_d04_source_directory_followup.json",
-      "reason": "The original publisher and linked Drive file were identified. The range probe and the legacy public download endpoint both timed out before any bytes arrived. An independently authenticated mirror has not been identified. The official Git tree contains no checkpoint. The maintainer describes the original masked-input-node checkpoint in issue 11 without providing another link. Original metadata and author-port weight routes were also probed without HTTP response bytes.; Alternate Google endpoint and TLS range probes timed out before HTTP or file data; the upstream GitHub releases list returned no release records; public model directory mirror did not list a matching MAT checkpoint; The paper alias resolves to the same verified Ardigen Git tree. It has no checkpoint."
+      "actual_files": 1,
+      "attempt_evidence": "results/final_data_completion/source_checks/D01_mat_download_attempts.json | results/final_data_completion/source_checks/D01_reactzyme_original_source_availability.json | results/final_data_completion/reactzyme_mat_graph_input_receipt.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/d01_d04_source_directory_followup.json | results/final_data_completion/source_checks/verified_resumed_original_downloads.json",
+      "reason": "",
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/pretrained_weights.pt",
+      "sha256": "29a66847e989eda62bb37c470396c70f545b83945033d78a1eda8188ee38e317",
+      "local_bytes": 168328332,
+      "expected_bytes": 168328332,
+      "extraction_state": "standalone",
+      "publisher_checksum": "crc32c=+KicGg==",
+      "verification": "Original publisher bytes verified against Google CRC32C"
     },
     {
       "dataset_id": "D01",

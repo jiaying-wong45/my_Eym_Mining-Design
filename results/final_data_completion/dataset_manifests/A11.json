@@ -3,8 +3,8 @@
   "official_reference": "https://drive.google.com/drive/folders/1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev",
   "summary": {
     "数据集": "A11",
-    "原始数据及档案内文件": 18,
-    "配套下载和证据项": 17,
+    "原始数据及档案内文件": 19,
+    "配套下载和证据项": 18,
     "实验记录": 664,
     "作者评估范围": "",
     "确证实验序列": 664,
@@ -15,7 +15,7 @@
     "实验标签范围": "原始端点及六类状态",
     "已验证输入的检索子集": "见方法表",
     "已有历史运行": "见方法表",
-    "源文件核查": "已查目录或官链，见下载重试记录",
+    "源文件核查": "results/final_data_completion/source_checks/resumed_download_channels/A11_author_listing.html",
     "下载受阻资源数": 0
   },
   "resources": [
@@ -275,16 +275,25 @@
       "expected_files": "9",
       "actual_files": "9",
       "local_bytes": 87590392
+    },
+    {
+      "dataset_id": "A11",
+      "resource": "A11_HaloS_source_listing.html",
+      "official_link": "https://drive.google.com/embeddedfolderview?id=1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev",
+      "local_path": "results/final_data_completion/source_checks/resumed_download_channels/A11_author_listing.html",
+      "status": "publisher_verified",
+      "sha256": "c9c0423806cec4e79cfe30ff9cad074a56d0faf4be0d79a6ce89b52682712b14",
+      "local_bytes": 13639,
+      "expected_bytes": 13639,
+      "expected_files": 1,
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "publisher_checksum": "",
+      "verification": "Official experiment folder title and 17 public entries verified",
+      "reason": "",
+      "attempt_evidence": "results/final_data_completion/source_checks/verified_resumed_original_downloads.json"
     }
   ],
   "file_inventory_selector": "A11",
-  "verification_table": "file_level_inventory.csv",
-  "source_metadata_gap": {
-    "dataset_id": "A11",
-    "resource": "A11_HaloS_source_listing.html",
-    "status": "source_metadata_requires_review",
-    "official_link": "https://drive.google.com/embeddedfolderview?id=1-r489fwmTFkGQ07rj86xEwjvqIVKL4Ev",
-    "attempt_evidence": "results/final_data_completion/source_checks/official_endpoint_recheck.json | results/final_data_completion/source_checks/archive_directory_alternate_attempts.json | results/final_data_completion/source_checks/official_resource_alternative/receipt.json | results/final_data_completion/source_checks/public_asset_endpoint_recheck.json | results/final_data_completion/source_checks/resource_endpoint_continuation.json",
-    "reason": "Latest official recheck: connection_timeout (curl=28); alternate archival lookup curl=28; Connection timed out before response headers; no original directory listing received.; direct and alternate endpoint recheck: curl=28 (2); follow-up: curl=28"
-  }
+  "verification_table": "file_level_inventory.csv"
 }

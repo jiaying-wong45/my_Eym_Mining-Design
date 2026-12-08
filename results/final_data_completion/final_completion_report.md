@@ -11,7 +11,7 @@
 ## D04 ESIBank
 
 作者发布的 57 张表已原样解压。验证 48 个训练、验证和测试表的序列及底物索引范围。原版 5 个检查点做了安全权重读取。
-Google Drive 完整结构归档和特征库仍受连通性阻碍。折表中 `structure_index=-1` 是作者原值。已复核 Enzoria 和 FlashBind。前者的公开仓库只有 ESIBank 结果表，后者发布的是自身模型的处理产物。作者归档和三个特征库的静态入口均返回 HTTP 404。检查点读取和索引检查已经完成。完整 ESIBank 划分的原版推理与正式评价尚未执行。
+已访问并保存 Google Drive 作者目录，原始结构和特征文件逐项校验。折表中 `structure_index=-1` 是作者原值。已复核 Enzoria 和 FlashBind。前者的公开仓库只有 ESIBank 结果表，后者发布的是自身模型的处理产物。早先核查的四个静态备用入口均返回 HTTP 404。检查点读取和索引检查已经完成。完整 ESIBank 划分的原版推理与正式评价尚未执行。
 
 ## 复核和剩余问题
 
@@ -150,7 +150,7 @@ D01 按 NeurIPS 正文和补充材料记录的省略水分子规则，新增 284
 
 在项目根目录运行 `python -m tools.final_resource_reactzyme_pretrained --download-esm150 --download-esm650 --download-saprot --download-unimol` 可补齐这批模型资源或复核已有文件。CPU 前向检查由 `tools.final_resource_reactzyme_runtime` 执行。
 
-MAT 已确认作者公开分享链接，两个正式下载入口均在接收字节前超时。下载尝试见 `source_checks/D01_mat_download_attempts.json`。
+MAT 原版权重已完整下载，共 168,328,332 字节，Google Drive CRC32C 与本地文件一致。
 
 ## D01 MAT 分子图输入
 
@@ -160,7 +160,7 @@ MAT 已确认作者公开分享链接，两个正式下载入口均在接收字�
 - `enzyme_smi_split` 测试集共 8,739 条配对，8,739 条已有完整的分子图输入。
 - `reaction_smi_split` 测试集共 14,692 条配对，14,692 条已有完整的分子图输入。
 
-原版权重仍未收到。没有生成 MAT 向量或正式检索分数。复跑用 `python -m tools.final_resource_reactzyme_mat_graphs`，缓存路径和失败记录见 `reactzyme_mat_graph_input_receipt.json`。
+原版权重已校验。没有生成 MAT 向量或正式检索分数。复跑用 `python -m tools.final_resource_reactzyme_mat_graphs`，缓存路径和失败记录见 `reactzyme_mat_graph_input_receipt.json`。
 
 ## D02 和 D03 原版 EnzymeCAGE 资产
 
@@ -385,7 +385,7 @@ A11 使用首版归档中的 HaloS 权重、原始数据读取器和预计算特
 
 已下载并校验 Zenodo 的 3 个文件，以及综述作者固定 Hub 版本的阳性配对表。Zenodo 表内 626 条标签有 626 条与原始表按完整序列和立体化学结构核对一致。其中 618 条对应论文补表 S9 的范围。
 
-Hub 阳性表与项目原始表全部 118 条阳性逐项比对，原始编号、完整序列、底物结构及标签均一致的有 118 条。已保存两份行号交叉表。综述所列动力学值属于模型输出，原始实验标签和冻结评测输入保持原样。HaloS 原始 Drive 文件目录仍未获取。本轮无新增模型推理。见 `halos_review_data_receipt.json`。
+Hub 阳性表与项目原始表全部 118 条阳性逐项比对，原始编号、完整序列、底物结构及标签均一致的有 118 条。已保存两份行号交叉表。综述所列动力学值属于模型输出，原始实验标签和冻结评测输入保持原样。HaloS 原始 Drive 文件目录已下载并核对。本轮无新增模型推理。见 `halos_review_data_receipt.json`。
 
 ## 旧版 HaloS 特征键与 D04 目录隔离
 
