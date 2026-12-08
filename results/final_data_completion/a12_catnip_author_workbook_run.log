@@ -1,0 +1,14 @@
+{
+  "frozen_pair_count": 356,
+  "reaction_workbook_matching_pairs": 351,
+  "observed_flag_disagreements": 3,
+  "observed_substrate_flag_changes": [
+    {
+      "workbook": "results/final_data_completion/source_checks/catnip_hub/SI_SubstrateTable_08292025.xlsx",
+      "substrate": 17,
+      "history_flag": "F",
+      "frozen_workbook_flag": "T"
+    }
+  ],
+  "crosswalk": "results/final_data_completion/a12_catnip_author_workbook_crosswalk.csv"
+}

@@ -1,0 +1,817 @@
+{
+  "dataset_id": "A12",
+  "hub": "https://huggingface.co/gomesgroup/catnip",
+  "hub_revisions": {
+    "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35": {
+      "title": "Delete raw_data/SI_SubstrateTable_08292025.xlsx",
+      "official_link": "https://huggingface.co/api/models/gomesgroup/catnip/tree/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35?recursive=true&expand=true",
+      "local_path": "results/final_data_completion/source_checks/A12_hf_history/current_tree.json",
+      "sha256": "91680e9e4f6d29858cdabbbdd046a88f0b78666abf902f2da021eb76dbce95a3",
+      "file_count": 9,
+      "sequence_named_assets": [],
+      "substrate_workbooks": [
+        {
+          "type": "file",
+          "oid": "686d63cfb72b8a0b762b35f5900ea3193f31cde6",
+          "size": 3123434,
+          "lfs": {
+            "oid": "1c16b269c640582f23674cc9f84bb9ac0aa1d7ddf0591be28eaa6de712e8282f",
+            "size": 3123434,
+            "pointerSize": 132
+          },
+          "xetHash": "1895150b8d8dbe0efc0ecc27d6a643950ae1cfb0ad5247739edd04a952942202",
+          "path": "raw_data/SI_SubstrateTable_10242024.xlsx",
+          "lastCommit": {
+            "id": "8d292ff86d319489bb11407863f36775a563e6b2",
+            "title": "Upload SI_SubstrateTable_10242024.xlsx",
+            "date": "2024-10-24T16:46:42.000Z"
+          },
+          "securityFileStatus": {
+            "status": "safe",
+            "protectAiScan": {
+              "status": "safe",
+              "message": "This file has no security findings.",
+              "reportLink": "https://insights-db.paloaltonetworks.com/models/gomesgroup/catnip/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/files?blob-id=686d63cfb72b8a0b762b35f5900ea3193f31cde6&utm_source=huggingface"
+            },
+            "avScan": {
+              "status": "safe",
+              "message": "No security issues detected",
+              "reportLink": "https://fdtn.ai/ai-supply-chain/hugging-face?utm_source=huggingface"
+            },
+            "pickleImportScan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            },
+            "virusTotalScan": {
+              "status": "safe",
+              "message": "0/77 engines detect it as malicious.",
+              "reportLink": "https://www.virustotal.com/gui/file/1c16b269c640582f23674cc9f84bb9ac0aa1d7ddf0591be28eaa6de712e8282f?utm_source=huggingface"
+            },
+            "jFrogScan": {
+              "status": "unscanned",
+              "message": "Not a machine-learning model"
+            }
+          }
+        }
+      ]
+    },
+    "ee5b619cf746515b011f49476ea206f12e703ca1": {
+      "title": "Upload SI_SubstrateTable_08292025.xlsx",
+      "official_link": "https://huggingface.co/api/models/gomesgroup/catnip/tree/ee5b619cf746515b011f49476ea206f12e703ca1?recursive=true&expand=true",
+      "local_path": "results/final_data_completion/source_checks/A12_hf_history/ee5b619cf746.json",
+      "sha256": "abdac311bfc1af38a1fe6c2e2f5cd30f5c6adc85e45ffdf14998f5c91d0614c0",
+      "file_count": 10,
+      "sequence_named_assets": [],
+      "substrate_workbooks": [
+        {
+          "type": "file",
+          "oid": "60ec69a727340f3c025c099937c68c9d9200b7db",
+          "size": 3123951,
+          "lfs": {
+            "oid": "0bd90b9cc6f444a10094f9c86a1d6d4d39e4cba6f0f13b307cd5d69cb93be6f2",
+            "size": 3123951,
+            "pointerSize": 132
+          },
+          "xetHash": "823364fde835ae18ce5c17718f194fcf7137e3f527544d4b974a1c3cf2dcf511",
+          "path": "raw_data/SI_SubstrateTable_08292025.xlsx",
+          "lastCommit": {
+            "id": "ee5b619cf746515b011f49476ea206f12e703ca1",
+            "title": "Upload SI_SubstrateTable_08292025.xlsx",
+            "date": "2025-09-01T22:04:16.000Z"
+          },
+          "securityFileStatus": {
+            "status": "queued",
+            "protectAiScan": {
+              "status": "safe",
+              "message": "This file has no security findings.",
+              "reportLink": "https://insights-db.paloaltonetworks.com/models/gomesgroup/catnip/ee5b619cf746515b011f49476ea206f12e703ca1/files?blob-id=60ec69a727340f3c025c099937c68c9d9200b7db&utm_source=huggingface"
+            },
+            "avScan": {
+              "status": "unscanned"
+            },
+            "pickleImportScan": {
+              "status": "unscanned"
+            },
+            "virusTotalScan": {
+              "status": "queued",
+              "message": "QUEUED",
+              "reportLink": "https://www.virustotal.com/gui/file/0bd90b9cc6f444a10094f9c86a1d6d4d39e4cba6f0f13b307cd5d69cb93be6f2?utm_source=huggingface"
+            },
+            "jFrogScan": {
+              "status": "queued",
+              "message": ""
+            }
+          }
+        },
+        {
+          "type": "file",
+          "oid": "686d63cfb72b8a0b762b35f5900ea3193f31cde6",
+          "size": 3123434,
+          "lfs": {
+            "oid": "1c16b269c640582f23674cc9f84bb9ac0aa1d7ddf0591be28eaa6de712e8282f",
+            "size": 3123434,
+            "pointerSize": 132
+          },
+          "xetHash": "1895150b8d8dbe0efc0ecc27d6a643950ae1cfb0ad5247739edd04a952942202",
+          "path": "raw_data/SI_SubstrateTable_10242024.xlsx",
+          "lastCommit": {
+            "id": "8d292ff86d319489bb11407863f36775a563e6b2",
+            "title": "Upload SI_SubstrateTable_10242024.xlsx",
+            "date": "2024-10-24T16:46:42.000Z"
+          },
+          "securityFileStatus": {
+            "status": "safe",
+            "protectAiScan": {
+              "status": "safe",
+              "message": "This file has no security findings.",
+              "reportLink": "https://insights-db.paloaltonetworks.com/models/gomesgroup/catnip/ee5b619cf746515b011f49476ea206f12e703ca1/files?blob-id=686d63cfb72b8a0b762b35f5900ea3193f31cde6&utm_source=huggingface"
+            },
+            "avScan": {
+              "status": "safe",
+              "message": "No security issues detected",
+              "reportLink": "https://fdtn.ai/ai-supply-chain/hugging-face?utm_source=huggingface"
+            },
+            "pickleImportScan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            },
+            "virusTotalScan": {
+              "status": "safe",
+              "message": "0/77 engines detect it as malicious.",
+              "reportLink": "https://www.virustotal.com/gui/file/1c16b269c640582f23674cc9f84bb9ac0aa1d7ddf0591be28eaa6de712e8282f?utm_source=huggingface"
+            },
+            "jFrogScan": {
+              "status": "unscanned",
+              "message": "Not a machine-learning model"
+            }
+          }
+        }
+      ]
+    },
+    "3dcaa9cac8d4d90824e65e3f26955b8e728262a7": {
+      "title": "Delete raw_data/SI_SubstrateTable_10012024.xlsx",
+      "official_link": "https://huggingface.co/api/models/gomesgroup/catnip/tree/3dcaa9cac8d4d90824e65e3f26955b8e728262a7?recursive=true&expand=true",
+      "local_path": "results/final_data_completion/source_checks/A12_hf_history/3dcaa9cac8d4.json",
+      "sha256": "b5f1aeb56b49a3d50ac41c742d8a21eed308d9da0fbbaa927d39ff34543b10d1",
+      "file_count": 9,
+      "sequence_named_assets": [],
+      "substrate_workbooks": [
+        {
+          "type": "file",
+          "oid": "686d63cfb72b8a0b762b35f5900ea3193f31cde6",
+          "size": 3123434,
+          "lfs": {
+            "oid": "1c16b269c640582f23674cc9f84bb9ac0aa1d7ddf0591be28eaa6de712e8282f",
+            "size": 3123434,
+            "pointerSize": 132
+          },
+          "xetHash": "1895150b8d8dbe0efc0ecc27d6a643950ae1cfb0ad5247739edd04a952942202",
+          "path": "raw_data/SI_SubstrateTable_10242024.xlsx",
+          "lastCommit": {
+            "id": "8d292ff86d319489bb11407863f36775a563e6b2",
+            "title": "Upload SI_SubstrateTable_10242024.xlsx",
+            "date": "2024-10-24T16:46:42.000Z"
+          },
+          "securityFileStatus": {
+            "status": "safe",
+            "protectAiScan": {
+              "status": "safe",
+              "message": "This file has no security findings.",
+              "reportLink": "https://insights-db.paloaltonetworks.com/models/gomesgroup/catnip/3dcaa9cac8d4d90824e65e3f26955b8e728262a7/files?blob-id=686d63cfb72b8a0b762b35f5900ea3193f31cde6&utm_source=huggingface"
+            },
+            "avScan": {
+              "status": "safe",
+              "message": "No security issues detected",
+              "reportLink": "https://fdtn.ai/ai-supply-chain/hugging-face?utm_source=huggingface"
+            },
+            "pickleImportScan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            },
+            "virusTotalScan": {
+              "status": "safe",
+              "message": "0/77 engines detect it as malicious.",
+              "reportLink": "https://www.virustotal.com/gui/file/1c16b269c640582f23674cc9f84bb9ac0aa1d7ddf0591be28eaa6de712e8282f?utm_source=huggingface"
+            },
+            "jFrogScan": {
+              "status": "unscanned",
+              "message": "Not a machine-learning model"
+            }
+          }
+        }
+      ]
+    },
+    "8d292ff86d319489bb11407863f36775a563e6b2": {
+      "title": "Upload SI_SubstrateTable_10242024.xlsx",
+      "official_link": "https://huggingface.co/api/models/gomesgroup/catnip/tree/8d292ff86d319489bb11407863f36775a563e6b2?recursive=true&expand=true",
+      "local_path": "results/final_data_completion/source_checks/A12_hf_history/8d292ff86d31.json",
+      "sha256": "7f267327ca6ac4800eed803c7a3c9a32fb91bccebfa70a935f8ba09a978d508c",
+      "file_count": 10,
+      "sequence_named_assets": [],
+      "substrate_workbooks": [
+        {
+          "type": "file",
+          "oid": "b54a5a21162490f0243909a14c08264f8c2b23c0",
+          "size": 3086497,
+          "lfs": {
+            "oid": "6bc471c4c2fcb6f45bc6a8d5526e1f9240387a7ed7db5d9f873dfd958247de05",
+            "size": 3086497,
+            "pointerSize": 132
+          },
+          "xetHash": "814b2b8beeacc636a8f41297a8e72031f8cbb006a5ff040f35f22d08ccadcbd7",
+          "path": "raw_data/SI_SubstrateTable_10012024.xlsx",
+          "lastCommit": {
+            "id": "ec1a9298ebf276148d58ff5265d2579ab92841cb",
+            "title": "Added raw data",
+            "date": "2024-10-14T04:07:10.000Z"
+          },
+          "securityFileStatus": {
+            "status": "queued",
+            "protectAiScan": {
+              "status": "safe",
+              "message": "This file has no security findings.",
+              "reportLink": "https://insights-db.paloaltonetworks.com/models/gomesgroup/catnip/8d292ff86d319489bb11407863f36775a563e6b2/files?blob-id=b54a5a21162490f0243909a14c08264f8c2b23c0&utm_source=huggingface"
+            },
+            "avScan": {
+              "status": "safe",
+              "message": ""
+            },
+            "pickleImportScan": {
+              "status": "unscanned"
+            },
+            "virusTotalScan": {
+              "status": "queued",
+              "message": "QUEUED",
+              "reportLink": "https://www.virustotal.com/gui/file/6bc471c4c2fcb6f45bc6a8d5526e1f9240387a7ed7db5d9f873dfd958247de05?utm_source=huggingface"
+            },
+            "jFrogScan": {
+              "status": "queued",
+              "message": ""
+            }
+          }
+        },
+        {
+          "type": "file",
+          "oid": "686d63cfb72b8a0b762b35f5900ea3193f31cde6",
+          "size": 3123434,
+          "lfs": {
+            "oid": "1c16b269c640582f23674cc9f84bb9ac0aa1d7ddf0591be28eaa6de712e8282f",
+            "size": 3123434,
+            "pointerSize": 132
+          },
+          "xetHash": "1895150b8d8dbe0efc0ecc27d6a643950ae1cfb0ad5247739edd04a952942202",
+          "path": "raw_data/SI_SubstrateTable_10242024.xlsx",
+          "lastCommit": {
+            "id": "8d292ff86d319489bb11407863f36775a563e6b2",
+            "title": "Upload SI_SubstrateTable_10242024.xlsx",
+            "date": "2024-10-24T16:46:42.000Z"
+          },
+          "securityFileStatus": {
+            "status": "safe",
+            "protectAiScan": {
+              "status": "safe",
+              "message": "This file has no security findings.",
+              "reportLink": "https://insights-db.paloaltonetworks.com/models/gomesgroup/catnip/8d292ff86d319489bb11407863f36775a563e6b2/files?blob-id=686d63cfb72b8a0b762b35f5900ea3193f31cde6&utm_source=huggingface"
+            },
+            "avScan": {
+              "status": "safe",
+              "message": "No security issues detected",
+              "reportLink": "https://fdtn.ai/ai-supply-chain/hugging-face?utm_source=huggingface"
+            },
+            "pickleImportScan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            },
+            "virusTotalScan": {
+              "status": "safe",
+              "message": "0/77 engines detect it as malicious.",
+              "reportLink": "https://www.virustotal.com/gui/file/1c16b269c640582f23674cc9f84bb9ac0aa1d7ddf0591be28eaa6de712e8282f?utm_source=huggingface"
+            },
+            "jFrogScan": {
+              "status": "unscanned",
+              "message": "Not a machine-learning model"
+            }
+          }
+        }
+      ]
+    },
+    "ec1a9298ebf276148d58ff5265d2579ab92841cb": {
+      "title": "Added raw data",
+      "official_link": "https://huggingface.co/api/models/gomesgroup/catnip/tree/ec1a9298ebf276148d58ff5265d2579ab92841cb?recursive=true&expand=true",
+      "local_path": "results/final_data_completion/source_checks/A12_hf_history/ec1a9298ebf2.json",
+      "sha256": "27ad40cccb79efbeb180649eed27fe17dfe9f66001380e1e4bd331ea904f4ea4",
+      "file_count": 9,
+      "sequence_named_assets": [],
+      "substrate_workbooks": [
+        {
+          "type": "file",
+          "oid": "b54a5a21162490f0243909a14c08264f8c2b23c0",
+          "size": 3086497,
+          "lfs": {
+            "oid": "6bc471c4c2fcb6f45bc6a8d5526e1f9240387a7ed7db5d9f873dfd958247de05",
+            "size": 3086497,
+            "pointerSize": 132
+          },
+          "xetHash": "814b2b8beeacc636a8f41297a8e72031f8cbb006a5ff040f35f22d08ccadcbd7",
+          "path": "raw_data/SI_SubstrateTable_10012024.xlsx",
+          "lastCommit": {
+            "id": "ec1a9298ebf276148d58ff5265d2579ab92841cb",
+            "title": "Added raw data",
+            "date": "2024-10-14T04:07:10.000Z"
+          },
+          "securityFileStatus": {
+            "status": "queued",
+            "protectAiScan": {
+              "status": "safe",
+              "message": "This file has no security findings.",
+              "reportLink": "https://insights-db.paloaltonetworks.com/models/gomesgroup/catnip/ec1a9298ebf276148d58ff5265d2579ab92841cb/files?blob-id=b54a5a21162490f0243909a14c08264f8c2b23c0&utm_source=huggingface"
+            },
+            "avScan": {
+              "status": "safe",
+              "message": ""
+            },
+            "pickleImportScan": {
+              "status": "unscanned"
+            },
+            "virusTotalScan": {
+              "status": "unscanned",
+              "message": "File not scanned in VirusTotal",
+              "reportLink": "https://www.virustotal.com/gui/file/6bc471c4c2fcb6f45bc6a8d5526e1f9240387a7ed7db5d9f873dfd958247de05?utm_source=huggingface"
+            },
+            "jFrogScan": {
+              "status": "queued",
+              "message": ""
+            }
+          }
+        }
+      ]
+    },
+    "da120b564ac190eee778035938302befac20c7e9": {
+      "title": "Files required for inference",
+      "official_link": "https://huggingface.co/api/models/gomesgroup/catnip/tree/da120b564ac190eee778035938302befac20c7e9?recursive=true&expand=true",
+      "local_path": "results/final_data_completion/source_checks/A12_hf_history/da120b564ac1.json",
+      "sha256": "bbbd43ce0b2937437b499c0846f36c68ef5c7c3f2b06002480fb291b75aa74bc",
+      "file_count": 6,
+      "sequence_named_assets": [],
+      "substrate_workbooks": []
+    },
+    "8ea8da487ceba770afa1291fc5b16cfea14656b0": {
+      "title": "initial commit",
+      "official_link": "https://huggingface.co/api/models/gomesgroup/catnip/tree/8ea8da487ceba770afa1291fc5b16cfea14656b0?recursive=true&expand=true",
+      "local_path": "results/final_data_completion/source_checks/A12_hf_history/8ea8da487ceb.json",
+      "sha256": "674adf293d5e3d77b72d5e64041783a45278bab6823d16f5da5ad9b945cc2afe",
+      "file_count": 1,
+      "sequence_named_assets": [],
+      "substrate_workbooks": []
+    }
+  },
+  "hub_history_sha256": "36b0009d015cbf4956b8c22cb9f5db279b0137126dfa4b8097248083ed958321",
+  "substrate_workbooks": [
+    {
+      "workbook_members_crc_verified": 474,
+      "worksheet_names": [
+        "Summary",
+        "MORFEUS_PCs"
+      ],
+      "worksheet_dimensions": {
+        "Summary": [
+          455,
+          16
+        ],
+        "MORFEUS_PCs": [
+          454,
+          23
+        ]
+      },
+      "revision": "ff67dde80556dd449dc6e8557f0ba3a7e6b84f35",
+      "publisher_link": "https://huggingface.co/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/raw_data/SI_SubstrateTable_10242024.xlsx",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ff67dde80556dd449dc6e8557f0ba3a7e6b84f35/raw_data/SI_SubstrateTable_10242024.xlsx",
+      "local_path": "output/测试集.zip#A12_CATNIP_BioCatSet1/raw/SI_SubstrateTable_10242024.xlsx",
+      "sha256": "1c16b269c640582f23674cc9f84bb9ac0aa1d7ddf0591be28eaa6de712e8282f",
+      "bytes": 3123434
+    },
+    {
+      "workbook_members_crc_verified": 474,
+      "worksheet_names": [
+        "Summary",
+        "MORFEUS_PCs"
+      ],
+      "worksheet_dimensions": {
+        "Summary": [
+          455,
+          16
+        ],
+        "MORFEUS_PCs": [
+          454,
+          23
+        ]
+      },
+      "revision": "ee5b619cf746515b011f49476ea206f12e703ca1",
+      "publisher_link": "https://huggingface.co/gomesgroup/catnip/resolve/ee5b619cf746515b011f49476ea206f12e703ca1/raw_data/SI_SubstrateTable_08292025.xlsx",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ee5b619cf746515b011f49476ea206f12e703ca1/raw_data/SI_SubstrateTable_08292025.xlsx",
+      "local_path": "results/final_data_completion/source_checks/catnip_hub/SI_SubstrateTable_08292025.xlsx",
+      "sha256": "0bd90b9cc6f444a10094f9c86a1d6d4d39e4cba6f0f13b307cd5d69cb93be6f2",
+      "bytes": 3123951
+    },
+    {
+      "workbook_members_crc_verified": 474,
+      "worksheet_names": [
+        "Summary",
+        "MORFEUS_PCs"
+      ],
+      "worksheet_dimensions": {
+        "Summary": [
+          456,
+          16
+        ],
+        "MORFEUS_PCs": [
+          230,
+          28
+        ]
+      },
+      "revision": "ec1a9298ebf276148d58ff5265d2579ab92841cb",
+      "publisher_link": "https://huggingface.co/gomesgroup/catnip/resolve/ec1a9298ebf276148d58ff5265d2579ab92841cb/raw_data/SI_SubstrateTable_10012024.xlsx",
+      "mirror_link": "https://hf-mirror.com/gomesgroup/catnip/resolve/ec1a9298ebf276148d58ff5265d2579ab92841cb/raw_data/SI_SubstrateTable_10012024.xlsx",
+      "local_path": "results/final_data_completion/source_checks/catnip_hub/SI_SubstrateTable_10012024.xlsx",
+      "sha256": "6bc471c4c2fcb6f45bc6a8d5526e1f9240387a7ed7db5d9f873dfd958247de05",
+      "bytes": 3086497
+    }
+  ],
+  "cached_value_comparisons": [
+    {
+      "history_file": "raw_data/SI_SubstrateTable_08292025.xlsx",
+      "section": "Summary",
+      "compared_subjects": 453,
+      "missing_in_history": [],
+      "history_only": [],
+      "fields_changed": {
+        "Observed Reaction?": 1
+      }
+    },
+    {
+      "history_file": "raw_data/SI_SubstrateTable_08292025.xlsx",
+      "section": "MORFEUS_PCs",
+      "compared_subjects": 453,
+      "missing_in_history": [],
+      "history_only": [],
+      "fields_changed": {}
+    },
+    {
+      "history_file": "raw_data/SI_SubstrateTable_10012024.xlsx",
+      "section": "Summary",
+      "compared_subjects": 453,
+      "missing_in_history": [],
+      "history_only": [],
+      "fields_changed": {
+        "IUPAC NAME": 9
+      }
+    },
+    {
+      "history_file": "raw_data/SI_SubstrateTable_10012024.xlsx",
+      "section": "MORFEUS_PCs",
+      "compared_subjects": 225,
+      "missing_in_history": [
+        2,
+        5,
+        9,
+        13,
+        14,
+        15,
+        21,
+        22,
+        24,
+        28,
+        29,
+        33,
+        35,
+        36,
+        38,
+        41,
+        42,
+        44,
+        45,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        59,
+        62,
+        63,
+        65,
+        66,
+        68,
+        69,
+        71,
+        73,
+        76,
+        83,
+        88,
+        89,
+        90,
+        91,
+        94,
+        98,
+        100,
+        101,
+        102,
+        103,
+        105,
+        108,
+        109,
+        110,
+        115,
+        118,
+        123,
+        124,
+        125,
+        128,
+        130,
+        131,
+        132,
+        133,
+        136,
+        137,
+        138,
+        139,
+        141,
+        145,
+        147,
+        149,
+        152,
+        154,
+        159,
+        162,
+        163,
+        164,
+        165,
+        167,
+        169,
+        172,
+        173,
+        174,
+        177,
+        181,
+        182,
+        185,
+        186,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        200,
+        203,
+        204,
+        205,
+        208,
+        209,
+        210,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        222,
+        224,
+        226,
+        227,
+        229,
+        231,
+        233,
+        235,
+        236,
+        238,
+        239,
+        243,
+        244,
+        245,
+        246,
+        254,
+        255,
+        257,
+        259,
+        260,
+        261,
+        262,
+        263,
+        265,
+        266,
+        267,
+        269,
+        270,
+        272,
+        273,
+        275,
+        276,
+        277,
+        279,
+        280,
+        282,
+        283,
+        285,
+        286,
+        288,
+        289,
+        292,
+        295,
+        296,
+        297,
+        299,
+        301,
+        303,
+        304,
+        305,
+        307,
+        310,
+        311,
+        313,
+        314,
+        315,
+        316,
+        318,
+        320,
+        324,
+        326,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        338,
+        342,
+        344,
+        345,
+        347,
+        348,
+        349,
+        350,
+        351,
+        353,
+        355,
+        361,
+        362,
+        364,
+        368,
+        369,
+        371,
+        375,
+        376,
+        377,
+        378,
+        380,
+        384,
+        385,
+        390,
+        391,
+        392,
+        393,
+        395,
+        397,
+        399,
+        402,
+        403,
+        405,
+        410,
+        415,
+        417,
+        418,
+        419,
+        421,
+        424,
+        425,
+        426,
+        427,
+        430,
+        434,
+        438,
+        440,
+        441,
+        442,
+        443,
+        445,
+        446,
+        447,
+        452
+      ],
+      "history_only": [
+        454,
+        456,
+        457,
+        458
+      ],
+      "fields_changed": {
+        "charge": 225,
+        "dipole_x": 225,
+        "dipole_y": 225,
+        "dipole_z": 225,
+        "disp_area": 225,
+        "disp_p_int": 225,
+        "disp_p_max": 225,
+        "disp_p_min": 225,
+        "disp_volume": 225,
+        "ea": 225,
+        "electrofugality": 225,
+        "electrophilicity": 225,
+        "homo": 225,
+        "ip": 225,
+        "lumo": 225,
+        "mass": 225,
+        "nucleofugality": 225,
+        "nucleophilicity": 225,
+        "radius": 225,
+        "sasa_area": 225,
+        "sasa_volume": 225
+      }
+    }
+  ],
+  "observed_substrate_flag_changes": [
+    {
+      "workbook": "results/final_data_completion/source_checks/catnip_hub/SI_SubstrateTable_08292025.xlsx",
+      "substrate": 17,
+      "history_flag": "F",
+      "frozen_workbook_flag": "T"
+    }
+  ],
+  "frozen_observations": "results/phase3_ablation_final/testset_audit/observations.jsonl",
+  "frozen_observations_sha256": "2313b895174ed51adb3954e845e049f597ee2a73631a1231ca5ecd1f7cf22ad2",
+  "frozen_archive_sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+  "raw_reactions_workbook_member": "A12_CATNIP_BioCatSet1/raw/SI_ReactionTable_10012024.xlsx",
+  "raw_reactions_sha256": "0cce9d2b2ed6bd8d2820610c8661d9e57bf33ac71e8d97cfeb54d13aed3d239a",
+  "frozen_pair_count": 356,
+  "reaction_workbook_matching_pairs": 351,
+  "reaction_workbook_pair_counts": {
+    "1": 348,
+    "0": 5,
+    "2": 3
+  },
+  "observed_flag_disagreements": 3,
+  "source_label_and_structure_followups": [
+    {
+      "experiment_id": "A12:recorded_reaction:18",
+      "processed_source_row": 18,
+      "substrate_id": 3,
+      "panel_enzyme_id": 101,
+      "frozen_status": "detected",
+      "published_pair_rows": 1,
+      "reaction_table_has_observed_flag": false,
+      "source_flag_disagreement": true,
+      "published_reaction_rows": "[{\"row\":310,\"reaction_id\":219,\"class\":\"OH\",\"observed_flag\":null,\"literature_flag\":\"T\"}]",
+      "published_screen_scores": "[{\"sheet\":\"Oxidation\",\"coord\":\"E102\",\"confidence\":4}]",
+      "has_no_source_structure": false
+    },
+    {
+      "experiment_id": "A12:recorded_reaction:76",
+      "processed_source_row": 76,
+      "substrate_id": 17,
+      "panel_enzyme_id": 117,
+      "frozen_status": "detected",
+      "published_pair_rows": 1,
+      "reaction_table_has_observed_flag": false,
+      "source_flag_disagreement": true,
+      "published_reaction_rows": "[{\"row\":330,\"reaction_id\":224,\"class\":\"OH\",\"observed_flag\":null,\"literature_flag\":\"T\"}]",
+      "published_screen_scores": "[{\"sheet\":\"Oxidation\",\"coord\":\"S118\",\"confidence\":4}]",
+      "has_no_source_structure": false
+    },
+    {
+      "experiment_id": "A12:recorded_reaction:166",
+      "processed_source_row": 166,
+      "substrate_id": 55,
+      "panel_enzyme_id": 298,
+      "frozen_status": "ambiguous",
+      "published_pair_rows": 1,
+      "reaction_table_has_observed_flag": true,
+      "source_flag_disagreement": true,
+      "published_reaction_rows": "[{\"row\":224,\"reaction_id\":261,\"class\":\"Desat\",\"observed_flag\":\"T\",\"literature_flag\":\"T\"}]",
+      "published_screen_scores": "[{\"sheet\":\"Desaturation\",\"coord\":\"BE299\",\"confidence\":4}]",
+      "has_no_source_structure": false
+    },
+    {
+      "experiment_id": "A12:recorded_reaction:194",
+      "processed_source_row": 194,
+      "substrate_id": 76,
+      "panel_enzyme_id": 100,
+      "frozen_status": "ambiguous",
+      "published_pair_rows": 1,
+      "reaction_table_has_observed_flag": false,
+      "source_flag_disagreement": false,
+      "published_reaction_rows": "[{\"row\":309,\"reaction_id\":290,\"class\":\"Transamination\",\"observed_flag\":null,\"literature_flag\":\"T\"}]",
+      "published_screen_scores": "[{\"sheet\":\"Oxidation\",\"coord\":\"BZ101\",\"confidence\":4}]",
+      "has_no_source_structure": true
+    }
+  ],
+  "crosswalk": "results/final_data_completion/a12_catnip_author_workbook_crosswalk.csv",
+  "crosswalk_sha256": "c3c3ff1436753bb37b10294121140cacaee7cc5cd1e95f77885b4af7cf2b5529",
+  "scope": "Published worksheet flags and confidence scores only. A blank is an unreported flag, and a mass-shift class is not evidence of a unique product or an exact construct sequence.",
+  "frozen_observations_modified": false
+}

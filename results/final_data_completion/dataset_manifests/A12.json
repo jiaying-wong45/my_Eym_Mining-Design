@@ -3,8 +3,8 @@
   "official_reference": "https://huggingface.co/gomesgroup/catnip/tree/main/raw_data",
   "summary": {
     "数据集": "A12",
-    "原始数据及档案内文件": 103,
-    "配套下载和证据项": 43,
+    "原始数据及档案内文件": 104,
+    "配套下载和证据项": 44,
     "实验记录": 356,
     "作者评估范围": "",
     "确证实验序列": 0,
@@ -474,8 +474,8 @@
       "expected_files": 1,
       "actual_files": 0,
       "status": "no_public_release_located",
-      "reason": "Pinned author path returned HTTP 404. File history and release list had no entries.",
-      "attempt_evidence": "results/final_data_completion/source_checks/A12_catnip_construct_source_audit.json"
+      "reason": "Pinned author path returned HTTP 404. File history and release list had no entries. Neither of the named files appears in the 7 public Hub revision listings.",
+      "attempt_evidence": "results/final_data_completion/source_checks/A12_catnip_construct_source_audit.json | results/final_data_completion/a12_catnip_workbook_crosscheck_receipt.json"
     },
     {
       "dataset_id": "A12",
@@ -484,8 +484,23 @@
       "expected_files": 1,
       "actual_files": 0,
       "status": "no_public_release_located",
-      "reason": "Pinned author path returned HTTP 404. File history and release list had no entries.",
-      "attempt_evidence": "results/final_data_completion/source_checks/A12_catnip_construct_source_audit.json"
+      "reason": "Pinned author path returned HTTP 404. File history and release list had no entries. Neither of the named files appears in the 7 public Hub revision listings.",
+      "attempt_evidence": "results/final_data_completion/source_checks/A12_catnip_construct_source_audit.json | results/final_data_completion/a12_catnip_workbook_crosscheck_receipt.json"
+    },
+    {
+      "dataset_id": "A12",
+      "resource": "CATNIP historical workbook and source assay crosswalk",
+      "official_link": "https://huggingface.co/gomesgroup/catnip",
+      "local_path": "results/final_data_completion/a12_catnip_author_workbook_crosswalk.csv",
+      "local_bytes": 73324,
+      "sha256": "c3c3ff1436753bb37b10294121140cacaee7cc5cd1e95f77885b4af7cf2b5529",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_source_metadata",
+      "extraction_state": "derived source-cell crosswalk",
+      "verification": "351/356 assay pairs linked to the source workbook",
+      "reason": "Source-cell and version differences retained separately from the frozen labels.",
+      "attempt_evidence": "results/final_data_completion/a12_catnip_workbook_crosscheck_receipt.json"
     },
     {
       "dataset_id": "A12",

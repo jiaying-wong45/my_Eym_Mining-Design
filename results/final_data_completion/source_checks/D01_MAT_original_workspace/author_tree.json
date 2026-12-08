@@ -1,0 +1,556 @@
+{
+  "sha": "1c7af06e440d967064763dc765847413b5770f05",
+  "url": "https://api.github.com/repos/ardigen/MAT/git/trees/1c7af06e440d967064763dc765847413b5770f05",
+  "tree": [
+    {
+      "path": "EXAMPLE.ipynb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ab5c22ea0ee0146777c650ef9e11afc3bb03018",
+      "size": 6772,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/2ab5c22ea0ee0146777c650ef9e11afc3bb03018"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "524a327da9346a3fe4b854ba34e104b9d39c7d0f",
+      "size": 1047,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/524a327da9346a3fe4b854ba34e104b9d39c7d0f"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eaf457d6ed2a8e1f0483f46af8698f6b7552f88c",
+      "size": 1262,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/eaf457d6ed2a8e1f0483f46af8698f6b7552f88c"
+    },
+    {
+      "path": "assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0a06ad279fce668456a9b721aa7b2f01cf54dc86",
+      "url": "https://api.github.com/repos/ardigen/MAT/git/trees/0a06ad279fce668456a9b721aa7b2f01cf54dc86"
+    },
+    {
+      "path": "assets/MAT.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a518d8f85b0a2ce3555c8448110610f9cf51470b",
+      "size": 130441,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/a518d8f85b0a2ce3555c8448110610f9cf51470b"
+    },
+    {
+      "path": "assets/results_150.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a749e9f35660dab6cbb9c69c0f52c5c165aac98e",
+      "size": 21955,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/a749e9f35660dab6cbb9c69c0f52c5c165aac98e"
+    },
+    {
+      "path": "assets/results_500.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd2d929167f4a8cde99eb7fb467e25bbcc160610",
+      "size": 22868,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/bd2d929167f4a8cde99eb7fb467e25bbcc160610"
+    },
+    {
+      "path": "assets/results_pretrained.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a57d80bbef4ffd20c0ace7dbf8f1964d724ccf7e",
+      "size": 27451,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/a57d80bbef4ffd20c0ace7dbf8f1964d724ccf7e"
+    },
+    {
+      "path": "data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3d330b24218ccab279b89bbdd97f07dd522e5cd9",
+      "url": "https://api.github.com/repos/ardigen/MAT/git/trees/3d330b24218ccab279b89bbdd97f07dd522e5cd9"
+    },
+    {
+      "path": "data/bbbp",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "26c27bcb810516d6ebc3d4fc0ae40f162d8b978c",
+      "url": "https://api.github.com/repos/ardigen/MAT/git/trees/26c27bcb810516d6ebc3d4fc0ae40f162d8b978c"
+    },
+    {
+      "path": "data/bbbp/bbbp.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb71f679b37c618e9a1e4e78382ea6a0c84ecdb6",
+      "size": 115340,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/fb71f679b37c618e9a1e4e78382ea6a0c84ecdb6"
+    },
+    {
+      "path": "data/bbbp/split-scaffold-0.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3b5bb6a4c8c373d3d5ffa53e10aa84db7c382bb",
+      "size": 6202,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/e3b5bb6a4c8c373d3d5ffa53e10aa84db7c382bb"
+    },
+    {
+      "path": "data/bbbp/split-scaffold-1.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3b5bb6a4c8c373d3d5ffa53e10aa84db7c382bb",
+      "size": 6202,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/e3b5bb6a4c8c373d3d5ffa53e10aa84db7c382bb"
+    },
+    {
+      "path": "data/bbbp/split-scaffold-2.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3b5bb6a4c8c373d3d5ffa53e10aa84db7c382bb",
+      "size": 6202,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/e3b5bb6a4c8c373d3d5ffa53e10aa84db7c382bb"
+    },
+    {
+      "path": "data/bbbp/split-scaffold-3.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3b5bb6a4c8c373d3d5ffa53e10aa84db7c382bb",
+      "size": 6202,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/e3b5bb6a4c8c373d3d5ffa53e10aa84db7c382bb"
+    },
+    {
+      "path": "data/bbbp/split-scaffold-4.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3b5bb6a4c8c373d3d5ffa53e10aa84db7c382bb",
+      "size": 6202,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/e3b5bb6a4c8c373d3d5ffa53e10aa84db7c382bb"
+    },
+    {
+      "path": "data/bbbp/split-scaffold-5.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3b5bb6a4c8c373d3d5ffa53e10aa84db7c382bb",
+      "size": 6202,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/e3b5bb6a4c8c373d3d5ffa53e10aa84db7c382bb"
+    },
+    {
+      "path": "data/esol",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1826c7ace9ddb24527302d3d4532437f44e672d0",
+      "url": "https://api.github.com/repos/ardigen/MAT/git/trees/1826c7ace9ddb24527302d3d4532437f44e672d0"
+    },
+    {
+      "path": "data/esol/esol.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ae0fae1a89ce1f0134ebabf469a2ed005b4556f",
+      "size": 48624,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/8ae0fae1a89ce1f0134ebabf469a2ed005b4556f"
+    },
+    {
+      "path": "data/esol/split-random-0.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1e44f064cbd12ea06b4ad40caeb4f4682b84251",
+      "size": 10057,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/d1e44f064cbd12ea06b4ad40caeb4f4682b84251"
+    },
+    {
+      "path": "data/esol/split-random-1.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00d987b03ae1e22b0741c555c811d7fbe2c42678",
+      "size": 10057,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/00d987b03ae1e22b0741c555c811d7fbe2c42678"
+    },
+    {
+      "path": "data/esol/split-random-2.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06ca67765035a86f9f0fc90d6f95680ebbe95019",
+      "size": 10057,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/06ca67765035a86f9f0fc90d6f95680ebbe95019"
+    },
+    {
+      "path": "data/esol/split-random-3.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95f67f009d0e0f327f58b8722d4099e8edaeab89",
+      "size": 10057,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/95f67f009d0e0f327f58b8722d4099e8edaeab89"
+    },
+    {
+      "path": "data/esol/split-random-4.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50629e8919db0f61034ea3b5d47fc3acafc67a4d",
+      "size": 10057,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/50629e8919db0f61034ea3b5d47fc3acafc67a4d"
+    },
+    {
+      "path": "data/esol/split-random-5.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b91c20b0e17471205662acfa9477c0261d4590f",
+      "size": 10057,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/1b91c20b0e17471205662acfa9477c0261d4590f"
+    },
+    {
+      "path": "data/estrogen-alpha",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0c5a3c761b232bbb91a4319075c34df9d33e6811",
+      "url": "https://api.github.com/repos/ardigen/MAT/git/trees/0c5a3c761b232bbb91a4319075c34df9d33e6811"
+    },
+    {
+      "path": "data/estrogen-alpha/estrogen-alpha.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2639c6db2b970a9ea7f9c916c524b67af0082a08",
+      "size": 135026,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/2639c6db2b970a9ea7f9c916c524b67af0082a08"
+    },
+    {
+      "path": "data/estrogen-alpha/split-scaffold-0.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3fc69f1879826c35d602b67d18e89b75d608c3b",
+      "size": 7279,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/f3fc69f1879826c35d602b67d18e89b75d608c3b"
+    },
+    {
+      "path": "data/estrogen-alpha/split-scaffold-1.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3fc69f1879826c35d602b67d18e89b75d608c3b",
+      "size": 7279,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/f3fc69f1879826c35d602b67d18e89b75d608c3b"
+    },
+    {
+      "path": "data/estrogen-alpha/split-scaffold-2.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3fc69f1879826c35d602b67d18e89b75d608c3b",
+      "size": 7279,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/f3fc69f1879826c35d602b67d18e89b75d608c3b"
+    },
+    {
+      "path": "data/estrogen-alpha/split-scaffold-3.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3fc69f1879826c35d602b67d18e89b75d608c3b",
+      "size": 7279,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/f3fc69f1879826c35d602b67d18e89b75d608c3b"
+    },
+    {
+      "path": "data/estrogen-alpha/split-scaffold-4.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3fc69f1879826c35d602b67d18e89b75d608c3b",
+      "size": 7279,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/f3fc69f1879826c35d602b67d18e89b75d608c3b"
+    },
+    {
+      "path": "data/estrogen-alpha/split-scaffold-5.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3fc69f1879826c35d602b67d18e89b75d608c3b",
+      "size": 7279,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/f3fc69f1879826c35d602b67d18e89b75d608c3b"
+    },
+    {
+      "path": "data/estrogen-beta",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8e94d4dfea08031ef2c6ee17c4a36cee9a2caf46",
+      "url": "https://api.github.com/repos/ardigen/MAT/git/trees/8e94d4dfea08031ef2c6ee17c4a36cee9a2caf46"
+    },
+    {
+      "path": "data/estrogen-beta/estrogen-beta.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0b861247e5861d4e36c47e68d0291de8e4d3991",
+      "size": 101253,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/c0b861247e5861d4e36c47e68d0291de8e4d3991"
+    },
+    {
+      "path": "data/estrogen-beta/split-scaffold-0.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee0a5f48a3041a298c0b70f8740f2ba40c915f8",
+      "size": 5968,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/aee0a5f48a3041a298c0b70f8740f2ba40c915f8"
+    },
+    {
+      "path": "data/estrogen-beta/split-scaffold-1.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee0a5f48a3041a298c0b70f8740f2ba40c915f8",
+      "size": 5968,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/aee0a5f48a3041a298c0b70f8740f2ba40c915f8"
+    },
+    {
+      "path": "data/estrogen-beta/split-scaffold-2.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee0a5f48a3041a298c0b70f8740f2ba40c915f8",
+      "size": 5968,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/aee0a5f48a3041a298c0b70f8740f2ba40c915f8"
+    },
+    {
+      "path": "data/estrogen-beta/split-scaffold-3.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee0a5f48a3041a298c0b70f8740f2ba40c915f8",
+      "size": 5968,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/aee0a5f48a3041a298c0b70f8740f2ba40c915f8"
+    },
+    {
+      "path": "data/estrogen-beta/split-scaffold-4.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee0a5f48a3041a298c0b70f8740f2ba40c915f8",
+      "size": 5968,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/aee0a5f48a3041a298c0b70f8740f2ba40c915f8"
+    },
+    {
+      "path": "data/estrogen-beta/split-scaffold-5.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee0a5f48a3041a298c0b70f8740f2ba40c915f8",
+      "size": 5968,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/aee0a5f48a3041a298c0b70f8740f2ba40c915f8"
+    },
+    {
+      "path": "data/freesolv",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a75b1ebb8a60ae16dacf86f954e609eb20df6d7d",
+      "url": "https://api.github.com/repos/ardigen/MAT/git/trees/a75b1ebb8a60ae16dacf86f954e609eb20df6d7d"
+    },
+    {
+      "path": "data/freesolv/freesolv.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c2895c43140b8800757211432d437d157d01b40",
+      "size": 23123,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/8c2895c43140b8800757211432d437d157d01b40"
+    },
+    {
+      "path": "data/freesolv/split-random-0.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "deacc40ea00aad635c10192aa9ba67b03a519654",
+      "size": 5915,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/deacc40ea00aad635c10192aa9ba67b03a519654"
+    },
+    {
+      "path": "data/freesolv/split-random-1.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5b640b917eaeb937c3705f920c5794545e5ae56",
+      "size": 5915,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/c5b640b917eaeb937c3705f920c5794545e5ae56"
+    },
+    {
+      "path": "data/freesolv/split-random-2.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7ba6e077b200d1b14b3cf1b4c0b34a9ec17a0da",
+      "size": 5915,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/d7ba6e077b200d1b14b3cf1b4c0b34a9ec17a0da"
+    },
+    {
+      "path": "data/freesolv/split-random-3.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "916786f123db89a84dbdd7158dc263f751222f55",
+      "size": 5915,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/916786f123db89a84dbdd7158dc263f751222f55"
+    },
+    {
+      "path": "data/freesolv/split-random-4.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64f1521aa5de5510782211ca0484f282a58257fb",
+      "size": 5915,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/64f1521aa5de5510782211ca0484f282a58257fb"
+    },
+    {
+      "path": "data/freesolv/split-random-5.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cb3c569b70b3042e8ea68cad8a338e5ef383baa",
+      "size": 5915,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/6cb3c569b70b3042e8ea68cad8a338e5ef383baa"
+    },
+    {
+      "path": "data/mesta-high",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a0b209fe1b449cde1f056b10b204ce331ed4e27d",
+      "url": "https://api.github.com/repos/ardigen/MAT/git/trees/a0b209fe1b449cde1f056b10b204ce331ed4e27d"
+    },
+    {
+      "path": "data/mesta-high/mesta-high.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a916afd6e483aa263346b4ec0882f2129160bb0e",
+      "size": 133558,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/a916afd6e483aa263346b4ec0882f2129160bb0e"
+    },
+    {
+      "path": "data/mesta-high/split-random-0.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27e91cf3d2cd110ca188f94f8a0f9b6030aabbed",
+      "size": 18561,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/27e91cf3d2cd110ca188f94f8a0f9b6030aabbed"
+    },
+    {
+      "path": "data/mesta-high/split-random-1.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2155cd30683691be34b6ea49266bb9cc7f7655f1",
+      "size": 18561,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/2155cd30683691be34b6ea49266bb9cc7f7655f1"
+    },
+    {
+      "path": "data/mesta-high/split-random-2.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58a4f738d30aea6f6c4a64e0e3d4d6593924db28",
+      "size": 18561,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/58a4f738d30aea6f6c4a64e0e3d4d6593924db28"
+    },
+    {
+      "path": "data/mesta-high/split-random-3.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8e5c02c6c11aaee8462135cebe507c1df79009d",
+      "size": 18561,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/f8e5c02c6c11aaee8462135cebe507c1df79009d"
+    },
+    {
+      "path": "data/mesta-high/split-random-4.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "337943877eb0d9aadd2a20514e72d4a08662b680",
+      "size": 18561,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/337943877eb0d9aadd2a20514e72d4a08662b680"
+    },
+    {
+      "path": "data/mesta-high/split-random-5.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57d0b9fade0f225dd816a51b0feb3b05b8603a22",
+      "size": 18561,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/57d0b9fade0f225dd816a51b0feb3b05b8603a22"
+    },
+    {
+      "path": "data/mesta-low",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1d2258fbfb4ca400b94a0ba40a6bbb589ee178fe",
+      "url": "https://api.github.com/repos/ardigen/MAT/git/trees/1d2258fbfb4ca400b94a0ba40a6bbb589ee178fe"
+    },
+    {
+      "path": "data/mesta-low/mesta-low.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87fa051f187a802d50680ee6f897a6d69c30631e",
+      "size": 133558,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/87fa051f187a802d50680ee6f897a6d69c30631e"
+    },
+    {
+      "path": "data/mesta-low/split-random-0.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27e91cf3d2cd110ca188f94f8a0f9b6030aabbed",
+      "size": 18561,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/27e91cf3d2cd110ca188f94f8a0f9b6030aabbed"
+    },
+    {
+      "path": "data/mesta-low/split-random-1.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2155cd30683691be34b6ea49266bb9cc7f7655f1",
+      "size": 18561,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/2155cd30683691be34b6ea49266bb9cc7f7655f1"
+    },
+    {
+      "path": "data/mesta-low/split-random-2.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58a4f738d30aea6f6c4a64e0e3d4d6593924db28",
+      "size": 18561,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/58a4f738d30aea6f6c4a64e0e3d4d6593924db28"
+    },
+    {
+      "path": "data/mesta-low/split-random-3.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8e5c02c6c11aaee8462135cebe507c1df79009d",
+      "size": 18561,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/f8e5c02c6c11aaee8462135cebe507c1df79009d"
+    },
+    {
+      "path": "data/mesta-low/split-random-4.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "337943877eb0d9aadd2a20514e72d4a08662b680",
+      "size": 18561,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/337943877eb0d9aadd2a20514e72d4a08662b680"
+    },
+    {
+      "path": "data/mesta-low/split-random-5.npy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57d0b9fade0f225dd816a51b0feb3b05b8603a22",
+      "size": 18561,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/57d0b9fade0f225dd816a51b0feb3b05b8603a22"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e7b36af5175a58577da6ff8435f936be6907df6f",
+      "url": "https://api.github.com/repos/ardigen/MAT/git/trees/e7b36af5175a58577da6ff8435f936be6907df6f"
+    },
+    {
+      "path": "src/featurization",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4c0e5b4e56661e92591a82561cf0da94525edc76",
+      "url": "https://api.github.com/repos/ardigen/MAT/git/trees/4c0e5b4e56661e92591a82561cf0da94525edc76"
+    },
+    {
+      "path": "src/featurization/data_utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16d5ba78d6d2382331c750844e18c600a66f3ab7",
+      "size": 10848,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/16d5ba78d6d2382331c750844e18c600a66f3ab7"
+    },
+    {
+      "path": "src/transformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b978db60440decc507a583839bedfc65b837b3bb",
+      "size": 15089,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/b978db60440decc507a583839bedfc65b837b3bb"
+    },
+    {
+      "path": "src/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0e901f0cf255073feaa3c89ed6a5d4587aed0a9",
+      "size": 1511,
+      "url": "https://api.github.com/repos/ardigen/MAT/git/blobs/a0e901f0cf255073feaa3c89ed6a5d4587aed0a9"
+    }
+  ],
+  "truncated": false
+}

@@ -64,6 +64,8 @@ D04_PROVIDER_RECHECK = SOURCE_CHECKS / 'D04_public_provider_recheck.json'
 YANG_DONOR_FIGURE_RECEIPT = OUTPUT / 'a09_yang_donor_figure_receipt.json'
 YANG_ACCEPTOR_FIGURE_RECEIPT = OUTPUT / 'a10_yang_acceptor_figure_receipt.json'
 FLASHBIND_INDEX_RECEIPT = OUTPUT / 'esibank_flashbind_index_receipt.json'
+CATNIP_WORKBOOK_AUDIT = OUTPUT / 'a12_catnip_workbook_crosscheck_receipt.json'
+MODEL_DIRECTORY_FOLLOWUP = SOURCE_CHECKS / 'd01_d04_source_directory_followup.json'
 RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed',
                           'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'}
 RECHECK_PROBES_BY_RESOURCE = {
@@ -1071,11 +1073,25 @@ def reconcile_catnip_resources(resources):
             'expected_files': 1, 'actual_files': 1, 'status': 'verified_source_metadata', 'extraction_state': 'standalone',
             'verification': f"Author GitHub API listing parsed with {item['entries']} entries",
             'attempt_evidence': rel(CATNIP_CONSTRUCT_AUDIT)})
+    audit = verified_catnip_workbook_audit()
+    release_evidence = rel(CATNIP_CONSTRUCT_AUDIT)
+    no_file_reason = 'Pinned author path returned HTTP 404. File history and release list had no entries.'
+    if audit and all(not version['sequence_named_assets'] for version in audit['hub_revisions'].values()):
+        release_evidence += ' | ' + rel(CATNIP_WORKBOOK_AUDIT)
+        no_file_reason += f" Neither of the named files appears in the {len(audit['hub_revisions'])} public Hub revision listings."
     for item in constructs.get('author_sequence_asset_transfers', []):
         resources.append({'dataset_id': 'A12', 'resource': item['resource'], 'official_link': item['official_link'],
             'expected_files': 1, 'actual_files': 0, 'status': 'no_public_release_located',
-            'reason': 'Pinned author path returned HTTP 404. File history and release list had no entries.',
-            'attempt_evidence': rel(CATNIP_CONSTRUCT_AUDIT)})
+            'reason': no_file_reason, 'attempt_evidence': release_evidence})
+    if audit:
+        path = ROOT / audit['crosswalk']
+        resources.append({'dataset_id': 'A12', 'resource': 'CATNIP historical workbook and source assay crosswalk',
+            'official_link': audit['hub'], 'local_path': rel(path), 'local_bytes': path.stat().st_size,
+            'sha256': audit['crosswalk_sha256'], 'expected_files': 1, 'actual_files': 1,
+            'status': 'verified_source_metadata', 'extraction_state': 'derived source-cell crosswalk',
+            'verification': f"{audit['reaction_workbook_matching_pairs']}/{audit['frozen_pair_count']} assay pairs linked to the source workbook",
+            'reason': 'Source-cell and version differences retained separately from the frozen labels.',
+            'attempt_evidence': rel(CATNIP_WORKBOOK_AUDIT)})
     receipt_path = SOURCE_CHECKS / 'A12_catnip_hub_receipt.json'
     receipt = load(receipt_path, {})
     if not receipt:
@@ -1108,6 +1124,15 @@ def reconcile_catnip_resources(resources):
                         sha256=digest(path), actual_files=1, verification='equivalent revision evidence; original HTML/JSON transfer failed',
                         extraction_state='standalone', reason=resource['reason'] + ' | Official rendered site and pinned mirror corroborated',
                         attempt_evidence=resource['attempt_evidence'] + ' | ' + rel(receipt_path))
+
+
+def verified_catnip_workbook_audit():
+    audit = load(CATNIP_WORKBOOK_AUDIT, {})
+    if audit and (digest(ROOT / audit['crosswalk']) != audit['crosswalk_sha256']
+                  or digest(ROOT / audit['frozen_observations']) != audit['frozen_observations_sha256']
+                  or audit['frozen_observations_modified']):
+        raise ValueError('CATNIP workbook crosswalk or frozen source differs from its receipt')
+    return audit
 
 
 def reconcile_ppest_resources(resources):
@@ -1197,6 +1222,11 @@ def corroborate_failed_asset_sources(resources):
                      'A15_gentest_catalog.pdf': 'A15_Corning_PDF'}
     followups = {(r['dataset_id'], r['resource']): r for r in load(ORIGINAL_DOWNLOAD_FOLLOWUP, [])}
     flashbind = load(FLASHBIND_INDEX_RECEIPT, {})
+    additional = defaultdict(list)
+    for check in load(MODEL_DIRECTORY_FOLLOWUP, []):
+        if digest(ROOT / check['local_path']) != check['sha256']:
+            raise ValueError('Model directory response differs from its follow-up receipt')
+        additional[check['dataset_id']].append(check['result'])
     alternatives = defaultdict(list)
     for attempt in load(SUPPLEMENT_ALTERNATE_ROUTES, []):
         alternatives[attempt['dataset_id'], attempt['resource']].append(attempt['http_status'])
@@ -1210,6 +1240,11 @@ def corroborate_failed_asset_sources(resources):
         if row['dataset_id'] == 'D04' and row['resource'] == 'Complete original split model feature stores' and D04_PROVIDER_RECHECK.is_file():
             row['attempt_evidence'] += ' | ' + rel(D04_PROVIDER_RECHECK)
             row['reason'] += '; the official full directory timed out before HTTP on the latest recheck'
+        if (row['dataset_id'], row['resource']) in {('D01', 'MAT original pretrained_weights.pt'),
+                                                   ('D04', 'Complete original split model feature stores')}:
+            if checks := additional.get(row['dataset_id']):
+                row['attempt_evidence'] += ' | ' + rel(MODEL_DIRECTORY_FOLLOWUP)
+                row['reason'] += '; ' + ' '.join(dict.fromkeys(checks))
         if flashbind and row['dataset_id'] == 'D04' and row['resource'] in {
             'Complete original split model feature stores', '2023_brenda.tar.gz author structure archive',
             'enzyme_features.lmdb', 'reaction_features.lmdb', 'grover_fingerprint.lmdb'
@@ -2155,6 +2190,14 @@ def main():
             f"{catnip_constructs['assay_rows_with_identity_evidence']} 条观察。原版工作簿的所有页均未找到完整构建体序列字段。"
             '作者代码引用的序列表和对齐 FASTA 在冻结版本的下载均返回 HTTP 404，对应路径的 Git 历史为空。'
             '清单编号只登记为来源身份。当前未恢复确证构建体。', ''])
+    if audit := verified_catnip_workbook_audit():
+        report.extend(['## A12 作者工作簿历史版本与观测证据', '',
+            f"复核公开 Hub 的 {len(audit['hub_revisions'])} 个版本，校验三版底物表的发布者 SHA-256 和工作簿 CRC。"
+            f"冻结的 {audit['frozen_pair_count']} 条记录中，{audit['reaction_workbook_matching_pairs']} 条能按底物和酶编号关联到作者反应表。"
+            f"其中 {audit['observed_flag_disagreements']} 条观测标记存在差异，均有筛选矩阵的置信度 4 单元格可供交叉核对。"
+            '2025 年历史版的底物 17 汇总标记与冻结版不同，对应原始氧化筛选表保留阳性信号。'
+            '底物 76 在三版汇总表中均无可核验 SMILES，筛选读数无法确定该文献反应的产物。'
+            '逐条来源、行列坐标和版本差异见 `a12_catnip_author_workbook_crosswalk.csv` 及回执。', ''])
     if openadmet:
         report.extend(['## A15 OpenADMET 孔级读数与汇总值', '',
             '冻结归档中的两张反应性表及 README 均通过 Zenodo MD5 验证。'

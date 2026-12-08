@@ -496,8 +496,8 @@
       "status": "blocked_network",
       "expected_files": 1,
       "actual_files": 0,
-      "attempt_evidence": "results/final_data_completion/source_checks/D01_mat_download_attempts.json | results/final_data_completion/source_checks/D01_reactzyme_original_source_availability.json | results/final_data_completion/source_checks/original_download_followup.json",
-      "reason": "The original publisher and linked Drive file were identified. The range probe and the legacy public download endpoint both timed out before any bytes arrived. An independently authenticated mirror has not been identified. The official Git tree contains no checkpoint. The maintainer describes the original masked-input-node checkpoint in issue 11 without providing another link.; Alternate Google endpoint and TLS range probes timed out before HTTP or file data; the upstream GitHub releases list returned no release records; public model directory mirror did not list a matching MAT checkpoint"
+      "attempt_evidence": "results/final_data_completion/source_checks/D01_mat_download_attempts.json | results/final_data_completion/source_checks/D01_reactzyme_original_source_availability.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/d01_d04_source_directory_followup.json",
+      "reason": "The original publisher and linked Drive file were identified. The range probe and the legacy public download endpoint both timed out before any bytes arrived. An independently authenticated mirror has not been identified. The official Git tree contains no checkpoint. The maintainer describes the original masked-input-node checkpoint in issue 11 without providing another link.; Alternate Google endpoint and TLS range probes timed out before HTTP or file data; the upstream GitHub releases list returned no release records; public model directory mirror did not list a matching MAT checkpoint; The paper alias resolves to the same verified Ardigen Git tree. It has no checkpoint."
     },
     {
       "dataset_id": "D01",
