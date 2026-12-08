@@ -1,0 +1,13 @@
+Using CCI GPU: NVIDIA H100 80GB HBM3
+CCI monitor: C:\Users\Administrator\AppData\Local\Temp\tmpsr1utxmh\.cci-jobs\87a8b45df879bd8d8b32ae6b5590fed4690fa207e82a30d3e31ba10022eaf3b6\monitor.html
+CCI monitor URL: http://127.0.0.1:52110/
+........................................................................................compound_names_4f067e63347d07a4541b.json: 58
+................................................annotation 58149 complete 0
+....annotation 30680 complete 0
+homology 30680 complete 0
+ezhit 30680 complete 0
+........................................
+----------------------------------------------------------------------
+Ran 180 tests in 37.800s
+
+OK

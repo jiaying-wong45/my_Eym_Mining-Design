@@ -65,6 +65,7 @@ ESIBANK_DEMO_DEPS = SOURCE_CHECKS / 'D04_author_demo_dependency_receipt.json'
 ESIBANK_FULL_CONFIG = OUTPUT / 'esibank_config_feature_inventory_receipt.json'
 ESIBANK_SUBSTRATE_INPUTS = OUTPUT / 'esibank_substrate_input_recovery.json'
 ESIBANK_GROVER_CONTEXT = OUTPUT / 'esibank_grover_context_receipt.json'
+ESIBANK_RANDOM_FOLD_WEIGHTS = OUTPUT / 'esibank_archived_random_fold_weights.json'
 ESIBANK_DEMO_OVERLAP = OUTPUT / 'esibank_author_demo_a04_overlap.json'
 HALOS_KEYS = OUTPUT / 'halos_original_split_key_audit.json'
 HALOS_EXPERIMENT = OUTPUT / 'halos_experiment_scope_receipt.json'
@@ -662,6 +663,22 @@ def current_resources():
     resources = (esibank_release_resources() + oxford_gt_resources() + olea_release_resources()
                  + bkace_resources() + aminotransferase_resources() + gao_resources()
                  + huang_primary_resources() + lewis_primary_resources() + black_index_resources())
+    if random_folds := load(ESIBANK_RANDOM_FOLD_WEIGHTS, {}):
+        for fold in random_folds['folds']:
+            for item in (fold['config'], *fold['checkpoints']):
+                path = ROOT / item['path']
+                if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+                    raise ValueError(f'Archived D04 random-fold file differs from its verified bytes: {path}')
+                verification = 'Publisher ZIP member CRC32 and local SHA-256'
+                if 'tensors_loaded' in item:
+                    verification += f"; {item['tensors_loaded']} model tensors strictly loaded and bitwise verified"
+                resources.append({'dataset_id': 'D04', 'resource': f"BRENDA random fold {fold['fold']} {path.name}",
+                    'official_link': random_folds['source_record'], 'local_path': item['path'],
+                    'sha256': item['sha256'], 'local_bytes': item['bytes'], 'publisher_checksum': 'crc32:' + item['crc32'],
+                    'expected_files': 1, 'actual_files': 1, 'status': 'verified_complete_archive_member',
+                    'extraction_state': 'extracted and verified', 'verification': verification,
+                    'attempt_evidence': rel(ESIBANK_RANDOM_FOLD_WEIGHTS),
+                    'reason': 'Official author random split and its matching BRENDA partition'})
     if ired_references := verified_ired_references():
         for name, item in ired_references['verified_reference_files'].items():
             resources.append({'dataset_id': 'A13', 'resource': name, 'official_link': item['official_link'],
@@ -1447,6 +1464,9 @@ def all_inventory(resources):
                'bytes': row['bytes'], 'digest': row['sha256'], 'digest_type': 'SHA-256',
                'check_state': row['inspection'], 'availability': 'verified_local_archive_member', 'extracted': False}
     seen = set()
+    random_folds = load(ESIBANK_RANDOM_FOLD_WEIGHTS, {})
+    extracted_folds = {item['member'] for fold in random_folds.get('folds', [])
+                       for item in (fold['config'], *fold['checkpoints'])}
     shared = {'D02-D03_EnzymeCAGE_dataset.zip': 'D02|D03', 'A14_cyp_reference_current.tsv': 'A14|A15',
               OXFORD_GT_ARCHIVE: 'A09|A10', 'yang2018_author_manuscript.pdf': 'A09|A10',
               '41589_2018_154_MOESM1_ESM.pdf': 'A09|A10',
@@ -1466,7 +1486,7 @@ def all_inventory(resources):
         yield {'dataset_ids': dataset, 'archive': rel(file), 'member': '', 'bytes': file.stat().st_size,
                'digest': item.get('sha256') or digest(file), 'digest_type': 'SHA-256',
                'check_state': item.get('verification') or 'verified source release SHA-256',
-               'availability': 'verified_resource', 'extracted': False}
+               'availability': 'verified_resource', 'extracted': item.get('extraction_state') == 'extracted and verified'}
         if file.suffix.casefold() == '.zip':
             with ZipFile(file) as source:
                 for member in source.infolist():
@@ -1477,7 +1497,8 @@ def all_inventory(resources):
                         relative = PurePosixPath(member.filename)
                         if '..' not in relative.parts:
                             staged = (OUTPUT / 'model_inputs/A11/halos_original_fold0').joinpath(*relative.parts[1:])
-                            extracted = staged.is_file() and staged.stat().st_size == member.file_size
+                            extracted = (member.filename in extracted_folds or
+                                         staged.is_file() and staged.stat().st_size == member.file_size)
                     yield {'dataset_ids': dataset, 'archive': rel(file), 'member': member.filename, 'bytes': member.file_size,
                         'digest': f'{member.CRC:08x}', 'digest_type': 'CRC32', 'check_state': 'ZIP member of verified release',
                         'availability': 'verified_local_archive_member', 'extracted': extracted}
@@ -1524,6 +1545,7 @@ def readiness():
     inputs = Counter(r['dataset_id'] for r in read_csv(OUTPUT / 'model_input_validation.csv'))
     p0_inputs = load(OUTPUT / 'public_benchmark_query_preparation.json', {}).get('datasets', {})
     native_model = load(OUTPUT / 'esibank_native_model_receipt.json', {})
+    random_folds = load(ESIBANK_RANDOM_FOLD_WEIGHTS, {})
     author_demo = load(ESIBANK_DEMO, {})
     esibank_substrate = load(ESIBANK_SUBSTRATE_INPUTS, {})
     esibank_grover = load(ESIBANK_GROVER_CONTEXT, {})
@@ -1562,6 +1584,9 @@ def readiness():
             if dataset == 'D04' and method == 'EZSpecificity' and strict_loaded:
                 state = 'blocked_full_feature_stores'
                 why = f'57 source tables checked and {strict_loaded} strict CPU model loads verified; full ESIBank features missing.'
+                if random_folds:
+                    why += (f" Recovered {random_folds['source_checkpoint_count']} checkpoints across four official random folds,"
+                            ' including the five verified demo checkpoints for fold 0.')
                 if esibank_substrate:
                     why += (f" Author-compatible substrate graphs and Morgan inputs prepared for "
                             f"{esibank_substrate['prepared_graph_and_morgan_indices']:,}/{esibank_substrate['author_reaction_indices']:,} indices.")
@@ -1754,6 +1779,7 @@ def main():
     mat_graphs = load(REACTZYME_MAT_GRAPHS, {})
     esibank_substrate = load(ESIBANK_SUBSTRATE_INPUTS, {})
     esibank_grover = load(ESIBANK_GROVER_CONTEXT, {})
+    random_folds = load(ESIBANK_RANDOM_FOLD_WEIGHTS, {})
     by_dataset = defaultdict(list)
     for row in resources:
         by_dataset[row['dataset_id']].append(row)
@@ -1862,6 +1888,11 @@ def main():
                 'recovered_inputs': esibank_grover['esibank_feature_rows_recovered'],
                 'author_inputs': esibank_grover['esibank_author_inputs'],
                 'official_test_input_coverage': esibank_grover['official_test_grover_coverage']}
+        if d == 'D04' and random_folds:
+            manifest['archived_random_fold_checkpoints'] = {'receipt': rel(ESIBANK_RANDOM_FOLD_WEIGHTS),
+                'official_random_folds': [fold['fold'] for fold in random_folds['folds']],
+                'strictly_loaded_checkpoints': random_folds['source_checkpoint_count'],
+                'formal_benchmark_evaluation_executed': random_folds['formal_benchmark_evaluation_executed']}
         if d == 'B03' and organi:
             manifest['official_release_audit'] = rel(ORGANIZYME_RELEASE)
         if d == 'A08' and bkace:
@@ -2576,6 +2607,13 @@ def main():
             '通过原始 SMILES 与作者填充宽度共同匹配，从归档逐字节转存到独立参考库。', '',
             '该参考库的源编号、校验值和逐条数值核验记录见 `esibank_grover_context_receipt.json`。'
             'D04 全量 GROVER 文件、原始结构及正式评估仍待完成。', ''])
+    if random_folds:
+        report.extend(['## D04 原版随机划分检查点', '',
+            f"作者 2025 年 9 月归档中已提取随机划分 0–3 折的配置和 {random_folds['source_checkpoint_count']} 个检查点。"
+            f"其中第 0 折与后续演示归档逐字节一致，此前验收范围之外新增 {random_folds['additional_checkpoints_relative_to_demo_release']} 个。"
+            '各折原始配置与 BRENDA 对应训练、验证、测试表的路径已核对。', '',
+            '作者评测程序每折使用主 `best-checkpoint.ckpt`，另外四个版本已单独保存。全部检查点均严格载入并逐张量核验。'
+            '正式评测仍缺匹配的蛋白和三维结构特征。见 `esibank_archived_random_fold_weights.json`。', ''])
     if flashbind := load(FLASHBIND_INDEX_RECEIPT, {}):
         test = [r for r in read_csv(ROOT / flashbind['split_crosswalk']) if r['partition'] == 'test']
         report.extend(['## D04 第三方索引下载与划分复核', '',

@@ -1,6 +1,6 @@
 # D04 原版模型与早期发布资源复核
 
-在独立的 Windows CPU 环境中使用 Python 3.10.11、PyTorch 2.1.0、PyTorch Lightning 1.9.0、LMDB 1.4.1 和 RDKit 2023.9.2。使用作者发布的模型类和配置，严格加载全部 5 个检查点并比较每个检查点的 76 个张量。 [原版软件与权重发布](https://zenodo.org/records/17981381)
+在独立的 Windows CPU 环境中使用 Python 3.10.11、PyTorch 2.1.0、PyTorch Lightning 1.9.0、LMDB 1.4.1 和 RDKit 2023.9.2。使用作者发布的模型类和配置，严格加载演示发布包中的 5 个检查点，并比较每个检查点的 76 个张量。 [原版软件与权重发布](https://zenodo.org/records/17981381)
 
 在项目根目录执行以下验证命令。离线安装包及安装记录在 `source_checks/esibank_cpu_wheelhouse`。
 
@@ -22,6 +22,16 @@ D04 的检查点严格加载记录为 `esibank_native_model_receipt.json`。Halo
 原版 HaloS 权重实际对作者第 0 折留出集的 16 条 L-色氨酸配对执行推理。逐条原始模型输出和作者标签见 `halos_native_l_tryptophan_scores.csv`。运行凭证保留源归档和检查点的 SHA-256。
 
 全量 ESIBank 与 HaloS 分别验收。全量 ESIBank 仍需要对应原版官方划分的结构数据和预计算特征库。
+
+## ESIBank 官方随机划分的四折权重
+
+在项目根目录运行下列命令。从已经校验的作者首版 ZIP 提取 0–3 折的配置和检查点，逐份检查 ZIP CRC、SHA-256 与原版模型加载结果。直接运行作者评测程序时，每折使用主 `best-checkpoint.ckpt`。 [首版权重来源](https://zenodo.org/records/17129896)
+
+```powershell
+& data/tools/esibank_native_env/python.exe -c "import sys; sys.path.insert(0, '.'); from tools.final_resource_esibank_folds import main; main()"
+```
+
+本地权重存放于 `model_inputs/D04/archived_random_fold_models`。`esibank_archived_random_fold_weights.json` 记录 20 个检查点的源成员、哈希、训练步数和对应的 BRENDA 划分。第 0 折的配置及 5 个检查点与后续演示版一致。本次验收限于已发布的随机划分权重及配置，正式推理仍需要对应的原始特征。
 
 ## D04 作者示例的端到端运行
 

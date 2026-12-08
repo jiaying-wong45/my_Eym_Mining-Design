@@ -28,7 +28,7 @@
   "A12_A13_verified_pmc_assets": 25,
   "A12_A13_verified_pmc_supplements": 6,
   "A13_source_workbook_sheet_count": 19,
-  "resource_ledger_rows": 423,
+  "resource_ledger_rows": 447,
   "remaining_resource_review_rows": 15,
   "resource_review_rows_with_attempt_and_reason": 15,
   "D04_static_endpoint_attempts": 4,
@@ -42,13 +42,13 @@
   "official_ESIBank_splits": 48,
   "native_ESIBank_weights_loaded": 5,
   "artifacts": {
-    "dataset_download_manifest.csv": "ae57449c4b5de01e27526b751d26d6b3a140159be1a88eaf7f37b155debfff5f",
-    "file_level_inventory.csv": "80e342a0452e3998686f06b995dd79e1713e9a9171cdb2dc032c5c4caedffda5",
+    "dataset_download_manifest.csv": "cd7f78218d6cbd5e05df4e160e6de7638f274731973fe2a127ec615e31659b49",
+    "file_level_inventory.csv": "77494ac979fdae6db42cef96240e831258234203899e5912b36a67d93e5afe0c",
     "assay_label_audit.csv": "550ddb51b3d8cccf8282cffc7eff21f631af6257d98bd5cc16f85d2cdfdbf51a",
-    "dataset_method_readiness.csv": "ca5a53f0e11cd26b382b541759a2caf7ba6e4abf61e437f4cc82ea97458df2e5",
+    "dataset_method_readiness.csv": "7664daf38b18f34263eb266f1932743e65ad7655e65dfcd921d3274245da6cad",
     "all_missing_resources.csv": "e320d4e1ef3d02b64e75a5821184357e31bf0ea7b6ab8fe17b91b2b89b4fb507",
-    "final_completion_report.md": "9b74ab9f951c85d56101afc9fb53d30aa00e8d2c387fde8063080d01c7fa7fef",
-    "24组最终资源验收.xlsx": "1102685ac3261dabca5a4c9a23e417a6a88ac3cb66d10d28ab57a4534e62d35d",
+    "final_completion_report.md": "561697492cce3f123ae12af80a05146f77a14bdea43a335f20659da70c3bd062",
+    "24组最终资源验收.xlsx": "18b0934f78c40eb7a4308096b27ebb67d7e1413ad650ece3b0a665aad498cbd8",
     "cypstrate_native_receipt.json": "7894a10a15916826519fad07554a5f2d6606988c9f723c183581641f489dcdaa",
     "cypstrate_native_holdout_subset.csv": "e83c00a7b2638a1229b9dbf912a00f518adc2a5ab38694fccac5fa997cecb328",
     "a14_author_structure_parser_audit.csv": "d702e67461aa24f5f2b319e4d16b1aaf9994a8d5438d866ca4a4e52f449b05e1",
@@ -105,7 +105,7 @@
     "catnip_cpu_requirements.txt": "9907c4d6d6b3d603d18290043a208f3ec530881b7c58c6d1d9f49cac13486e6b",
     "source_checks/public_pdf_archive_index_probes.json": "ab356e8ba355735f5081143f9cbff13c6d30faf3738f4c0844caea20daa31035",
     "source_checks/public_asset_endpoint_recheck.json": "f42847538e7fa2d0eec624197a95cfc74653675cb02cf2693edcc24cc6df7450",
-    "download_verification.csv": "ae57449c4b5de01e27526b751d26d6b3a140159be1a88eaf7f37b155debfff5f",
+    "download_verification.csv": "cd7f78218d6cbd5e05df4e160e6de7638f274731973fe2a127ec615e31659b49",
     "source_checks/B04_article_archive_receipt.json": "fdef3638d89208e428a2ef50f574d508fd5a7ce5bf103a161feadcd75281071e",
     "source_checks/B04_TrpB_source_receipt.json": "3e7d7beb0a0fab63602f1708206f13749b0aac1627d8e6f200fe2ab995a0a9f7",
     "public_benchmark_query_preparation.json": "73ca5f0c6b5a8a5e3c0f6d6b8e8c11a6ff33ec57c1996476664611a2a334b726",
@@ -115,8 +115,8 @@
     "enzymecage_d03_kojibiose_classifier_audit.json": "a3975211d42fb850ff99622e8f50cf002ce0cca51621c24ebb4ba0015d74120a",
     "enzymecage_d03_kojibiose_scores.csv": "1788670aee83154b610c71ec610dcafd5059e09d99533c18c67b05e2b09408a5",
     "source_checks/resource_endpoint_continuation.json": "e76d36b09eda079d538273440f3dff639b8425da324561ba5b959963a2e0f4cf",
-    "model_dependency_manifest.csv": "ca5a53f0e11cd26b382b541759a2caf7ba6e4abf61e437f4cc82ea97458df2e5",
-    "dataset_acceptance.csv": "ae97048bf3f7d09359b3edce2e35bbd46220ec950212165195ff4934e3d0fcd8",
+    "model_dependency_manifest.csv": "7664daf38b18f34263eb266f1932743e65ad7655e65dfcd921d3274245da6cad",
+    "dataset_acceptance.csv": "9b057c1d6ba6b167363936d9a33c872d481e097588e074f29d5721892faf30e6",
     "source_checks/D01_reactzyme_pretrained_assets.json": "3168e4bad59a9237c4f75ff634bf7ab5bdf5a00738267e51a479dc042730eb15",
     "source_checks/D01_mat_download_attempts.json": "4ad1de8c665521b60784267abf68372070a4b04089eb0bb8a708c75b816b3e53",
     "source_checks/D01_esm2_150m_runtime.json": "493c06b344099ffc27856433170cff5c788d489997dc6e344b1650336a7e5e98",
@@ -146,8 +146,8 @@
     "source_checks/D04_author_demo_dependency_receipt.json": "dd28c2639f5547d75eb866ca1cfe2995456e5f59a6e2688b90800f2ee61dd0e9",
     "esibank_author_demo_scores.csv": "8f12f1dbbf093bc1176cc706ea15e49c3353a3bce5278f11ae2910b6f67b6864",
     "esibank_config_feature_inventory.csv": "4be39ec37596144f734981ada4558774349c890e1093334f09b900ea00564178",
-    "esibank_runtime_reproduction.md": "991963359684001f79caf254faac5fbe2dc625ab5089a8cdaeb1e1a3575a1e4f",
-    "dataset_manifests/D04.json": "b34f8c58f3af980d0da06621e9532ea2b376dae25f9a7eb0138d369a4a87494f",
+    "esibank_runtime_reproduction.md": "9b364bb2cd7f254e6256c09e1d94bc659800e4c15c3bd9680afd8ef52cc4a695",
+    "dataset_manifests/D04.json": "4c887bd2fe814193843cbb8eea4f9e1130af993447d1dd769c0d52b41c8cb447",
     "source_checks/A15_supplier_document_followup.json": "cd8add51d7f1cae42920085902720f79efe9f8cf6b263614b7406bd21f8d84c0",
     "dataset_manifests/A00.json": "d28ccd4cf87a33b598b78b43f7a81b8a66931c5bf67b4dc9cc1a47ec59907c3e",
     "dataset_manifests/A01.json": "f645628171c680fbe23a201744c804a0e2baaca687e82d594069a60b4602b72f",
@@ -230,7 +230,10 @@
     "model_inputs/D04/grover_context_audit/esibank_grover_context_matches.csv": "e3113470d0e606c44efc218cffe38b31af82e7ab8f7bb5815ed3ad7a16621632",
     "model_inputs/D04/grover_context_audit/grover_input_coverage_by_official_test.csv": "df7bb1bcb7b413715d5e5035ababbbd5ff2252428399ef24c1f0e4a27b02835b",
     "esibank_grover_context_run.log": "76b47ac14874a401153b6a2521109d664c2f08c30c2ac8868901bd9810b33f96",
-    "regression_final_d04_grover_context.log": "5ace5f13864ce49b77740d575ce29dc3e5767310f45d78a979d25f3171087c7b"
+    "regression_final_d04_grover_context.log": "5ace5f13864ce49b77740d575ce29dc3e5767310f45d78a979d25f3171087c7b",
+    "esibank_archived_random_fold_weights.json": "162a0b1c7a8ac969dd480458213fe0075a9eb46f296b10e2c6898681c18095b4",
+    "esibank_archived_random_fold_weights_run.log": "117767b4c7139be7d44da175350a91a703c532ef882927f2ec3c2965b564fe41",
+    "regression_final_d04_random_folds.log": "3351d0a923d09fd30fc6f044f06ad2b8864239d05e1beed73388b6d807ce133c"
   },
   "A02_missing_substrate_structures_recovered": 90,
   "A02_substrate_observations": 36406,
@@ -487,5 +490,6 @@
   "D04_GROVER_full_HaloS_context_controls": {
     "within_tolerance": 974
   },
-  "D04_GROVER_context_matched_inputs": 438
+  "D04_GROVER_context_matched_inputs": 438,
+  "D04_archived_random_fold_checkpoints_strictly_loaded": 20
 }
