@@ -1,0 +1,130 @@
+{
+  "dataset_id": "A00",
+  "primary_article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4248878/",
+  "verified_source_files": [
+    {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4248878/",
+      "path": "results/final_data_completion/source_checks/A00_PMC_article.html",
+      "bytes": 198262,
+      "sha256": "19ee2613a3bdc18fcb1fc33a506b5593952b7911465d24830b366dd92209d685",
+      "verification": "PMC article identity and HTML table structure checked"
+    },
+    {
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=AEE46907.1,AEE46850.1,AEE44289.1,AEE44608.1,AEE47485.1&rettype=fasta&retmode=text",
+      "path": "results/final_data_completion/source_checks/A00_GenBank_protein_refs.fasta",
+      "bytes": 4055,
+      "sha256": "5b6fc100d0a624dce7b316e447c6b1f16021112e76240d32977aebf776096d16",
+      "verification": "NCBI records decoded and cross-verified"
+    },
+    {
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_013771933.1,WP_013771876.1,WP_013769319.1,WP_013769637.1,WP_013772509.1&rettype=fasta&retmode=text",
+      "path": "results/final_data_completion/source_checks/A00_RefSeq_protein_refs.fasta",
+      "bytes": 3984,
+      "sha256": "d316d1d5e0adbea32655d89bc526f02100a8203e1870cbf91b1a69a428baf38f",
+      "verification": "NCBI records decoded and cross-verified"
+    },
+    {
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=AEE46907.1,AEE46850.1,AEE44289.1,AEE44608.1,AEE47485.1&rettype=gb&retmode=xml",
+      "path": "results/final_data_completion/source_checks/A00_GenBank_protein_xml.xml",
+      "bytes": 54390,
+      "sha256": "2e86be51b6f7bdf92c21183b3e4dcc25d970f7ac5a8a7b803ce248845d440a5c",
+      "verification": "NCBI records decoded and cross-verified"
+    },
+    {
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=CP002666.1&rettype=fasta&retmode=text&seq_start=3026808&seq_stop=3029090&strand=2",
+      "path": "results/final_data_completion/source_checks/A00_cds_Celf_2726.fasta",
+      "bytes": 2390,
+      "sha256": "30d8c1aaf1ae85ae2b51dedbe83bbd54df85ea8d86dd9e1c2958410cb33e2537",
+      "verification": "Taxon genome interval and strand checked; translated CDS matched the protein references"
+    },
+    {
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=CP002666.1&rettype=fasta&retmode=text&seq_start=155684&seq_stop=157960&strand=2",
+      "path": "results/final_data_completion/source_checks/A00_cds_Celf_0140.fasta",
+      "bytes": 2382,
+      "sha256": "1a519eeab01e193172bf3294fe0c8d8e507056eafcc226857623011c258af25e",
+      "verification": "Taxon genome interval and strand checked; translated CDS matched the protein references"
+    },
+    {
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=CP002666.1&rettype=fasta&retmode=text&seq_start=505436&seq_stop=507964&strand=1",
+      "path": "results/final_data_completion/source_checks/A00_cds_Celf_0468.fasta",
+      "bytes": 2637,
+      "sha256": "43ed02b0813997803c8b00356d490235b36298631cda1ac0841345b6601cd2aa",
+      "verification": "Taxon genome interval and strand checked; translated CDS matched the protein references"
+    },
+    {
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=CP002666.1&rettype=fasta&retmode=text&seq_start=3772939&seq_stop=3775200&strand=2",
+      "path": "results/final_data_completion/source_checks/A00_cds_Celf_3372.fasta",
+      "bytes": 2369,
+      "sha256": "0e3d3b6eef750a4635fec2f4961076880f748f272d9920bdf1be3de0ddd9c815",
+      "verification": "Taxon genome interval and strand checked; translated CDS matched the protein references"
+    },
+    {
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=CP002666.1&rettype=fasta&retmode=text&seq_start=3105074&seq_stop=3106528&strand=2",
+      "path": "results/final_data_completion/source_checks/A00_cds_Celf_2783.fasta",
+      "bytes": 1550,
+      "sha256": "e3ca91d44298302c1e1e643b025b1e0ccc3b039f3644dc5076cdf4c2cc614a25",
+      "verification": "Taxon genome interval and strand checked; translated CDS matched the protein references"
+    },
+    {
+      "source_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC4248878",
+      "path": "results/final_data_completion/source_checks/A00_BioStudies_listing.json",
+      "bytes": 4840,
+      "sha256": "920c8105dfb99d9edc35ddbad95bad91317de47276d28c7c54d396cc298490dc",
+      "verification": "Associated file set agrees with the PMC article"
+    },
+    {
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC4248878/JB.02194-14_zjb999093377so1.pdf",
+      "path": "results/final_data_completion/source_checks/A00_BioStudies_supplement.pdf",
+      "bytes": 355191,
+      "sha256": "e330cca14383495e54139208cf28b7d2d8e402b72d1d37576259f4f51ff38780",
+      "expected_bytes": 355191,
+      "verification": "Publisher byte count and all four PDF pages verified"
+    },
+    {
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC4248878/supp_196_23_4103__index.html",
+      "path": "results/final_data_completion/source_checks/A00_BioStudies_supp_index.html",
+      "bytes": 1024,
+      "sha256": "8cc56ce6cb00a152e519ae601e6cdb9926e71b390c63a324f0d1c379d703444c",
+      "expected_bytes": 1024,
+      "verification": "Publisher byte count and PDF link verified"
+    }
+  ],
+  "native_references_matching_frozen_uniprot_genbank_and_refseq": 5,
+  "published_tagged_designs_reconstructed": 4,
+  "frozen_observations_with_reconstructable_design": 20,
+  "frozen_observations_labels_checked": 25,
+  "frozen_kcat_means_verified": 4,
+  "constructs_with_unresolved_primer_conflicts": [
+    "Celf_2783"
+  ],
+  "article_screening_observations_by_table": {
+    "Table 3": 50,
+    "Table 4": 55
+  },
+  "additional_screening_observations_outside_frozen_panel": 80,
+  "published_kinetic_rows": 12,
+  "kinetic_rows_with_reported_values": 9,
+  "assay_constructs_directly_sequenced_in_current_audit": 0,
+  "frozen_records_modified": false,
+  "supplement_url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/4248878/bin/JB.02194-14_zjb999093377so1.pdf",
+  "supplement_downloaded_and_verified": true,
+  "supplement_pdf_pages_verified": 4,
+  "supplemental_native_celf_2783_figure_matches_frozen": true,
+  "supplement_activity_optima_records": 5,
+  "construct_audit": {
+    "path": "results/final_data_completion/a00_gao_construct_provenance.csv",
+    "sha256": "33c0b2713f4a1b95e07e20a8686d209b6527afa326e0cb52b2c5ac25851c9973"
+  },
+  "local_reconstructed_construct_fasta": {
+    "path": "results/final_data_completion/a00_gao_reconstructed_tagged_designs.fasta",
+    "sha256": "037350acc931452cfc5fd60ae84dbd417189bb41243223fac83e800515884f16"
+  },
+  "supplement_optima": {
+    "path": "results/final_data_completion/a00_gao_supplement_optima.csv",
+    "sha256": "e65e5ae9196e0ede587e7054cf837dc85b28d3cdf531d394b2998fdb1ed45c20"
+  },
+  "local_source_table_transcription": {
+    "path": "results/final_data_completion/a00_gao_published_assay_tables.csv",
+    "sha256": "37fb494c75d861a870d2068e9447b22bd26951f93f56a988f59457851720b815"
+  }
+}

@@ -1,0 +1,6 @@
+source_table,original_enzyme_label,paper_enzyme,reference_accession,optimum_ph,optimum_activity_temperature_c,endpoint
+Table S1,CfXyl3A,CfXyl3A,F4H6T9,7.0,50,activity optimum on pNP glycosides
+Table S1,CfBgl3A,CfBgl3A,F4H4T8,7.5,55,activity optimum on pNP glycosides
+Table S1,CfBlg3B,CfBgl3B,F4H851,6.5,30,activity optimum on pNP glycosides
+Table S1,CfBgl3C,CfBgl3C,F4H1R5,7.0,30,activity optimum on pNP glycosides
+Table S1,CfBgl1,CfBgl1,F4H7E6,7.5,40,activity optimum on pNP glycosides

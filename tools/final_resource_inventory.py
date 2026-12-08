@@ -16,6 +16,7 @@ from tools.final_resource_bkace import PANEL_AUDIT as BKACE_PANEL_AUDIT, RECEIPT
 from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUTPUT, PREVIOUS, SOURCE_CHECKS,
                                        get_cyp_references, protein_lots, verified_lot_certificates)
 from tools.final_resource_esterase import ARTICLE as ESTERASE_DOI
+from tools.final_resource_gao import RECEIPT as GAO_RECEIPT
 from tools.final_resource_olea import RECEIPT as OLEA_RECEIPT
 from tools.final_resource_organizyme import RECEIPT as ORGANIZYME_RELEASE
 from tools.final_resource_ppest import CSIRO_API
@@ -224,6 +225,26 @@ def bkace_resources():
     return rows
 
 
+def gao_resources():
+    release = load(GAO_RECEIPT, {})
+    if not release:
+        return []
+    for key in ('construct_audit', 'local_source_table_transcription', 'local_reconstructed_construct_fasta', 'supplement_optima'):
+        artifact = release[key]
+        if digest(ROOT / artifact['path']) != artifact['sha256']:
+            raise ValueError(f'Gao 2014 derived evidence differs from the verified receipt: {key}')
+    rows = []
+    for item in release['verified_source_files']:
+        path = ROOT / item['path']
+        if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+            raise ValueError(f'Gao 2014 original source differs from the verified receipt: {path.name}')
+        rows.append({'dataset_id': 'A00', 'resource': path.name, 'official_link': item['source_url'],
+            'local_path': rel(path), 'local_bytes': item['bytes'], 'expected_bytes': item.get('expected_bytes', ''),
+            'sha256': item['sha256'], 'expected_files': 1, 'actual_files': 1, 'status': 'verified_downloaded',
+            'extraction_state': 'standalone', 'verification': item['verification'], 'attempt_evidence': rel(GAO_RECEIPT)})
+    return rows
+
+
 def aminotransferase_resources():
     release = load(A03_PUBLISHER_RECEIPT, {})
     rows = []
@@ -371,7 +392,7 @@ def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
     resources = (esibank_release_resources() + oxford_gt_resources() + olea_release_resources()
-                 + bkace_resources() + aminotransferase_resources())
+                 + bkace_resources() + aminotransferase_resources() + gao_resources())
     halos_keys = verified_halos_keys()
     if halos_keys:
         for store in halos_keys['feature_stores']:
@@ -1342,6 +1363,7 @@ def main():
     rechecks = {(row['dataset_id'], row['resource']): row for row in load(ENDPOINT_RECHECK, [])}
     bkace = load(BKACE_RECEIPT, {})
     aminotransferase = load(A03_CURATOR_RECEIPT, {})
+    gao_source = load(GAO_RECEIPT, {})
     for d in DATASETS:
         state_counts = Counter(r['status'] for r in by_dataset[d])
         coverage = overviews[d]
@@ -1378,6 +1400,12 @@ def main():
                 raise ValueError('A03 frozen assay count differs from the curator reconciliation')
             dataset_record.update({'确证实验序列': '', '实验标签范围': '整理者活性值及阈值标签均已逐格复现',
                                    '源文件核查': rel(A03_CURATOR_RECEIPT)})
+        if d == 'A00' and gao_source:
+            if dataset_record['实验记录'] != gao_source['frozen_observations_labels_checked']:
+                raise ValueError('Gao frozen assay count differs from the primary source verification')
+            dataset_record.update({'确证实验序列': '', '实验标签范围': '25 条冻结标签已按论文原表复核',
+                '作者评估范围': f"原表共 {sum(gao_source['article_screening_observations_by_table'].values())} 条筛选观察",
+                '源文件核查': rel(GAO_RECEIPT)})
         if d == 'D01' and load(REACTZYME_AVAILABILITY, {}):
             dataset_record['D01 未公开或待提供项'] = sum(state_counts[s] for s in (
                 'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'))
@@ -1399,6 +1427,15 @@ def main():
                 'distinct_reference_accessions': aminotransferase['sequence_reference_accessions'],
                 'covered_legacy_observations': aminotransferase['workbook_observations_reconciled'],
                 'details': rel(A03_CURATOR_CROSSWALK)}
+        if d == 'A00' and gao_source:
+            manifest['official_release_audit'] = rel(GAO_RECEIPT)
+            manifest['sequence_evidence'] = {
+                'scope': 'matched native sequence references and reconstructed published tagged designs',
+                'native_references_matched': gao_source['native_references_matching_frozen_uniprot_genbank_and_refseq'],
+                'published_designs_reconstructed': gao_source['published_tagged_designs_reconstructed'],
+                'frozen_observations_with_reconstructable_design': gao_source['frozen_observations_with_reconstructable_design'],
+                'design_conflict_loci': gao_source['constructs_with_unresolved_primer_conflicts'],
+                'details': gao_source['construct_audit']['path']}
         if not document.exists():
             check = rechecks.get((d, TABLE_DOCUMENTS[d]))
             extra = SOURCE_CHECKS / 'archive_directory_alternate_attempts.json'
@@ -1715,6 +1752,21 @@ def main():
         report.extend(['A15 另从 DLS 下载并核验了同货号的 2405307 批次证书。'
                        '该证书补充产品目录证据。OpenADMET 实验采用的 CYP3A4 批次为 2408083，构建体序列仍缺。', ''])
     esterase = load(ESTERASE_ACTIVITY_RECEIPT, {})
+    if gao_source:
+        report.extend(['## A00 Gao 2014 主文、补件和构建体证据', '',
+            '已从 BioStudies 下载原论文列出的补充 PDF 和附件索引，核对了官方字节数和 PDF 四页内容。'
+            '补充表 S1 的 5 条最适 pH 和活性最适温度记录已另存。', '',
+            f"主文两张筛选表共 {sum(gao_source['article_screening_observations_by_table'].values())} 条。"
+            f"逐条复核了冻结的 {gao_source['frozen_observations_labels_checked']} 个标签和 "
+            f"{gao_source['frozen_kcat_means_verified']} 个 kcat 均值。"
+            f"另外 {gao_source['additional_screening_observations_outside_frozen_panel']} 条筛选观察作为独立来源记录保存。"
+            '两种实验端点和原有冻结范围分别保留。', '',
+            f"五条天然参考序列在 UniProt、GenBank 和 RefSeq 间一致。"
+            f"依据论文引物和对应原始编码区复原 {gao_source['published_tagged_designs_reconstructed']} 个带标签的设计，"
+            f"涉及冻结数据中的 {gao_source['frozen_observations_with_reconstructable_design']} 条观察。"
+            'Celf_2783 的天然序列已与补件比对图完全匹配。该基因在论文表中的长度与 GenBank 相差 1 bp，'
+            '正向引物在参考序列起点附近未通过精确核对，构建体仍未确证。', '',
+            '用 `python -m tools.final_resource_gao` 复跑，输入地址与校验值见 `a00_gao_primary_source_receipt.json`。', ''])
     if esterase.get('original_raw_measurements_and_labels_verified'):
         pdf = load(ESTERASE_SOURCE_RECEIPT, {}).get('verified_alternate_supporting_pdf')
         report.extend(['## A01 酯酶实验单位与原始附件', '',
