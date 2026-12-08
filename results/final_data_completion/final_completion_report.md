@@ -62,6 +62,16 @@ A15 供应商目录核实两个试剂的货号、同工酶和制剂类型。批�
 
 逐条证据见 `a02_author_substrate_crosswalk.csv` 与 `a02_author_structure_conflicts.csv`。复现时从下载清单的 NIST 链接获取 PDF，保存到 `source_checks/A02_nist_alditol_locants.pdf`，然后运行 `python -m tools.final_resource_data` 和 `python -m tools.final_resource_inventory`。
 
+## A02 Huang 2015 官方附件与命中口径
+
+BioStudies 列出的 3 份附件已全部核验。补充 PDF 共 74 页，两份工作簿与冻结归档逐字节一致。按 OD650 严格大于 0.20 的名义规则，从原始工作簿重现 36,406 条冻结标签，其中 5,440 条超过阈值。
+
+论文汇总表提供 216 个酶的数值命中次数，其中 209 个与逐格重算一致，7 个存在差异。另有 2 个原始酶页没有对应的数值汇总，其 124 条名义命中已单独标记。
+
+在论文报告的阈值波动范围 0.17–0.23 内共有 1,485 条观测。阈值范围统计用于说明标签敏感性。原始表和历史标签均可单独复核。
+
+逐酶结果见 `a02_huang_screen_hit_count_audit.csv`。下载地址、校验值和阈值范围明细位置见 `a02_huang_primary_source_receipt.json`。复跑命令为 `python -m tools.final_resource_huang_primary`。
+
 ## A04 Black 腈水解酶原始读数
 
 恢复 18 个公开蛋白编号和 38 种底物对应的 684 条半定量读数。其中 4 个已停用编号由 UniParc 历史条目确认。保留 1 处原始工作表与整理工作表的数值差异。重现二值化后，既有标签逐条一致。

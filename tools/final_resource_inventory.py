@@ -17,6 +17,7 @@ from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUT
                                        get_cyp_references, protein_lots, verified_lot_certificates)
 from tools.final_resource_esterase import ARTICLE as ESTERASE_DOI
 from tools.final_resource_gao import RECEIPT as GAO_RECEIPT
+from tools.final_resource_huang_primary import RECEIPT as HUANG_PRIMARY_RECEIPT
 from tools.final_resource_olea import RECEIPT as OLEA_RECEIPT
 from tools.final_resource_organizyme import RECEIPT as ORGANIZYME_RELEASE
 from tools.final_resource_ppest import CSIRO_API
@@ -245,6 +246,27 @@ def gao_resources():
     return rows
 
 
+def huang_primary_resources():
+    release = load(HUANG_PRIMARY_RECEIPT, {})
+    if not release:
+        return []
+    for key in ('enzyme_hit_count_audit', 'local_threshold_band_evidence'):
+        artifact = release[key]
+        if digest(ROOT / artifact['path']) != artifact['sha256']:
+            raise ValueError(f'Huang primary assay evidence differs from its verified receipt: {key}')
+    rows = []
+    for item in release['verified_source_files']:
+        path = ROOT / item['local_path']
+        if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+            raise ValueError(f'Huang original source differs from its verified receipt: {path.name}')
+        rows.append({'dataset_id': 'A02', 'resource': path.name, 'official_link': item['official_link'],
+            'local_path': rel(path), 'local_bytes': item['bytes'], 'expected_bytes': item.get('expected_bytes', ''),
+            'sha256': item['sha256'], 'expected_files': 1, 'actual_files': 1, 'status': 'verified_downloaded',
+            'extraction_state': 'standalone', 'verification': item['verification'],
+            'attempt_evidence': rel(HUANG_PRIMARY_RECEIPT)})
+    return rows
+
+
 def aminotransferase_resources():
     release = load(A03_PUBLISHER_RECEIPT, {})
     rows = []
@@ -392,7 +414,7 @@ def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
     resources = (esibank_release_resources() + oxford_gt_resources() + olea_release_resources()
-                 + bkace_resources() + aminotransferase_resources() + gao_resources())
+                 + bkace_resources() + aminotransferase_resources() + gao_resources() + huang_primary_resources())
     halos_keys = verified_halos_keys()
     if halos_keys:
         for store in halos_keys['feature_stores']:
@@ -1364,6 +1386,7 @@ def main():
     bkace = load(BKACE_RECEIPT, {})
     aminotransferase = load(A03_CURATOR_RECEIPT, {})
     gao_source = load(GAO_RECEIPT, {})
+    huang_source = load(HUANG_PRIMARY_RECEIPT, {})
     for d in DATASETS:
         state_counts = Counter(r['status'] for r in by_dataset[d])
         coverage = overviews[d]
@@ -1406,6 +1429,13 @@ def main():
             dataset_record.update({'确证实验序列': '', '实验标签范围': '25 条冻结标签已按论文原表复核',
                 '作者评估范围': f"原表共 {sum(gao_source['article_screening_observations_by_table'].values())} 条筛选观察",
                 '源文件核查': rel(GAO_RECEIPT)})
+        if d == 'A02' and huang_source:
+            if dataset_record['实验记录'] != huang_source['source_workbook_observations_checked']:
+                raise ValueError('Huang frozen assay count differs from the primary source verification')
+            dataset_record.update({'确证实验序列': '', '实验标签范围': '已逐格复核按名义阈值生成的冻结标签',
+                '作者评估范围': f"原始读数表 {huang_source['source_assay_sheets_checked']} 页，作者汇总有 "
+                               f"{huang_source['enzymes_with_published_numeric_counts']} 个数值",
+                '源文件核查': rel(HUANG_PRIMARY_RECEIPT)})
         if d == 'D01' and load(REACTZYME_AVAILABILITY, {}):
             dataset_record['D01 未公开或待提供项'] = sum(state_counts[s] for s in (
                 'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'))
@@ -1436,6 +1466,12 @@ def main():
                 'frozen_observations_with_reconstructable_design': gao_source['frozen_observations_with_reconstructable_design'],
                 'design_conflict_loci': gao_source['constructs_with_unresolved_primer_conflicts'],
                 'details': gao_source['construct_audit']['path']}
+        if d == 'A02' and huang_source:
+            manifest['official_release_audit'] = rel(HUANG_PRIMARY_RECEIPT)
+            manifest['sequence_evidence'] = {
+                'scope': 'frozen UniProt references through the publisher worksheet lookup; exact experimental constructs unconfirmed',
+                'source_workbook_assay_sheets': huang_source['source_assay_sheets_checked'],
+                'source_cells_with_reference_hash_checked': huang_source['source_workbook_observations_checked']}
         if not document.exists():
             check = rechecks.get((d, TABLE_DOCUMENTS[d]))
             extra = SOURCE_CHECKS / 'archive_directory_alternate_attempts.json'
@@ -1579,6 +1615,21 @@ def main():
             '逐条证据见 `a02_author_substrate_crosswalk.csv` 与 `a02_author_structure_conflicts.csv`。'
             '复现时从下载清单的 NIST 链接获取 PDF，保存到 `source_checks/A02_nist_alditol_locants.pdf`，'
             '然后运行 `python -m tools.final_resource_data` 和 `python -m tools.final_resource_inventory`。', ''])
+    if huang_source:
+        report.extend(['## A02 Huang 2015 官方附件与命中口径', '',
+            f"BioStudies 列出的 {huang_source['verified_publisher_supplement_count']} 份附件已全部核验。"
+            f"补充 PDF 共 {huang_source['verified_supplement_pdf_pages']} 页，两份工作簿与冻结归档逐字节一致。"
+            f"按 OD650 严格大于 0.20 的名义规则，从原始工作簿重现 {huang_source['source_workbook_observations_checked']:,} 条冻结标签，"
+            f"其中 {huang_source['frozen_label_counts_exactly_reproduced']['detected']:,} 条超过阈值。", '',
+            f"论文汇总表提供 {huang_source['enzymes_with_published_numeric_counts']} 个酶的数值命中次数，"
+            f"其中 {huang_source['enzymes_matching_published_counts']} 个与逐格重算一致，"
+            f"{len(huang_source['efi_ids_with_count_differences'])} 个存在差异。"
+            f"另有 {len(huang_source['efi_ids_without_numeric_authored_summary'])} 个原始酶页没有对应的数值汇总，"
+            f"其 {huang_source['recomputed_total_hits_for_additional_raw_sheets']} 条名义命中已单独标记。", '',
+            f"在论文报告的阈值波动范围 0.17–0.23 内共有 {huang_source['observations_between_cutoff_bounds_inclusive']:,} 条观测。"
+            '阈值范围统计用于说明标签敏感性。原始表和历史标签均可单独复核。', '',
+            '逐酶结果见 `a02_huang_screen_hit_count_audit.csv`。下载地址、校验值和阈值范围明细位置见 '
+            '`a02_huang_primary_source_receipt.json`。复跑命令为 `python -m tools.final_resource_huang_primary`。', ''])
     if a04_source:
         report.extend(['## A04 Black 腈水解酶原始读数', '',
             f"恢复 {a04_source['source_accessions']} 个公开蛋白编号和 {a04_source['source_substrates']} 种底物对应的 "

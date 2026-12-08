@@ -61,9 +61,21 @@
         "response_sha256": null,
         "local_response_headers_path": "results/final_data_completion/source_checks/D04_usercontent_verified_tls.headers",
         "https_address_with_original_tls_hostname": "142.250.217.193"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=%22Enzyme%20specificity%20prediction%20using%20cross-attention%20graph%20neural%20networks%22",
+        "http_status": 200,
+        "received_bytes": 328,
+        "curl_exit": 0,
+        "response_sha256": "4a02fc03c4b66c7a39106fe931cbbff7450c92d1b7a37fa247d39a7dbfafc59a",
+        "result_count": 0,
+        "local_query_response": "results/final_data_completion/source_checks/D04_title_BioStudies_search.json",
+        "positive_control_accession": "S-EPMC4413258",
+        "positive_control_result_count": 1,
+        "positive_control_response_sha256": "ee2282565593923d01217bab435d6e09a7f8ab4fae95d16c048e0b988897c984"
       }
     ],
-    "outcome": "Alternate Google endpoint and TLS range probes timed out before HTTP or file data"
+    "outcome": "Alternate Google endpoint and TLS range probes timed out before HTTP or file data; an exact-title BioStudies query returned no matching study"
   },
   {
     "dataset_id": "A03",
@@ -76,9 +88,21 @@
         "curl_exit": 28,
         "response_sha256": null,
         "local_response_headers_path": "results/final_data_completion/source_checks/A03_archive_org_public_snapshot.headers"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=%22Exploration%20of%20Transaminase%20Diversity%20for%20the%20Oxidative%20Conversion%20of%20Natural%20Amino%20Acids%20into%202-Ketoacids%20and%20High-Value%20Chemicals%22",
+        "http_status": 200,
+        "received_bytes": 386,
+        "curl_exit": 0,
+        "response_sha256": "fc188f3f9b6015ee6ee02c7065e5386e4dc467e90e058e45b37516ec008f5bba",
+        "result_count": 0,
+        "local_query_response": "results/final_data_completion/source_checks/A03_title_BioStudies_search.json",
+        "positive_control_accession": "S-EPMC4413258",
+        "positive_control_result_count": 1,
+        "positive_control_response_sha256": "ee2282565593923d01217bab435d6e09a7f8ab4fae95d16c048e0b988897c984"
       }
     ],
-    "outcome": "Public archive index timed out before HTTP"
+    "outcome": "Public archive index timed out before HTTP; an exact-title BioStudies query returned no matching study"
   },
   {
     "dataset_id": "A04",
@@ -99,9 +123,37 @@
         "curl_exit": 0,
         "response_sha256": "ba43887f36c21270c0cdd68a87c065e8cb5a72102c720090bdfd4e8997fb67ec",
         "local_response_headers_path": "results/final_data_completion/source_checks/A04_RSC_followup_20261208.headers"
+      },
+      {
+        "url": "https://www.researchgate.net/publication/270656736_A_high-throughput_screening_method_for_determining_the_substrate_scope_of_nitrilases/fulltext/55eff40808ae199d47c03684/270656736_A_high-throughput_screening_method_for_determining_the_substrate_scope_of_nitrilases.pdf",
+        "http_status": 403,
+        "received_bytes": 20177,
+        "curl_exit": 0,
+        "response_sha256": "bd24d75ece09bd213b350e7da395f9960cb220e187d9404b4ca23450883d2dde",
+        "local_response_headers_path": "results/final_data_completion/source_checks/A04_ResearchGate_supplement.headers"
+      },
+      {
+        "url": "https://www.researchgate.net/publication/270656736_A_high-throughput_screening_method_for_determining_the_substrate_scope_of_nitrilases",
+        "http_status": 403,
+        "received_bytes": 21304,
+        "curl_exit": 0,
+        "response_sha256": "8b86b308a5066c1efa5405f9f794f35dbe7e0e600cdd36196b5ac68c281746f1",
+        "local_response_headers_path": "results/final_data_completion/source_checks/A04_ResearchGate_listing.headers"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=%22A%20high-throughput%20screening%20method%20for%20determining%20the%20substrate%20scope%20of%20nitrilases%22",
+        "http_status": 200,
+        "received_bytes": 339,
+        "curl_exit": 0,
+        "response_sha256": "be17bda0290633fc2528c0fa2b4cdd5502292e67819b92b64cb05de31be81779",
+        "result_count": 0,
+        "local_query_response": "results/final_data_completion/source_checks/A04_title_BioStudies_search.json",
+        "positive_control_accession": "S-EPMC4413258",
+        "positive_control_result_count": 1,
+        "positive_control_response_sha256": "ee2282565593923d01217bab435d6e09a7f8ab4fae95d16c048e0b988897c984"
       }
     ],
-    "outcome": "RSC alternate responded HTTP 404, and public archive index timed out before HTTP"
+    "outcome": "RSC alternate returned HTTP 404; the public archive index timed out; the indexed ResearchGate supplementary PDF and publication listing both returned HTTP 403; an exact-title BioStudies query returned no matching study"
   },
   {
     "dataset_id": "A15",
