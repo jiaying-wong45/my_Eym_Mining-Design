@@ -1,0 +1,24 @@
+[
+  {
+    "resource": "ReactZyme NeurIPS paper",
+    "official_link": "https://proceedings.neurips.cc/paper_files/paper/2024/file/2e68b2367d2e0bc8dd6f0ff86e07c2eb-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "local_path": "results/final_data_completion/source_checks/D01_NeurIPS/paper.pdf",
+    "bytes": 2498021,
+    "sha256": "4070204bb331ecf486df1d13bd505391f4dd146dd4f0fb0d2b2ccea9a80b705e",
+    "pdf_pages": 28,
+    "pages_confirming_omission_of_water_from_molecular_input": [
+      3
+    ]
+  },
+  {
+    "resource": "ReactZyme NeurIPS supplement",
+    "official_link": "https://proceedings.neurips.cc/paper_files/paper/2024/file/2e68b2367d2e0bc8dd6f0ff86e07c2eb-Supplemental-Datasets_and_Benchmarks_Track.pdf",
+    "local_path": "results/final_data_completion/source_checks/D01_NeurIPS/supplement.pdf",
+    "bytes": 104394,
+    "sha256": "5bc707b53f298b344731e95ae85f7fc5ce61c25fba44406284a29e9d365d0b61",
+    "pdf_pages": 3,
+    "pages_confirming_omission_of_water_from_molecular_input": [
+      2
+    ]
+  }
+]

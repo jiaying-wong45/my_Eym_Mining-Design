@@ -1,23 +1,32 @@
 {
   "datasets": {
     "D01": {
-      "source": "publisher Rhea participant table matched to molecular bags; no protein identity used in the lookup",
+      "source": "publisher Rhea participant table matched to molecular bags with a documented water-omission fallback",
       "participant_table_sha256": "98147c030b4f814da059cc9112b126f42f0239be93cf030f62103c35e122714e",
+      "publisher_document_receipt_sha256": "aa52f8aa7b43f40e11fcf7c62f8e20c58a578bb3306aabcb2dc78d72e6141da7",
       "splits": [
         {
           "split": "time_split",
           "official_query_groups": 2634,
           "official_test_rows": 12287,
-          "strict_native_input_queries": 397,
-          "strict_native_input_test_rows": 1532,
+          "strict_native_input_queries": 553,
+          "strict_native_input_test_rows": 2281,
           "statuses": {
-            "no_exact_component_bag_in_publisher_table": 2237,
-            "native_drfp_input_validated": 397
+            "no_match_in_publisher_table_after_water_omission": 2081,
+            "native_drfp_input_validated": 553
           },
           "query_path": "results/final_data_completion/model_inputs/D01/time_split_reaction_queries.json",
-          "query_sha256": "723364aa97ee271fcf226937340fffc5b3ae8fdac3bad4615569efd24b664576",
+          "query_sha256": "4c75dbb463ad0fafcf23fc0ed2fda9d845597008faefbd0c82101650c9dd9ec1",
           "coverage_path": "results/final_data_completion/model_inputs/D01/time_split_coverage.csv",
-          "coverage_sha256": "f48d7e498b42b7019d7633622c236ade3d5e7ad07d367b4c438369db861994e1",
+          "coverage_sha256": "ff73dcdb3ebf11fd6e8ecf065cf7bcf0a40e478bb81286350bc49a88a342e831",
+          "prepared_queries_by_source_rule": {
+            "exact_component_bag": 397,
+            "publisher_documented_water_omission": 156
+          },
+          "prepared_test_rows_by_source_rule": {
+            "exact_component_bag": 1532,
+            "publisher_documented_water_omission": 749
+          },
           "archive_sha256": "ce41bf52341c378c52dd3e618fdfd6d762dd953576a8b1b03652847940463000",
           "source_member": "positive_test_time.pt"
         },
@@ -25,16 +34,24 @@
           "split": "enzyme_smi_split",
           "official_query_groups": 1573,
           "official_test_rows": 8739,
-          "strict_native_input_queries": 229,
-          "strict_native_input_test_rows": 1377,
+          "strict_native_input_queries": 334,
+          "strict_native_input_test_rows": 1926,
           "statuses": {
-            "no_exact_component_bag_in_publisher_table": 1344,
-            "native_drfp_input_validated": 229
+            "no_match_in_publisher_table_after_water_omission": 1239,
+            "native_drfp_input_validated": 334
           },
           "query_path": "results/final_data_completion/model_inputs/D01/enzyme_smi_split_reaction_queries.json",
-          "query_sha256": "b9f2721bacf58fbd3a2a44bc8a802a45ebaae2b108f170253b88994ad95c3fa5",
+          "query_sha256": "b6574d682fcd3260f89c0f92bb1c1bfce679d5ba99db4d3682a6d2d7206ec9dc",
           "coverage_path": "results/final_data_completion/model_inputs/D01/enzyme_smi_split_coverage.csv",
-          "coverage_sha256": "60530146cd68d4356e0bd7e4c70182011165d1b1290800a646147ec9b95ff54c",
+          "coverage_sha256": "2158a33332086e72a93b8bc7faecddcdede06930f319a02447a7a7b201ba5918",
+          "prepared_queries_by_source_rule": {
+            "exact_component_bag": 229,
+            "publisher_documented_water_omission": 105
+          },
+          "prepared_test_rows_by_source_rule": {
+            "exact_component_bag": 1377,
+            "publisher_documented_water_omission": 549
+          },
           "archive_sha256": "80e00f03c8d934af20cab872c9b1df00f093c47524a00b1af8d7743d91841312",
           "source_member": "positive_test_seq_smi.pt"
         },
@@ -42,16 +59,24 @@
           "split": "reaction_smi_split",
           "official_query_groups": 386,
           "official_test_rows": 14692,
-          "strict_native_input_queries": 54,
-          "strict_native_input_test_rows": 1860,
+          "strict_native_input_queries": 77,
+          "strict_native_input_test_rows": 2450,
           "statuses": {
-            "no_exact_component_bag_in_publisher_table": 332,
-            "native_drfp_input_validated": 54
+            "no_match_in_publisher_table_after_water_omission": 309,
+            "native_drfp_input_validated": 77
           },
           "query_path": "results/final_data_completion/model_inputs/D01/reaction_smi_split_reaction_queries.json",
-          "query_sha256": "b3413ba69f8d27db59f0765a5fe0c3eb6dfdb997c6469c5c02c84a51b85d76d2",
+          "query_sha256": "9917ab06c3200e3a6796770b22d74f805357cf19d35e1b6e927864b52ac2f711",
           "coverage_path": "results/final_data_completion/model_inputs/D01/reaction_smi_split_coverage.csv",
-          "coverage_sha256": "2deb10df693f30f37c483b5d988763a0b3d4d3e5e5c65e49a7cb20002090e4bf",
+          "coverage_sha256": "37661dda0f6d69a9824afe95590e0cd09e0e138665aba3d7f450b414bc618524",
+          "prepared_queries_by_source_rule": {
+            "exact_component_bag": 54,
+            "publisher_documented_water_omission": 23
+          },
+          "prepared_test_rows_by_source_rule": {
+            "exact_component_bag": 1860,
+            "publisher_documented_water_omission": 590
+          },
           "archive_sha256": "7e260ad1e6c56c24da31f7ea3e6786b72fd1bc8b3659c89b6ac224bf5eb78e01",
           "source_member": "positive_test_mol_smi.pt"
         }

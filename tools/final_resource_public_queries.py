@@ -20,6 +20,7 @@ from tools.final_resource_data import OUTPUT
 CAGE_FILES = {'D02': 'dataset/internal-test-set/Orphan-335/Orphan-335.csv',
               'D03': 'dataset/internal-test-set/Enzyme-405/Enzyme-405.csv'}
 REACTZYME_SPLITS = ('time_split.zip', 'enzyme_smi_split.zip', 'reaction_smi_split.zip')
+REACTZYME_PAPER_RECEIPT = OUTPUT / 'source_checks/D01_NeurIPS_publisher_receipt.json'
 
 
 @lru_cache(maxsize=40000)
@@ -43,22 +44,28 @@ def source_reaction(raw):
 def cage_source(record):
     directed = {source_reaction(text) for text in record['representations']}
     if len(directed) != 1:
-        return None, 'inconsistent_author_representations_for_query', record['identifiers']
+        return None, 'inconsistent_author_representations_for_query', record['identifiers'], ''
     (reaction, state), = directed
-    return reaction, state, record['identifiers']
+    return reaction, state, record['identifiers'], ''
 
 
-def reactzyme_source(record, lookup):
+def reactzyme_source(record, lookup, water_omitted):
     bag = side(record['molecular_bag'])
     if not bag:
-        return None, 'invalid_or_generic_molecular_bag', ()
-    options = lookup.get(bag, {})
+        return None, 'invalid_or_generic_molecular_bag', (), ''
+    exact = lookup.get(bag, {})
+    projected = water_omitted.get(bag, {}) if 'O' not in bag else {}
+    if exact and projected:
+        ids = set().union(*exact.values(), *projected.values())
+        return None, 'ambiguous_reactant_product_assignment', ids, 'competing_exact_and_water_omission'
+    options = exact or projected
+    source_rule = 'exact_component_bag' if exact else 'publisher_documented_water_omission'
     if not options:
-        return None, 'no_exact_component_bag_in_publisher_table', ()
+        return None, 'no_match_in_publisher_table_after_water_omission', (), ''
     if len(options) != 1:
-        return None, 'ambiguous_reactant_product_assignment', set().union(*options.values())
+        return None, 'ambiguous_reactant_product_assignment', set().union(*options.values()), source_rule
     (reaction, state), = options
-    return reaction, state, options[reaction, state]
+    return reaction, state, options[reaction, state], source_rule
 
 
 @lru_cache(maxsize=16000)
@@ -71,8 +78,9 @@ def prepare(dataset, split, records, resolver):
     directory = OUTPUT / 'model_inputs' / dataset
     directory.mkdir(parents=True, exist_ok=True)
     ledger, queries = [], []
+    source_counts, pair_counts = Counter(), Counter()
     for representation, record in sorted(records.items()):
-        reaction, state, ids = resolver(record)
+        reaction, state, ids, source_rule = resolver(record)
         identifier = sha256(representation.encode('utf-8')).hexdigest()
         length = 0
         if state == 'element_and_charge_balanced':
@@ -82,18 +90,32 @@ def prepare(dataset, split, records, resolver):
                 state = 'native_feature_input_rejected'
             else:
                 state = 'native_drfp_input_validated'
-                queries.append({'id': identifier, 'reaction_smiles': reaction, 'author_rhea_ids': sorted(ids)})
-        ledger.append({'query_sha256': identifier, 'pair_rows': record['rows'], 'author_rhea_ids': '|'.join(sorted(ids)),
-                       'status': state, 'drfp_feature_length': length})
+                query = {'id': identifier, 'reaction_smiles': reaction, 'author_rhea_ids': sorted(ids)}
+                if source_rule:
+                    query['source_rule'] = source_rule
+                    source_counts[source_rule] += 1
+                    pair_counts[source_rule] += record['rows']
+                queries.append(query)
+        entry = {'query_sha256': identifier, 'pair_rows': record['rows'], 'author_rhea_ids': '|'.join(sorted(ids)),
+                 'status': state, 'drfp_feature_length': length}
+        if dataset == 'D01':
+            entry['source_rule'] = source_rule
+        ledger.append(entry)
     query_path, ledger_path = (directory / f'{split}_{suffix}' for suffix in ('reaction_queries.json', 'coverage.csv'))
     write_json(query_path, queries)
     write_csv(ledger_path, ledger)
     counts = Counter(item['status'] for item in ledger)
-    return {'split': split, 'official_query_groups': len(records), 'official_test_rows': sum(x['rows'] for x in records.values()),
+    summary = {'split': split, 'official_query_groups': len(records), 'official_test_rows': sum(x['rows'] for x in records.values()),
             'strict_native_input_queries': len(queries),
             'strict_native_input_test_rows': sum(x['pair_rows'] for x in ledger if x['status'] == 'native_drfp_input_validated'),
             'statuses': dict(counts), 'query_path': query_path.relative_to(ROOT).as_posix(), 'query_sha256': digest(query_path),
             'coverage_path': ledger_path.relative_to(ROOT).as_posix(), 'coverage_sha256': digest(ledger_path)}
+
+
+    if dataset == 'D01':
+        summary['prepared_queries_by_source_rule'] = dict(source_counts)
+        summary['prepared_test_rows_by_source_rule'] = dict(pair_counts)
+    return summary
 
 
 def verify_archive(path, expected):
@@ -108,17 +130,29 @@ def prepare_reactzyme(baselines):
 
     folder = ARCHIVES / 'ReactZyme'
     reference = folder / 'rhea_molecules.tsv'
+    primary = json.loads(REACTZYME_PAPER_RECEIPT.read_bytes())
+    if len(primary) != 2 or any(not source['pages_confirming_omission_of_water_from_molecular_input'] for source in primary):
+        raise ValueError('ReactZyme water-omission evidence requires the publisher article and supplement')
+    for source in primary:
+        path = ROOT / source['local_path']
+        if path.stat().st_size != source['bytes'] or digest(path) != source['sha256']:
+            raise ValueError('ReactZyme publisher PDF differs from verified original')
     pinned = json.loads((folder / 'zenodo-13635807.json').read_bytes())
     expected, = [row for row in pinned['files'] if row['key'] == reference.name]
     if digest(reference, 'md5') != expected['checksum'].removeprefix('md5:'):
         raise ValueError('ReactZyme participant table failed publisher MD5')
     lookup = defaultdict(lambda: defaultdict(set))
+    water_omitted = defaultdict(lambda: defaultdict(set))
     with reference.open(encoding='utf-8-sig', newline='') as handle:
         for row in csv.DictReader(handle, delimiter='\t'):
             left, right = side(row['substrate']), side(row['product'])
             if left and right:
                 reaction = source_reaction(row['substrate'] + '>>' + row['product'])
-                lookup[tuple(sorted(left + right))][reaction].add(row['Rhea ID'])
+                bag = tuple(sorted(left + right))
+                lookup[bag][reaction].add(row['Rhea ID'])
+                projected = tuple(molecule for molecule in bag if molecule != 'O')
+                if projected and projected != bag:
+                    water_omitted[projected][reaction].add(row['Rhea ID'])
     results = []
     for split in REACTZYME_SPLITS:
         path = folder / split
@@ -131,10 +165,11 @@ def prepare_reactzyme(baselines):
         if counts.total() != baseline['positive_test_rows']:
             raise ValueError('ReactZyme release test counts differ from the pinned evaluation split')
         rows = {bag: {'molecular_bag': bag, 'rows': count} for bag, count in counts.items()}
-        results.append({**prepare('D01', path.stem, rows, lambda record: reactzyme_source(record, lookup)),
+        results.append({**prepare('D01', path.stem, rows, lambda record: reactzyme_source(record, lookup, water_omitted)),
                         'archive_sha256': sha, 'source_member': member})
-    return {'source': 'publisher Rhea participant table matched to molecular bags; no protein identity used in the lookup',
-            'participant_table_sha256': digest(reference), 'splits': results}
+    return {'source': 'publisher Rhea participant table matched to molecular bags with a documented water-omission fallback',
+            'participant_table_sha256': digest(reference), 'publisher_document_receipt_sha256': digest(REACTZYME_PAPER_RECEIPT),
+            'splits': results}
 
 
 def prepare_cage(baseline):

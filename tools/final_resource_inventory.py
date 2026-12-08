@@ -430,11 +430,25 @@ def current_resources():
             resource['reason'] = f"{resource.get('reason', '')} | Latest official recheck: {check['status']} (curl={check['curl_exit']})"
             resource['attempt_evidence'] += ' | ' + rel(ENDPOINT_RECHECK)
     reconcile_catnip_resources(resources)
+    reconcile_reactzyme_publication(resources)
     reconcile_ppest_resources(resources)
     reconcile_nitrilase_resources(resources)
     reconcile_enzengdb_sources(resources)
     corroborate_failed_asset_sources(resources)
     return sources, resources
+
+
+def reconcile_reactzyme_publication(resources):
+    receipt = SOURCE_CHECKS / 'D01_NeurIPS_publisher_receipt.json'
+    for item in load(receipt, []):
+        path = ROOT / item['local_path']
+        if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+            raise ValueError(f'ReactZyme publisher PDF differs from the verification receipt: {path.name}')
+        resources.append({'dataset_id': 'D01', 'resource': item['resource'], 'official_link': item['official_link'],
+            'local_path': rel(path), 'expected_bytes': item['bytes'], 'local_bytes': item['bytes'],
+            'sha256': item['sha256'], 'expected_files': 1, 'actual_files': 1, 'status': 'verified_publisher_document',
+            'verification': f"{item['pdf_pages']} PDF pages parsed; SHA-256 checked",
+            'extraction_state': 'standalone PDF', 'attempt_evidence': rel(receipt)})
 
 
 def reconcile_catnip_resources(resources):
@@ -950,6 +964,13 @@ def main():
             covered = '、'.join(f"{row['split']} {row['strict_native_input_queries']}/{row['official_query_groups']}"
                                for row in summary['splits'])
             report.append(f'- {dataset} {covered}')
+        water_rule = 'publisher_documented_water_omission'
+        if special_queries['D01'].get('publisher_document_receipt_sha256'):
+            restored = sum(row['prepared_queries_by_source_rule'].get(water_rule, 0)
+                           for row in special_queries['D01']['splits'])
+            report.extend(['', f'D01 按 NeurIPS 正文和补充材料记录的省略水分子规则，新增 {restored} 个分区内查询。'
+                '只接收能唯一返回作者公开完整反应、并通过元素与电荷守恒验证的记录。'
+                '每条恢复记录保留原始 Rhea 编号与匹配规则。'])
         report.extend(['', '原官方正例与二值匹配标签保留。这里的输入覆盖未计为新基线或推理完成。', ''])
     if load(SOURCE_CHECKS / 'A15_corning_official_read_audit.json', {}):
         report.extend(['A15 在线核对了 Corning 原始四页公告，两项货号及共配组分与现有来源一致。'
