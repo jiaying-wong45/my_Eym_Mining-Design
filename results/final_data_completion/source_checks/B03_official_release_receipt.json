@@ -13,7 +13,7 @@
   "archive_measurement_sha256": "eeca4dae3089fb079416f028b906a0a6b8cdee8d80c14bd4a410823bffa6cda3",
   "matches_frozen_archive_field_for_field": true,
   "matches_frozen_archive_byte_for_byte": true,
-  "frozen_assay_audit_sha256": "e751b7eb02ebb5eb0c4848728a31ea385700bc2d53c54232b16528f92f8adf69",
+  "frozen_assay_audit_sha256": "550ddb51b3d8cccf8282cffc7eff21f631af6257d98bd5cc16f85d2cdfdbf51a",
   "frozen_assay_rows_matched": 9761,
   "frozen_sequence_evidence": {
     "publication_provided_accession": 3105,

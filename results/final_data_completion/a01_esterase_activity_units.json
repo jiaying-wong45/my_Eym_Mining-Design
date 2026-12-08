@@ -1,0 +1,37 @@
+{
+  "source_url": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/5a2bdfe7fb3c53fcd84440bba246105178842c5a",
+  "workbook_member": "A01_Esterase/raw/cb7b00996_si_002.xls",
+  "workbook_bytes": 908800,
+  "workbook_git_blob_sha1": "5a2bdfe7fb3c53fcd84440bba246105178842c5a",
+  "workbook_sha256": "0962fe6628a628d8a4fcaee692099fd2b37d9f701a2801441bc286f2a68e726a",
+  "workbook_path": "output/测试集.zip#A01_Esterase/raw/cb7b00996_si_002.xls",
+  "author_unit_source": "https://pure.bangor.ac.uk/ws/portalfiles/portal/19898507/Supplementary_Material_rev2_NO_TRACK_CHANGES.pdf#page=10",
+  "author_unit_source_printed_pages": [
+    "S10",
+    "S11"
+  ],
+  "workbook_sheets": [
+    "Supplementary Table S1",
+    "Supplementary Table S2",
+    "Supplementary Table S3",
+    "Supplementary Table S5",
+    "Supplementary Table S6"
+  ],
+  "observations": 14112,
+  "observations_by_unit": {
+    "U/g wet cell pellet": 13920,
+    "U/g total protein": 192
+  },
+  "labels_by_unit": {
+    "U/g wet cell pellet": {
+      "detected": 2988,
+      "not_detected": 10932
+    },
+    "U/g total protein": {
+      "detected": 104,
+      "not_detected": 88
+    }
+  },
+  "units_corrected": 192,
+  "original_raw_measurements_and_labels_verified": true
+}

@@ -11,6 +11,7 @@ import re
 from zipfile import ZipFile
 
 from enzyme_miner.sources import ROOT, write_json
+from tools.final_resource_esterase import COMMERCIAL_CONTROLS, activity_unit
 from tools.phase3_ablation import write_csv
 
 
@@ -125,16 +126,18 @@ def esterase(bundle, _):
             label, identity = values[col], roster[enzyme]
             query = previous.get((i+1, enzyme), {})
             label_status = threshold(label, 0) if number(label) is None or number(label) >= 0 else "ambiguous"
+            commercial = enzyme in COMMERCIAL_CONTROLS
             yield row("A01", source, f"S3/{i+1}/{col+1}", str(values[0]), enzyme, identity.get("AMINO ACID SEQUENCE"),
                 str(values[0]), values_by_name.get("Smiles code"), number(label), label, "positive=detected; zero=not_detected; blank=unmeasured",
-                status=label_status, units="U/g wet cell pellet", accession=identity.get("Accesion number"),
+                status=label_status, units=activity_unit(enzyme), accession=identity.get("Accesion number"),
                 family=identity.get("Family"), species=identity.get("Genera or order or family"),
                 reaction_smiles=query.get("reaction_smiles") or ("CCOC(C)=O.O>>CC(=O)O.CCO" if values[0] == "Ethyl acetate" and values_by_name.get("Smiles code", "").strip() == "CCOC(=O)C" else None),
                 rhea="58149" if values[0] == "Ethyl acetate" else None,
                 ph=values_by_name.get("Reaction pH"), temperature_c=number(str(values_by_name.get("Reaction T (ºC)", "")).removesuffix("ºC")),
                 literature="10.1021/acschembio.7b00996", historical_subset=bool(query),
                 historical_query=query.get("id"),
-                method="whole-cell pH-indicator assay", concentration_mm=values_by_name.get("concentration [mM]"))
+                enzyme_form="commercial preparation" if commercial else "whole-cell preparation",
+                method="pH-indicator assay", concentration_mm=values_by_name.get("concentration [mM]"))
     book.release_resources()
 
 

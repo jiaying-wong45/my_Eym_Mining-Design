@@ -19,6 +19,7 @@ from tools.benchmark_data_completion import (
 )
 from tools.final_resource_a02 import reconcile_a02
 from tools.final_resource_enzengdb import recover_trpb_reaction, verified_trpb_rows
+from tools.final_resource_esterase import check_activity_row, original_activity_rows
 from tools.final_resource_nitrilase import reconcile_ordinal_readouts
 from tools.final_resource_ppest import verify_ppest_release
 
@@ -371,6 +372,9 @@ def run():
     ppest = verify_ppest_release(OUTPUT, baseline_reactions)
     a02_additions = reconcile_a02(OUTPUT, baseline_compounds, structure_difference)
     a04_readouts = reconcile_ordinal_readouts(OUTPUT)
+    a01_activity, a01_receipt = original_activity_rows(SOURCE_CHECKS)
+    a01_units, a01_statuses = Counter(), defaultdict(Counter)
+    a01_corrections = 0
     trpb_source_rows, trpb_document = verified_trpb_rows(OUTPUT)
     trpb_overlays = []
     a02_repaired_groups = Counter()
@@ -464,6 +468,13 @@ def run():
             reagent = ' / '.join(lots.get(row['enzyme_id'], ())) if dataset == 'A15' else ''
             out = {name: row.get(name) for name in flags}
             out.update(status=stat, endpoint=source_endpoint, known_reagent=reagent, reaction_id=reaction_id)
+            if dataset == 'A01':
+                unit = check_activity_row(row, a01_activity)
+                a01_corrections += row['units'] != unit
+                a01_units[unit] += 1
+                a01_statuses[unit][stat] += 1
+                out.update(units=unit, enzyme_form='commercial preparation' if unit == 'U/g total protein'
+                           else 'whole-cell preparation')
             writer.writerow(out)
             labels[dataset][stat] += 1
             substrate_valid = bool(row['substrate_smiles']) or (dataset == 'B01' and row['assay_id'] in ppest)
@@ -477,6 +488,12 @@ def run():
     count = sum(sum(states.values()) for states in labels.values())
     if count != checked['normalized_observations']:
         raise ValueError('Historical assay observation count changed')
+    if a01_activity:
+        raise ValueError('A01 assay audit did not account for every original workbook cell')
+    a01_receipt.update(observations=sum(a01_units.values()), observations_by_unit=dict(a01_units),
+                       labels_by_unit=a01_statuses, units_corrected=a01_corrections,
+                       original_raw_measurements_and_labels_verified=True)
+    write_json(OUTPUT / 'a01_esterase_activity_units.json', a01_receipt)
     if a14_parser_audit:
         raise ValueError('A14 parser audit contains record identifiers absent from the normalized baseline')
     for assay, thermal in ppest.items():
@@ -564,6 +581,8 @@ def run():
               'assays': count, 'new_B03_reaction_rows': sum(r['assay_rows'] for r in b03),
               'new_B03_reaction_mappings': len(b03), 'new_A01_rule_derived_reaction_rows': sum(r['assay_rows'] for r in a01),
               'new_A01_rule_derived_reaction_mappings': len(a01), 'confirmed_reagent_rows': coverage['A15']['exact_reagent'],
+              'A01_original_activity_cells_verified': a01_receipt['observations'],
+              'A01_commercial_control_unit_corrections': a01_corrections,
               'A02_added_substrate_structures': len(a02_additions), 'A02_added_substrate_observations': a02_repaired,
               'A02_observations_with_substrates': coverage['A02']['substrate_structures'],
               'A02_observations_with_complete_reaction_mapping': coverage['A02']['complete_reactions'],

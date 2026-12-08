@@ -1,0 +1,131 @@
+{
+  "article_doi": "10.1021/acschembio.7b00996",
+  "doi_resources": {
+    "10.1021/acschembio.7b00996": "https://pubs.acs.org/acbcct/article/13/1/225/1229366/Determinants-and-Prediction-of-Esterase-Substrate",
+    "10.1021/acschembio.7b00996.s001": "https://pubs.acs.org/doi/suppl/10.1021/acschembio.7b00996/suppl_file/cb7b00996_si_001.pdf",
+    "10.1021/acschembio.7b00996.s002": "https://pubs.acs.org/doi/suppl/10.1021/acschembio.7b00996/suppl_file/cb7b00996_si_002.xls"
+  },
+  "verified_metadata_and_code": [
+    {
+      "file": "A01_crossref.json",
+      "source_url": "https://api.crossref.org/works/10.1021/acschembio.7b00996",
+      "bytes": 32795,
+      "sha256": "12f2671517dac87df7b3d4d12f54c32a77dc87e7663d07fce0991e04a8291c65",
+      "verification": "Crossref DOI and parent-child links"
+    },
+    {
+      "file": "A01_crossref_s001.json",
+      "source_url": "https://api.crossref.org/works/10.1021/acschembio.7b00996.s001",
+      "bytes": 1308,
+      "sha256": "80877536eccc4b0f953388316919f593689eadf6f0fef8b6ea63b767b8447fee",
+      "verification": "Crossref DOI and parent-child links"
+    },
+    {
+      "file": "A01_crossref_s002.json",
+      "source_url": "https://api.crossref.org/works/10.1021/acschembio.7b00996.s002",
+      "bytes": 1308,
+      "sha256": "9655c9465e9c1d70e1fb6588943e85a90dd2149cb40420dd4c4b4aa38083600a",
+      "verification": "Crossref DOI and parent-child links"
+    },
+    {
+      "file": "A01_goldman_parser.blob.json",
+      "source_url": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/bc6a04c248c79d39989f0035ba983d388e4edb9a",
+      "bytes": 3337,
+      "sha256": "6e9a1f179b5c3d1523d5b48dc60caaa04b750553028c02b7c11eff8a7ccfad8a",
+      "verification": "Decoded parser bytes verified against the immutable Git blob"
+    }
+  ],
+  "supporting_pdf_transfer_attempts": [
+    {
+      "url": "https://pubs.acs.org/doi/suppl/10.1021/acschembio.7b00996/suppl_file/cb7b00996_si_001.pdf",
+      "http_status": 403,
+      "curl_exit": 0,
+      "response_bytes": 5243,
+      "response_sha256": "bc8be0d549b42ae901f5fcf23678ffb197bb5aef4dba550a2a95b4e536e57175",
+      "downloaded_pdf": false
+    },
+    {
+      "url": "https://research.bangor.ac.uk/files/19898507/Supplementary_Material_rev2_NO_TRACK_CHANGES.pdf",
+      "http_status": 403,
+      "curl_exit": 0,
+      "response_bytes": 5339,
+      "response_sha256": "59e4592353eaaec58121c3cc4259cb1fc94423664a060cd113ec7b7a74e626c0",
+      "downloaded_pdf": false
+    },
+    {
+      "url": "https://pure.bangor.ac.uk/files/19898507/Supplementary_Material_rev2_NO_TRACK_CHANGES.pdf",
+      "http_status": 403,
+      "curl_exit": 0,
+      "response_bytes": 5330,
+      "response_sha256": "c198de340c4da37c62c78efbe2680f19dbb4e132ce15eb01643f5832864c130f",
+      "downloaded_pdf": false
+    },
+    {
+      "url": "https://acs.figshare.com/doi/suppl/10.1021/acschembio.7b00996",
+      "http_status": 403,
+      "curl_exit": 0,
+      "response_bytes": 118,
+      "response_sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+      "downloaded_pdf": false
+    },
+    {
+      "url": "https://api.figshare.com/v2/articles?resource_doi=10.1021%2Facschembio.7b00996",
+      "http_status": 403,
+      "curl_exit": 0,
+      "response_bytes": 118,
+      "response_sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+      "downloaded_pdf": false
+    },
+    {
+      "url": "https://pure.bangor.ac.uk/ws/portalfiles/portal/19898507/Supplementary_Material_rev2_NO_TRACK_CHANGES.pdf",
+      "http_status": null,
+      "curl_exit": 28,
+      "response_bytes": 0,
+      "downloaded_pdf": false
+    },
+    {
+      "url": "https://research.bangor.ac.uk/files/19898495/Main_Text_rev7_NO_TRACK_CHANGES.pdf",
+      "http_status": null,
+      "curl_exit": 28,
+      "response_bytes": 0,
+      "downloaded_pdf": false
+    }
+  ],
+  "downloaded_supporting_pdf": false,
+  "accessible_author_copy": {
+    "url": "https://pure.bangor.ac.uk/ws/portalfiles/portal/19898507/Supplementary_Material_rev2_NO_TRACK_CHANGES.pdf#page=10",
+    "pages": 25,
+    "unit_scope_reported_in": [
+      "S10",
+      "S11"
+    ]
+  },
+  "verified_pdb_structures": [
+    {
+      "pdb": "5JD4",
+      "source_url": "https://files.rcsb.org/download/5JD4.cif",
+      "bytes": 4000137,
+      "sha256": "649841e0a9d270feadf9dfd1e9abef5317fbf7f41ede7e368130a765d3565d2c",
+      "file": "A01_5JD4.cif",
+      "atom_sites": 22038,
+      "structure_method": "X-RAY DIFFRACTION",
+      "resolution_angstroms_in_rcsb": 2.05,
+      "resolution_angstroms_in_author_table": 2.05,
+      "author_table_esterase_id": "EH1",
+      "author_table_reference": "https://pure.bangor.ac.uk/ws/portalfiles/portal/19898507/Supplementary_Material_rev2_NO_TRACK_CHANGES.pdf#page=11"
+    },
+    {
+      "pdb": "5DJ3",
+      "source_url": "https://files.rcsb.org/download/5DJ3.cif",
+      "bytes": 3190918,
+      "sha256": "525cb12728aadb2fb35a83629a8f961174506b7c0119bdf11002a0461d9f065e",
+      "file": "A01_5DJ3.cif",
+      "atom_sites": 22233,
+      "structure_method": "X-RAY DIFFRACTION",
+      "resolution_angstroms_in_rcsb": 2.227,
+      "resolution_angstroms_in_author_table": 2.3,
+      "author_table_esterase_id": "EH102",
+      "author_table_reference": "https://pure.bangor.ac.uk/ws/portalfiles/portal/19898507/Supplementary_Material_rev2_NO_TRACK_CHANGES.pdf#page=11"
+    }
+  ]
+}

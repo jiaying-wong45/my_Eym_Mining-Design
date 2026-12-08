@@ -13,6 +13,7 @@ from tools.benchmark_data_completion import ARCHIVES, ASSAYS, AUDIT, DATASETS, R
 from tools.final_resource_a02 import AUTHOR_BLOBS
 from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUTPUT, PREVIOUS, SOURCE_CHECKS,
                                        get_cyp_references, protein_lots, verified_lot_certificates)
+from tools.final_resource_esterase import ARTICLE as ESTERASE_DOI
 from tools.final_resource_organizyme import RECEIPT as ORGANIZYME_RELEASE
 from tools.final_resource_ppest import CSIRO_API
 from tools.final_resource_reactzyme_splits import RECEIPT as REACTZYME_SPLITS_RECEIPT
@@ -31,6 +32,8 @@ ENDPOINT_RECHECK = SOURCE_CHECKS / 'official_endpoint_recheck.json'
 PUBLIC_ASSET_RECHECK = SOURCE_CHECKS / 'public_asset_endpoint_recheck.json'
 CONTINUATION_RECHECK = SOURCE_CHECKS / 'resource_endpoint_continuation.json'
 SUPPLIER_DOCUMENT_RECHECK = SOURCE_CHECKS / 'A15_supplier_document_followup.json'
+ESTERASE_SOURCE_RECEIPT = SOURCE_CHECKS / 'A01_publisher_supplement_receipt.json'
+ESTERASE_ACTIVITY_RECEIPT = OUTPUT / 'a01_esterase_activity_units.json'
 ESMC_POCKET_AUDIT = OUTPUT / 'enzymecage_d03_esmc_pocket_audit.json'
 KOJIBIOSE_CLASSIFIER = OUTPUT / 'enzymecage_d03_kojibiose_classifier_audit.json'
 REACTZYME_ASSETS = SOURCE_CHECKS / 'D01_reactzyme_pretrained_assets.json'
@@ -228,6 +231,34 @@ def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
     resources = esibank_release_resources()
+    esterase_sources = load(ESTERASE_SOURCE_RECEIPT, {})
+    if esterase_sources:
+        for item in esterase_sources['verified_metadata_and_code'] + esterase_sources['verified_pdb_structures']:
+            path = SOURCE_CHECKS / item['file']
+            if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+                raise ValueError(f'A01 artifact differs from its verified source receipt: {path.name}')
+            validation = f"{item['atom_sites']:,} finite coordinate records; RCSB entry matched" if 'pdb' in item else item['verification']
+            resources.append({'dataset_id': 'A01', 'resource': path.name, 'official_link': item['source_url'],
+                'local_path': rel(path), 'local_bytes': item['bytes'], 'sha256': item['sha256'], 'expected_files': 1,
+                'actual_files': 1, 'status': 'verified_downloaded', 'extraction_state': 'standalone',
+                'verification': validation, 'attempt_evidence': rel(ESTERASE_SOURCE_RECEIPT)})
+        for suffix, name in (('.s001', 'cb7b00996_si_001.pdf'), ('.s002', 'cb7b00996_si_002.xls')):
+            official_link = esterase_sources['doi_resources'][ESTERASE_DOI + suffix]
+            if suffix == '.s001':
+                resources.append({'dataset_id': 'A01', 'resource': name, 'official_link': official_link,
+                    'status': 'source_transfer_failed', 'expected_files': 1, 'actual_files': 0,
+                    'extraction_state': 'not_extracted', 'attempt_evidence': rel(ESTERASE_SOURCE_RECEIPT),
+                    'reason': 'ACS and alternate routes returned HTTP 403 or timed out. The 25-page author copy is viewable via Bangor University.'})
+                continue
+            activity = load(ESTERASE_ACTIVITY_RECEIPT, {})
+            if activity.get('original_raw_measurements_and_labels_verified'):
+                resources.append({'dataset_id': 'A01', 'resource': name, 'official_link': official_link,
+                    'local_path': activity['workbook_path'], 'local_bytes': activity['workbook_bytes'],
+                    'sha256': activity['workbook_sha256'], 'expected_files': 1, 'actual_files': 1,
+                    'status': 'verified_alternate_release', 'extraction_state': 'archive_in_place',
+                    'verification': 'Verified immutable curator Git blob and checked all S3 measurement cells',
+                    'attempt_evidence': rel(ESTERASE_ACTIVITY_RECEIPT),
+                    'reason': 'Workbook verified against the curator mirror. Publisher did not provide a checksum.'})
     demo = load(ESIBANK_DEMO, {})
     if demo:
         item = demo['recovered_grover_source']
@@ -1486,6 +1517,16 @@ def main():
     if load(SUPPLIER_DOCUMENT_RECHECK, {}).get('verified_documents'):
         report.extend(['A15 另从 DLS 下载并核验了同货号的 2405307 批次证书。'
                        '该证书补充产品目录证据。OpenADMET 实验采用的 CYP3A4 批次为 2408083，构建体序列仍缺。', ''])
+    esterase = load(ESTERASE_ACTIVITY_RECEIPT, {})
+    if esterase.get('original_raw_measurements_and_labels_verified'):
+        report.extend(['## A01 酯酶实验单位与原始附件', '',
+            f"已逐格核对原始工作簿 96 种底物 × 147 个制剂的 {esterase['observations']:,} 条读数和标签。"
+            f"其中 {esterase['units_corrected']} 条属于两个商业制剂，单位校正为每克总蛋白。"
+            '另有 13,920 条以每克湿菌体计。两种单位的活性值需分别分析。', '',
+            '已从 RCSB 下载并解析作者补充表 S4 的 5JD4 和 5DJ3 结构。'
+            '5DJ3 的 RCSB 条目分辨率为 2.227 Å，作者表给出 2.30 Å。两项值均已保存。'
+            'ACS 补充 PDF 的文件请求仍受阻，班戈大学作者副本可在线查阅。'
+            '逐格核验及下载证据见 `a01_esterase_activity_units.json` 和 `source_checks/A01_publisher_supplement_receipt.json`。', ''])
     if run.get('A14_native_only_structure_rows_audited'):
         report.extend([
             f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"

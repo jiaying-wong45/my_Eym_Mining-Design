@@ -6,6 +6,8 @@
   "new_A01_rule_derived_reaction_rows": 2352,
   "new_A01_rule_derived_reaction_mappings": 16,
   "confirmed_reagent_rows": 2446,
+  "A01_original_activity_cells_verified": 14112,
+  "A01_commercial_control_unit_corrections": 192,
   "A02_added_substrate_structures": 90,
   "A02_added_substrate_observations": 19620,
   "A02_observations_with_substrates": 36406,
