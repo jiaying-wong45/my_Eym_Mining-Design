@@ -1,0 +1,113 @@
+{
+  "inputs": {
+    "source_code_sha256": "5fb38c3d972596986f196e1166c6b0944a42435f9981f579f816b5baf68a65c3",
+    "versions": {
+      "numpy": "1.26.4",
+      "torch": "2.6.0+cpu",
+      "rdkit": "2024.9.6",
+      "scikit-learn": "1.5.2"
+    },
+    "split_sha256": {
+      "time_split": "ce41bf52341c378c52dd3e618fdfd6d762dd953576a8b1b03652847940463000",
+      "enzyme_smi_split": "80e00f03c8d934af20cab872c9b1df00f093c47524a00b1af8d7743d91841312",
+      "reaction_smi_split": "7e260ad1e6c56c24da31f7ea3e6786b72fd1bc8b3659c89b6ac224bf5eb78e01"
+    }
+  },
+  "graph_store": {
+    "path": "results/final_data_completion/model_inputs/D01/mat_graphs/graphs-10620326978515dbe8e0.sqlite3",
+    "sha256": "cb46380f7e03409ad1b2d4da2d789b9d1cb7cbbb9b37d46f8e0ad2cb3e98592e",
+    "bytes": 36392960
+  },
+  "graph_node_feature_dim": 28,
+  "split_counts": [
+    {
+      "split": "time_split",
+      "scope": "train_validation",
+      "molecular_bags": 7726,
+      "positive_pairs": 166175,
+      "graph_ready_bags": 7726,
+      "graph_ready_positive_pairs": 166175
+    },
+    {
+      "split": "time_split",
+      "scope": "test",
+      "molecular_bags": 2634,
+      "positive_pairs": 12287,
+      "graph_ready_bags": 2634,
+      "graph_ready_positive_pairs": 12287
+    },
+    {
+      "split": "enzyme_smi_split",
+      "scope": "train_validation",
+      "molecular_bags": 7726,
+      "positive_pairs": 169724,
+      "graph_ready_bags": 7726,
+      "graph_ready_positive_pairs": 169724
+    },
+    {
+      "split": "enzyme_smi_split",
+      "scope": "test",
+      "molecular_bags": 1573,
+      "positive_pairs": 8739,
+      "graph_ready_bags": 1573,
+      "graph_ready_positive_pairs": 8739
+    },
+    {
+      "split": "reaction_smi_split",
+      "scope": "train_validation",
+      "molecular_bags": 7340,
+      "positive_pairs": 163771,
+      "graph_ready_bags": 7340,
+      "graph_ready_positive_pairs": 163771
+    },
+    {
+      "split": "reaction_smi_split",
+      "scope": "test",
+      "molecular_bags": 386,
+      "positive_pairs": 14692,
+      "graph_ready_bags": 386,
+      "graph_ready_positive_pairs": 14692
+    }
+  ],
+  "components_requested": 9545,
+  "component_graphs_verified": 9545,
+  "failed_components": 0,
+  "preexisting_components": 9545,
+  "failed_component_records": {
+    "path": "results/final_data_completion/model_inputs/D01/mat_graphs/failed_components.csv",
+    "sha256": "cc3fdcb41f2c289ff02e1053a0507cfa904a632b64435131a41b4ebfa8d93c0a"
+  },
+  "molecular_bag_readiness": {
+    "path": "results/final_data_completion/model_inputs/D01/mat_graphs/molecular_bag_readiness.csv",
+    "sha256": "224182a3e6e888a9499e9d58df696261e63e3a12e197c7f9b17b021a67eeaa99"
+  },
+  "author_model_port_reference": "https://github.com/gmum/huggingmolecules/blob/main/src/huggingmolecules/models/models_mat.py",
+  "additional_mat_weight_routes": [
+    {
+      "url": "https://drive.google.com/uc?export=download&id=1qUyyqKHJZLIrLDSVcoLHo8X5P5dBzf8w",
+      "http_status": null,
+      "received_bytes": 0,
+      "result": "no HTTP response captured"
+    },
+    {
+      "url": "https://drive.usercontent.google.com/download?id=1qUyyqKHJZLIrLDSVcoLHo8X5P5dBzf8w&export=download",
+      "http_status": null,
+      "received_bytes": 0,
+      "result": "no HTTP response captured"
+    },
+    {
+      "url": "https://drive.google.com/uc?export=download&id=1HXBpPYRvFAKN3CGhKlS6EYkStX1r_6kk",
+      "http_status": null,
+      "received_bytes": 0,
+      "result": "no HTTP response captured"
+    },
+    {
+      "url": "https://www.googleapis.com/drive/v3/files/11-TZj8tlnD7ykQGliO9bCrySJNBnYD2k?fields=id,name,size,md5Checksum",
+      "http_status": null,
+      "received_bytes": 0,
+      "result": "no HTTP response captured"
+    }
+  ],
+  "exact_upstream_checkpoint_verified": false,
+  "formal_benchmark_evaluation_executed": false
+}

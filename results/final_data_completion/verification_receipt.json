@@ -42,13 +42,13 @@
   "official_ESIBank_splits": 48,
   "native_ESIBank_weights_loaded": 5,
   "artifacts": {
-    "dataset_download_manifest.csv": "f5c84f8c99b9de013012ee1a5676bde85e8ad088a4b33acadc02c61a024cf917",
+    "dataset_download_manifest.csv": "ae57449c4b5de01e27526b751d26d6b3a140159be1a88eaf7f37b155debfff5f",
     "file_level_inventory.csv": "80e342a0452e3998686f06b995dd79e1713e9a9171cdb2dc032c5c4caedffda5",
     "assay_label_audit.csv": "550ddb51b3d8cccf8282cffc7eff21f631af6257d98bd5cc16f85d2cdfdbf51a",
-    "dataset_method_readiness.csv": "2a5ec7319cbc44e71fdf680b198e0dc29742877bc0647ba6361a3973af76ad6e",
-    "all_missing_resources.csv": "05ed08f2684d2b66e166781518710401e9c966a5d13c11a56ce7e6d1cf1c5ef9",
-    "final_completion_report.md": "000270a81b374e9ea5455c6f1335c24693a7b89f26b1d8f304b6402d3a91bcbb",
-    "24组最终资源验收.xlsx": "5f9270ada21a059ba53db623eb085ef95d39225cd1caad8a883e0b0eea868b37",
+    "dataset_method_readiness.csv": "b71a23d29fda8940517bcb1a8a4335411b75b7e83aab231f0207d714997e02ad",
+    "all_missing_resources.csv": "e320d4e1ef3d02b64e75a5821184357e31bf0ea7b6ab8fe17b91b2b89b4fb507",
+    "final_completion_report.md": "2a528810dcfc785eb57a7d1abc7e69b8cce4b9bca2c846437355c889d9e0e61d",
+    "24组最终资源验收.xlsx": "a66d897382e47b58a0cd0e39bde08391707d1a2858d90991e16f90b98271034f",
     "cypstrate_native_receipt.json": "7894a10a15916826519fad07554a5f2d6606988c9f723c183581641f489dcdaa",
     "cypstrate_native_holdout_subset.csv": "e83c00a7b2638a1229b9dbf912a00f518adc2a5ab38694fccac5fa997cecb328",
     "a14_author_structure_parser_audit.csv": "d702e67461aa24f5f2b319e4d16b1aaf9994a8d5438d866ca4a4e52f449b05e1",
@@ -105,7 +105,7 @@
     "catnip_cpu_requirements.txt": "9907c4d6d6b3d603d18290043a208f3ec530881b7c58c6d1d9f49cac13486e6b",
     "source_checks/public_pdf_archive_index_probes.json": "ab356e8ba355735f5081143f9cbff13c6d30faf3738f4c0844caea20daa31035",
     "source_checks/public_asset_endpoint_recheck.json": "f42847538e7fa2d0eec624197a95cfc74653675cb02cf2693edcc24cc6df7450",
-    "download_verification.csv": "f5c84f8c99b9de013012ee1a5676bde85e8ad088a4b33acadc02c61a024cf917",
+    "download_verification.csv": "ae57449c4b5de01e27526b751d26d6b3a140159be1a88eaf7f37b155debfff5f",
     "source_checks/B04_article_archive_receipt.json": "fdef3638d89208e428a2ef50f574d508fd5a7ce5bf103a161feadcd75281071e",
     "source_checks/B04_TrpB_source_receipt.json": "3e7d7beb0a0fab63602f1708206f13749b0aac1627d8e6f200fe2ab995a0a9f7",
     "public_benchmark_query_preparation.json": "73ca5f0c6b5a8a5e3c0f6d6b8e8c11a6ff33ec57c1996476664611a2a334b726",
@@ -115,7 +115,7 @@
     "enzymecage_d03_kojibiose_classifier_audit.json": "a3975211d42fb850ff99622e8f50cf002ce0cca51621c24ebb4ba0015d74120a",
     "enzymecage_d03_kojibiose_scores.csv": "1788670aee83154b610c71ec610dcafd5059e09d99533c18c67b05e2b09408a5",
     "source_checks/resource_endpoint_continuation.json": "e76d36b09eda079d538273440f3dff639b8425da324561ba5b959963a2e0f4cf",
-    "model_dependency_manifest.csv": "d1def06e570338538023ec833ec520f75d131194fbe8f24b8756c34ff7d678af",
+    "model_dependency_manifest.csv": "b71a23d29fda8940517bcb1a8a4335411b75b7e83aab231f0207d714997e02ad",
     "dataset_acceptance.csv": "ae97048bf3f7d09359b3edce2e35bbd46220ec950212165195ff4934e3d0fcd8",
     "source_checks/D01_reactzyme_pretrained_assets.json": "3168e4bad59a9237c4f75ff634bf7ab5bdf5a00738267e51a479dc042730eb15",
     "source_checks/D01_mat_download_attempts.json": "4ad1de8c665521b60784267abf68372070a4b04089eb0bb8a708c75b816b3e53",
@@ -123,7 +123,7 @@
     "source_checks/D01_esm2_650m_runtime.json": "5518ad1eb5c0d6c8fd58b853d866b71bf4ce3bd3230d3b93a01bd163ccc949bb",
     "source_checks/D01_saprot_runtime.json": "e19d2d5923099fb5b571ec03ee370ad153cffd89c185ae4b4a07464c6fe8666f",
     "source_checks/D01_unimol_weights_runtime.json": "90d432708bc02f115c41ac53579e17bf486df941d0ce41d3a17d5ef66af7f72e",
-    "dataset_manifests/D01.json": "33ab474d5866dbb2bd883c9131a4f38440b1664a7b044cf89ae0fa4b51328031",
+    "dataset_manifests/D01.json": "2669695cad6127c54f4d26c07bd05904a42f415215da78ab40c9862a7c687119",
     "source_checks/B03_official_release_receipt.json": "c4c354a89bba18f34754cad80e2075049c00eedec33c1d4024103697f4abb8d5",
     "dataset_manifests/B03.json": "3603d9305875c011f7fb3db19ee31857723c7e19d7719b04e11a0a1f78198a53",
     "b03_frozen_sequence_evidence.csv": "e217f6283428011b6323c8adc10c7de751c2131fcb15af7bdde0e9b181e22d2c",
@@ -214,7 +214,11 @@
     "a03_patent_source_receipt.json": "b7212535ea5cf2d069eeb1cf5e394bfa9b887dcb5fa3bc75d37b093a33a6bd15",
     "a03_patent_activity_crosswalk.csv": "0203a35db32dbe53edf238f4df68fd0776080f1f32819eb46968a1dbd9d1aef8",
     "a03_patent_accession_crosswalk.csv": "594305a1b9300a0e65763f4f20dadc79baff3f10daf76d26cefe01ae8adfc970",
-    "regression_final_a03_patent.log": "00faac8b409946437a5772250ee59f2b8e075cb518c86df61d02affff83c0192"
+    "regression_final_a03_patent.log": "00faac8b409946437a5772250ee59f2b8e075cb518c86df61d02affff83c0192",
+    "reactzyme_mat_graph_input_receipt.json": "98c358cc27d327735c2160511484a4d7d6ac7144dbc352e5ccb88270154204a5",
+    "reactzyme_mat_graph_build.log": "137fba314b2a748394d246868869a6fa76e1804f9368458e73f90c18bd994ab6",
+    "reactzyme_mat_graph_resume.log": "f21128ee511397080ac786d3f6e9f645393975662c02c54e5d98f3e03146bf48",
+    "regression_final_d01_mat_graphs.log": "e8323e5033d76b5fc40226a96e613e995fef2275856eae07675b716daea4bf07"
   },
   "A02_missing_substrate_structures_recovered": 90,
   "A02_substrate_observations": 36406,
@@ -460,5 +464,8 @@
     "within_published_upper_bound": 174,
     "exact_reported_value": 59,
     "reported_number_differs": 1
-  }
+  },
+  "D01_mat_native_graph_components_verified": 9545,
+  "D01_mat_heldout_positive_rows_graph_ready": 35718,
+  "D01_mat_original_weight_available": false
 }

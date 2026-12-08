@@ -152,6 +152,16 @@ D01 按 NeurIPS 正文和补充材料记录的省略水分子规则，新增 284
 
 MAT 已确认作者公开分享链接，两个正式下载入口均在接收字节前超时。下载尝试见 `source_checks/D01_mat_download_attempts.json`。
 
+## D01 MAT 分子图输入
+
+用固定版本 ReactZyme `process_mat.py` 的预处理函数在本机生成并重读核验 9,545/9,545 个分子组分的原版图张量。输入包括三个官方训练及验证集合和测试集合公开的阳性配对，只有作者定义的通配符替换。图张量保留 28 维原版节点特征、邻接矩阵和二维坐标距离矩阵。
+
+- `time_split` 测试集共 12,287 条配对，12,287 条已有完整的分子图输入。
+- `enzyme_smi_split` 测试集共 8,739 条配对，8,739 条已有完整的分子图输入。
+- `reaction_smi_split` 测试集共 14,692 条配对，14,692 条已有完整的分子图输入。
+
+原版权重仍未收到。没有生成 MAT 向量或正式检索分数。复跑用 `python -m tools.final_resource_reactzyme_mat_graphs`，缓存路径和失败记录见 `reactzyme_mat_graph_input_receipt.json`。
+
 ## D02 和 D03 原版 EnzymeCAGE 资产
 
 作者 Drive 压缩包的 20 个检查点已逐文件读取并核验 CRC，其中 5 个预训练检查点与作者镜像逐字节一致。完成 5 个原版模型类的严格 CPU 加载。

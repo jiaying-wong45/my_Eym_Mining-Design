@@ -52,6 +52,7 @@ ESMC_POCKET_AUDIT = OUTPUT / 'enzymecage_d03_esmc_pocket_audit.json'
 KOJIBIOSE_CLASSIFIER = OUTPUT / 'enzymecage_d03_kojibiose_classifier_audit.json'
 REACTZYME_ASSETS = SOURCE_CHECKS / 'D01_reactzyme_pretrained_assets.json'
 REACTZYME_MAT = SOURCE_CHECKS / 'D01_mat_download_attempts.json'
+REACTZYME_MAT_GRAPHS = OUTPUT / 'reactzyme_mat_graph_input_receipt.json'
 REACTZYME_AVAILABILITY = SOURCE_CHECKS / 'D01_reactzyme_original_source_availability.json'
 CATNIP_CONSTRUCT_AUDIT = SOURCE_CHECKS / 'A12_catnip_construct_source_audit.json'
 CYPSTRATE_FULL_HOLDOUT = OUTPUT / 'cypstrate_full_holdout_receipt.json'
@@ -1099,12 +1100,16 @@ def reconcile_reactzyme_resources(resources):
                 'reason': '' if verified else 'Published payload kept as partial bytes; see attempted transfers',
                 'attempt_evidence': rel(REACTZYME_ASSETS)})
     mat = load(REACTZYME_MAT, {})
+    mat_graphs = load(REACTZYME_MAT_GRAPHS, {})
     availability = load(REACTZYME_AVAILABILITY, {})
     if mat:
         evidence, reason = rel(REACTZYME_MAT), mat['reason']
         if availability:
             evidence += ' | ' + rel(REACTZYME_AVAILABILITY)
             reason += ' ' + availability['mat_followup']
+        if mat_graphs.get('additional_mat_weight_routes'):
+            evidence += ' | ' + rel(REACTZYME_MAT_GRAPHS)
+            reason += ' Original metadata and author-port weight routes were also probed without HTTP response bytes.'
         resources.append({'dataset_id': 'D01', 'resource': 'MAT original pretrained_weights.pt',
             'official_link': mat['official_link'], 'status': 'blocked_network', 'expected_files': 1, 'actual_files': 0,
             'attempt_evidence': evidence, 'reason': reason})
@@ -1617,10 +1622,19 @@ def readiness():
             'reason': ('CPU synthetic forward verified; full benchmark embeddings and retrieval evaluation remain incomplete.'
                        if forward else 'Asset transfer or runtime probe is recorded separately; no forward result recorded.')})
     if load(REACTZYME_MAT, {}):
+        mat_graphs = load(REACTZYME_MAT_GRAPHS, {})
+        graph_reason = 'The publisher Drive transfer returned no weights.'
+        if mat_graphs:
+            for name in ('graph_store', 'failed_component_records', 'molecular_bag_readiness'):
+                asset = mat_graphs[name]
+                if digest(ROOT / asset['path']) != asset['sha256']:
+                    raise ValueError(f'ReactZyme MAT graph preparation file checksum differs: {name}')
+            graph_reason += (f" {mat_graphs['component_graphs_verified']:,}/{mat_graphs['components_requested']:,}"
+                             ' molecular graph tensors generated for the published positive splits.')
         result.append({'dataset_id': 'D01', 'method': 'ReactZyme MAT encoder',
             'required_inputs': 'Original MAT upstream pretrained_weights.pt and the released ReactZyme featurizer',
             'input_status': 'blocked_original_weight_transfer', 'earlier_assays_with_recorded_results': 0,
-            'new_model_inference_executed': False, 'reason': 'The publisher Drive transfer returned no bytes on both routes.'})
+            'new_model_inference_executed': False, 'reason': graph_reason})
     reactzyme_splits = load(REACTZYME_SPLITS_RECEIPT, {})
     if reactzyme_splits:
         total = 0
@@ -1715,6 +1729,7 @@ def main():
     ired_reference_audit = load(IRED_REFERENCE_RECEIPT, {})
     cypstrate_upstream_audit = load(CYPSTRATE_UPSTREAM, {})
     a03_patent = load(A03_PATENT_RECEIPT, {})
+    mat_graphs = load(REACTZYME_MAT_GRAPHS, {})
     by_dataset = defaultdict(list)
     for row in resources:
         by_dataset[row['dataset_id']].append(row)
@@ -1810,6 +1825,8 @@ def main():
         folder.mkdir(exist_ok=True)
         manifest = {'dataset_id': d, 'official_reference': sources[d], 'summary': dataset_record,
                     'resources': by_dataset[d], 'file_inventory_selector': d, 'verification_table': 'file_level_inventory.csv'}
+        if d == 'D01' and mat_graphs:
+            manifest['mat_graph_preparation_receipt'] = rel(REACTZYME_MAT_GRAPHS)
         if d == 'B03' and organi:
             manifest['official_release_audit'] = rel(ORGANIZYME_RELEASE)
         if d == 'A08' and bkace:
@@ -2169,6 +2186,18 @@ def main():
         if load(REACTZYME_MAT, {}):
             report.extend(['MAT 已确认作者公开分享链接，两个正式下载入口均在接收字节前超时。'
                 '下载尝试见 `source_checks/D01_mat_download_attempts.json`。', ''])
+    if mat_graphs:
+        tests = [row for row in mat_graphs['split_counts'] if row['scope'] == 'test']
+        report.extend(['## D01 MAT 分子图输入', '',
+            f"用固定版本 ReactZyme `process_mat.py` 的预处理函数在本机生成并重读核验 "
+            f"{mat_graphs['component_graphs_verified']:,}/{mat_graphs['components_requested']:,} 个分子组分的原版图张量。"
+            '输入包括三个官方训练及验证集合和测试集合公开的阳性配对，只有作者定义的通配符替换。'
+            '图张量保留 28 维原版节点特征、邻接矩阵和二维坐标距离矩阵。', '',
+            *(f"- `{row['split']}` 测试集共 {row['positive_pairs']:,} 条配对，"
+              f"{row['graph_ready_positive_pairs']:,} 条已有完整的分子图输入。" for row in tests), '',
+            '原版权重仍未收到。没有生成 MAT 向量或正式检索分数。'
+            '复跑用 `python -m tools.final_resource_reactzyme_mat_graphs`，缓存路径和失败记录见 '
+            '`reactzyme_mat_graph_input_receipt.json`。', ''])
     if cage.get('author_drive_archive'):
         strict = sum(row.get('strict_native_load', False) for row in cage['checkpoints'])
         report.extend(['## D02 和 D03 原版 EnzymeCAGE 资产', '',
