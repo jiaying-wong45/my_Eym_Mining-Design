@@ -1,0 +1,38 @@
+[
+  {
+    "dataset_id": "A04",
+    "resource": "Black et al. RSC supplementary PDF",
+    "official_link": "https://pubs.rsc.org/suppdata/cc/c4/c4cc06021k/c4cc06021k1.pdf",
+    "http_status": 403,
+    "curl_exit": 0,
+    "returned_bytes": 5141,
+    "response_sha256": "789ba7609d5160be6964405ee6bd4d38f4e2ebd1a8aeef5f092957a4b3597abe",
+    "headers_sha256": "142d046db2f35e8811988049120e75559086181daf33396fc236b2955d502721",
+    "complete_original_received": false,
+    "state": "forbidden_html"
+  },
+  {
+    "dataset_id": "A03",
+    "resource": "cs0c01895_si_001.pdf",
+    "official_link": "https://doi.org/10.1021/acscatal.0c01895.s001",
+    "http_status": 403,
+    "curl_exit": 0,
+    "returned_bytes": 5235,
+    "response_sha256": "519133f2cb14e36a541136bd2aef3042c916d3a4498802633ce1b535e5afc2f9",
+    "headers_sha256": "2de87a90cabf34cd65c08138a2c87abeaf984b324dba5063038ca7caf6438bdf",
+    "complete_original_received": false,
+    "state": "forbidden_html"
+  },
+  {
+    "dataset_id": "D04",
+    "resource": "Complete original split model feature stores",
+    "official_link": "https://drive.google.com/drive/folders/1-lfpKPhmf_P837UBfgUt_7R00_f45DtA?usp=drive_link",
+    "http_status": null,
+    "curl_exit": 28,
+    "returned_bytes": 0,
+    "response_sha256": null,
+    "headers_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "complete_original_received": false,
+    "state": "connection_timed_out_before_headers"
+  }
+]

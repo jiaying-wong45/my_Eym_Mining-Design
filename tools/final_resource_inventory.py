@@ -62,6 +62,8 @@ ESIBANK_DEMO_OVERLAP = OUTPUT / 'esibank_author_demo_a04_overlap.json'
 HALOS_KEYS = OUTPUT / 'halos_original_split_key_audit.json'
 HALOS_EXPERIMENT = OUTPUT / 'halos_experiment_scope_receipt.json'
 ESIBANK_ORIGINAL_ARTICLE = SOURCE_CHECKS / 'A11_D04_primary_paper/verified_receipt.json'
+ESIBANK_SPLIT_INTEGRITY = OUTPUT / 'esibank_split_integrity_receipt.json'
+ORIGINAL_ACCESS_RECHECK = SOURCE_CHECKS / 'original_access_recheck/receipt.json'
 D04_PROVIDER_RECHECK = SOURCE_CHECKS / 'D04_public_provider_recheck.json'
 YANG_DONOR_FIGURE_RECEIPT = OUTPUT / 'a09_yang_donor_figure_receipt.json'
 YANG_ACCEPTOR_FIGURE_RECEIPT = OUTPUT / 'a10_yang_acceptor_figure_receipt.json'
@@ -258,6 +260,18 @@ def verified_halos_experiment():
                   or audit['frozen_observations_modified']):
         raise ValueError('HaloS publication crosswalk, overlap evidence or frozen labels differ from the receipt')
     return audit
+
+
+def verified_esibank_split_integrity():
+    receipt = load(ESIBANK_SPLIT_INTEGRITY, {})
+    if not receipt:
+        return {}
+    for name in ('split_summary', 'overlap_summary', 'strict_diagnostic_exclusions', 'source_archive'):
+        if digest(ROOT / receipt[name]) != receipt[f'{name}_sha256']:
+            raise ValueError(f'ESIBank split audit output differs from its receipt: {name}')
+    if receipt['original_splits_modified'] or receipt['native_model_executed']:
+        raise ValueError('ESIBank split audit cannot certify model inference or altered splits')
+    return receipt
 
 
 def olea_release_resources():
@@ -461,6 +475,18 @@ def esibank_release_resources():
             'verification': f"{halos['publisher_table_s9_verified_structures']} published substrate structures verified",
             'reason': 'Assay labels retained independently from the numbered prediction-input placeholders',
             'attempt_evidence': rel(HALOS_EXPERIMENT)})
+    if integrity := verified_esibank_split_integrity():
+        for key, name in [('split_summary', 'ESIBank official split table membership'),
+                          ('overlap_summary', 'ESIBank exact sequence and substrate overlap'),
+                          ('strict_diagnostic_exclusions', 'ESIBank strict holdout diagnostic flags')]:
+            path = ROOT / integrity[key]
+            resources.append({'dataset_id': 'D04', 'resource': name, 'official_link': integrity['official_paper'],
+                'local_path': rel(path), 'local_bytes': path.stat().st_size, 'sha256': integrity[f'{key}_sha256'],
+                'expected_files': 1, 'actual_files': 1, 'status': 'verified_source_metadata',
+                'extraction_state': 'derived partition or identity crosscheck',
+                'verification': f"Source rows checked across {integrity['official_partition_files_verified']} original split tables",
+                'reason': 'Diagnostic evidence only; official labels and splits preserved.',
+                'attempt_evidence': rel(ESIBANK_SPLIT_INTEGRITY)})
     if not release:
         return resources + flashbind_index_resources()
     for item in release['verified_source_revisions']:
@@ -1265,6 +1291,7 @@ def corroborate_failed_asset_sources(resources):
     alternatives = defaultdict(list)
     for attempt in load(SUPPLEMENT_ALTERNATE_ROUTES, []):
         alternatives[attempt['dataset_id'], attempt['resource']].append(attempt['http_status'])
+    original_rechecks = {(item['dataset_id'], item['resource']): item for item in load(ORIGINAL_ACCESS_RECHECK, [])}
     for row in resources:
         if followup := followups.get((row['dataset_id'], row['resource'])):
             row['attempt_evidence'] += ' | ' + rel(ORIGINAL_DOWNLOAD_FOLLOWUP)
@@ -1272,6 +1299,10 @@ def corroborate_failed_asset_sources(resources):
         if statuses := alternatives.get((row['dataset_id'], row['resource'])):
             row['attempt_evidence'] += ' | ' + rel(SUPPLEMENT_ALTERNATE_ROUTES)
             row['reason'] += '; alternate publisher/catalogue routes returned HTTP ' + ', '.join(map(str, statuses))
+        if check := original_rechecks.get((row['dataset_id'], row['resource'])):
+            row['attempt_evidence'] += ' | ' + rel(ORIGINAL_ACCESS_RECHECK)
+            reason = 'HTTP 403 HTML' if check['http_status'] == 403 else 'connection timeout before headers'
+            row['reason'] += f'; original access retry returned {reason}'
         if row['dataset_id'] == 'D04' and row['resource'] == 'Complete original split model feature stores' and D04_PROVIDER_RECHECK.is_file():
             row['attempt_evidence'] += ' | ' + rel(D04_PROVIDER_RECHECK)
             row['reason'] += '; the official full directory timed out before HTTP on the latest recheck'
@@ -2299,6 +2330,20 @@ def main():
             f"四折测试子集分别对应 {', '.join(r['alternate_in_official_partition'] for r in test)} 条原版记录。"
             '原版每折均包含额外记录。FlashBind 采用自己的文件格式及特征，当前仅验收已提取的索引。'
             '原版全量复合体和 LMDB 仍有缺口。逐折证据见 `esibank_flashbind_split_crosswalk.csv`。', ''])
+    if integrity := verified_esibank_split_integrity():
+        both = [r for r in integrity['figures'] if r['scenario'] == 'all']
+        enzymes = [r for r in integrity['figures'] if r['scenario'] == 'enzyme']
+        report.extend(['## D04 官方划分的精确身份核验', '',
+            f"逐条核对 {integrity['official_partition_files_verified']} 张作者训练、验证和测试表，"
+            f"累计 {integrity['official_partition_rows_verified_counting_each_copy']:,} 条行次均可在主表定位。"
+            f"蛋白目录的 {integrity['datasets']['enzyme_index_count']:,} 个编号对应 "
+            f"{integrity['datasets']['distinct_sequences']:,} 条不同序列，"
+            f"底物目录的 {integrity['datasets']['substrate_index_count']:,} 个编号对应 "
+            f"{integrity['datasets']['distinct_isomeric_structures']:,} 个保留立体信息的结构。", '',
+            '同时留出酶和底物的原版划分，四折训练与测试均无底物结构或标准化配对重合。'
+            f"按完整蛋白序列核对，四折分别有 {', '.join(str(r['shared_exact_sequences']) for r in both)} 条相同序列。"
+            f"单独留出酶的划分中，四折分别有 {', '.join(str(r['shared_normalized_pairs']) for r in enzymes)} 个标准化配对出现在训练及测试两侧。"
+            '已单独提供严格留出诊断位置。保留原表和原标签，正式模型评价仍需完整特征。', ''])
     if halos_lmdb:
         report.extend([f"HaloS 反应 LMDB 已按只读模式打开，{halos_lmdb['catalogue_index_keys_matched']} 个目录索引全部找到，"
                         f"另有 {len(halos_lmdb['extra_numeric_indices'])} 个附加键。原版文件和标签均保留。", ''])
