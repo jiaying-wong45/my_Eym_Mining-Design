@@ -26,6 +26,9 @@ TABLE_DOCUMENTS = {'D01': 'D01_ReactZyme_author_tree.json', 'D02': 'D02_D03_Enzy
     'B03': 'B03_official_download.html', 'B04': 'B04_Zenodo_release.json'}
 ENDPOINT_RECHECK = SOURCE_CHECKS / 'official_endpoint_recheck.json'
 PUBLIC_ASSET_RECHECK = SOURCE_CHECKS / 'public_asset_endpoint_recheck.json'
+CONTINUATION_RECHECK = SOURCE_CHECKS / 'resource_endpoint_continuation.json'
+ESMC_POCKET_AUDIT = OUTPUT / 'enzymecage_d03_esmc_pocket_audit.json'
+KOJIBIOSE_CLASSIFIER = OUTPUT / 'enzymecage_d03_kojibiose_classifier_audit.json'
 ESIBANK_RELEASE_AUDIT = SOURCE_CHECKS / 'D04_zenodo_release_audit.json'
 ESIBANK_SUPPLEMENT_RECEIPT = SOURCE_CHECKS / 'D04_publisher_supplements.json'
 RECHECK_PROBES_BY_RESOURCE = {
@@ -51,6 +54,12 @@ def attach_public_endpoint_recheck(resource, rechecks):
     resource['attempt_evidence'] += ' | ' + rel(PUBLIC_ASSET_RECHECK)
     resource['reason'] += '; direct and alternate endpoint recheck: ' + ', '.join(
         f'{status} ({count})' for status, count in sorted(failures.items()))
+    fresh = [row for row in load(CONTINUATION_RECHECK, {}).get('requests', [])
+             if row.get('resource') == resource['resource'] and (row['http_status'] >= 400 or row['curl_exit'])]
+    if fresh:
+        resource['attempt_evidence'] += ' | ' + rel(CONTINUATION_RECHECK)
+        resource['reason'] += '; follow-up: ' + ', '.join(
+            f"HTTP {row['http_status']}" if row['http_status'] else f"curl={row['curl_exit']}" for row in fresh)
 
 
 def esibank_release_resources():
@@ -746,6 +755,11 @@ def readiness():
     cage_loads = sum(row.get('strict_native_load', False) for row in cage.get('checkpoints', []))
     orphan = load(OUTPUT / 'orphan_335_candidate_run.json', {})
     pocket_order = load(OUTPUT / 'enzymecage_pocket_order_audit.json', {})
+    esmc_pocket = load(ESMC_POCKET_AUDIT, {})
+    classifier = load(KOJIBIOSE_CLASSIFIER, {})
+    if classifier and (digest(ESMC_POCKET_AUDIT) != classifier['protein_feature_audit_sha256']
+                       or digest(OUTPUT / 'enzymecage_d03_kojibiose_scores.csv') != classifier['scores_sha256']):
+        raise ValueError('D03 classifier receipt does not match its feature audit and output scores')
     if orphan and digest(ROOT / orphan['output']) != orphan['output_sha256']:
         raise ValueError('Generated Orphan-335 candidate table differs from the completed run receipt')
     result = []
@@ -773,7 +787,10 @@ def readiness():
                     status = pocket_order['benchmarks'][dataset]
                     why += (f" Rebuilt GVP and exact pocket positions are available for "
                             f"{status['pair_rows_with_exact_pocket_mapping']:,}/{status['pair_rows_in_scope']:,} input rows. "
-                            "ESM-C protein and pocket embeddings remain uncomputed.")
+                            "Full-scope ESM-C protein and pocket embeddings remain incomplete.")
+                if dataset == 'D03' and esmc_pocket.get('complete_for_query'):
+                    why += (f" ESM-C CPU features validated for {esmc_pocket['source_pair_rows']} kojibiose pairs."
+                            " See the single-query record for its separate runtime status.")
             elif dataset == 'B02' or all(r['status'] == 'not_applicable' for r in old):
                 state, why = 'not_applicable_to_original_evaluation', old[0]['reason']
             elif method == 'R1' and dataset in p0_inputs:
@@ -794,6 +811,15 @@ def readiness():
                 state, why = 'historical_subset_only', 'verified earlier runs in original fixed scope'
             result.append({'dataset_id': dataset, 'method': method, 'required_inputs': dependency, 'input_status': state,
                 'earlier_assays_with_recorded_results': past, 'new_model_inference_executed': False, 'reason': why})
+    if esmc_pocket.get('complete_for_query'):
+        scored = classifier.get('author_checkpoint_forward_executed', False)
+        result.append({'dataset_id': 'D03', 'method': 'EnzymeCAGE (kojibiose single-query audit)',
+                       'required_inputs': 'Enzyme-405 official rows, original checkpoints, published reaction features and reconstructed protein features',
+                       'input_status': 'input_validated_and_native_inference_executed_for_subset' if scored else 'input_validated_for_frozen_benchmark_subset',
+                       'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': scored,
+                       'reason': (f"{esmc_pocket['source_pair_rows']} original kojibiose rows have checked ESM-C features in both pocket layouts. "
+                                  + ('Author checkpoints scored both layouts. ' if scored else 'Classifier inference remains unrun for this scope. ')
+                                  + 'Full Enzyme-405 evaluation remains unrun.')})
     native = load(OUTPUT / 'cypstrate_native_receipt.json', {})
     if native.get('native_inference_executed'):
         predictions = OUTPUT / 'cypstrate_native_holdout_subset.csv'
@@ -1061,7 +1087,7 @@ def main():
     if esm.get('status') == 'publisher_verified':
         report.extend([f"已取得用于生成上述蛋白特征的旧版 ESM-C 600M 原版权重，"
                        f"校验了全部 {esm['publisher_bytes']:,} 字节和发布者 SHA-256。"
-                       'ESM-C 全序列和口袋嵌入仍待计算。', ''])
+                       'D02 和 D03 的全量序列和口袋嵌入仍待补齐。', ''])
     token_audit = load(OUTPUT / 'esmc_author_token_alignment.json', {})
     if token_audit:
         if token_audit['source_sha256'] != esm.get('publisher_sha256'):
@@ -1070,6 +1096,28 @@ def main():
                        f"输入 {token_audit['synthetic_sequence_length']} 个残基时返回 "
                        f"{token_audit['embedding_shape'][1]} 行嵌入，首尾各有一个特殊标记。"
                        '口袋坐标表使用零基序列位置，映射到原始嵌入表时须加 1。', ''])
+    esmc_pocket = load(ESMC_POCKET_AUDIT, {})
+    if esmc_pocket.get('complete_for_query'):
+        report.extend(['## D03 曲二糖水解口袋特征核验', '',
+            f"选取作者冻结测试集的 RHEA:{esmc_pocket['rhea_master_id']}，按反应编号取得全部 "
+            f"{esmc_pocket['source_pair_rows']} 条记录，在本机用原版权重计算全长 ESM-C 嵌入。"
+            '保留作者包含首尾标记的序列均值。公开特征脚本以零基残基位置直接索引原始嵌入，'
+            '按真实残基对齐的口袋切片则对每个位置加 1。', '',
+            f"两种取法的 {esmc_pocket['pocket_nodes_checked']:,} 个口袋节点中有 "
+            f"{esmc_pocket['pocket_rows_changed']:,} 个特征行发生变化。"
+            '两套张量和校验值见 `enzymecage_d03_esmc_pocket_audit.json`。'
+            '以 ESM-C 环境运行 `python -m tools.final_resource_cage_esmc_pocket_audit` 可按文件哈希续跑。', ''])
+        classifier = load(KOJIBIOSE_CLASSIFIER, {})
+        if classifier.get('author_checkpoint_forward_executed'):
+            changes = classifier['max_absolute_score_difference_by_seed'].values()
+            report.extend([f"以作者模型和原版反应特征为该查询生成 {classifier['score_counts']} 个分数。"
+                '每条记录都获得两套特征布局和五个检查点的输出。这个实验用于检查输入处理差异，'
+                '完整 Enzyme-405 Benchmark 尚待运行，训练时使用的作者原始蛋白缓存仍未获得。'
+                f"每个检查点的最大绝对分数差为 {min(changes):.4f} 到 {max(changes):.4f}。", '',
+                '在安装 `enzymecage_cpu_requirements.txt` 的隔离环境中运行 '
+                '`python -m tools.final_resource_cage_kojibiose_scores` 可复跑。'
+                '逐条分数见 `enzymecage_d03_kojibiose_scores.csv`。'
+                '运行清单见 `enzymecage_d03_kojibiose_classifier_audit.json`。', ''])
     if pocket_graph:
         report.extend(['## D02 和 D03 口袋结构特征', '',
             f"审计了两套输入合并后的 {pocket_graph['unique_uid_sequence_records']:,} 条独立编号–序列记录。"
@@ -1082,7 +1130,7 @@ def main():
                               f"其中 {panel['exact_added_by_order_reconciliation']:,} 条独立编号–序列记录通过顺序核对恢复。")
             report.extend(['', '重排仅用于作者残基编号集合相同且坐标和残基编码与已保存 GVP 节点一致的记录。'
                            '原始图与发布序列保持原样，特征重建来自发布结构。'
-                           '完整的 ESM-C 嵌入和正式预测仍未运行。', ''])
+                           'D02 和 D03 的全量 ESM-C 嵌入和正式评估仍待完成。', ''])
     if orphan:
         posthoc = orphan['posthoc']
         report.extend(['## D02 作者候选生成实际运行', '',
@@ -1096,6 +1144,13 @@ def main():
     if load(SOURCE_CHECKS / 'A15_corning_official_read_audit.json', {}):
         report.extend(['A15 在线核对了 Corning 原始四页公告，两项货号及共配组分与现有来源一致。'
                        '公告的 PDF 字节下载仍返回 HTTP 403，批次特定的构建体序列仍缺。', ''])
+    continuation = load(CONTINUATION_RECHECK, {}).get('requests', [])
+    if continuation:
+        timeouts = sum(row['curl_exit'] == 28 for row in continuation)
+        http_errors = [f"{row['dataset_id']} HTTP {row['http_status']}" for row in continuation if row['http_status'] >= 400]
+        report.extend([f"本轮对清单中的 {len(continuation)} 项缺失资源进行了实际请求。"
+            f"其中 {timeouts} 个 Google Drive 请求连接超时，另有 {'、'.join(http_errors)}。"
+            '返回的响应代码、字节数及响应校验值均见 `source_checks/resource_endpoint_continuation.json`。', ''])
     if run.get('A15_exact_lot_supplier_certificates_verified'):
         report.extend([f"A15 另已下载并核验 {run['A15_exact_lot_supplier_certificates_verified']} 份 DLS 原始批次证书。"
                        '两份证书均明确标出与实验协议一致的货号、批次及共配组分。'

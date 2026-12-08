@@ -32,8 +32,18 @@ for (const { name, headers, rows } of data) {
       if (row.at(-1) > 0) sheet.getRange(`${end}${line}`).format.fill = "#FFE5CB";
     });
   }
+  if (name === "模型可运行性") {
+    rows.forEach((row, index) => {
+      if (!String(row[1]).startsWith("EnzymeCAGE (kojibiose")) return;
+      const line = index + 2;
+      const detail = sheet.getRange(`A${line}:${end}${line}`);
+      detail.format.wrapText = true;
+      detail.format.rowHeight = 70;
+    });
+  }
 }
 
+book.recalculate();
 const file = await SpreadsheetFile.exportXlsx(book);
 await file.save(path.join(directory, "24组最终资源验收.xlsx"));
 const preview = await book.render({ sheetName: "24组验收", range: "A1:J12", format: "png" });

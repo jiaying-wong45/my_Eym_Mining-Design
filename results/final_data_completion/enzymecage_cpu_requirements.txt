@@ -35,6 +35,7 @@ pyparsing==3.3.3
 python-dateutil==4.0.0
 pytz==2026.6
 PyYAML==6.0.2
+rdkit==2024.9.6
 requests==2.34.2
 scikit-learn==1.5.2
 scipy==1.17.1
