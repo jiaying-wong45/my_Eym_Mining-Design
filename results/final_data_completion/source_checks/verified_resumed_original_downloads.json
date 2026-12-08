@@ -97,6 +97,16 @@
   },
   {
     "dataset_id": "D04",
+    "resource": "structure_features.lmdb",
+    "path": "output/P0-benchmarks/archives/EZSpecificity/full_author_drive/structure_features.lmdb",
+    "url": "https://drive.usercontent.google.com/download?id=1YpQrNnkZX5B8HVHYfxlYZiEFIN9zlEYv&export=download&confirm=t",
+    "bytes": 4993519616,
+    "sha256": "2a4e10ef121225644677d25b1dd1f44fe6a42abff2d156d8b10f3b2bd5cf9bd3",
+    "publisher_crc32c": "crc32c=/aHdlg==",
+    "verification": "Google Drive object length and CRC32C matched; local SHA-256 recorded"
+  },
+  {
+    "dataset_id": "D04",
     "resource": "2023_brenda.tar.gz author structure archive",
     "path": "output/P0-benchmarks/archives/EZSpecificity/full_author_drive/2023_brenda.tar.gz",
     "url": "https://drive.usercontent.google.com/download?id=1plXDdyUssH1W5UcZpALAVYY2U3IoCuRT&export=download&confirm=t",

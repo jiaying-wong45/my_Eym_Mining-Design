@@ -83,7 +83,9 @@ CATNIP_WORKBOOK_AUDIT = OUTPUT / 'a12_catnip_workbook_crosscheck_receipt.json'
 MODEL_DIRECTORY_FOLLOWUP = SOURCE_CHECKS / 'd01_d04_source_directory_followup.json'
 VERIFIED_ORIGINAL_DOWNLOADS = SOURCE_CHECKS / 'verified_resumed_original_downloads.json'
 ESIBANK_SPLIT_PUBLISHER_CHECKSUMS = SOURCE_CHECKS / 'resumed_download_channels/D04_split_drive_archive_equivalence.json'
-RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed',
+ESIBANK_BASE_PUBLISHER_CHECKSUMS = SOURCE_CHECKS / 'resumed_download_channels/D04_base_tables_drive_archive_equivalence.json'
+ESIBANK_INCOMPLETE_TRANSFERS = SOURCE_CHECKS / 'resumed_download_channels/D04_incomplete_original_transfer_receipt.json'
+RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'resumable_download_incomplete', 'source_transfer_failed',
                           'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'}
 RESOURCE_MANIFEST_COLUMNS = ('dataset_id', 'resource', 'official_link', 'local_path', 'status', 'local_bytes', 'sha256',
     'expected_files', 'actual_files', 'extraction_state', 'verification', 'attempt_evidence', 'record_id', 'bytes',
@@ -1117,15 +1119,38 @@ def current_resources():
                    verification=item['verification'], reason=item.get('reason', ''),
                    attempt_evidence=' | '.join(filter(None, (previous, rel(VERIFIED_ORIGINAL_DOWNLOADS)))))
     split_checksums = load(ESIBANK_SPLIT_PUBLISHER_CHECKSUMS, {})
-    if split_checksums.get('counts') == {'verified': 48, 'unverified': 0, 'different': 0}:
+    split_tables_verified = split_checksums.get('counts') == {'verified': 48, 'unverified': 0, 'different': 0}
+    if split_tables_verified:
         key = 'D04', 'ESIBank official split table membership'
         if row := resources_by_id.get(key):
             row['verification'] += '; all 48 archived split CSVs match the author Drive file sizes and CRC32C'
             row['attempt_evidence'] += ' | ' + rel(ESIBANK_SPLIT_PUBLISHER_CHECKSUMS)
+    base_checksums = load(ESIBANK_BASE_PUBLISHER_CHECKSUMS, {})
+    if base_checksums.get('verified') == 5 and split_tables_verified:
+        key = 'D04', 'D04_ESIBank_BRENDA_benchmark_tables.zip'
+        if row := resources_by_id.get(key):
+            row['verification'] = 'Local archive preserving five BRENDA base tables and 48 official split tables; all 53 files checked against author Drive length and CRC32C'
+            row['attempt_evidence'] = ' | '.join((rel(ESIBANK_BASE_PUBLISHER_CHECKSUMS), rel(ESIBANK_SPLIT_PUBLISHER_CHECKSUMS)))
+    transfer_snapshot = load(ESIBANK_INCOMPLETE_TRANSFERS, {})
+    transfers = []
+    for transfer in transfer_snapshot.get('transfers', []):
+        key = 'D04', transfer['resource']
+        row = resources_by_id.get(key)
+        if row and row['status'] in RESOURCE_REVIEW_STATES:
+            row.update(status='resumable_download_incomplete', expected_bytes=transfer['expected_bytes'],
+                       local_bytes=transfer['partial_bytes_observed'], publisher_checksum=transfer['publisher_checksum'],
+                       extraction_state='partial transfer',
+                       reason=f"Publisher transfer observed at {transfer_snapshot['captured_at']}. Complete file checksum has yet to pass.")
+            row['attempt_evidence'] += ' | ' + rel(ESIBANK_INCOMPLETE_TRANSFERS)
+            transfers.append(transfer['resource'])
     if any(item['resource'] == 'Official ESIBank BRENDA source directory' for item in new_downloads):
         if row := resources_by_id.get(('D04', 'Complete original split model feature stores')):
             row['reason'] = 'The official BRENDA directory has been downloaded. Some original feature stores are still pending.'
             row['attempt_evidence'] += ' | ' + rel(VERIFIED_ORIGINAL_DOWNLOADS)
+            if transfers:
+                row.update(status='resumable_download_incomplete',
+                           reason='Original feature library remains incomplete; partial transfers: ' + ', '.join(transfers) + '.')
+                row['attempt_evidence'] += ' | ' + rel(ESIBANK_INCOMPLETE_TRANSFERS)
     return sources, resources
 
 

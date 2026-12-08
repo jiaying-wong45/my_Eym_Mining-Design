@@ -1,0 +1,76 @@
+{
+  "source_archive": "output/P0-benchmarks/archives/D04_ESIBank_BRENDA_benchmark_tables.zip",
+  "verified": 5,
+  "tables": [
+    {
+      "source_name": "data.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1RfItF8XJY_ixrvzjzRmMB-R9vQBmcEWe&export=download&confirm=t",
+      "http_status": 200,
+      "bytes": 22273760,
+      "publisher_hash": "crc32c=uSdrvQ==",
+      "disposition": "attachment; filename=\"data.csv\"",
+      "date": "Tue, 08 Dec 2026 16:35:10 GMT",
+      "archive_member": "esi_brenda_main.csv",
+      "local_bytes": 22273760,
+      "local_crc32c": "crc32c=uSdrvQ==",
+      "local_sha256": "4e4423924ff8b4cb3678fd8e05535bf7b75c67e281b1edb97ecfd0ddff82cf41",
+      "status": "verified"
+    },
+    {
+      "source_name": "enzymes.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1EPI2DXrReM7zmHKBLg2Y4Q-kVSNXNZRH&export=download&confirm=t",
+      "http_status": 200,
+      "bytes": 10747197,
+      "publisher_hash": "crc32c=31YbaA==",
+      "disposition": "attachment; filename=\"enzymes.csv\"",
+      "date": "Tue, 08 Dec 2026 16:35:21 GMT",
+      "archive_member": "esi_brenda_enzymes.csv",
+      "local_bytes": 10747197,
+      "local_crc32c": "crc32c=31YbaA==",
+      "local_sha256": "54466494b522636a28091fc2ab734e4aefd0bbd57cfd744b4f5eea6e1aba115c",
+      "status": "verified"
+    },
+    {
+      "source_name": "raw_data.csv",
+      "url": "https://drive.usercontent.google.com/download?id=1DV8xGgp8VtLfTVK4M3zKnb82ddbJT5zM&export=download&confirm=t",
+      "http_status": 200,
+      "bytes": 54824505,
+      "publisher_hash": "crc32c=F6eZdg==",
+      "disposition": "attachment; filename=\"raw_data.csv\"",
+      "date": "Tue, 08 Dec 2026 16:35:25 GMT",
+      "archive_member": "esi_brenda_raw.csv",
+      "local_bytes": 54824505,
+      "local_crc32c": "crc32c=F6eZdg==",
+      "local_sha256": "11d408577b8aa293be19a5ec5b84b6700f76ad8b3289623cd86586cf6ecb6c26",
+      "status": "verified"
+    },
+    {
+      "source_name": "reaction.csv",
+      "url": "https://drive.usercontent.google.com/download?id=16iU8zGDuUQKUaLWagCnHEsVBV8sYa33v&export=download&confirm=t",
+      "http_status": 200,
+      "bytes": 11079764,
+      "publisher_hash": "crc32c=ZK9AiQ==",
+      "disposition": "attachment; filename=\"reaction.csv\"",
+      "date": "Tue, 08 Dec 2026 16:35:31 GMT",
+      "archive_member": "esi_brenda_reaction.csv",
+      "local_bytes": 11079764,
+      "local_crc32c": "crc32c=ZK9AiQ==",
+      "local_sha256": "a069a619ba4420a8a74a4e0356d8531c46e1f43ee49ee1cd7721df89f34df47d",
+      "status": "verified"
+    },
+    {
+      "source_name": "reaction_smiles.csv",
+      "url": "https://drive.usercontent.google.com/download?id=14Fi1YYJAL5A66qJYoDPgdEBlrfrBSJYe&export=download&confirm=t",
+      "http_status": 200,
+      "bytes": 2063506,
+      "publisher_hash": "crc32c=JNj9nA==",
+      "disposition": "attachment; filename=\"reaction_smiles.csv\"",
+      "date": "Tue, 08 Dec 2026 16:35:36 GMT",
+      "archive_member": "esi_brenda_reaction_smiles.csv",
+      "local_bytes": 2063506,
+      "local_crc32c": "crc32c=JNj9nA==",
+      "local_sha256": "1de9832ebbd272e0b4830922671754796fb7c59b2c8176c7cbf9801f0e56d90c",
+      "status": "verified"
+    }
+  ]
+}
