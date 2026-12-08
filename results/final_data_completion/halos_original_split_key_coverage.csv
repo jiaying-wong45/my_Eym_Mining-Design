@@ -1,0 +1,13 @@
+fold,partition,member,rows,required_complex_input_covered,enzyme_lmdb_path_missing,reaction_lmdb_path_missing,grover_path_missing,structure_processed_path_missing,sequence_processed_path_missing,morgan_path_missing
+0,training,enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_0.csv,4655,4655,0,0,0,0,7,0
+0,val,enzyme_specificity_public/data/small_family/halogenase/random_split/val_datas_0.csv,465,465,0,0,0,0,0,0
+0,testing,enzyme_specificity_public/data/small_family/halogenase/random_split/testing_datas_0.csv,1086,1086,0,0,0,0,2,0
+1,training,enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_1.csv,4654,4654,0,0,0,0,8,0
+1,val,enzyme_specificity_public/data/small_family/halogenase/random_split/val_datas_1.csv,465,465,0,0,0,0,0,0
+1,testing,enzyme_specificity_public/data/small_family/halogenase/random_split/testing_datas_1.csv,1087,1087,0,0,0,0,1,0
+2,training,enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_2.csv,4655,4655,0,0,0,0,6,0
+2,val,enzyme_specificity_public/data/small_family/halogenase/random_split/val_datas_2.csv,465,465,0,0,0,0,0,0
+2,testing,enzyme_specificity_public/data/small_family/halogenase/random_split/testing_datas_2.csv,1086,1086,0,0,0,0,3,0
+3,training,enzyme_specificity_public/data/small_family/halogenase/random_split/training_datas_3.csv,4654,4654,0,0,0,0,6,0
+3,val,enzyme_specificity_public/data/small_family/halogenase/random_split/val_datas_3.csv,465,465,0,0,0,0,1,0
+3,testing,enzyme_specificity_public/data/small_family/halogenase/random_split/testing_datas_3.csv,1087,1087,0,0,0,0,2,0

@@ -1,0 +1,31 @@
+{
+  "requests": [
+    {
+      "purpose": "Official full ESIBank dataset directory",
+      "url": "https://drive.google.com/drive/folders/1-lfpKPhmf_P837UBfgUt_7R00_f45DtA?usp=drive_link",
+      "http_status": null,
+      "curl_exit": 28,
+      "received_bytes": 0,
+      "interpretation": "Connection timed out before an HTTP response. Publication and access state remains unverified."
+    },
+    {
+      "purpose": "Institutional copy of the original ESIBank paper",
+      "url": "https://zhaogroup.chbe.illinois.edu/publications/HZ472.pdf",
+      "http_status": null,
+      "curl_exit": 28,
+      "received_bytes": 0,
+      "interpretation": "Connection timed out before an HTTP response."
+    },
+    {
+      "purpose": "Public issues associated with the author implementation",
+      "url": "https://api.github.com/repos/antecede/EZSpecificity/issues?state=all&per_page=100",
+      "http_status": 200,
+      "curl_exit": 0,
+      "received_bytes": 5,
+      "response_sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+      "returned_issues": 0,
+      "interpretation": "The queried public issue list contained no distribution links."
+    }
+  ],
+  "full_esibank_archive_received": false
+}

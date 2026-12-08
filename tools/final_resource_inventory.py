@@ -49,6 +49,8 @@ ESIBANK_DEMO = OUTPUT / 'esibank_author_demo_receipt.json'
 ESIBANK_DEMO_DEPS = SOURCE_CHECKS / 'D04_author_demo_dependency_receipt.json'
 ESIBANK_FULL_CONFIG = OUTPUT / 'esibank_config_feature_inventory_receipt.json'
 ESIBANK_DEMO_OVERLAP = OUTPUT / 'esibank_author_demo_a04_overlap.json'
+HALOS_KEYS = OUTPUT / 'halos_original_split_key_audit.json'
+D04_PROVIDER_RECHECK = SOURCE_CHECKS / 'D04_public_provider_recheck.json'
 RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed',
                           'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'}
 RECHECK_PROBES_BY_RESOURCE = {
@@ -168,6 +170,18 @@ def oxford_gt_resources():
     return resources
 
 
+def verified_halos_keys():
+    audit = load(HALOS_KEYS, {})
+    if audit:
+        coverage = audit['fold_coverage']
+        if digest(ROOT / coverage['path']) != coverage['sha256']:
+            raise ValueError('HaloS archived-fold coverage differs from its verified receipt')
+        legacy = load(SOURCE_CHECKS / 'esibank_zenodo_17129896/status.json', {})
+        if audit['source_archive_sha256'] != legacy.get('sha256') or audit['full_esibank_features_certified']:
+            raise ValueError('The validated feature scope must match the early HaloS release')
+    return audit
+
+
 def esibank_release_resources():
     release = load(ESIBANK_RELEASE_AUDIT, {})
     resources = []
@@ -280,6 +294,15 @@ def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
     resources = esibank_release_resources() + oxford_gt_resources()
+    halos_keys = verified_halos_keys()
+    if halos_keys:
+        for store in halos_keys['feature_stores']:
+            resources.append({'dataset_id': 'A11', 'resource': PurePosixPath(store['archive_member']).name,
+                'official_link': 'https://zenodo.org/records/17129896', 'local_path': halos_keys['source_archive'] + '#' + store['archive_member'],
+                'local_bytes': store['bytes'], 'sha256': store['sha256'], 'expected_files': 1, 'actual_files': 1,
+                'status': 'verified_complete_archive_member', 'extraction_state': 'extracted and independently verified',
+                'verification': f"{store['entry_count']:,} indexed entries; cached bytes match publisher ZIP member CRC",
+                'reason': 'Early HaloS indices only', 'attempt_evidence': rel(HALOS_KEYS)})
     esterase_sources = load(ESTERASE_SOURCE_RECEIPT, {})
     if esterase_sources:
         for item in esterase_sources['verified_metadata_and_code'] + esterase_sources['verified_pdb_structures']:
@@ -906,6 +929,9 @@ def corroborate_failed_asset_sources(resources):
                      'Complete original split model feature stores': 'D04_original_folder',
                      'A15_gentest_catalog.pdf': 'A15_Corning_PDF'}
     for row in resources:
+        if row['dataset_id'] == 'D04' and row['resource'] == 'Complete original split model feature stores' and D04_PROVIDER_RECHECK.is_file():
+            row['attempt_evidence'] += ' | ' + rel(D04_PROVIDER_RECHECK)
+            row['reason'] += '; the official full directory timed out before HTTP on the latest recheck'
         if row['dataset_id'] == 'A15' and row['resource'] == 'A15_gentest_catalog.pdf' and corning:
             row['attempt_evidence'] += ' | ' + rel(corning_receipt)
             row['reason'] += '; four-page official Corning notice inspected online, file transfer at the current path also returned HTTP 403'
@@ -1158,15 +1184,20 @@ def readiness():
             'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': True,
             'reason': f"Both original prediction modes executed on {native['selected_test_rows']} author holdout rows; full evaluation remains unrun"})
     halos_native = load(OUTPUT / 'halos_native_run_receipt.json', {})
+    halos_keys = verified_halos_keys()
     if halos_native.get('native_model_inference_executed'):
         predictions = OUTPUT / 'halos_native_l_tryptophan_scores.csv'
         if not predictions.is_file() or digest(predictions) != halos_native['result_sha256']:
             raise ValueError('HaloS native predictions differ from the original run receipt')
         result.append({'dataset_id': 'A11', 'method': 'EZSpecificity HaloS (author fold 0)',
             'required_inputs': 'verified author Zenodo ZIP, original HaloS checkpoint, source split and precomputed LMDB/NPY features',
-            'input_status': 'input_validated_and_native_inference_executed_for_subset',
+            'input_status': 'archived_split_feature_keys_verified_and_native_subset_scored' if halos_keys else
+                            'input_validated_and_native_inference_executed_for_subset',
             'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': True,
-            'reason': f"Native CPU results for {halos_native['scored_rows']} L-tryptophan holdout pairs; both full benchmark evaluations remain unrun"})
+            'reason': (f"Archived feature keys verified in {halos_keys['partitions_verified']} partitions. "
+                       f"Archived checkpoint configurations target fold 0. Native scores exist for {halos_native['scored_rows']} holdout pairs."
+                       if halos_keys else f"Native CPU results for {halos_native['scored_rows']} L-tryptophan holdout pairs; "
+                                          'both full benchmark evaluations remain unrun')})
     catnip = load(SOURCE_CHECKS / 'A12_catnip_hub_receipt.json', {})
     if catnip:
         catnip_runtime = load(OUTPUT / 'catnip_author_runtime_audit.json', {})
@@ -1689,6 +1720,19 @@ def main():
         report.extend([f"A11 使用首版归档中的 HaloS 权重、原始数据读取器和预计算特征，完成作者第 0 折留出集的 "
                         f"{halos_native['scored_rows']} 条 L-色氨酸配对推理。"
                         '完整 HaloS 和全量 ESIBank 评价均未完成。', ''])
+    halos_keys = verified_halos_keys()
+    if halos_keys:
+        enzyme_comparison, substrate_comparison = halos_keys['same_offset_full_esibank_comparison']
+        report.extend(['## 旧版 HaloS 特征键与 D04 目录隔离', '',
+            f"从原版压缩包核验 5 个 LMDB 和 1 个 NPY。HaloS 的 {halos_keys['partitions_verified']} 张划分表覆盖 "
+            f"{halos_keys['original_structure_rows']:,} 条原始记录，按四折累计 "
+            f"{halos_keys['required_complex_input_covered']:,} 条均具备复合体模式所需的特征键。"
+            f"其中测试划分累计 {halos_keys['test_rows_counting_each_fold']:,} 条。", '',
+            f"旧版目录的 {enzyme_comparison['offsets_checked']} 个酶编号和 {substrate_comparison['offsets_checked']} 个底物编号"
+            '与 D04 同位置的原始条目逐条对照，完全一致的条目数均为 0。'
+            f"已定位的 {len(halos_keys['legacy_halos_checkpoint_configurations'])} 份权重配置均对应第 0 折。"
+            '旧版特征键通过情况限于 HaloS，D04 正式全量评测仍缺匹配的结构和特征。'
+            '本轮未新增模型推理。逐折记录见 `halos_original_split_key_coverage.csv`。', ''])
     (OUTPUT / 'final_completion_report.md').write_text('\n'.join(report), encoding='utf-8', newline='\n')
     print(json.dumps({'independent_manifests': len(records), 'inventory_rows_by_dataset': counts,
                       'resource_records': len(resources), 'resource_review_records': len(misses)}))

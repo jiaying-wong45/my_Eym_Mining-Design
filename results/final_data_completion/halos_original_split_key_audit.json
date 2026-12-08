@@ -1,0 +1,147 @@
+{
+  "source_archive_sha256": "e857d33f7a70155f00bf20d27a8fae638d89c8db8568a49cf467da73c657face",
+  "source_archive": "results/final_data_completion/source_checks/esibank_zenodo_17129896/enzyme_specificity_public.zip",
+  "full_esibank_table_archive_sha256": "18e7eaf8c7d7b2da6144856647260ef3173335a10fb4704713dff621cdc90fec",
+  "scope": "archived author HaloS release only",
+  "partitions_verified": 12,
+  "original_structure_rows": 6206,
+  "rows_counting_each_fold": 24824,
+  "required_complex_input_covered": 24824,
+  "test_rows_counting_each_fold": 4346,
+  "unused_ligand_fallback_missing_from_rows": 36,
+  "feature_stores": [
+    {
+      "storage": "lmdb",
+      "entry_count": 387,
+      "loader_field": "enzyme_lmdb_path",
+      "archive_member": "enzyme_specificity_public/data/small_family/halogenase/enzyme_features.lmdb",
+      "local_path": "results/final_data_completion/model_inputs/A11/halos_original_fold0/data/small_family/halogenase/enzyme_features.lmdb",
+      "index_column": "enzyme",
+      "bytes": 929034240,
+      "crc32": "67d5e67f",
+      "sha256": "2f86dfdc478d9933dd0b44aec75ac945ceceba5ee29ac537475e3ec755d33436"
+    },
+    {
+      "storage": "lmdb",
+      "entry_count": 979,
+      "loader_field": "reaction_lmdb_path",
+      "archive_member": "enzyme_specificity_public/data/small_family/halogenase/reaction_features.lmdb",
+      "local_path": "results/final_data_completion/model_inputs/A11/halos_original_fold0/data/small_family/halogenase/reaction_features.lmdb",
+      "index_column": "reaction",
+      "bytes": 4435968,
+      "crc32": "5e8fd77e",
+      "sha256": "f30876a183a39d8c2b20861c2c00d41af7d075cd6b12de1176c4013365bd3948"
+    },
+    {
+      "storage": "lmdb",
+      "entry_count": 974,
+      "loader_field": "grover_path",
+      "archive_member": "enzyme_specificity_public/data/small_family/halogenase/grover_fingerprint.lmdb",
+      "local_path": "results/final_data_completion/model_inputs/A11/halos_original_fold0/data/small_family/halogenase/grover_fingerprint.lmdb",
+      "index_column": "reaction",
+      "bytes": 172728320,
+      "crc32": "8066b9d0",
+      "sha256": "d640e3a3b4dc48c3e9afd1a15e72c2467a9965d75d3add66ad05a0f7cab602b1"
+    },
+    {
+      "storage": "lmdb",
+      "entry_count": 6206,
+      "loader_field": "structure_processed_path",
+      "archive_member": "enzyme_specificity_public/data/small_family/halogenase/structure/structure_features.lmdb",
+      "local_path": "results/final_data_completion/model_inputs/A11/halos_original_fold0/data/small_family/halogenase/structure/structure_features.lmdb",
+      "index_column": "structure_index",
+      "bytes": 403910656,
+      "crc32": "08f0f0b9",
+      "sha256": "46bde35845f2a3df57aabbbee8de7b63ddd3d12408a087095eecc26644a1adf1"
+    },
+    {
+      "storage": "lmdb",
+      "entry_count": 973,
+      "loader_field": "sequence_processed_path",
+      "archive_member": "enzyme_specificity_public/data/small_family/halogenase/structure/str_features.lmdb",
+      "local_path": "results/final_data_completion/model_inputs/A11/halos_original_fold0/data/small_family/halogenase/structure/str_features.lmdb",
+      "index_column": "reaction",
+      "bytes": 8192000,
+      "crc32": "130b0c30",
+      "sha256": "13299b752f5a0a6eabc564e22c369cf49ea60089729b76f633ebe138f7423bfc"
+    },
+    {
+      "storage": "npy",
+      "entry_count": 974,
+      "shape": [
+        974,
+        1024
+      ],
+      "dtype": "int64",
+      "loader_field": "morgan_path",
+      "archive_member": "enzyme_specificity_public/data/small_family/halogenase/morgan_fingerprint.npy",
+      "local_path": "results/final_data_completion/model_inputs/A11/halos_original_fold0/data/small_family/halogenase/morgan_fingerprint.npy",
+      "index_column": "reaction",
+      "bytes": 7979136,
+      "crc32": "c641bad0",
+      "sha256": "b8eb8a7ea031ac2719ddd81ec8dbbf79d78b02850aec407d496db794e1ded891"
+    }
+  ],
+  "same_offset_full_esibank_comparison": [
+    {
+      "halo_catalogue": "enzymes.csv",
+      "full_esibank_catalogue": "esi_brenda_enzymes.csv",
+      "offsets_checked": 383,
+      "exact_identity_at_same_offset": 0
+    },
+    {
+      "halo_catalogue": "substrates.csv",
+      "full_esibank_catalogue": "esi_brenda_reaction.csv",
+      "offsets_checked": 974,
+      "exact_identity_at_same_offset": 0
+    }
+  ],
+  "legacy_halos_checkpoint_configurations": [
+    {
+      "configuration": "enzyme_specificity_public/saved_model/finetune_halogenase_random_0/run_0/halogenase_random_0.yml",
+      "default_checkpoint": "enzyme_specificity_public/saved_model/finetune_halogenase_random_0/run_0/models/best-checkpoint.ckpt",
+      "test_fold": 0,
+      "default_checkpoint_crc32": "ca7f982f",
+      "default_checkpoint_bytes": 22259782
+    },
+    {
+      "configuration": "enzyme_specificity_public/saved_model/finetune_halogenase_random_0/run_1/halogenase_random_0.yml",
+      "default_checkpoint": "enzyme_specificity_public/saved_model/finetune_halogenase_random_0/run_1/models/best-checkpoint.ckpt",
+      "test_fold": 0,
+      "default_checkpoint_crc32": "a320faf8",
+      "default_checkpoint_bytes": 22259782
+    },
+    {
+      "configuration": "enzyme_specificity_public/saved_model/finetune_halogenase_random_0/run_2/halogenase_random_0.yml",
+      "default_checkpoint": "enzyme_specificity_public/saved_model/finetune_halogenase_random_0/run_2/models/best-checkpoint.ckpt",
+      "test_fold": 0,
+      "default_checkpoint_crc32": "c2f6b216",
+      "default_checkpoint_bytes": 22259782
+    },
+    {
+      "configuration": "enzyme_specificity_public/saved_model/finetune_halogenase_random_0/run_3/halogenase_random_0.yml",
+      "default_checkpoint": "enzyme_specificity_public/saved_model/finetune_halogenase_random_0/run_3/models/best-checkpoint.ckpt",
+      "test_fold": 0,
+      "default_checkpoint_crc32": "71b0fd3d",
+      "default_checkpoint_bytes": 22259782
+    },
+    {
+      "configuration": "enzyme_specificity_public/saved_model/finetune_halogenase_random_0/run_4/halogenase_random_0.yml",
+      "default_checkpoint": "enzyme_specificity_public/saved_model/finetune_halogenase_random_0/run_4/models/best-checkpoint.ckpt",
+      "test_fold": 0,
+      "default_checkpoint_crc32": "806c9b07",
+      "default_checkpoint_bytes": 22259782
+    }
+  ],
+  "legacy_halos_available_checkpoint_test_folds": [
+    0
+  ],
+  "source_structure_variant_compatible_with_current_full_configuration_proven": false,
+  "new_model_predictions_executed": false,
+  "full_esibank_features_certified": false,
+  "fold_coverage": {
+    "path": "results/final_data_completion/halos_original_split_key_coverage.csv",
+    "sha256": "e09e44e8397403b91d055dc460c30bf2b860069cfad4b1ca8bb81a36e7662ddb",
+    "bytes": 1623
+  }
+}

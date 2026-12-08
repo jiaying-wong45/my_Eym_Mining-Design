@@ -40,3 +40,15 @@ curl.exe -fsSL -o results/final_data_completion/source_checks/D04_grover_task_la
 CCI 的 SSH 连接超时，本次在 Windows CPU 上执行。ESM2 沿用先前已校验的 650M 原版权重。接触图输出头与下游无关，本次保留第 33 层逐残基表示。Windows 上的 32 位整数索引转换为 64 位，索引值保持相同。复合体特征使用作者原始对接结构，GROVER 继续使用作者的两个输出分支及其原始写入逻辑。
 
 两次本机运行的分数文件 SHA-256 一致。与作者示例输出的最大绝对差约为 0.364328，差异来源尚未定位。`esibank_author_demo_scores.csv` 保留原始分数与逐条差值。作者测试示例的 120 条配对均出现在 A04，示例输出用于运行检查。完整 ESIBank 测试尚缺原版特征，49 条配置路径和早期归档的匹配情况见 `esibank_config_feature_inventory.csv`。
+
+## 旧版 HaloS 作者划分的特征键核验
+
+使用已经校验的 Zenodo 17129896 ZIP、此前解压的 HaloS LMDB 和 NPY，以及冻结的 D04 目录表。在项目根目录运行下列命令。
+
+```powershell
+& data/tools/esibank_native_env/python.exe -c "import sys; sys.path.insert(0, '.'); from tools.final_resource_halos_keys import main; main()"
+```
+
+核验比较了缓存文件的 ZIP CRC、LMDB 数字键、NPY 行索引、作者结构索引表与四折划分。旧版的 6,206 条记录按折累计检查 24,824 条，所需复合体特征键全部存在。36 条累计记录缺少配体回退键，旧版配置采用复合体模式，这些记录仍具备必需输入。公开归档中的五份 HaloS 权重配置均指向第 0 折，早先保存的 16 条推理继续沿用。本轮没有新增推理。见 `halos_original_split_key_audit.json`。
+
+旧版 HaloS 的酶和底物编号与 D04 全量表逐位置比对时，383 个酶位置和 974 个底物位置均无完全一致的原始条目。D04 仍需与全量表匹配的作者特征。公开目录复查的连接超时已登记在 `source_checks/D04_public_provider_recheck.json`。

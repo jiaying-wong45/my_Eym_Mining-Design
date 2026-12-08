@@ -46,7 +46,8 @@ for (const { name, headers, rows } of data) {
     rows.forEach((row, index) => {
       const detailMethod = String(row[1]);
       if (!detailMethod.startsWith("EnzymeCAGE (kojibiose") && !detailMethod.startsWith("ReactZyme ") &&
-          !detailMethod.startsWith("CYPstrate ") && !detailMethod.startsWith("EZSpecificity (author demo)")) return;
+          !detailMethod.startsWith("CYPstrate ") && !detailMethod.startsWith("EZSpecificity (author demo)") &&
+          !detailMethod.startsWith("EZSpecificity HaloS")) return;
       const line = index + 2;
       const detail = sheet.getRange(`A${line}:${end}${line}`);
       detail.format.wrapText = true;
