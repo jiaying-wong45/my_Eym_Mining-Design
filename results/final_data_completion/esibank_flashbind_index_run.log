@@ -1,0 +1,15 @@
+{
+  "range": {
+    "response_status": 206,
+    "start": 0,
+    "end_inclusive": 33554431,
+    "bytes": 33554432,
+    "sha256": "b0ff0037e78c068466852e5457271a2f63f410825c92d784b400a3557828cbf9",
+    "path": "results/final_data_completion/source_checks/D04_flashbind/mirror_index.zst.part",
+    "endpoint": "https://hf-mirror.com/datasets/clorf6/FlashBind/resolve/4c0520b6a10628d2b5d1581b306205693c157f57/ESIBank.tar.zst"
+  },
+  "official_main_rows": 586515,
+  "official_main_missing_structure_rows": 328454,
+  "matched_official_label_rows": 238332,
+  "split_crosswalk": "results/final_data_completion/esibank_flashbind_split_crosswalk.csv"
+}

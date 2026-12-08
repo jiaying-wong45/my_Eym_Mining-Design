@@ -1,0 +1,132 @@
+{
+  "dataset_id": "D04",
+  "publisher": "https://huggingface.co/datasets/clorf6/FlashBind",
+  "archive_pointer": "https://huggingface.co/datasets/clorf6/FlashBind/commit/4c0520b6a10628d2b5d1581b306205693c157f57",
+  "publisher_revision": "4c0520b6a10628d2b5d1581b306205693c157f57",
+  "archive": "ESIBank.tar.zst",
+  "publisher_archive_bytes": 49979096634,
+  "publisher_archive_sha256": "f5f3497ec4ab6eab8d36559106ea020a901ea771e8c83510b746d93ea48f1bec",
+  "archive_download_complete": false,
+  "range": {
+    "response_status": 206,
+    "start": 0,
+    "end_inclusive": 33554431,
+    "bytes": 33554432,
+    "sha256": "b0ff0037e78c068466852e5457271a2f63f410825c92d784b400a3557828cbf9",
+    "path": "results/final_data_completion/source_checks/D04_flashbind/mirror_index.zst.part",
+    "endpoint": "https://hf-mirror.com/datasets/clorf6/FlashBind/resolve/4c0520b6a10628d2b5d1581b306205693c157f57/ESIBank.tar.zst"
+  },
+  "transfer_attempts": "results/final_data_completion/source_checks/D04_flashbind/transfer_attempts.json",
+  "complete_index_members": [
+    {
+      "member": "ESIBank/Brenda/all_id.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/all_id.json",
+      "bytes": 9771614,
+      "sha256": "8715136f123e6e741d2b32c037e4939fcb257e6d802c7e7498f9be4fc6c4ceb0"
+    },
+    {
+      "member": "ESIBank/Brenda/data_split/test_id_0.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/test_id_0.json",
+      "bytes": 255647,
+      "sha256": "7495efa1075812f2edaed4dc381fa50b68a4c7219d3b33d4d5fcbfcc59fe4873"
+    },
+    {
+      "member": "ESIBank/Brenda/data_split/test_id_1.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/test_id_1.json",
+      "bytes": 263096,
+      "sha256": "4eb1225b0b432f042038ab4fc509aed3de391dbbd2012474dc6f9e270b5d636c"
+    },
+    {
+      "member": "ESIBank/Brenda/data_split/test_id_2.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/test_id_2.json",
+      "bytes": 319451,
+      "sha256": "3b424dccecb9eb457d65664b97560c78a7d9f065e0d2e0eb74645ffac99f2f74"
+    },
+    {
+      "member": "ESIBank/Brenda/data_split/test_id_3.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/test_id_3.json",
+      "bytes": 280997,
+      "sha256": "24510df66354251ac9faba0ecb8e6e2862f760ab8367be02f65dbc7b8b33aa34"
+    },
+    {
+      "member": "ESIBank/Brenda/data_split/train_id_0.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/train_id_0.json",
+      "bytes": 5260439,
+      "sha256": "8dc3c73b4728cf0f12067d113334f091cfa45e94bdddd1df77f69f433343ce4f"
+    },
+    {
+      "member": "ESIBank/Brenda/data_split/train_id_1.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/train_id_1.json",
+      "bytes": 5101202,
+      "sha256": "3d45286770800a6362d8379150a663dc6d83608f8f6197d57529cc76b8edb277"
+    },
+    {
+      "member": "ESIBank/Brenda/data_split/train_id_2.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/train_id_2.json",
+      "bytes": 4953587,
+      "sha256": "ae50923de312052992abc209a1e8febddb31326bb34d48e60f7a9e884496ca60"
+    },
+    {
+      "member": "ESIBank/Brenda/data_split/train_id_3.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/train_id_3.json",
+      "bytes": 5081234,
+      "sha256": "04a9a69db889e07f40910770eb055d145e827988ae8fb454cc1a7a3b17b77243"
+    },
+    {
+      "member": "ESIBank/Brenda/data_split/val_id_0.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/val_id_0.json",
+      "bytes": 43331,
+      "sha256": "4698f4f0455479b099695682433e6d7827dacb93b05242baf1b40c239b4a65ce"
+    },
+    {
+      "member": "ESIBank/Brenda/data_split/val_id_1.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/val_id_1.json",
+      "bytes": 56669,
+      "sha256": "1ce1673eb24b80e86f71b5f8a42247316f978ccb6bcfc4b6c3236bd222e98d6d"
+    },
+    {
+      "member": "ESIBank/Brenda/data_split/val_id_2.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/val_id_2.json",
+      "bytes": 46880,
+      "sha256": "37a20eb8b4347db6c3a19b170ffcde5e510894a3590150e814f950befcef213c"
+    },
+    {
+      "member": "ESIBank/Brenda/data_split/val_id_3.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/val_id_3.json",
+      "bytes": 51794,
+      "sha256": "589b4eb5ca511668394238ff657692ef8a84bb3d0e934d625089ba33e506e63c"
+    },
+    {
+      "member": "ESIBank/Brenda/labels.json",
+      "path": "results/final_data_completion/source_checks/D04_flashbind/members/labels.json",
+      "bytes": 48676978,
+      "sha256": "a5cc7bb887a4773c591281343e37cbc5eea3c6c98429a4e81af68653bad25dd5"
+    }
+  ],
+  "source_documents": [
+    {
+      "path": "results/final_data_completion/source_checks/D04_flashbind/readme_git.json",
+      "url": "https://api.github.com/repos/AIDD-Lab/FlashBind/git/blobs/c3db655170ede65c14b9138d87a578ab4cca4e6e",
+      "target_path": "README.md",
+      "bytes": 2742,
+      "git_blob": "c3db655170ede65c14b9138d87a578ab4cca4e6e",
+      "sha256": "861d5c37af08cc2c729a0e85cf43be224eb10f0d04e00f52574df64629e91f65"
+    },
+    {
+      "path": "results/final_data_completion/source_checks/D04_flashbind/data_process_git.json",
+      "url": "https://api.github.com/repos/AIDD-Lab/FlashBind/git/blobs/7967352ca5944c58ada1bc949ccf6587abd8576b",
+      "target_path": "docs/data_process.md",
+      "bytes": 3162,
+      "git_blob": "7967352ca5944c58ada1bc949ccf6587abd8576b",
+      "sha256": "0f1131af51ea546bf58e48c31640f518611566c068225da46b0657b4f10fed57"
+    }
+  ],
+  "official_tables": "output/P0-benchmarks/archives/D04_ESIBank_BRENDA_benchmark_tables.zip",
+  "official_tables_sha256": "18e7eaf8c7d7b2da6144856647260ef3173335a10fb4704713dff621cdc90fec",
+  "official_main_rows": 586515,
+  "matched_official_label_rows": 238332,
+  "official_main_missing_structure_rows": 328454,
+  "split_crosswalk": "results/final_data_completion/esibank_flashbind_split_crosswalk.csv",
+  "split_crosswalk_sha256": "e045750a5c729c1af1b5d35aad5415f0f5e1972ab6e4203ba637576ea6e6dd7d",
+  "scope": "Exact matches by structure index, binary label, EC, decoy EC and difficulty. The partial archive supplies complete third-party JSON indexes, not the remaining pose stores. The release documents different features and pose formats. Original EZSpecificity LMDBs, native model coverage and physical catalytic activity are not certified by this reconciliation."
+}

@@ -3,8 +3,8 @@
   "official_reference": "https://github.com/samgoldman97/enzyme-datasets",
   "summary": {
     "数据集": "A10",
-    "原始数据及档案内文件": 313,
-    "配套下载和证据项": 8,
+    "原始数据及档案内文件": 314,
+    "配套下载和证据项": 9,
     "实验记录": 4914,
     "作者评估范围": "",
     "确证实验序列": 4914,
@@ -104,6 +104,21 @@
       "verification": "52 exact sequence matches after removing terminal stop symbols",
       "reason": "Published reference sequences; physical assay construct sequences remain unverified",
       "attempt_evidence": "results/final_data_completion/a09_yang_donor_figure_receipt.json"
+    },
+    {
+      "dataset_id": "A10",
+      "resource": "Acceptor assay grades from publisher Figure S3B",
+      "official_link": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41589-018-0154-9/MediaObjects/41589_2018_154_MOESM1_ESM.pdf",
+      "local_path": "results/final_data_completion/a10_yang_acceptor_figure_crosswalk.csv.gz",
+      "local_bytes": 53575,
+      "sha256": "da8a71d295af9575e256dd9ab8a5197ab0797f4c70ae5b283b7fc587cb36b0de",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_source_metadata",
+      "extraction_state": "publisher figure cell crosswalk",
+      "verification": "5005 figure grades match the worksheet",
+      "attempt_evidence": "results/final_data_completion/a10_yang_acceptor_figure_receipt.json",
+      "reason": "Separate evidence for frozen grades; cells from the earlier cited study are marked separately."
     },
     {
       "dataset_id": "A10",

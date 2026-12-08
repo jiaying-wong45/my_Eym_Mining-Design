@@ -1,0 +1,56 @@
+{
+  "dataset_id": "A10",
+  "official_link": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41589-018-0154-9/MediaObjects/41589_2018_154_MOESM1_ESM.pdf",
+  "publisher_pdf": "results/final_data_completion/source_checks/A09_A10_oxford_release/41589_2018_154_MOESM1_ESM.pdf",
+  "publisher_pdf_sha256": "b45054e67df6756de61f93fc661bf31424eccfd3cbfbb40bcef1cf8fb1bde354",
+  "publisher_pdf_page": 24,
+  "figure": "S3B",
+  "frozen_archive": "results/phase3_ablation_final/testset_audit/测试集.zip",
+  "frozen_archive_sha256": "b7b1bb91e6860b5a976c28c2c635d569571488635b7a4655792a0265ed4667de",
+  "frozen_worksheet": "Goldman_shared/GT_raw/gt_acceptor_data.xlsx",
+  "frozen_worksheet_sha256": "50e3f737f815ee13e6827d405323b758310f6cb5427e9bfc7fa8012b5a4fae6d",
+  "frozen_observations": "results/phase3_ablation_final/testset_audit/observations.jsonl",
+  "frozen_observations_sha256": "2313b895174ed51adb3954e845e049f597ee2a73631a1231ca5ecd1f7cf22ad2",
+  "prior_overlay": "results/phase3_ablation_final/testset_audit/yang_acceptor_label_overlay.csv",
+  "prior_overlay_sha256": "488aaff21e5e38fa1ee4c1bcb0ecf9357ca866b6815df61f9c7bd305a14196d1",
+  "figure_grades_matched_with_worksheet": 5005,
+  "frozen_observations_matched": 4914,
+  "figure_cells_outside_frozen_observations": 91,
+  "frozen_assay_state_counts": {
+    "not_detected": 3447,
+    "no_result_displayed": 647,
+    "detected": 820
+  },
+  "previously_missing_author_enzyme_header": [
+    "UGT71G1"
+  ],
+  "previously_unverified_count": 91,
+  "previously_unverified_figure_states": {
+    "no_result_displayed": 91
+  },
+  "earlier_cited_study": "https://doi.org/10.1073/pnas.0706421104",
+  "earlier_cited_study_acceptor_numbers": [
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91
+  ],
+  "earlier_cited_study_frozen_positions": 540,
+  "earlier_cited_study_figure_states": {
+    "detected": 143,
+    "not_detected": 217,
+    "no_result_displayed": 180
+  },
+  "earlier_source_download_attempts": "results/final_data_completion/source_checks/A10_brazier_hicks_original/transfer_attempts.json",
+  "earlier_cited_study_scope": "Attribution in Figure S3B only. Original measurements and thresholds were not independently harmonized.",
+  "white_interpretation": "No GAR result is displayed; excluded from experimental negatives.",
+  "crosswalk": "results/final_data_completion/a10_yang_acceptor_figure_crosswalk.csv.gz",
+  "crosswalk_sha256": "da8a71d295af9575e256dd9ab8a5197ab0797f4c70ae5b283b7fc587cb36b0de",
+  "frozen_observations_modified": false
+}

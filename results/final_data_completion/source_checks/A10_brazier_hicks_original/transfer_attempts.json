@@ -1,0 +1,32 @@
+[
+  {
+    "uri": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC2154415",
+    "http_status": 200,
+    "result": "PMC collection prefix listed no files",
+    "response": {
+      "path": "results/final_data_completion/source_checks/A10_brazier_hicks_original/pmc-s3-list.xml",
+      "bytes": 256,
+      "sha256": "d8f675a832ea413902e31673897b8f1b22bc11f85287fc77bb807a7dd65271c0"
+    }
+  },
+  {
+    "uri": "https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC2154415",
+    "http_status": 404,
+    "result": "Legacy API endpoint returned NCBI error HTML",
+    "response": {
+      "path": "results/final_data_completion/source_checks/A10_brazier_hicks_original/pmc-list.xml",
+      "bytes": 1584,
+      "sha256": "3306831bdfb9d21fd049b0b6db3ad99fed1ef24cf7471bd479d2c364b541d018"
+    }
+  },
+  {
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/instance/2154415/bin/supp_104_51_20238__index.html",
+    "http_status": 200,
+    "result": "Download interstitial HTML, not the indexed 15.9 kB supplement",
+    "response": {
+      "path": "results/final_data_completion/source_checks/A10_brazier_hicks_original/pmc_supplement.html.part",
+      "bytes": 1817,
+      "sha256": "0cad6d039f50643aba5e8e15afa2df79310f57c99724db72eddcc9b1666ca8a1"
+    }
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "uri": "https://huggingface.co/api/datasets/clorf6/FlashBind/tree/main?expand=true",
+    "curl_exit": 35,
+    "http_status": null,
+    "wire_bytes": 0,
+    "reason": "TLS receive reset before an HTTP response"
+  },
+  {
+    "uri": "https://huggingface.co/datasets/clorf6/FlashBind/resolve/4c0520b6a10628d2b5d1581b306205693c157f57/ESIBank.tar.zst",
+    "range": "0?1048575",
+    "curl_exit": 35,
+    "http_status": null,
+    "wire_bytes": 0,
+    "reason": "TLS receive reset before an HTTP response"
+  },
+  {
+    "uri": "https://huggingface.co/datasets/flashbind-anon/FlashBind-preview/resolve/main/ESIBank.tar.zst",
+    "range": "0?1048575",
+    "curl_exit": 35,
+    "http_status": null,
+    "wire_bytes": 0,
+    "reason": "TLS receive reset before an HTTP response"
+  },
+  {
+    "uri": "https://hf-mirror.com/datasets/clorf6/FlashBind/resolve/4c0520b6a10628d2b5d1581b306205693c157f57/ESIBank.tar.zst",
+    "range": "0?1048575",
+    "curl_exit": 0,
+    "http_status": 206,
+    "wire_bytes": 1048576,
+    "archive_complete": false,
+    "response": {
+      "path": "results/final_data_completion/source_checks/D04_flashbind/mirror_prefix.zst.part",
+      "bytes": 1048576,
+      "sha256": "03024ca7916f299a92ed1a098b553e324a8e84bc15ac31d96b58e146c0b17363"
+    }
+  },
+  {
+    "uri": "https://hf-mirror.com/datasets/clorf6/FlashBind/resolve/4c0520b6a10628d2b5d1581b306205693c157f57/ESIBank.tar.zst",
+    "range": "0?33554431",
+    "curl_exit": 0,
+    "http_status": 206,
+    "wire_bytes": 33554432,
+    "archive_complete": false,
+    "response": {
+      "path": "results/final_data_completion/source_checks/D04_flashbind/mirror_index.zst.part",
+      "bytes": 33554432,
+      "sha256": "b0ff0037e78c068466852e5457271a2f63f410825c92d784b400a3557828cbf9"
+    }
+  }
+]

@@ -1,0 +1,13 @@
+fold,partition,official_source_table,official_rows,official_structured_rows,alternate_rows,alternate_in_official_partition,alternate_outside_official_partition,official_structures_not_in_alternate_partition
+0,train,esisplit_all_training_datas_0.csv,340787,149356,134883,134883,0,14473
+0,val,esisplit_all_val_datas_0.csv,2876,1226,1111,1111,0,115
+0,test,esisplit_all_testing_datas_0.csv,16316,7346,6555,6555,0,791
+1,train,esisplit_all_training_datas_1.csv,327405,145625,130800,130800,0,14825
+1,val,esisplit_all_val_datas_1.csv,3955,1582,1453,1453,0,129
+1,test,esisplit_all_testing_datas_1.csv,16826,7449,6746,6746,0,703
+2,train,esisplit_all_training_datas_2.csv,323482,140914,127015,127015,0,13899
+2,val,esisplit_all_val_datas_2.csv,3064,1336,1202,1202,0,134
+2,test,esisplit_all_testing_datas_2.csv,19909,9082,8191,8191,0,891
+3,train,esisplit_all_training_datas_3.csv,327827,144663,130288,130288,0,14375
+3,val,esisplit_all_val_datas_3.csv,3250,1509,1328,1328,0,181
+3,test,esisplit_all_testing_datas_3.csv,18703,7930,7205,7205,0,725

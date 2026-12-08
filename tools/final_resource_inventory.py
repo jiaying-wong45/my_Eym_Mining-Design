@@ -62,6 +62,8 @@ ESIBANK_DEMO_OVERLAP = OUTPUT / 'esibank_author_demo_a04_overlap.json'
 HALOS_KEYS = OUTPUT / 'halos_original_split_key_audit.json'
 D04_PROVIDER_RECHECK = SOURCE_CHECKS / 'D04_public_provider_recheck.json'
 YANG_DONOR_FIGURE_RECEIPT = OUTPUT / 'a09_yang_donor_figure_receipt.json'
+YANG_ACCEPTOR_FIGURE_RECEIPT = OUTPUT / 'a10_yang_acceptor_figure_receipt.json'
+FLASHBIND_INDEX_RECEIPT = OUTPUT / 'esibank_flashbind_index_receipt.json'
 RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed',
                           'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'}
 RECHECK_PROBES_BY_RESOURCE = {
@@ -196,6 +198,15 @@ def oxford_gt_resources():
                 'verification': f"{counts.get('exact_match', 0)} exact sequence matches after removing terminal stop symbols",
                 'reason': 'Published reference sequences; physical assay construct sequences remain unverified',
                 'attempt_evidence': rel(YANG_DONOR_FIGURE_RECEIPT)})
+    if acceptor := verified_yang_acceptor_figure():
+        crosswalk = ROOT / acceptor['crosswalk']
+        resources.append({'dataset_id': 'A10', 'resource': 'Acceptor assay grades from publisher Figure S3B',
+            'official_link': acceptor['official_link'], 'local_path': rel(crosswalk), 'local_bytes': crosswalk.stat().st_size,
+            'sha256': acceptor['crosswalk_sha256'], 'expected_files': 1, 'actual_files': 1,
+            'status': 'verified_source_metadata', 'extraction_state': 'publisher figure cell crosswalk',
+            'verification': f"{acceptor['figure_grades_matched_with_worksheet']} figure grades match the worksheet",
+            'attempt_evidence': rel(YANG_ACCEPTOR_FIGURE_RECEIPT),
+            'reason': 'Separate evidence for frozen grades; cells from the earlier cited study are marked separately.'})
     return resources
 
 
@@ -207,6 +218,16 @@ def verified_yang_donor_figure():
                     or digest(ROOT / receipt['frozen_observations']) != receipt['frozen_observations_sha256']
                     or receipt['frozen_observations_modified']):
         raise ValueError('A09 published donor crosswalk or frozen observations differ from the verified receipt')
+    return receipt
+
+
+def verified_yang_acceptor_figure():
+    receipt = load(YANG_ACCEPTOR_FIGURE_RECEIPT, {})
+    if receipt and (digest(ROOT / receipt['crosswalk']) != receipt['crosswalk_sha256']
+                    or digest(ROOT / receipt['frozen_observations']) != receipt['frozen_observations_sha256']
+                    or digest(ROOT / receipt['prior_overlay']) != receipt['prior_overlay_sha256']
+                    or receipt['frozen_observations_modified']):
+        raise ValueError('A10 published acceptor crosswalk or frozen observations differ from the verified receipt')
     return receipt
 
 
@@ -404,7 +425,7 @@ def esibank_release_resources():
                 'verification': f"{item['pages']} PDF pages parsed; SHA-256 recorded",
                 'attempt_evidence': rel(ESIBANK_SUPPLEMENT_RECEIPT)})
     if not release:
-        return resources
+        return resources + flashbind_index_resources()
     for item in release['verified_source_revisions']:
         path = ROOT / item['local_path']
         if not path.is_file() or digest(path) != item['sha256']:
@@ -474,7 +495,33 @@ def esibank_release_resources():
                           'status': 'verified_complete_archive_member', 'local_path': rel(path), 'local_bytes': member['bytes'],
                           'sha256': member['sha256'], 'expected_files': 1, 'actual_files': 1, 'extraction_state': 'extracted',
                           'verification': f"Verified byte range and member CRC {member['crc32']}", 'attempt_evidence': rel(halo_receipt)})
-    return resources
+    return resources + flashbind_index_resources()
+
+
+def flashbind_index_resources():
+    receipt = load(FLASHBIND_INDEX_RECEIPT, {})
+    if not receipt:
+        return []
+    downloaded = receipt['range']
+    if (receipt['archive_download_complete'] or digest(ROOT / downloaded['path']) != downloaded['sha256']
+            or digest(ROOT / receipt['split_crosswalk']) != receipt['split_crosswalk_sha256']
+            or digest(ROOT / receipt['official_tables']) != receipt['official_tables_sha256']):
+        raise ValueError('FlashBind archive range, split evidence or original index differs from its receipt')
+
+    rows = []
+    for entry in receipt['complete_index_members'] + receipt['source_documents']:
+        path = ROOT / entry['path']
+        if path.stat().st_size != entry['bytes'] or digest(path) != entry['sha256']:
+            raise ValueError(f'FlashBind index evidence differs from its receipt: {path.name}')
+        rows.append({'dataset_id': 'D04', 'resource': 'FlashBind ' + (entry.get('member') or entry['target_path']),
+            'official_link': entry.get('url', receipt['archive_pointer']), 'local_path': rel(path),
+            'expected_bytes': entry['bytes'], 'local_bytes': entry['bytes'], 'sha256': entry['sha256'],
+            'expected_files': 1, 'actual_files': 1, 'attempt_evidence': rel(FLASHBIND_INDEX_RECEIPT),
+            'status': 'verified_complete_archive_member' if 'member' in entry else 'verified_source_metadata',
+            'extraction_state': 'complete index member from a partial third-party archive' if 'member' in entry else 'standalone',
+            'verification': 'Complete per-file content validated; third-party scope',
+            'reason': 'Independent comparison source. This file is not an original EZSpecificity feature store.'})
+    return rows
 
 
 def load(path, default=None):
@@ -1149,6 +1196,7 @@ def corroborate_failed_asset_sources(resources):
                      'Complete original split model feature stores': 'D04_original_folder',
                      'A15_gentest_catalog.pdf': 'A15_Corning_PDF'}
     followups = {(r['dataset_id'], r['resource']): r for r in load(ORIGINAL_DOWNLOAD_FOLLOWUP, [])}
+    flashbind = load(FLASHBIND_INDEX_RECEIPT, {})
     alternatives = defaultdict(list)
     for attempt in load(SUPPLEMENT_ALTERNATE_ROUTES, []):
         alternatives[attempt['dataset_id'], attempt['resource']].append(attempt['http_status'])
@@ -1162,6 +1210,12 @@ def corroborate_failed_asset_sources(resources):
         if row['dataset_id'] == 'D04' and row['resource'] == 'Complete original split model feature stores' and D04_PROVIDER_RECHECK.is_file():
             row['attempt_evidence'] += ' | ' + rel(D04_PROVIDER_RECHECK)
             row['reason'] += '; the official full directory timed out before HTTP on the latest recheck'
+        if flashbind and row['dataset_id'] == 'D04' and row['resource'] in {
+            'Complete original split model feature stores', '2023_brenda.tar.gz author structure archive',
+            'enzyme_features.lmdb', 'reaction_features.lmdb', 'grover_fingerprint.lmdb'
+        }:
+            row['attempt_evidence'] += ' | ' + rel(FLASHBIND_INDEX_RECEIPT)
+            row['reason'] += '; FlashBind public archive provides matching label indexes and documents different feature formats'
         if row['dataset_id'] == 'A15' and row['resource'] == 'A15_gentest_catalog.pdf' and corning:
             row['attempt_evidence'] += ' | ' + rel(corning_receipt)
             row['reason'] += '; four-page official Corning notice inspected online, file transfer at the current path also returned HTTP 403'
@@ -2011,6 +2065,15 @@ def main():
                 f"按编号及原名与冻结 A10 表匹配 {external['matched_frozen_a10_substrate_number_and_exact_name']} 条。"
                 '外部实验单独保留，原冻结标签保持原样。'
                 '出版方补充 PDF 的大小、MD5 和 41 页内容均已核验。', ''])
+        if acceptor := verified_yang_acceptor_figure():
+            states = acceptor['frozen_assay_state_counts']
+            report.extend([f"补图 S3B 的 {acceptor['figure_grades_matched_with_worksheet']:,} 个格子均匹配工作簿等级。"
+                f"冻结 A10 的 {acceptor['frozen_observations_matched']:,} 条位置中，"
+                f"图中 {states['detected']:,} 条检出、{states['not_detected']:,} 条低于图示检测阈值、"
+                f"{states['no_result_displayed']:,} 条未展示结果。此前缺少作者工作簿表头对应的 "
+                f"{acceptor['previously_unverified_count']} 个 UGT71G1 位置均为空白。"
+                f"图注明确标出了取自早期论文的底物 82–91，共 {acceptor['earlier_cited_study_frozen_positions']} 个冻结位置。"
+                '早期实验来源已逐格登记，筛选条件和原始定量读数仍需独立核对。白格不计作实验阴性。', ''])
     olea_release = load(OLEA_RECEIPT, {})
     if olea_release:
         report.extend(['## A07 OleA 作者归档及活性标签', '',
@@ -2147,6 +2210,16 @@ def main():
             f"同组另有 {states.get('early_layout_variant_not_certified', 0)} 条路径不同的文件待核对，"
             f"其余 {states.get('full_artifact_not_located', 0)} 条原始路径未在核对的发行包内找到。"
             '逐路径结果见 `esibank_config_feature_inventory.csv`。', ''])
+    if flashbind := load(FLASHBIND_INDEX_RECEIPT, {}):
+        test = [r for r in read_csv(ROOT / flashbind['split_crosswalk']) if r['partition'] == 'test']
+        report.extend(['## D04 第三方索引下载与划分复核', '',
+            f"公开镜像返回 {flashbind['range']['bytes']:,} 字节的归档前缀。"
+            f"已从中完整提取并校验 {len(flashbind['complete_index_members'])} 个 JSON 文件。"
+            f"其中 {flashbind['matched_official_label_rows']:,} 个结构编号匹配原版主表，"
+            '二分类标签、EC、负样本来源 EC 和难度字段逐条一致。',
+            f"四折测试子集分别对应 {', '.join(r['alternate_in_official_partition'] for r in test)} 条原版记录。"
+            '原版每折均包含额外记录。FlashBind 采用自己的文件格式及特征，当前仅验收已提取的索引。'
+            '原版全量复合体和 LMDB 仍有缺口。逐折证据见 `esibank_flashbind_split_crosswalk.csv`。', ''])
     if halos_lmdb:
         report.extend([f"HaloS 反应 LMDB 已按只读模式打开，{halos_lmdb['catalogue_index_keys_matched']} 个目录索引全部找到，"
                         f"另有 {len(halos_lmdb['extra_numeric_indices'])} 个附加键。原版文件和标签均保留。", ''])
