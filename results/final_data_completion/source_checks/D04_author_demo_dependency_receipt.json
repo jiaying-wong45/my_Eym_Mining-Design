@@ -1,0 +1,32 @@
+[
+  {
+    "distribution": "descriptastorus",
+    "version": "2.6.1",
+    "file": "descriptastorus-2.6.1-py3-none-any.whl",
+    "local_path": "results/final_data_completion/source_checks/esibank_cpu_wheelhouse/descriptastorus-2.6.1-py3-none-any.whl",
+    "official_link": "https://files.pythonhosted.org/packages/38/52/98059685bfa8f47df497772fabb52e9d0a4f8d5b506dba3faf888548d550/descriptastorus-2.6.1-py3-none-any.whl",
+    "sha256": "04dfeb0a8014037070056945e599f39ded53bcc94f70199ea32b63754d1ef7b6",
+    "bytes": 1091085,
+    "source_metadata": "results/final_data_completion/source_checks/esibank_cpu_wheelhouse/descriptastorus_pypi.json"
+  },
+  {
+    "distribution": "pandas-flavor",
+    "version": "0.6.0",
+    "file": "pandas_flavor-0.6.0-py3-none-any.whl",
+    "local_path": "results/final_data_completion/source_checks/esibank_cpu_wheelhouse/pandas_flavor-0.6.0-py3-none-any.whl",
+    "official_link": "https://files.pythonhosted.org/packages/67/1a/bfb5574b215f530c7ac5be684f33d60b299abbebd763c203aa31755f2fb2/pandas_flavor-0.6.0-py3-none-any.whl",
+    "sha256": "a32c9e2e0da702579320cf2bd0078cee91807713bc9c65ff522f6b0289899893",
+    "bytes": 7164,
+    "source_metadata": "results/final_data_completion/source_checks/esibank_cpu_wheelhouse/pandas-flavor_pypi.json"
+  },
+  {
+    "distribution": "xarray",
+    "version": "2023.12.0",
+    "file": "xarray-2023.12.0-py3-none-any.whl",
+    "local_path": "results/final_data_completion/source_checks/esibank_cpu_wheelhouse/xarray-2023.12.0-py3-none-any.whl",
+    "official_link": "https://files.pythonhosted.org/packages/54/a3/289d1b5703412247551fc9f2057e8726567bdd278d25c37ad834f78c851e/xarray-2023.12.0-py3-none-any.whl",
+    "sha256": "3c22b6824681762b6c3fcad86dfd18960a617bccbc7f456ce21b43a20e455fb9",
+    "bytes": 1069958,
+    "source_metadata": "results/final_data_completion/source_checks/esibank_cpu_wheelhouse/xarray_pypi.json"
+  }
+]

@@ -39,6 +39,10 @@ CYPSTRATE_FULL_HOLDOUT = OUTPUT / 'cypstrate_full_holdout_receipt.json'
 OPENADMET_ENDPOINTS = OUTPUT / 'a15_openadmet_endpoint_reconciliation.json'
 ESIBANK_RELEASE_AUDIT = SOURCE_CHECKS / 'D04_zenodo_release_audit.json'
 ESIBANK_SUPPLEMENT_RECEIPT = SOURCE_CHECKS / 'D04_publisher_supplements.json'
+ESIBANK_DEMO = OUTPUT / 'esibank_author_demo_receipt.json'
+ESIBANK_DEMO_DEPS = SOURCE_CHECKS / 'D04_author_demo_dependency_receipt.json'
+ESIBANK_FULL_CONFIG = OUTPUT / 'esibank_config_feature_inventory_receipt.json'
+ESIBANK_DEMO_OVERLAP = OUTPUT / 'esibank_author_demo_a04_overlap.json'
 RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed',
                           'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'}
 RECHECK_PROBES_BY_RESOURCE = {
@@ -184,6 +188,28 @@ def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
     resources = esibank_release_resources()
+    demo = load(ESIBANK_DEMO, {})
+    if demo:
+        item = demo['recovered_grover_source']
+        path = ROOT / item['path']
+        if digest(path) != item['sha256']:
+            raise ValueError('Retrieved GROVER functional-group source differs from its verified author blob')
+        resources.append({'dataset_id': 'D04', 'resource': path.name, 'status': 'publisher_verified',
+            'expected_files': 1, 'actual_files': 1, 'local_bytes': item['bytes'], 'sha256': item['sha256'],
+            'publisher_checksum': 'git:' + item['publisher_git_blob'], 'local_path': item['path'],
+            'official_link': 'https://api.github.com/repos/antecede/EZSpecificity/git/blobs/' + item['publisher_git_blob'],
+            'extraction_state': 'standalone', 'verification': 'Verified author Git blob and local SHA-256',
+            'attempt_evidence': rel(ESIBANK_DEMO)})
+    for item in load(ESIBANK_DEMO_DEPS, []):
+        file = ROOT / item['local_path']
+        if file.stat().st_size != item['bytes'] or digest(file) != item['sha256']:
+            raise ValueError(f"Published EZSpecificity demo dependency differs from its PyPI receipt: {item['file']}")
+        resources.append({'dataset_id': 'D04', 'resource': item['file'], 'status': 'publisher_verified',
+            'expected_files': 1, 'actual_files': 1, 'local_bytes': item['bytes'], 'sha256': item['sha256'],
+            'publisher_checksum': 'sha256:' + item['sha256'], 'local_path': item['local_path'],
+            'official_link': item['official_link'], 'extraction_state': 'standalone',
+            'verification': 'Wheel bytes matched the exact PyPI SHA-256 and installed author version',
+            'attempt_evidence': rel(ESIBANK_DEMO_DEPS)})
     for item in load(OPENADMET_ENDPOINTS, {}).get('source_assets', []):
         archive_path, member = item['local_path'].split('#', 1)
         with ZipFile(ROOT / archive_path) as archive, archive.open(member) as stream:
@@ -845,6 +871,7 @@ def readiness():
     inputs = Counter(r['dataset_id'] for r in read_csv(OUTPUT / 'model_input_validation.csv'))
     p0_inputs = load(OUTPUT / 'public_benchmark_query_preparation.json', {}).get('datasets', {})
     native_model = load(OUTPUT / 'esibank_native_model_receipt.json', {})
+    author_demo = load(ESIBANK_DEMO, {})
     strict_loaded = sum(checkpoint['strict_loaded'] for checkpoint in native_model.get('checkpoints', []))
     cage = load(cage_audit_receipt(), {})
     cage_loads = sum(row.get('strict_native_load', False) for row in cage.get('checkpoints', []))
@@ -906,6 +933,16 @@ def readiness():
                 state, why = 'historical_subset_only', 'verified earlier runs in original fixed scope'
             result.append({'dataset_id': dataset, 'method': method, 'required_inputs': dependency, 'input_status': state,
                 'earlier_assays_with_recorded_results': past, 'new_model_inference_executed': False, 'reason': why})
+    if author_demo.get('native_inference_executed'):
+        results = author_demo['results']
+        if digest(ROOT / results['path']) != results['sha256']:
+            raise ValueError('EZSpecificity author-demo inference output differs from its receipt')
+        result.append({'dataset_id': 'D04', 'method': 'EZSpecificity (author demo)',
+            'required_inputs': 'published toy data, real author complexes, ESM2/GROVER and the released original checkpoint',
+            'input_status': 'input_validated_and_native_inference_executed_for_demo',
+            'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': True,
+            'reason': f"Original CPU model scored {author_demo['selected_and_scored_rows']} published demo pairs. "
+                      "The author's toy test overlaps A04 and the complete ESIBank test still lacks full feature stores."})
     if esmc_pocket.get('complete_for_query'):
         scored = classifier.get('author_checkpoint_forward_executed', False)
         result.append({'dataset_id': 'D03', 'method': 'EnzymeCAGE (kojibiose single-query audit)',
@@ -1095,6 +1132,11 @@ def main():
     run = load(OUTPUT / 'data_completion_receipt.json')
     esibank = load(OUTPUT / 'esibank_validation.json')
     native_model = load(OUTPUT / 'esibank_native_model_receipt.json', {})
+    esibank_demo = load(ESIBANK_DEMO, {})
+    esibank_config = load(ESIBANK_FULL_CONFIG, {})
+    esibank_overlap = load(ESIBANK_DEMO_OVERLAP, {})
+    if esibank_config and digest(ROOT / esibank_config['inventory']['path']) != esibank_config['inventory']['sha256']:
+        raise ValueError('Full EZSpecificity feature-path audit does not match the build receipt')
     halos_lmdb = load(OUTPUT / 'halos_lmdb_key_receipt.json', {})
     halos_native = load(OUTPUT / 'halos_native_run_receipt.json', {})
     halo_release_equivalence = load(OUTPUT / 'halos_release_feature_equivalence.json', [])
@@ -1138,7 +1180,7 @@ def main():
         f"验证 {esibank['original_tables']['split_file_count']} 个训练、验证和测试表的序列及底物索引范围。"
         f"原版 {len(esibank['original_weights'])} 个检查点做了安全权重读取。",
         'Google Drive 完整结构归档和特征库仍受连通性阻碍。折表中 `structure_index=-1` 是作者原值。' + d04_alternate_report +
-        '检查点读取和索引检查已经完成，完整模型推理与正式划分评价尚未执行。', '',
+        '检查点读取和索引检查已经完成。完整 ESIBank 划分的原版推理与正式评价尚未执行。', '',
         '## 复核和剩余问题', '',
         '本轮未达到全部资源和全部模型可运行的总验收条件。下载受阻、数据源身份无法落实和模型输入缺失均有独立记录。'
         'A12 的 CATNIP 发布包、A13 同版本作者源代码包、两篇论文的原始补充 PDF 已下载并校验。',
@@ -1448,6 +1490,25 @@ def main():
         checkpoints = native_model['checkpoints']
         report.extend([f"原版模型类已经在隔离的本机 CPU 环境中严格加载 {len(checkpoints)} 个检查点。"
                         '逐张量一致性检查已通过。完整推理和正式评估仍需要 D04 原版特征。', ''])
+    if esibank_demo.get('native_inference_executed'):
+        report.extend(['## D04 作者示例推理与正式特征路径', '',
+            f"本机 CPU 使用原版 ESM2、GROVER、作者随包提供的复合体和原版权重，为 {esibank_demo['selected_and_scored_rows']} 条固定苯甲腈配对生成模型分数。"
+            f"与作者示例 CSV 对照，最大绝对分数差为 {esibank_demo['maximum_absolute_difference_from_author_demo']:.6f}。"
+            'Windows 环境将结构索引拓宽为作者 Linux 运行时的 64 位整数，保持索引值。'
+            '原版源码包缺失的 GROVER 功能团脚本已从作者 Git 对象恢复。', ''])
+    if esibank_overlap:
+        panel = esibank_overlap['scopes']['published_toy_panel']
+        test = esibank_overlap['scopes']['published_toy_test']
+        report.extend([f"作者示例面板的 {panel['rows']} 条配对和示例测试表的 {test['rows']} 条配对均与 A04 逐条重合。"
+            '序列、立体化学结构和源表二分类标签均已核对。该示例适用于原版运行验收，独立验证需另外划分。', ''])
+    if esibank_config:
+        states = esibank_config['resource_states']
+        report.extend([f"全量模型配置为 {esibank_config['author_dataset_groups']} 个数据组指定 "
+            f"{esibank_config['author_expected_feature_paths']} 条特征路径。"
+            f"早期归档中正好匹配 {states.get('archived_path_requires_exact_key_validation', 0)} 条，"
+            f"同组另有 {states.get('early_layout_variant_not_certified', 0)} 条路径不同的文件待核对，"
+            f"其余 {states.get('full_artifact_not_located', 0)} 条原始路径未在核对的发行包内找到。"
+            '逐路径结果见 `esibank_config_feature_inventory.csv`。', ''])
     if halos_lmdb:
         report.extend([f"HaloS 反应 LMDB 已按只读模式打开，{halos_lmdb['catalogue_index_keys_matched']} 个目录索引全部找到，"
                         f"另有 {len(halos_lmdb['extra_numeric_indices'])} 个附加键。原版文件和标签均保留。", ''])

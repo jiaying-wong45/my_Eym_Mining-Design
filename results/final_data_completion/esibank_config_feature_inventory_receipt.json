@@ -1,0 +1,22 @@
+{
+  "configuration": {
+    "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/saved_model/model/run_0/complete-full-random-all-0-complex.yml",
+    "sha256": "975f65e0c53a0bad37ec578a865558ae55b210a815eeba25995564d97dd77e15",
+    "bytes": 9043
+  },
+  "author_expected_feature_paths": 49,
+  "author_dataset_groups": 8,
+  "early_archive_sha256": "e857d33f7a70155f00bf20d27a8fae638d89c8db8568a49cf467da73c657face",
+  "publisher_current_data_zip_md5": "8adabfd6d479621499745c71a1e08250",
+  "resource_states": {
+    "full_artifact_not_located": 43,
+    "archived_path_requires_exact_key_validation": 4,
+    "early_layout_variant_not_certified": 2
+  },
+  "inventory": {
+    "path": "results/final_data_completion/esibank_config_feature_inventory.csv",
+    "sha256": "4be39ec37596144f734981ada4558774349c890e1093334f09b900ea00564178",
+    "bytes": 6126
+  },
+  "used_to_mark_full_scope_ready": false
+}

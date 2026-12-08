@@ -22,3 +22,21 @@ D04 的检查点严格加载记录为 `esibank_native_model_receipt.json`。Halo
 原版 HaloS 权重实际对作者第 0 折留出集的 16 条 L-色氨酸配对执行推理。逐条原始模型输出和作者标签见 `halos_native_l_tryptophan_scores.csv`。运行凭证保留源归档和检查点的 SHA-256。
 
 全量 ESIBank 与 HaloS 分别验收。全量 ESIBank 仍需要对应原版官方划分的结构数据和预计算特征库。
+
+## D04 作者示例的端到端运行
+
+作者 Zenodo `data.zip` 含 684 个复合体，作者示例测试表有 120 行。本次固定使用其中苯甲腈的 4 条原始配对，按作者示例脚本选用 `best-checkpoint.ckpt`。从已校验的 Git 对象取得 `task_labels.py`，并安装独立环境的三个作者固定版本。PyPI 校验值见 `source_checks/D04_author_demo_dependency_receipt.json`。[作者资料包](https://zenodo.org/records/17981381)
+
+```powershell
+curl.exe -fsSL -o results/final_data_completion/source_checks/D04_grover_task_labels.blob.json https://api.github.com/repos/antecede/EZSpecificity/git/blobs/44f6cb1fa60e0964dff966d955010979d09735ab
+& data/tools/esibank_native_env/python.exe -m pip install --no-index --find-links results/final_data_completion/source_checks/esibank_cpu_wheelhouse descriptastorus==2.6.1 pandas-flavor==0.6.0 xarray==2023.12.0
+& data/tools/dependency_test_env/Scripts/python.exe -m tools.final_resource_esibank_demo prepare
+& data/tools/dependency_test_env/Scripts/python.exe -m tools.final_resource_esibank_demo audit-overlap
+& data/tools/dependency_test_env/Scripts/python.exe -m tools.final_resource_esibank_demo audit-full-config
+& data/tools/esmc_311_env/Scripts/python.exe -m tools.final_resource_esibank_demo esm
+& data/tools/esibank_native_env/python.exe -u tools/final_resource_esibank_demo.py infer
+```
+
+CCI 的 SSH 连接超时，本次在 Windows CPU 上执行。ESM2 沿用先前已校验的 650M 原版权重。接触图输出头与下游无关，本次保留第 33 层逐残基表示。Windows 上的 32 位整数索引转换为 64 位，索引值保持相同。复合体特征使用作者原始对接结构，GROVER 继续使用作者的两个输出分支及其原始写入逻辑。
+
+两次本机运行的分数文件 SHA-256 一致。与作者示例输出的最大绝对差约为 0.364328，差异来源尚未定位。`esibank_author_demo_scores.csv` 保留原始分数与逐条差值。作者测试示例的 120 条配对均出现在 A04，示例输出用于运行检查。完整 ESIBank 测试尚缺原版特征，49 条配置路径和早期归档的匹配情况见 `esibank_config_feature_inventory.csv`。

@@ -1,0 +1,44 @@
+{
+  "dataset_id": "D04",
+  "device": "cpu",
+  "publisher_release": 17981381,
+  "author_demo_rows": 120,
+  "selected_and_scored_rows": 4,
+  "native_inference_executed": true,
+  "formal_full_esibank_evaluation_executed": false,
+  "demo_labels_used_for_metrics": false,
+  "released_checkpoint_selection": "best-checkpoint.ckpt as selected by the original main_testing.py",
+  "maximum_absolute_difference_from_author_demo": 0.36432838439941406,
+  "windows_numpy_int32_indices_widened_to_author_linux_int64": true,
+  "results": {
+    "path": "results/final_data_completion/esibank_author_demo_scores.csv",
+    "sha256": "8f12f1dbbf093bc1176cc706ea15e49c3353a3bce5278f11ae2910b6f67b6864",
+    "bytes": 404
+  },
+  "original_pocket_features_used_for_all_selected_rows": true,
+  "preparation": {
+    "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/source_preparation.json",
+    "sha256": "ec42b999a24cf24af18516ba0c445cfbbcbb7fd1bedaafa2f21f2a263b3949bf",
+    "bytes": 4159
+  },
+  "esm": {
+    "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/esm_receipt.json",
+    "sha256": "616b6fc667dd0a8a92433b69d28e0374168ff983b1ac4598671b790d4b0ad0e9",
+    "bytes": 1971
+  },
+  "recovered_grover_source": {
+    "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/src/other_softwares/grover_software/grover/data/task_labels.py",
+    "sha256": "8b1f0d1b2346ffe5d26c7059e9d121abd97ca5cdc97a3b5e23479796c9d6fcb1",
+    "bytes": 4585,
+    "publisher_git_blob": "44f6cb1fa60e0964dff966d955010979d09735ab"
+  },
+  "installed_versions": {
+    "torch": "2.1.0+cpu",
+    "rdkit": "2023.9.2",
+    "lmdb": "1.4.1",
+    "descriptastorus": "2.6.1",
+    "pandas-flavor": "0.6.0",
+    "xarray": "2023.12.0"
+  },
+  "wall_time_seconds": 15.943
+}

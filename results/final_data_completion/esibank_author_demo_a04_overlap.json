@@ -1,0 +1,32 @@
+{
+  "publisher_release": 17981381,
+  "a04_source": "A04_Nitrilase/goldman_processed/nitrilase_binary.csv",
+  "a04_source_sha256": "879af177bc6820eb0c6f6a7192ddfa0c46b177c6ee57ff143a2d68f48ddf5887",
+  "a04_rows": 684,
+  "exact_protein_sequences_shared": 18,
+  "exact_substrate_structures_shared": 38,
+  "scopes": {
+    "published_toy_panel": {
+      "rows": 684,
+      "unique_exact_pairs": 684,
+      "a04_exact_pair_overlap": 684,
+      "a04_binary_table_agreement": 684,
+      "published_binary_labels": {
+        "0": 599,
+        "1": 85
+      }
+    },
+    "published_toy_test": {
+      "rows": 120,
+      "unique_exact_pairs": 120,
+      "a04_exact_pair_overlap": 120,
+      "a04_binary_table_agreement": 120,
+      "published_binary_labels": {
+        "0": 106,
+        "1": 14
+      }
+    }
+  },
+  "independent_validation_eligible": false,
+  "source_assay_labels_changed": false
+}
