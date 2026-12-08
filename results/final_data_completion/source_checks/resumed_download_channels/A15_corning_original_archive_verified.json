@@ -1,0 +1,18 @@
+{
+  "source": "https://www.corning.com/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+  "snapshot": "https://web.archive.org/web/20241116220911id_/https://www.corning.com/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+  "retrieved_from": "https://web.archive.org/web/20241116220911id_/https://www.corning.com/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+  "capture_timestamp": "20241116220911",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "bytes": 433615,
+  "response_length": null,
+  "local_file": "results/final_data_completion/source_checks/resumed_download_channels/A15_gentest_catalog.pdf",
+  "sha256": "437d04ce671ffbf617d32004bcb217fb3bee2fd12e6b5389ad3d65551b39b8b9",
+  "capture_index_sha256": "2e053f37f24ddff9c3a80a2fcdef44407a0eb402f796b1f8cb61282831ee6377",
+  "pdf_pages": 4,
+  "verified_product_ids_on_page_3": [
+    "456202",
+    "456264"
+  ]
+}

@@ -35,6 +35,18 @@
     "metadata_sha256": "55f9133072e2c38279754efeb8b3c6a47656a39c77e35dc83ba546b55679b399"
   },
   {
+    "dataset_id": "A15",
+    "resource": "A15_gentest_catalog.pdf",
+    "status": "verified_publisher_document",
+    "path": "results/final_data_completion/source_checks/resumed_download_channels/A15_gentest_catalog.pdf",
+    "url": "https://web.archive.org/web/20241116220911id_/https://www.corning.com/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+    "source_url": "https://www.corning.com/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+    "bytes": 433615,
+    "sha256": "437d04ce671ffbf617d32004bcb217fb3bee2fd12e6b5389ad3d65551b39b8b9",
+    "verification": "Original Corning notice from a public 2024 archive capture; PDF structure, four pages, product IDs and local SHA-256 verified",
+    "reason": "The live publisher download returned HTTP 403. The archive did not provide a publisher checksum."
+  },
+  {
     "dataset_id": "D04",
     "resource": "Official ESIBank BRENDA source directory",
     "path": "results/final_data_completion/source_checks/resumed_download_channels/D04_brenda_official_listing.html",

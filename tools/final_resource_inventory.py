@@ -1109,7 +1109,8 @@ def current_resources():
             row = {'dataset_id': key[0], 'resource': key[1]}
             resources.append(row)
         previous = row.get('attempt_evidence', '')
-        row.update(official_link=item['url'], local_path=item['path'], status='publisher_verified',
+        row.update(official_link=item.get('source_url', item['url']), local_path=item['path'],
+                   status=item.get('status', 'publisher_verified'),
                    sha256=item['sha256'], local_bytes=item['bytes'], expected_bytes=item['bytes'],
                    expected_files=1, actual_files=1, extraction_state='standalone',
                    publisher_checksum=item.get('publisher_crc32c') or (f"md5:{item['publisher_md5']}" if item.get('publisher_md5') else ''),

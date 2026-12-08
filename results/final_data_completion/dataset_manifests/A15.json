@@ -3,7 +3,7 @@
   "official_reference": "https://zenodo.org/records/21450795",
   "summary": {
     "数据集": "A15",
-    "原始数据及档案内文件": 30,
+    "原始数据及档案内文件": 31,
     "配套下载和证据项": 23,
     "实验记录": 2446,
     "作者评估范围": "",
@@ -16,7 +16,7 @@
     "已验证输入的检索子集": "见方法表",
     "已有历史运行": "见方法表",
     "源文件核查": "results/final_data_completion/source_checks/A15_admet_zenodo.json",
-    "下载受阻资源数": 1
+    "下载受阻资源数": 0
   },
   "resources": [
     {
@@ -347,16 +347,18 @@
       "dataset_id": "A15",
       "resource": "A15_gentest_catalog.pdf",
       "official_link": "https://www.corning.com/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
-      "status": "source_transfer_failed",
-      "local_path": "results/final_data_completion/source_checks/A15_gentest_catalog.pdf",
-      "sha256": "",
-      "local_bytes": 0,
+      "status": "verified_publisher_document",
+      "local_path": "results/final_data_completion/source_checks/resumed_download_channels/A15_gentest_catalog.pdf",
+      "sha256": "437d04ce671ffbf617d32004bcb217fb3bee2fd12e6b5389ad3d65551b39b8b9",
+      "local_bytes": 433615,
       "expected_files": 1,
-      "actual_files": 0,
-      "extraction_state": "not_extracted",
-      "attempt_evidence": "results/final_data_completion/source_checks/second_official_downloads.json | results/final_data_completion/source_checks/official_endpoint_recheck.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/A15_corning_official_read_audit.json | results/final_data_completion/source_checks/A15_supplier_document_followup.json | results/final_data_completion/source_checks/archive_directory_alternate_attempts.json | results/final_data_completion/source_checks/public_asset_endpoint_recheck.json | results/final_data_completion/source_checks/resource_endpoint_continuation.json",
-      "reason": "curl: (22) The requested URL returned error: 403 | Latest official recheck: http_forbidden (curl=22); Four official-host paths returned HTTP 403, and the public archive index timed out before HTTP; four-page official Corning notice inspected online, file transfer at the current path also returned HTTP 403; alternate archival lookup curl=28; direct and alternate endpoint recheck: HTTP 403 (4); follow-up: HTTP 403",
-      "verification": ""
+      "actual_files": 1,
+      "extraction_state": "standalone",
+      "attempt_evidence": "results/final_data_completion/source_checks/second_official_downloads.json | results/final_data_completion/source_checks/official_endpoint_recheck.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/A15_corning_official_read_audit.json | results/final_data_completion/source_checks/A15_supplier_document_followup.json | results/final_data_completion/source_checks/archive_directory_alternate_attempts.json | results/final_data_completion/source_checks/verified_resumed_original_downloads.json",
+      "reason": "The live publisher download returned HTTP 403. The archive did not provide a publisher checksum.",
+      "verification": "Original Corning notice from a public 2024 archive capture; PDF structure, four pages, product IDs and local SHA-256 verified",
+      "expected_bytes": 433615,
+      "publisher_checksum": ""
     },
     {
       "dataset_id": "A15",
