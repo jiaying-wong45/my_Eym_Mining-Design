@@ -200,7 +200,7 @@
       "sha256": "0230e1c3e822781b1f123206f0589a784bea0769b218b2dbb6a76d45242b47a3",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "JSON decoded and nonempty",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/D01_ReactZyme_author_tree.json"
     },

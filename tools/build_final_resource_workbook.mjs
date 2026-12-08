@@ -53,6 +53,16 @@ for (const { name, headers, rows } of data) {
       detail.format.rowHeight = 70;
     });
   }
+  if (name === "下载和校验" || name === "缺项与处理") {
+    sheet.getRange("B:B").format.columnWidth = 48;
+    sheet.getRange("E:E").format.columnWidth = 34;
+    rows.forEach((row, index) => {
+      if (String(row[1]).length <= 48) return;
+      const cell = sheet.getRange(`B${index + 2}`);
+      cell.format.wrapText = true;
+      cell.format.rowHeight = 30;
+    });
+  }
 }
 
 book.recalculate();

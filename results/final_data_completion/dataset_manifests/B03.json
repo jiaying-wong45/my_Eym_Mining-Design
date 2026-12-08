@@ -131,7 +131,7 @@
       "sha256": "2674fede5d4756fa2da9e8c924948309dba01fe234242effbb9200ad972a701f",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "HTML document header verified",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/B03_official_download.html"
     }

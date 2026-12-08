@@ -6,7 +6,8 @@ from hashlib import file_digest
 import json
 from pathlib import Path, PurePosixPath
 import re
-from zipfile import ZipFile
+from xml.etree import ElementTree
+from zipfile import BadZipFile, ZipFile
 
 from tools.benchmark_data_completion import ARCHIVES, ASSAYS, AUDIT, DATASETS, ROOT, digest, read_csv, write_csv, write_json
 from tools.final_resource_a02 import AUTHOR_BLOBS
@@ -29,6 +30,7 @@ TABLE_DOCUMENTS = {'D01': 'D01_ReactZyme_author_tree.json', 'D02': 'D02_D03_Enzy
 ENDPOINT_RECHECK = SOURCE_CHECKS / 'official_endpoint_recheck.json'
 PUBLIC_ASSET_RECHECK = SOURCE_CHECKS / 'public_asset_endpoint_recheck.json'
 CONTINUATION_RECHECK = SOURCE_CHECKS / 'resource_endpoint_continuation.json'
+SUPPLIER_DOCUMENT_RECHECK = SOURCE_CHECKS / 'A15_supplier_document_followup.json'
 ESMC_POCKET_AUDIT = OUTPUT / 'enzymecage_d03_esmc_pocket_audit.json'
 KOJIBIOSE_CLASSIFIER = OUTPUT / 'enzymecage_d03_kojibiose_classifier_audit.json'
 REACTZYME_ASSETS = SOURCE_CHECKS / 'D01_reactzyme_pretrained_assets.json'
@@ -74,6 +76,44 @@ def attach_public_endpoint_recheck(resource, rechecks):
         resource['attempt_evidence'] += ' | ' + rel(CONTINUATION_RECHECK)
         resource['reason'] += '; follow-up: ' + ', '.join(
             f"HTTP {row['http_status']}" if row['http_status'] else f"curl={row['curl_exit']}" for row in fresh)
+
+
+def source_file_check(path, receipt):
+    """Check cached source assets before assigning a downloaded state."""
+    size = path.stat().st_size
+    reported_size = receipt.get('bytes')
+    if not size or (reported_size and size != reported_size):
+        raise ValueError('Cached size differs from the download receipt or the file is empty')
+    suffix = path.suffix.lower()
+    if suffix == '.json':
+        document = json.loads(path.read_bytes())
+        if not document or not isinstance(document, (dict, list)):
+            raise ValueError('Source JSON is empty or has an unexpected top-level type')
+        if isinstance(document, dict) and (
+            (document.get('documentation_url') and 'message' in document) or document.get('status') == 'error'
+        ):
+            raise ValueError('Source returned an API error document')
+        return 'JSON decoded and nonempty'
+    if suffix == '.xml':
+        ElementTree.parse(path)
+        return 'XML parsed'
+    if suffix == '.zip':
+        with ZipFile(path) as archive:
+            if not archive.namelist() or archive.testzip() is not None:
+                raise ValueError('ZIP archive is empty or has a bad member CRC')
+        return 'All ZIP member CRCs checked'
+    with path.open('rb') as stream:
+        head = stream.read(4096)
+        if suffix == '.pdf':
+            stream.seek(max(size - 4096, 0))
+            if not head.startswith(b'%PDF-') or b'%%EOF' not in stream.read():
+                raise ValueError('Missing PDF header or end marker')
+            return 'PDF header and end marker verified'
+    if suffix == '.html' and re.search(rb'<(?:!doctype\s+html|html\b)', head, re.I):
+        return 'HTML document header verified'
+    if suffix == '.tsv' and b'\t' in head.partition(b'\n')[0]:
+        return 'Tab-delimited header verified'
+    raise ValueError(f'Unexpected cached source content for {suffix}')
 
 
 def esibank_release_resources():
@@ -341,6 +381,19 @@ def current_resources():
             'verification': f"{item['pdf_pages']} PDF pages read; exact assay lot, catalogue and formulation confirmed",
             'attempt_evidence': rel(DLS_COA_RECEIPT) + ' | ' + rel(SOURCE_CHECKS / 'A15_DLS_CoA_lookup_receipt.json'),
             'reason': 'Original supplier certificate does not disclose the complete construct sequence'})
+    supplier_followup = load(SUPPLIER_DOCUMENT_RECHECK, {})
+    for item in supplier_followup.get('verified_documents', []):
+        path = ROOT / item['local_path']
+        if digest(path) != item['sha256']:
+            raise ValueError(f'Supplier PDF differs from its downloaded receipt: {path.name}')
+        source_file_check(path, item)
+        resources.append({'dataset_id': 'A15', 'resource': f"DLS corroborating catalogue certificate for lot {item['lot_number']}",
+            'official_link': item['official_link'], 'local_path': item['local_path'], 'local_bytes': item['bytes'],
+            'expected_files': 1, 'actual_files': 1, 'sha256': item['sha256'],
+            'status': 'verified_alternate_metadata', 'extraction_state': 'standalone PDF',
+            'verification': f"{item['pdf_pages']} PDF pages rendered and checked; catalogue and supplier formulation confirmed",
+            'attempt_evidence': rel(SUPPLIER_DOCUMENT_RECHECK),
+            'reason': f"Catalogue evidence only; frozen assay lot is {item['assay_lot']}"})
 
     third = load(SOURCE_CHECKS / 'archive_fallback_receipt.json', [])
     by_name = {row['resource']: row for row in third}
@@ -436,20 +489,29 @@ def current_resources():
         alternate_path = SOURCE_CHECKS / f'{name[:3]}_nature_media_supplement.pdf'
         if not file.is_file() and alternate and alternate_path.is_file():
             file = alternate_path
-        ok = file.is_file()
+        verification = ''
+        reason = probe.get('error') or 'source response did not match expected attachment type'
+        if file.is_file():
+            try:
+                file_receipt = probe if file.name == name else discoveries.get(file.name, ({}, None))[0]
+                verification = source_file_check(file, file_receipt)
+            except (ValueError, BadZipFile, ElementTree.ParseError, OSError) as exc:
+                reason = f'Cached source content failed verification: {exc}'
+        ok = bool(verification)
         resources.append({'dataset_id': name[:3], 'resource': name, 'official_link': probe['url'],
             'status': ('verified_alternate_release' if file.name != name else 'verified_source_metadata') if ok else 'source_transfer_failed',
             'local_path': rel(file),
             'sha256': digest(file) if ok else '', 'local_bytes': file.stat().st_size if ok else 0,
             'expected_files': 1, 'actual_files': int(ok),
             'extraction_state': 'standalone' if ok else 'not_extracted', 'attempt_evidence': rel(SOURCE_CHECKS / receipt),
-            'reason': '' if ok else probe.get('error') or 'source response did not match expected attachment type'})
+            'reason': '' if ok else reason, 'verification': verification})
     for dataset, file in TABLE_DOCUMENTS.items():
         path = SOURCE_CHECKS / file
         if path.is_file():
+            verification = source_file_check(path, discoveries.get(file, ({}, None))[0])
             resources.append({'dataset_id': dataset, 'resource': file, 'official_link': sources[dataset],
                 'status': 'verified_source_metadata', 'local_path': rel(path), 'local_bytes': path.stat().st_size, 'sha256': digest(path),
-                'expected_files': 1, 'actual_files': 1, 'verification': 'parsed source index or author metadata',
+                'expected_files': 1, 'actual_files': 1, 'verification': verification,
                 'extraction_state': 'standalone', 'attempt_evidence': rel(path)})
     a13_versions = SOURCE_CHECKS / 'A13_release_sequences_crosscheck.json'
     if a13_versions.is_file():
@@ -767,6 +829,8 @@ def corroborate_failed_asset_sources(resources):
         if row['dataset_id'] == 'A15' and row['resource'] == 'A15_gentest_catalog.pdf' and corning:
             row['attempt_evidence'] += ' | ' + rel(corning_receipt)
             row['reason'] += '; four-page official Corning notice inspected online, file transfer at the current path also returned HTTP 403'
+            if SUPPLIER_DOCUMENT_RECHECK.is_file():
+                row['attempt_evidence'] += ' | ' + rel(SUPPLIER_DOCUMENT_RECHECK)
         mirror = archive.get(archive_names.get(row['resource']))
         if mirror and mirror['curl_exit'] != 0:
             row['attempt_evidence'] += ' | ' + rel(archive_receipt)
@@ -1419,6 +1483,9 @@ def main():
         report.extend([f"A15 另已下载并核验 {run['A15_exact_lot_supplier_certificates_verified']} 份 DLS 原始批次证书。"
                        '两份证书均明确标出与实验协议一致的货号、批次及共配组分。'
                        '证书不含完整构建体序列，实验序列仍保持未确认。', ''])
+    if load(SUPPLIER_DOCUMENT_RECHECK, {}).get('verified_documents'):
+        report.extend(['A15 另从 DLS 下载并核验了同货号的 2405307 批次证书。'
+                       '该证书补充产品目录证据。OpenADMET 实验采用的 CYP3A4 批次为 2408083，构建体序列仍缺。', ''])
     if run.get('A14_native_only_structure_rows_audited'):
         report.extend([
             f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"

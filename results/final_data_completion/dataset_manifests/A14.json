@@ -113,7 +113,7 @@
       "sha256": "bfed72fdd162a723394f2599556e7196d6dcec25e251dd24aa68c196a5d1f0c6",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "JSON decoded and nonempty",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/A14_DOI_metadata.json"
     }

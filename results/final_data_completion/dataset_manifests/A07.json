@@ -46,7 +46,7 @@
       "sha256": "c9dd182d007c0c146a639c93951b0983e52688c33ccf560a9e0801b820a5f3e6",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "JSON decoded and nonempty",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/Goldman_author_git_tree.json"
     }

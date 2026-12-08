@@ -46,7 +46,7 @@
       "sha256": "c2b393af132f50287eddb24e2fe2c16b6d5e87d8a9f20369adc113b14f78a860",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "JSON decoded and nonempty",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/A00_Gao_BioC.json"
     }

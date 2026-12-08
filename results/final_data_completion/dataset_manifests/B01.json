@@ -46,7 +46,7 @@
       "sha256": "51d6f1b3aaf529d7887a234a6cafed50c372844a653c5a2ad4d20ad7c3467dd6",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "JSON decoded and nonempty",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/B01_CSIRO_author_metadata.json"
     },

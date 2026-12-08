@@ -1,0 +1,55 @@
+{
+  "requests": [
+    {
+      "url": "https://www.corning.com/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+      "http_status": 403,
+      "received_bytes": 495,
+      "response_sha256": "1b71e90a23fe367ec8d132379879093e53e45905f4369efe1941d59d1af96db4",
+      "downloaded_pdf": false
+    },
+    {
+      "url": "https://storage.pardot.com/997171/1716556294ZkWo1CMv/DLS_Supersomes_Brochure_52424.pdf",
+      "discovered_from": "https://dls.com/resources/gentest-supersomes-brochure/",
+      "http_status": 403,
+      "received_bytes": 243,
+      "response_sha256": "4d29cfeb6cd300f8ca2e584b5c5f13b565a10a814cf6246ad31171e8c57dd8ee",
+      "downloaded_pdf": false
+    },
+    {
+      "url": "https://www.arpival.es/wp-content/uploads/2022/07/CORNING-Catalog_General.pdf",
+      "http_status": null,
+      "curl_exit": 28,
+      "received_bytes": 0,
+      "downloaded_pdf": false
+    },
+    {
+      "url": "https://dls.com/wp-content/uploads/2024/08/456202_2405307.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "content_length": 151127,
+      "received_bytes": 151127,
+      "downloaded_pdf": true
+    }
+  ],
+  "verified_documents": [
+    {
+      "official_link": "https://dls.com/wp-content/uploads/2024/08/456202_2405307.pdf",
+      "local_path": "results/final_data_completion/source_checks/A15_DLS_CoA_2405307.pdf",
+      "bytes": 151127,
+      "sha256": "e04744f4dce48b45d34064b793a23c264469df0e63c8d2da8d11347a6dadf752",
+      "publisher_checksum_available": false,
+      "provider": "Discovery Life Sciences",
+      "pdf_pages": 3,
+      "pages_rendered_and_visually_checked": 3,
+      "catalogue_identity_page": 1,
+      "lot_number": "2405307",
+      "product_number": "456202",
+      "assay_lot": "2408083",
+      "assay_lot_source": "results/final_data_completion/source_checks/cyp_reactivity_assay.md",
+      "isoform": "CYP3A4",
+      "used_in_experiment": false,
+      "coformulated_components": ["P450 reductase", "cytochrome b5"],
+      "complete_construct_sequence_reported": false
+    }
+  ]
+}

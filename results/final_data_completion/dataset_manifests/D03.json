@@ -46,7 +46,7 @@
       "sha256": "5182c77fd4365bf240f06b9db4caa9e9dca651a1df18cc242261a8aec4154ba2",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "JSON decoded and nonempty",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_author_tree.json"
     },

@@ -262,7 +262,8 @@
       "actual_files": 1,
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/first_official_downloads.json",
-      "reason": ""
+      "reason": "",
+      "verification": "JSON decoded and nonempty"
     },
     {
       "dataset_id": "A12",
@@ -291,7 +292,8 @@
       "actual_files": 1,
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/second_official_downloads.json",
-      "reason": ""
+      "reason": "",
+      "verification": "PDF header and end marker verified"
     },
     {
       "dataset_id": "A12",
@@ -345,7 +347,8 @@
       "actual_files": 1,
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/publisher_supplement_fallbacks.json",
-      "reason": ""
+      "reason": "",
+      "verification": "PDF header and end marker verified"
     },
     {
       "dataset_id": "A12",
@@ -359,7 +362,8 @@
       "actual_files": 1,
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/publisher_supplement_fallbacks.json",
-      "reason": ""
+      "reason": "",
+      "verification": "All ZIP member CRCs checked"
     },
     {
       "dataset_id": "A12",
@@ -371,7 +375,7 @@
       "sha256": "8921de068b77f9313f84ce498d6da9aa77701d6b853c6400e22e15166fef8028",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "JSON decoded and nonempty",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/A12_catnip_git_tree.json"
     },

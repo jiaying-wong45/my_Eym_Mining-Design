@@ -348,7 +348,8 @@
       "actual_files": 1,
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/first_official_downloads.json",
-      "reason": ""
+      "reason": "",
+      "verification": "JSON decoded and nonempty"
     },
     {
       "dataset_id": "A13",
@@ -362,7 +363,8 @@
       "actual_files": 1,
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/first_official_downloads.json",
-      "reason": ""
+      "reason": "",
+      "verification": "PDF header and end marker verified"
     },
     {
       "dataset_id": "A13",
@@ -376,7 +378,8 @@
       "actual_files": 1,
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/second_official_downloads.json",
-      "reason": ""
+      "reason": "",
+      "verification": "PDF header and end marker verified"
     },
     {
       "dataset_id": "A13",
@@ -400,7 +403,8 @@
       "actual_files": 1,
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/publisher_supplement_fallbacks.json",
-      "reason": ""
+      "reason": "",
+      "verification": "PDF header and end marker verified"
     },
     {
       "dataset_id": "A13",
@@ -422,7 +426,7 @@
       "sha256": "f4fcf5669880e8d611b7d89aee621c5800ec7b391eacdd2dcc23e79d4531b3a0",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "JSON decoded and nonempty",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/A13_github_release_tree.json"
     },

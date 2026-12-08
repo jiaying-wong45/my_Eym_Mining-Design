@@ -3,8 +3,8 @@
   "official_reference": "https://zenodo.org/records/21450795",
   "summary": {
     "数据集": "A15",
-    "原始数据及档案内文件": 29,
-    "配套下载和证据项": 22,
+    "原始数据及档案内文件": 30,
+    "配套下载和证据项": 23,
     "实验记录": 2446,
     "作者评估范围": "",
     "确证实验序列": 0,
@@ -176,6 +176,21 @@
     },
     {
       "dataset_id": "A15",
+      "resource": "DLS corroborating catalogue certificate for lot 2405307",
+      "official_link": "https://dls.com/wp-content/uploads/2024/08/456202_2405307.pdf",
+      "local_path": "results/final_data_completion/source_checks/A15_DLS_CoA_2405307.pdf",
+      "local_bytes": 151127,
+      "expected_files": 1,
+      "actual_files": 1,
+      "sha256": "e04744f4dce48b45d34064b793a23c264469df0e63c8d2da8d11347a6dadf752",
+      "status": "verified_alternate_metadata",
+      "extraction_state": "standalone PDF",
+      "verification": "3 PDF pages rendered and checked; catalogue and supplier formulation confirmed",
+      "attempt_evidence": "results/final_data_completion/source_checks/A15_supplier_document_followup.json",
+      "reason": "Catalogue evidence only; frozen assay lot is 2408083"
+    },
+    {
+      "dataset_id": "A15",
       "resource": "inhibition_wells.tsv",
       "official_link": "https://zenodo.org/api/records/21450795/files/inhibition_wells.tsv/content",
       "status": "verified_downloaded",
@@ -310,7 +325,8 @@
       "actual_files": 1,
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/first_official_downloads.json",
-      "reason": ""
+      "reason": "",
+      "verification": "JSON decoded and nonempty"
     },
     {
       "dataset_id": "A15",
@@ -324,7 +340,8 @@
       "actual_files": 1,
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/second_official_downloads.json",
-      "reason": ""
+      "reason": "",
+      "verification": "JSON decoded and nonempty"
     },
     {
       "dataset_id": "A15",
@@ -337,8 +354,9 @@
       "expected_files": 1,
       "actual_files": 0,
       "extraction_state": "not_extracted",
-      "attempt_evidence": "results/final_data_completion/source_checks/second_official_downloads.json | results/final_data_completion/source_checks/official_endpoint_recheck.json | results/final_data_completion/source_checks/A15_corning_official_read_audit.json | results/final_data_completion/source_checks/archive_directory_alternate_attempts.json | results/final_data_completion/source_checks/public_asset_endpoint_recheck.json | results/final_data_completion/source_checks/resource_endpoint_continuation.json",
-      "reason": "curl: (22) The requested URL returned error: 403 | Latest official recheck: http_forbidden (curl=22); four-page official Corning notice inspected online, file transfer at the current path also returned HTTP 403; alternate archival lookup curl=28; direct and alternate endpoint recheck: HTTP 403 (4); follow-up: HTTP 403"
+      "attempt_evidence": "results/final_data_completion/source_checks/second_official_downloads.json | results/final_data_completion/source_checks/official_endpoint_recheck.json | results/final_data_completion/source_checks/A15_corning_official_read_audit.json | results/final_data_completion/source_checks/A15_supplier_document_followup.json | results/final_data_completion/source_checks/archive_directory_alternate_attempts.json | results/final_data_completion/source_checks/public_asset_endpoint_recheck.json | results/final_data_completion/source_checks/resource_endpoint_continuation.json",
+      "reason": "curl: (22) The requested URL returned error: 403 | Latest official recheck: http_forbidden (curl=22); four-page official Corning notice inspected online, file transfer at the current path also returned HTTP 403; alternate archival lookup curl=28; direct and alternate endpoint recheck: HTTP 403 (4); follow-up: HTTP 403",
+      "verification": ""
     },
     {
       "dataset_id": "A15",
@@ -350,7 +368,7 @@
       "sha256": "26c33dba66c7270c493422c148a84a377ca1f53070aa0feaca30972087e88b83",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "JSON decoded and nonempty",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/A15_admet_zenodo.json"
     }

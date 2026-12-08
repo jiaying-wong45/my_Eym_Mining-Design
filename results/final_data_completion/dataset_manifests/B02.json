@@ -46,7 +46,7 @@
       "sha256": "0cc0d41506a91a731d00ad435783e6604e1547dca5737f2bfeadcd0ed1b1e33a",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "JSON decoded and nonempty",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/B02_DOI_metadata.json"
     }

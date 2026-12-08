@@ -381,7 +381,7 @@
       "sha256": "6055b98361712346ce26e7709885ab91e2f1474f1c8ccb01886fdd9405db4da6",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "JSON decoded and nonempty",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/D04_original_tree.json"
     },

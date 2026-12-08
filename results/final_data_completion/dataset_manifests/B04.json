@@ -46,7 +46,7 @@
       "sha256": "1557d52feb6752812b414535fce7b69b3976b3ab5ab2e26c64466b0e3e792a87",
       "expected_files": 1,
       "actual_files": 1,
-      "verification": "parsed source index or author metadata",
+      "verification": "JSON decoded and nonempty",
       "extraction_state": "standalone",
       "attempt_evidence": "results/final_data_completion/source_checks/B04_Zenodo_release.json"
     },
