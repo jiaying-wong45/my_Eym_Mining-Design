@@ -1,0 +1,133 @@
+{
+  "dataset_id": "A13",
+  "source_panel_supplement": "results/final_data_completion/source_checks/A13_nature_media_supplement.pdf",
+  "source_panel_supplement_sha256": "98f03ba2a99d077636b3dbdc762e7a3b3e2b4dee3b3af0e6a95c20389221b317",
+  "crosswalk": "results/final_data_completion/a13_literature_reference_crosswalk.csv",
+  "crosswalk_sha256": "81ef02bb4f5a9d1f4df9582f3c77838ae889273e8470bd235916b66200297a3e",
+  "panel_ids_by_status": {
+    "verified_public_reference": 4,
+    "cited_reference_attachment_unverified": 4,
+    "source_organism_only": 2
+  },
+  "assay_rows_by_status": {
+    "verified_public_reference": 585,
+    "cited_reference_attachment_unverified": 583,
+    "source_organism_only": 108
+  },
+  "expected_original_panel_ids": 10,
+  "exact_assayed_constructs_verified": 0,
+  "verified_reference_files": {
+    "uniprot_ired_records.json": {
+      "official_link": "https://rest.uniprot.org/uniprotkb/search?query=%28accession%3AM4ZS15%20OR%20accession%3AM4ZRJ3%20OR%20accession%3AQ4WDZ8%29&fields=accession%2Csequence%2Clength%2Csequence_version%2Corganism_name%2Cxref_embl%2Cxref_pdb&size=20&format=json",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/uniprot_ired_records.json",
+      "bytes": 3833,
+      "sha256": "21bec4eb22bc2cc4a6fb82b823b660623cc2252bc295103097afb68ffd459f45",
+      "http_status": 200,
+      "database_release": "2026_04",
+      "headers_sha256": "06ffbbdc75bcff636ed240cf872368a4a638cb881dbcd778cc4f024672456749"
+    },
+    "ncbi_ired_records.xml": {
+      "official_link": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_016644884.1%2CBAM99302.1&rettype=gp&retmode=xml",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/ncbi_ired_records.xml",
+      "bytes": 13090,
+      "sha256": "bb50c71bc30c0990be409d73a820d03598791fc3905f7b757615e1e2759bb639",
+      "http_status": 200,
+      "database_release": "",
+      "headers_sha256": "5923eb93682b56aa4208b50ef7892d0701ab54dbbd3cd84e2f606ae3b8af843f"
+    },
+    "rcsb_4oqy_entity.json": {
+      "official_link": "https://data.rcsb.org/rest/v1/core/polymer_entity/4OQY/1",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/rcsb_4oqy_entity.json",
+      "bytes": 16867,
+      "sha256": "5e460994caba78e00ddf3058512f42819ce74e140380ad414e45a678a4ac9967",
+      "http_status": 200,
+      "database_release": "",
+      "headers_sha256": "4003045b831bba13b1468ff87ec8ef200336e94aca3d385a73843cee4548e5c3"
+    },
+    "rcsb_6sle_entity.json": {
+      "official_link": "https://data.rcsb.org/rest/v1/core/polymer_entity/6SLE/1",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/rcsb_6sle_entity.json",
+      "bytes": 21402,
+      "sha256": "e413433e2ba28fa91a928a668e2551581c93c03631bab27e1d028a6a2f017121",
+      "http_status": 200,
+      "database_release": "",
+      "headers_sha256": "4003045b831bba13b1468ff87ec8ef200336e94aca3d385a73843cee4548e5c3"
+    },
+    "france_2017_supplement.pdf": {
+      "official_link": "https://pure.manchester.ac.uk/ws/portalfiles/portal/62259565/France_et_al_Dibenzazepines_2017_Supporting_Information_Revisions.pdf",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/france_2017_supplement.pdf",
+      "bytes": 2826419,
+      "sha256": "54614e774b42b149ceb08eec7a1848c13a26d3d8427944cf54b13df34a5c98ff",
+      "http_status": 200,
+      "database_release": "",
+      "headers_sha256": "dd992acd3c0f6d6b996dd357f563429130e932b8b773701731f55e34fa3fdddf"
+    },
+    "marshall_2021_pmc_xml.xml": {
+      "official_link": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7116802.1/PMC7116802.1.xml",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/marshall_2021_pmc_xml.xml",
+      "bytes": 118808,
+      "sha256": "f13c83d3e9ba5c843ce97aed932bac294c57f6962cec1230f1b1694f6b8ee0d3",
+      "http_status": 200,
+      "database_release": "",
+      "headers_sha256": "649c0537b85c717fab82c355b3ea45f5b688e5280248647aac39e381797a6ae3"
+    }
+  },
+  "attempts": [
+    {
+      "official_link": "https://chemistry-europe.onlinelibrary.wiley.com/doi/suppl/10.1002/cctc.201701379/supinfo/cctc201701379-sup-0001-misc_information.pdf",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/roiban_2017_supplement.pdf.part",
+      "bytes": 5429,
+      "sha256": "eada43775766a2f5a9976e103dbff9ca9e33741ca276267ed61bc9b35d3c80b7",
+      "http_status": 403,
+      "database_release": "",
+      "headers_sha256": "e3441aba69483427bc01de96cc698b93b7108bad653b1fb83f31bcea7b2c2f83",
+      "applies_to": "IR0068",
+      "archive_verified": false
+    },
+    {
+      "official_link": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41557-020-00606-w/MediaObjects/41557_2020_606_MOESM1_ESM.pdf",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/marshall_2021_springernature.pdf.part",
+      "bytes": 4059,
+      "sha256": "0831a9ed0fe4811e46128f9e078679d8fab24995427c4f99feb501f0538b4638",
+      "http_status": 404,
+      "database_release": "",
+      "headers_sha256": "5396e143c027496afc8601cc362552ef5b4c3cc1bd657daeca339b093086c543",
+      "applies_to": "IR0205",
+      "archive_verified": false
+    },
+    {
+      "official_link": "https://europepmc.org/articles/PMC7116802/bin/EMS114756-supplement-Supplementary_material.pdf",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/marshall_2021_epmc_file.pdf.part",
+      "bytes": 5283,
+      "sha256": "8230409d6db0b67930abb93e303b0e5e2f0ee3a9caba1fd328b4bd95e2e3c007",
+      "http_status": 403,
+      "database_release": "",
+      "headers_sha256": "3c5626216699b2fddd64763d2324ae7810b7168750363994609c1482090b97f4",
+      "applies_to": "IR0205",
+      "archive_verified": false
+    },
+    {
+      "official_link": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7116802/supplementaryFiles",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/marshall_2021_epmc_archive.zip.part",
+      "bytes": 296,
+      "sha256": "92ddcbca59396816e95f73ae1b093dad8025df240067150111234ab102052af9",
+      "http_status": 200,
+      "database_release": "",
+      "headers_sha256": "4c50bb571ce06eace4788e42fcdaded10ab9e3862ac91231f77cc7010e9a100f",
+      "applies_to": "IR0205",
+      "archive_verified": false,
+      "response_message": "Article with id PMC7116802 is not open access one"
+    },
+    {
+      "official_link": "https://pubs.acs.org/doi/suppl/10.1021/acscatal.7b02628/suppl_file/cs7b02628_si_001.pdf",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/zhu_2017_supplement.pdf.part",
+      "bytes": 5229,
+      "sha256": "64dfbf2c3338c49f71603db4cadfa93a81873ba5b5ce8f14c41304024525cf6c",
+      "http_status": 403,
+      "database_release": "",
+      "headers_sha256": "647e99d1387ff81a2963da12d9d369d70e2b19377e77a916ed6187aaef9ca705",
+      "applies_to": "IR0394|IR0395",
+      "archive_verified": false
+    }
+  ]
+}

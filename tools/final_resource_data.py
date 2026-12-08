@@ -21,6 +21,7 @@ from tools.final_resource_a02 import reconcile_a02
 from tools.final_resource_catnip_references import RECEIPT as CATNIP_REFERENCE_RECEIPT, verified_references
 from tools.final_resource_enzengdb import recover_trpb_reaction, verified_trpb_rows
 from tools.final_resource_esterase import check_activity_row, original_activity_rows
+from tools.final_resource_ired_references import RECEIPT as IRED_REFERENCE_RECEIPT, verified_references as verified_ired_references
 from tools.final_resource_nitrilase import reconcile_ordinal_readouts
 from tools.final_resource_olea import RECEIPT as OLEA_RECEIPT
 from tools.final_resource_ppest import verify_ppest_release
@@ -30,6 +31,8 @@ OUTPUT = ROOT / 'results/final_data_completion'
 SOURCE_CHECKS = OUTPUT / 'source_checks'
 DLS_COA_RECEIPT = SOURCE_CHECKS / 'A15_DLS_CoA_verification.json'
 STATUS = {'detected', 'not_detected', 'unmeasured', 'proposed', 'ambiguous', 'invalid'}
+REFERENCE_FIELDS = ('reference_accession', 'reference_sequence_version', 'reference_sequence_sha256', 'reference_length',
+                    'reference_status', 'reference_source')
 PUBLISHED_HYDROLYSES = {
     'p-nitrophenol acetate', 'p-nitrophenyl acetate', 'p-nitrophenyl butyrate', 'p-nitrophenyl caprylate',
     'p-nitrophenyl octanoate', 'p-nitrophenyl decanoate', 'p-nitrophenyl dodecanoate', 'p-nitrophenyl palmitate',
@@ -276,9 +279,13 @@ def additional_sequence_evidence(row, lot_data, lot_certificates, ired_identitie
                 'outcome': 'confirmed assay reagent; lot-specific construct sequence not supplied', **reference, **verified}
     if dataset == 'A13' and enzyme in ired_identities:
         identity = ired_identities[enzyme]
+        evidence = f"Nature Communications supplementary Table S30, PDF page {identity['appendix_page']}"
+        reference = {key: identity[key] for key in REFERENCE_FIELDS if key in identity}
+        if reference:
+            evidence += ' | ' + IRED_REFERENCE_RECEIPT.name
         return {'exact_source_identity': identity['source_alias_and_organism'],
-                'evidence': f"Nature Communications supplementary Table S30, PDF page {identity['appendix_page']}",
-                'outcome': 'author assay identity confirmed; release v1 and v2 do not resolve the exact sequence'}
+                'evidence': evidence, **reference,
+                'outcome': 'Author assay identity confirmed. The exact assayed sequence remains unverified.'}
     if dataset == 'A12' and enzyme in catnip_constructs:
         record = catnip_constructs[enzyme]
         if row['assay_rows'] != record['assay_rows'] or record['exact_assayed_construct_recovered'] != 'False':
@@ -287,8 +294,7 @@ def additional_sequence_evidence(row, lot_data, lot_certificates, ired_identitie
         if record['listed_accession']:
             identity += f" {record['listed_accession']}"
         evidence = 'source_checks/A12_catnip_construct_source_audit.json'
-        reference = {key: record[key] for key in ('reference_accession', 'reference_sequence_version',
-                     'reference_sequence_sha256', 'reference_length', 'reference_status', 'reference_source') if key in record}
+        reference = {key: record[key] for key in REFERENCE_FIELDS if key in record}
         if reference:
             evidence += ' | ' + CATNIP_REFERENCE_RECEIPT.name
         return {'exact_source_identity': identity,
@@ -326,6 +332,23 @@ def audited_catnip_constructs(sequence_gaps):
                 raise ValueError('CATNIP reference lookup changed an original panel identifier')
             original.update(row)
     return by_id
+
+
+def audited_ired_identities():
+    path = SOURCE_CHECKS / 'A13_identity_table_crosswalk.json'
+    identities = json.loads(path.read_bytes()) if path.is_file() else {}
+    if references := verified_ired_references():
+        entries = read_csv(ROOT / references['crosswalk'])
+        if len(entries) != len(identities) or {row['panel_id'] for row in entries} != identities.keys():
+            raise ValueError('A13 source-reference crosswalk does not cover the original missing panel IDs')
+        for entry in entries:
+            identity = identities[entry['panel_id']]
+            if (entry['source_alias'] != identity['source_alias_and_organism']
+                    or int(entry['source_pdf_page']) != identity['appendix_page']
+                    or entry['exact_assayed_construct_verified'] != 'False'):
+                raise ValueError('A13 literature sequence evidence changed a frozen panel identity')
+            identity.update({key: entry[key] for key in REFERENCE_FIELDS})
+    return identities
 
 
 def audit_unresolved_ired_sequences(rows, identities):
@@ -395,8 +418,7 @@ def run():
     lots = protein_lots()
     lot_certificates = verified_lot_certificates(lots)
     cyp_references = get_cyp_references()
-    ired_map = SOURCE_CHECKS / 'A13_identity_table_crosswalk.json'
-    ired_identities = json.loads(ired_map.read_bytes()) if ired_map.is_file() else {}
+    ired_identities = audited_ired_identities()
     sequence_gaps = read_csv(PREVIOUS / 'unresolved_sequences.csv')
     catnip_constructs = audited_catnip_constructs(sequence_gaps)
     ired_availability = audit_unresolved_ired_sequences(sequence_gaps, ired_identities)

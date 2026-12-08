@@ -20,6 +20,7 @@ from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUT
 from tools.final_resource_esterase import ARTICLE as ESTERASE_DOI
 from tools.final_resource_gao import RECEIPT as GAO_RECEIPT
 from tools.final_resource_huang_primary import RECEIPT as HUANG_PRIMARY_RECEIPT
+from tools.final_resource_ired_references import RECEIPT as IRED_REFERENCE_RECEIPT, verified_references as verified_ired_references
 from tools.final_resource_lewis_primary import RECEIPT as LEWIS_PRIMARY_RECEIPT
 from tools.final_resource_olea import RECEIPT as OLEA_RECEIPT
 from tools.final_resource_organizyme import RECEIPT as ORGANIZYME_RELEASE
@@ -635,6 +636,13 @@ def current_resources():
     resources = (esibank_release_resources() + oxford_gt_resources() + olea_release_resources()
                  + bkace_resources() + aminotransferase_resources() + gao_resources()
                  + huang_primary_resources() + lewis_primary_resources() + black_index_resources())
+    if ired_references := verified_ired_references():
+        for name, item in ired_references['verified_reference_files'].items():
+            resources.append({'dataset_id': 'A13', 'resource': name, 'official_link': item['official_link'],
+                'local_path': item['local_path'], 'sha256': item['sha256'], 'local_bytes': item['bytes'],
+                'expected_files': 1, 'actual_files': 1, 'status': 'verified_downloaded', 'extraction_state': 'standalone',
+                'verification': 'Cited accession or publisher document verified against literature cross-reference',
+                'attempt_evidence': rel(IRED_REFERENCE_RECEIPT), 'reason': 'Reference provenance for A13 constructs'})
     if review := verified_halos_review():
         for file in (*review['verified_downloads'], review['hub_positive_subset']):
             verification = ('Publisher MD5 and local SHA-256' if 'publisher_md5' in file
@@ -1668,6 +1676,7 @@ def main():
     method_table = readiness()
     records = []
     catnip_reference_audit = load(CATNIP_REFERENCE_RECEIPT, {})
+    ired_reference_audit = load(IRED_REFERENCE_RECEIPT, {})
     by_dataset = defaultdict(list)
     for row in resources:
         by_dataset[row['dataset_id']].append(row)
@@ -1779,6 +1788,11 @@ def main():
                 'scope': catnip_reference_audit['scope'], 'details': catnip_reference_audit['reference_crosswalk'],
                 'receipt': rel(CATNIP_REFERENCE_RECEIPT), 'enzyme_ids_by_status': catnip_reference_audit['enzyme_ids_by_status'],
                 'observations_by_status': catnip_reference_audit['observations_by_status']}
+        if d == 'A13' and ired_reference_audit:
+            manifest['sequence_evidence'] = {'scope': 'cited public references; exact experimental constructs unconfirmed',
+                'details': ired_reference_audit['crosswalk'], 'receipt': rel(IRED_REFERENCE_RECEIPT),
+                'panel_ids_by_status': ired_reference_audit['panel_ids_by_status'],
+                'assay_rows_by_status': ired_reference_audit['assay_rows_by_status']}
         if d == 'A00' and gao_source:
             manifest['official_release_audit'] = rel(GAO_RECEIPT)
             manifest['sequence_evidence'] = {
@@ -1899,6 +1913,16 @@ def main():
         '- `unresolved_compounds.csv` 与 `unresolved_reactions.csv` 保留缺项、来源和受影响行数。',
         '- `all_missing_resources.csv` 保留下载或源核查缺项与尝试记录。',
         '- `dataset_method_readiness.csv` 分别说明原有运行、新制备输入和剩余依赖。', '']
+    if ired_reference_audit:
+        ired_counts, ired_assays = ired_reference_audit['panel_ids_by_status'], ired_reference_audit['assay_rows_by_status']
+        report.extend(['## A13 IRED 引用序列复核', '',
+            f"沿补表 S30 的原始引文核验 {ired_counts['verified_public_reference']} 个面板编号的公开参考序列，"
+            f"覆盖 {ired_assays['verified_public_reference']} 条观察。两条与 RCSB 所存全长序列一致，另有一条由 GenBank 和 UniProt 交叉确认。"
+            f"{ired_counts['cited_reference_attachment_unverified']} 个编号仍缺可核对的原始引文补件，"
+            f"{ired_counts['source_organism_only']} 个编号只有来源物种。确证实验构建体仍为 0。", '',
+            'Marshall 作者稿的 NIH XML 已通过公开云存档 MD5 校验，确认了补件文件名。'
+            'Europe PMC 附件接口返回 XML 说明，原条目未纳入其开放附件下载。'
+            '逐条参考编号、版本、序列 SHA-256 和下载响应保存在 `a13_literature_reference_crosswalk.csv` 和回执。', ''])
     if followup:
         report.extend(['## A14 与 A15 发布者材料复核', '',
             'A14 从出版方重新取得的 3 个附件均与原始副本逐字节一致。CYPstrate 原版权重由 PyPI 发布的 0.1.6 软件包提供。',

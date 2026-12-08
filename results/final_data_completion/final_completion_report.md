@@ -27,6 +27,12 @@ A15 的 8.91 GB 公共原始谱图归档已完整下载。已核验发布者 MD5
 - `all_missing_resources.csv` 保留下载或源核查缺项与尝试记录。
 - `dataset_method_readiness.csv` 分别说明原有运行、新制备输入和剩余依赖。
 
+## A13 IRED 引用序列复核
+
+沿补表 S30 的原始引文核验 4 个面板编号的公开参考序列，覆盖 585 条观察。两条与 RCSB 所存全长序列一致，另有一条由 GenBank 和 UniProt 交叉确认。4 个编号仍缺可核对的原始引文补件，2 个编号只有来源物种。确证实验构建体仍为 0。
+
+Marshall 作者稿的 NIH XML 已通过公开云存档 MD5 校验，确认了补件文件名。Europe PMC 附件接口返回 XML 说明，原条目未纳入其开放附件下载。逐条参考编号、版本、序列 SHA-256 和下载响应保存在 `a13_literature_reference_crosswalk.csv` 和回执。
+
 ## A14 与 A15 发布者材料复核
 
 A14 从出版方重新取得的 3 个附件均与原始副本逐字节一致。CYPstrate 原版权重由 PyPI 发布的 0.1.6 软件包提供。

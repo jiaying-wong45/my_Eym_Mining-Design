@@ -3,8 +3,8 @@
   "official_reference": "https://doi.org/10.17632/jn4sfsrz8x.2",
   "summary": {
     "数据集": "A13",
-    "原始数据及档案内文件": 29948,
-    "配套下载和证据项": 26,
+    "原始数据及档案内文件": 29954,
+    "配套下载和证据项": 32,
     "实验记录": 27866,
     "作者评估范围": "",
     "确证实验序列": 26590,
@@ -19,6 +19,96 @@
     "下载受阻资源数": 0
   },
   "resources": [
+    {
+      "dataset_id": "A13",
+      "resource": "uniprot_ired_records.json",
+      "official_link": "https://rest.uniprot.org/uniprotkb/search?query=%28accession%3AM4ZS15%20OR%20accession%3AM4ZRJ3%20OR%20accession%3AQ4WDZ8%29&fields=accession%2Csequence%2Clength%2Csequence_version%2Corganism_name%2Cxref_embl%2Cxref_pdb&size=20&format=json",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/uniprot_ired_records.json",
+      "sha256": "21bec4eb22bc2cc4a6fb82b823b660623cc2252bc295103097afb68ffd459f45",
+      "local_bytes": 3833,
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_downloaded",
+      "extraction_state": "standalone",
+      "verification": "Cited accession or publisher document verified against literature cross-reference",
+      "attempt_evidence": "results/final_data_completion/a13_literature_reference_receipt.json",
+      "reason": "Reference provenance for A13 constructs"
+    },
+    {
+      "dataset_id": "A13",
+      "resource": "ncbi_ired_records.xml",
+      "official_link": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=WP_016644884.1%2CBAM99302.1&rettype=gp&retmode=xml",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/ncbi_ired_records.xml",
+      "sha256": "bb50c71bc30c0990be409d73a820d03598791fc3905f7b757615e1e2759bb639",
+      "local_bytes": 13090,
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_downloaded",
+      "extraction_state": "standalone",
+      "verification": "Cited accession or publisher document verified against literature cross-reference",
+      "attempt_evidence": "results/final_data_completion/a13_literature_reference_receipt.json",
+      "reason": "Reference provenance for A13 constructs"
+    },
+    {
+      "dataset_id": "A13",
+      "resource": "rcsb_4oqy_entity.json",
+      "official_link": "https://data.rcsb.org/rest/v1/core/polymer_entity/4OQY/1",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/rcsb_4oqy_entity.json",
+      "sha256": "5e460994caba78e00ddf3058512f42819ce74e140380ad414e45a678a4ac9967",
+      "local_bytes": 16867,
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_downloaded",
+      "extraction_state": "standalone",
+      "verification": "Cited accession or publisher document verified against literature cross-reference",
+      "attempt_evidence": "results/final_data_completion/a13_literature_reference_receipt.json",
+      "reason": "Reference provenance for A13 constructs"
+    },
+    {
+      "dataset_id": "A13",
+      "resource": "rcsb_6sle_entity.json",
+      "official_link": "https://data.rcsb.org/rest/v1/core/polymer_entity/6SLE/1",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/rcsb_6sle_entity.json",
+      "sha256": "e413433e2ba28fa91a928a668e2551581c93c03631bab27e1d028a6a2f017121",
+      "local_bytes": 21402,
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_downloaded",
+      "extraction_state": "standalone",
+      "verification": "Cited accession or publisher document verified against literature cross-reference",
+      "attempt_evidence": "results/final_data_completion/a13_literature_reference_receipt.json",
+      "reason": "Reference provenance for A13 constructs"
+    },
+    {
+      "dataset_id": "A13",
+      "resource": "france_2017_supplement.pdf",
+      "official_link": "https://pure.manchester.ac.uk/ws/portalfiles/portal/62259565/France_et_al_Dibenzazepines_2017_Supporting_Information_Revisions.pdf",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/france_2017_supplement.pdf",
+      "sha256": "54614e774b42b149ceb08eec7a1848c13a26d3d8427944cf54b13df34a5c98ff",
+      "local_bytes": 2826419,
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_downloaded",
+      "extraction_state": "standalone",
+      "verification": "Cited accession or publisher document verified against literature cross-reference",
+      "attempt_evidence": "results/final_data_completion/a13_literature_reference_receipt.json",
+      "reason": "Reference provenance for A13 constructs"
+    },
+    {
+      "dataset_id": "A13",
+      "resource": "marshall_2021_pmc_xml.xml",
+      "official_link": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7116802.1/PMC7116802.1.xml",
+      "local_path": "results/final_data_completion/source_checks/A13_literature_accessions/marshall_2021_pmc_xml.xml",
+      "sha256": "f13c83d3e9ba5c843ce97aed932bac294c57f6962cec1230f1b1694f6b8ee0d3",
+      "local_bytes": 118808,
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_downloaded",
+      "extraction_state": "standalone",
+      "verification": "Cited accession or publisher document verified against literature cross-reference",
+      "attempt_evidence": "results/final_data_completion/a13_literature_reference_receipt.json",
+      "reason": "Reference provenance for A13 constructs"
+    },
     {
       "dataset_id": "A13",
       "resource": "IRED / RedAm",
@@ -446,5 +536,20 @@
     }
   ],
   "file_inventory_selector": "A13",
-  "verification_table": "file_level_inventory.csv"
+  "verification_table": "file_level_inventory.csv",
+  "sequence_evidence": {
+    "scope": "cited public references; exact experimental constructs unconfirmed",
+    "details": "results/final_data_completion/a13_literature_reference_crosswalk.csv",
+    "receipt": "results/final_data_completion/a13_literature_reference_receipt.json",
+    "panel_ids_by_status": {
+      "verified_public_reference": 4,
+      "cited_reference_attachment_unverified": 4,
+      "source_organism_only": 2
+    },
+    "assay_rows_by_status": {
+      "verified_public_reference": 585,
+      "cited_reference_attachment_unverified": 583,
+      "source_organism_only": 108
+    }
+  }
 }
