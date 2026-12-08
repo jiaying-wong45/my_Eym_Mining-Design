@@ -3,8 +3,8 @@
   "official_reference": "https://zenodo.org/records/13635807",
   "summary": {
     "数据集": "D01",
-    "原始数据及档案内文件": 34,
-    "配套下载和证据项": 29,
+    "原始数据及档案内文件": 64,
+    "配套下载和证据项": 34,
     "实验记录": 0,
     "作者评估范围": "time_split=12,287 / enzyme_smi_split=8,739 / reaction_smi_split=14,692",
     "确证实验序列": 0,
@@ -16,7 +16,8 @@
     "已验证输入的检索子集": "R1",
     "已有历史运行": "见方法表",
     "源文件核查": "results/final_data_completion/source_checks/D01_ReactZyme_author_tree.json",
-    "下载受阻资源数": 1
+    "下载受阻资源数": 1,
+    "D01 未公开或待提供项": 3
   },
   "resources": [
     {
@@ -495,8 +496,68 @@
       "status": "blocked_network",
       "expected_files": 1,
       "actual_files": 0,
-      "attempt_evidence": "results/final_data_completion/source_checks/D01_mat_download_attempts.json",
-      "reason": "The original publisher and linked Drive file were identified. The range probe and the legacy public download endpoint both timed out before any bytes arrived. An independently authenticated mirror has not been identified."
+      "attempt_evidence": "results/final_data_completion/source_checks/D01_mat_download_attempts.json | results/final_data_completion/source_checks/D01_reactzyme_original_source_availability.json",
+      "reason": "The original publisher and linked Drive file were identified. The range probe and the legacy public download endpoint both timed out before any bytes arrived. An independently authenticated mirror has not been identified. The official Git tree contains no checkpoint. The maintainer describes the original masked-input-node checkpoint in issue 11 without providing another link."
+    },
+    {
+      "dataset_id": "D01",
+      "expected_files": 1,
+      "actual_files": 0,
+      "attempt_evidence": "results/final_data_completion/source_checks/D01_reactzyme_original_source_availability.json",
+      "resource": "ReactZyme original training negative archive",
+      "status": "not_public_by_author",
+      "official_link": "https://github.com/WillHua127/ReactZyme/issues/1#issuecomment-2424193573",
+      "reason": "Repository owner explicitly states the original negative dataset was not uploaded. Test label construction only uses released positives."
+    },
+    {
+      "dataset_id": "D01",
+      "expected_files": 1,
+      "actual_files": 0,
+      "attempt_evidence": "results/final_data_completion/source_checks/D01_reactzyme_original_source_availability.json",
+      "resource": "ReactZyme directed split-mapping metadata",
+      "status": "awaiting_author_source",
+      "official_link": "https://github.com/WillHua127/ReactZyme/issues/4#issuecomment-2581224920",
+      "reason": "Repository owner offered the original mapping by email in issue 4. No public attachment containing the mapping was identified. Prepared strict directed inputs remain a subset."
+    },
+    {
+      "dataset_id": "D01",
+      "expected_files": 1,
+      "actual_files": 0,
+      "attempt_evidence": "results/final_data_completion/source_checks/D01_reactzyme_original_source_availability.json",
+      "resource": "ReactZyme trained retrieval checkpoints",
+      "status": "no_public_release_located",
+      "official_link": "https://github.com/WillHua127/ReactZyme/issues/5",
+      "reason": "The Zenodo versions and verified source ZIP contain no task-trained checkpoint. The GitHub release list is empty and the public question on trained weights has no reply."
+    },
+    {
+      "dataset_id": "D01",
+      "resource": "D01_ReactZyme_source_c4d1554640a01e5b8ae8e2de716b452ce93b1bc6.zip",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "publisher_verified",
+      "expected_bytes": 334734,
+      "local_bytes": 334734,
+      "sha256": "d9148b9239089a94be21db125610ef47ec5205d823aaac22e706b7d41fa2b9c7",
+      "local_path": "results/final_data_completion/source_checks/D01_ReactZyme_source_c4d1554640a01e5b8ae8e2de716b452ce93b1bc6.zip",
+      "official_link": "https://codeload.github.com/WillHua127/ReactZyme/zip/c4d1554640a01e5b8ae8e2de716b452ce93b1bc6",
+      "extraction_state": "archive_in_place",
+      "verification": "CRC and 28 publisher Git blobs verified",
+      "attempt_evidence": "results/final_data_completion/reactzyme_original_split_receipt.json"
+    },
+    {
+      "dataset_id": "D01",
+      "resource": "D01_zenodo_original_record.json",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "publisher_verified",
+      "expected_bytes": 6834,
+      "local_bytes": 6834,
+      "sha256": "9bf567fff5db0d3b6eaa74c9af686ab24856aed4ade321d669b5fafb557b2446",
+      "local_path": "results/final_data_completion/source_checks/D01_zenodo_original_record.json",
+      "official_link": "https://zenodo.org/records/11494913",
+      "extraction_state": "standalone",
+      "verification": "Original Zenodo record parsed and shared file MD5 checksums verified",
+      "attempt_evidence": "results/final_data_completion/reactzyme_original_split_receipt.json"
     }
   ],
   "file_inventory_selector": "D01",

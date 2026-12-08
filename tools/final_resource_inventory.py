@@ -14,6 +14,7 @@ from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUT
                                        get_cyp_references, protein_lots, verified_lot_certificates)
 from tools.final_resource_organizyme import RECEIPT as ORGANIZYME_RELEASE
 from tools.final_resource_ppest import CSIRO_API
+from tools.final_resource_reactzyme_splits import RECEIPT as REACTZYME_SPLITS_RECEIPT
 
 
 PUBLIC = {'D01': 'https://zenodo.org/records/13635807',
@@ -32,8 +33,11 @@ ESMC_POCKET_AUDIT = OUTPUT / 'enzymecage_d03_esmc_pocket_audit.json'
 KOJIBIOSE_CLASSIFIER = OUTPUT / 'enzymecage_d03_kojibiose_classifier_audit.json'
 REACTZYME_ASSETS = SOURCE_CHECKS / 'D01_reactzyme_pretrained_assets.json'
 REACTZYME_MAT = SOURCE_CHECKS / 'D01_mat_download_attempts.json'
+REACTZYME_AVAILABILITY = SOURCE_CHECKS / 'D01_reactzyme_original_source_availability.json'
 ESIBANK_RELEASE_AUDIT = SOURCE_CHECKS / 'D04_zenodo_release_audit.json'
 ESIBANK_SUPPLEMENT_RECEIPT = SOURCE_CHECKS / 'D04_publisher_supplements.json'
+RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed',
+                          'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'}
 RECHECK_PROBES_BY_RESOURCE = {
     'Black et al. RSC supplementary PDF': ('RSC_publisher_',),
     'A15_gentest_catalog.pdf': ('A15_Corning_',),
@@ -481,10 +485,31 @@ def reconcile_reactzyme_resources(resources):
                 'reason': '' if verified else 'Published payload kept as partial bytes; see attempted transfers',
                 'attempt_evidence': rel(REACTZYME_ASSETS)})
     mat = load(REACTZYME_MAT, {})
+    availability = load(REACTZYME_AVAILABILITY, {})
     if mat:
+        evidence, reason = rel(REACTZYME_MAT), mat['reason']
+        if availability:
+            evidence += ' | ' + rel(REACTZYME_AVAILABILITY)
+            reason += ' ' + availability['mat_followup']
         resources.append({'dataset_id': 'D01', 'resource': 'MAT original pretrained_weights.pt',
             'official_link': mat['official_link'], 'status': 'blocked_network', 'expected_files': 1, 'actual_files': 0,
-            'attempt_evidence': rel(REACTZYME_MAT), 'reason': mat['reason']})
+            'attempt_evidence': evidence, 'reason': reason})
+    for item in availability.get('resources', []):
+        resources.append({'dataset_id': 'D01', 'expected_files': 1, 'actual_files': 0,
+                          'attempt_evidence': rel(REACTZYME_AVAILABILITY), **item})
+    split_receipt = load(REACTZYME_SPLITS_RECEIPT, {})
+    if split_receipt:
+        for item, validation in (
+                (split_receipt['source'], f"CRC and {split_receipt['source']['git_blobs_verified']} publisher Git blobs verified"),
+                (split_receipt['original_zenodo_metadata'], 'Original Zenodo record parsed and shared file MD5 checksums verified')):
+            path = ROOT / item['local_path']
+            if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+                raise ValueError(f'ReactZyme source differs from its split preparation receipt: {path.name}')
+            resources.append({'dataset_id': 'D01', 'resource': path.name, 'expected_files': 1, 'actual_files': 1,
+                'status': 'publisher_verified', 'expected_bytes': item['bytes'], 'local_bytes': item['bytes'],
+                'sha256': item['sha256'], 'local_path': item['local_path'], 'official_link': item['official_link'],
+                'extraction_state': 'archive_in_place' if path.suffix == '.zip' else 'standalone',
+                'verification': validation, 'attempt_evidence': rel(REACTZYME_SPLITS_RECEIPT)})
 
 
 def reconcile_reactzyme_publication(resources):
@@ -882,6 +907,20 @@ def readiness():
             'required_inputs': 'Original MAT upstream pretrained_weights.pt and the released ReactZyme featurizer',
             'input_status': 'blocked_original_weight_transfer', 'earlier_assays_with_recorded_results': 0,
             'new_model_inference_executed': False, 'reason': 'The publisher Drive transfer returned no bytes on both routes.'})
+    reactzyme_splits = load(REACTZYME_SPLITS_RECEIPT, {})
+    if reactzyme_splits:
+        total = 0
+        for split in reactzyme_splits['splits'].values():
+            matrix = split['positive_matrix']
+            if digest(ROOT / matrix['local_path']) != matrix['sha256']:
+                raise ValueError('ReactZyme positive label matrix differs from the verified author split')
+            total += split['published_test_rows']
+        result.append({'dataset_id': 'D01', 'method': 'ReactZyme author retrieval evaluation',
+            'required_inputs': 'author split, trained retrieval checkpoint, benchmark protein and molecule embeddings',
+            'input_status': 'official_test_labels_prepared_model_inputs_incomplete',
+            'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': False,
+            'reason': f'All three splits verified with {total:,} published test rows. Benchmark embeddings and '
+                      'the trained retrieval checkpoints remain missing.'})
     native = load(OUTPUT / 'cypstrate_native_receipt.json', {})
     if native.get('native_inference_executed'):
         predictions = OUTPUT / 'cypstrate_native_holdout_subset.csv'
@@ -944,7 +983,7 @@ def main():
     by_dataset = defaultdict(list)
     for row in resources:
         by_dataset[row['dataset_id']].append(row)
-    misses = [r for r in resources if r['status'] in {'blocked_network', 'range_verified_incomplete', 'source_transfer_failed'}]
+    misses = [r for r in resources if r['status'] in RESOURCE_REVIEW_STATES]
     reactzyme = load(ROOT / 'results/p0_public_benchmarks/reactzyme_baseline.json', {})
     native_meta = {
         'D01': ' / '.join(f"{key.removesuffix('.zip')}={value['positive_test_rows']:,}" for key, value in reactzyme.get('splits', {}).items()),
@@ -978,6 +1017,9 @@ def main():
                 f"文献提供编号 {counts_by_evidence.get('publication_provided_accession', 0):,}，"
                 f"明确来源并有附注 {counts_by_evidence.get('database_marks_explicit_with_additional_notes', 0):,}，"
                 f"数据库推断 {counts_by_evidence.get('inferred_by_database', 0):,}。见逐条证据审计。")
+        if d == 'D01' and load(REACTZYME_AVAILABILITY, {}):
+            dataset_record['D01 未公开或待提供项'] = sum(state_counts[s] for s in (
+                'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'))
         records.append(dataset_record)
         folder = OUTPUT / 'dataset_manifests'
         folder.mkdir(exist_ok=True)
@@ -1084,6 +1126,24 @@ def main():
             '复现时将官方 CSV、统计 JSON 和四页化合物 JSON 保存至回执列出的相对路径，'
             '执行 `python -m tools.final_resource_organizyme` 核对已准备的历史数据及下载文件。',
             '`source_checks/B03_official_release_receipt.json` 保留官方下载入口、SHA-256 和核对结果。', ''])
+    reactzyme_splits = load(REACTZYME_SPLITS_RECEIPT, {})
+    if reactzyme_splits:
+        splits = reactzyme_splits['splits']
+        report.extend(['## D01 ReactZyme 作者版本和测试标签', '',
+            f"原版源码 ZIP 已下载并校验 {reactzyme_splits['source']['git_blobs_verified']} 个 Git 对象和全部文件 CRC。"
+            '两个 Zenodo 版本的 9 个共有文件均通过官方 MD5，当前版本另外提供 `saprot_seq.pt`。',
+            '三个官方测试划分已生成稀疏阳性矩阵，保存在 `model_inputs/D01/`。其余矩阵格保留未标注状态。'
+            '以下按作者的原始分子袋表示统计。', '',
+            '| 划分 | 原始测试行 | 唯一阳性配对 | 跨训练与测试的精确配对 | 共同蛋白序列 | 共同分子袋 |',
+            '|---|---:|---:|---:|---:|---:|',
+            *(f"| {name} | {s['published_test_rows']:,} | {s['positive_matrix']['positives']:,} | "
+              f"{s['exact_native_pair_overlap']:,} | {s['exact_sequence_overlap']:,} | {s['exact_author_molecular_bag_overlap']:,} |"
+              for name, s in splits.items()), '',
+            '原版检索代码会读取未发布的负例文件，评价矩阵只使用测试阳性。准备矩阵时直接读取发布方阳性文件。'
+            '作者称原始负例未上传，并曾提出通过邮件分享反应方向元数据。'
+            '官方测试的原始研究模型权重和全套嵌入还未取得，未运行正式评分。',
+            '文件校验和可复现输入见 `reactzyme_original_split_receipt.json`。'
+            '来源查证见 `source_checks/D01_reactzyme_original_source_availability.json`。', ''])
     if run.get('A02_added_substrate_structures'):
         a02 = load(OUTPUT / 'a02_structure_reconciliation_receipt.json')
         report.extend(['## A02 Huang 2015 底物结构恢复', '',

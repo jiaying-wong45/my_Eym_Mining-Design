@@ -1,0 +1,109 @@
+{
+  "source": {
+    "local_path": "results/final_data_completion/source_checks/D01_ReactZyme_source_c4d1554640a01e5b8ae8e2de716b452ce93b1bc6.zip",
+    "bytes": 334734,
+    "sha256": "d9148b9239089a94be21db125610ef47ec5205d823aaac22e706b7d41fa2b9c7",
+    "official_link": "https://codeload.github.com/WillHua127/ReactZyme/zip/c4d1554640a01e5b8ae8e2de716b452ce93b1bc6",
+    "git_commit": "c4d1554640a01e5b8ae8e2de716b452ce93b1bc6",
+    "git_blobs_verified": 28
+  },
+  "original_zenodo_metadata": {
+    "local_path": "results/final_data_completion/source_checks/D01_zenodo_original_record.json",
+    "bytes": 6834,
+    "sha256": "9bf567fff5db0d3b6eaa74c9af686ab24856aed4ade321d669b5fafb557b2446",
+    "official_link": "https://zenodo.org/records/11494913"
+  },
+  "files_with_matching_publisher_md5_in_both_releases": {
+    "molecule_vocab.pkl": "md5:5a64bef090335f884a767006867d64cf",
+    "reaction_smi_split.zip": "md5:2d9f4e6c78d8daf5752cc2a5ae2bef0d",
+    "uniprot_molecules.tsv": "md5:a669647f418bf54dc7c5d0059c2b2a09",
+    "deepchem_vocab.txt": "md5:95ca5f1d57a4a7a82bb3cca0ad742e9c",
+    "cleaned_uniprot_rhea.tsv": "md5:669bdd627c946114e87f06bffb4f33d9",
+    "uniprot_rhea.tsv": "md5:5b9d384c96a597680b140c3a333f1600",
+    "rhea_molecules.tsv": "md5:cb5a575a08954f6d28311b9a4bef52fe",
+    "enzyme_smi_split.zip": "md5:e351fdb85830968fc9abe933c39f9eda",
+    "time_split.zip": "md5:c437435a239326c157e1d20f00d8e00e"
+  },
+  "files_only_in_current_release": [
+    "saprot_seq.pt"
+  ],
+  "label_scope": "Known positive test coordinates only. Other cells are unlabelled.",
+  "splits": {
+    "time_split": {
+      "archive_sha256": "ce41bf52341c378c52dd3e618fdfd6d762dd953576a8b1b03652847940463000",
+      "publisher_md5": "md5:c437435a239326c157e1d20f00d8e00e",
+      "source_members": [
+        "positive_train_val_time.pt",
+        "positive_test_time.pt"
+      ],
+      "published_train_validation_rows": 166175,
+      "published_test_rows": 12287,
+      "source_row_index_overlap": 12287,
+      "exact_raw_pair_overlap": 0,
+      "exact_native_pair_overlap": 0,
+      "exact_sequence_overlap": 34,
+      "exact_author_molecular_bag_overlap": 2634,
+      "test_rows_with_author_wildcard_replacement": 0,
+      "positive_matrix": {
+        "local_path": "results/final_data_completion/model_inputs/D01/time_split_positive_labels.npz",
+        "bytes": 760422,
+        "sha256": "26b74af316563576b11cd660c44feb6201e202fafddc2d22366922595e3b806c",
+        "unique_proteins": 12277,
+        "unique_author_molecular_bags": 2634,
+        "positives": 12287,
+        "unlabelled_cells": 32325331
+      }
+    },
+    "enzyme_smi_split": {
+      "archive_sha256": "80e00f03c8d934af20cab872c9b1df00f093c47524a00b1af8d7743d91841312",
+      "publisher_md5": "md5:e351fdb85830968fc9abe933c39f9eda",
+      "source_members": [
+        "positive_train_val_seq_smi.pt",
+        "positive_test_seq_smi.pt"
+      ],
+      "published_train_validation_rows": 169724,
+      "published_test_rows": 8739,
+      "source_row_index_overlap": 8739,
+      "exact_raw_pair_overlap": 0,
+      "exact_native_pair_overlap": 0,
+      "exact_sequence_overlap": 3,
+      "exact_author_molecular_bag_overlap": 1573,
+      "test_rows_with_author_wildcard_replacement": 0,
+      "positive_matrix": {
+        "local_path": "results/final_data_completion/model_inputs/D01/enzyme_smi_split_positive_labels.npz",
+        "bytes": 526473,
+        "sha256": "390643eb5f40041a44d2dee310188a85a546734f22a3ae8221decdff90b0edf8",
+        "unique_proteins": 8734,
+        "unique_author_molecular_bags": 1573,
+        "positives": 8739,
+        "unlabelled_cells": 13729843
+      }
+    },
+    "reaction_smi_split": {
+      "archive_sha256": "7e260ad1e6c56c24da31f7ea3e6786b72fd1bc8b3659c89b6ac224bf5eb78e01",
+      "publisher_md5": "md5:2d9f4e6c78d8daf5752cc2a5ae2bef0d",
+      "source_members": [
+        "positive_train_val_mol_smi.pt",
+        "positive_test_mol_smi.pt"
+      ],
+      "published_train_validation_rows": 163771,
+      "published_test_rows": 14692,
+      "source_row_index_overlap": 14692,
+      "exact_raw_pair_overlap": 0,
+      "exact_native_pair_overlap": 0,
+      "exact_sequence_overlap": 12,
+      "exact_author_molecular_bag_overlap": 0,
+      "test_rows_with_author_wildcard_replacement": 0,
+      "positive_matrix": {
+        "local_path": "results/final_data_completion/model_inputs/D01/reaction_smi_split_positive_labels.npz",
+        "bytes": 761201,
+        "sha256": "988080ced2be195e135b4d27a19975acd390a80575e04710849b6c6583c90151",
+        "unique_proteins": 14688,
+        "unique_author_molecular_bags": 386,
+        "positives": 14689,
+        "unlabelled_cells": 5654879
+      }
+    }
+  },
+  "native_benchmark_inference_executed": false
+}
