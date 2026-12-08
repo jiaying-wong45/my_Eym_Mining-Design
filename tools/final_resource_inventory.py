@@ -745,6 +745,7 @@ def readiness():
     cage = load(cage_audit_receipt(), {})
     cage_loads = sum(row.get('strict_native_load', False) for row in cage.get('checkpoints', []))
     orphan = load(OUTPUT / 'orphan_335_candidate_run.json', {})
+    pocket_order = load(OUTPUT / 'enzymecage_pocket_order_audit.json', {})
     if orphan and digest(ROOT / orphan['output']) != orphan['output_sha256']:
         raise ValueError('Generated Orphan-335 candidate table differs from the completed run receipt')
     result = []
@@ -768,6 +769,11 @@ def readiness():
                        "The configured protein GVP and ESM-C caches are absent from the official dataset ZIP.")
                 if dataset == 'D02' and orphan:
                     why += f" The author candidate generator produced {orphan['candidate_rows']:,} rows for all 335 queries."
+                if pocket_order:
+                    status = pocket_order['benchmarks'][dataset]
+                    why += (f" Rebuilt GVP and exact pocket positions are available for "
+                            f"{status['pair_rows_with_exact_pocket_mapping']:,}/{status['pair_rows_in_scope']:,} input rows. "
+                            "ESM-C protein and pocket embeddings remain uncomputed.")
             elif dataset == 'B02' or all(r['status'] == 'not_applicable' for r in old):
                 state, why = 'not_applicable_to_original_evaluation', old[0]['reason']
             elif method == 'R1' and dataset in p0_inputs:
@@ -914,6 +920,8 @@ def main():
     special_queries = load(OUTPUT / 'public_benchmark_query_preparation.json', {}).get('datasets', {})
     cage = load(cage_audit_receipt(), {})
     orphan = load(OUTPUT / 'orphan_335_candidate_run.json', {})
+    pocket_graph = load(OUTPUT / 'enzymecage_pocket_feature_run.json', {})
+    pocket_order = load(OUTPUT / 'enzymecage_pocket_order_audit.json', {})
     spectra_verified = next((row for row in resources if row['dataset_id'] == 'A15'
                              and row['status'] == 'publisher_verified'
                              and row.get('verification', '').endswith('ZIP member CRCs')), None)
@@ -1053,7 +1061,28 @@ def main():
     if esm.get('status') == 'publisher_verified':
         report.extend([f"已取得用于生成上述蛋白特征的旧版 ESM-C 600M 原版权重，"
                        f"校验了全部 {esm['publisher_bytes']:,} 字节和发布者 SHA-256。"
-                       '模型权重到位，D02 和 D03 的蛋白特征缓存仍须生成。', ''])
+                       'ESM-C 全序列和口袋嵌入仍待计算。', ''])
+    token_audit = load(OUTPUT / 'esmc_author_token_alignment.json', {})
+    if token_audit:
+        if token_audit['source_sha256'] != esm.get('publisher_sha256'):
+            raise ValueError('ESM-C runtime proof refers to different downloaded weights')
+        report.extend([f"原版 ESM {token_audit['versions']['esm']} 在 CPU 用原版权重完成合成输入前向。"
+                       f"输入 {token_audit['synthetic_sequence_length']} 个残基时返回 "
+                       f"{token_audit['embedding_shape'][1]} 行嵌入，首尾各有一个特殊标记。"
+                       '口袋坐标表使用零基序列位置，映射到原始嵌入表时须加 1。', ''])
+    if pocket_graph:
+        report.extend(['## D02 和 D03 口袋结构特征', '',
+            f"审计了两套输入合并后的 {pocket_graph['unique_uid_sequence_records']:,} 条独立编号–序列记录。"
+            f"在本机 CPU 用作者的 PDB 读取器和原版 GVP 图代码生成并核验 "
+            f"{pocket_graph['GVP_graphs_verified']:,} 个图。每个分片的校验值及缺失状态均可复核。", ''])
+        if pocket_order:
+            for dataset, panel in pocket_order['benchmarks'].items():
+                report.append(f"- {dataset} 的 {panel['pair_rows_with_exact_pocket_mapping']:,}/"
+                              f"{panel['pair_rows_in_scope']:,} 行已有严格匹配的口袋位置，"
+                              f"其中 {panel['exact_added_by_order_reconciliation']:,} 条独立编号–序列记录通过顺序核对恢复。")
+            report.extend(['', '重排仅用于作者残基编号集合相同且坐标和残基编码与已保存 GVP 节点一致的记录。'
+                           '原始图与发布序列保持原样，特征重建来自发布结构。'
+                           '完整的 ESM-C 嵌入和正式预测仍未运行。', ''])
     if orphan:
         posthoc = orphan['posthoc']
         report.extend(['## D02 作者候选生成实际运行', '',

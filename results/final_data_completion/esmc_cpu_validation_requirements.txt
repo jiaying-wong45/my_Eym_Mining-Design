@@ -1,0 +1,14 @@
+# Optional. After the EnzymeCAGE CPU stack, install these versions with pip install --no-deps -r.
+biotite==0.41.2
+brotli==1.2.1
+cloudpathlib==0.26.0
+einops==0.8.2
+esm==3.1.1
+huggingface_hub==0.36.2
+msgpack==1.2.4
+msgpack-numpy==0.4.8
+regex==2026.12.6
+safetensors==0.8.0
+tenacity==9.2.1
+tokenizers==0.20.3
+transformers==4.46.3

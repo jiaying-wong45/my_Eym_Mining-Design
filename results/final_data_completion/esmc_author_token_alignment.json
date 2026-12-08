@@ -1,0 +1,21 @@
+{
+  "source_sha256": "8ef856e1a237ee3f995442df997a962e70057faadecf38fc0c8561bd3c2f4324",
+  "versions": {
+    "esm": "3.1.1",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.46.3"
+  },
+  "device": "cpu",
+  "native_checkpoint_tensors_loaded": 368,
+  "synthetic_forward_executed": true,
+  "synthetic_sequence_length": 9,
+  "embedding_shape": [
+    1,
+    11,
+    1152
+  ],
+  "leading_special_token_rows": 1,
+  "trailing_special_token_rows": 1,
+  "zero_based_residue_to_raw_embedding_offset": 1,
+  "benchmark_embeddings_computed": false
+}
