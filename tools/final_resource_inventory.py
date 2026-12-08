@@ -438,6 +438,19 @@ def current_resources():
 
 
 def reconcile_catnip_resources(resources):
+    split_path = SOURCE_CHECKS / 'A12_pinned_split_receipt.json'
+    for split in load(split_path, {}).get('records', []):
+        if not split.get('official_git_blob_download_verified'):
+            continue
+        path = ROOT / split['local_path']
+        if path.stat().st_size != split['bytes'] or digest(path) != split['sha256']:
+            raise ValueError(f'Downloaded CATNIP split differs from the verification receipt: {path.name}')
+        resources.append({'dataset_id': 'A12', 'resource': split['file'], 'official_link': split['official_git_blob_api_url'],
+            'local_path': rel(path), 'local_bytes': split['bytes'], 'expected_bytes': split['bytes'],
+            'sha256': split['sha256'], 'publisher_checksum': 'git:' + split['author_git_blob'],
+            'expected_files': 1, 'actual_files': 1, 'status': 'publisher_verified',
+            'verification': 'canonical author Git blob, SHA-256 and byte match to frozen source ZIP member',
+            'extraction_state': 'standalone', 'attempt_evidence': rel(split_path)})
     receipt_path = SOURCE_CHECKS / 'A12_catnip_hub_receipt.json'
     receipt = load(receipt_path, {})
     if not receipt:
@@ -719,11 +732,15 @@ def readiness():
             'reason': f"Native CPU results for {halos_native['scored_rows']} L-tryptophan holdout pairs; both full benchmark evaluations remain unrun"})
     catnip = load(SOURCE_CHECKS / 'A12_catnip_hub_receipt.json', {})
     if catnip:
+        catnip_runtime = load(OUTPUT / 'catnip_author_runtime_audit.json', {})
         result.append({'dataset_id': 'A12', 'method': 'CATNIP (author release)',
             'required_inputs': 'pinned author model assets and code, compatible runtime and author evaluation inputs',
-            'input_status': 'verified_author_assets_only',
+            'input_status': 'native_ranker_cpu_smoke_passed' if catnip_runtime else 'verified_author_assets_only',
             'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': False,
-            'reason': 'Current distribution verified by file checksums; runtime and official split inference remain unverified'})
+            'reason': ('The original ranker passed a CPU numerical smoke test. The released research script uses labeled '
+                       'test-fold neighbors for candidate construction; independent assay inference remains unrun.'
+                       if catnip_runtime else
+                       'Current distribution verified by file checksums; runtime and official split inference remain unverified')})
     write_csv(OUTPUT / 'dataset_method_readiness.csv', result)
     write_csv(OUTPUT / 'model_dependency_manifest.csv', result)
     return result
@@ -813,6 +830,7 @@ def main():
     followup = load(SOURCE_CHECKS / 'A14_A15_publisher_followup.json', {})
     pmc_downloads = load(SOURCE_CHECKS / 'pmc_cloud_download_receipt.json', [])
     catnip_hub = load(SOURCE_CHECKS / 'A12_catnip_hub_receipt.json', {})
+    catnip_runtime = load(OUTPUT / 'catnip_author_runtime_audit.json', {})
     ppest = load(OUTPUT / 'b01_csiro_release_verification.json', {})
     a04_source = load(OUTPUT / 'a04_ordinal_reconciliation_receipt.json', {})
     special_queries = load(OUTPUT / 'public_benchmark_query_preparation.json', {}).get('datasets', {})
@@ -889,9 +907,20 @@ def main():
             f"作者当前发布目录的 {catnip_hub['current_release_files_verified']} 个文件全部核验。"
             '其中 3 张实验表复用本地原始归档，其余文件从固定版本的公开镜像获取。'
             f"另外取回并校验了 {catnip_hub['historical_files_verified']} 个历史版底物表，包括作者曾从当前目录移除的 2025 年版。"
-            '表格已通过 ZIP 成员 CRC 校验，模型资产仅做文件完整性检查。', '',
+            '表格已通过 ZIP 成员 CRC 校验。', '',
             '官方入口直连重置、镜像传输和发布校验值均保存在 `source_checks/A12_catnip_hub_receipt.json` 及关联的传输日志。'
             '两份历史表单独保存，实验序列、标签、划分和正式评价的模型运行状态均沿用当前冻结版本。', ''])
+    if catnip_runtime:
+        split = catnip_runtime['split']
+        ranker = catnip_runtime['native_ranker']
+        report.extend(['## A12 原始划分与 CATNIP 运行核验', '',
+            f"从作者 Git 对象 API 下载并核验 {catnip_runtime['official_split_api_downloads_verified']} 张划分表。"
+            f"训练、测试分别包含 {split['saved_train_rows']} 和 {split['saved_test_rows']} 个底物，"
+            f"原始编号和 SMILES 的交集分别为 {split['saved_substrate_id_overlap']} 和 {split['saved_exact_smiles_overlap']}。"
+            f"公开实验脚本中 {split['script_test_queries_using_labeled_test_neighbors']} 个测试查询使用带已知关联的同分区邻居构造候选，"
+            '单独记录这一流程，独立留出评估仍待开展。', '',
+            f"使用公开发布的 CatBoost 权重在 CPU 上通过 {ranker['synthetic_probe_vectors']} 组数值兼容测试。"
+            '没有运行实验酶与底物配对的预测。环境、源码哈希、划分和检查点证据见 `catnip_author_runtime_audit.json`。', ''])
     if ppest:
         b01_reads = run['B01_thermal_assays_mapped_to_known_target']
         b01_summary = run['B01_summary_replicate_counts_reproduced']

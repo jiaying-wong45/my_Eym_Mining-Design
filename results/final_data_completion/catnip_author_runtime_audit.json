@@ -1,0 +1,82 @@
+{
+  "sources_sha256": {
+    "0219_train.csv": "07dfe4ff8bb526c4f3b86006a4ada37a4779afee4b69437aea01c5d9b035e636",
+    "0219_test.csv": "7c5ab7320e6511b7abecdbf993de88ca59737babc038b4ff3cef655adca3fe93",
+    "features.csv": "df804b56dd87c50dbc4340029bcdcde33458f8c480cdfb60c1e09bbd9f7dbbf2",
+    "reaction_table.csv": "ac7690417a85115c8ea6893dc7dc692492279b7688ea0af70f0d523e371995d4",
+    "utils.py": "1c247c9e61e27b99f71954e1dc6d09a1a1a0858c82848bf7bb2fd0ff6279a082",
+    "evaluate.py": "8148152be46fe2c2a30052f20fc49d8114c61453891ca23e85872f36d6574b27"
+  },
+  "official_split_api_downloads_verified": 2,
+  "versions": {
+    "catboost": "1.2.8",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "python": "3.12.14"
+  },
+  "split": {
+    "feature_rows": 462,
+    "eligible_feature_rows": 458,
+    "saved_train_rows": 229,
+    "saved_test_rows": 229,
+    "saved_exact_smiles_overlap": 0,
+    "saved_substrate_id_overlap": 0,
+    "script_train_matches_saved_id_set": true,
+    "script_test_matches_saved_id_set": true,
+    "script_test_train_id_overlap": 0,
+    "author_interaction_table_rows": 356,
+    "script_test_queries_with_global_interaction_records": 65,
+    "script_test_queries_using_labeled_test_neighbors": 65,
+    "script_neighbor_slots": 650,
+    "script_other_test_substrate_neighbor_slots": 650,
+    "released_experimental_flags": {
+      "CS_Training": {
+        "marked": 141,
+        "blank": 215
+      },
+      "CS_Test": {
+        "blank": 276,
+        "marked": 80
+      },
+      "Model_Training": {
+        "blank": 196,
+        "marked": 160
+      },
+      "Model_Test": {
+        "blank": 250,
+        "marked": 106
+      },
+      "Observed": {
+        "blank": 130,
+        "marked": 226
+      },
+      "Proposed?": {
+        "blank": 339,
+        "marked": 17
+      }
+    },
+    "uses_global_interactions_for_neighbor_candidate_construction": true,
+    "thresholds_or_labels_changed": false
+  },
+  "native_ranker": {
+    "source_sha256": "f9cd552d4d34bbed9f1d23d5cebe823c73313f9522c2f89aea0d88bddba33545",
+    "device": "CPU",
+    "trees": 50,
+    "feature_names": [
+      "AS %",
+      "distance",
+      "neighbor_pca_0",
+      "neighbor_pca_1",
+      "neighbor_pca_2",
+      "neighbor_pca_3",
+      "neighbor_pca_4"
+    ],
+    "synthetic_probe_vectors": 3,
+    "synthetic_outputs_finite": true,
+    "synthetic_score_sha256": "5ae2067f3b28dbc5520fc0c4da583c7995e2997d11d5077bb510e5bd0adae3be",
+    "enzyme_substrate_predictions_executed": false,
+    "publisher_pickle_loaded": false
+  },
+  "formal_holdout_evaluation_executed": false
+}

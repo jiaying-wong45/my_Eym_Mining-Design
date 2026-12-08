@@ -1,0 +1,122 @@
+[
+  {
+    "resource": "A04_rsc_supplement",
+    "snapshot": "CC-MAIN-2026-44",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2026-44-index?url=pubs.rsc.org%2Fsuppdata%2Fc4%2Fcc%2Fc4cc06021k%2Fc4cc06021k1.pdf&output=json&filter=status%3A200",
+    "http_status": 0,
+    "curl_exit": 28,
+    "records": [],
+    "response_summary": "",
+    "error": "curl: (28) Operation timed out after 7572 milliseconds with 0 bytes received"
+  },
+  {
+    "resource": "A04_rsc_supplement",
+    "snapshot": "CC-MAIN-2025-51",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2025-51-index?url=pubs.rsc.org%2Fsuppdata%2Fc4%2Fcc%2Fc4cc06021k%2Fc4cc06021k1.pdf&output=json&filter=status%3A200",
+    "http_status": 0,
+    "curl_exit": 28,
+    "records": [],
+    "response_summary": "",
+    "error": "curl: (28) Operation timed out after 7560 milliseconds with 0 bytes received"
+  },
+  {
+    "resource": "A04_rsc_supplement",
+    "snapshot": "CC-MAIN-2024-51",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=pubs.rsc.org%2Fsuppdata%2Fc4%2Fcc%2Fc4cc06021k%2Fc4cc06021k1.pdf&output=json&filter=status%3A200",
+    "http_status": 0,
+    "curl_exit": 28,
+    "records": [],
+    "response_summary": "",
+    "error": "curl: (28) Operation timed out after 7568 milliseconds with 0 bytes received"
+  },
+  {
+    "resource": "A04_rsc_supplement",
+    "snapshot": "CC-MAIN-2023-50",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2023-50-index?url=pubs.rsc.org%2Fsuppdata%2Fc4%2Fcc%2Fc4cc06021k%2Fc4cc06021k1.pdf&output=json&filter=status%3A200",
+    "http_status": 0,
+    "curl_exit": 28,
+    "records": [],
+    "response_summary": "",
+    "error": "curl: (28) Operation timed out after 7573 milliseconds with 0 bytes received"
+  },
+  {
+    "resource": "A04_rsc_supplement",
+    "snapshot": "CC-MAIN-2020-50",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2020-50-index?url=pubs.rsc.org%2Fsuppdata%2Fc4%2Fcc%2Fc4cc06021k%2Fc4cc06021k1.pdf&output=json&filter=status%3A200",
+    "http_status": 0,
+    "curl_exit": 28,
+    "records": [],
+    "response_summary": "",
+    "error": "curl: (28) Operation timed out after 7572 milliseconds with 0 bytes received"
+  },
+  {
+    "resource": "A04_rsc_supplement",
+    "snapshot": "CC-MAIN-2017-51",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2017-51-index?url=pubs.rsc.org%2Fsuppdata%2Fc4%2Fcc%2Fc4cc06021k%2Fc4cc06021k1.pdf&output=json&filter=status%3A200",
+    "http_status": 0,
+    "curl_exit": 28,
+    "records": [],
+    "response_summary": "",
+    "error": "curl: (28) Operation timed out after 7572 milliseconds with 0 bytes received"
+  },
+  {
+    "resource": "A15_Corning_PDF",
+    "snapshot": "CC-MAIN-2026-44",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2026-44-index?url=www.corning.com%2Fcontent%2Fdam%2Fcorning%2Fmedia%2Fjp%2Fcls%2Fdocuments%2Fjp-literature%2Fjp_info%2Fcorning_gentest_discon_20230228.pdf&output=json&filter=status%3A200",
+    "http_status": 503,
+    "curl_exit": 0,
+    "records": [],
+    "response_summary": "<html>\n<head><title>503 Service Temporarily Unavailable</title></head>\n<body>\n<center><h1>503 Service Temporarily Unavailable</h1></center>\n<hr><center>nginx/1.31.10</center>\n</body>\n</html>\n",
+    "error": ""
+  },
+  {
+    "resource": "A15_Corning_PDF",
+    "snapshot": "CC-MAIN-2025-51",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2025-51-index?url=www.corning.com%2Fcontent%2Fdam%2Fcorning%2Fmedia%2Fjp%2Fcls%2Fdocuments%2Fjp-literature%2Fjp_info%2Fcorning_gentest_discon_20230228.pdf&output=json&filter=status%3A200",
+    "http_status": 504,
+    "curl_exit": 0,
+    "records": [],
+    "response_summary": "<html>\n<head><title>504 Gateway Time-out</title></head>\n<body>\n<center><h1>504 Gateway Time-out</h1></center>\n<hr><center>nginx/1.31.10</center>\n</body>\n</html>\n",
+    "error": ""
+  },
+  {
+    "resource": "A15_Corning_PDF",
+    "snapshot": "CC-MAIN-2024-51",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=www.corning.com%2Fcontent%2Fdam%2Fcorning%2Fmedia%2Fjp%2Fcls%2Fdocuments%2Fjp-literature%2Fjp_info%2Fcorning_gentest_discon_20230228.pdf&output=json&filter=status%3A200",
+    "http_status": 503,
+    "curl_exit": 0,
+    "records": [],
+    "response_summary": "<html>\n<head><title>503 Service Temporarily Unavailable</title></head>\n<body>\n<center><h1>503 Service Temporarily Unavailable</h1></center>\n<hr><center>nginx/1.31.10</center>\n</body>\n</html>\n",
+    "error": ""
+  },
+  {
+    "resource": "A15_Corning_PDF",
+    "snapshot": "CC-MAIN-2023-50",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2023-50-index?url=www.corning.com%2Fcontent%2Fdam%2Fcorning%2Fmedia%2Fjp%2Fcls%2Fdocuments%2Fjp-literature%2Fjp_info%2Fcorning_gentest_discon_20230228.pdf&output=json&filter=status%3A200",
+    "http_status": 504,
+    "curl_exit": 0,
+    "records": [],
+    "response_summary": "<html>\n<head><title>504 Gateway Time-out</title></head>\n<body>\n<center><h1>504 Gateway Time-out</h1></center>\n<hr><center>nginx/1.31.10</center>\n</body>\n</html>\n",
+    "error": ""
+  },
+  {
+    "resource": "A15_Corning_PDF",
+    "snapshot": "CC-MAIN-2020-50",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2020-50-index?url=www.corning.com%2Fcontent%2Fdam%2Fcorning%2Fmedia%2Fjp%2Fcls%2Fdocuments%2Fjp-literature%2Fjp_info%2Fcorning_gentest_discon_20230228.pdf&output=json&filter=status%3A200",
+    "http_status": 503,
+    "curl_exit": 0,
+    "records": [],
+    "response_summary": "<html>\n<head><title>503 Service Temporarily Unavailable</title></head>\n<body>\n<center><h1>503 Service Temporarily Unavailable</h1></center>\n<hr><center>nginx/1.31.10</center>\n</body>\n</html>\n",
+    "error": ""
+  },
+  {
+    "resource": "A15_Corning_PDF",
+    "snapshot": "CC-MAIN-2017-51",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2017-51-index?url=www.corning.com%2Fcontent%2Fdam%2Fcorning%2Fmedia%2Fjp%2Fcls%2Fdocuments%2Fjp-literature%2Fjp_info%2Fcorning_gentest_discon_20230228.pdf&output=json&filter=status%3A200",
+    "http_status": 503,
+    "curl_exit": 0,
+    "records": [],
+    "response_summary": "<html>\n<head><title>503 Service Temporarily Unavailable</title></head>\n<body>\n<center><h1>503 Service Temporarily Unavailable</h1></center>\n<hr><center>nginx/1.31.10</center>\n</body>\n</html>\n",
+    "error": ""
+  }
+]

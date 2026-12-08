@@ -1,0 +1,37 @@
+{
+  "git_tree_hash": "7856b59840c2bd2aeaa156ec3a2826e5d862234d",
+  "records": [
+    {
+      "file": "0219_train.csv",
+      "source_url": "https://raw.githubusercontent.com/gomesgroup/catnip/7856b59840c2bd2aeaa156ec3a2826e5d862234d/data/train_test_split/0219_train.csv",
+      "author_git_blob": "f38d4bfd19fc64a2bc260224d1438a82adb56177",
+      "sha256": "07dfe4ff8bb526c4f3b86006a4ada37a4779afee4b69437aea01c5d9b035e636",
+      "bytes": 108346,
+      "direct_official_download_verified": false,
+      "curl_exit": 56,
+      "error": "curl: (56) Recv failure: Connection was reset",
+      "archive_member": "A12_CATNIP_BioCatSet1/author_processed/train_test_split/0219_train.csv",
+      "local_path": "results/final_data_completion/source_checks/A12_pinned_author_split/0219_train.csv",
+      "official_git_blob_api_url": "https://api.github.com/repos/gomesgroup/catnip/git/blobs/f38d4bfd19fc64a2bc260224d1438a82adb56177",
+      "official_git_blob_download_verified": true,
+      "api_curl_exit": 0,
+      "api_error": ""
+    },
+    {
+      "file": "0219_test.csv",
+      "source_url": "https://raw.githubusercontent.com/gomesgroup/catnip/7856b59840c2bd2aeaa156ec3a2826e5d862234d/data/train_test_split/0219_test.csv",
+      "author_git_blob": "837cd71d914280b309d714834a337ded8cf7e583",
+      "sha256": "7c5ab7320e6511b7abecdbf993de88ca59737babc038b4ff3cef655adca3fe93",
+      "bytes": 107632,
+      "direct_official_download_verified": false,
+      "curl_exit": 56,
+      "error": "curl: (28) Operation timed out after 24012 milliseconds with 0 bytes received\ncurl: (56) Recv failure: Connection was reset",
+      "archive_member": "A12_CATNIP_BioCatSet1/author_processed/train_test_split/0219_test.csv",
+      "local_path": "results/final_data_completion/source_checks/A12_pinned_author_split/0219_test.csv",
+      "official_git_blob_api_url": "https://api.github.com/repos/gomesgroup/catnip/git/blobs/837cd71d914280b309d714834a337ded8cf7e583",
+      "official_git_blob_download_verified": true,
+      "api_curl_exit": 0,
+      "api_error": ""
+    }
+  ]
+}
