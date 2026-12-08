@@ -481,6 +481,14 @@ def reconcile_cage_resources(resources):
             'expected_bytes': checkpoint['size_bytes'], 'publisher_checksum': 'sha256:' + checkpoint['sha256'],
             'verification': 'publisher SHA-256 and all checkpoint ZIP member CRCs',
             'extraction_state': 'standalone checkpoint'})
+    esm_path = SOURCE_CHECKS / 'D02_D03_ESMC_600M_receipt.json'
+    esm = load(esm_path, {})
+    if esm.get('status') == 'publisher_verified':
+        rows.append({'resource': 'ESM-C 600M original compatibility-format weights',
+            'official_link': esm['official_link'], 'local_path': esm['local_path'], 'sha256': esm['publisher_sha256'],
+            'expected_bytes': esm['publisher_bytes'], 'publisher_checksum': 'sha256:' + esm['publisher_sha256'],
+            'verification': f"publisher SHA-256 and {esm['crc_verified_member_count']} ZIP member CRCs",
+            'extraction_state': 'standalone checkpoint', 'attempt_evidence': rel(esm_path)})
     for row in rows:
         path = ROOT / row['local_path']
         if digest(path) != row['sha256'] or path.stat().st_size != row.get('expected_bytes', path.stat().st_size):
@@ -488,7 +496,8 @@ def reconcile_cage_resources(resources):
         for dataset in ('D02', 'D03'):
             resources.append({**row, 'dataset_id': dataset, 'status': 'publisher_verified' if row.get('publisher_checksum')
                               else 'verified_author_release', 'local_bytes': path.stat().st_size,
-                              'expected_files': 1, 'actual_files': 1, 'attempt_evidence': rel(receipt_path)})
+                              'expected_files': 1, 'actual_files': 1,
+                              'attempt_evidence': row.get('attempt_evidence', rel(receipt_path))})
 
 
 def reconcile_catnip_resources(resources):
@@ -659,7 +668,7 @@ def all_inventory(resources):
     seen = set()
     shared = {'D02-D03_EnzymeCAGE_dataset.zip': 'D02|D03', 'A14_cyp_reference_current.tsv': 'A14|A15',
               'D04_springer_MOESM1.pdf': 'A11|D04', 'D04_springer_MOESM2.pdf': 'A11|D04',
-              **{name: 'D02|D03' for name in ('cage_ckpts_drive.zip', 'cage_repo.zip',
+              **{name: 'D02|D03' for name in ('cage_ckpts_drive.zip', 'cage_repo.zip', 'esmc_600m_2024_12_v0.pth',
                                              *(f'cage_seed{seed}.pth' for seed in range(40, 45)))}}
     for item in resources:
         if not item.get('local_path') or '#' in item['local_path']:
@@ -735,6 +744,9 @@ def readiness():
     strict_loaded = sum(checkpoint['strict_loaded'] for checkpoint in native_model.get('checkpoints', []))
     cage = load(cage_audit_receipt(), {})
     cage_loads = sum(row.get('strict_native_load', False) for row in cage.get('checkpoints', []))
+    orphan = load(OUTPUT / 'orphan_335_candidate_run.json', {})
+    if orphan and digest(ROOT / orphan['output']) != orphan['output_sha256']:
+        raise ValueError('Generated Orphan-335 candidate table differs from the completed run receipt')
     result = []
     for dataset in DATASETS:
         for method, dependency in DEPENDENCIES.items():
@@ -754,6 +766,8 @@ def readiness():
                 why = (f"{cage_loads} original checkpoints strictly loaded. "
                        f"Archive pocket PDB available for {coverage['pocket_pdb_present']}/{coverage['official_rows']} test rows. "
                        "The configured protein GVP and ESM-C caches are absent from the official dataset ZIP.")
+                if dataset == 'D02' and orphan:
+                    why += f" The author candidate generator produced {orphan['candidate_rows']:,} rows for all 335 queries."
             elif dataset == 'B02' or all(r['status'] == 'not_applicable' for r in old):
                 state, why = 'not_applicable_to_original_evaluation', old[0]['reason']
             elif method == 'R1' and dataset in p0_inputs:
@@ -899,6 +913,7 @@ def main():
     a04_source = load(OUTPUT / 'a04_ordinal_reconciliation_receipt.json', {})
     special_queries = load(OUTPUT / 'public_benchmark_query_preparation.json', {}).get('datasets', {})
     cage = load(cage_audit_receipt(), {})
+    orphan = load(OUTPUT / 'orphan_335_candidate_run.json', {})
     spectra_verified = next((row for row in resources if row['dataset_id'] == 'A15'
                              and row['status'] == 'publisher_verified'
                              and row.get('verification', '').endswith('ZIP member CRCs')), None)
@@ -1032,9 +1047,23 @@ def main():
             coverage = split['coverage']
             report.append(f"- {dataset} 原始测试表 {coverage['official_rows']:,} 行，"
                           f"有同编号口袋 PDB 的为 {coverage['pocket_pdb_present']:,} 行。")
-        report.extend(['', '压缩包内的反应指纹、反应中心与 SDF 索引已检查。两套配置引用的三个蛋白特征缓存缺失，'
-                       'D02 配置引用的候选检索产物也未包含在发布包内。正式推理尚未执行。'
-                       '逐项覆盖、检查点和运行证据见 `enzymecage_native_input_audit.json`。', ''])
+        report.extend(['', '压缩包内的反应指纹、反应中心与 SDF 索引已检查。两套配置引用的三个蛋白特征缓存缺失。'
+                       '正式推理尚未执行。逐项覆盖、检查点和运行证据见 `enzymecage_native_input_audit.json`。', ''])
+    esm = load(SOURCE_CHECKS / 'D02_D03_ESMC_600M_receipt.json', {})
+    if esm.get('status') == 'publisher_verified':
+        report.extend([f"已取得用于生成上述蛋白特征的旧版 ESM-C 600M 原版权重，"
+                       f"校验了全部 {esm['publisher_bytes']:,} 字节和发布者 SHA-256。"
+                       '模型权重到位，D02 和 D03 的蛋白特征缓存仍须生成。', ''])
+    if orphan:
+        posthoc = orphan['posthoc']
+        report.extend(['## D02 作者候选生成实际运行', '',
+            f"在作者冻结的 2023 年反应库上，{orphan['queries']} 个测试查询完成原版候选生成，"
+            f"共 {orphan['candidate_rows']:,} 行，去重后 {orphan['distinct_reaction_candidate_pairs']:,} 对。"
+            '候选生成只读取测试表的反应式字段，补充了作者脚本缺失的 Counter 导入。', '',
+            f"完成生成后，事后核对命中 {posthoc['official_test_pairs_retained_in_candidates']}/"
+            f"{posthoc['official_test_annotated_pairs']} 条作者测试阳性注释配对。"
+            '这项统计只反映候选阶段覆盖。原版预测和正式排名指标仍未运行。'
+            '本地候选表路径、哈希和输入配置见 `orphan_335_candidate_run.json`。', ''])
     if load(SOURCE_CHECKS / 'A15_corning_official_read_audit.json', {}):
         report.extend(['A15 在线核对了 Corning 原始四页公告，两项货号及共配组分与现有来源一致。'
                        '公告的 PDF 字节下载仍返回 HTTP 403，批次特定的构建体序列仍缺。', ''])

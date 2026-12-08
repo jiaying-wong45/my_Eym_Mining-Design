@@ -1,0 +1,37 @@
+{
+  "dataset_archive_sha256": "de4cbb307580c5cae4731f808cc43ccac327e52d2808934620d94b38482ddbc0",
+  "source_git_objects": {
+    "retrieve.py": "a3a57ece5e01ddf40d04939216d139aa7488b69e",
+    "utils.py": "13191857b4843587baf9f2bb649c3daa5718d9b8",
+    "enzymecage/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "enzymecage/base.py": "2f004088f712e7dd1333f4158ff8a0ef39f18252"
+  },
+  "orchestration_sha256": "b2b2e273c782fbbec9fb11624eccad27aee4e05eccc3699a589e5fcdac6eb6c5",
+  "batch_size": 12,
+  "python_hash_seed": 0,
+  "tool_versions": {
+    "rdkit": "2026.09.2",
+    "pandas": "3.1.0"
+  },
+  "history_archive_member": "dataset/RHEA/2023-07-12/rhea_rxn2uids.csv",
+  "query_archive_member": "dataset/internal-test-set/Orphan-335/Orphan-335.csv",
+  "query_fields_passed_to_retriever": [
+    "CANO_RXN_SMILES"
+  ],
+  "queries": 335,
+  "historical_rows": 307027,
+  "candidate_rows": 102719,
+  "distinct_reaction_candidate_pairs": 91746,
+  "max_historical_reactions_per_query": 10,
+  "only_runtime_source_fix": "add missing collections.Counter import",
+  "output": "results/final_data_completion/model_inputs/D02/Orphan-335_retrievel_cands.csv",
+  "output_sha256": "601424d40455320bbc238af2506058342ce739a8b3408830248ac871e7d11904",
+  "candidate_label_semantics": "author historical annotation lookup; zero does not assert experimental inactivity",
+  "posthoc": {
+    "official_test_annotated_pairs": 335,
+    "official_test_pairs_retained_in_candidates": 220,
+    "later_snapshot_annotated_pairs": 1771,
+    "later_snapshot_pairs_retained_in_candidates": 1072
+  },
+  "enzyme_cage_inference_executed": false
+}

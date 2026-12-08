@@ -3,8 +3,8 @@
   "official_reference": "https://github.com/GENTEL-lab/EnzymeCAGE",
   "summary": {
     "数据集": "D02",
-    "原始数据及档案内文件": 250180,
-    "配套下载和证据项": 10,
+    "原始数据及档案内文件": 250181,
+    "配套下载和证据项": 11,
     "实验记录": 0,
     "作者评估范围": "335 条作者孤儿反应测试配对",
     "确证实验序列": 0,
@@ -172,6 +172,22 @@
       "expected_files": 1,
       "actual_files": 1,
       "attempt_evidence": "results/final_data_completion/enzymecage_native_input_audit.json"
+    },
+    {
+      "resource": "ESM-C 600M original compatibility-format weights",
+      "official_link": "https://huggingface.co/biohub/esmc-600m-2024-12/resolve/e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c/data/weights/esmc_600m_2024_12_v0.pth",
+      "local_path": "output/P0-benchmarks/archives/ESMC-600M/esmc_600m_2024_12_v0.pth",
+      "sha256": "8ef856e1a237ee3f995442df997a962e70057faadecf38fc0c8561bd3c2f4324",
+      "expected_bytes": 2300275866,
+      "publisher_checksum": "sha256:8ef856e1a237ee3f995442df997a962e70057faadecf38fc0c8561bd3c2f4324",
+      "verification": "publisher SHA-256 and 372 ZIP member CRCs",
+      "extraction_state": "standalone checkpoint",
+      "attempt_evidence": "results/final_data_completion/source_checks/D02_D03_ESMC_600M_receipt.json",
+      "dataset_id": "D02",
+      "status": "publisher_verified",
+      "local_bytes": 2300275866,
+      "expected_files": 1,
+      "actual_files": 1
     }
   ],
   "file_inventory_selector": "D02",

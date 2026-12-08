@@ -1,0 +1,11 @@
+{
+  "status": "publisher_verified",
+  "revision": "e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c",
+  "official_link": "https://huggingface.co/biohub/esmc-600m-2024-12/resolve/e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c/data/weights/esmc_600m_2024_12_v0.pth",
+  "download_mirror": "https://hf-mirror.com/biohub/esmc-600m-2024-12/resolve/e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c/data/weights/esmc_600m_2024_12_v0.pth",
+  "publisher_bytes": 2300275866,
+  "publisher_sha256": "8ef856e1a237ee3f995442df997a962e70057faadecf38fc0c8561bd3c2f4324",
+  "local_path": "output/P0-benchmarks/archives/ESMC-600M/esmc_600m_2024_12_v0.pth",
+  "completed_bytes": 2300275866,
+  "crc_verified_member_count": 372
+}
