@@ -1,0 +1,115 @@
+{
+  "dataset_id": "A04",
+  "publisher_index_url": "https://www.rsc.org/suppdata/cc/c4/c4cc06021k/c4cc06021k1.pdf#page=6",
+  "publisher_pdf_binary_verified": false,
+  "source_scope": "Numeric table projection from the RSC PDF public text index. The supplement transfer is still outstanding.",
+  "publisher_screen_tables": [
+    "S1a",
+    "S1b",
+    "S2"
+  ],
+  "publisher_substrate_rows_per_table": 38,
+  "raw_uniprot_columns_including_variants": 21,
+  "unique_uniprot_accessions_in_index_tables": 18,
+  "raw_uniprot_cells_compared": 798,
+  "raw_cells_exactly_match_legacy": 793,
+  "raw_cells_with_different_numeric_values": 4,
+  "legacy_blanks_with_indexed_value": 1,
+  "frozen_labels_checked": 684,
+  "score_matches": 681,
+  "binary_matches": 681,
+  "frozen_binary_difference_rows": 3,
+  "indexed_mirror_corroborates_all_disagreement_rows": true,
+  "indexed_mirror_display": {
+    "path": "results/final_data_completion/source_checks/A04_independent_display_crosscheck.json",
+    "sha256": "f91345ee521c704f43f59e8320427cc80f2a59310d6adeb2dcfc54f5399c10e0",
+    "mirror_index": "https://www.researchgate.net/publication/270656736_A_high-throughput_screening_method_for_determining_the_substrate_scope_of_nitrilases/fulltext/55eff40808ae199d47c03684/270656736_A_high-throughput_screening_method_for_determining_the_substrate_scope_of_nitrilases.pdf#page=6",
+    "verified_first_table_rows": [
+      {
+        "table": "S1a",
+        "row_number": 9,
+        "independent_display_agrees": true,
+        "mirror_text_line": "58"
+      },
+      {
+        "table": "S1a",
+        "row_number": 26,
+        "independent_display_agrees": true,
+        "mirror_text_line": "78"
+      }
+    ]
+  },
+  "supplier_identifiers_count": 5,
+  "supplier_measurement_cells_preserved_locally": 190,
+  "verified_current_supplier_product_catalog": [
+    {
+      "supplier_product_code": "PRO-NITR010",
+      "title": "PRO-NITR(010) - Prozomix",
+      "official_link": "https://prozomix.com/product/pro-nitr010/",
+      "local_path": "results/final_data_completion/source_checks/A04_Prozomix_010.html",
+      "bytes": 225483,
+      "sha256": "9f2eb7bdd2acbd7b66e1929d276356b501a0401bdb9980f99ef65ea65c13c96a",
+      "current_page_verified": true,
+      "primary_sequence_access": "available to toolkit customers on request",
+      "historical_construct_sequence_verified": false
+    },
+    {
+      "supplier_product_code": "PRO-NITR011",
+      "title": "PRO-NITR(011) - Prozomix",
+      "official_link": "https://prozomix.com/product/pro-nitr011/",
+      "local_path": "results/final_data_completion/source_checks/A04_Prozomix_011.html",
+      "bytes": 225481,
+      "sha256": "c6f36dbdab8d39fe41c5d9775588f842e03588d6fca56bf58df3b5869b559eb9",
+      "current_page_verified": true,
+      "primary_sequence_access": "available to toolkit customers on request",
+      "historical_construct_sequence_verified": false
+    },
+    {
+      "supplier_product_code": "PRO-NITR012",
+      "title": "PRO-NITR(012) - Prozomix",
+      "official_link": "https://prozomix.com/product/pro-nitr012/",
+      "local_path": "results/final_data_completion/source_checks/A04_Prozomix_012.html",
+      "bytes": 225484,
+      "sha256": "f373d53f27dfa5ddb965db5f9f02b6ba232b998e72af9985e3ede4a848ca487d",
+      "current_page_verified": true,
+      "primary_sequence_access": "available to toolkit customers on request",
+      "historical_construct_sequence_verified": false
+    },
+    {
+      "supplier_product_code": "PRO-NITR014",
+      "title": "PRO-NITR(014) - Prozomix",
+      "official_link": "https://prozomix.com/product/pro-nitr014/",
+      "local_path": "results/final_data_completion/source_checks/A04_Prozomix_014.html",
+      "bytes": 225481,
+      "sha256": "bb1271e62f2a8a0dda0c2f8573efbc92a8b5453a28de165e54ce424f82cc4c7c",
+      "current_page_verified": true,
+      "primary_sequence_access": "available to toolkit customers on request",
+      "historical_construct_sequence_verified": false
+    },
+    {
+      "supplier_product_code": "PRO-NITR018",
+      "title": "PRO-NITR(018) - Prozomix",
+      "official_link": "https://prozomix.com/product/pro-nitr018/",
+      "local_path": "results/final_data_completion/source_checks/A04_Prozomix_018.html",
+      "bytes": 225484,
+      "sha256": "640b2fa81944fac6eedfe3dfa565da51111445e9e8761cbc7fea3681294be39b",
+      "current_page_verified": true,
+      "primary_sequence_access": "available to toolkit customers on request",
+      "historical_construct_sequence_verified": false
+    }
+  ],
+  "supplier_independent_sequences_confirmed": 0,
+  "records_added_to_frozen_benchmark": 0,
+  "discrepancies": {
+    "path": "results/final_data_completion/a04_rsc_index_discrepancies.csv",
+    "sha256": "1f79cd454d4fa3b0f25a07606b095deced714c6e84b14623e24e3ff124d6c2d2"
+  },
+  "local_index_projection": {
+    "path": "results/final_data_completion/source_checks/A04_RSC_indexed_table_projection.json",
+    "sha256": "8501389db2f68b8892bf0cfb1215d74840dcd385678f5bc465f782b556730a15"
+  },
+  "local_supplier_measurements": {
+    "path": "results/final_data_completion/a04_supplier_indexed_observations.csv",
+    "sha256": "c1619d58479e24cbc98ee3af8d5e7e6bcba1ad6dc3419d6f449cdbd4dd930873"
+  }
+}

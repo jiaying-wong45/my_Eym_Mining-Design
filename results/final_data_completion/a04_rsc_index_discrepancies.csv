@@ -1,0 +1,9 @@
+comparison,substrate_number,reference_accession,publisher_column,legacy_score,publisher_index_score,kind
+raw_column,1,Q6N284,6a,,0,legacy_blank
+raw_column,9,Q2J474,9,1,0,different_numeric_value
+raw_column,9,Q5LLB2,10a,0,1,different_numeric_value
+raw_column,23,Q89GE3,3b,2,1,different_numeric_value
+raw_column,25,Q89GE3,3b,3,1,different_numeric_value
+frozen_duplicate_collapse,9,Q5LLB2,,0,1,binary_differs
+frozen_duplicate_collapse,9,Q2J474,,1,0,binary_differs
+frozen_duplicate_collapse,26,Q6N284,,0,1,binary_differs

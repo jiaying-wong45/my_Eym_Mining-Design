@@ -13,6 +13,7 @@ from tools.benchmark_data_completion import ARCHIVES, ASSAYS, AUDIT, DATASETS, R
 from tools.final_resource_a02 import AUTHOR_BLOBS
 from tools.final_resource_aminotransferase import CROSSWALK as A03_CURATOR_CROSSWALK, RECEIPT as A03_CURATOR_RECEIPT
 from tools.final_resource_bkace import PANEL_AUDIT as BKACE_PANEL_AUDIT, RECEIPT as BKACE_RECEIPT
+from tools.final_resource_black_publisher_index import RECEIPT as BLACK_INDEX_RECEIPT
 from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUTPUT, PREVIOUS, SOURCE_CHECKS,
                                        get_cyp_references, protein_lots, verified_lot_certificates)
 from tools.final_resource_esterase import ARTICLE as ESTERASE_DOI
@@ -289,6 +290,40 @@ def lewis_primary_resources():
     return rows
 
 
+def black_index_resources():
+    release = load(BLACK_INDEX_RECEIPT, {})
+    if not release:
+        return []
+    for key in ('discrepancies', 'local_supplier_measurements'):
+        item = release[key]
+        if digest(ROOT / item['path']) != item['sha256']:
+            raise ValueError(f'Black assay evidence differs from its index receipt: {key}')
+    rows = []
+    for key, url, activity in (
+        ('local_index_projection', release['publisher_index_url'], 'RSC indexed screening table values checked'),
+        ('indexed_mirror_display', release['indexed_mirror_display']['mirror_index'],
+         'Independent indexed display agrees on the rows with frozen label differences'),
+    ):
+        item = release[key]
+        path = ROOT / item['path']
+        if digest(path) != item['sha256']:
+            raise ValueError(f'Black indexed supplement evidence differs from its receipt: {path.name}')
+        rows.append({'dataset_id': 'A04', 'resource': path.name, 'official_link': url, 'local_path': rel(path),
+            'local_bytes': path.stat().st_size, 'sha256': item['sha256'], 'expected_files': 1, 'actual_files': 1,
+            'status': 'verified_source_metadata', 'extraction_state': 'indexed evidence record', 'verification': activity,
+            'attempt_evidence': rel(BLACK_INDEX_RECEIPT)})
+    for vendor in release['verified_current_supplier_product_catalog']:
+        path = ROOT / vendor['local_path']
+        if path.stat().st_size != vendor['bytes'] or digest(path) != vendor['sha256']:
+            raise ValueError(f'Black supplier catalogue evidence differs from its receipt: {path.name}')
+        rows.append({'dataset_id': 'A04', 'resource': vendor['title'], 'official_link': vendor['official_link'],
+            'local_path': rel(path), 'local_bytes': vendor['bytes'], 'sha256': vendor['sha256'],
+            'expected_files': 1, 'actual_files': 1, 'status': 'verified_source_metadata',
+            'extraction_state': 'standalone', 'verification': 'Full current supplier page and historical catalogue code checked',
+            'reason': vendor['primary_sequence_access'], 'attempt_evidence': rel(BLACK_INDEX_RECEIPT)})
+    return rows
+
+
 def aminotransferase_resources():
     release = load(A03_PUBLISHER_RECEIPT, {})
     rows = []
@@ -437,7 +472,7 @@ def current_resources():
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
     resources = (esibank_release_resources() + oxford_gt_resources() + olea_release_resources()
                  + bkace_resources() + aminotransferase_resources() + gao_resources()
-                 + huang_primary_resources() + lewis_primary_resources())
+                 + huang_primary_resources() + lewis_primary_resources() + black_index_resources())
     halos_keys = verified_halos_keys()
     if halos_keys:
         for store in halos_keys['feature_stores']:
@@ -1410,6 +1445,7 @@ def main():
     aminotransferase = load(A03_CURATOR_RECEIPT, {})
     gao_source = load(GAO_RECEIPT, {})
     huang_source = load(HUANG_PRIMARY_RECEIPT, {})
+    black_index = load(BLACK_INDEX_RECEIPT, {})
     lewis_source = load(LEWIS_PRIMARY_RECEIPT, {})
     lewis_channels = {r['dataset_id']: r for r in lewis_source.get('channel_counts', [])}
     for d in DATASETS:
@@ -1461,6 +1497,12 @@ def main():
                 '作者评估范围': f"原始读数表 {huang_source['source_assay_sheets_checked']} 页，作者汇总有 "
                                f"{huang_source['enzymes_with_published_numeric_counts']} 个数值",
                 '源文件核查': rel(HUANG_PRIMARY_RECEIPT)})
+        if d == 'A04' and black_index:
+            if dataset_record['实验记录'] != black_index['frozen_labels_checked']:
+                raise ValueError('Black frozen assay count differs from the publisher index verification')
+            dataset_record.update({'确证实验序列': '', '实验标签范围': '冻结标签附原文索引核对',
+                '作者评估范围': f"原表另有 {black_index['supplier_identifiers_count']} 个供应商编号",
+                '源文件核查': rel(BLACK_INDEX_RECEIPT)})
         if d in lewis_channels:
             channel = lewis_channels[d]
             if dataset_record['实验记录'] != channel['frozen_pair_grid']:
@@ -1508,6 +1550,12 @@ def main():
                 'scope': 'frozen UniProt references through the publisher worksheet lookup; exact experimental constructs unconfirmed',
                 'source_workbook_assay_sheets': huang_source['source_assay_sheets_checked'],
                 'source_cells_with_reference_hash_checked': huang_source['source_workbook_observations_checked']}
+        if d == 'A04' and black_index:
+            manifest['publisher_index_audit'] = rel(BLACK_INDEX_RECEIPT)
+            manifest['sequence_evidence'] = {
+                'scope': 'publisher table reference accessions; historical experimental constructs unconfirmed',
+                'unique_public_reference_accessions': black_index['unique_uniprot_accessions_in_index_tables'],
+                'supplier_codes_without_historical_experimental_sequences': black_index['supplier_identifiers_count']}
         if d in lewis_channels:
             manifest['shared_primary_source'] = {'dataset_id': 'B02', 'receipt': rel(LEWIS_PRIMARY_RECEIPT),
                 'history_and_primary_scope': lewis_channels[d], 'local_row_evidence': lewis_source['local_pair_audit']['path']}
@@ -1693,9 +1741,22 @@ def main():
             f"其中 {a04_source['archived_uniparc_references']} 个已停用编号由 UniParc 历史条目确认。"
             f"保留 {a04_source['author_sheet_maximum_disagreement_rows']} 处原始工作表与整理工作表的数值差异。"
             '重现二值化后，既有标签逐条一致。', '',
-            f"论文报告 {a04_source['published_screen_total_enzymes']} 种酶的筛选，项目继续使用可确证序列的 18 种。"
+            f"论文报告 {a04_source['published_screen_total_enzymes']} 种酶的筛选，项目继续使用有公开参考序列的 18 种。"
             '本次补入的是比色读数，未新增产物鉴定或模型预测。原论文已通过两个机构入口取得相同 PDF。'
             '出版方补充 PDF 的失败入口已归档。', ''])
+    if black_index:
+        report.extend(['### A04 出版社补件索引核对', '',
+            f"RSC 的公开文本索引可读取原补件三张筛选表。核对 {black_index['raw_uniprot_cells_compared']} 个公开编号读数，"
+            f"{black_index['raw_cells_exactly_match_legacy']} 个与旧工作簿原始列一致，"
+            f"{black_index['raw_cells_with_different_numeric_values']} 个数值不同，"
+            f"{black_index['legacy_blanks_with_indexed_value']} 个旧表空格在出版社索引中有值。", '',
+            f"与 {black_index['frozen_labels_checked']} 个冻结标签比较，{black_index['binary_matches']} 个一致，"
+            f"{black_index['frozen_binary_difference_rows']} 个差异独立登记，且已通过公开镜像索引交叉复核。"
+            '原有评估继续使用冻结标签。', '',
+            f"供应商表的 {black_index['supplier_identifiers_count']} 个商品编号及 "
+            f"{black_index['supplier_measurement_cells_preserved_locally']} 个读数已另存，对应的历史实验蛋白序列待核。"
+            f"现行 {len(black_index['verified_current_supplier_product_catalog'])} 份供应商商品页均注明序列由工具包客户申请获取。"
+            '原始补充 PDF 的文件传输仍待完成。见 `a04_rsc_index_reconciliation_receipt.json`。', ''])
     if catnip_hub:
         report.extend(['## A12 CATNIP 文件补齐', '',
             f"作者当前发布目录的 {catnip_hub['current_release_files_verified']} 个文件全部核验。"

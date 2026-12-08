@@ -7,7 +7,7 @@ A00,19,14,25,原表共 105 条筛选观察,,25,25,25,0,25 条冻结标签已按�
 A01,12,10,14112,,14112,14112,735,3087,2352,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4、R7,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
 A02,21,14,36406,原始读数表 218 页，作者汇总有 216 个数值,,36406,1090,1090,0,已逐格复核按名义阈值生成的冻结标签,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4,results/final_data_completion/a02_huang_primary_source_receipt.json,0,,
 A03,18,16,450,,,450,75,75,0,整理者活性值及阈值标签均已逐格复现,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4,results/final_data_completion/a03_curator_release_receipt.json,1,,
-A04,15,17,684,,684,684,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,1,,
+A04,22,24,684,原表另有 5 个供应商编号,,684,0,0,0,冻结标签附原文索引核对,见方法表,见方法表,results/final_data_completion/a04_rsc_index_reconciliation_receipt.json,1,,
 A05,3,2,505,"冻结网格 2,604 条",,505,0,0,0,实报转化与整理补零分开,见方法表,见方法表,results/final_data_completion/b02_lewis_primary_source_receipt.json,0,,
 A06,3,2,135,"冻结网格 2,604 条",,135,0,0,0,实报转化与整理补零分开,见方法表,见方法表,results/final_data_completion/b02_lewis_primary_source_receipt.json,0,,
 A07,1261,3,1095,,1080,1095,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,

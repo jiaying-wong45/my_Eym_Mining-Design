@@ -37,9 +37,45 @@
         "response_sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
         "local_response_headers_path": "results/final_data_completion/source_checks/D01_MAT_release_list.headers",
         "result_scope": "the upstream GitHub releases list returned no release records"
+      },
+      {
+        "url": "https://huggingface.co/api/models?search=Molecule%20Attention%20Transformer&limit=30",
+        "http_status": null,
+        "curl_exit": 35,
+        "received_bytes": 0,
+        "response_sha256": null,
+        "local_response_headers_path": "results/final_data_completion/source_checks/D01_HF_MAT_name.headers",
+        "result_scope": "TLS connection was reset."
+      },
+      {
+        "url": "https://huggingface.co/api/models?author=ardigen&limit=100",
+        "http_status": null,
+        "curl_exit": 35,
+        "received_bytes": 0,
+        "response_sha256": null,
+        "local_response_headers_path": "results/final_data_completion/source_checks/D01_HF_MAT_org.headers",
+        "result_scope": "TLS connection was reset."
+      },
+      {
+        "url": "https://hf-mirror.com/api/models?search=Molecule%20Attention%20Transformer&limit=30",
+        "http_status": 200,
+        "curl_exit": 0,
+        "received_bytes": 2,
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "local_response_headers_path": "results/final_data_completion/source_checks/D01_MAT_mirror_name.headers",
+        "result_scope": "The model-name directory query returned no entries."
+      },
+      {
+        "url": "https://hf-mirror.com/api/models?author=ardigen&limit=100",
+        "http_status": 200,
+        "curl_exit": 0,
+        "received_bytes": 369,
+        "response_sha256": "d8765a1d8cb8e604df5e21d0e6d915af492081ba167da681dd61414a2c5f316c",
+        "local_response_headers_path": "results/final_data_completion/source_checks/D01_MAT_mirror_org.headers",
+        "result_scope": "The author directory contained one unrelated text-classification model."
       }
     ],
-    "outcome": "Alternate Google endpoint and TLS range probes timed out before HTTP or file data; the upstream GitHub releases list returned no release records"
+    "outcome": "Alternate Google endpoint and TLS range probes timed out before HTTP or file data; the upstream GitHub releases list returned no release records; public model directory mirror did not list a matching MAT checkpoint"
   },
   {
     "dataset_id": "D04",
@@ -169,9 +205,36 @@
         "response_sha256": "961ffc360e21b9277bd126267b700997a6915fba12038f4a3d82329f3c8751cb",
         "local_response_headers_path": "results/final_data_completion/source_checks/A04_Crossref_supplement.headers",
         "result_scope": "the Crossref record linked the article and had no supplemental resource relationship"
+      },
+      {
+        "url": "https://www.rsc.org/suppdata/cc/c4/c4cc06021k/c4cc06021k1.pdf",
+        "http_status": 404,
+        "curl_exit": 0,
+        "received_bytes": 155371,
+        "response_sha256": "d19eb039fbf5eb345b8b92425e0b4ad810493ee329bdd54baba9c90df999ec99",
+        "local_response_headers_path": "results/final_data_completion/source_checks/A04_RSC_legacy_current.headers",
+        "result_scope": "Publisher PDF binary was not returned."
+      },
+      {
+        "url": "https://pubs.rsc.org/suppdata/cc/c4/c4cc06021k/c4cc06021k1.pdf",
+        "http_status": null,
+        "curl_exit": 28,
+        "received_bytes": 0,
+        "response_sha256": null,
+        "local_response_headers_path": "results/final_data_completion/source_checks/A04_RSC_pubs_legacy_current.headers",
+        "result_scope": "Alternate publisher host timed out before HTTP."
+      },
+      {
+        "url": "https://arquivo.pt/textsearch?versionHistory=https%3A%2F%2Fwww.rsc.org%2Fsuppdata%2Fcc%2Fc4%2Fc4cc06021k%2Fc4cc06021k1.pdf&maxItems=5",
+        "http_status": 200,
+        "curl_exit": 0,
+        "received_bytes": 323,
+        "response_sha256": "499e5d46306b26b34042cc40c329f98b72bf0ee24de430112f0298f234401a8a",
+        "local_response_headers_path": "results/final_data_completion/source_checks/A04_Arquivo_index.headers",
+        "result_scope": "Arquivo.pt version history returned zero captures."
       }
     ],
-    "outcome": "RSC alternate returned HTTP 404; the public archive index timed out; the indexed ResearchGate supplementary PDF and publication listing both returned HTTP 403; an exact-title BioStudies query returned no matching study; the Crossref record linked the article and had no supplemental resource relationship"
+    "outcome": "RSC alternate returned HTTP 404; the public archive index timed out; the indexed ResearchGate supplementary PDF and publication listing both returned HTTP 403; an exact-title BioStudies query returned no matching study; the Crossref record linked the article and had no supplemental resource relationship; the indexed RSC tables are readable, but the PDF file request returned HTTP 404 and Arquivo.pt returned no capture"
   },
   {
     "dataset_id": "A15",
