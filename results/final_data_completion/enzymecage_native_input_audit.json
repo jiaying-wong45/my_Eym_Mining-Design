@@ -1,0 +1,285 @@
+{
+  "author_source": {
+    "tree": "84997aab938d1c93fee21501ddc5325b5a15402d",
+    "verified_git_objects": {
+      "config/infer/Enzyme-405.yaml": "72c0a9b2b46b2598b8f979fb6f47094dd362bbcf",
+      "config/infer/Orphan-335.yaml": "c54db036ac65a50e344e36709d2f5448ab4d4e53",
+      "enzymecage/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "enzymecage/attention.py": "ba5fd2268c11262fe2a405121994c02254642aa7",
+      "enzymecage/base.py": "2f004088f712e7dd1333f4158ff8a0ef39f18252",
+      "enzymecage/baseline.py": "0d1f83d2d06071d9d07373ea4bed4c0f4ead892e",
+      "enzymecage/dataset/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "enzymecage/dataset/baseline.py": "093cf34793fcca839ca21c309b2ea0d68ecc2bf4",
+      "enzymecage/dataset/geometric.py": "3cc3836da98397661000f2e7cb73233ccf572482",
+      "enzymecage/gvp/__init__.py": "dce809ce83ec6f74646a77fc7724b209991d5c48",
+      "enzymecage/gvp/atom3d.py": "e37e346cce5b69697b0a67a6e5581f646389e609",
+      "enzymecage/gvp/data.py": "f345e18617a030a17b2afa7fbb2dc8499badf2f3",
+      "enzymecage/gvp/gvp_dataset.py": "68afcb2bcf12aacdb3d1c11520c8a2526e4ad236",
+      "enzymecage/gvp/prepare_feature.py": "8a34034933389a6f14d4cf4549feece0955fee98",
+      "enzymecage/interaction.py": "982729026c599b59c9b3bd622604a837914ccc7b",
+      "enzymecage/model.py": "99a9d0a52029938d92742272b229f75df7364ae0",
+      "enzymecage/rxn_similarity.py": "71acc489339a162e7d0175a43f2cc18926c34520",
+      "enzymecage/schnet.py": "88f135c180c13d524e9c882c4de2107e3664eaf4"
+    },
+    "archive_sha256": "426e7e61ee5676a134ef71a670ec624a5910577765b1980ebf34d2ed308d8ab4",
+    "archive_path": "tmp/public_model_bundle_20261204/incoming/cage_repo.zip"
+  },
+  "author_checkpoint_release": "ac96042514a7ae321de2b79f78e746f1a790ef96",
+  "author_checksum_manifest_sha256": "9147a8f635f8b93c8a6aec23ccec507696fa93f549b3dfec7a0db8631d512010",
+  "author_drive_archive": {
+    "official_link": "https://drive.google.com/file/d/1LLsS_MMKEbFpU2iIOF9ro46cO86S-SCt/view",
+    "local_path": "tmp/public_model_bundle_20261204/incoming/cage_ckpts_drive.zip",
+    "sha256": "622c9b9b144932af3dd3f3741d887f40f7f8a6f0ed100590689302105e9b625f",
+    "bytes": 948092355,
+    "all_files_read_with_zip_crc": true,
+    "byte_identical_hub_checkpoints": 5,
+    "members": {
+      "checkpoints/pretrain/seed_43/epoch_19.pth": {
+        "bytes": 51337093,
+        "sha256": "43a3523dfdef6d7ce4114035f93804f58ebff92777d9e190783a18f476187b2a"
+      },
+      "checkpoints/pretrain/seed_44/epoch_19.pth": {
+        "bytes": 51337093,
+        "sha256": "d118695430094c82655ca1b1991c93487b4cf38e92c1e28da272accb5de0630a"
+      },
+      "checkpoints/pretrain/seed_42/epoch_19.pth": {
+        "bytes": 51337093,
+        "sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2"
+      },
+      "checkpoints/pretrain/seed_40/epoch_19.pth": {
+        "bytes": 51337093,
+        "sha256": "80ff9be1f2f302f3ee444895687e0ab4187a6fad348df03a5c9814f06eb348ed"
+      },
+      "checkpoints/pretrain/seed_41/epoch_19.pth": {
+        "bytes": 51337093,
+        "sha256": "4e6bb2224317b5d3536763fa1cdb55d24980c9d773334ddf634a30b6a02ebeba"
+      },
+      "checkpoints/domain-specific-ft/p450/seed_43/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "1a684aeed0c875e1cbc02869718b8179d34d0435e743b9ad1d12bcb9ec4eef4a"
+      },
+      "checkpoints/domain-specific-ft/p450/seed_44/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "2a76001de6a59a9c72d9a4b82b11c77837e84f613f4795140de6414179882533"
+      },
+      "checkpoints/domain-specific-ft/p450/seed_42/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "5d80876cd169f78757e9fefd9b30607cb334556fa12b84f2c2acf823bf3d157a"
+      },
+      "checkpoints/domain-specific-ft/p450/seed_40/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "d380a727fb8e2fd9e9f9f436b00fae29710fc311bdcad0557813004de0f6be49"
+      },
+      "checkpoints/domain-specific-ft/p450/seed_41/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "c5f3b725794823e1998fc1814002773d131b27cc68a85ee45488c4d9fb1ec104"
+      },
+      "checkpoints/domain-specific-ft/phosphatase/seed_43/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "6dd1ee71562258d07448c058ba1b7b2ce35e519742dc9f9694a02063df788d0a"
+      },
+      "checkpoints/domain-specific-ft/phosphatase/seed_44/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "91bb5f99bb5f2b1c879fe6003c866e8bf95df242f724e23427cf83960ff34ba9"
+      },
+      "checkpoints/domain-specific-ft/phosphatase/seed_42/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "fc4f180280d848e44a7b24b3943179f481b0d6d512f4910587f5355a94d371a2"
+      },
+      "checkpoints/domain-specific-ft/phosphatase/seed_40/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "11825bb1b2555682207700e492f3a06fd27041c4e669c3e5585f5e9964139872"
+      },
+      "checkpoints/domain-specific-ft/phosphatase/seed_41/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "fb80f1867114eefd8aa7fb373454d22a884942624fb70b75b8ecb4fec2c1c6b8"
+      },
+      "checkpoints/domain-specific-ft/terpene/seed_43/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "bb6da4f9976d1e66b59372905e4b45b990691cbf9d5888b49e89bbaa2b3ced87"
+      },
+      "checkpoints/domain-specific-ft/terpene/seed_44/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "0e602b5c434b0a78ba87fb5503c5599cb1b062bc29499635140c3c0f75d00123"
+      },
+      "checkpoints/domain-specific-ft/terpene/seed_42/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "5e370e13528a242985d1118744835363612fb2bcb91ec9c2cd0ca55ec3f31c19"
+      },
+      "checkpoints/domain-specific-ft/terpene/seed_40/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "48702758b628fb916e924827063eba384c7877fa88aaad4dd9d28e6187a0c42c"
+      },
+      "checkpoints/domain-specific-ft/terpene/seed_41/epoch_9.pth": {
+        "bytes": 51336336,
+        "sha256": "94cb1936a603744be65bb8cce46009ff990a5f457546b26c7068318e3da56eaa"
+      }
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "pretrain/seed_40/epoch_19.pth",
+      "size_bytes": 51337093,
+      "sha256": "80ff9be1f2f302f3ee444895687e0ab4187a6fad348df03a5c9814f06eb348ed",
+      "seed": 40,
+      "local_path": "tmp/public_model_bundle_20261204/incoming/cage_seed40.pth",
+      "official_link": "https://huggingface.co/GENTEL-Lab/EnzymeCAGE/resolve/ac96042514a7ae321de2b79f78e746f1a790ef96/pretrain/seed_40/epoch_19.pth",
+      "member_crcs_verified": true,
+      "strict_native_load": true,
+      "tensor_count": 265,
+      "bitwise_equal_tensors": 265,
+      "synthetic_forward_output_sha256": "05f1e8121f11e179a4e12303c267f32723863fe6d548feced32465b685fb1ab8"
+    },
+    {
+      "path": "pretrain/seed_41/epoch_19.pth",
+      "size_bytes": 51337093,
+      "sha256": "4e6bb2224317b5d3536763fa1cdb55d24980c9d773334ddf634a30b6a02ebeba",
+      "seed": 41,
+      "local_path": "tmp/public_model_bundle_20261204/incoming/cage_seed41.pth",
+      "official_link": "https://huggingface.co/GENTEL-Lab/EnzymeCAGE/resolve/ac96042514a7ae321de2b79f78e746f1a790ef96/pretrain/seed_41/epoch_19.pth",
+      "member_crcs_verified": true,
+      "strict_native_load": true,
+      "tensor_count": 265,
+      "bitwise_equal_tensors": 265,
+      "synthetic_forward_output_sha256": "e699ce81e761e73cda8a26a7cd3b4374b97d4e1c01fb696c3e284bd781d7a98d"
+    },
+    {
+      "path": "pretrain/seed_42/epoch_19.pth",
+      "size_bytes": 51337093,
+      "sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+      "seed": 42,
+      "local_path": "tmp/public_model_bundle_20261204/incoming/cage_seed42.pth",
+      "official_link": "https://huggingface.co/GENTEL-Lab/EnzymeCAGE/resolve/ac96042514a7ae321de2b79f78e746f1a790ef96/pretrain/seed_42/epoch_19.pth",
+      "member_crcs_verified": true,
+      "strict_native_load": true,
+      "tensor_count": 265,
+      "bitwise_equal_tensors": 265,
+      "synthetic_forward_output_sha256": "753207e86a0bd53b3c231089cc34c01b9cfa438efb748f34942e442a9e3d2858"
+    },
+    {
+      "path": "pretrain/seed_43/epoch_19.pth",
+      "size_bytes": 51337093,
+      "sha256": "43a3523dfdef6d7ce4114035f93804f58ebff92777d9e190783a18f476187b2a",
+      "seed": 43,
+      "local_path": "tmp/public_model_bundle_20261204/incoming/cage_seed43.pth",
+      "official_link": "https://huggingface.co/GENTEL-Lab/EnzymeCAGE/resolve/ac96042514a7ae321de2b79f78e746f1a790ef96/pretrain/seed_43/epoch_19.pth",
+      "member_crcs_verified": true,
+      "strict_native_load": true,
+      "tensor_count": 265,
+      "bitwise_equal_tensors": 265,
+      "synthetic_forward_output_sha256": "cdb9a2cbb71af8eaab943c6713898f81e293d5f42801956f90c1f0cd0e784c3b"
+    },
+    {
+      "path": "pretrain/seed_44/epoch_19.pth",
+      "size_bytes": 51337093,
+      "sha256": "d118695430094c82655ca1b1991c93487b4cf38e92c1e28da272accb5de0630a",
+      "seed": 44,
+      "local_path": "tmp/public_model_bundle_20261204/incoming/cage_seed44.pth",
+      "official_link": "https://huggingface.co/GENTEL-Lab/EnzymeCAGE/resolve/ac96042514a7ae321de2b79f78e746f1a790ef96/pretrain/seed_44/epoch_19.pth",
+      "member_crcs_verified": true,
+      "strict_native_load": true,
+      "tensor_count": 265,
+      "bitwise_equal_tensors": 265,
+      "synthetic_forward_output_sha256": "7f8c7658d42ac9c68cfae74441fac736bf1623dbb6ef0e82bbd1c41a086a4b0f"
+    }
+  ],
+  "dataset_inputs": {
+    "archive": "output/P0-benchmarks/archives/D02-D03_EnzymeCAGE_dataset.zip",
+    "archive_sha256": "de4cbb307580c5cae4731f808cc43ccac327e52d2808934620d94b38482ddbc0",
+    "archive_members": 250125,
+    "archive_pocket_pdb_members": 236439,
+    "archive_SDF_index_with_members": 9911,
+    "splits": {
+      "D02": {
+        "split": "Orphan-335",
+        "source_table": "dataset/internal-test-set/Orphan-335/Orphan-335.csv",
+        "configured_inference_table": "dataset/internal-test-set/Orphan-335/Orphan-335_retrievel_cands.csv",
+        "configured_inference_table_present": false,
+        "distinct_accessions": 146,
+        "accessions_with_pocket_pdb": 145,
+        "distinct_author_reaction_keys": 335,
+        "coverage": {
+          "official_rows": 335,
+          "pocket_pdb_present": 334,
+          "no_own_pdb_but_identical_catalogue_sequence_has_pocket": 0,
+          "exact_sequence_in_author_protein_catalogue": 335,
+          "drfp_title_present_in_serialized_store": 335,
+          "reaction_center_title_present_in_serialized_store": 335,
+          "all_loader_sdf_members_present": 335,
+          "pocket_drfp_and_sdf_members_present": 334
+        },
+        "required_protein_feature_stores": {
+          "protein_gvp_feat": {
+            "configured_path": "/home/liuy/data/RHEA/previous_versions/2025-02-05/processed/feature/protein/gvp_feature/gvp_protein_feature_mix-af-p2rank.pt",
+            "matching_basename_in_dataset_archive": false
+          },
+          "esm_node_feature": {
+            "configured_path": "/home/liuy/data/RHEA/previous_versions/2025-02-05/processed/feature/protein/ESM-C_600M/pocket_node_feature/esm_node_feature_mix-af-p2rank.pt",
+            "matching_basename_in_dataset_archive": false
+          },
+          "esm_mean_feature": {
+            "configured_path": "/home/liuy/data/RHEA/previous_versions/2025-02-05/processed/feature/protein/ESM-C_600M/protein_level/seq2feature.pkl",
+            "matching_basename_in_dataset_archive": false
+          }
+        }
+      },
+      "D03": {
+        "split": "Enzyme-405",
+        "source_table": "dataset/internal-test-set/Enzyme-405/Enzyme-405.csv",
+        "configured_inference_table": "dataset/internal-test-set/Enzyme-405/Enzyme-405.csv",
+        "configured_inference_table_present": true,
+        "distinct_accessions": 8615,
+        "accessions_with_pocket_pdb": 8546,
+        "distinct_author_reaction_keys": 295,
+        "coverage": {
+          "official_rows": 15921,
+          "pocket_pdb_present": 15806,
+          "no_own_pdb_but_identical_catalogue_sequence_has_pocket": 1,
+          "exact_sequence_in_author_protein_catalogue": 15921,
+          "drfp_title_present_in_serialized_store": 15921,
+          "reaction_center_title_present_in_serialized_store": 15921,
+          "all_loader_sdf_members_present": 15921,
+          "pocket_drfp_and_sdf_members_present": 15806
+        },
+        "required_protein_feature_stores": {
+          "protein_gvp_feat": {
+            "configured_path": "/home/liuy/data/RHEA/previous_versions/2025-02-05/processed/feature/protein/gvp_feature/gvp_protein_feature_mix-af-p2rank.pt",
+            "matching_basename_in_dataset_archive": false
+          },
+          "esm_node_feature": {
+            "configured_path": "/home/liuy/data/RHEA/previous_versions/2025-02-05/processed/feature/protein/ESM-C_600M/pocket_node_feature/esm_node_feature_mix-af-p2rank.pt",
+            "matching_basename_in_dataset_archive": false
+          },
+          "esm_mean_feature": {
+            "configured_path": "/home/liuy/data/RHEA/previous_versions/2025-02-05/processed/feature/protein/ESM-C_600M/protein_level/seq2feature.pkl",
+            "matching_basename_in_dataset_archive": false
+          }
+        }
+      }
+    },
+    "pickle_objects_executed": false
+  },
+  "new_benchmark_inference_executed": false,
+  "native_load": {
+    "device": "cpu",
+    "runtime": {
+      "torch": "2.6.0+cpu",
+      "torch-geometric": "2.6.1",
+      "torch-scatter": "2.1.2+pt26cpu",
+      "torch-cluster": "1.6.3+pt26cpu"
+    },
+    "constructor": {
+      "use_esm": true,
+      "use_structure": true,
+      "use_drfp": true,
+      "use_prods_info": false,
+      "esm_model": "ESM-C_600M",
+      "interaction_method": "geo-enhanced-interaction",
+      "rxn_inner_interaction": true,
+      "pocket_inner_interaction": true
+    },
+    "synthetic_graph_forward_executed": true,
+    "synthetic_graphs_per_checkpoint": 1,
+    "assay_inputs_used_for_forward": false
+  }
+}

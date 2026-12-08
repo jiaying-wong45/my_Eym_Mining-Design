@@ -431,6 +431,7 @@ def current_resources():
             resource['attempt_evidence'] += ' | ' + rel(ENDPOINT_RECHECK)
     reconcile_catnip_resources(resources)
     reconcile_reactzyme_publication(resources)
+    reconcile_cage_resources(resources)
     reconcile_ppest_resources(resources)
     reconcile_nitrilase_resources(resources)
     reconcile_enzengdb_sources(resources)
@@ -449,6 +450,45 @@ def reconcile_reactzyme_publication(resources):
             'sha256': item['sha256'], 'expected_files': 1, 'actual_files': 1, 'status': 'verified_publisher_document',
             'verification': f"{item['pdf_pages']} PDF pages parsed; SHA-256 checked",
             'extraction_state': 'standalone PDF', 'attempt_evidence': rel(receipt)})
+
+
+def cage_audit_receipt():
+    checked = OUTPUT / 'enzymecage_native_input_audit.json'
+    return checked if checked.is_file() else OUTPUT / 'enzymecage_input_preflight.json'
+
+
+def reconcile_cage_resources(resources):
+    receipt_path = cage_audit_receipt()
+    receipt = load(receipt_path, {})
+    if not receipt.get('author_drive_archive'):
+        return
+    archive = receipt['author_drive_archive']
+    source = receipt['author_source']
+    rows = [{
+        'resource': 'EnzymeCAGE author checkpoint archive', 'official_link': archive['official_link'],
+        'local_path': archive['local_path'], 'sha256': archive['sha256'], 'expected_bytes': archive['bytes'],
+        'verification': f"{len(archive['members'])} members read with ZIP CRC; five checkpoints match the publisher hub",
+        'extraction_state': 'archive_in_place'
+    }, {
+        'resource': 'EnzymeCAGE author source archive', 'official_link': 'https://github.com/GENTEL-lab/EnzymeCAGE',
+        'local_path': source['archive_path'], 'sha256': source['archive_sha256'],
+        'verification': 'used native modules and configurations match the publisher Git objects',
+        'extraction_state': 'archive_in_place'
+    }]
+    for checkpoint in receipt['checkpoints']:
+        rows.append({'resource': checkpoint['path'], 'official_link': checkpoint['official_link'],
+            'local_path': checkpoint['local_path'], 'sha256': checkpoint['sha256'],
+            'expected_bytes': checkpoint['size_bytes'], 'publisher_checksum': 'sha256:' + checkpoint['sha256'],
+            'verification': 'publisher SHA-256 and all checkpoint ZIP member CRCs',
+            'extraction_state': 'standalone checkpoint'})
+    for row in rows:
+        path = ROOT / row['local_path']
+        if digest(path) != row['sha256'] or path.stat().st_size != row.get('expected_bytes', path.stat().st_size):
+            raise ValueError(f'EnzymeCAGE asset differs from its audited copy: {path.name}')
+        for dataset in ('D02', 'D03'):
+            resources.append({**row, 'dataset_id': dataset, 'status': 'publisher_verified' if row.get('publisher_checksum')
+                              else 'verified_author_release', 'local_bytes': path.stat().st_size,
+                              'expected_files': 1, 'actual_files': 1, 'attempt_evidence': rel(receipt_path)})
 
 
 def reconcile_catnip_resources(resources):
@@ -618,7 +658,9 @@ def all_inventory(resources):
                'check_state': row['inspection'], 'availability': 'verified_local_archive_member', 'extracted': False}
     seen = set()
     shared = {'D02-D03_EnzymeCAGE_dataset.zip': 'D02|D03', 'A14_cyp_reference_current.tsv': 'A14|A15',
-              'D04_springer_MOESM1.pdf': 'A11|D04', 'D04_springer_MOESM2.pdf': 'A11|D04'}
+              'D04_springer_MOESM1.pdf': 'A11|D04', 'D04_springer_MOESM2.pdf': 'A11|D04',
+              **{name: 'D02|D03' for name in ('cage_ckpts_drive.zip', 'cage_repo.zip',
+                                             *(f'cage_seed{seed}.pth' for seed in range(40, 45)))}}
     for item in resources:
         if not item.get('local_path') or '#' in item['local_path']:
             continue
@@ -691,6 +733,8 @@ def readiness():
     p0_inputs = load(OUTPUT / 'public_benchmark_query_preparation.json', {}).get('datasets', {})
     native_model = load(OUTPUT / 'esibank_native_model_receipt.json', {})
     strict_loaded = sum(checkpoint['strict_loaded'] for checkpoint in native_model.get('checkpoints', []))
+    cage = load(cage_audit_receipt(), {})
+    cage_loads = sum(row.get('strict_native_load', False) for row in cage.get('checkpoints', []))
     result = []
     for dataset in DATASETS:
         for method, dependency in DEPENDENCIES.items():
@@ -704,6 +748,12 @@ def readiness():
             elif dataset == 'D04' and method == 'EZSpecificity':
                 state, why = ('blocked_features_and_runtime',
                               '57 source tables extracted and checked; full feature stores and author runtime needed')
+            elif dataset in {'D02', 'D03'} and method == 'R5' and cage.get('author_drive_archive'):
+                coverage = cage['dataset_inputs']['splits'][dataset]['coverage']
+                state = 'blocked_author_protein_features'
+                why = (f"{cage_loads} original checkpoints strictly loaded. "
+                       f"Archive pocket PDB available for {coverage['pocket_pdb_present']}/{coverage['official_rows']} test rows. "
+                       "The configured protein GVP and ESM-C caches are absent from the official dataset ZIP.")
             elif dataset == 'B02' or all(r['status'] == 'not_applicable' for r in old):
                 state, why = 'not_applicable_to_original_evaluation', old[0]['reason']
             elif method == 'R1' and dataset in p0_inputs:
@@ -848,6 +898,7 @@ def main():
     ppest = load(OUTPUT / 'b01_csiro_release_verification.json', {})
     a04_source = load(OUTPUT / 'a04_ordinal_reconciliation_receipt.json', {})
     special_queries = load(OUTPUT / 'public_benchmark_query_preparation.json', {}).get('datasets', {})
+    cage = load(cage_audit_receipt(), {})
     spectra_verified = next((row for row in resources if row['dataset_id'] == 'A15'
                              and row['status'] == 'publisher_verified'
                              and row.get('verification', '').endswith('ZIP member CRCs')), None)
@@ -972,6 +1023,18 @@ def main():
                 '只接收能唯一返回作者公开完整反应、并通过元素与电荷守恒验证的记录。'
                 '每条恢复记录保留原始 Rhea 编号与匹配规则。'])
         report.extend(['', '原官方正例与二值匹配标签保留。这里的输入覆盖未计为新基线或推理完成。', ''])
+    if cage.get('author_drive_archive'):
+        strict = sum(row.get('strict_native_load', False) for row in cage['checkpoints'])
+        report.extend(['## D02 和 D03 原版 EnzymeCAGE 资产', '',
+            f"作者 Drive 压缩包的 {len(cage['author_drive_archive']['members'])} 个检查点已逐文件读取并核验 CRC，"
+            f"其中 5 个预训练检查点与作者镜像逐字节一致。完成 {strict} 个原版模型类的严格 CPU 加载。", ''])
+        for dataset, split in cage['dataset_inputs']['splits'].items():
+            coverage = split['coverage']
+            report.append(f"- {dataset} 原始测试表 {coverage['official_rows']:,} 行，"
+                          f"有同编号口袋 PDB 的为 {coverage['pocket_pdb_present']:,} 行。")
+        report.extend(['', '压缩包内的反应指纹、反应中心与 SDF 索引已检查。两套配置引用的三个蛋白特征缓存缺失，'
+                       'D02 配置引用的候选检索产物也未包含在发布包内。正式推理尚未执行。'
+                       '逐项覆盖、检查点和运行证据见 `enzymecage_native_input_audit.json`。', ''])
     if load(SOURCE_CHECKS / 'A15_corning_official_read_audit.json', {}):
         report.extend(['A15 在线核对了 Corning 原始四页公告，两项货号及共配组分与现有来源一致。'
                        '公告的 PDF 字节下载仍返回 HTTP 403，批次特定的构建体序列仍缺。', ''])
