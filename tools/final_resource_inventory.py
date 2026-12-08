@@ -18,6 +18,7 @@ from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUT
 from tools.final_resource_esterase import ARTICLE as ESTERASE_DOI
 from tools.final_resource_gao import RECEIPT as GAO_RECEIPT
 from tools.final_resource_huang_primary import RECEIPT as HUANG_PRIMARY_RECEIPT
+from tools.final_resource_lewis_primary import RECEIPT as LEWIS_PRIMARY_RECEIPT
 from tools.final_resource_olea import RECEIPT as OLEA_RECEIPT
 from tools.final_resource_organizyme import RECEIPT as ORGANIZYME_RELEASE
 from tools.final_resource_ppest import CSIRO_API
@@ -267,6 +268,27 @@ def huang_primary_resources():
     return rows
 
 
+def lewis_primary_resources():
+    release = load(LEWIS_PRIMARY_RECEIPT, {})
+    if not release:
+        return []
+    for key in ('aggregate_audit', 'local_pair_audit'):
+        item = release[key]
+        if digest(ROOT / item['path']) != item['sha256']:
+            raise ValueError(f'Lewis label provenance differs from its verified receipt: {key}')
+    rows = []
+    for item in release['verified_source_files']:
+        path = ROOT / item['local_path']
+        if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+            raise ValueError(f'Lewis original source differs from its verified receipt: {path.name}')
+        rows.append({'dataset_id': 'B02', 'resource': path.name, 'official_link': item['official_link'],
+            'local_path': rel(path), 'local_bytes': item['bytes'], 'expected_bytes': item.get('expected_bytes', ''),
+            'sha256': item['sha256'], 'expected_files': 1, 'actual_files': 1, 'status': 'verified_downloaded',
+            'extraction_state': 'standalone', 'verification': item['verification'],
+            'attempt_evidence': rel(LEWIS_PRIMARY_RECEIPT)})
+    return rows
+
+
 def aminotransferase_resources():
     release = load(A03_PUBLISHER_RECEIPT, {})
     rows = []
@@ -414,7 +436,8 @@ def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
     resources = (esibank_release_resources() + oxford_gt_resources() + olea_release_resources()
-                 + bkace_resources() + aminotransferase_resources() + gao_resources() + huang_primary_resources())
+                 + bkace_resources() + aminotransferase_resources() + gao_resources()
+                 + huang_primary_resources() + lewis_primary_resources())
     halos_keys = verified_halos_keys()
     if halos_keys:
         for store in halos_keys['feature_stores']:
@@ -1387,6 +1410,8 @@ def main():
     aminotransferase = load(A03_CURATOR_RECEIPT, {})
     gao_source = load(GAO_RECEIPT, {})
     huang_source = load(HUANG_PRIMARY_RECEIPT, {})
+    lewis_source = load(LEWIS_PRIMARY_RECEIPT, {})
+    lewis_channels = {r['dataset_id']: r for r in lewis_source.get('channel_counts', [])}
     for d in DATASETS:
         state_counts = Counter(r['status'] for r in by_dataset[d])
         coverage = overviews[d]
@@ -1436,6 +1461,17 @@ def main():
                 '作者评估范围': f"原始读数表 {huang_source['source_assay_sheets_checked']} 页，作者汇总有 "
                                f"{huang_source['enzymes_with_published_numeric_counts']} 个数值",
                 '源文件核查': rel(HUANG_PRIMARY_RECEIPT)})
+        if d in lewis_channels:
+            channel = lewis_channels[d]
+            if dataset_record['实验记录'] != channel['frozen_pair_grid']:
+                raise ValueError('Lewis frozen grid size differs from primary source audit')
+            dataset_record.update({'实验记录': channel['pairs_with_published_conversion'], '确证实验序列': '',
+                '可解析底物': channel['pairs_with_published_conversion'], '实验标签范围': '实报转化与整理补零分开',
+                '作者评估范围': f"冻结网格 {channel['frozen_pair_grid']:,} 条",
+                '源文件核查': rel(LEWIS_PRIMARY_RECEIPT)})
+        if d == 'B02' and lewis_source:
+            dataset_record['作者评估范围'] = f"原表实报 {lewis_source['publisher_unique_pairs']} 个去重配对"
+            dataset_record['源文件核查'] = rel(LEWIS_PRIMARY_RECEIPT)
         if d == 'D01' and load(REACTZYME_AVAILABILITY, {}):
             dataset_record['D01 未公开或待提供项'] = sum(state_counts[s] for s in (
                 'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'))
@@ -1472,6 +1508,12 @@ def main():
                 'scope': 'frozen UniProt references through the publisher worksheet lookup; exact experimental constructs unconfirmed',
                 'source_workbook_assay_sheets': huang_source['source_assay_sheets_checked'],
                 'source_cells_with_reference_hash_checked': huang_source['source_workbook_observations_checked']}
+        if d in lewis_channels:
+            manifest['shared_primary_source'] = {'dataset_id': 'B02', 'receipt': rel(LEWIS_PRIMARY_RECEIPT),
+                'history_and_primary_scope': lewis_channels[d], 'local_row_evidence': lewis_source['local_pair_audit']['path']}
+        if d == 'B02' and lewis_source:
+            manifest['official_release_audit'] = rel(LEWIS_PRIMARY_RECEIPT)
+            manifest['shared_historical_datasets'] = sorted(lewis_channels)
         if not document.exists():
             check = rechecks.get((d, TABLE_DOCUMENTS[d]))
             extra = SOURCE_CHECKS / 'archive_directory_alternate_attempts.json'
@@ -1534,7 +1576,7 @@ def main():
     report = [ '# 24 组酶数据资源验收', '',
         '验收分为源文件下载与校验、实验记录补齐、原版工具可运行性。三项分别见工作簿与逐组清单。', '',
         f"- 已建立 {len(records)} 组独立清单。文件级清单可按 `dataset_ids` 检查共享档案和各成员。",
-        f"- 保留 {run['assays']:,} 条源实验观察。B03 新增 {run['new_B03_reaction_rows']} 条有原始产物和守恒验证的反应记录。"
+        f"- 保留 {run['assays']:,} 条冻结历史记录，包含 A05/A06 整理版的补零配对。B03 新增 {run['new_B03_reaction_rows']} 条有原始产物和守恒验证的反应记录。"
         f"A15 新核对 {run['confirmed_reagent_rows']:,} 条实验的试剂与批次。作者未在协议中提供对应构建体序列。",
         f"- A01 对 {run.get('new_A01_rule_derived_reaction_rows', 0):,} 条已确认底物的简单酯记录补充了守恒的水解目标反应。"
         '规则推断字段独立标注；这些反应产物未计入实验确认产物。',
@@ -1630,6 +1672,20 @@ def main():
             '阈值范围统计用于说明标签敏感性。原始表和历史标签均可单独复核。', '',
             '逐酶结果见 `a02_huang_screen_hit_count_audit.csv`。下载地址、校验值和阈值范围明细位置见 '
             '`a02_huang_primary_source_receipt.json`。复跑命令为 `python -m tools.final_resource_huang_primary`。', ''])
+    if lewis_source:
+        originals = sum(r['pairs_with_published_conversion'] for r in lewis_channels.values())
+        fills = sum(r['zero_filled_pairs'] for r in lewis_channels.values())
+        report.extend(['## A05/A06 与 B02 的原始转化率来源', '',
+            f"BioStudies 列出的 {lewis_source['verified_publisher_supplements']} 份论文附件已经下载校验。"
+            '转化率工作簿和补充 PDF 与冻结归档逐字节一致。序列工作簿的单元格一致。'
+            '两份 ChemDraw 原版与整理版字节有差异，已分别记录哈希，结构等价性待验证。', '',
+            f"原附表有 {lewis_source['publisher_table_rows']:,} 行实报转化率，合并相同配对后有 "
+            f"{lewis_source['publisher_unique_pairs']} 个配对，其中 {originals} 个进入冻结 A05/A06。"
+            f"整理者补出的 {fills:,} 个零值单独标记，作者附表未提供这些配对的转化率。"
+            '其实际测量状态从这份附表无法判定。验收总表按实报转化率填写实验记录数，'
+            'B02 保留共享来源，历史标签继续使用原冻结表。', '',
+            '逐组统计见 `b02_lewis_label_provenance_counts.csv`。输入、哈希和本地逐行证据地址见 '
+            '`b02_lewis_primary_source_receipt.json`。复跑命令为 `python -m tools.final_resource_lewis_primary`。', ''])
     if a04_source:
         report.extend(['## A04 Black 腈水解酶原始读数', '',
             f"恢复 {a04_source['source_accessions']} 个公开蛋白编号和 {a04_source['source_substrates']} 种底物对应的 "

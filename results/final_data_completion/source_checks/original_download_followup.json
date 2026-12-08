@@ -28,9 +28,18 @@
         "response_sha256": null,
         "local_response_headers_path": "results/final_data_completion/source_checks/D01_usercontent_verified_tls.headers",
         "https_address_with_original_tls_hostname": "142.250.217.193"
+      },
+      {
+        "url": "https://api.github.com/repos/ardigen/MAT/releases?per_page=100",
+        "http_status": 200,
+        "received_bytes": 5,
+        "curl_exit": 0,
+        "response_sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+        "local_response_headers_path": "results/final_data_completion/source_checks/D01_MAT_release_list.headers",
+        "result_scope": "the upstream GitHub releases list returned no release records"
       }
     ],
-    "outcome": "Alternate Google endpoint and TLS range probes timed out before HTTP or file data"
+    "outcome": "Alternate Google endpoint and TLS range probes timed out before HTTP or file data; the upstream GitHub releases list returned no release records"
   },
   {
     "dataset_id": "D04",
@@ -151,9 +160,18 @@
         "positive_control_accession": "S-EPMC4413258",
         "positive_control_result_count": 1,
         "positive_control_response_sha256": "ee2282565593923d01217bab435d6e09a7f8ab4fae95d16c048e0b988897c984"
+      },
+      {
+        "url": "https://api.crossref.org/works/10.1039/C4CC06021K",
+        "http_status": 200,
+        "received_bytes": 11184,
+        "curl_exit": 0,
+        "response_sha256": "961ffc360e21b9277bd126267b700997a6915fba12038f4a3d82329f3c8751cb",
+        "local_response_headers_path": "results/final_data_completion/source_checks/A04_Crossref_supplement.headers",
+        "result_scope": "the Crossref record linked the article and had no supplemental resource relationship"
       }
     ],
-    "outcome": "RSC alternate returned HTTP 404; the public archive index timed out; the indexed ResearchGate supplementary PDF and publication listing both returned HTTP 403; an exact-title BioStudies query returned no matching study"
+    "outcome": "RSC alternate returned HTTP 404; the public archive index timed out; the indexed ResearchGate supplementary PDF and publication listing both returned HTTP 403; an exact-title BioStudies query returned no matching study; the Crossref record linked the article and had no supplemental resource relationship"
   },
   {
     "dataset_id": "A15",

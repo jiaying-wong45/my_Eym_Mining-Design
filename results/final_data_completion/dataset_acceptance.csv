@@ -8,8 +8,8 @@ A01,12,10,14112,,14112,14112,735,3087,2352,原始端点及六类状态,R0-Fixed�
 A02,21,14,36406,原始读数表 218 页，作者汇总有 216 个数值,,36406,1090,1090,0,已逐格复核按名义阈值生成的冻结标签,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4,results/final_data_completion/a02_huang_primary_source_receipt.json,0,,
 A03,18,16,450,,,450,75,75,0,整理者活性值及阈值标签均已逐格复现,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4,results/final_data_completion/a03_curator_release_receipt.json,1,,
 A04,15,17,684,,684,684,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,1,,
-A05,3,2,2604,,2604,2604,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
-A06,3,2,2604,,2604,2604,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
+A05,3,2,505,"冻结网格 2,604 条",,505,0,0,0,实报转化与整理补零分开,见方法表,见方法表,results/final_data_completion/b02_lewis_primary_source_receipt.json,0,,
+A06,3,2,135,"冻结网格 2,604 条",,135,0,0,0,实报转化与整理补零分开,见方法表,见方法表,results/final_data_completion/b02_lewis_primary_source_receipt.json,0,,
 A07,1261,3,1095,,1080,1095,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
 A08,13,8,2737,,,2737,0,0,0,整理者二元标签，已按原规则复现,见方法表,见方法表,results/final_data_completion/a08_bkace_publisher_receipt.json,0,,
 A09,313,6,702,,702,702,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
@@ -20,6 +20,6 @@ A13,29948,26,27866,,26590,27866,0,0,0,原始端点及六类状态,见方法表,�
 A14,78,7,15508,,0,14959,0,0,0,原始端点及六类状态,CYPstrate 0.1.6 (author release),CYPstrate 0.1.6 (author release),results/final_data_completion/source_checks/A14_DOI_metadata.json,0,,
 A15,30,23,2446,,0,2446,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/A15_admet_zenodo.json,1,,
 B01,31,32,27872,,27872,27495,27495,27495,0,原始端点及六类状态,R1、R4,R1、R2/R3、R4,results/final_data_completion/source_checks/B01_CSIRO_author_metadata.json,0,,
-B02,8,2,0,与 A05/A06 共享来源,0,0,0,0,0,共享 A05/A06 来源，不重复计数,见方法表,见方法表,results/final_data_completion/source_checks/B02_DOI_metadata.json,0,,
+B02,16,10,0,原表实报 661 个去重配对,0,0,0,0,0,共享 A05/A06 来源，不重复计数,见方法表,见方法表,results/final_data_completion/b02_lewis_primary_source_receipt.json,0,,
 B03,8,8,9761,,,6470,4947,1113,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/B03_official_download.html,0,,"数据库标记明确提供 1,612，文献提供编号 3,105，明确来源并有附注 1,341，数据库推断 3,703。见逐条证据审计。"
 B04,3938,23,930,,930,930,930,27,0,原始端点及六类状态,R1、R4,见方法表,results/final_data_completion/source_checks/B04_Zenodo_release.json,0,,

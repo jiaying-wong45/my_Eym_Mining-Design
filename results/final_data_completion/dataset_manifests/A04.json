@@ -258,7 +258,7 @@
       "actual_files": 0,
       "extraction_state": "not_extracted",
       "attempt_evidence": "results/final_data_completion/source_checks/A04_black_publisher_attempts.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/public_asset_endpoint_recheck.json | results/final_data_completion/source_checks/resource_endpoint_continuation.json",
-      "reason": "Publisher lists the supplement; official and alternative file requests returned HTTP 403 or 404. The frozen observations were reconciled using the verified workbook and curator code.; RSC alternate returned HTTP 404; the public archive index timed out; the indexed ResearchGate supplementary PDF and publication listing both returned HTTP 403; an exact-title BioStudies query returned no matching study; direct and alternate endpoint recheck: HTTP 403 (3); follow-up: HTTP 404"
+      "reason": "Publisher lists the supplement; official and alternative file requests returned HTTP 403 or 404. The frozen observations were reconciled using the verified workbook and curator code.; RSC alternate returned HTTP 404; the public archive index timed out; the indexed ResearchGate supplementary PDF and publication listing both returned HTTP 403; an exact-title BioStudies query returned no matching study; the Crossref record linked the article and had no supplemental resource relationship; direct and alternate endpoint recheck: HTTP 403 (3); follow-up: HTTP 404"
     }
   ],
   "file_inventory_selector": "A04",

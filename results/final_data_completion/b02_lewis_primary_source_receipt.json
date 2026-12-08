@@ -1,0 +1,127 @@
+{
+  "shared_source_dataset": "B02",
+  "study": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6891866/",
+  "verified_source_files": [
+    {
+      "local_path": "results/final_data_completion/source_checks/B02_PMC_article.html",
+      "official_link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6891866/",
+      "bytes": 259244,
+      "sha256": "05452a531281865ddcf7640f8581f79572be0f7aaf898eb7c8950f0d0b293a13",
+      "verification": "Primary paper DOI and all supplement names checked"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/B02_BioStudies_listing.json",
+      "official_link": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC6891866",
+      "bytes": 6404,
+      "sha256": "b08e7d47a3b7d92b4fffc699df36adc685994528c103f1dfd859337a418a4e69",
+      "verification": "BioStudies identifier and five publisher filenames checked"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/B02_goldman_parser.blob.json",
+      "official_link": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/d5607e4e732de7ddce395954e41d167d07eb29b8",
+      "bytes": 8015,
+      "sha256": "8c67acdc217abd3b9b2a7029869f73c9fabf858e11a56e187cc426caf9be4069",
+      "verification": "Downloaded Git blob, cutoff, and zero-fill operation checked"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/B02_BioStudies_oc9b00835_si_001.pdf",
+      "official_link": "https://www.ebi.ac.uk/biostudies/files/S-EPMC6891866/oc9b00835_si_001.pdf",
+      "bytes": 8508967,
+      "sha256": "7d83710885430ed7b23c5bb63ab831679903e42fe0dcfa5944223da06b2bc92c",
+      "expected_bytes": 8508967,
+      "frozen_archive_member": "B02_Lewis_Halogenase/raw/oc9b00835_si_001.pdf",
+      "frozen_archive_sha256": "7d83710885430ed7b23c5bb63ab831679903e42fe0dcfa5944223da06b2bc92c",
+      "frozen_archive_bytes": 8508967,
+      "frozen_archive_byte_identical": true,
+      "verification": "Publisher length, 101-page PDF and title text verified"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/B02_BioStudies_oc9b00835_si_002.cdx",
+      "official_link": "https://www.ebi.ac.uk/biostudies/files/S-EPMC6891866/oc9b00835_si_002.cdx",
+      "bytes": 144205,
+      "sha256": "12d3ebd237808950a65ccc2ed02ba12f160277300e32cd54d9ba7c173d18e9cb",
+      "expected_bytes": 144205,
+      "frozen_archive_member": "B02_Lewis_Halogenase/raw/oc9b00835_si_002.cdx",
+      "frozen_archive_sha256": "7a656c3a33f096980f209a257e9818d26e65e601e88df55e36e9ab86c480cca3",
+      "frozen_archive_bytes": 151749,
+      "frozen_archive_byte_identical": false,
+      "verification": "Publisher length and ChemDraw header checked; original bytes retained separately"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/B02_BioStudies_oc9b00835_si_003.cdx",
+      "official_link": "https://www.ebi.ac.uk/biostudies/files/S-EPMC6891866/oc9b00835_si_003.cdx",
+      "bytes": 193609,
+      "sha256": "8e77891195c3501712d5aba40f649d3eb42d90f4ebca616ad281f8d8a12400d8",
+      "expected_bytes": 193609,
+      "frozen_archive_member": "B02_Lewis_Halogenase/raw/oc9b00835_si_003.cdx",
+      "frozen_archive_sha256": "9f221d770912c492884411d1dcf7e3ddf78ff5897adef1306ceebdbf0a7ae9b1",
+      "frozen_archive_bytes": 204364,
+      "frozen_archive_byte_identical": false,
+      "verification": "Publisher length and ChemDraw header checked; original bytes retained separately"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/B02_BioStudies_oc9b00835_si_004.xlsx",
+      "official_link": "https://www.ebi.ac.uk/biostudies/files/S-EPMC6891866/oc9b00835_si_004.xlsx",
+      "bytes": 60338,
+      "sha256": "f3f0aa1ad64eb3dfcc26959c43072f39b0559483f7c9e11d5c285346fe38a125",
+      "expected_bytes": 60338,
+      "frozen_archive_member": "B02_Lewis_Halogenase/raw/oc9b00835_si_004.xlsx",
+      "frozen_archive_sha256": "f3f0aa1ad64eb3dfcc26959c43072f39b0559483f7c9e11d5c285346fe38a125",
+      "frozen_archive_bytes": 60338,
+      "frozen_archive_byte_identical": true,
+      "verification": "Publisher length and XLSX CRCs checked; worksheet values match the frozen member"
+    },
+    {
+      "local_path": "results/final_data_completion/source_checks/B02_BioStudies_oc9b00835_si_005.xlsx",
+      "official_link": "https://www.ebi.ac.uk/biostudies/files/S-EPMC6891866/oc9b00835_si_005.xlsx",
+      "bytes": 1319034,
+      "sha256": "5852ad2b82bc891a55bfc2587df83b37ae4e960fe33ccd6bf46c970a16b372e9",
+      "expected_bytes": 1319034,
+      "frozen_archive_member": "B02_Lewis_Halogenase/raw/oc9b00835_si_005.xlsx",
+      "frozen_archive_sha256": "d3f7c8a2b7a8679a530a5cb5c638bc6e732131a7e859371b4fbac32a04f667be",
+      "frozen_archive_bytes": 1314847,
+      "frozen_archive_byte_identical": false,
+      "verification": "Publisher length and XLSX CRCs checked; worksheet values match the frozen member"
+    }
+  ],
+  "verified_publisher_supplements": 5,
+  "pdf_pages": 101,
+  "publisher_table_rows": 1532,
+  "publisher_unique_pairs": 661,
+  "explicit_publisher_rows_with_zero": 0,
+  "reported_conversion_unit": "fraction",
+  "frozen_threshold": "conversion fraction strictly greater than 0.08",
+  "channel_counts": [
+    {
+      "dataset_id": "A05",
+      "frozen_pair_grid": 2604,
+      "pairs_with_published_conversion": 505,
+      "pairs_above_frozen_cutoff": 323,
+      "published_conversion_at_or_below_cutoff": 182,
+      "zero_filled_pairs": 2099,
+      "official_workbook_rows_used": 1147,
+      "unique_published_pairs_outside_frozen_grid": 17
+    },
+    {
+      "dataset_id": "A06",
+      "frozen_pair_grid": 2604,
+      "pairs_with_published_conversion": 135,
+      "pairs_above_frozen_cutoff": 63,
+      "published_conversion_at_or_below_cutoff": 72,
+      "zero_filled_pairs": 2469,
+      "official_workbook_rows_used": 348,
+      "unique_published_pairs_outside_frozen_grid": 4
+    }
+  ],
+  "independent_b02_observations_added": 0,
+  "historical_labels_and_ranking_rewritten": false,
+  "interpretation": "Zero-filled rows have no published conversion in this workbook. Whether an individual omitted pair was tested cannot be recovered from the released conversion table.",
+  "aggregate_audit": {
+    "path": "results/final_data_completion/b02_lewis_label_provenance_counts.csv",
+    "sha256": "e8b6b9f258c80ae535c212ff1fa9a0565bcc3772f47d0e9e798b773b055a6bfc"
+  },
+  "local_pair_audit": {
+    "path": "results/final_data_completion/b02_lewis_frozen_label_provenance.csv",
+    "sha256": "26eb47fde241236526b6d65f585f4b68f6ccc8d1de88a52d00602699209d5673"
+  }
+}

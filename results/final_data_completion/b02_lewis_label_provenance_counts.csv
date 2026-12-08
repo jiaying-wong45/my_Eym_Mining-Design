@@ -1,0 +1,3 @@
+dataset_id,frozen_pair_grid,pairs_with_published_conversion,pairs_above_frozen_cutoff,published_conversion_at_or_below_cutoff,zero_filled_pairs,official_workbook_rows_used,unique_published_pairs_outside_frozen_grid
+A05,2604,505,323,182,2099,1147,17
+A06,2604,135,63,72,2469,348,4
