@@ -1,0 +1,192 @@
+{
+  "match_definition": "Exact RDKit canonical isomeric SMILES and identical isozyme, no parent, tautomer or stereo relaxation",
+  "rdkit_version": "2022.9.5",
+  "verified_assets": [
+    {
+      "resource": "Tyzack_et_al_data_sets.zip",
+      "official_link": "https://optibrium.com/downloads/Tyzack_et_al_data_sets.zip",
+      "sha256": "05fc53cffb0d4c2aaca9cb8c58944938d9b00a8aea67edbaa46f5a5cdecb4a51",
+      "bytes": 44239,
+      "local_path": "results/final_data_completion/source_checks/A14_upstream/Tyzack_et_al_data_sets.zip",
+      "verification": "All seven CSV member CRCs and author citation"
+    },
+    {
+      "resource": "Predicting_Regio_and_Lability_of_P450_Metabolism_preprint.pdf",
+      "official_link": "https://optibrium.com/downloads/Predicting_Regio_and_Lability_of_P450_Metabolism_preprint.pdf",
+      "sha256": "ee87b1a16d0b2a1fdeac99123fd8b1fc51d5c93610056679fab4bfaadefb9c60",
+      "bytes": 2272923,
+      "local_path": "results/final_data_completion/source_checks/A14_upstream/Predicting_Regio_and_Lability_of_P450_Metabolism_preprint.pdf",
+      "verification": "PDF pages and original author archive URL",
+      "pages": 23,
+      "reference_page": 20
+    },
+    {
+      "resource": "WhichP450_supporting_info.pdf",
+      "official_link": "https://www.optibrium.com/downloads/WhichP450_supporting_info.pdf",
+      "sha256": "11fe87401e3378e5152a6cfe68b8d03f5c5596d0d6b44bead5646722afa7a85e",
+      "bytes": 522609,
+      "local_path": "results/final_data_completion/source_checks/A14_upstream/WhichP450_supporting_info.pdf",
+      "verification": "PDF pages and cited relationship to Tyzack data",
+      "pages": 11,
+      "reference_page": 10
+    }
+  ],
+  "tyzack_tables": [
+    {
+      "member": "1A2_data_set.csv",
+      "crc32": "85f5795b",
+      "bytes": 21926,
+      "sha256": "65984f5e7ae73c8d0ef6afde2443b4902954f055c340626f84ae89b13b2e9e71",
+      "rows_by_original_split": {
+        "train": 144,
+        "test": 57
+      }
+    },
+    {
+      "member": "2C19_data_set.csv",
+      "crc32": "4b581663",
+      "bytes": 20232,
+      "sha256": "17aab322f8fa896ee802b4d82101d251f43deca84f19c159c4b9d44793834099",
+      "rows_by_original_split": {
+        "train": 135,
+        "test": 49
+      }
+    },
+    {
+      "member": "2C8_data_set.csv",
+      "crc32": "9d648e71",
+      "bytes": 12023,
+      "sha256": "c14da01350e5c816a815b135b31c1af16911e9ac865738aec7bf2f0a499a3bcd",
+      "rows_by_original_split": {
+        "train": 80,
+        "test": 27
+      }
+    },
+    {
+      "member": "2C9_data_set.csv",
+      "crc32": "50e02485",
+      "bytes": 21688,
+      "sha256": "95f9563c001bb2d0ca7dd49b46c4cf5f2355f7352630a0c7b42dc543dcfbf2e5",
+      "rows_by_original_split": {
+        "train": 145,
+        "test": 49
+      }
+    },
+    {
+      "member": "2D6_data_set.csv",
+      "crc32": "40275a2b",
+      "bytes": 22369,
+      "sha256": "01bb8a4dd5f5be7fa6218bdf6622e8db2827fb0427fcd6c650e8c28e14dedb23",
+      "rows_by_original_split": {
+        "train": 147,
+        "test": 56
+      }
+    },
+    {
+      "member": "2E1_data_set.csv",
+      "crc32": "8339049c",
+      "bytes": 10483,
+      "sha256": "199f6a3b52fea17c39a02aa95114e70ccfac7d1e0a4ad81ff67a422d23be9a5c",
+      "rows_by_original_split": {
+        "train": 76,
+        "test": 30
+      }
+    },
+    {
+      "member": "3A4_data_set.csv",
+      "crc32": "337f421c",
+      "bytes": 36767,
+      "sha256": "e4ce4f0915f9fe97ce54710ceb45dfb1df1acb6cf447709d847d6c52dc00e83d",
+      "rows_by_original_split": {
+        "train": 220,
+        "test": 84
+      }
+    }
+  ],
+  "tyzack_pair_rows": 1299,
+  "cypstrate_workbook_rows": {
+    "test": {
+      "rows": 3105,
+      "unparseable": 0
+    },
+    "train": {
+      "rows": 12403,
+      "unparseable": 0
+    }
+  },
+  "coverage_by_cypstrate_split": {
+    "test": {
+      "no_exact_match": 1159,
+      "exact_same_isozyme": 140
+    },
+    "train": {
+      "no_exact_match": 709,
+      "exact_same_isozyme": 590
+    }
+  },
+  "cypstrate_test_overlap_by_tyzack_split": {
+    "test": {
+      "no_exact_match": 317,
+      "exact_same_isozyme": 35
+    },
+    "train": {
+      "no_exact_match": 842,
+      "exact_same_isozyme": 105
+    }
+  },
+  "label_counts_of_distinct_cypstrate_matches": {
+    "test": {
+      "1": 140
+    },
+    "train": {
+      "1": 590
+    }
+  },
+  "upstream_access_attempts": [
+    {
+      "official_link": "https://pubs.acs.org/doi/suppl/10.1021/acs.jcim.6b00233/suppl_file/ci6b00233_si_002.xlsx",
+      "response_record_available": true,
+      "http_status": 403,
+      "bytes": 5232,
+      "sha256": "d5d51b7c5e8280dff64c9aeab5111c9ee942c3c4f080121036a5289620f81b83"
+    },
+    {
+      "official_link": "https://cypcomp.ca/",
+      "response_record_available": true,
+      "http_status": 502,
+      "bytes": 150,
+      "sha256": "61b30d408583991fd69f3dec694e154cb652471e663328ad9c8482c9021ab5db"
+    },
+    {
+      "official_link": "http://cypcomp.ca/",
+      "response_record_available": true,
+      "http_status": 502,
+      "bytes": 150,
+      "sha256": "61b30d408583991fd69f3dec694e154cb652471e663328ad9c8482c9021ab5db"
+    },
+    {
+      "official_link": "https://drive.google.com/drive/folders/1ywvqg6VvmqirU7BY1hMbiLWf4eeQ13zT?usp=sharing",
+      "response_record_available": true,
+      "http_status": null,
+      "bytes": 0,
+      "sha256": null
+    },
+    {
+      "official_link": "https://api.bitbucket.org/2.0/repositories/Leon_Ti/cypreact/downloads?pagelen=100",
+      "response_record_available": true,
+      "http_status": 402,
+      "bytes": 212,
+      "sha256": "3c5d7eaba758704cd3710487fba879a87fe159af1ba2a0e0a4dea2079ae6fafe"
+    }
+  ],
+  "cypreact_author_data_directory_reference": "https://bitbucket.org/Leon_Ti/cypreact/src/0854628b818d1248b20fad82b18f01f4fd21ba5d/README.md",
+  "tian_exact_original_training_and_test_data_verified": false,
+  "publisher_xlsx_byte_equivalence_verified": false,
+  "author_cypstrate_workbooks_sha256": {
+    "test": "4ff6fbfdbc9e6574a2b92f835ee267ad35eefb5c70f8ad9fc55641b6c356a4aa",
+    "train": "375749d86247aa56bb62697af79ddf79057fc5d22d52062f60c93bdc1ba03349"
+  },
+  "crosswalk": "results/final_data_completion/a14_cypstrate_upstream_crosswalk.csv",
+  "crosswalk_sha256": "426e469e53fb8f34e08ff0da242545d9a69031c0e29fb9ecad523dcfe9bba86a",
+  "interpretation": "Tyzack source cites metabolism literature. Match establishes archive overlap. No source-absent rows were labelled negative and no CYPstrate labels were changed. The Hunt supplementary PDF cites Tyzack and reports a separate 29-compound external set."
+}

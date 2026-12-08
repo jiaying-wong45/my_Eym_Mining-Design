@@ -3,8 +3,8 @@
   "official_reference": "https://doi.org/10.3390/molecules26154678",
   "summary": {
     "数据集": "A14",
-    "原始数据及档案内文件": 78,
-    "配套下载和证据项": 7,
+    "原始数据及档案内文件": 88,
+    "配套下载和证据项": 10,
     "实验记录": 15508,
     "作者评估范围": "",
     "确证实验序列": 0,
@@ -19,6 +19,51 @@
     "下载受阻资源数": 0
   },
   "resources": [
+    {
+      "dataset_id": "A14",
+      "resource": "Tyzack_et_al_data_sets.zip",
+      "official_link": "https://optibrium.com/downloads/Tyzack_et_al_data_sets.zip",
+      "local_path": "results/final_data_completion/source_checks/A14_upstream/Tyzack_et_al_data_sets.zip",
+      "sha256": "05fc53cffb0d4c2aaca9cb8c58944938d9b00a8aea67edbaa46f5a5cdecb4a51",
+      "local_bytes": 44239,
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_downloaded",
+      "extraction_state": "7 CRC-verified CSV members",
+      "verification": "All seven CSV member CRCs and author citation",
+      "attempt_evidence": "results/final_data_completion/a14_cypstrate_upstream_receipt.json",
+      "reason": "Upstream literature data provenance for A14"
+    },
+    {
+      "dataset_id": "A14",
+      "resource": "Predicting_Regio_and_Lability_of_P450_Metabolism_preprint.pdf",
+      "official_link": "https://optibrium.com/downloads/Predicting_Regio_and_Lability_of_P450_Metabolism_preprint.pdf",
+      "local_path": "results/final_data_completion/source_checks/A14_upstream/Predicting_Regio_and_Lability_of_P450_Metabolism_preprint.pdf",
+      "sha256": "ee87b1a16d0b2a1fdeac99123fd8b1fc51d5c93610056679fab4bfaadefb9c60",
+      "local_bytes": 2272923,
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_downloaded",
+      "extraction_state": "standalone PDF",
+      "verification": "PDF pages and original author archive URL",
+      "attempt_evidence": "results/final_data_completion/a14_cypstrate_upstream_receipt.json",
+      "reason": "Upstream literature data provenance for A14"
+    },
+    {
+      "dataset_id": "A14",
+      "resource": "WhichP450_supporting_info.pdf",
+      "official_link": "https://www.optibrium.com/downloads/WhichP450_supporting_info.pdf",
+      "local_path": "results/final_data_completion/source_checks/A14_upstream/WhichP450_supporting_info.pdf",
+      "sha256": "11fe87401e3378e5152a6cfe68b8d03f5c5596d0d6b44bead5646722afa7a85e",
+      "local_bytes": 522609,
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_downloaded",
+      "extraction_state": "standalone PDF",
+      "verification": "PDF pages and cited relationship to Tyzack data",
+      "attempt_evidence": "results/final_data_completion/a14_cypstrate_upstream_receipt.json",
+      "reason": "Upstream literature data provenance for A14"
+    },
     {
       "dataset_id": "A14",
       "resource": "CYPstrate",

@@ -54,6 +54,7 @@ REACTZYME_MAT = SOURCE_CHECKS / 'D01_mat_download_attempts.json'
 REACTZYME_AVAILABILITY = SOURCE_CHECKS / 'D01_reactzyme_original_source_availability.json'
 CATNIP_CONSTRUCT_AUDIT = SOURCE_CHECKS / 'A12_catnip_construct_source_audit.json'
 CYPSTRATE_FULL_HOLDOUT = OUTPUT / 'cypstrate_full_holdout_receipt.json'
+CYPSTRATE_UPSTREAM = OUTPUT / 'a14_cypstrate_upstream_receipt.json'
 OPENADMET_ENDPOINTS = OUTPUT / 'a15_openadmet_endpoint_reconciliation.json'
 ESIBANK_RELEASE_AUDIT = SOURCE_CHECKS / 'D04_zenodo_release_audit.json'
 ESIBANK_SUPPLEMENT_RECEIPT = SOURCE_CHECKS / 'D04_publisher_supplements.json'
@@ -643,6 +644,19 @@ def current_resources():
                 'expected_files': 1, 'actual_files': 1, 'status': 'verified_downloaded', 'extraction_state': 'standalone',
                 'verification': 'Cited accession or publisher document verified against literature cross-reference',
                 'attempt_evidence': rel(IRED_REFERENCE_RECEIPT), 'reason': 'Reference provenance for A13 constructs'})
+    if upstream := load(CYPSTRATE_UPSTREAM, {}):
+        if digest(ROOT / upstream['crosswalk']) != upstream['crosswalk_sha256']:
+            raise ValueError('A14 upstream crosswalk SHA-256 mismatch')
+        for item in upstream['verified_assets']:
+            path = ROOT / item['local_path']
+            if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+                raise ValueError(f'A14 upstream asset differs from verified bytes: {path.name}')
+            resources.append({'dataset_id': 'A14', 'resource': item['resource'], 'official_link': item['official_link'],
+                'local_path': item['local_path'], 'sha256': item['sha256'], 'local_bytes': item['bytes'],
+                'expected_files': 1, 'actual_files': 1, 'status': 'verified_downloaded',
+                'extraction_state': '7 CRC-verified CSV members' if path.suffix == '.zip' else 'standalone PDF',
+                'verification': item['verification'], 'attempt_evidence': rel(CYPSTRATE_UPSTREAM),
+                'reason': 'Upstream literature data provenance for A14'})
     if review := verified_halos_review():
         for file in (*review['verified_downloads'], review['hub_positive_subset']):
             verification = ('Publisher MD5 and local SHA-256' if 'publisher_md5' in file
@@ -1677,6 +1691,7 @@ def main():
     records = []
     catnip_reference_audit = load(CATNIP_REFERENCE_RECEIPT, {})
     ired_reference_audit = load(IRED_REFERENCE_RECEIPT, {})
+    cypstrate_upstream_audit = load(CYPSTRATE_UPSTREAM, {})
     by_dataset = defaultdict(list)
     for row in resources:
         by_dataset[row['dataset_id']].append(row)
@@ -1732,6 +1747,12 @@ def main():
                 raise ValueError('A03 frozen assay count differs from the curator reconciliation')
             dataset_record.update({'确证实验序列': '', '实验标签范围': '整理者活性值及阈值标签均已逐格复现',
                                    '源文件核查': rel(A03_CURATOR_RECEIPT)})
+        if d == 'A14' and cypstrate_upstream_audit:
+            manifest['upstream_substrate_evidence'] = {
+                'receipt': rel(CYPSTRATE_UPSTREAM), 'crosswalk': cypstrate_upstream_audit['crosswalk'],
+                'tyzack_pair_rows': cypstrate_upstream_audit['tyzack_pair_rows'],
+                'cypstrate_workbook_matches': cypstrate_upstream_audit['label_counts_of_distinct_cypstrate_matches'],
+                'scope': cypstrate_upstream_audit['match_definition']}
         if d == 'A00' and gao_source:
             if dataset_record['实验记录'] != gao_source['frozen_observations_labels_checked']:
                 raise ValueError('Gao frozen assay count differs from the primary source verification')
@@ -1927,6 +1948,20 @@ def main():
         report.extend(['## A14 与 A15 发布者材料复核', '',
             'A14 从出版方重新取得的 3 个附件均与原始副本逐字节一致。CYPstrate 原版权重由 PyPI 发布的 0.1.6 软件包提供。',
             'A15 供应商目录核实两个试剂的货号、同工酶和制剂类型。批次由作者协议确认，批次对应的完整构建体序列仍缺。', ''])
+    if cypstrate_upstream_audit:
+        match_counts = cypstrate_upstream_audit['label_counts_of_distinct_cypstrate_matches']
+        overlap = cypstrate_upstream_audit['cypstrate_test_overlap_by_tyzack_split']
+        report.extend(['## A14 CYPstrate 上游数据归档对照', '',
+            f"按 Tyzack 作者预印本中的下载地址补齐并校验 7 张原始表，共 {cypstrate_upstream_audit['tyzack_pair_rows']:,} 条配对。"
+            f"使用作者兼容的 RDKit {cypstrate_upstream_audit['rdkit_version']} 完整解析 A14 两个数据表并保留立体化学。"
+            f"按相同同工酶和精确结构匹配，A14 训练集有 {sum(match_counts['train'].values()):,} 条、"
+            f"留出集有 {sum(match_counts['test'].values()):,} 条可追到该上游归档。"
+            f"留出匹配中，{overlap['train'].get('exact_same_isozyme', 0)} 条来自上游训练集，"
+            f"{overlap['test'].get('exact_same_isozyme', 0)} 条来自上游测试集。", '',
+            '跨研究的历史样本重叠单独记录。逐行索引与原始参考引用保存于 `a14_cypstrate_upstream_crosswalk.csv`。'
+            'CypReact 原始训练与测试归档仍未取得，保留站点、Drive 和仓库下载请求的结果。', '',
+            '复跑使用 `python -m tools.final_resource_cypstrate_upstream --rdkit-python <CYPstrate 环境的 Python>`。'
+            '回执列出三个源文件的下载地址、保存路径及 SHA-256。', ''])
     if organi:
         seq_evidence = organi['frozen_sequence_evidence']
         report.extend(['## B03 OrganiZymeDB 官方全表复核', '',
