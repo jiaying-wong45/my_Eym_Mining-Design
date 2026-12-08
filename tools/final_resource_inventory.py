@@ -29,6 +29,8 @@ PUBLIC_ASSET_RECHECK = SOURCE_CHECKS / 'public_asset_endpoint_recheck.json'
 CONTINUATION_RECHECK = SOURCE_CHECKS / 'resource_endpoint_continuation.json'
 ESMC_POCKET_AUDIT = OUTPUT / 'enzymecage_d03_esmc_pocket_audit.json'
 KOJIBIOSE_CLASSIFIER = OUTPUT / 'enzymecage_d03_kojibiose_classifier_audit.json'
+REACTZYME_ASSETS = SOURCE_CHECKS / 'D01_reactzyme_pretrained_assets.json'
+REACTZYME_MAT = SOURCE_CHECKS / 'D01_mat_download_attempts.json'
 ESIBANK_RELEASE_AUDIT = SOURCE_CHECKS / 'D04_zenodo_release_audit.json'
 ESIBANK_SUPPLEMENT_RECEIPT = SOURCE_CHECKS / 'D04_publisher_supplements.json'
 RECHECK_PROBES_BY_RESOURCE = {
@@ -441,11 +443,40 @@ def current_resources():
     reconcile_catnip_resources(resources)
     reconcile_reactzyme_publication(resources)
     reconcile_cage_resources(resources)
+    reconcile_reactzyme_resources(resources)
     reconcile_ppest_resources(resources)
     reconcile_nitrilase_resources(resources)
     reconcile_enzengdb_sources(resources)
     corroborate_failed_asset_sources(resources)
     return sources, resources
+
+
+def reconcile_reactzyme_resources(resources):
+    release = load(REACTZYME_ASSETS, {})
+    for group in ('esm2', 'saprot', 'unimol', 'author_sources'):
+        for item in release.get(group, []):
+            verified = item['status'] == 'publisher_verified'
+            path = ROOT / item['local_path'] if verified else None
+            if path and (not path.is_file() or path.stat().st_size != item['expected_bytes'] or digest(path) != item['sha256']):
+                raise ValueError(f"ReactZyme asset differs from its verified source: {item['name']}")
+            checksum_field = next((f'{kind}:{item[key]}' for kind, key in (
+                ('sha256', 'publisher_sha256'), ('git', 'publisher_git_blob'), ('etag', 'publisher_etag')) if item.get(key)), '')
+            checked = 'publisher checksum and local SHA-256 verified' if verified else ''
+            if item.get('zip_members_crc_verified'):
+                checked += f"; {item['zip_members_crc_verified']} checkpoint ZIP members CRC verified"
+            resources.append({'dataset_id': 'D01', 'resource': item['name'], 'official_link': item['official_link'],
+                'expected_bytes': item['expected_bytes'], 'expected_files': 1, 'actual_files': int(verified),
+                'publisher_checksum': checksum_field, 'sha256': item.get('sha256'),
+                'local_path': rel(path) if path else '', 'local_bytes': item['received_bytes'],
+                'verification': checked, 'extraction_state': 'standalone' if verified else 'partial transfer',
+                'status': 'publisher_verified' if verified else 'range_verified_incomplete',
+                'reason': '' if verified else 'Published payload kept as partial bytes; see attempted transfers',
+                'attempt_evidence': rel(REACTZYME_ASSETS)})
+    mat = load(REACTZYME_MAT, {})
+    if mat:
+        resources.append({'dataset_id': 'D01', 'resource': 'MAT original pretrained_weights.pt',
+            'official_link': mat['official_link'], 'status': 'blocked_network', 'expected_files': 1, 'actual_files': 0,
+            'attempt_evidence': rel(REACTZYME_MAT), 'reason': mat['reason']})
 
 
 def reconcile_reactzyme_publication(resources):
@@ -820,6 +851,29 @@ def readiness():
                        'reason': (f"{esmc_pocket['source_pair_rows']} original kojibiose rows have checked ESM-C features in both pocket layouts. "
                                   + ('Author checkpoints scored both layouts. ' if scored else 'Classifier inference remains unrun for this scope. ')
                                   + 'Full Enzyme-405 evaluation remains unrun.')})
+    reactzyme_assets = load(REACTZYME_ASSETS, {})
+    for identifier, label, group in (
+            ('esm2_150m', 'ReactZyme ESM2 150M encoder', 'esm2'),
+            ('esm2_650m', 'ReactZyme ESM2 650M encoder', 'esm2'),
+            ('saprot', 'ReactZyme SaProt 650M encoder', 'saprot'),
+            ('unimol_weights', 'ReactZyme Uni-Mol molecule encoder', 'unimol')):
+        if not reactzyme_assets.get(group):
+            continue
+        runtime = load(SOURCE_CHECKS / f'D01_{identifier}_runtime.json', {})
+        if runtime and runtime['weight_sha256'] not in {r.get('sha256') for r in reactzyme_assets[group]}:
+            raise ValueError(f'D01 encoder runtime receipt differs from its verified checkpoint: {identifier}')
+        forward = runtime.get('actual_forward_executed', False)
+        state = 'native_encoder_synthetic_forward_passed' if forward else 'checkpoint_verified_runtime_incomplete'
+        result.append({'dataset_id': 'D01', 'method': label,
+            'required_inputs': 'Exact upstream pretrained checkpoint and original encoder configuration',
+            'input_status': state, 'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': False,
+            'reason': ('CPU synthetic forward verified; full benchmark embeddings and retrieval evaluation remain incomplete.'
+                       if forward else 'Asset transfer or runtime probe is recorded separately; no forward result recorded.')})
+    if load(REACTZYME_MAT, {}):
+        result.append({'dataset_id': 'D01', 'method': 'ReactZyme MAT encoder',
+            'required_inputs': 'Original MAT upstream pretrained_weights.pt and the released ReactZyme featurizer',
+            'input_status': 'blocked_original_weight_transfer', 'earlier_assays_with_recorded_results': 0,
+            'new_model_inference_executed': False, 'reason': 'The publisher Drive transfer returned no bytes on both routes.'})
     native = load(OUTPUT / 'cypstrate_native_receipt.json', {})
     if native.get('native_inference_executed'):
         predictions = OUTPUT / 'cypstrate_native_holdout_subset.csv'
@@ -1072,6 +1126,26 @@ def main():
                 '只接收能唯一返回作者公开完整反应、并通过元素与电荷守恒验证的记录。'
                 '每条恢复记录保留原始 Rhea 编号与匹配规则。'])
         report.extend(['', '原官方正例与二值匹配标签保留。这里的输入覆盖未计为新基线或推理完成。', ''])
+    reactzyme = load(REACTZYME_ASSETS, {})
+    if reactzyme:
+        assets = [row for group in ('esm2', 'saprot', 'unimol') for row in reactzyme.get(group, [])
+                  if row['status'] == 'publisher_verified']
+        total_bytes = sum(row['expected_bytes'] for row in assets)
+        forward = sum(load(SOURCE_CHECKS / f'D01_{kind}_runtime.json', {}).get('actual_forward_executed', False)
+                      for kind in ('esm2_150m', 'esm2_650m', 'saprot', 'unimol_weights'))
+        report.extend(['## D01 ReactZyme 原版特征资源', '',
+            f"从上游发布入口补齐并校验 {len(assets)} 个模型及配置文件，共 {total_bytes:,} 字节。"
+            f"另有 {len(reactzyme.get('author_sources', []))} 份作者代码或笔记本匹配固定 Git 对象。"
+            'README 列出的 ESM2 150M 和现行 `process_esm.py` 默认的 ESM2 650M 分别核查。'
+            'Uni-Mol 使用作者笔记本指定的保留氢原子配置。', '',
+            f"{forward} 套编码器完成 CPU 合成输入前向。全量特征和正式检索评估仍待运行。"
+            '校验值、运行时记录和本地路径见 `source_checks/D01_reactzyme_pretrained_assets.json` 与 D01 清单。', '',
+            '在项目根目录运行 `python -m tools.final_resource_reactzyme_pretrained --download-esm150 '
+            '--download-esm650 --download-saprot --download-unimol` 可补齐这批模型资源或复核已有文件。'
+            'CPU 前向检查由 `tools.final_resource_reactzyme_runtime` 执行。', ''])
+        if load(REACTZYME_MAT, {}):
+            report.extend(['MAT 已确认作者公开分享链接，两个正式下载入口均在接收字节前超时。'
+                '下载尝试见 `source_checks/D01_mat_download_attempts.json`。', ''])
     if cage.get('author_drive_archive'):
         strict = sum(row.get('strict_native_load', False) for row in cage['checkpoints'])
         report.extend(['## D02 和 D03 原版 EnzymeCAGE 资产', '',

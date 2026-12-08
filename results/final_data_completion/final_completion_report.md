@@ -80,6 +80,16 @@ D01 按 NeurIPS 正文和补充材料记录的省略水分子规则，新增 284
 
 原官方正例与二值匹配标签保留。这里的输入覆盖未计为新基线或推理完成。
 
+## D01 ReactZyme 原版特征资源
+
+从上游发布入口补齐并校验 11 个模型及配置文件，共 5,994,379,657 字节。另有 4 份作者代码或笔记本匹配固定 Git 对象。README 列出的 ESM2 150M 和现行 `process_esm.py` 默认的 ESM2 650M 分别核查。Uni-Mol 使用作者笔记本指定的保留氢原子配置。
+
+4 套编码器完成 CPU 合成输入前向。全量特征和正式检索评估仍待运行。校验值、运行时记录和本地路径见 `source_checks/D01_reactzyme_pretrained_assets.json` 与 D01 清单。
+
+在项目根目录运行 `python -m tools.final_resource_reactzyme_pretrained --download-esm150 --download-esm650 --download-saprot --download-unimol` 可补齐这批模型资源或复核已有文件。CPU 前向检查由 `tools.final_resource_reactzyme_runtime` 执行。
+
+MAT 已确认作者公开分享链接，两个正式下载入口均在接收字节前超时。下载尝试见 `source_checks/D01_mat_download_attempts.json`。
+
 ## D02 和 D03 原版 EnzymeCAGE 资产
 
 作者 Drive 压缩包的 20 个检查点已逐文件读取并核验 CRC，其中 5 个预训练检查点与作者镜像逐字节一致。完成 5 个原版模型类的严格 CPU 加载。

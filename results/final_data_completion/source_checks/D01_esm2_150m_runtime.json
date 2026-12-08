@@ -1,0 +1,21 @@
+{
+  "dataset_id": "D01",
+  "device": "cpu",
+  "torch_version": "2.6.0+cpu",
+  "input_scope": "synthetic control",
+  "formal_benchmark_evaluation_executed": false,
+  "model": "esm2_t30_150M_UR50D.pt",
+  "weight_sha256": "881c7176cf198ef8dec26a3c375d40eb58d0c33df95c22562ca6cc6d3f812c62",
+  "regression_sha256": "6a604b96722ed052eef8a094ad90b275ba2e987d406315dbed0bdc6b3c4238a7",
+  "fair_esm_version": "2.0.0",
+  "fair_esm_wheel_sha256": "7dcb58828a401155d1457d071a03800bd1a50331ddf24ac79ad1dd0f2ea682a2",
+  "strict_state_dict_load": true,
+  "representation_layer": 30,
+  "representation_shape": [
+    1,
+    9,
+    640
+  ],
+  "pooled_dimension": 640,
+  "actual_forward_executed": true
+}

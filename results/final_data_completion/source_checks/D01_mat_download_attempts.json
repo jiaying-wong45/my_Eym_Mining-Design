@@ -1,0 +1,26 @@
+{
+  "resource": "MAT original pretrained_weights.pt",
+  "publisher_listing": "https://github.com/ardigen/MAT#pretrained-weights",
+  "official_link": "https://drive.google.com/file/d/11-TZj8tlnD7ykQGliO9bCrySJNBnYD2k/view",
+  "publisher_listing_verified": true,
+  "original_file_name_from_public_listing": "pretrained_weights.pt",
+  "reason": "The original publisher and linked Drive file were identified. The range probe and the legacy public download endpoint both timed out before any bytes arrived. An independently authenticated mirror has not been identified.",
+  "attempts": [
+    {
+      "url": "https://drive.usercontent.google.com/download?id=11-TZj8tlnD7ykQGliO9bCrySJNBnYD2k&export=download&confirm=t",
+      "http_status": 0,
+      "curl_exit": 28,
+      "received_bytes": 0,
+      "request_range": "0-4095",
+      "reason": "Connection timed out before receiving headers"
+    },
+    {
+      "url": "https://drive.google.com/uc?export=download&id=11-TZj8tlnD7ykQGliO9bCrySJNBnYD2k",
+      "http_status": 0,
+      "curl_exit": 28,
+      "received_bytes": 0,
+      "request_range": "0-4095",
+      "reason": "Connection timed out before receiving headers"
+    }
+  ]
+}

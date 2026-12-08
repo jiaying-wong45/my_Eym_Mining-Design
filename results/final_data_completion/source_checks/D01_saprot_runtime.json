@@ -1,0 +1,22 @@
+{
+  "dataset_id": "D01",
+  "device": "cpu",
+  "torch_version": "2.6.0+cpu",
+  "input_scope": "synthetic control",
+  "formal_benchmark_evaluation_executed": false,
+  "model": "SaProt_650M_PDB",
+  "weight_sha256": "f37c51299a3ee31ead2823b835300e5d12f60453a2f69d2b977aa2a36b99641a",
+  "transformers_version": "4.46.3",
+  "unused_unstored_weights": [
+    "esm.contact_head.regression.bias",
+    "esm.contact_head.regression.weight",
+    "esm.embeddings.position_embeddings.weight"
+  ],
+  "representation_shape": [
+    1,
+    9,
+    1280
+  ],
+  "pooled_dimension": 1280,
+  "actual_forward_executed": true
+}

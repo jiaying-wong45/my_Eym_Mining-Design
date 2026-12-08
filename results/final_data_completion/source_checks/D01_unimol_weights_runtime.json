@@ -1,0 +1,21 @@
+{
+  "dataset_id": "D01",
+  "device": "cpu",
+  "torch_version": "2.6.0+cpu",
+  "input_scope": "synthetic control",
+  "formal_benchmark_evaluation_executed": false,
+  "model": "Uni-Mol molecule_all_h",
+  "weight_sha256": "7f5f14bb28bf479a0b8f38ebab4bb9d7ae867383f14c4d694d056500fa3446a7",
+  "vocabulary_sha256": "94135cb9a9198f988de684cb61e2c372882a3bd59b8320effbae704c38057127",
+  "checkpoint_tensors_read": 211,
+  "tool_version": "0.1.2",
+  "tool_source_sha256": "08470e828666c6fc357f8aa2bc33b31f2e30730d987bfff10ae6734393048d80",
+  "rdkit_version": "2024.9.6",
+  "pandas_version": "2.2.3",
+  "remove_hs": false,
+  "representation_shape": [
+    9,
+    512
+  ],
+  "actual_forward_executed": true
+}

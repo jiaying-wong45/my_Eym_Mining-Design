@@ -1,5 +1,5 @@
 数据集,原始数据及档案内文件,配套下载和证据项,实验记录,作者评估范围,确证实验序列,可解析底物,可解析产物,完整反应,其中规则推断反应,实验标签范围,已验证输入的检索子集,已有历史运行,源文件核查,下载受阻资源数
-D01,19,13,0,"time_split=12,287 / enzyme_smi_split=8,739 / reaction_smi_split=14,692",0,0,0,0,0,作者 Benchmark 标签,R1,见方法表,results/final_data_completion/source_checks/D01_ReactZyme_author_tree.json,0
+D01,34,29,0,"time_split=12,287 / enzyme_smi_split=8,739 / reaction_smi_split=14,692",0,0,0,0,0,作者 Benchmark 标签,R1,见方法表,results/final_data_completion/source_checks/D01_ReactZyme_author_tree.json,1
 D02,250181,11,0,335 条作者孤儿反应测试配对,0,0,0,0,0,作者 Benchmark 标签,R1,R1,results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_author_tree.json,0
 D03,250179,10,0,"15,921 条作者固定测试配对",0,0,0,0,0,作者 Benchmark 标签,R1、EnzymeCAGE (kojibiose single-query audit),R1,results/final_data_completion/source_checks/D02_D03_EnzymeCAGE_author_tree.json,0
 D04,63301,21,0,"48 张原始划分表，计入跨折重复后 8,442,580 行",0,0,0,0,0,作者 Benchmark 标签,见方法表,见方法表,results/final_data_completion/source_checks/D04_original_tree.json,5

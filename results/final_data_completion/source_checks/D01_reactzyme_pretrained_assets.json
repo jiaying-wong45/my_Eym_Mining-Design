@@ -1,0 +1,276 @@
+{
+  "reactzyme_pretrained_requirements": "https://github.com/WillHua127/ReactZyme/blob/main/pretrained/readme.md",
+  "saprot_revision": "6f7468fdd0cdffe7e780bd4f57fa291df6b01867",
+  "esm2": [
+    {
+      "name": "esm2_t30_150M_UR50D.pt",
+      "dataset_id": "D01",
+      "official_link": "https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t30_150M_UR50D.pt",
+      "expected_bytes": 592774773,
+      "received_bytes": 592774773,
+      "publisher_etag": "94352f3f0532130916af68983d51f3ea-71",
+      "status": "publisher_verified",
+      "zip_members_crc_verified": 520,
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/esm2_t30_150M_UR50D.pt",
+      "sha256": "881c7176cf198ef8dec26a3c375d40eb58d0c33df95c22562ca6cc6d3f812c62"
+    },
+    {
+      "name": "esm2_t30_150M_UR50D-contact-regression.pt",
+      "dataset_id": "D01",
+      "official_link": "https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t30_150M_UR50D-contact-regression.pt",
+      "expected_bytes": 3431,
+      "received_bytes": 3431,
+      "publisher_etag": "539e6b14ee5fdb80db9501df9878649f",
+      "status": "publisher_verified",
+      "zip_members_crc_verified": 4,
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/esm2_t30_150M_UR50D-contact-regression.pt",
+      "sha256": "6a604b96722ed052eef8a094ad90b275ba2e987d406315dbed0bdc6b3c4238a7"
+    },
+    {
+      "name": "esm2_t33_650M_UR50D.pt",
+      "dataset_id": "D01",
+      "official_link": "https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t33_650M_UR50D.pt",
+      "expected_bytes": 2604537549,
+      "received_bytes": 2604537549,
+      "publisher_etag": "12a18098227c0ff911354647d25d494d-311",
+      "status": "publisher_verified",
+      "zip_members_crc_verified": 572,
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/esm2_t33_650M_UR50D.pt",
+      "sha256": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c"
+    },
+    {
+      "name": "esm2_t33_650M_UR50D-contact-regression.pt",
+      "dataset_id": "D01",
+      "official_link": "https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t33_650M_UR50D-contact-regression.pt",
+      "expected_bytes": 3687,
+      "received_bytes": 3687,
+      "publisher_etag": "743354dd846c9460fd2fe50892033543",
+      "status": "publisher_verified",
+      "zip_members_crc_verified": 4,
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/esm2_t33_650M_UR50D-contact-regression.pt",
+      "sha256": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+    }
+  ],
+  "saprot": [
+    {
+      "name": "SaProt_650M_PDB/config.json",
+      "dataset_id": "D01",
+      "official_link": "https://huggingface.co/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/config.json",
+      "expected_bytes": 647,
+      "received_bytes": 647,
+      "status": "publisher_verified",
+      "attempts": [
+        {
+          "endpoint": "https://hf-mirror.com/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/config.json",
+          "start_bytes": 0,
+          "stored_bytes": 647,
+          "exit_code": 0,
+          "error": ""
+        }
+      ],
+      "publisher_sha256": null,
+      "publisher_git_blob": "7c43c2eaa6ed3d35e206d1fbd2533ba69a7da0d3",
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/SaProt_650M_PDB/config.json",
+      "sha256": "927bf8961c93e0667cecb6f928aa7077e1a7f55c8483ae58173f155261f1c3b3"
+    },
+    {
+      "name": "SaProt_650M_PDB/special_tokens_map.json",
+      "dataset_id": "D01",
+      "official_link": "https://huggingface.co/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/special_tokens_map.json",
+      "expected_bytes": 125,
+      "received_bytes": 125,
+      "status": "publisher_verified",
+      "attempts": [
+        {
+          "endpoint": "https://hf-mirror.com/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/special_tokens_map.json",
+          "start_bytes": 0,
+          "stored_bytes": 125,
+          "exit_code": 0,
+          "error": ""
+        }
+      ],
+      "publisher_sha256": null,
+      "publisher_git_blob": "ba0f9b53dbbf27934f7555e5d31e37bdea9317f1",
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/SaProt_650M_PDB/special_tokens_map.json",
+      "sha256": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+    },
+    {
+      "name": "SaProt_650M_PDB/tokenizer_config.json",
+      "dataset_id": "D01",
+      "official_link": "https://huggingface.co/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/tokenizer_config.json",
+      "expected_bytes": 40,
+      "received_bytes": 40,
+      "status": "publisher_verified",
+      "attempts": [
+        {
+          "endpoint": "https://hf-mirror.com/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/tokenizer_config.json",
+          "start_bytes": 0,
+          "stored_bytes": 40,
+          "exit_code": 0,
+          "error": ""
+        }
+      ],
+      "publisher_sha256": null,
+      "publisher_git_blob": "aad24fba9f1bad2d74ed79d414ddcd60e6b0f812",
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/SaProt_650M_PDB/tokenizer_config.json",
+      "sha256": "bfd8a81f4215e59174634eec71eea99aa1841d8692bdf5c60e9ecaa12904fde8"
+    },
+    {
+      "name": "SaProt_650M_PDB/vocab.txt",
+      "dataset_id": "D01",
+      "official_link": "https://huggingface.co/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/vocab.txt",
+      "expected_bytes": 1354,
+      "received_bytes": 1354,
+      "status": "publisher_verified",
+      "attempts": [
+        {
+          "endpoint": "https://hf-mirror.com/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/vocab.txt",
+          "start_bytes": 0,
+          "stored_bytes": 1354,
+          "exit_code": 0,
+          "error": ""
+        }
+      ],
+      "publisher_sha256": null,
+      "publisher_git_blob": "1e8f43a0d265641e3d16f0a6931f27aae233f77f",
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/SaProt_650M_PDB/vocab.txt",
+      "sha256": "d4289b3ff55d50b1aa33a3141ec344fc2a69cb3dca43aeefe9fccfee371ffd28"
+    },
+    {
+      "name": "SaProt_650M_PDB/pytorch_model.bin",
+      "dataset_id": "D01",
+      "official_link": "https://huggingface.co/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/pytorch_model.bin",
+      "expected_bytes": 2606517773,
+      "received_bytes": 2606517773,
+      "status": "publisher_verified",
+      "attempts": [
+        {
+          "endpoint": "https://hf-mirror.com/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/pytorch_model.bin",
+          "start_bytes": 1048576,
+          "stored_bytes": 915028105,
+          "exit_code": 28,
+          "error": "curl: (28) Operation timed out after 140000 milliseconds with 913979529 out of 2605469197 bytes received"
+        },
+        {
+          "endpoint": "https://huggingface.co/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/pytorch_model.bin",
+          "start_bytes": 915028105,
+          "stored_bytes": 915028105,
+          "exit_code": 35,
+          "error": "curl: (35) Recv failure: Connection was reset"
+        },
+        {
+          "endpoint": "https://hf-mirror.com/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/pytorch_model.bin?download=true",
+          "start_bytes": 915028105,
+          "stored_bytes": 1824272047,
+          "exit_code": 28,
+          "error": "curl: (28) Operation timed out after 140008 milliseconds with 909243942 out of 1691489668 bytes received"
+        },
+        {
+          "endpoint": "https://hf-mirror.com/westlake-repl/SaProt_650M_PDB/resolve/6f7468fdd0cdffe7e780bd4f57fa291df6b01867/pytorch_model.bin",
+          "start_bytes": 1824272047,
+          "stored_bytes": 2606517773,
+          "exit_code": 0,
+          "error": ""
+        }
+      ],
+      "publisher_sha256": "f37c51299a3ee31ead2823b835300e5d12f60453a2f69d2b977aa2a36b99641a",
+      "publisher_git_blob": "b7a5802edaefede091addbfbdbb31fba4a6b73ce",
+      "zip_members_crc_verified": 572,
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/SaProt_650M_PDB/pytorch_model.bin",
+      "sha256": "f37c51299a3ee31ead2823b835300e5d12f60453a2f69d2b977aa2a36b99641a"
+    }
+  ],
+  "unimol_revision": "9f19c45c718192888a1c8a1c905f69f0755ea502",
+  "unimol": [
+    {
+      "name": "Uni-Mol/mol.dict.txt",
+      "dataset_id": "D01",
+      "official_link": "https://huggingface.co/dptech/Uni-Mol-Models/resolve/9f19c45c718192888a1c8a1c905f69f0755ea502/mol.dict.txt",
+      "expected_bytes": 91,
+      "received_bytes": 91,
+      "status": "publisher_verified",
+      "attempts": [
+        {
+          "endpoint": "https://hf-mirror.com/dptech/Uni-Mol-Models/resolve/9f19c45c718192888a1c8a1c905f69f0755ea502/mol.dict.txt",
+          "start_bytes": 0,
+          "stored_bytes": 91,
+          "exit_code": 0,
+          "error": ""
+        }
+      ],
+      "publisher_sha256": null,
+      "publisher_git_blob": "4130c254b4da592338b43298b49120a561dfae60",
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/Uni-Mol/mol.dict.txt",
+      "sha256": "94135cb9a9198f988de684cb61e2c372882a3bd59b8320effbae704c38057127"
+    },
+    {
+      "name": "Uni-Mol/mol_pre_all_h_220816.pt",
+      "dataset_id": "D01",
+      "official_link": "https://huggingface.co/dptech/Uni-Mol-Models/resolve/9f19c45c718192888a1c8a1c905f69f0755ea502/mol_pre_all_h_220816.pt",
+      "expected_bytes": 190540187,
+      "received_bytes": 190540187,
+      "status": "publisher_verified",
+      "attempts": [
+        {
+          "endpoint": "https://hf-mirror.com/dptech/Uni-Mol-Models/resolve/9f19c45c718192888a1c8a1c905f69f0755ea502/mol_pre_all_h_220816.pt",
+          "start_bytes": 0,
+          "stored_bytes": 190540187,
+          "exit_code": 0,
+          "error": ""
+        }
+      ],
+      "publisher_sha256": "7f5f14bb28bf479a0b8f38ebab4bb9d7ae867383f14c4d694d056500fa3446a7",
+      "publisher_git_blob": "e558d2479c49aac27beb90d9acf16d9dea159135",
+      "zip_members_crc_verified": 213,
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/Uni-Mol/mol_pre_all_h_220816.pt",
+      "sha256": "7f5f14bb28bf479a0b8f38ebab4bb9d7ae867383f14c4d694d056500fa3446a7"
+    }
+  ],
+  "author_sources": [
+    {
+      "name": "pretrained/readme.md",
+      "dataset_id": "D01",
+      "official_link": "https://api.github.com/repos/WillHua127/ReactZyme/git/blobs/79721cc4a1c242f88e3b8109dd7ddadc4d80edbb",
+      "expected_bytes": 461,
+      "received_bytes": 461,
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/author_sources/readme.md",
+      "status": "publisher_verified",
+      "publisher_git_blob": "79721cc4a1c242f88e3b8109dd7ddadc4d80edbb",
+      "sha256": "5e6ebaf7dc6480598866c0a976f9ec90d2ca9c3ca7c86aa3d9f4ad5cf37093d7"
+    },
+    {
+      "name": "process_esm.py",
+      "dataset_id": "D01",
+      "official_link": "https://api.github.com/repos/WillHua127/ReactZyme/git/blobs/efe5ab7d95433ad479d25824c6e8061c12caf69b",
+      "expected_bytes": 1497,
+      "received_bytes": 1497,
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/author_sources/process_esm.py",
+      "status": "publisher_verified",
+      "publisher_git_blob": "efe5ab7d95433ad479d25824c6e8061c12caf69b",
+      "sha256": "8f63c6f4392311762fb4b5ba322c9874216675419a4d3623012742d62d5d8828"
+    },
+    {
+      "name": "process_saprot.py",
+      "dataset_id": "D01",
+      "official_link": "https://api.github.com/repos/WillHua127/ReactZyme/git/blobs/42f7fad0eceee591eb9f106f7f1abddb576f7ebb",
+      "expected_bytes": 4538,
+      "received_bytes": 4538,
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/author_sources/process_saprot.py",
+      "status": "publisher_verified",
+      "publisher_git_blob": "42f7fad0eceee591eb9f106f7f1abddb576f7ebb",
+      "sha256": "39a4e0a0762a3e470e36e00fccf3cfac40183d20fd887fdc6231673098bea809"
+    },
+    {
+      "name": "unimol.ipynb",
+      "dataset_id": "D01",
+      "official_link": "https://api.github.com/repos/WillHua127/ReactZyme/git/blobs/4e78abee50d1a0053a9bdc787aec3bdf23484ee1",
+      "expected_bytes": 10027831,
+      "received_bytes": 10027831,
+      "local_path": "output/P0-benchmarks/archives/ReactZyme/pretrained/author_sources/unimol.ipynb",
+      "status": "publisher_verified",
+      "publisher_git_blob": "4e78abee50d1a0053a9bdc787aec3bdf23484ee1",
+      "sha256": "ed32cdede17023957343addc65ca90762a61d4807e69573a011e0117095675ef"
+    }
+  ],
+  "formal_benchmark_evaluation_executed": false
+}
