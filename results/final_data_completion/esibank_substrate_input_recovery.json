@@ -1,0 +1,80 @@
+{
+  "dataset": "D04",
+  "source_table_archive": {
+    "path": "output/P0-benchmarks/archives/D04_ESIBank_BRENDA_benchmark_tables.zip",
+    "sha256": "18e7eaf8c7d7b2da6144856647260ef3173335a10fb4704713dff621cdc90fec",
+    "bytes": 154371952
+  },
+  "halo_control_receipt": {
+    "path": "results/final_data_completion/halos_original_split_key_audit.json",
+    "sha256": "29831a5c92000b2a56f104930b719ac48192f33fe6cd7a9fc22e0e6101afe829",
+    "bytes": 6694
+  },
+  "author_graph_source": {
+    "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/src/Datasets/utils.py",
+    "sha256": "b13e90124245d784f53b04a951ac8fc830b2775f699eb51a8da07a80ae29cfc1",
+    "bytes": 13610
+  },
+  "runtime": {
+    "numpy": "1.26.0",
+    "rdkit": "2023.9.2",
+    "lmdb": "1.4.1"
+  },
+  "archived_validation": {
+    "original_rows": 974,
+    "exact_numeric_substrate_graph_matches": 974,
+    "exact_morgan_fingerprint_matches": 974,
+    "original_nonzero_reaction_attention_rows": 411
+  },
+  "author_reaction_indices": 39635,
+  "prepared_graph_and_morgan_indices": 39635,
+  "unavailable_indices": 0,
+  "substrate_feature_files": [
+    {
+      "path": "results/final_data_completion/model_inputs/D04/verified_substrate_inputs/substrate_graphs.lmdb",
+      "sha256": "f8a270674cc1c54cf18a1ddafaf0cd68cfdadebac8bfa68b4f096ec4e0330d56",
+      "bytes": 160178176
+    },
+    {
+      "path": "results/final_data_completion/model_inputs/D04/verified_substrate_inputs/morgan_fingerprint.npy",
+      "sha256": "11c6b8ba55fcae61974feba70da3ae4a310662b12cee8e073488c48e915bb511",
+      "bytes": 324690048
+    },
+    {
+      "path": "results/final_data_completion/model_inputs/D04/verified_substrate_inputs/unavailable_substrate_inputs.csv",
+      "sha256": "4f047a7d4f7802c3bbef871b6f0e95960083bf8d4446c4fe1633b31a9d7f7ff6",
+      "bytes": 16
+    }
+  ],
+  "sibling_release_reference_reuse": {
+    "halos_reference_esm.lmdb": {
+      "output": {
+        "path": "results/final_data_completion/model_inputs/D04/verified_substrate_inputs/halos_reference_esm.lmdb",
+        "sha256": "148b5f3eb7ee0686a3594b8d0a23bb02b1ac459de51da82f22dedd95606c705a",
+        "bytes": 55349248
+      },
+      "counts": {
+        "copied_exact_input": 24
+      }
+    },
+    "halos_reference_grover.lmdb": {
+      "output": {
+        "path": "results/final_data_completion/model_inputs/D04/verified_substrate_inputs/halos_reference_grover.lmdb",
+        "sha256": "9ccd060bef978b114a534964b9139f0a4b38b321d7e0f6425dec04496bb6e86b",
+        "bytes": 46129152
+      },
+      "counts": {
+        "copied_exact_input": 267,
+        "duplicate_donor_payload_disagreement": 229
+      }
+    }
+  },
+  "sibling_release_crosswalk": {
+    "path": "results/final_data_completion/model_inputs/D04/verified_substrate_inputs/halos_reference_transfer.csv",
+    "sha256": "7dec2e893e23bc26629a25d8c6526d0ea9f66c954728c68891827954e0612832",
+    "bytes": 90957
+  },
+  "original_d04_download_complete": false,
+  "formal_benchmark_evaluation_executed": false,
+  "scope": "Exact author substrate graph arrays only. Mechanistic reaction attention labels and docking complexes are absent. Copied numerical features describe precisely matching inputs from the sibling HaloS release, and their byte equivalence to the missing original D04 feature files is unverified."
+}

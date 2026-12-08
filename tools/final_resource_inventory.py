@@ -63,6 +63,7 @@ ESIBANK_SUPPLEMENT_RECEIPT = SOURCE_CHECKS / 'D04_publisher_supplements.json'
 ESIBANK_DEMO = OUTPUT / 'esibank_author_demo_receipt.json'
 ESIBANK_DEMO_DEPS = SOURCE_CHECKS / 'D04_author_demo_dependency_receipt.json'
 ESIBANK_FULL_CONFIG = OUTPUT / 'esibank_config_feature_inventory_receipt.json'
+ESIBANK_SUBSTRATE_INPUTS = OUTPUT / 'esibank_substrate_input_recovery.json'
 ESIBANK_DEMO_OVERLAP = OUTPUT / 'esibank_author_demo_a04_overlap.json'
 HALOS_KEYS = OUTPUT / 'halos_original_split_key_audit.json'
 HALOS_EXPERIMENT = OUTPUT / 'halos_experiment_scope_receipt.json'
@@ -1523,6 +1524,14 @@ def readiness():
     p0_inputs = load(OUTPUT / 'public_benchmark_query_preparation.json', {}).get('datasets', {})
     native_model = load(OUTPUT / 'esibank_native_model_receipt.json', {})
     author_demo = load(ESIBANK_DEMO, {})
+    esibank_substrate = load(ESIBANK_SUBSTRATE_INPUTS, {})
+    if esibank_substrate:
+        assets = [*esibank_substrate['substrate_feature_files'], esibank_substrate['sibling_release_crosswalk'],
+                  *(row['output'] for row in esibank_substrate['sibling_release_reference_reuse'].values())]
+        for item in assets:
+            path = ROOT / item['path']
+            if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+                raise ValueError(f'ESIBank substrate-input checksum mismatch: {path.name}')
     strict_loaded = sum(checkpoint['strict_loaded'] for checkpoint in native_model.get('checkpoints', []))
     cage = load(cage_audit_receipt(), {})
     cage_loads = sum(row.get('strict_native_load', False) for row in cage.get('checkpoints', []))
@@ -1544,7 +1553,10 @@ def readiness():
             state, why = 'incomplete_for_full_dataset', old[0]['reason']
             if dataset == 'D04' and method == 'EZSpecificity' and strict_loaded:
                 state = 'blocked_full_feature_stores'
-                why = f'57 source tables checked and {strict_loaded} strict CPU model loads verified; full ESIBank features missing'
+                why = f'57 source tables checked and {strict_loaded} strict CPU model loads verified; full ESIBank features missing.'
+                if esibank_substrate:
+                    why += (f" Author-compatible substrate graphs and Morgan inputs prepared for "
+                            f"{esibank_substrate['prepared_graph_and_morgan_indices']:,}/{esibank_substrate['author_reaction_indices']:,} indices.")
             elif dataset == 'D04' and method == 'EZSpecificity':
                 state, why = ('blocked_features_and_runtime',
                               '57 source tables extracted and checked; full feature stores and author runtime needed')
@@ -1730,6 +1742,7 @@ def main():
     cypstrate_upstream_audit = load(CYPSTRATE_UPSTREAM, {})
     a03_patent = load(A03_PATENT_RECEIPT, {})
     mat_graphs = load(REACTZYME_MAT_GRAPHS, {})
+    esibank_substrate = load(ESIBANK_SUBSTRATE_INPUTS, {})
     by_dataset = defaultdict(list)
     for row in resources:
         by_dataset[row['dataset_id']].append(row)
@@ -1827,6 +1840,11 @@ def main():
                     'resources': by_dataset[d], 'file_inventory_selector': d, 'verification_table': 'file_level_inventory.csv'}
         if d == 'D01' and mat_graphs:
             manifest['mat_graph_preparation_receipt'] = rel(REACTZYME_MAT_GRAPHS)
+        if d == 'D04' and esibank_substrate:
+            manifest['substrate_input_recovery'] = {'receipt': rel(ESIBANK_SUBSTRATE_INPUTS),
+                'prepared': esibank_substrate['prepared_graph_and_morgan_indices'],
+                'expected': esibank_substrate['author_reaction_indices'],
+                'original_d04_download_complete': esibank_substrate['original_d04_download_complete']}
         if d == 'B03' and organi:
             manifest['official_release_audit'] = rel(ORGANIZYME_RELEASE)
         if d == 'A08' and bkace:
@@ -2514,6 +2532,21 @@ def main():
             f"同组另有 {states.get('early_layout_variant_not_certified', 0)} 条路径不同的文件待核对，"
             f"其余 {states.get('full_artifact_not_located', 0)} 条原始路径未在核对的发行包内找到。"
             '逐路径结果见 `esibank_config_feature_inventory.csv`。', ''])
+    if esibank_substrate:
+        controls = esibank_substrate['archived_validation']
+        copies = esibank_substrate['sibling_release_reference_reuse']
+        report.extend(['## D04 预处理输入恢复', '',
+            f"用作者代码逐条复核 HaloS 归档的 {controls['original_rows']:,} 条底物图和 Morgan 指纹，数值全部一致。"
+            f"按 D04 原始编号生成并重读 {esibank_substrate['prepared_graph_and_morgan_indices']:,}/"
+            f"{esibank_substrate['author_reaction_indices']:,} 条底物图和 Morgan 指纹。", '',
+            f"在单独的参考库中，从同作者的 HaloS 发布包逐字节转存 "
+            f"{copies['halos_reference_esm.lmdb']['counts'].get('copied_exact_input', 0)} 条精确序列对应的 ESM 特征和 "
+            f"{copies['halos_reference_grover.lmdb']['counts'].get('copied_exact_input', 0)} 条精确原始 SMILES 对应的 GROVER 特征。"
+            '同一输入对应不同文件内容的记录保持待核对。', '',
+            f"HaloS 原档中 {controls['original_nonzero_reaction_attention_rows']:,} 条反应位点标注非零。"
+            '此次底物图保留原子及键特征，反应位点标签与复合体原件仍缺。D04 原版正式分数尚未生成。', '',
+            '复跑使用 `tools.final_resource_esibank_substrate_inputs`。路径、校验值和参考库逐条来源见 '
+            '`esibank_substrate_input_recovery.json`。', ''])
     if flashbind := load(FLASHBIND_INDEX_RECEIPT, {}):
         test = [r for r in read_csv(ROOT / flashbind['split_crosswalk']) if r['partition'] == 'test']
         report.extend(['## D04 第三方索引下载与划分复核', '',

@@ -1,0 +1,4 @@
+Archived reference halos_reference_esm.lmdb: 24 exact input matches.
+Archived reference halos_reference_grover.lmdb: 267 exact input matches.
+Wrote complete donor crosswalk including every withheld exact-identity match; regenerated graphs were retained.
+Numerical inspection of 45 distinct duplicate donor groups: 45 per-atom arrays differ and 45 pooled arrays differ.

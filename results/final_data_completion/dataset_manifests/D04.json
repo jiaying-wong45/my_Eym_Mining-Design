@@ -735,5 +735,11 @@
     }
   ],
   "file_inventory_selector": "D04",
-  "verification_table": "file_level_inventory.csv"
+  "verification_table": "file_level_inventory.csv",
+  "substrate_input_recovery": {
+    "receipt": "results/final_data_completion/esibank_substrate_input_recovery.json",
+    "prepared": 39635,
+    "expected": 39635,
+    "original_d04_download_complete": false
+  }
 }
