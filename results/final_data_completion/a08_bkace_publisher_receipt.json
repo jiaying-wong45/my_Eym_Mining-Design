@@ -1,0 +1,89 @@
+{
+  "publisher_article": "https://www.nature.com/articles/nchembio.1387",
+  "publisher_files": [
+    {
+      "name": "41589_2014_BFnchembio1387_MOESM244_ESM.pdf",
+      "path": "results/final_data_completion/source_checks/41589_2014_BFnchembio1387_MOESM244_ESM.pdf",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnchembio.1387/MediaObjects/41589_2014_BFnchembio1387_MOESM244_ESM.pdf",
+      "bytes": 3312926,
+      "publisher_md5": "dae2f0e332305baaf9dfd441dd2b4420",
+      "sha256": "8bac35848d9237be730606e3abf48e8da598195302ed1c56cf6abab27cc7d729",
+      "verification": "34 PDF pages parsed"
+    },
+    {
+      "name": "41589_2014_BFnchembio1387_MOESM245_ESM.txt",
+      "path": "results/final_data_completion/source_checks/41589_2014_BFnchembio1387_MOESM245_ESM.txt",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnchembio.1387/MediaObjects/41589_2014_BFnchembio1387_MOESM245_ESM.txt",
+      "bytes": 284819,
+      "publisher_md5": "b1de17caf24109f1ec9bcaf93baf0367",
+      "sha256": "8ac7cf1dd3b64458042b485fd330e819d80125206ff68bade9cf406dd5d049c6",
+      "verification": "725 aligned protein records parsed"
+    },
+    {
+      "name": "41589_2014_BFnchembio1387_MOESM246_ESM.xlsx",
+      "path": "results/final_data_completion/source_checks/41589_2014_BFnchembio1387_MOESM246_ESM.xlsx",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnchembio.1387/MediaObjects/41589_2014_BFnchembio1387_MOESM246_ESM.xlsx",
+      "bytes": 67538,
+      "publisher_md5": "95b69cb5f230d8c4c0c880315b9187b7",
+      "sha256": "81f0e064f5b8b5dd67b1eb2b2719c39182d8f5dbce9976653172a49dd3e2ce50",
+      "verification": "All XLSX archive member CRCs verified; sheets decoded"
+    },
+    {
+      "name": "41589_2014_BFnchembio1387_MOESM247_ESM.xlsx",
+      "path": "results/final_data_completion/source_checks/41589_2014_BFnchembio1387_MOESM247_ESM.xlsx",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnchembio.1387/MediaObjects/41589_2014_BFnchembio1387_MOESM247_ESM.xlsx",
+      "bytes": 50902,
+      "publisher_md5": "b9f5dda3ef4a1f99ff7de962c57a8656",
+      "sha256": "87527c826e23a69cea74f994a437e69c54af1aa67e3544649ed9003c56df3314",
+      "verification": "All XLSX archive member CRCs verified; sheets decoded"
+    },
+    {
+      "name": "41589_2014_BFnchembio1387_MOESM248_ESM.xlsx",
+      "path": "results/final_data_completion/source_checks/41589_2014_BFnchembio1387_MOESM248_ESM.xlsx",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnchembio.1387/MediaObjects/41589_2014_BFnchembio1387_MOESM248_ESM.xlsx",
+      "bytes": 79873,
+      "publisher_md5": "9b6f7dde1d7e5f07ea0c80832a366c89",
+      "sha256": "2fff925bda026fe1ab19bc45e05243658f1ec12f863542d93151505a054bee1e",
+      "verification": "All XLSX archive member CRCs verified; sheets decoded"
+    },
+    {
+      "name": "41589_2014_BFnchembio1387_MOESM249_ESM.txt",
+      "path": "results/final_data_completion/source_checks/41589_2014_BFnchembio1387_MOESM249_ESM.txt",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnchembio.1387/MediaObjects/41589_2014_BFnchembio1387_MOESM249_ESM.txt",
+      "bytes": 11077,
+      "publisher_md5": "a44f677737985cff1585c2fa8f4b924f",
+      "sha256": "26dd7513ba0c6124bcb1539d283cb84a405e5f6c9d69774513b8cce5a3cafc98",
+      "verification": "NEXUS header and end marker verified"
+    }
+  ],
+  "pinned_curator_parser": {
+    "sha1": "0fae1725fa34b0ed9299cb936426b6c9cc6c34e1",
+    "sha256": "6660269f7a3de16b8adc4c6a9f28739e1f08fee80cced9aee837063c30c04e46",
+    "path": "results/final_data_completion/source_checks/A08_goldman_parser.blob.json",
+    "source_url": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/0fae1725fa34b0ed9299cb936426b6c9cc6c34e1"
+  },
+  "identical_raw_alignment_bytes": true,
+  "identical_raw_screening_workbook_cell_values": true,
+  "publisher_screening_protein_ids": 163,
+  "publisher_screening_replicate_activity_columns": 44,
+  "legacy_binary_source_rows": 7866,
+  "legacy_labels_reproduced": 2737,
+  "legacy_positive_labels": 274,
+  "legacy_not_detected_labels": 2463,
+  "legacy_pairs_with_mixed_binary_source_values": 112,
+  "frozen_panel_ids": 163,
+  "unique_frozen_aligned_sequences": 161,
+  "frozen_panel_ids_found_in_publisher_workbook": 163,
+  "clone_amino_acid_field_status": {
+    "no_explicit_amino_acid_sequence": 153,
+    "differs_from_alignment": 10
+  },
+  "panel_ids_marked_not_cloned_in_publisher_clone_sheet": [
+    "BKACE13"
+  ],
+  "panel_audit_path": "results/final_data_completion/a08_bkace_panel_reconciliation.csv",
+  "panel_audit_sha256": "7ac418b486a6b0c7353174ac5f3023e8a4ebe7add63fef42880b09b306184f9e",
+  "unresolved_evidence": "BinaryActivities.DB is the archived processed intermediate. The numeric-to-binary protocol was not reproduced from the publisher worksheet. Zero is the archived assay classification. Aligned protein sequences were verified. Their identity with full tested constructs is unconfirmed.",
+  "frozen_labels_modified": false,
+  "new_model_inference_run": false
+}

@@ -1,0 +1,72 @@
+{
+  "doi": "10.1021/acscatal.0c01895",
+  "supplement_doi": "10.1021/acscatal.0c01895.s001",
+  "supplement_filename": "cs0c01895_si_001.pdf",
+  "supplement_url": "https://pubs.acs.org/doi/suppl/10.1021/acscatal.0c01895/suppl_file/cs0c01895_si_001.pdf",
+  "verified_doi_metadata": [
+    {
+      "path": "results/final_data_completion/source_checks/A03_ACS_Main.json",
+      "source_url": "https://api.crossref.org/works/10.1021/acscatal.0c01895",
+      "bytes": 11027,
+      "sha256": "e6652aaa2e19644451862800bb2ad31fba2c3a64ce4bb5cf04f96734237dcd1a"
+    },
+    {
+      "path": "results/final_data_completion/source_checks/A03_ACS_DoiSupporting.json",
+      "source_url": "https://api.crossref.org/works/10.1021/acscatal.0c01895.s001",
+      "bytes": 1454,
+      "sha256": "cb890c0b05318f821deb25b7dc4724a8ca2d54d83f3d157119626038648b630d"
+    }
+  ],
+  "source_attempts": [
+    {
+      "url": "https://pubs.acs.org/doi/suppl/10.1021/acscatal.0c01895/suppl_file/cs0c01895_si_001.pdf",
+      "http_status": 403,
+      "response_bytes": 5237,
+      "response_sha256": "7096a2d138dda17be1369f5d5c26a40e4f4777a955f117d393ccbdc73172c374"
+    },
+    {
+      "url": "https://pubs.acs.org/acscatalysis/doi/suppl/10.1021/acscatal.0c01895/suppl_file/cs0c01895_si_001.pdf",
+      "http_status": 403,
+      "response_bytes": 5280,
+      "response_sha256": "788dc2dec537fd98528cede6356e2b2d7469658c091287b4b86a71878a326ec5"
+    },
+    {
+      "url": "https://pubs.acs.org/acscatalysis/article-lookup/doi/10.1021/acscatal.0c01895",
+      "http_status": 403,
+      "response_bytes": 5191,
+      "response_sha256": "6515c324071c11e2eeb9af2441356c83ec3785f8270a6ffbfd1ccc0aa89f945a"
+    },
+    {
+      "url": "https://pubs.acs.org/acscatalysis/article/10.1021/acscatal.0c01895",
+      "http_status": 403,
+      "response_bytes": 5146,
+      "response_sha256": "a1cee93a77674fc3c7ab01ebacd25d17645c15743aca0a9eb6e54bf6e4f752d1"
+    },
+    {
+      "url": "https://api.figshare.com/v2/articles?resource_doi=10.1021%2Facscatal.0c01895",
+      "http_status": 403,
+      "response_bytes": 118,
+      "response_sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+    },
+    {
+      "url": "https://acs.figshare.com/doi/10.1021/acscatal.0c01895.s001",
+      "http_status": 202,
+      "response_bytes": 0,
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "https://acs.figshare.com/doi/suppl/10.1021/acscatal.0c01895",
+      "http_status": 403,
+      "response_bytes": 118,
+      "response_sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+    },
+    {
+      "url": "https://www.im.cas.cn/kycg/bslw/2020/202510/t20251031_8003818.html",
+      "http_status": 200,
+      "response_bytes": 128658,
+      "response_sha256": "4623531bcf99451e726fb3dd44814b0772a7cfaed7d5b008aa771a4d8d9f18d2"
+    }
+  ],
+  "supplement_pdf_verified": false,
+  "reason": "Publisher and Figshare API returned HTTP 403. Figshare DOI returned an empty HTTP 202. The Chinese Academy of Sciences catalog confirms the article DOI but links no supporting PDF."
+}

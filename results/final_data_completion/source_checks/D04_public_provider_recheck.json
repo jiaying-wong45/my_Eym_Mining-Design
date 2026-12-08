@@ -1,6 +1,15 @@
 {
   "requests": [
     {
+      "purpose": "Official full ESIBank dataset directory, December 8 transfer retry",
+      "url": "https://drive.google.com/drive/folders/1-lfpKPhmf_P837UBfgUt_7R00_f45DtA?usp=drive_link",
+      "http_status": null,
+      "curl_exit": 28,
+      "received_bytes": 0,
+      "elapsed_milliseconds": 13001,
+      "interpretation": "Connection timed out before any HTTP response or directory listing. The availability and archive contents remain unverified."
+    },
+    {
       "purpose": "Official full ESIBank dataset directory",
       "url": "https://drive.google.com/drive/folders/1-lfpKPhmf_P837UBfgUt_7R00_f45DtA?usp=drive_link",
       "http_status": null,

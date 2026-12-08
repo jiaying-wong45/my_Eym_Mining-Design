@@ -11,6 +11,7 @@ from zipfile import BadZipFile, ZipFile
 
 from tools.benchmark_data_completion import ARCHIVES, ASSAYS, AUDIT, DATASETS, ROOT, digest, read_csv, write_csv, write_json
 from tools.final_resource_a02 import AUTHOR_BLOBS
+from tools.final_resource_bkace import PANEL_AUDIT as BKACE_PANEL_AUDIT, RECEIPT as BKACE_RECEIPT
 from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUTPUT, PREVIOUS, SOURCE_CHECKS,
                                        get_cyp_references, protein_lots, verified_lot_certificates)
 from tools.final_resource_esterase import ARTICLE as ESTERASE_DOI
@@ -35,6 +36,7 @@ PUBLIC_ASSET_RECHECK = SOURCE_CHECKS / 'public_asset_endpoint_recheck.json'
 CONTINUATION_RECHECK = SOURCE_CHECKS / 'resource_endpoint_continuation.json'
 SUPPLIER_DOCUMENT_RECHECK = SOURCE_CHECKS / 'A15_supplier_document_followup.json'
 ESTERASE_SOURCE_RECEIPT = SOURCE_CHECKS / 'A01_publisher_supplement_receipt.json'
+A03_PUBLISHER_RECEIPT = SOURCE_CHECKS / 'A03_publisher_supplement_receipt.json'
 ESTERASE_ACTIVITY_RECEIPT = OUTPUT / 'a01_esterase_activity_units.json'
 ESMC_POCKET_AUDIT = OUTPUT / 'enzymecage_d03_esmc_pocket_audit.json'
 KOJIBIOSE_CLASSIFIER = OUTPUT / 'enzymecage_d03_kojibiose_classifier_audit.json'
@@ -200,6 +202,46 @@ def olea_release_resources():
              'reason': 'Primary author release; assay measurement and label reconciliation recorded separately'}]
 
 
+def bkace_resources():
+    release = load(BKACE_RECEIPT, {})
+    if not release:
+        return []
+    if digest(BKACE_PANEL_AUDIT) != release['panel_audit_sha256']:
+        raise ValueError('A08 label reconciliation differs from its verified receipt')
+    rows = []
+    for item in release['publisher_files']:
+        path = ROOT / item['path']
+        if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+            raise ValueError(f'A08 download differs from its verified publisher receipt: {path.name}')
+        rows.append({'dataset_id': 'A08', 'resource': item['name'], 'official_link': item['url'],
+            'local_path': rel(path), 'local_bytes': item['bytes'], 'expected_bytes': item['bytes'],
+            'publisher_checksum': 'MD5 ' + item['publisher_md5'], 'sha256': item['sha256'],
+            'expected_files': 1, 'actual_files': 1, 'status': 'verified_downloaded', 'extraction_state': 'standalone',
+            'verification': 'Publisher byte count and MD5 verified. ' + item['verification'],
+            'attempt_evidence': rel(BKACE_RECEIPT)})
+    return rows
+
+
+def aminotransferase_resources():
+    release = load(A03_PUBLISHER_RECEIPT, {})
+    if not release:
+        return []
+    rows = []
+    for item in release['verified_doi_metadata']:
+        path = ROOT / item['path']
+        if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+            raise ValueError(f'A03 DOI metadata differs from its verified receipt: {path.name}')
+        rows.append({'dataset_id': 'A03', 'resource': path.name, 'official_link': item['source_url'],
+            'local_path': rel(path), 'local_bytes': item['bytes'], 'sha256': item['sha256'], 'expected_files': 1,
+            'actual_files': 1, 'status': 'verified_source_metadata', 'extraction_state': 'standalone',
+            'verification': 'Crossref article and supplement DOI relationship verified',
+            'attempt_evidence': rel(A03_PUBLISHER_RECEIPT)})
+    rows.append({'dataset_id': 'A03', 'resource': release['supplement_filename'], 'official_link': release['supplement_url'],
+        'expected_files': 1, 'actual_files': 0, 'status': 'source_transfer_failed', 'extraction_state': 'not_extracted',
+        'attempt_evidence': rel(A03_PUBLISHER_RECEIPT), 'reason': release['reason']})
+    return rows
+
+
 def esibank_release_resources():
     release = load(ESIBANK_RELEASE_AUDIT, {})
     resources = []
@@ -311,7 +353,8 @@ def associate(path):
 def current_resources():
     datasets = {r['dataset_id']: r for r in read_csv(AUDIT / 'dataset_manifest.csv')}
     sources = {**PUBLIC, **{d: r['source'] for d, r in datasets.items()}}
-    resources = esibank_release_resources() + oxford_gt_resources() + olea_release_resources()
+    resources = (esibank_release_resources() + oxford_gt_resources() + olea_release_resources()
+                 + bkace_resources() + aminotransferase_resources())
     halos_keys = verified_halos_keys()
     if halos_keys:
         for store in halos_keys['feature_stores']:
@@ -335,6 +378,16 @@ def current_resources():
         for suffix, name in (('.s001', 'cb7b00996_si_001.pdf'), ('.s002', 'cb7b00996_si_002.xls')):
             official_link = esterase_sources['doi_resources'][ESTERASE_DOI + suffix]
             if suffix == '.s001':
+                if pdf := esterase_sources.get('verified_alternate_supporting_pdf'):
+                    path = SOURCE_CHECKS / pdf['file']
+                    if path.stat().st_size != pdf['bytes'] or digest(path) != pdf['sha256']:
+                        raise ValueError('A01 institutional PDF differs from its verified receipt')
+                    resources.append({'dataset_id': 'A01', 'resource': name, 'official_link': official_link,
+                        'local_path': rel(path), 'local_bytes': pdf['bytes'], 'sha256': pdf['sha256'],
+                        'status': 'verified_alternate_release', 'expected_files': 1, 'actual_files': 1,
+                        'extraction_state': 'standalone PDF', 'attempt_evidence': rel(ESTERASE_SOURCE_RECEIPT),
+                        'verification': pdf['verification'], 'reason': pdf['reason']})
+                    continue
                 resources.append({'dataset_id': 'A01', 'resource': name, 'official_link': official_link,
                     'status': 'source_transfer_failed', 'expected_files': 1, 'actual_files': 0,
                     'extraction_state': 'not_extracted', 'attempt_evidence': rel(ESTERASE_SOURCE_RECEIPT),
@@ -1266,6 +1319,7 @@ def main():
         'D04': '48 张原始划分表，计入跨折重复后 8,442,580 行', 'B02': '与 A05/A06 共享来源',
     }
     rechecks = {(row['dataset_id'], row['resource']): row for row in load(ENDPOINT_RECHECK, [])}
+    bkace = load(BKACE_RECEIPT, {})
     for d in DATASETS:
         state_counts = Counter(r['status'] for r in by_dataset[d])
         coverage = overviews[d]
@@ -1292,6 +1346,11 @@ def main():
                 f"文献提供编号 {counts_by_evidence.get('publication_provided_accession', 0):,}，"
                 f"明确来源并有附注 {counts_by_evidence.get('database_marks_explicit_with_additional_notes', 0):,}，"
                 f"数据库推断 {counts_by_evidence.get('inferred_by_database', 0):,}。见逐条证据审计。")
+        if d == 'A08' and bkace:
+            if dataset_record['实验记录'] != bkace['legacy_labels_reproduced']:
+                raise ValueError('A08 frozen assay count differs from the publisher reconciliation')
+            dataset_record.update({'确证实验序列': '', '实验标签范围': '整理者二元标签，已按原规则复现',
+                                   '源文件核查': rel(BKACE_RECEIPT)})
         if d == 'D01' and load(REACTZYME_AVAILABILITY, {}):
             dataset_record['D01 未公开或待提供项'] = sum(state_counts[s] for s in (
                 'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'))
@@ -1302,6 +1361,11 @@ def main():
                     'resources': by_dataset[d], 'file_inventory_selector': d, 'verification_table': 'file_level_inventory.csv'}
         if d == 'B03' and organi:
             manifest['official_release_audit'] = rel(ORGANIZYME_RELEASE)
+        if d == 'A08' and bkace:
+            manifest['official_release_audit'] = rel(BKACE_RECEIPT)
+            manifest['sequence_evidence'] = {'scope': 'publisher alignment; exact experimental constructs unconfirmed',
+                'unique_publisher_alignment_sequences': bkace['unique_frozen_aligned_sequences'],
+                'covered_legacy_observations': bkace['legacy_labels_reproduced'], 'details': rel(BKACE_PANEL_AUDIT)}
         if not document.exists():
             check = rechecks.get((d, TABLE_DOCUMENTS[d]))
             extra = SOURCE_CHECKS / 'archive_directory_alternate_attempts.json'
@@ -1619,13 +1683,16 @@ def main():
                        '该证书补充产品目录证据。OpenADMET 实验采用的 CYP3A4 批次为 2408083，构建体序列仍缺。', ''])
     esterase = load(ESTERASE_ACTIVITY_RECEIPT, {})
     if esterase.get('original_raw_measurements_and_labels_verified'):
+        pdf = load(ESTERASE_SOURCE_RECEIPT, {}).get('verified_alternate_supporting_pdf')
         report.extend(['## A01 酯酶实验单位与原始附件', '',
             f"已逐格核对原始工作簿 96 种底物 × 147 个制剂的 {esterase['observations']:,} 条读数和标签。"
             f"其中 {esterase['units_corrected']} 条属于两个商业制剂，单位校正为每克总蛋白。"
             '另有 13,920 条以每克湿菌体计。两种单位的活性值需分别分析。', '',
             '已从 RCSB 下载并解析作者补充表 S4 的 5JD4 和 5DJ3 结构。'
-            '5DJ3 的 RCSB 条目分辨率为 2.227 Å，作者表给出 2.30 Å。两项值均已保存。'
-            'ACS 补充 PDF 的文件请求仍受阻，班戈大学作者副本可在线查阅。'
+            '5DJ3 的 RCSB 条目分辨率为 2.227 Å，作者表给出 2.30 Å。两项值均已保存。' +
+            (f"已下载班戈大学作者补件的完整 {pdf['pages']} 页 PDF，核对了封面、S10 实验单位和 S11 补充表。"
+             'ACS 原站传输仍受阻，二者的字节同一性未验证。' if pdf else
+             'ACS 补充 PDF 的文件请求仍受阻，班戈大学作者副本可在线查阅。') +
             '逐格核验及下载证据见 `a01_esterase_activity_units.json` 和 `source_checks/A01_publisher_supplement_receipt.json`。', ''])
     oxford = load(OXFORD_GT_RELEASE / 'archive_verification.json', {})
     if oxford:
@@ -1650,6 +1717,28 @@ def main():
             f"有 {olea_release['assays_with_different_curated_sequence_from_primary_fasta']} 条记录使用的整理版序列与作者 FASTA 不同，"
             '已从确证序列计数扣除，并保留两套哈希。活性终点仍为试验报告分子响应，未构造完整反应。'
             '来源与逐条核对记录见 `a07_original_author_release_receipt.json` 和 `a07_original_activity_crosscheck.csv`。', ''])
+    if bkace:
+        report.extend(['## A08 BKACE 原论文补充附件', '',
+            f"出版社列出的 {len(bkace['publisher_files'])} 份文件已全部下载，字节数和 MD5 均核验。"
+            '序列比对文件与冻结归档逐字节一致。原筛选工作簿与冻结副本的单元格值全部一致。', '',
+            f"按整理者的固定版本脚本规则复核 {bkace['legacy_labels_reproduced']:,} 条历史二元标签。"
+            f"其中 {bkace['legacy_positive_labels']} 条阳性，{bkace['legacy_not_detected_labels']:,} 条未检出。"
+            f"有 {bkace['legacy_pairs_with_mixed_binary_source_values']} 个配对的中间文件同时含 0 和 1，原规则取最大值。"
+            '原始连续读数转换为二元中间文件的过程尚未独立复现。', '',
+            f"{bkace['frozen_panel_ids']} 个筛选编号全部在出版社原表中找到，共对应 "
+            f"{bkace['unique_frozen_aligned_sequences']} 条不同的比对序列。"
+            f"构建体补表有 {bkace['clone_amino_acid_field_status'].get('differs_from_alignment', 0)} 个明确的氨基酸字段"
+            f"与比对序列不同。另有 {len(bkace['panel_ids_marked_not_cloned_in_publisher_clone_sheet'])} 个筛选编号"
+            '在克隆表中标为未克隆。'
+            '验收总表按已验证的作者比对证据记录，实验构建体确证数量留空。'
+            '对应行号与证据见 `a08_bkace_panel_reconciliation.csv`。历史实验标签和模型结果保留原样。', '',
+            '将出版社附件、对应下载响应头和固定版本整理脚本元数据保存到 `source_checks/`，'
+            '执行 `python -m tools.final_resource_bkace` 复核。文件入口和 SHA-256 见 `a08_bkace_publisher_receipt.json`。', ''])
+    if load(A03_PUBLISHER_RECEIPT, {}):
+        report.extend(['## A03 氨基转移酶原论文补件', '',
+            'Crossref 已确认论文附带 1 份 PDF。出版者入口返回 HTTP 403，Figshare DOI 路径返回空响应。'
+            '中国科学院的论文目录可访问，页面只链接论文 DOI。'
+            '补件的下载失败已登记，现有 450 条整理后的观察仍可独立查阅。', ''])
     if run.get('A14_native_only_structure_rows_audited'):
         report.extend([
             f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"

@@ -3,8 +3,8 @@
   "official_reference": "https://github.com/samgoldman97/enzyme-datasets",
   "summary": {
     "数据集": "A03",
-    "原始数据及档案内文件": 5,
-    "配套下载和证据项": 2,
+    "原始数据及档案内文件": 7,
+    "配套下载和证据项": 5,
     "实验记录": 450,
     "作者评估范围": "",
     "确证实验序列": 450,
@@ -16,9 +16,48 @@
     "已验证输入的检索子集": "R0-Fixed、R1、R4",
     "已有历史运行": "R0-Fixed、R1、R2/R3、R4",
     "源文件核查": "results/final_data_completion/source_checks/Goldman_author_git_tree.json",
-    "下载受阻资源数": 0
+    "下载受阻资源数": 1
   },
   "resources": [
+    {
+      "dataset_id": "A03",
+      "resource": "A03_ACS_Main.json",
+      "official_link": "https://api.crossref.org/works/10.1021/acscatal.0c01895",
+      "local_path": "results/final_data_completion/source_checks/A03_ACS_Main.json",
+      "local_bytes": 11027,
+      "sha256": "e6652aaa2e19644451862800bb2ad31fba2c3a64ce4bb5cf04f96734237dcd1a",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_source_metadata",
+      "extraction_state": "standalone",
+      "verification": "Crossref article and supplement DOI relationship verified",
+      "attempt_evidence": "results/final_data_completion/source_checks/A03_publisher_supplement_receipt.json"
+    },
+    {
+      "dataset_id": "A03",
+      "resource": "A03_ACS_DoiSupporting.json",
+      "official_link": "https://api.crossref.org/works/10.1021/acscatal.0c01895.s001",
+      "local_path": "results/final_data_completion/source_checks/A03_ACS_DoiSupporting.json",
+      "local_bytes": 1454,
+      "sha256": "cb890c0b05318f821deb25b7dc4724a8ca2d54d83f3d157119626038648b630d",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_source_metadata",
+      "extraction_state": "standalone",
+      "verification": "Crossref article and supplement DOI relationship verified",
+      "attempt_evidence": "results/final_data_completion/source_checks/A03_publisher_supplement_receipt.json"
+    },
+    {
+      "dataset_id": "A03",
+      "resource": "cs0c01895_si_001.pdf",
+      "official_link": "https://pubs.acs.org/doi/suppl/10.1021/acscatal.0c01895/suppl_file/cs0c01895_si_001.pdf",
+      "expected_files": 1,
+      "actual_files": 0,
+      "status": "source_transfer_failed",
+      "extraction_state": "not_extracted",
+      "attempt_evidence": "results/final_data_completion/source_checks/A03_publisher_supplement_receipt.json",
+      "reason": "Publisher and Figshare API returned HTTP 403. Figshare DOI returned an empty HTTP 202. The Chinese Academy of Sciences catalog confirms the article DOI but links no supporting PDF."
+    },
     {
       "dataset_id": "A03",
       "resource": "Aminotransferase",

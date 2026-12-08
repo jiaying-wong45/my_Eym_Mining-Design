@@ -3,7 +3,7 @@
   "official_reference": "https://github.com/samgoldman97/enzyme-datasets",
   "summary": {
     "数据集": "A01",
-    "原始数据及档案内文件": 11,
+    "原始数据及档案内文件": 12,
     "配套下载和证据项": 10,
     "实验记录": 14112,
     "作者评估范围": "",
@@ -16,7 +16,7 @@
     "已验证输入的检索子集": "R0-Fixed、R1、R4",
     "已有历史运行": "R0-Fixed、R1、R2/R3、R4、R7",
     "源文件核查": "results/final_data_completion/source_checks/Goldman_author_git_tree.json",
-    "下载受阻资源数": 1
+    "下载受阻资源数": 0
   },
   "resources": [
     {
@@ -107,12 +107,16 @@
       "dataset_id": "A01",
       "resource": "cb7b00996_si_001.pdf",
       "official_link": "https://pubs.acs.org/doi/suppl/10.1021/acschembio.7b00996/suppl_file/cb7b00996_si_001.pdf",
-      "status": "source_transfer_failed",
+      "local_path": "results/final_data_completion/source_checks/A01_Bangor_supporting_information.pdf",
+      "local_bytes": 1424566,
+      "sha256": "38e96e8686c2344a6dc41e1b67884e160a94b609f2d4f47194c79b71c6dd6ec8",
+      "status": "verified_alternate_release",
       "expected_files": 1,
-      "actual_files": 0,
-      "extraction_state": "not_extracted",
+      "actual_files": 1,
+      "extraction_state": "standalone PDF",
       "attempt_evidence": "results/final_data_completion/source_checks/A01_publisher_supplement_receipt.json",
-      "reason": "ACS and alternate routes returned HTTP 403 or timed out. The 25-page author copy is viewable via Bangor University."
+      "verification": "25 pages decoded; cover title, assay-specific units, Table S4 and references matched",
+      "reason": "Bangor University author supplement. ACS PDF transfer remained blocked and byte identity is unverified."
     },
     {
       "dataset_id": "A01",

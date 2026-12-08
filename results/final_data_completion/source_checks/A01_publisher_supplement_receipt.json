@@ -91,7 +91,7 @@
       "downloaded_pdf": false
     }
   ],
-  "downloaded_supporting_pdf": false,
+  "downloaded_supporting_pdf": true,
   "accessible_author_copy": {
     "url": "https://pure.bangor.ac.uk/ws/portalfiles/portal/19898507/Supplementary_Material_rev2_NO_TRACK_CHANGES.pdf#page=10",
     "pages": 25,
@@ -127,5 +127,15 @@
       "author_table_esterase_id": "EH102",
       "author_table_reference": "https://pure.bangor.ac.uk/ws/portalfiles/portal/19898507/Supplementary_Material_rev2_NO_TRACK_CHANGES.pdf#page=11"
     }
-  ]
+  ],
+  "verified_alternate_supporting_pdf": {
+    "url": "https://pure.bangor.ac.uk/ws/portalfiles/portal/19898507/Supplementary_Material_rev2_NO_TRACK_CHANGES.pdf",
+    "http_status": 200,
+    "file": "A01_Bangor_supporting_information.pdf",
+    "pages": 25,
+    "bytes": 1424566,
+    "sha256": "38e96e8686c2344a6dc41e1b67884e160a94b609f2d4f47194c79b71c6dd6ec8",
+    "verification": "25 pages decoded; cover title, assay-specific units, Table S4 and references matched",
+    "reason": "Bangor University author supplement. ACS PDF transfer remained blocked and byte identity is unverified."
+  }
 }
