@@ -45,10 +45,10 @@
     "dataset_download_manifest.csv": "ae57449c4b5de01e27526b751d26d6b3a140159be1a88eaf7f37b155debfff5f",
     "file_level_inventory.csv": "80e342a0452e3998686f06b995dd79e1713e9a9171cdb2dc032c5c4caedffda5",
     "assay_label_audit.csv": "550ddb51b3d8cccf8282cffc7eff21f631af6257d98bd5cc16f85d2cdfdbf51a",
-    "dataset_method_readiness.csv": "2338e07a8f43c4e9b7912c649296d44a46d79ed31c119106b4b6a76e63a79088",
+    "dataset_method_readiness.csv": "ca5a53f0e11cd26b382b541759a2caf7ba6e4abf61e437f4cc82ea97458df2e5",
     "all_missing_resources.csv": "e320d4e1ef3d02b64e75a5821184357e31bf0ea7b6ab8fe17b91b2b89b4fb507",
-    "final_completion_report.md": "e87819aff0b72c1de0f8dcadb0c6d3f49d5384e3b2d6dfe8ba871c79a22bca8f",
-    "24组最终资源验收.xlsx": "8ef5b878c138459e02343e78dfb84ed56dfcc9972c16de59760ef7fd22413259",
+    "final_completion_report.md": "9b74ab9f951c85d56101afc9fb53d30aa00e8d2c387fde8063080d01c7fa7fef",
+    "24组最终资源验收.xlsx": "1102685ac3261dabca5a4c9a23e417a6a88ac3cb66d10d28ab57a4534e62d35d",
     "cypstrate_native_receipt.json": "7894a10a15916826519fad07554a5f2d6606988c9f723c183581641f489dcdaa",
     "cypstrate_native_holdout_subset.csv": "e83c00a7b2638a1229b9dbf912a00f518adc2a5ab38694fccac5fa997cecb328",
     "a14_author_structure_parser_audit.csv": "d702e67461aa24f5f2b319e4d16b1aaf9994a8d5438d866ca4a4e52f449b05e1",
@@ -115,7 +115,7 @@
     "enzymecage_d03_kojibiose_classifier_audit.json": "a3975211d42fb850ff99622e8f50cf002ce0cca51621c24ebb4ba0015d74120a",
     "enzymecage_d03_kojibiose_scores.csv": "1788670aee83154b610c71ec610dcafd5059e09d99533c18c67b05e2b09408a5",
     "source_checks/resource_endpoint_continuation.json": "e76d36b09eda079d538273440f3dff639b8425da324561ba5b959963a2e0f4cf",
-    "model_dependency_manifest.csv": "2338e07a8f43c4e9b7912c649296d44a46d79ed31c119106b4b6a76e63a79088",
+    "model_dependency_manifest.csv": "ca5a53f0e11cd26b382b541759a2caf7ba6e4abf61e437f4cc82ea97458df2e5",
     "dataset_acceptance.csv": "ae97048bf3f7d09359b3edce2e35bbd46220ec950212165195ff4934e3d0fcd8",
     "source_checks/D01_reactzyme_pretrained_assets.json": "3168e4bad59a9237c4f75ff634bf7ab5bdf5a00738267e51a479dc042730eb15",
     "source_checks/D01_mat_download_attempts.json": "4ad1de8c665521b60784267abf68372070a4b04089eb0bb8a708c75b816b3e53",
@@ -147,7 +147,7 @@
     "esibank_author_demo_scores.csv": "8f12f1dbbf093bc1176cc706ea15e49c3353a3bce5278f11ae2910b6f67b6864",
     "esibank_config_feature_inventory.csv": "4be39ec37596144f734981ada4558774349c890e1093334f09b900ea00564178",
     "esibank_runtime_reproduction.md": "991963359684001f79caf254faac5fbe2dc625ab5089a8cdaeb1e1a3575a1e4f",
-    "dataset_manifests/D04.json": "1ee8c0f7e7d0eedef02aeb6f9ed513c02791140225a8a2a53ca3fbd313a8e392",
+    "dataset_manifests/D04.json": "b34f8c58f3af980d0da06621e9532ea2b376dae25f9a7eb0138d369a4a87494f",
     "source_checks/A15_supplier_document_followup.json": "cd8add51d7f1cae42920085902720f79efe9f8cf6b263614b7406bd21f8d84c0",
     "dataset_manifests/A00.json": "d28ccd4cf87a33b598b78b43f7a81b8a66931c5bf67b4dc9cc1a47ec59907c3e",
     "dataset_manifests/A01.json": "f645628171c680fbe23a201744c804a0e2baaca687e82d594069a60b4602b72f",
@@ -224,7 +224,13 @@
     "esibank_substrate_input_compaction.log": "2501bcfe9cc2da7f6ea6ce0090e969314315a4e7fb6f555ee433641828d66da8",
     "esibank_sibling_reference_crosswalk.log": "bae89e993f242bf91da12e66470db2bfdd90891f047871c5c835ea74278a6d23",
     "regression_final_d04_substrate_inputs.log": "ef9f11440913a31bd365fb1bf5e79002d43459f2dd03110cc6594b53cb2c82a1",
-    "model_inputs/D04/verified_substrate_inputs/halos_reference_transfer.csv": "7dec2e893e23bc26629a25d8c6526d0ea9f66c954728c68891827954e0612832"
+    "model_inputs/D04/verified_substrate_inputs/halos_reference_transfer.csv": "7dec2e893e23bc26629a25d8c6526d0ea9f66c954728c68891827954e0612832",
+    "esibank_grover_context_receipt.json": "2a3e08a1c9081ada52cdd0de88c4196b00c79fd3854cef5ec18f8782809f5e68",
+    "model_inputs/D04/grover_context_audit/halos_grover_archive_controls-886f8b70d9aa1d90de44.csv": "940525301e63e015982dcdc14b6c2e5ce8bb0f8fb71c35a6af88df9785ca1dc6",
+    "model_inputs/D04/grover_context_audit/esibank_grover_context_matches.csv": "e3113470d0e606c44efc218cffe38b31af82e7ab8f7bb5815ed3ad7a16621632",
+    "model_inputs/D04/grover_context_audit/grover_input_coverage_by_official_test.csv": "df7bb1bcb7b413715d5e5035ababbbd5ff2252428399ef24c1f0e4a27b02835b",
+    "esibank_grover_context_run.log": "76b47ac14874a401153b6a2521109d664c2f08c30c2ac8868901bd9810b33f96",
+    "regression_final_d04_grover_context.log": "5ace5f13864ce49b77740d575ce29dc3e5767310f45d78a979d25f3171087c7b"
   },
   "A02_missing_substrate_structures_recovered": 90,
   "A02_substrate_observations": 36406,
@@ -477,5 +483,9 @@
   "D04_author_index_substrate_graph_and_morgan_inputs": 39635,
   "D04_HaloS_reference_esm_exact_input_matches": 24,
   "D04_HaloS_reference_grover_exact_input_matches": 267,
-  "D04_HaloS_reference_grover_conflicting_donor_values": 229
+  "D04_HaloS_reference_grover_conflicting_donor_values": 229,
+  "D04_GROVER_full_HaloS_context_controls": {
+    "within_tolerance": 974
+  },
+  "D04_GROVER_context_matched_inputs": 438
 }

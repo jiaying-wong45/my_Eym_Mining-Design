@@ -1,0 +1,56 @@
+{
+  "runtime": {
+    "weights": "4b0c436fbd6ed8539fa92a0c9f890878f5e3dd8591d959315e773efb6302baaa",
+    "torch": "2.1.0+cpu",
+    "rdkit": "2023.09.2",
+    "source_zip_sha256": "c695e21c55ce098a9e1104baaba065bfe20fbd752a2b9040552b1349ece3afb0",
+    "halo_grover_sha256": "d640e3a3b4dc48c3e9afd1a15e72c2467a9965d75d3add66ad05a0f7cab602b1",
+    "halo_zip_sha256": "e857d33f7a70155f00bf20d27a8fae638d89c8db8568a49cf467da73c657face",
+    "rtol": 0,
+    "atol": 5e-05,
+    "author_batch": 32
+  },
+  "model_tensors": 107,
+  "halo_controls": {
+    "path": "results/final_data_completion/model_inputs/D04/grover_context_audit/halos_grover_archive_controls-886f8b70d9aa1d90de44.csv",
+    "sha256": "940525301e63e015982dcdc14b6c2e5ce8bb0f8fb71c35a6af88df9785ca1dc6",
+    "bytes": 70216
+  },
+  "archive_controls_by_status": {
+    "within_tolerance": 974
+  },
+  "halo_controls_reused": 0,
+  "author_grover_checkpoint": {
+    "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/data/pretrain_model/grover_large.pt",
+    "sha256": "4b0c436fbd6ed8539fa92a0c9f890878f5e3dd8591d959315e773efb6302baaa",
+    "bytes": 428605550
+  },
+  "maximum_verified_absolute_error": {
+    "per_atom_max_abs": 2.574920654296875e-05,
+    "pooled_max_abs": 3.814697265625e-06,
+    "descriptor_max_abs": 0.0
+  },
+  "esibank_author_inputs": 39635,
+  "distinct_d04_smiles_and_batch_width_pairs": 14736,
+  "esibank_feature_rows_recovered": 438,
+  "rekeyed_store": {
+    "path": "results/final_data_completion/model_inputs/D04/grover_context_audit/archived_grover_context_matches.lmdb",
+    "sha256": "e45afd6b631f6c78885d5d8c7fdf2214e761ad4625391ff614481b01997b2bd3",
+    "bytes": 70246400
+  },
+  "rekeyed_crosswalk": {
+    "path": "results/final_data_completion/model_inputs/D04/grover_context_audit/esibank_grover_context_matches.csv",
+    "sha256": "e3113470d0e606c44efc218cffe38b31af82e7ab8f7bb5815ed3ad7a16621632",
+    "bytes": 62938
+  },
+  "absent_feature_rows": 39197,
+  "matched_candidates_rejected": {},
+  "author_full_d04_grover_lmdb_downloaded": false,
+  "formal_benchmark_evaluation_executed": false,
+  "seconds": 455.9902518000017,
+  "official_test_grover_coverage": {
+    "path": "results/final_data_completion/model_inputs/D04/grover_context_audit/grover_input_coverage_by_official_test.csv",
+    "sha256": "df7bb1bcb7b413715d5e5035ababbbd5ff2252428399ef24c1f0e4a27b02835b",
+    "bytes": 819
+  }
+}

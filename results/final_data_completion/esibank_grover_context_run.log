@@ -1,0 +1,39 @@
+python.exe : [22:13:47] WARNING: not removing hydrogen atom without neighbors
+所在位置 行:7 字符: 6
++ '@ | & data/tools/esibank_native_env/python.exe - 2>&1 | Out-File -En ...
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([22:13:47] WARN...thout neighbors:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[22:13:47] WARNING: not removing hydrogen atom without neighbors
+[22:13:47] WARNING: not removing hydrogen atom without neighbors
+[22:13:47] WARNING: not removing hydrogen atom without neighbors
+[22:13:47] WARNING: not removing hydrogen atom without neighbors
+[22:13:47] WARNING: not removing hydrogen atom without neighbors
+[22:13:47] WARNING: not removing hydrogen atom without neighbors
+[22:13:47] WARNING: not removing hydrogen atom without neighbors
+[22:13:47] WARNING: not removing hydrogen atom without neighbors
+[22:13:49] WARNING: not removing hydrogen atom without neighbors
+[22:13:49] WARNING: not removing hydrogen atom without neighbors
+[22:13:49] WARNING: not removing hydrogen atom without neighbors
+[22:13:49] WARNING: not removing hydrogen atom without neighbors
+[22:13:49] WARNING: not removing hydrogen atom without neighbors
+[22:13:49] WARNING: not removing hydrogen atom without neighbors
+[22:13:55] WARNING: not removing hydrogen atom without neighbors
+[22:13:55] WARNING: not removing hydrogen atom without neighbors
+GROVER archive controls checked 71/974
+GROVER archive controls checked 136/974
+GROVER archive controls checked 200/974
+GROVER archive controls checked 271/974
+GROVER archive controls checked 337/974
+GROVER archive controls checked 401/974
+GROVER archive controls checked 465/974
+GROVER archive controls checked 531/974
+GROVER archive controls checked 595/974
+GROVER archive controls checked 660/974
+GROVER archive controls checked 725/974
+GROVER archive controls checked 789/974
+GROVER archive controls checked 855/974
+GROVER archive controls checked 921/974
+GROVER archive comparison: {'within_tolerance': 974}
+Recovered 438/39635 archived GROVER inputs after batch-context validation.

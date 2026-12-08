@@ -64,6 +64,7 @@ ESIBANK_DEMO = OUTPUT / 'esibank_author_demo_receipt.json'
 ESIBANK_DEMO_DEPS = SOURCE_CHECKS / 'D04_author_demo_dependency_receipt.json'
 ESIBANK_FULL_CONFIG = OUTPUT / 'esibank_config_feature_inventory_receipt.json'
 ESIBANK_SUBSTRATE_INPUTS = OUTPUT / 'esibank_substrate_input_recovery.json'
+ESIBANK_GROVER_CONTEXT = OUTPUT / 'esibank_grover_context_receipt.json'
 ESIBANK_DEMO_OVERLAP = OUTPUT / 'esibank_author_demo_a04_overlap.json'
 HALOS_KEYS = OUTPUT / 'halos_original_split_key_audit.json'
 HALOS_EXPERIMENT = OUTPUT / 'halos_experiment_scope_receipt.json'
@@ -1525,6 +1526,13 @@ def readiness():
     native_model = load(OUTPUT / 'esibank_native_model_receipt.json', {})
     author_demo = load(ESIBANK_DEMO, {})
     esibank_substrate = load(ESIBANK_SUBSTRATE_INPUTS, {})
+    esibank_grover = load(ESIBANK_GROVER_CONTEXT, {})
+    if esibank_grover:
+        for key in ('halo_controls', 'rekeyed_store', 'rekeyed_crosswalk', 'official_test_grover_coverage'):
+            item = esibank_grover[key]
+            path = ROOT / item['path']
+            if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+                raise ValueError(f'ESIBank context-verified GROVER data changed: {key}')
     if esibank_substrate:
         assets = [*esibank_substrate['substrate_feature_files'], esibank_substrate['sibling_release_crosswalk'],
                   *(row['output'] for row in esibank_substrate['sibling_release_reference_reuse'].values())]
@@ -1557,6 +1565,8 @@ def readiness():
                 if esibank_substrate:
                     why += (f" Author-compatible substrate graphs and Morgan inputs prepared for "
                             f"{esibank_substrate['prepared_graph_and_morgan_indices']:,}/{esibank_substrate['author_reaction_indices']:,} indices.")
+                if esibank_grover:
+                    why += f" {esibank_grover['esibank_feature_rows_recovered']:,} GROVER inputs recovered with verified batch context."
             elif dataset == 'D04' and method == 'EZSpecificity':
                 state, why = ('blocked_features_and_runtime',
                               '57 source tables extracted and checked; full feature stores and author runtime needed')
@@ -1743,6 +1753,7 @@ def main():
     a03_patent = load(A03_PATENT_RECEIPT, {})
     mat_graphs = load(REACTZYME_MAT_GRAPHS, {})
     esibank_substrate = load(ESIBANK_SUBSTRATE_INPUTS, {})
+    esibank_grover = load(ESIBANK_GROVER_CONTEXT, {})
     by_dataset = defaultdict(list)
     for row in resources:
         by_dataset[row['dataset_id']].append(row)
@@ -1845,6 +1856,12 @@ def main():
                 'prepared': esibank_substrate['prepared_graph_and_morgan_indices'],
                 'expected': esibank_substrate['author_reaction_indices'],
                 'original_d04_download_complete': esibank_substrate['original_d04_download_complete']}
+        if d == 'D04' and esibank_grover:
+            manifest['grover_batch_context_recovery'] = {'receipt': rel(ESIBANK_GROVER_CONTEXT),
+                'archived_controls': esibank_grover['archive_controls_by_status'],
+                'recovered_inputs': esibank_grover['esibank_feature_rows_recovered'],
+                'author_inputs': esibank_grover['esibank_author_inputs'],
+                'official_test_input_coverage': esibank_grover['official_test_grover_coverage']}
         if d == 'B03' and organi:
             manifest['official_release_audit'] = rel(ORGANIZYME_RELEASE)
         if d == 'A08' and bkace:
@@ -2547,6 +2564,18 @@ def main():
             '此次底物图保留原子及键特征，反应位点标签与复合体原件仍缺。D04 原版正式分数尚未生成。', '',
             '复跑使用 `tools.final_resource_esibank_substrate_inputs`。路径、校验值和参考库逐条来源见 '
             '`esibank_substrate_input_recovery.json`。', ''])
+    if esibank_grover:
+        controls = esibank_grover['archive_controls_by_status']
+        tol = esibank_grover['runtime']['atol']
+        report.extend(['## D04 GROVER 原版批次上下文复核', '',
+            '作者按原始底物表顺序每 32 条成批，按批内最大连接数填充邻接索引。不同填充宽度会改变同一底物的输出。'
+            '在资源受限的 CPU 推理中，逐批使用原宽度填充，保持输入分子的原子顺序。', '',
+            f"在 HaloS 原始特征库中，{controls.get('within_tolerance', 0):,}/{sum(controls.values()):,} 条"
+            f"逐原子向量及汇总向量在绝对误差 {tol:.0e} 内一致。"
+            f"D04 的 {esibank_grover['esibank_feature_rows_recovered']:,}/{esibank_grover['esibank_author_inputs']:,} 个编号"
+            '通过原始 SMILES 与作者填充宽度共同匹配，从归档逐字节转存到独立参考库。', '',
+            '该参考库的源编号、校验值和逐条数值核验记录见 `esibank_grover_context_receipt.json`。'
+            'D04 全量 GROVER 文件、原始结构及正式评估仍待完成。', ''])
     if flashbind := load(FLASHBIND_INDEX_RECEIPT, {}):
         test = [r for r in read_csv(ROOT / flashbind['split_crosswalk']) if r['partition'] == 'test']
         report.extend(['## D04 第三方索引下载与划分复核', '',

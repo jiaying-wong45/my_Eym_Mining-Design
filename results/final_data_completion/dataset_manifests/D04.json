@@ -741,5 +741,18 @@
     "prepared": 39635,
     "expected": 39635,
     "original_d04_download_complete": false
+  },
+  "grover_batch_context_recovery": {
+    "receipt": "results/final_data_completion/esibank_grover_context_receipt.json",
+    "archived_controls": {
+      "within_tolerance": 974
+    },
+    "recovered_inputs": 438,
+    "author_inputs": 39635,
+    "official_test_input_coverage": {
+      "path": "results/final_data_completion/model_inputs/D04/grover_context_audit/grover_input_coverage_by_official_test.csv",
+      "sha256": "df7bb1bcb7b413715d5e5035ababbbd5ff2252428399ef24c1f0e4a27b02835b",
+      "bytes": 819
+    }
   }
 }

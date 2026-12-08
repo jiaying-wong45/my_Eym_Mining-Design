@@ -1,0 +1,17 @@
+original_test_member,total_rows,rows_with_context_matched_grover
+esisplit_all_testing_datas_0.csv,16316,348
+esisplit_all_testing_datas_1.csv,16826,236
+esisplit_all_testing_datas_2.csv,19909,333
+esisplit_all_testing_datas_3.csv,18703,224
+esisplit_enzyme_testing_datas_0.csv,102917,1518
+esisplit_enzyme_testing_datas_1.csv,100952,1455
+esisplit_enzyme_testing_datas_2.csv,105893,1554
+esisplit_enzyme_testing_datas_3.csv,102002,1450
+esisplit_random_testing_datas_0.csv,102640,1455
+esisplit_random_testing_datas_1.csv,102641,1448
+esisplit_random_testing_datas_2.csv,102641,1440
+esisplit_random_testing_datas_3.csv,102641,1493
+esisplit_reaction_testing_datas_0.csv,93305,1935
+esisplit_reaction_testing_datas_1.csv,98485,1377
+esisplit_reaction_testing_datas_2.csv,110187,1688
+esisplit_reaction_testing_datas_3.csv,107523,1454
