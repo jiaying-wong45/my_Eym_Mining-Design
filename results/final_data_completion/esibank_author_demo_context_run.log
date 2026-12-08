@@ -1,0 +1,29 @@
+Generating the selected molecule with the original GROVER batch width.
+python.exe : E:\agent_mei_wu_shishiyan\data\tools\esibank_native_env\Lib\site-packages\torch\_utils.py:831: UserWarning
+: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This
+should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_st
+orage() instead of tensor.storage()
+所在位置 行:7 字符: 6
++ '@ | & data/tools/esibank_native_env/python.exe -X faulthandler - 2>& ...
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E:\agent_mei_wu...ensor.storage():String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  return self.fget.__get__(instance, owner)()
+E:\agent_mei_wu_shishiyan\data\tools\esibank_native_env\Lib\site-packages\torch_geometric\deprecation.py:22: UserWarnin
+g: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+E:\agent_mei_wu_shishiyan\data\tools\esibank_native_env\Lib\site-packages\torch_geometric\deprecation.py:22: UserWarnin
+g: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Invalid reaction data: 0
+#Invalid structures: 0
+4
+4
+4
+Invalid reaction data: 0
+#Invalid structures: 0
+4
+4
+4
+4 demo rows evaluated. Maximum error 0.364328384 -> 4.01139259e-05.

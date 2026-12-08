@@ -61,6 +61,7 @@ OPENADMET_ENDPOINTS = OUTPUT / 'a15_openadmet_endpoint_reconciliation.json'
 ESIBANK_RELEASE_AUDIT = SOURCE_CHECKS / 'D04_zenodo_release_audit.json'
 ESIBANK_SUPPLEMENT_RECEIPT = SOURCE_CHECKS / 'D04_publisher_supplements.json'
 ESIBANK_DEMO = OUTPUT / 'esibank_author_demo_receipt.json'
+ESIBANK_DEMO_CONTEXT = OUTPUT / 'esibank_author_demo_context_receipt.json'
 ESIBANK_DEMO_DEPS = SOURCE_CHECKS / 'D04_author_demo_dependency_receipt.json'
 ESIBANK_FULL_CONFIG = OUTPUT / 'esibank_config_feature_inventory_receipt.json'
 ESIBANK_SUBSTRATE_INPUTS = OUTPUT / 'esibank_substrate_input_recovery.json'
@@ -1547,6 +1548,7 @@ def readiness():
     native_model = load(OUTPUT / 'esibank_native_model_receipt.json', {})
     random_folds = load(ESIBANK_RANDOM_FOLD_WEIGHTS, {})
     author_demo = load(ESIBANK_DEMO, {})
+    author_demo_context = load(ESIBANK_DEMO_CONTEXT, {})
     esibank_substrate = load(ESIBANK_SUBSTRATE_INPUTS, {})
     esibank_grover = load(ESIBANK_GROVER_CONTEXT, {})
     if esibank_grover:
@@ -1635,12 +1637,22 @@ def readiness():
         results = author_demo['results']
         if digest(ROOT / results['path']) != results['sha256']:
             raise ValueError('EZSpecificity author-demo inference output differs from its receipt')
+        context_note = ''
+        if author_demo_context:
+            comparison = author_demo_context['output']
+            if (digest(ROOT / comparison['path']) != comparison['sha256']
+                    or author_demo_context['previous_singleton_scores']['sha256'] != results['sha256']):
+                raise ValueError('EZSpecificity context comparison differs from its validated scores')
+            context_note = (f" With the author's GROVER batch context, "
+                            f"{author_demo_context['author_context_rows_within_tolerance']}/{author_demo_context['rows_compared']} "
+                            f"raw logits match the demo within {author_demo_context['absolute_tolerance']:.0e}.")
         result.append({'dataset_id': 'D04', 'method': 'EZSpecificity (author demo)',
             'required_inputs': 'published toy data, real author complexes, ESM2/GROVER and the released original checkpoint',
             'input_status': 'input_validated_and_native_inference_executed_for_demo',
             'earlier_assays_with_recorded_results': 0, 'new_model_inference_executed': True,
             'reason': f"Original CPU model scored {author_demo['selected_and_scored_rows']} published demo pairs. "
-                      "The author's toy test overlaps A04 and the complete ESIBank test still lacks full feature stores."})
+                      "The author's toy test overlaps A04 and the complete ESIBank test still lacks full feature stores."
+                      + context_note})
     if esmc_pocket.get('complete_for_query'):
         scored = classifier.get('author_checkpoint_forward_executed', False)
         result.append({'dataset_id': 'D03', 'method': 'EnzymeCAGE (kojibiose single-query audit)',
@@ -1779,6 +1791,7 @@ def main():
     mat_graphs = load(REACTZYME_MAT_GRAPHS, {})
     esibank_substrate = load(ESIBANK_SUBSTRATE_INPUTS, {})
     esibank_grover = load(ESIBANK_GROVER_CONTEXT, {})
+    esibank_demo_context = load(ESIBANK_DEMO_CONTEXT, {})
     random_folds = load(ESIBANK_RANDOM_FOLD_WEIGHTS, {})
     by_dataset = defaultdict(list)
     for row in resources:
@@ -1893,6 +1906,11 @@ def main():
                 'official_random_folds': [fold['fold'] for fold in random_folds['folds']],
                 'strictly_loaded_checkpoints': random_folds['source_checkpoint_count'],
                 'formal_benchmark_evaluation_executed': random_folds['formal_benchmark_evaluation_executed']}
+        if d == 'D04' and esibank_demo_context:
+            manifest['author_demo_context_comparison'] = {'receipt': rel(ESIBANK_DEMO_CONTEXT),
+                'rows_compared': esibank_demo_context['rows_compared'],
+                'rows_within_tolerance': esibank_demo_context['author_context_rows_within_tolerance'],
+                'maximum_absolute_logit_difference': esibank_demo_context['author_context_maximum_absolute_difference']}
         if d == 'B03' and organi:
             manifest['official_release_audit'] = rel(ORGANIZYME_RELEASE)
         if d == 'A08' and bkace:
@@ -2564,9 +2582,15 @@ def main():
     if esibank_demo.get('native_inference_executed'):
         report.extend(['## D04 作者示例推理与正式特征路径', '',
             f"本机 CPU 使用原版 ESM2、GROVER、作者随包提供的复合体和原版权重，为 {esibank_demo['selected_and_scored_rows']} 条固定苯甲腈配对生成模型分数。"
-            f"与作者示例 CSV 对照，最大绝对分数差为 {esibank_demo['maximum_absolute_difference_from_author_demo']:.6f}。"
+            f"原单条 GROVER 运行与发布 CSV 的最大绝对分数差为 {esibank_demo['maximum_absolute_difference_from_author_demo']:.6f}。"
             'Windows 环境将结构索引拓宽为作者 Linux 运行时的 64 位整数，保持索引值。'
             '原版源码包缺失的 GROVER 功能团脚本已从作者 Git 对象恢复。', ''])
+    if esibank_demo_context:
+        report.extend([f"固定模型权重和其他输入，单独恢复作者批次邻接填充宽度后，最大绝对分数差为 "
+            f"{esibank_demo_context['author_context_maximum_absolute_difference']:.8f}，"
+            f"{esibank_demo_context['author_context_rows_within_tolerance']}/{esibank_demo_context['rows_compared']} 条"
+            f"误差均在 {esibank_demo_context['absolute_tolerance']:.0e} 内。两组逐条结果见 `esibank_author_demo_context_scores.csv`。"
+            '这些结果用于验收作者示例的数值复现。', ''])
     if esibank_overlap:
         panel = esibank_overlap['scopes']['published_toy_panel']
         test = esibank_overlap['scopes']['published_toy_test']

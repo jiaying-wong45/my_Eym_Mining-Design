@@ -49,7 +49,13 @@ curl.exe -fsSL -o results/final_data_completion/source_checks/D04_grover_task_la
 
 CCI 的 SSH 连接超时，本次在 Windows CPU 上执行。ESM2 沿用先前已校验的 650M 原版权重。接触图输出头与下游无关，本次保留第 33 层逐残基表示。Windows 上的 32 位整数索引转换为 64 位，索引值保持相同。复合体特征使用作者原始对接结构，GROVER 继续使用作者的两个输出分支及其原始写入逻辑。
 
-两次本机运行的分数文件 SHA-256 一致。与作者示例输出的最大绝对差约为 0.364328，差异来源尚未定位。`esibank_author_demo_scores.csv` 保留原始分数与逐条差值。作者测试示例的 120 条配对均出现在 A04，示例输出用于运行检查。完整 ESIBank 测试尚缺原版特征，49 条配置路径和早期归档的匹配情况见 `esibank_config_feature_inventory.csv`。
+单条处理时，GROVER 的邻接填充宽度为 3。示例分子在作者的首批 32 个底物内，原批次宽度为 4。保留权重、蛋白特征、结构特征和输入行，只恢复邻接宽度，4 条原始模型分数均与发布分数相差不超过 `5e-5`。最大绝对差从 `0.364328384` 降到 `0.0000401139`。
+
+```powershell
+& data/tools/esibank_native_env/python.exe -c "import sys; sys.path.insert(0, '.'); from tools.final_resource_esibank_demo_context import main; main()"
+```
+
+`esibank_author_demo_context_scores.csv` 并列保存作者分数、单条方式与原批次方式的复跑分数。`esibank_author_demo_scores.csv` 保留此前单条方式的运行结果。作者测试示例的 120 条配对均出现在 A04，示例输出用于运行检查。完整 ESIBank 测试尚缺原版特征，49 条配置路径和早期归档的匹配情况见 `esibank_config_feature_inventory.csv`。
 
 ## 旧版 HaloS 作者划分的特征键核验
 

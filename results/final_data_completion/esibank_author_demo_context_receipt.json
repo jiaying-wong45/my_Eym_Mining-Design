@@ -1,0 +1,97 @@
+{
+  "dataset_id": "D04",
+  "publisher_release": 17981381,
+  "device": "cpu",
+  "scope": "Four preselected data.zip example pairs. No benchmark metric or additional experiment labels.",
+  "model_versions": {
+    "torch": "2.1.0+cpu",
+    "weight": {
+      "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/saved_model/model/run_0/models/best-checkpoint.ckpt",
+      "sha256": "58fa7296882a6e32d571aad6c0549c2651edc279b36f68a8b3a87e9ac3d57937",
+      "bytes": 22260678
+    },
+    "grover_weight": {
+      "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/data/pretrain_model/grover_large.pt",
+      "sha256": "4b0c436fbd6ed8539fa92a0c9f890878f5e3dd8591d959315e773efb6302baaa",
+      "bytes": 428605550
+    }
+  },
+  "author_batch_size": 32,
+  "substrate_index": 15,
+  "author_catalogue": {
+    "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/data/toy_example/Substrates.csv",
+    "sha256": "abfc696b42ed0e54b63af7e2f95f697d50c9b87faec285895d026d3829ba4ee0",
+    "bytes": 682
+  },
+  "original_batch_start_index": 0,
+  "author_neighbor_width": 4,
+  "singleton_neighbor_width": 3,
+  "recalculated_singleton_maximum_feature_differences": {
+    "embedding": 0.0,
+    "total_embedding": 0.0
+  },
+  "context_to_singleton_maximum_feature_differences": {
+    "embedding": 0.38020575046539307,
+    "total_embedding": 0.3709847033023834
+  },
+  "exactly_reproduced_singleton_logits": 4,
+  "rows_compared": 4,
+  "absolute_tolerance": 5e-05,
+  "singleton_maximum_absolute_difference": 0.36432838439941406,
+  "author_context_maximum_absolute_difference": 4.011392593383789e-05,
+  "author_context_rows_within_tolerance": 4,
+  "non_grover_inputs": {
+    "input_path": {
+      "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/selected_holdout.csv",
+      "sha256": "139bd84d95cae6bac1d8a1891945c64675dbf03e66617a1bc31ae3a44b50dd99",
+      "bytes": 124
+    },
+    "enzyme_db": {
+      "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/enzyme_features.lmdb",
+      "sha256": "e30a6037a649e368172b7ba17ea9018102286f4845f76efa1d55464d1f32bbbb",
+      "bytes": 134217728
+    },
+    "reaction_db": {
+      "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/reaction_features.lmdb",
+      "sha256": "4c2d2284ed249d9220d6438716bd291f849b55fbe160a377a4d78df24f0303cf",
+      "bytes": 134217728
+    },
+    "morgan": {
+      "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/morgan_fingerprint.npy",
+      "sha256": "53476f224393fd86860f59423e7ce0908b640bd608a5905eeac318d39bf84e9d",
+      "bytes": 39040
+    },
+    "complex_db": {
+      "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/structure_features.lmdb",
+      "sha256": "9da5e584841b0bc4e93b0bf5040181fa8bed625f9929ea278ab0c2bc319068a5",
+      "bytes": 134217728
+    },
+    "ligand_db": {
+      "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/str_features.lmdb",
+      "sha256": "acdc28fbfe88ce28a0391764a52aa31522111a92d8a9287f46cf72b87fdee467",
+      "bytes": 134217728
+    },
+    "high_quality": {
+      "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/verified_structure_ids.txt",
+      "sha256": "051912d179fe8a6de954db3ff6c7088977172eafb828cd3ca8c50b02ba8e9ab1",
+      "bytes": 20
+    }
+  },
+  "author_published_scores": {
+    "path": "results/final_data_completion/model_inputs/D04/verified_author_demo/src/example_out.csv",
+    "sha256": "7063fa3a03f35e73ace6a0bf7d0dca3c304e3f425192ae56c191cc30ce339c5d",
+    "bytes": 4931
+  },
+  "previous_singleton_scores": {
+    "path": "results/final_data_completion/esibank_author_demo_scores.csv",
+    "sha256": "8f12f1dbbf093bc1176cc706ea15e49c3353a3bce5278f11ae2910b6f67b6864",
+    "bytes": 404
+  },
+  "diagnostic_inference_executed": true,
+  "formal_benchmark_evaluation_executed": false,
+  "output": {
+    "path": "results/final_data_completion/esibank_author_demo_context_scores.csv",
+    "sha256": "965ece7b683e38e2ad6a4114e8bac8f044a14aa6fc31524f389c8ded229b0958",
+    "bytes": 707
+  }
+}

@@ -1149,5 +1149,11 @@
     ],
     "strictly_loaded_checkpoints": 20,
     "formal_benchmark_evaluation_executed": false
+  },
+  "author_demo_context_comparison": {
+    "receipt": "results/final_data_completion/esibank_author_demo_context_receipt.json",
+    "rows_compared": 4,
+    "rows_within_tolerance": 4,
+    "maximum_absolute_logit_difference": 4.011392593383789e-05
   }
 }

@@ -419,8 +419,45 @@ def align_index_dtypes(features, torch):
             features[name] = tensor.long()
 
 
-def infer():
+def native_example_config(config, input_path, enzyme_db, reaction_db, grover_db, morgan,
+                          complex_db, ligand_db, high_quality):
     from easydict import EasyDict
+    import torch
+
+    config.num_cpus = 0
+    config.num_gpus = 0
+    config.device = torch.device('cpu')
+    structure_dir = RUN / DEMO / 'Structure/str_tmp_data'
+    config.data = EasyDict(tag='example', representer='structure_sequence', train_data_path=str(input_path),
+        val_data_path=str(input_path), test_data_path=str(input_path), enzyme_lmdb_path=str(enzyme_db),
+        reaction_lmdb_path=str(reaction_db), grover_path=str(grover_db), morgan_path=str(morgan),
+        structure_processed_path=str(complex_db), sequence_processed_path=str(ligand_db),
+        pdb_dir=str(structure_dir / 'pocket'), ligand_dir=str(structure_dir / 'ligand'), high_quality_id_path=str(high_quality),
+        full_data=True, fake_sequence_ratio=0, sample_weight=[1.0, 1.0], batch_size=16,
+        max_substrate_length=280, max_enzyme_length=1450, features=['morgan', 1024, 'grover_mean', 4885],
+        atom_features=['grover', 2400])
+    return config
+
+
+def native_example_logits(model, config, selected_rows):
+    import torch
+    from Datasets.brenda import Singledataset
+
+    datamodule = Singledataset(config)
+    loader = datamodule.test_dataloader()
+    if list(datamodule.test_prediction_df['Dock Index']) != [row['dock_index'] for row in selected_rows]:
+        raise ValueError('Native author loader did not retain the same verified rows')
+    logits = []
+    with torch.inference_mode():
+        for batch in loader:
+            scores, _ = model(batch)
+            logits.extend(scores.flatten().tolist())
+    if not torch.isfinite(torch.tensor(logits)).all() or len(logits) != len(selected_rows):
+        raise ValueError('Native inference returned invalid logits')
+    return logits
+
+
+def infer():
     from importlib.metadata import version
     import numpy as np
     from rdkit import Chem, DataStructs, RDLogger
@@ -432,7 +469,6 @@ def infer():
     source = verified_preparation()
     esm = json.loads((RUN / 'esm_receipt.json').read_bytes())
     sys.path[:0] = [str(RUN / 'src'), str(RUN / 'src/other_softwares/grover_software')]
-    from Datasets.brenda import Singledataset
     from Datasets.utils import convert_protein_sequence_to_number, get_neighbor_list, check_smile_equal, parse_smile
     from Models.ss import SS
     from utils import load_config
@@ -487,31 +523,11 @@ def infer():
     high_quality = RUN / 'verified_structure_ids.txt'
     high_quality.write_text(''.join(f"{row['dock_index']}\n" for row in source['selected_rows']), encoding='ascii')
 
-    raw_config.num_cpus = 0
-    raw_config.num_gpus = 0
-    raw_config.device = torch.device('cpu')
-    structure_dir = RUN / DEMO / 'Structure/str_tmp_data'
-    raw_config.data = EasyDict(tag='example', representer='structure_sequence', train_data_path=str(input_path),
-        val_data_path=str(input_path), test_data_path=str(input_path), enzyme_lmdb_path=str(enzyme_db),
-        reaction_lmdb_path=str(reaction_db), grover_path=str(grover_db), morgan_path=str(morgan_path),
-        structure_processed_path=str(complex_db), sequence_processed_path=str(ligand_db),
-        pdb_dir=str(structure_dir / 'pocket'), ligand_dir=str(structure_dir / 'ligand'), high_quality_id_path=str(high_quality),
-        full_data=True, fake_sequence_ratio=0, sample_weight=[1.0, 1.0], batch_size=16,
-        max_substrate_length=280, max_enzyme_length=1450, features=['morgan', 1024, 'grover_mean', 4885],
-        atom_features=['grover', 2400])
+    native_example_config(raw_config, input_path, enzyme_db, reaction_db, grover_db, morgan_path,
+                          complex_db, ligand_db, high_quality)
     model = SS(raw_config).eval()
     model.load_state_dict(torch.load(RUN / CHECKPOINT, weights_only=True, map_location='cpu')['state_dict'], strict=True)
-    datamodule = Singledataset(raw_config)
-    loader = datamodule.test_dataloader()
-    if list(datamodule.test_prediction_df['Dock Index']) != [row['dock_index'] for row in source['selected_rows']]:
-        raise ValueError('Native author loader did not retain the same verified rows')
-    logits = []
-    with torch.inference_mode():
-        for batch in loader:
-            scores, _ = model(batch)
-            logits.extend(scores.flatten().tolist())
-    if not torch.isfinite(torch.tensor(logits)).all() or len(logits) != len(source['selected_rows']):
-        raise ValueError('Native inference returned invalid logits')
+    logits = native_example_logits(model, raw_config, source['selected_rows'])
     rows = [{**entry, 'raw_native_score': score, 'absolute_difference_from_author_demo': abs(score - entry['author_example_score'])}
             for entry, score in zip(source['selected_rows'], logits, strict=True)]
     result = OUTPUT / 'esibank_author_demo_scores.csv'
