@@ -14,6 +14,7 @@ from tools.final_resource_a02 import AUTHOR_BLOBS
 from tools.final_resource_aminotransferase import CROSSWALK as A03_CURATOR_CROSSWALK, RECEIPT as A03_CURATOR_RECEIPT
 from tools.final_resource_bkace import PANEL_AUDIT as BKACE_PANEL_AUDIT, RECEIPT as BKACE_RECEIPT
 from tools.final_resource_black_publisher_index import RECEIPT as BLACK_INDEX_RECEIPT
+from tools.final_resource_catnip_references import RECEIPT as CATNIP_REFERENCE_RECEIPT, verified_references
 from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUTPUT, PREVIOUS, SOURCE_CHECKS,
                                        get_cyp_references, protein_lots, verified_lot_certificates)
 from tools.final_resource_esterase import ARTICLE as ESTERASE_DOI
@@ -1176,6 +1177,14 @@ def reconcile_catnip_resources(resources):
         resources.append({'dataset_id': 'A12', 'resource': item['resource'], 'official_link': item['official_link'],
             'expected_files': 1, 'actual_files': 0, 'status': 'no_public_release_located',
             'reason': no_file_reason, 'attempt_evidence': release_evidence})
+    if reference_audit := verified_references():
+        for response in reference_audit['database_responses']:
+            path = ROOT / response['local_path']
+            resources.append({'dataset_id': 'A12', 'resource': path.name, 'official_link': response['official_link'],
+                'local_path': response['local_path'], 'local_bytes': response['bytes'], 'sha256': response['sha256'],
+                'expected_files': 1, 'actual_files': 1, 'status': 'verified_downloaded', 'extraction_state': 'standalone',
+                'verification': f"Complete API response with {response['returned_unique_accessions']} accession records",
+                'reason': reference_audit['scope'], 'attempt_evidence': rel(CATNIP_REFERENCE_RECEIPT)})
     if audit:
         path = ROOT / audit['crosswalk']
         resources.append({'dataset_id': 'A12', 'resource': 'CATNIP historical workbook and source assay crosswalk',
@@ -1658,6 +1667,7 @@ def main():
         raise ValueError('B03 sequence evidence was generated from a different frozen assay table')
     method_table = readiness()
     records = []
+    catnip_reference_audit = load(CATNIP_REFERENCE_RECEIPT, {})
     by_dataset = defaultdict(list)
     for row in resources:
         by_dataset[row['dataset_id']].append(row)
@@ -1764,6 +1774,11 @@ def main():
                 'distinct_reference_accessions': aminotransferase['sequence_reference_accessions'],
                 'covered_legacy_observations': aminotransferase['workbook_observations_reconciled'],
                 'details': rel(A03_CURATOR_CROSSWALK)}
+        if d == 'A12' and catnip_reference_audit:
+            manifest['sequence_evidence'] = {
+                'scope': catnip_reference_audit['scope'], 'details': catnip_reference_audit['reference_crosswalk'],
+                'receipt': rel(CATNIP_REFERENCE_RECEIPT), 'enzyme_ids_by_status': catnip_reference_audit['enzyme_ids_by_status'],
+                'observations_by_status': catnip_reference_audit['observations_by_status']}
         if d == 'A00' and gao_source:
             manifest['official_release_audit'] = rel(GAO_RECEIPT)
             manifest['sequence_evidence'] = {
@@ -2296,7 +2311,17 @@ def main():
             f"已把 {catnip_constructs['unresolved_ids_with_exact_panel_row']} 个酶编号逐条定位到原版清单，对应 "
             f"{catnip_constructs['assay_rows_with_identity_evidence']} 条观察。原版工作簿的所有页均未找到完整构建体序列字段。"
             '作者代码引用的序列表和对齐 FASTA 在冻结版本的下载均返回 HTTP 404，对应路径的 Git 历史为空。'
-            '清单编号只登记为来源身份。当前未恢复确证构建体。', ''])
+            '当前未恢复确证构建体。', ''])
+    if catnip_reference_audit:
+        exact_refs = catnip_reference_audit['enzyme_ids_by_status']['verified_public_reference']
+        ref_counts = catnip_reference_audit['observations_by_status']
+        report.extend([
+            f"作者表列出的 {exact_refs} 个数据库编号均已验证，对应 {ref_counts['verified_public_reference']} 条观察。"
+            f"其中 {catnip_reference_audit['retired_uniprot_accessions_with_archive_reference']} 个停用 UniProt 编号由数据库直接关联至 UniParc。"
+            f"其余 {catnip_reference_audit['enzyme_ids_by_status']['no_accession_in_author_table']} 个条目缺公开编号，"
+            f"涉及 {ref_counts['no_accession_in_author_table']} 条观察。"
+            '数据库版本、序列长度、SHA-256 与实验构建体状态已写入 `unresolved_sequences.csv` 和 `a12_catnip_reference_accession_crosswalk.csv`。'
+            '参考序列仅用于来源核对。', ''])
     if audit := verified_catnip_workbook_audit():
         report.extend(['## A12 作者工作簿历史版本与观测证据', '',
             f"复核公开 Hub 的 {len(audit['hub_revisions'])} 个版本，校验三版底物表的发布者 SHA-256 和工作簿 CRC。"

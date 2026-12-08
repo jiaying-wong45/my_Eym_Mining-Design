@@ -18,6 +18,7 @@ from tools.benchmark_data_completion import (
     ASSAYS, DATASETS, OUTPUT as PREVIOUS, ROOT, compound, digest, read_csv, reaction_quality, write_csv, write_json,
 )
 from tools.final_resource_a02 import reconcile_a02
+from tools.final_resource_catnip_references import RECEIPT as CATNIP_REFERENCE_RECEIPT, verified_references
 from tools.final_resource_enzengdb import recover_trpb_reaction, verified_trpb_rows
 from tools.final_resource_esterase import check_activity_row, original_activity_rows
 from tools.final_resource_nitrilase import reconcile_ordinal_readouts
@@ -285,9 +286,14 @@ def additional_sequence_evidence(row, lot_data, lot_certificates, ired_identitie
         identity = f"Enzyme Table row {record['panel_row']}, {record['repository']}"
         if record['listed_accession']:
             identity += f" {record['listed_accession']}"
+        evidence = 'source_checks/A12_catnip_construct_source_audit.json'
+        reference = {key: record[key] for key in ('reference_accession', 'reference_sequence_version',
+                     'reference_sequence_sha256', 'reference_length', 'reference_status', 'reference_source') if key in record}
+        if reference:
+            evidence += ' | ' + CATNIP_REFERENCE_RECEIPT.name
         return {'exact_source_identity': identity,
-                'evidence': 'source_checks/A12_catnip_construct_source_audit.json',
-                'outcome': 'author panel identity verified by enzyme ID. Exact experimental construct remains unavailable.'}
+                'evidence': evidence, **reference,
+                'outcome': 'Author panel identity verified by enzyme ID. Exact experimental construct remains unverified.'}
     evidence = {'A07': ('a07_original_activity_crosscheck.csv', 'author FASTA identity differs from the frozen curated sequence; historical assay labels remain valid within their published scope'),
                 'A12': ('https://pmc.ncbi.nlm.nih.gov/articles/PMC12488478/', 'author Supplementary Table S4 confirms source accession where available; actual experimental sequence not supplied there'),
                 'A13': ('https://doi.org/10.17632/jn4sfsrz8x.2', 'author sequence table checked by exact enzyme identifier'),
@@ -310,6 +316,15 @@ def audited_catnip_constructs(sequence_gaps):
     expected = {row['id'] for row in sequence_gaps if row['dataset_id'] == 'A12'}
     if len(by_id) != len(rows) or by_id.keys() != expected:
         raise ValueError('CATNIP panel crosswalk does not cover the frozen A12 identity gap list')
+    if references := verified_references():
+        audited = read_csv(ROOT / references['reference_crosswalk'])
+        if len(audited) != len(by_id) or {row['enzyme_id'] for row in audited} != expected:
+            raise ValueError('CATNIP reference evidence does not cover the frozen construct gap list')
+        for row in audited:
+            original = by_id[row['enzyme_id']]
+            if any(original[key] != row[key] for key in original):
+                raise ValueError('CATNIP reference lookup changed an original panel identifier')
+            original.update(row)
     return by_id
 
 
