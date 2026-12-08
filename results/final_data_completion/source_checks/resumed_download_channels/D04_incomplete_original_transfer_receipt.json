@@ -1,27 +1,29 @@
 {
-    "captured_at":  "2026-12-09T00:38:20.9529415+08:00",
+    "captured_at":  "2026-12-09T00:58:08.2025552+08:00",
     "transfers":  [
                       {
                           "resource":  "enzyme_features.lmdb",
                           "url":  "https://drive.usercontent.google.com/download?id=1fD6IawEthHlrK7EUWeucWGQZ6KYx7veL\u0026export=download\u0026confirm=t",
-                          "state":  "downloading",
-                          "byte_offset":  5988171392,
+                          "state":  "provider_download_quota",
+                          "byte_offset":  8196128040,
                           "expected_bytes":  53916635136,
-                          "partial_bytes_observed":  5999705728,
+                          "partial_bytes_observed":  8196128040,
                           "publisher_checksum":  "crc32c=AbjV0w==",
-                          "resumed_at_byte":  4336713362,
-                          "status_updated_at":  "2026-12-09T00:38:16.9526079+08:00"
+                          "provider_notice":  "Google Drive - Quota exceeded Sorry, you can\u0027t view or download this file at this time. Too many users have viewed or downloaded this file recently. Please try accessing the file again later. If the file you are trying to access is particularly large or is shared with many people, it may take up to 24 hours to be able to view or download the file. If you still can\u0027t access a file after 24 hours, c",
+                          "resumed_at_byte":  8196128040,
+                          "status_updated_at":  "2026-12-09T00:57:45.9109695+08:00"
                       },
                       {
                           "resource":  "grover_fingerprint.lmdb",
                           "url":  "https://drive.usercontent.google.com/download?id=14CHN_t-PqJKB2LkH9msO-UxglhrC94t-\u0026export=download\u0026confirm=t",
-                          "state":  "downloading",
-                          "byte_offset":  6703677440,
+                          "state":  "provider_download_quota",
+                          "byte_offset":  8389377639,
                           "expected_bytes":  9602629632,
-                          "partial_bytes_observed":  6711017472,
+                          "partial_bytes_observed":  8389377639,
                           "publisher_checksum":  "crc32c=ypTMKQ==",
-                          "resumed_at_byte":  0,
-                          "status_updated_at":  "2026-12-09T00:38:18.7058015+08:00"
+                          "provider_notice":  "Google Drive - Quota exceeded Sorry, you can\u0027t view or download this file at this time. Too many users have viewed or downloaded this file recently. Please try accessing the file again later. If the file you are trying to access is particularly large or is shared with many people, it may take up to 24 hours to be able to view or download the file. If you still can\u0027t access a file after 24 hours, c",
+                          "resumed_at_byte":  8389377639,
+                          "status_updated_at":  "2026-12-09T00:56:37.5601082+08:00"
                       }
                   ]
 }

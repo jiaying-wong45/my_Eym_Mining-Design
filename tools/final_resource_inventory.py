@@ -85,7 +85,9 @@ VERIFIED_ORIGINAL_DOWNLOADS = SOURCE_CHECKS / 'verified_resumed_original_downloa
 ESIBANK_SPLIT_PUBLISHER_CHECKSUMS = SOURCE_CHECKS / 'resumed_download_channels/D04_split_drive_archive_equivalence.json'
 ESIBANK_BASE_PUBLISHER_CHECKSUMS = SOURCE_CHECKS / 'resumed_download_channels/D04_base_tables_drive_archive_equivalence.json'
 ESIBANK_INCOMPLETE_TRANSFERS = SOURCE_CHECKS / 'resumed_download_channels/D04_incomplete_original_transfer_receipt.json'
-RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'resumable_download_incomplete', 'source_transfer_failed',
+A04_PUBMED_LINKOUT = SOURCE_CHECKS / 'resumed_download_channels/A04_pubmed_linkout_receipt.json'
+RESOURCE_REVIEW_STATES = {'blocked_network', 'range_verified_incomplete', 'resumable_download_incomplete',
+                          'provider_download_quota', 'source_transfer_failed',
                           'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'}
 RESOURCE_MANIFEST_COLUMNS = ('dataset_id', 'resource', 'official_link', 'local_path', 'status', 'local_bytes', 'sha256',
     'expected_files', 'actual_files', 'extraction_state', 'verification', 'attempt_evidence', 'record_id', 'bytes',
@@ -1132,25 +1134,39 @@ def current_resources():
             row['verification'] = 'Local archive preserving five BRENDA base tables and 48 official split tables; all 53 files checked against author Drive length and CRC32C'
             row['attempt_evidence'] = ' | '.join((rel(ESIBANK_BASE_PUBLISHER_CHECKSUMS), rel(ESIBANK_SPLIT_PUBLISHER_CHECKSUMS)))
     transfer_snapshot = load(ESIBANK_INCOMPLETE_TRANSFERS, {})
-    transfers = []
+    partial_transfers = []
+    quota_transfers = []
     for transfer in transfer_snapshot.get('transfers', []):
         key = 'D04', transfer['resource']
         row = resources_by_id.get(key)
         if row and row['status'] in RESOURCE_REVIEW_STATES:
-            row.update(status='resumable_download_incomplete', expected_bytes=transfer['expected_bytes'],
+            quota_reported = transfer['state'] == 'provider_download_quota'
+            status = 'provider_download_quota' if quota_reported else 'resumable_download_incomplete'
+            reason = ('Google Drive reported its original file download quota. The partial file is retained for resuming after the quota clears.'
+                      if quota_reported else 'The complete file checksum has yet to pass.')
+            row.update(status=status, expected_bytes=transfer['expected_bytes'],
                        local_bytes=transfer['partial_bytes_observed'], publisher_checksum=transfer['publisher_checksum'],
                        extraction_state='partial transfer',
-                       reason=f"Publisher transfer observed at {transfer_snapshot['captured_at']}. Complete file checksum has yet to pass.")
+                       reason=f"{reason} Observed at {transfer['status_updated_at']}.")
             row['attempt_evidence'] += ' | ' + rel(ESIBANK_INCOMPLETE_TRANSFERS)
-            transfers.append(transfer['resource'])
+            (quota_transfers if quota_reported else partial_transfers).append(transfer['resource'])
     if any(item['resource'] == 'Official ESIBank BRENDA source directory' for item in new_downloads):
         if row := resources_by_id.get(('D04', 'Complete original split model feature stores')):
             row['reason'] = 'The official BRENDA directory has been downloaded. Some original feature stores are still pending.'
             row['attempt_evidence'] += ' | ' + rel(VERIFIED_ORIGINAL_DOWNLOADS)
-            if transfers:
-                row.update(status='resumable_download_incomplete',
-                           reason='Original feature library remains incomplete; partial transfers: ' + ', '.join(transfers) + '.')
+            if quota_transfers or partial_transfers:
+                status = 'provider_download_quota' if quota_transfers else 'resumable_download_incomplete'
+                details = [f"Provider quota for {', '.join(quota_transfers)}."] if quota_transfers else []
+                if partial_transfers:
+                    details.append(f"Partial transfer retained for {', '.join(partial_transfers)}.")
+                row.update(status=status, reason=' '.join(details))
                 row['attempt_evidence'] += ' | ' + rel(ESIBANK_INCOMPLETE_TRANSFERS)
+    a04_links = load(A04_PUBMED_LINKOUT, {})
+    if a04_links.get('status') == 200:
+        key = 'A04', 'Black et al. RSC supplementary PDF'
+        if row := resources_by_id.get(key):
+            row['reason'] += ' PubMed LinkOut for PMID 25574524 lists the publisher and the article mirror, with no separate supplement link.'
+            row['attempt_evidence'] += ' | ' + rel(A04_PUBMED_LINKOUT)
     return sources, resources
 
 
@@ -1890,7 +1906,8 @@ def main():
             '实验标签范围': '作者 Benchmark 标签' if d.startswith('D') else '共享 A05/A06 来源，不重复计数' if d == 'B02' else '原始端点及六类状态',
             '已验证输入的检索子集': '、'.join(validated) or '见方法表', '已有历史运行': '、'.join(old) or '见方法表',
             '源文件核查': rel(document) if document.exists() else '已查目录或官链，见下载重试记录',
-            '下载受阻资源数': sum(state_counts[s] for s in ('blocked_network', 'range_verified_incomplete', 'source_transfer_failed'))}
+            '下载受阻资源数': sum(state_counts[s] for s in ('blocked_network', 'range_verified_incomplete',
+                                                          'provider_download_quota', 'source_transfer_failed'))}
         if d == 'B03' and organi:
             if dataset_record['实验记录'] != organi['frozen_assay_rows_matched']:
                 raise ValueError('B03 frozen assay coverage differs from the official source audit')

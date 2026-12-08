@@ -16,7 +16,7 @@
     "已验证输入的检索子集": "EZSpecificity (author demo)",
     "已有历史运行": "见方法表",
     "源文件核查": "results/final_data_completion/source_checks/D04_original_tree.json",
-    "下载受阻资源数": 0
+    "下载受阻资源数": 3
   },
   "resources": [
     {
@@ -983,14 +983,14 @@
       "resource": "Complete original split model feature stores",
       "official_link": "https://drive.google.com/drive/folders/1-lfpKPhmf_P837UBfgUt_7R00_f45DtA",
       "local_path": "",
-      "status": "resumable_download_incomplete",
+      "status": "provider_download_quota",
       "expected_bytes": "",
       "publisher_checksum": "",
       "sha256": "",
       "verification": "",
       "extraction_state": "standalone",
       "attempt_evidence": "results/benchmark_data_completion/dataset_download_manifest.csv | results/final_data_completion/source_checks/original_access_recheck/receipt.json | results/final_data_completion/source_checks/D04_public_provider_recheck.json | results/final_data_completion/source_checks/d01_d04_source_directory_followup.json | results/final_data_completion/esibank_flashbind_index_receipt.json | results/final_data_completion/source_checks/archive_directory_alternate_attempts.json | results/final_data_completion/source_checks/D04_coauthor_public_scope_receipt.json | results/final_data_completion/source_checks/verified_resumed_original_downloads.json | results/final_data_completion/source_checks/resumed_download_channels/D04_incomplete_original_transfer_receipt.json",
-      "reason": "Original feature library remains incomplete; partial transfers: enzyme_features.lmdb, grover_fingerprint.lmdb.",
+      "reason": "Provider quota for enzyme_features.lmdb, grover_fingerprint.lmdb.",
       "expected_files": 1,
       "actual_files": 0
     },
@@ -999,17 +999,17 @@
       "resource": "enzyme_features.lmdb",
       "official_link": "https://drive.google.com/file/d/1fD6IawEthHlrK7EUWeucWGQZ6KYx7veL/view",
       "local_path": "",
-      "status": "resumable_download_incomplete",
+      "status": "provider_download_quota",
       "expected_bytes": 53916635136,
       "publisher_checksum": "crc32c=AbjV0w==",
       "sha256": "",
       "verification": "",
       "extraction_state": "partial transfer",
       "attempt_evidence": "results/final_data_completion/source_checks/drive/retry_results.json | results/final_data_completion/source_checks/D04_alternate_source_checks.json | results/final_data_completion/esibank_flashbind_index_receipt.json | results/final_data_completion/source_checks/D04_coauthor_public_scope_receipt.json | results/final_data_completion/source_checks/resumed_download_channels/D04_incomplete_original_transfer_receipt.json",
-      "reason": "Publisher transfer observed at 2026-12-09T00:38:20.9529415+08:00. Complete file checksum has yet to pass.",
+      "reason": "Google Drive reported its original file download quota. The partial file is retained for resuming after the quota clears. Observed at 2026-12-09T00:57:45.9109695+08:00.",
       "expected_files": 1,
       "actual_files": 0,
-      "local_bytes": 5999705728
+      "local_bytes": 8196128040
     },
     {
       "dataset_id": "D04",
@@ -1033,17 +1033,17 @@
       "resource": "grover_fingerprint.lmdb",
       "official_link": "https://drive.google.com/file/d/14CHN_t-PqJKB2LkH9msO-UxglhrC94t-/view",
       "local_path": "",
-      "status": "resumable_download_incomplete",
+      "status": "provider_download_quota",
       "expected_bytes": 9602629632,
       "publisher_checksum": "crc32c=ypTMKQ==",
       "sha256": "",
       "verification": "",
       "extraction_state": "partial transfer",
       "attempt_evidence": "results/final_data_completion/source_checks/drive/retry_results.json | results/final_data_completion/source_checks/D04_alternate_source_checks.json | results/final_data_completion/esibank_flashbind_index_receipt.json | results/final_data_completion/source_checks/D04_coauthor_public_scope_receipt.json | results/final_data_completion/source_checks/resumed_download_channels/D04_incomplete_original_transfer_receipt.json",
-      "reason": "Publisher transfer observed at 2026-12-09T00:38:20.9529415+08:00. Complete file checksum has yet to pass.",
+      "reason": "Google Drive reported its original file download quota. The partial file is retained for resuming after the quota clears. Observed at 2026-12-09T00:56:37.5601082+08:00.",
       "expected_files": 1,
       "actual_files": 0,
-      "local_bytes": 6711017472
+      "local_bytes": 8389377639
     },
     {
       "dataset_id": "D04",

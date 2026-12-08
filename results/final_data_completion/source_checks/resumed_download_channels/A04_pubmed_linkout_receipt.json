@@ -1,0 +1,13 @@
+{
+    "url":  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed\u0026id=25574524\u0026cmd=llinks",
+    "status":  200,
+    "bytes":  1564,
+    "link_count":  3,
+    "public_linkout_urls":  [
+                                "https://doi.org/10.1039/c4cc06021k",
+                                "https://core.ac.uk/reader/41071253?utm_source=linkout",
+                                "https://www.lens.org/lens/search/patent/list?q=reference_cited.npl.ids.pmid:25574524"
+                            ],
+    "path":  "results/final_data_completion/source_checks/resumed_download_channels/A04_pubmed_linkout_25574524.xml",
+    "sha256":  "90f4292d2ed0fdfed1cfc808bc27187a7538ff4e24ba78fa34d9acaeab3f5175"
+}
