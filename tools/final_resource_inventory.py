@@ -44,6 +44,7 @@ CONTINUATION_RECHECK = SOURCE_CHECKS / 'resource_endpoint_continuation.json'
 SUPPLIER_DOCUMENT_RECHECK = SOURCE_CHECKS / 'A15_supplier_document_followup.json'
 ESTERASE_SOURCE_RECEIPT = SOURCE_CHECKS / 'A01_publisher_supplement_receipt.json'
 A03_PUBLISHER_RECEIPT = SOURCE_CHECKS / 'A03_publisher_supplement_receipt.json'
+A03_PATENT_RECEIPT = OUTPUT / 'a03_patent_source_receipt.json'
 ORIGINAL_DOWNLOAD_FOLLOWUP = SOURCE_CHECKS / 'original_download_followup.json'
 SUPPLEMENT_ALTERNATE_ROUTES = SOURCE_CHECKS / 'publisher_supplement_alternate_routes.json'
 ESTERASE_ACTIVITY_RECEIPT = OUTPUT / 'a01_esterase_activity_units.json'
@@ -432,6 +433,7 @@ def black_index_resources():
 
 def aminotransferase_resources():
     release = load(A03_PUBLISHER_RECEIPT, {})
+    patent = load(A03_PATENT_RECEIPT, {})
     rows = []
     for item in release.get('verified_doi_metadata', []):
         path = ROOT / item['path']
@@ -446,6 +448,26 @@ def aminotransferase_resources():
         rows.append({'dataset_id': 'A03', 'resource': release['supplement_filename'], 'official_link': release['supplement_url'],
             'expected_files': 1, 'actual_files': 0, 'status': 'source_transfer_failed', 'extraction_state': 'not_extracted',
             'attempt_evidence': rel(A03_PUBLISHER_RECEIPT), 'reason': release['reason']})
+        if patent:
+            rows[-1]['attempt_evidence'] += ' | ' + rel(A03_PATENT_RECEIPT)
+            rows[-1]['reason'] += ' Two new ACS catalogue routes returned HTTP 403. OpenAlex lists no full-text repository.'
+    if patent:
+        for key in ('accession_crosswalk', 'observation_crosswalk'):
+            table = patent[key]
+            if digest(ROOT / table['path']) != table['sha256']:
+                raise ValueError(f'A03 primary evidence SHA-256 mismatch for {key}')
+        for item in patent['verified_patent_assets']:
+            path = ROOT / item['local_path']
+            if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+                raise ValueError(f'A03 primary patent differs from its verified receipt: {path.name}')
+            rows.append({'dataset_id': 'A03', 'resource': item['resource'], 'official_link': item['official_link'],
+                'local_path': rel(path), 'local_bytes': item['bytes'], 'sha256': item['sha256'],
+                'publisher_checksum': 'md5:' + item['repository_md5'] if item['repository_md5'] else '',
+                'expected_files': 1, 'actual_files': 1, 'status': 'verified_downloaded',
+                'extraction_state': 'standalone PDF with transcribed accession and assay tables',
+                'verification': 'Repository MD5 (during download), SHA-256, publication identity and both tables',
+                'reason': 'Primary evidence from authors; journal supplement PDF still missing',
+                'attempt_evidence': rel(A03_PATENT_RECEIPT)})
     curator = load(A03_CURATOR_RECEIPT, {})
     if curator:
         if digest(A03_CURATOR_CROSSWALK) != curator['crosswalk_sha256']:
@@ -1692,6 +1714,7 @@ def main():
     catnip_reference_audit = load(CATNIP_REFERENCE_RECEIPT, {})
     ired_reference_audit = load(IRED_REFERENCE_RECEIPT, {})
     cypstrate_upstream_audit = load(CYPSTRATE_UPSTREAM, {})
+    a03_patent = load(A03_PATENT_RECEIPT, {})
     by_dataset = defaultdict(list)
     for row in resources:
         by_dataset[row['dataset_id']].append(row)
@@ -1747,12 +1770,8 @@ def main():
                 raise ValueError('A03 frozen assay count differs from the curator reconciliation')
             dataset_record.update({'确证实验序列': '', '实验标签范围': '整理者活性值及阈值标签均已逐格复现',
                                    '源文件核查': rel(A03_CURATOR_RECEIPT)})
-        if d == 'A14' and cypstrate_upstream_audit:
-            manifest['upstream_substrate_evidence'] = {
-                'receipt': rel(CYPSTRATE_UPSTREAM), 'crosswalk': cypstrate_upstream_audit['crosswalk'],
-                'tyzack_pair_rows': cypstrate_upstream_audit['tyzack_pair_rows'],
-                'cypstrate_workbook_matches': cypstrate_upstream_audit['label_counts_of_distinct_cypstrate_matches'],
-                'scope': cypstrate_upstream_audit['match_definition']}
+            if a03_patent:
+                dataset_record['作者评估范围'] = f"专利原表核对 {a03_patent['activity_rows_matched_by_accession_and_substrate']} 条"
         if d == 'A00' and gao_source:
             if dataset_record['实验记录'] != gao_source['frozen_observations_labels_checked']:
                 raise ValueError('Gao frozen assay count differs from the primary source verification')
@@ -1804,6 +1823,16 @@ def main():
                 'distinct_reference_accessions': aminotransferase['sequence_reference_accessions'],
                 'covered_legacy_observations': aminotransferase['workbook_observations_reconciled'],
                 'details': rel(A03_CURATOR_CROSSWALK)}
+        if d == 'A03' and a03_patent:
+            manifest['primary_activity_evidence'] = {
+                'receipt': rel(A03_PATENT_RECEIPT), 'activity': a03_patent['observation_crosswalk'],
+                'reference_accessions': a03_patent['accession_crosswalk'], 'comparisons': a03_patent['comparisons']}
+        if d == 'A14' and cypstrate_upstream_audit:
+            manifest['upstream_substrate_evidence'] = {
+                'receipt': rel(CYPSTRATE_UPSTREAM), 'crosswalk': cypstrate_upstream_audit['crosswalk'],
+                'tyzack_pair_rows': cypstrate_upstream_audit['tyzack_pair_rows'],
+                'cypstrate_workbook_matches': cypstrate_upstream_audit['label_counts_of_distinct_cypstrate_matches'],
+                'scope': cypstrate_upstream_audit['match_definition']}
         if d == 'A12' and catnip_reference_audit:
             manifest['sequence_evidence'] = {
                 'scope': catnip_reference_audit['scope'], 'details': catnip_reference_audit['reference_crosswalk'],
@@ -2330,12 +2359,24 @@ def main():
             f"逐格复现 {aminotransferase['workbook_observations_reconciled']} 条对数活性与历史标签，"
             f"其中 {aminotransferase['binary_class_counts']['1']} 条阳性，"
             f"{aminotransferase['binary_class_counts']['0']} 条在工作簿中原始值为 0。"
-            '这批零值的实验检测限仍待出版社补件确认。', '',
+            '零值的作者原报范围按可追溯原表逐项记录。', '',
             f"{aminotransferase['sequence_reference_accessions']} 个编号均匹配整理者冻结参考序列。"
             f"停用编号 `{reference['inactive_accession']}` 的 UniParc 记录及 UniSave 历史版均与冻结参考逐残基一致，"
             f"涉及 {reference['observations_using_reference']} 条实验。总表保留参考证据，实验构建体确证数量留空。", '',
             '原始标签和反应映射保持原样。复跑使用 `python -m tools.final_resource_aminotransferase`。'
             '下载链接、哈希与逐格索引见 `a03_curator_release_receipt.json` 和 `a03_curator_assay_crosswalk.csv`。', ''])
+    if a03_patent:
+        comparisons = a03_patent['comparisons']
+        report.extend(['## A03 同作者专利中的活性原表', '',
+            '下载并核验 CN111951898A/B 两版全文。两版的图像表支持相同的逐格转录。'
+            f"表 3 的 {a03_patent['activity_rows_matched_by_accession_and_substrate']} 条观察可按蛋白编号与底物精确匹配。"
+            f"其中 {comparisons.get('exact_reported_value', 0)} 条实报数值一致，"
+            f"{comparisons.get('within_published_upper_bound', 0)} 条冻结零值对应作者报告的严格上界 `<0.01 U/mg`。"
+            'EcAspAT 与亮氨酸一对的专利原值为 0.04 U/mg，冻结整理值为 0.4 U/mg。两个数值分别留存。', '',
+            '表 2 另外列出两个因表达不足而未进入活性表的编号，均单独保留为未测。'
+            '完整实验构建体序列仍待核实。ACS 原始补件仍待取得。', '',
+            '原始数据来源、图像哈希及逐格差异见 `a03_patent_source_receipt.json` 与 `a03_patent_activity_crosswalk.csv`。'
+            '执行 `python -m tools.final_resource_a03_patent` 可复跑核对。', ''])
     if run.get('A14_native_only_structure_rows_audited'):
         report.extend([
             f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"

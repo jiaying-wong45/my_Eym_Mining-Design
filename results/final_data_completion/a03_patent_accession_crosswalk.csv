@@ -1,0 +1,16 @@
+patent_citation,protein_label,patent_reference_accession,activity_table_presence,matching_frozen_rows,assayed_construct_full_sequence_confirmed
+"CN111951898A/B, table 2, page 6",EcAspAT,P00509,measured,18,False
+"CN111951898A/B, table 2, page 6",AspAT2,A0A174XK40,measured,18,False
+"CN111951898A/B, table 2, page 6",EcARAT,P04693,measured,18,False
+"CN111951898A/B, table 2, page 6",ARAT2,A0A3N0RMA5,measured,18,False
+"CN111951898A/B, table 2, page 6",EcAlaAT1,P0A959,measured,18,False
+"CN111951898A/B, table 2, page 6",EcAlaAT2,P77434,measured,18,False
+"CN111951898A/B, table 2, page 6",AlaAT3,A0A1V5QZC2,measured,18,False
+"CN111951898A/B, table 2, page 6",AlaAT4,A0A1V6E619,measured,18,False
+"CN111951898A/B, table 2, page 6",AlaAT5,A0A1V5XKX3,measured,18,False
+"CN111951898A/B, table 2, page 6",AlaAT6,A0A1Q9NYW4,measured,18,False
+"CN111951898A/B, table 2, page 6",AlaAT7,A0A3N6GUH8,not_measured_expression_failure,0,False
+"CN111951898A/B, table 2, page 6",AlaAT8,A0A2P2E843,measured,18,False
+"CN111951898A/B, table 2, page 6",ATI1,A0A2X4NP25,measured,18,False
+"CN111951898A/B, table 2, page 6",ATI2,A0A1H2VL18,not_measured_expression_failure,0,False
+"CN111951898A/B, table 2, page 6",ATI3,A0A2E2G1Z0,measured,18,False

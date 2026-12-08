@@ -3,10 +3,10 @@
   "official_reference": "https://github.com/samgoldman97/enzyme-datasets",
   "summary": {
     "数据集": "A03",
-    "原始数据及档案内文件": 18,
-    "配套下载和证据项": 16,
+    "原始数据及档案内文件": 20,
+    "配套下载和证据项": 18,
     "实验记录": 450,
-    "作者评估范围": "",
+    "作者评估范围": "专利原表核对 234 条",
     "确证实验序列": "",
     "可解析底物": 450,
     "可解析产物": 75,
@@ -55,8 +55,40 @@
       "actual_files": 0,
       "status": "source_transfer_failed",
       "extraction_state": "not_extracted",
-      "attempt_evidence": "results/final_data_completion/source_checks/A03_publisher_supplement_receipt.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/publisher_supplement_alternate_routes.json | results/final_data_completion/source_checks/original_access_recheck/receipt.json",
-      "reason": "Publisher and Figshare API returned HTTP 403. Figshare DOI returned an empty HTTP 202. The Chinese Academy of Sciences catalog confirms the article DOI but links no supporting PDF.; Public archive index timed out before HTTP; an exact-title BioStudies query returned no matching study; alternate publisher/catalogue routes returned HTTP 403; original access retry returned HTTP 403 HTML"
+      "attempt_evidence": "results/final_data_completion/source_checks/A03_publisher_supplement_receipt.json | results/final_data_completion/a03_patent_source_receipt.json | results/final_data_completion/source_checks/original_download_followup.json | results/final_data_completion/source_checks/publisher_supplement_alternate_routes.json | results/final_data_completion/source_checks/original_access_recheck/receipt.json",
+      "reason": "Publisher and Figshare API returned HTTP 403. Figshare DOI returned an empty HTTP 202. The Chinese Academy of Sciences catalog confirms the article DOI but links no supporting PDF. Two new ACS catalogue routes returned HTTP 403. OpenAlex lists no full-text repository.; Public archive index timed out before HTTP; an exact-title BioStudies query returned no matching study; alternate publisher/catalogue routes returned HTTP 403; original access retry returned HTTP 403 HTML"
+    },
+    {
+      "dataset_id": "A03",
+      "resource": "CN111951898A.pdf",
+      "official_link": "https://patentimages.storage.googleapis.com/7d/8e/da/4dd0b77e13ab5a/CN111951898A.pdf",
+      "local_path": "results/final_data_completion/source_checks/A03_alternate_filing/CN111951898A.pdf",
+      "local_bytes": 1007275,
+      "sha256": "a497100e8ec125bac3909880282b254c19655e69508b6790f65d64cb5fbe54a7",
+      "publisher_checksum": "md5:c6dec3075b090db0fd458d9aa5f7ed7e",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_downloaded",
+      "extraction_state": "standalone PDF with transcribed accession and assay tables",
+      "verification": "Repository MD5 (during download), SHA-256, publication identity and both tables",
+      "reason": "Primary evidence from authors; journal supplement PDF still missing",
+      "attempt_evidence": "results/final_data_completion/a03_patent_source_receipt.json"
+    },
+    {
+      "dataset_id": "A03",
+      "resource": "CN111951898B.pdf",
+      "official_link": "https://patentimages.storage.googleapis.com/73/be/1f/e30784366ccea6/CN111951898B.pdf",
+      "local_path": "results/final_data_completion/source_checks/A03_alternate_filing/CN111951898B.pdf",
+      "local_bytes": 1117875,
+      "sha256": "6635dd122739e8acc03ea805e02524248b1b28dc284fbccf80b93c6d323adcb1",
+      "publisher_checksum": "md5:d56337cf5a4d5a21de56980b5a31e28d",
+      "expected_files": 1,
+      "actual_files": 1,
+      "status": "verified_downloaded",
+      "extraction_state": "standalone PDF with transcribed accession and assay tables",
+      "verification": "Repository MD5 (during download), SHA-256, publication identity and both tables",
+      "reason": "Primary evidence from authors; journal supplement PDF still missing",
+      "attempt_evidence": "results/final_data_completion/a03_patent_source_receipt.json"
     },
     {
       "dataset_id": "A03",
@@ -252,5 +284,21 @@
     "distinct_reference_accessions": 25,
     "covered_legacy_observations": 450,
     "details": "results/final_data_completion/a03_curator_assay_crosswalk.csv"
+  },
+  "primary_activity_evidence": {
+    "receipt": "results/final_data_completion/a03_patent_source_receipt.json",
+    "activity": {
+      "path": "results/final_data_completion/a03_patent_activity_crosswalk.csv",
+      "sha256": "0203a35db32dbe53edf238f4df68fd0776080f1f32819eb46968a1dbd9d1aef8"
+    },
+    "reference_accessions": {
+      "path": "results/final_data_completion/a03_patent_accession_crosswalk.csv",
+      "sha256": "594305a1b9300a0e65763f4f20dadc79baff3f10daf76d26cefe01ae8adfc970"
+    },
+    "comparisons": {
+      "within_published_upper_bound": 174,
+      "exact_reported_value": 59,
+      "reported_number_differs": 1
+    }
   }
 }

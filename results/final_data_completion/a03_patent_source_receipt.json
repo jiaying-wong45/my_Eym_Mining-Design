@@ -1,0 +1,91 @@
+{
+  "journal_article": "https://doi.org/10.1021/acscatal.0c01895",
+  "patent_public_record": "https://patents.google.com/patent/CN111951898B/zh",
+  "relationship": "Four common authors/inventors and same applicant institution; the patent cites the journal paper.",
+  "verified_patent_assets": [
+    {
+      "resource": "CN111951898A.pdf",
+      "official_link": "https://patentimages.storage.googleapis.com/7d/8e/da/4dd0b77e13ab5a/CN111951898A.pdf",
+      "local_path": "results/final_data_completion/source_checks/A03_alternate_filing/CN111951898A.pdf",
+      "bytes": 1007275,
+      "sha256": "a497100e8ec125bac3909880282b254c19655e69508b6790f65d64cb5fbe54a7",
+      "repository_md5": "c6dec3075b090db0fd458d9aa5f7ed7e",
+      "pages": 10,
+      "table_image_sha256_by_page": {
+        "6": [
+          "85d33edff17679c856174cbc0b79de250da9a0af58b13d1353e9e3c64c4037c1"
+        ],
+        "7": [
+          "e19b5910db59a5da31b6ad8fe8391521346da5038c0ef06522dba68dee5d7444",
+          "d853f80f7754a43380bdc906c84ad89addabe891868dffd689a32f0ff5ee878b",
+          "df7e02e43930e645b61876683d3c20addc81b103493ebe7c7146ff58162a7dfc"
+        ]
+      }
+    },
+    {
+      "resource": "CN111951898B.pdf",
+      "official_link": "https://patentimages.storage.googleapis.com/73/be/1f/e30784366ccea6/CN111951898B.pdf",
+      "local_path": "results/final_data_completion/source_checks/A03_alternate_filing/CN111951898B.pdf",
+      "bytes": 1117875,
+      "sha256": "6635dd122739e8acc03ea805e02524248b1b28dc284fbccf80b93c6d323adcb1",
+      "repository_md5": "d56337cf5a4d5a21de56980b5a31e28d",
+      "pages": 10,
+      "table_image_sha256_by_page": {
+        "6": [
+          "eefe378ea5bcd5dd5530f5e6e1b1b504153121b47f329b2c521bb4139dfb1f25"
+        ],
+        "7": [
+          "2121b3309ce19c06dafb8d4e19f5786a27a994026775a837a9c23f2cfd6332a9",
+          "00e6757b3f1839d2a4755f3b6ad0de5788eaf56d8fa3796cbf00edcaaf5a497b",
+          "50fbb6b681a8a9a01924c72630e5bc1a8985baefadf0be80023a6be779e37378"
+        ]
+      }
+    }
+  ],
+  "primary_journal_supplement_verified": false,
+  "additional_original_source_search": [
+    {
+      "url": "https://pubs.acs.org/accacs/issue/10/14",
+      "http_status": 403,
+      "response_bytes": 5039,
+      "response_sha256": "c6eae2f8122d50de38a2d9cf15f1241dd3eaa2da2fdd5c3329e24346069ebe2c"
+    },
+    {
+      "url": "https://pubs.acs.org/accacs/article-lookup/doi/10.1021/acscatal.0c01895",
+      "http_status": 403,
+      "response_bytes": 5171,
+      "response_sha256": "6dbc64d63e4856b174a0b876a9bbd9f14602726a84a95829a52c3a5cd0b3c7f2"
+    },
+    {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1021/acscatal.0c01895",
+      "http_status": 200,
+      "response_bytes": 31406,
+      "response_sha256": "1c4feec81da6bc8948fd24f3d99d742f3b8c3a9ebb53bd6588a23636224ccf43",
+      "indexed_work": "https://openalex.org/W3040258020",
+      "listed_locations": 1,
+      "full_text_repository_listed": false
+    }
+  ],
+  "transcription": "Read printed Tables 2 and 3 in both downloaded editions; no OCR-derived guesses.",
+  "accession_rows": 15,
+  "activity_rows_matched_by_accession_and_substrate": 234,
+  "frozen_curator_rows_outside_patent_activity_table": 216,
+  "assayed_construct_full_sequences_verified": 0,
+  "activity_rows_by_measurement_kind": {
+    "strict_upper_bound": 174,
+    "reported_numeric": 60
+  },
+  "comparisons": {
+    "within_published_upper_bound": 174,
+    "exact_reported_value": 59,
+    "reported_number_differs": 1
+  },
+  "accession_crosswalk": {
+    "path": "results/final_data_completion/a03_patent_accession_crosswalk.csv",
+    "sha256": "594305a1b9300a0e65763f4f20dadc79baff3f10daf76d26cefe01ae8adfc970"
+  },
+  "observation_crosswalk": {
+    "path": "results/final_data_completion/a03_patent_activity_crosswalk.csv",
+    "sha256": "0203a35db32dbe53edf238f4df68fd0776080f1f32819eb46968a1dbd9d1aef8"
+  }
+}

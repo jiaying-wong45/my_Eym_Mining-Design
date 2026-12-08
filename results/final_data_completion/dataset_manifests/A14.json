@@ -164,5 +164,19 @@
     }
   ],
   "file_inventory_selector": "A14",
-  "verification_table": "file_level_inventory.csv"
+  "verification_table": "file_level_inventory.csv",
+  "upstream_substrate_evidence": {
+    "receipt": "results/final_data_completion/a14_cypstrate_upstream_receipt.json",
+    "crosswalk": "results/final_data_completion/a14_cypstrate_upstream_crosswalk.csv",
+    "tyzack_pair_rows": 1299,
+    "cypstrate_workbook_matches": {
+      "test": {
+        "1": 140
+      },
+      "train": {
+        "1": 590
+      }
+    },
+    "scope": "Exact RDKit canonical isomeric SMILES and identical isozyme, no parent, tautomer or stereo relaxation"
+  }
 }
