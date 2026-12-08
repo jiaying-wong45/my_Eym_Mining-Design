@@ -188,9 +188,15 @@ A15 另从 DLS 下载并核验了同货号的 2405307 批次证书。该证书�
 
 将出版社附件、对应下载响应头和固定版本整理脚本元数据保存到 `source_checks/`，执行 `python -m tools.final_resource_bkace` 复核。文件入口和 SHA-256 见 `a08_bkace_publisher_receipt.json`。
 
-## A03 氨基转移酶原论文补件
+## A03 氨基转移酶来源与标签
 
-Crossref 已确认论文附带 1 份 PDF。出版者入口返回 HTTP 403，Figshare DOI 路径返回空响应。中国科学院的论文目录可访问，页面只链接论文 DOI。补件的下载失败已登记，现有 450 条整理后的观察仍可独立查阅。
+Crossref 已确认论文附带 1 份 PDF。出版者入口返回 HTTP 403，Figshare DOI 路径返回空响应。中国科学院的论文目录可访问，页面只链接论文 DOI。补件的下载失败已登记。
+
+实际下载并校验 6 个固定 Git 文件。活性工作簿、参考序列查询表、定量和二元 CSV 均与冻结归档逐字节一致。逐格复现 450 条对数活性与历史标签，其中 186 条阳性，264 条在工作簿中原始值为 0。这批零值的实验检测限仍待出版社补件确认。
+
+25 个编号均匹配整理者冻结参考序列。停用编号 `A0A2X4NP25` 的 UniParc 记录及 UniSave 历史版均与冻结参考逐残基一致，涉及 18 条实验。总表保留参考证据，实验构建体确证数量留空。
+
+原始标签和反应映射保持原样。复跑使用 `python -m tools.final_resource_aminotransferase`。下载链接、哈希与逐格索引见 `a03_curator_release_receipt.json` 和 `a03_curator_assay_crosswalk.csv`。
 
 A14 的 549 条既有结构缺项已逐条核对作者表格。原版兼容环境能读取这些结构，当前 RDKit 在价态校验时拒绝。记录保留在各自适用范围，未改动原始标签。
 

@@ -1,0 +1,153 @@
+[
+  {
+    "dataset_id": "D01",
+    "resource": "MAT original pretrained_weights.pt",
+    "attempts": [
+      {
+        "url": "https://docs.google.com/uc?export=download&id=11-TZj8tlnD7ykQGliO9bCrySJNBnYD2k",
+        "http_status": null,
+        "received_bytes": 0,
+        "curl_exit": 28,
+        "response_sha256": null,
+        "local_response_headers_path": "results/final_data_completion/source_checks/D01_google_docs.headers"
+      },
+      {
+        "url": "https://drive.google.com/file/d/11-TZj8tlnD7ykQGliO9bCrySJNBnYD2k/view",
+        "http_status": null,
+        "received_bytes": 0,
+        "curl_exit": 28,
+        "response_sha256": null,
+        "local_response_headers_path": "results/final_data_completion/source_checks/D01_drive_verified_tls.headers",
+        "https_address_with_original_tls_hostname": "142.251.142.206"
+      },
+      {
+        "url": "https://drive.usercontent.google.com/download?id=11-TZj8tlnD7ykQGliO9bCrySJNBnYD2k&export=download&confirm=t",
+        "http_status": null,
+        "received_bytes": 0,
+        "curl_exit": 28,
+        "response_sha256": null,
+        "local_response_headers_path": "results/final_data_completion/source_checks/D01_usercontent_verified_tls.headers",
+        "https_address_with_original_tls_hostname": "142.250.217.193"
+      }
+    ],
+    "outcome": "Alternate Google endpoint and TLS range probes timed out before HTTP or file data"
+  },
+  {
+    "dataset_id": "D04",
+    "resource": "2023_brenda.tar.gz author structure archive",
+    "attempts": [
+      {
+        "url": "https://docs.google.com/uc?export=download&id=1plXDdyUssH1W5UcZpALAVYY2U3IoCuRT",
+        "http_status": null,
+        "received_bytes": 0,
+        "curl_exit": 28,
+        "response_sha256": null,
+        "local_response_headers_path": "results/final_data_completion/source_checks/D04_google_docs.headers"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1plXDdyUssH1W5UcZpALAVYY2U3IoCuRT/view",
+        "http_status": null,
+        "received_bytes": 0,
+        "curl_exit": 28,
+        "response_sha256": null,
+        "local_response_headers_path": "results/final_data_completion/source_checks/D04_drive_verified_tls.headers",
+        "https_address_with_original_tls_hostname": "142.251.16.100"
+      },
+      {
+        "url": "https://drive.usercontent.google.com/download?id=1plXDdyUssH1W5UcZpALAVYY2U3IoCuRT&export=download&confirm=t",
+        "http_status": null,
+        "received_bytes": 0,
+        "curl_exit": 28,
+        "response_sha256": null,
+        "local_response_headers_path": "results/final_data_completion/source_checks/D04_usercontent_verified_tls.headers",
+        "https_address_with_original_tls_hostname": "142.250.217.193"
+      }
+    ],
+    "outcome": "Alternate Google endpoint and TLS range probes timed out before HTTP or file data"
+  },
+  {
+    "dataset_id": "A03",
+    "resource": "cs0c01895_si_001.pdf",
+    "attempts": [
+      {
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fpubs.acs.org%2Fdoi%2Fsuppl%2F10.1021%2Facscatal.0c01895%2Fsuppl_file%2Fcs0c01895_si_001.pdf",
+        "http_status": null,
+        "received_bytes": 0,
+        "curl_exit": 28,
+        "response_sha256": null,
+        "local_response_headers_path": "results/final_data_completion/source_checks/A03_archive_org_public_snapshot.headers"
+      }
+    ],
+    "outcome": "Public archive index timed out before HTTP"
+  },
+  {
+    "dataset_id": "A04",
+    "resource": "Black et al. RSC supplementary PDF",
+    "attempts": [
+      {
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fpubs.rsc.org%2Fsuppdata%2Fc4%2Fcc%2Fc4cc06021k%2Fc4cc06021k1.pdf",
+        "http_status": null,
+        "received_bytes": 0,
+        "curl_exit": 28,
+        "response_sha256": null,
+        "local_response_headers_path": "results/final_data_completion/source_checks/A04_archive_org_public_snapshot.headers"
+      },
+      {
+        "url": "https://www.rsc.org/suppdata/c4/cc/c4cc06021k/c4cc06021k1.pdf",
+        "http_status": 404,
+        "received_bytes": 155371,
+        "curl_exit": 0,
+        "response_sha256": "ba43887f36c21270c0cdd68a87c065e8cb5a72102c720090bdfd4e8997fb67ec",
+        "local_response_headers_path": "results/final_data_completion/source_checks/A04_RSC_followup_20261208.headers"
+      }
+    ],
+    "outcome": "RSC alternate responded HTTP 404, and public archive index timed out before HTTP"
+  },
+  {
+    "dataset_id": "A15",
+    "resource": "A15_gentest_catalog.pdf",
+    "attempts": [
+      {
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.corning.com%2Fmedia%2Fjp%2Fcls%2Fdocuments%2Fjp-literature%2Fjp_info%2Fcorning_gentest_discon_20230228.pdf",
+        "http_status": null,
+        "received_bytes": 0,
+        "curl_exit": 28,
+        "response_sha256": null,
+        "local_response_headers_path": "results/final_data_completion/source_checks/A15_archive_org_public_snapshot.headers"
+      },
+      {
+        "url": "https://www.corning.com/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf?download=1",
+        "http_status": 403,
+        "received_bytes": 500,
+        "curl_exit": 0,
+        "response_sha256": "f001f178af3e231967e9cc74d6749a84961cccee9b5c0ec8ff4b98c8dc0714ea",
+        "local_response_headers_path": "results/final_data_completion/source_checks/A15_Corning_latest.headers"
+      },
+      {
+        "url": "https://corning.com/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+        "http_status": 403,
+        "received_bytes": 489,
+        "curl_exit": 0,
+        "response_sha256": "e0c1adb5a4e550d8d2423b58dd4a19d105d066789bca087259dc89b8a5c7817e",
+        "local_response_headers_path": "results/final_data_completion/source_checks/A15_Corning_root.headers"
+      },
+      {
+        "url": "https://catalog.corning.com/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+        "http_status": 403,
+        "received_bytes": 501,
+        "curl_exit": 0,
+        "response_sha256": "2cb1c3c72850e0c1c0dbd3f355d43c1d4cbe02186a1ce7beb65fac7460b63a86",
+        "local_response_headers_path": "results/final_data_completion/source_checks/A15_Corning_catalog.headers"
+      },
+      {
+        "url": "https://www.corning.com/content/dam/corning/media/jp/cls/documents/jp-literature/jp_info/corning_gentest_discon_20230228.pdf",
+        "http_status": 403,
+        "received_bytes": 527,
+        "curl_exit": 0,
+        "response_sha256": "b6e100a3a8993869ba7f40a5cddfd13c8a357eb0f7ebe2e8ef72a2f80eb45879",
+        "local_response_headers_path": "results/final_data_completion/source_checks/A15_Corning_dam.headers"
+      }
+    ],
+    "outcome": "Four official-host paths returned HTTP 403, and the public archive index timed out before HTTP"
+  }
+]

@@ -11,6 +11,7 @@ from zipfile import BadZipFile, ZipFile
 
 from tools.benchmark_data_completion import ARCHIVES, ASSAYS, AUDIT, DATASETS, ROOT, digest, read_csv, write_csv, write_json
 from tools.final_resource_a02 import AUTHOR_BLOBS
+from tools.final_resource_aminotransferase import CROSSWALK as A03_CURATOR_CROSSWALK, RECEIPT as A03_CURATOR_RECEIPT
 from tools.final_resource_bkace import PANEL_AUDIT as BKACE_PANEL_AUDIT, RECEIPT as BKACE_RECEIPT
 from tools.final_resource_data import (CYP_REFERENCE_QUERY, DLS_COA_RECEIPT, OUTPUT, PREVIOUS, SOURCE_CHECKS,
                                        get_cyp_references, protein_lots, verified_lot_certificates)
@@ -37,6 +38,7 @@ CONTINUATION_RECHECK = SOURCE_CHECKS / 'resource_endpoint_continuation.json'
 SUPPLIER_DOCUMENT_RECHECK = SOURCE_CHECKS / 'A15_supplier_document_followup.json'
 ESTERASE_SOURCE_RECEIPT = SOURCE_CHECKS / 'A01_publisher_supplement_receipt.json'
 A03_PUBLISHER_RECEIPT = SOURCE_CHECKS / 'A03_publisher_supplement_receipt.json'
+ORIGINAL_DOWNLOAD_FOLLOWUP = SOURCE_CHECKS / 'original_download_followup.json'
 ESTERASE_ACTIVITY_RECEIPT = OUTPUT / 'a01_esterase_activity_units.json'
 ESMC_POCKET_AUDIT = OUTPUT / 'enzymecage_d03_esmc_pocket_audit.json'
 KOJIBIOSE_CLASSIFIER = OUTPUT / 'enzymecage_d03_kojibiose_classifier_audit.json'
@@ -224,10 +226,8 @@ def bkace_resources():
 
 def aminotransferase_resources():
     release = load(A03_PUBLISHER_RECEIPT, {})
-    if not release:
-        return []
     rows = []
-    for item in release['verified_doi_metadata']:
+    for item in release.get('verified_doi_metadata', []):
         path = ROOT / item['path']
         if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
             raise ValueError(f'A03 DOI metadata differs from its verified receipt: {path.name}')
@@ -236,9 +236,26 @@ def aminotransferase_resources():
             'actual_files': 1, 'status': 'verified_source_metadata', 'extraction_state': 'standalone',
             'verification': 'Crossref article and supplement DOI relationship verified',
             'attempt_evidence': rel(A03_PUBLISHER_RECEIPT)})
-    rows.append({'dataset_id': 'A03', 'resource': release['supplement_filename'], 'official_link': release['supplement_url'],
-        'expected_files': 1, 'actual_files': 0, 'status': 'source_transfer_failed', 'extraction_state': 'not_extracted',
-        'attempt_evidence': rel(A03_PUBLISHER_RECEIPT), 'reason': release['reason']})
+    if release:
+        rows.append({'dataset_id': 'A03', 'resource': release['supplement_filename'], 'official_link': release['supplement_url'],
+            'expected_files': 1, 'actual_files': 0, 'status': 'source_transfer_failed', 'extraction_state': 'not_extracted',
+            'attempt_evidence': rel(A03_PUBLISHER_RECEIPT), 'reason': release['reason']})
+    curator = load(A03_CURATOR_RECEIPT, {})
+    if curator:
+        if digest(A03_CURATOR_CROSSWALK) != curator['crosswalk_sha256']:
+            raise ValueError('A03 curator worksheet reconciliation differs from its verified receipt')
+        curator_files = curator['fixed_curator_git_objects'] + curator['inactive_reference_provenance']['validated_records']
+        for item in curator_files:
+            path = ROOT / item['local_path']
+            if path.stat().st_size != item['bytes'] or digest(path) != item['sha256']:
+                raise ValueError(f'A03 curator or reference download differs from its verified receipt: {path.name}')
+            verification = 'Fixed Git blob validated' if 'git_blob_sha1' in item else 'UniProt archive relationship checked'
+            if item.get('frozen_member_matched_byte_for_byte'):
+                verification += ' and matched the archived member byte for byte'
+            rows.append({'dataset_id': 'A03', 'resource': path.name, 'official_link': item['official_link'],
+                'local_path': rel(path), 'local_bytes': item['bytes'], 'sha256': item['sha256'], 'expected_files': 1,
+                'actual_files': 1, 'status': 'verified_downloaded', 'extraction_state': 'standalone',
+                'verification': verification, 'attempt_evidence': rel(A03_CURATOR_RECEIPT)})
     return rows
 
 
@@ -999,7 +1016,11 @@ def corroborate_failed_asset_sources(resources):
     archive_names = {'2023_brenda.tar.gz author structure archive': 'D04_structure',
                      'Complete original split model feature stores': 'D04_original_folder',
                      'A15_gentest_catalog.pdf': 'A15_Corning_PDF'}
+    followups = {(r['dataset_id'], r['resource']): r for r in load(ORIGINAL_DOWNLOAD_FOLLOWUP, [])}
     for row in resources:
+        if followup := followups.get((row['dataset_id'], row['resource'])):
+            row['attempt_evidence'] += ' | ' + rel(ORIGINAL_DOWNLOAD_FOLLOWUP)
+            row['reason'] += '; ' + followup['outcome']
         if row['dataset_id'] == 'D04' and row['resource'] == 'Complete original split model feature stores' and D04_PROVIDER_RECHECK.is_file():
             row['attempt_evidence'] += ' | ' + rel(D04_PROVIDER_RECHECK)
             row['reason'] += '; the official full directory timed out before HTTP on the latest recheck'
@@ -1320,6 +1341,7 @@ def main():
     }
     rechecks = {(row['dataset_id'], row['resource']): row for row in load(ENDPOINT_RECHECK, [])}
     bkace = load(BKACE_RECEIPT, {})
+    aminotransferase = load(A03_CURATOR_RECEIPT, {})
     for d in DATASETS:
         state_counts = Counter(r['status'] for r in by_dataset[d])
         coverage = overviews[d]
@@ -1351,6 +1373,11 @@ def main():
                 raise ValueError('A08 frozen assay count differs from the publisher reconciliation')
             dataset_record.update({'确证实验序列': '', '实验标签范围': '整理者二元标签，已按原规则复现',
                                    '源文件核查': rel(BKACE_RECEIPT)})
+        if d == 'A03' and aminotransferase:
+            if dataset_record['实验记录'] != aminotransferase['workbook_observations_reconciled']:
+                raise ValueError('A03 frozen assay count differs from the curator reconciliation')
+            dataset_record.update({'确证实验序列': '', '实验标签范围': '整理者活性值及阈值标签均已逐格复现',
+                                   '源文件核查': rel(A03_CURATOR_RECEIPT)})
         if d == 'D01' and load(REACTZYME_AVAILABILITY, {}):
             dataset_record['D01 未公开或待提供项'] = sum(state_counts[s] for s in (
                 'not_public_by_author', 'awaiting_author_source', 'no_public_release_located'))
@@ -1366,6 +1393,12 @@ def main():
             manifest['sequence_evidence'] = {'scope': 'publisher alignment; exact experimental constructs unconfirmed',
                 'unique_publisher_alignment_sequences': bkace['unique_frozen_aligned_sequences'],
                 'covered_legacy_observations': bkace['legacy_labels_reproduced'], 'details': rel(BKACE_PANEL_AUDIT)}
+        if d == 'A03' and aminotransferase:
+            manifest['curator_release_audit'] = rel(A03_CURATOR_RECEIPT)
+            manifest['sequence_evidence'] = {'scope': 'curator database references; exact experimental constructs unconfirmed',
+                'distinct_reference_accessions': aminotransferase['sequence_reference_accessions'],
+                'covered_legacy_observations': aminotransferase['workbook_observations_reconciled'],
+                'details': rel(A03_CURATOR_CROSSWALK)}
         if not document.exists():
             check = rechecks.get((d, TABLE_DOCUMENTS[d]))
             extra = SOURCE_CHECKS / 'archive_directory_alternate_attempts.json'
@@ -1735,10 +1768,23 @@ def main():
             '将出版社附件、对应下载响应头和固定版本整理脚本元数据保存到 `source_checks/`，'
             '执行 `python -m tools.final_resource_bkace` 复核。文件入口和 SHA-256 见 `a08_bkace_publisher_receipt.json`。', ''])
     if load(A03_PUBLISHER_RECEIPT, {}):
-        report.extend(['## A03 氨基转移酶原论文补件', '',
+        report.extend(['## A03 氨基转移酶来源与标签', '',
             'Crossref 已确认论文附带 1 份 PDF。出版者入口返回 HTTP 403，Figshare DOI 路径返回空响应。'
             '中国科学院的论文目录可访问，页面只链接论文 DOI。'
-            '补件的下载失败已登记，现有 450 条整理后的观察仍可独立查阅。', ''])
+            '补件的下载失败已登记。', ''])
+    if aminotransferase:
+        reference = aminotransferase['inactive_reference_provenance']
+        report.extend([f"实际下载并校验 {len(aminotransferase['fixed_curator_git_objects'])} 个固定 Git 文件。"
+            '活性工作簿、参考序列查询表、定量和二元 CSV 均与冻结归档逐字节一致。'
+            f"逐格复现 {aminotransferase['workbook_observations_reconciled']} 条对数活性与历史标签，"
+            f"其中 {aminotransferase['binary_class_counts']['1']} 条阳性，"
+            f"{aminotransferase['binary_class_counts']['0']} 条在工作簿中原始值为 0。"
+            '这批零值的实验检测限仍待出版社补件确认。', '',
+            f"{aminotransferase['sequence_reference_accessions']} 个编号均匹配整理者冻结参考序列。"
+            f"停用编号 `{reference['inactive_accession']}` 的 UniParc 记录及 UniSave 历史版均与冻结参考逐残基一致，"
+            f"涉及 {reference['observations_using_reference']} 条实验。总表保留参考证据，实验构建体确证数量留空。", '',
+            '原始标签和反应映射保持原样。复跑使用 `python -m tools.final_resource_aminotransferase`。'
+            '下载链接、哈希与逐格索引见 `a03_curator_release_receipt.json` 和 `a03_curator_assay_crosswalk.csv`。', ''])
     if run.get('A14_native_only_structure_rows_audited'):
         report.extend([
             f"A14 的 {run['A14_native_only_structure_rows_audited']} 条既有结构缺项已逐条核对作者表格。"

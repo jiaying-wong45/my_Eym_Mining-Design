@@ -6,7 +6,7 @@ D04,63305,25,0,"48 张原始划分表，计入跨折重复后 8,442,580 行",0,0
 A00,7,2,25,,25,25,25,25,0,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4、R7,results/final_data_completion/source_checks/A00_Gao_BioC.json,0,,
 A01,12,10,14112,,14112,14112,735,3087,2352,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4、R7,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
 A02,16,9,36406,,36406,36406,1090,1090,0,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
-A03,7,5,450,,450,450,75,75,0,原始端点及六类状态,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4,results/final_data_completion/source_checks/Goldman_author_git_tree.json,1,,
+A03,18,16,450,,,450,75,75,0,整理者活性值及阈值标签均已逐格复现,R0-Fixed、R1、R4,R0-Fixed、R1、R2/R3、R4,results/final_data_completion/a03_curator_release_receipt.json,1,,
 A04,15,17,684,,684,684,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,1,,
 A05,3,2,2604,,2604,2604,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,
 A06,3,2,2604,,2604,2604,0,0,0,原始端点及六类状态,见方法表,见方法表,results/final_data_completion/source_checks/Goldman_author_git_tree.json,0,,

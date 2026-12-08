@@ -1,0 +1,139 @@
+{
+  "dataset_id": "A03",
+  "original_article": "https://doi.org/10.1021/acscatal.0c01895",
+  "fixed_curator_git_objects": [
+    {
+      "label": "parser",
+      "curator_path": "bin/reformat_aminotransferases.py",
+      "official_link": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/5bef9b200485bc944029f0a0b3ef0e847926e859",
+      "local_path": "results/final_data_completion/source_checks/A03_goldman_release/reformat_aminotransferases.py",
+      "git_blob_sha1": "5bef9b200485bc944029f0a0b3ef0e847926e859",
+      "bytes": 2776,
+      "sha256": "468f8a47f0dbc6cd00d7f7b90501f2d81a149ff702cb441d285820a5bcc68336",
+      "frozen_member_matched_byte_for_byte": ""
+    },
+    {
+      "label": "download_code",
+      "curator_path": "bin/download_utils.py",
+      "official_link": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/03d40d599fbf2d7b3253e503220c09c361d589fe",
+      "local_path": "results/final_data_completion/source_checks/A03_goldman_release/download_utils.py",
+      "git_blob_sha1": "03d40d599fbf2d7b3253e503220c09c361d589fe",
+      "bytes": 23929,
+      "sha256": "18511b9ff42287c5d65284d3408fd23e0c74cef85b19a1c26c06877233708b46",
+      "frozen_member_matched_byte_for_byte": ""
+    },
+    {
+      "label": "worksheet",
+      "curator_path": "data/raw/aminotransferase/aminotransferase_data.xlsx",
+      "official_link": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/f33f27939cf0b25602213571ab3a820d569348a7",
+      "local_path": "results/final_data_completion/source_checks/A03_goldman_release/aminotransferase_data.xlsx",
+      "git_blob_sha1": "f33f27939cf0b25602213571ab3a820d569348a7",
+      "bytes": 11661,
+      "sha256": "4db30a68ed85a5a76a80c889d72228dc2e5d94af7a1338523e6c4bde2ef9f0b8",
+      "frozen_member_matched_byte_for_byte": "A03_Aminotransferase/raw/aminotransferase_data.xlsx"
+    },
+    {
+      "label": "sequence_lookup",
+      "curator_path": "data/raw/aminotransferase/aminotransferase_sequence_file.txt",
+      "official_link": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/adda18bd0b1f61714a819bb5af955834d6636ada",
+      "local_path": "results/final_data_completion/source_checks/A03_goldman_release/aminotransferase_sequence_file.txt",
+      "git_blob_sha1": "adda18bd0b1f61714a819bb5af955834d6636ada",
+      "bytes": 12768,
+      "sha256": "d11dd5b904d68c70d815e80d2df87926976a4ba0b50155446fdaf9c45d299393",
+      "frozen_member_matched_byte_for_byte": "A03_Aminotransferase/raw/aminotransferase_sequence_file.txt"
+    },
+    {
+      "label": "regression",
+      "curator_path": "data/processed/aminotransferase.csv",
+      "official_link": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/a959e3a1ab67601b155480729bad77e178491222",
+      "local_path": "results/final_data_completion/source_checks/A03_goldman_release/aminotransferase.csv",
+      "git_blob_sha1": "a959e3a1ab67601b155480729bad77e178491222",
+      "bytes": 191451,
+      "sha256": "0fb51d94bfbe7c8b50e67256ab7901593bed60feaad2e2ae6c68eb1c8a100f26",
+      "frozen_member_matched_byte_for_byte": "A03_Aminotransferase/goldman_processed/aminotransferase.csv"
+    },
+    {
+      "label": "binary",
+      "curator_path": "data/processed/aminotransferase_binary.csv",
+      "official_link": "https://api.github.com/repos/samgoldman97/enzyme-datasets/git/blobs/dfe70c91a9d3aaa9fb0877784ce1470e06024cf9",
+      "local_path": "results/final_data_completion/source_checks/A03_goldman_release/aminotransferase_binary.csv",
+      "git_blob_sha1": "dfe70c91a9d3aaa9fb0877784ce1470e06024cf9",
+      "bytes": 183746,
+      "sha256": "28d72facd0aad1d4e7f8be3a9eacdcb1cd8e65a89a7140d97f4ee497d1d9202c",
+      "frozen_member_matched_byte_for_byte": "A03_Aminotransferase/goldman_processed/aminotransferase_binary.csv"
+    }
+  ],
+  "workbook_observations_reconciled": 450,
+  "sequence_reference_accessions": 25,
+  "accessions_without_curator_length_field": [
+    "A0A2X4NP25"
+  ],
+  "distinct_substrates": 18,
+  "binary_class_counts": {
+    "0": 264,
+    "1": 186
+  },
+  "positive_values_below_curator_cutoff": 0,
+  "zero_values_in_curator_workbook": 264,
+  "regression_transform": "natural log(raw specific activity + 0.001)",
+  "binary_rule": "natural log(raw specific activity + 0.001) >= natural log(0.01)",
+  "maximum_absolute_round_trip_log_tolerance": 1e-12,
+  "sequence_identity_scope": "Database reference sequences obtained by curator UniProt and UniParc lookup. Tested full construct identities are unverified.",
+  "inactive_reference_provenance": {
+    "inactive_accession": "A0A2X4NP25",
+    "inactive_reason": {
+      "inactiveReasonType": "DELETED",
+      "deletedReason": "Not part of a reference proteome"
+    },
+    "uniparc_id": "UPI0005A73627",
+    "unisave_entry_version": 5,
+    "unisave_sequence_version": 1,
+    "sequence_length": 383,
+    "sequence_sha256": "2cb841cc52e57284267e5a0593909e6312420c23ff41a674e3d59120dcd239c7",
+    "observations_using_reference": 18,
+    "uniparc_and_unisave_exactly_match_frozen_curator_reference": true,
+    "exact_assay_construct_confirmed": false,
+    "validated_records": [
+      {
+        "label": "uniprot",
+        "official_link": "https://rest.uniprot.org/uniprotkb/A0A2X4NP25.json",
+        "local_path": "results/final_data_completion/source_checks/A03_reference_uniprot.json",
+        "bytes": 260,
+        "sha256": "d6e7063e0e57ec017a3ae71dbe498599c1c7d2fc7102bd396f79089e530971e7"
+      },
+      {
+        "label": "uniparc",
+        "official_link": "https://rest.uniprot.org/uniparc/search?query=accession%3AA0A2X4NP25&format=json",
+        "local_path": "results/final_data_completion/source_checks/A03_reference_uniparc.json",
+        "bytes": 14,
+        "sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84"
+      },
+      {
+        "label": "unisave",
+        "official_link": "https://rest.uniprot.org/unisave/A0A2X4NP25?format=json",
+        "local_path": "results/final_data_completion/source_checks/A03_reference_unisave.json",
+        "bytes": 1213,
+        "sha256": "cda65cc7b2db79b9cb851fb00f8438d944f22fdc391b350fbbff9394e1a848af"
+      },
+      {
+        "label": "uniparc_id",
+        "official_link": "https://rest.uniprot.org/uniparc/UPI0005A73627.json",
+        "local_path": "results/final_data_completion/source_checks/A03_reference_uniparc_id.json",
+        "bytes": 4254,
+        "sha256": "cd9c7561d4fb4d2ee6e3eab7aa73cadeab3b9370967115b35bb1ff714f5cf357"
+      },
+      {
+        "label": "unisave_fasta",
+        "official_link": "https://rest.uniprot.org/unisave/A0A2X4NP25?format=fasta&versions=5",
+        "local_path": "results/final_data_completion/source_checks/A03_reference_unisave_fasta.fasta",
+        "bytes": 441,
+        "sha256": "deccd185642cf88881414987084919d9fe6fbcb67af7ccf2c0a42ab66ff865a5"
+      }
+    ]
+  },
+  "raw_value_scope": "Curator workbook extracted from the study supplement. Original publisher PDF not verified; zero indicates a worksheet value.",
+  "frozen_observations_modified": false,
+  "model_evaluation_run": false,
+  "crosswalk_path": "results/final_data_completion/a03_curator_assay_crosswalk.csv",
+  "crosswalk_sha256": "0d1f21ffa9a1780fad2223443240951dd4e757f7e6f177a6c92f19a6b4545fc2"
+}
