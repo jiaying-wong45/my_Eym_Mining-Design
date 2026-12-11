@@ -1,0 +1,53 @@
+{
+  "reaction": "RHEA:11353",
+  "verification": "web_workbench",
+  "reference": "P37877",
+  "reference_structure": {
+    "type": "AlphaFold DB 预测结构",
+    "id": "AF-P37877-F1",
+    "url": "https://alphafold.ebi.ac.uk/entry/P37877",
+    "file": "AF-P37877-F1-model_v6.pdb",
+    "sha256": "3465b7d9d93aede299a18091a4582f473b3838ae409524903bf0d908660b1c85",
+    "chain": "A",
+    "coordinate_coverage": 1.0,
+    "mean_plddt": 96.97870886075948
+  },
+  "candidate_statuses": {
+    "eligible": 3,
+    "reference": 1
+  },
+  "candidate_count": 4,
+  "alignments": [
+    {
+      "accession": "P77845",
+      "status": "eligible",
+      "tm_score": 0.9511,
+      "rmsd_A": 1.56,
+      "reference_coverage": 0.9924050632911392,
+      "candidate_coverage": 0.9874055415617129,
+      "eligible": true
+    },
+    {
+      "accession": "P37877",
+      "status": "reference"
+    },
+    {
+      "accession": "F4H2J4",
+      "status": "eligible",
+      "tm_score": 0.9544,
+      "rmsd_A": 1.42,
+      "reference_coverage": 0.9949367088607595,
+      "candidate_coverage": 0.9247058823529412,
+      "eligible": true
+    },
+    {
+      "accession": "P54532",
+      "status": "eligible",
+      "tm_score": 0.7647,
+      "rmsd_A": 2.78,
+      "reference_coverage": 0.8556962025316456,
+      "candidate_coverage": 0.931129476584022,
+      "eligible": true
+    }
+  ]
+}
