@@ -719,7 +719,7 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False):
 
 
 def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=False, emit=None,
-            measurements=None, assay=None, exploratory_models=False, seed_examples="", expression_host=None,
+            measurements=None, assay=None, exploratory_models=None, seed_examples="", expression_host=None,
             reaction_choices=None, require_reaction_choices=False, *, sync_literature=True,
             require_literature=False, submitted_literature=None, skip_literature=False,
             require_prediction_review=False, workflow="auto", r7_reranker=None, confirmed_rhea=None,
@@ -752,27 +752,17 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             return resolve(reaction)
 
         def review_submitted_references(plan, library, annotations):
-            from .mining_frozen import annotation_links
+            from .mining_evaluation import resolve_examples
 
-            inputs = examples(request, seed_examples)
-            if not inputs:
-                return None
-            if not plan:
-                return {"status": "unverified_reaction", "submitted_count": len(inputs), "matched_accessions": []}
-            _, (step,), _ = plan
-            names = {value.casefold() for value in inputs}
-            sequences = {sequence for value in inputs if (sequence := submitted_sequence(value))}
-            ids = tuple(step.get("required_rhea_directions") or ()) + tuple(step["rhea"])
-            codes = step.get("ec", ())
-            matched = sorted({row["accession"] for key, row, _ in
-                              annotation_links(annotations, ids, codes, opposite=step.get("opposite_rhea_id"))
-                              if row["accession"].casefold() in names
-                              or (row.get("protein_name") or "").casefold() in names
-                              or library["proteins"][key]["sequence"] in sequences})
-            return {"status": "matched" if matched else "unmatched", "submitted_count": len(inputs),
-                    "matched_accessions": matched}
+            def cached_lookup(value):
+                if NUCLEOTIDE_ID.fullmatch(value.upper()) and not NCBI_ID.fullmatch(value.upper()):
+                    value = resolve_nucleotide_seed(value, False, record_retrieval)
+                return resolve_seed(value, {}, False, record_retrieval)
+
+            return resolve_examples(submitted_examples, plan, library, annotations, cached_lookup)
 
         target = f"RHEA:{confirmed_rhea}" if confirmed_rhea else request
+        submitted_examples = examples(request, seed_examples)
         confirmation = None
         if confirmed_rhea:
             record_retrieval("select_reaction", "ok", rhea_id=confirmed_rhea, input=request)
@@ -786,7 +776,10 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                                           confirm_reaction=require_reaction_choices and confirmed_rhea is None,
                                           structure_review_required=require_reaction_choices and not allow_partial_structure,
                                           supplied_structure=reaction_structure, confirmation=confirmation,
-                                          review_references=review_submitted_references if seed_examples.strip() else None)
+                                          review_references=review_submitted_references if submitted_examples else None,
+                                          evaluate_properties=exploratory_models is not False and measurements is None,
+                                          expression_host=expression_host if expression_host is not None else species,
+                                          weights=weights, submitted_literature=submitted_literature)
         except ReactionAmbiguous as error:
             raise ReactionChoicesRequired.for_multichannel(request, error.choices) from error
         except ReactionDetailsRequired:
@@ -796,7 +789,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                 raise
             raise ReactionDetailsRequired(str(error), [reaction_detail("reaction", request, str(error), retrieval_trace)]) from error
         if report is not None:
-            record_retrieval("run_progress", "working", progress=100, message="四通道检索与 R7 候选排序已汇总")
+            record_retrieval("run_progress", "working", progress=100, message="候选结果、示例酶比较及可用性质预测已汇总")
             return {**report, "target_reaction": request, "trace": retrieval_trace}
         if r7_reranker not in {None, "r7"}:
             raise ValueError("当前反应未进入多通道检索，无法应用指定的 R7 重排策略。")

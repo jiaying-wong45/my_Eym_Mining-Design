@@ -30,7 +30,7 @@ class ResearchRequest(BaseModel):
     seed_examples: str = Field(default="", max_length=6500)
     weights: dict[str, float] | None = None
     sync: bool = False
-    exploratory_models: bool = False
+    exploratory_models: bool | None = None
     confirmed_rhea: int | None = Field(default=None, ge=1)
     reaction_choices: dict[str, int] | None = None
     reaction_structure: str | None = Field(default=None, min_length=1, max_length=12000)

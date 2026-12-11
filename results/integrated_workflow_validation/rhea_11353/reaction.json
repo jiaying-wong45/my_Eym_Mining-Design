@@ -1,0 +1,74 @@
+{
+  "input": "RHEA:11353",
+  "equation": "acetate + ATP => acetyl phosphate + ADP",
+  "rhea_direction": "11353",
+  "rhea_masters": [
+    11352
+  ],
+  "ec": [
+    "2.7.2.1"
+  ],
+  "smiles": "CC(=O)[O-].Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)([O-])OP(=O)([O-])OP(=O)([O-])[O-])[C@@H](O)[C@H]1O>>CC(=O)OP(=O)([O-])[O-].Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)([O-])OP(=O)([O-])[O-])[C@@H](O)[C@H]1O",
+  "normalized_smiles": "CC(=O)[O-].Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)([O-])OP(=O)([O-])OP(=O)([O-])[O-])[C@@H](O)[C@H]1O>>CC(=O)OP(=O)([O-])[O-].Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)([O-])OP(=O)([O-])[O-])[C@@H](O)[C@H]1O",
+  "direction": "LR",
+  "structures": {
+    "substrates": [
+      {
+        "canonical_smiles": "CC(=O)[O-]",
+        "stereochemistry_specified": 0,
+        "stereochemistry_unspecified": 0,
+        "parser": "RDKit",
+        "parser_version": "2026.09.2"
+      },
+      {
+        "canonical_smiles": "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)([O-])OP(=O)([O-])OP(=O)([O-])[O-])[C@@H](O)[C@H]1O",
+        "stereochemistry_specified": 4,
+        "stereochemistry_unspecified": 2,
+        "parser": "RDKit",
+        "parser_version": "2026.09.2"
+      }
+    ],
+    "products": [
+      {
+        "canonical_smiles": "CC(=O)OP(=O)([O-])[O-]",
+        "stereochemistry_specified": 0,
+        "stereochemistry_unspecified": 0,
+        "parser": "RDKit",
+        "parser_version": "2026.09.2"
+      },
+      {
+        "canonical_smiles": "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)([O-])OP(=O)([O-])[O-])[C@@H](O)[C@H]1O",
+        "stereochemistry_specified": 4,
+        "stereochemistry_unspecified": 1,
+        "parser": "RDKit",
+        "parser_version": "2026.09.2"
+      }
+    ]
+  },
+  "structure_issue": null,
+  "source": "https://www.rhea-db.org/rhea/11353",
+  "structure_source": "rhea",
+  "ec_retrieval": {
+    "original_ec": [
+      "2.7.2.1"
+    ],
+    "original_lookup_ec": [],
+    "original_related_ec": [],
+    "rhea_mapped_ec": [
+      "2.7.2.1"
+    ],
+    "used_ec": [
+      "2.7.2.1"
+    ],
+    "sources": [
+      {
+        "rhea": 11352,
+        "ec": "2.7.2.1",
+        "mapping": "rhea_direct_ec",
+        "url": "https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv",
+        "sha256": "738662df828e9a5eb850e1d3b3e9e2b9dabd741e7ac6321765881111c6a8beb7"
+      }
+    ],
+    "unavailable_sources": []
+  }
+}

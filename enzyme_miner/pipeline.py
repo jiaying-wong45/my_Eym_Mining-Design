@@ -543,7 +543,7 @@ def performance_order(row):
     return (value is None, -(value or 0))
 
 
-def score(rows, weights):
+def score(rows, weights, *, include_pareto=True, tiebreaker=base_order):
     eligible = [
         row for row in rows if all(
             isinstance(row["performance"].get(key), (float, int))
@@ -561,13 +561,14 @@ def score(rows, weights):
             relative = (row["performance"][name] - lo) / (hi - lo) if hi > lo else 0.5
             row["normalized"][name] = relative if OBJECTIVES[name] == 1 else 1 - relative
         row["performance_score"] = sum(weights[name] * row["normalized"][name] for name in weights)
-    for row in eligible:
-        row["pareto"] = not any(
-            all(other["normalized"][name] >= row["normalized"][name] for name in weights)
-            and any(other["normalized"][name] > row["normalized"][name] for name in weights)
-            for other in eligible
-        )
-    return sorted(rows, key=lambda row: (*performance_order(row), base_order(row)))
+    if include_pareto:
+        for row in eligible:
+            row["pareto"] = not any(
+                all(other["normalized"][name] >= row["normalized"][name] for name in weights)
+                and any(other["normalized"][name] > row["normalized"][name] for name in weights)
+                for other in eligible
+            )
+    return sorted(rows, key=lambda row: (*performance_order(row), tiebreaker(row)))
 
 
 def load_measurements(path, assay):

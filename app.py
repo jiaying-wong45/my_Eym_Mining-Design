@@ -44,9 +44,6 @@ RESULTS = ASSETS.parent / "results"
 VIEWS = {"task": "挖酶任务", "results": "候选结果", "design": "突变设计", "evidence": "证据与日志", "history": "历史记录"}
 MINING_CHANNELS = {"annotation": "精确注释（Rhea / UniProt / NCBI）", "reaction_similarity": "相似反应（DRFP）",
                    "homology": "序列与家族（MMseqs2 / HMMER）", "ezhit": "模型检索（EzHit）"}
-MINING_STATUS = {"complete": "已完成", "incomplete": "部分完成", "failed": "失败", "unavailable": "无法运行",
-                 "running": "运行中", "no_hits": "未命中", "no_cited_reference": "缺少带引文的参考酶",
-                 "unresolved_rhea": "Rhea 未匹配"}
 
 TASK_EXAMPLES = (
     ("葡萄糖磷酸化", "D-glucose + ATP → D-glucose 6-phosphate + ADP", "P04807"),
@@ -459,7 +456,7 @@ def show_task_settings():
         )
         workflows = {"auto": "自动", "multichannel": "四通道候选检索", "analysis": "性质预测与排序"}
         workflow = st.selectbox("工作流", tuple(workflows), format_func=workflows.__getitem__, key="task_workflow",
-                                help="自动模式在已有化学索引覆盖的反应上运行四个通道。")
+                                help="适用的单步反应依次完成反应确认、四通道并行检索、示例酶比较和性质预测。")
         examples = st.text_area(
             "示例酶（可选）", height=88, key="task_examples", persist_state="session",
             placeholder="例如 P04807、WP_132585145.1，或粘贴氨基酸序列",
@@ -477,7 +474,7 @@ def show_task_settings():
         )
         st.caption(
             "- **性能指标**数据具备时，评估活性、可溶性和热稳定性。\n"
-            "- **排序权重**所选指标按双倍权重计入综合排序。"
+            "- **排序权重**所选性质指标按双倍权重计入综合分数。"
         )
         source_field, host_field = st.columns(2, gap="small")
         with source_field:
@@ -578,6 +575,9 @@ def show_multichannel(mining, *, username, options):
     identity.extend(f"EC {number}" for number in reaction["ec"])
     if identity:
         st.caption(" · ".join(identity))
+    if confirmation := reaction.get("confirmation"):
+        st.caption(f"具体反应 · {confirmation['specific_equation']} · "
+                   f"[KEGG {confirmation['kegg_id']}]({confirmation['kegg_url']})")
     if reaction.get("smiles"):
         with st.expander("查看完整反应 SMILES"):
             if reaction.get("structure_source") == "user_supplied":
@@ -590,72 +590,112 @@ def show_multichannel(mining, *, username, options):
                     "channels": ["reaction_similarity", "ezhit"], "equation": reaction.get("equation"),
                     "rhea_direction": reaction.get("rhea_direction")}
             show_followup(username, options, "pending_reactions", [step], None, mining["run_id"])
-    if confirmation := reaction.get("confirmation"):
-        st.caption(f"具体反应 · {confirmation['specific_equation']} · "
-                   f"[KEGG {confirmation['kegg_id']}]({confirmation['kegg_url']})")
-    channels = mining["channels"]
-    st.dataframe([
-        {"通道": MINING_CHANNELS[name], "状态": MINING_STATUS.get(row["status"], row["status"]),
-         "候选": row["candidate_count"], "说明": row.get("error") or ""}
-        for name, row in channels.items()
-    ], hide_index=True, alt="四条检索通道的状态、候选数及原因")
-    ezhit = channels["ezhit"]
-    if "evaluated" in ezhit:
-        st.caption(f"EzHit 已评分 {ezhit['evaluated']:,} 条，复用 {ezhit.get('prediction_reused', 0):,} 条。")
-    if species := mining.get("species_filter"):
-        st.caption(f"所示候选按来源物种 {species} 筛选。")
-    if submitted := mining.get("submitted_reference_review"):
-        if accessions := submitted["matched_accessions"]:
-            st.caption(f"示例酶与所选反应的注释匹配 · {'、'.join(accessions)}")
-        elif submitted["status"] == "unverified_reaction":
-            st.caption("缺少可核验的反应条目，无法核对示例酶是否对应当前反应。")
-        elif submitted["status"] == "unavailable":
-            st.caption("示例酶资料暂时不可用，核对未完成。")
-        else:
-            st.caption("所填示例酶暂未找到与当前反应匹配的催化注释。")
-    if ranking := mining.get("r7_ranking"):
-        st.subheader("R7 优先验证名单")
-        st.caption(f"排序策略 `{ranking['requested_reranker']}` · 实际排序 `{ranking['applied_reranker']}` · "
-                   f"有证据排名 {ranking['scored_count']:,} 条 · "
-                   f"前 100 候选覆盖 {ranking['protected_count']:,} 条")
-        if reason := ranking.get("fallback_reason"):
-            reasons = {
-                "incomplete_evidence": "部分通道未完成或评分文件无法核验",
-                "adaptive_requires_full_ezhit_scores": "候选池的 EzHit 分数覆盖不足",
-                "adaptive_selector_unavailable": "自适应选择器无法读取",
-                "reranker_has_no_scores_in_protected_pool": "前 100 候选缺少所选方法的分数",
-                "incomplete_ezhit_coverage_in_protected_pool": "前 100 候选的 EzHit 分数覆盖不足",
-            }
-            st.caption(f"{reasons.get(reason, reason)}，本次按基础 R7 排序。")
-        elif ranking["status"] == "partial":
-            st.caption("本次部分证据缺失，排序使用已取得的通道分数。")
-        if ranking["shortlist"]:
-            st.dataframe([{"名次": row["rank"], "蛋白编号": row["accession"],
-                           "原 R7 名次": row["original_r7_rank"], "有分数的通道": "、".join(row["channel_ranks"])}
-                          for row in ranking["shortlist"]], hide_index=True, alt="R7 优先验证候选及通道证据")
-        elif ranking["status"] == "cutoff_tie":
-            st.caption("截点处并列，当前分数无法形成确定的优先名单。")
-    if review := mining.get("structure_review"):
-        actions = {"skip": "本次无可用的结构复核", "review": "仅比较已有结构分数的候选",
-                   "corroborate": "两路一致，首选候选可优先验证", "compare": "两路首选有分歧或并列，保留两份结果"}
-        st.caption(f"EnzymeCAGE · {actions[review['action']]} · "
-                   f"覆盖 {review['scored_count']:,}／{review['candidate_count']:,} 条 R7 候选")
-        if review["ranking"]:
-            st.dataframe([{"蛋白编号": row["accession"], "结构排名": row["structure_rank"],
-                           "R7 排名": row["r7_rank"], "结构匹配分数": row["structure_score"]}
-                          for row in review["ranking"]], hide_index=True, alt="EnzymeCAGE 结构复核分数与 R7 排名")
-    st.subheader(f"候选并集 · {mining['union_count']:,} 条")
-    selected = st.selectbox("查看候选来源", ("union", *channels), key="mining_selected_channel",
-                            format_func=lambda key: "全部通道" if key == "union" else MINING_CHANNELS[key])
-    rows = mining["union"] if selected == "union" else channels[selected]["candidates"]
-    if rows:
-        st.dataframe([{"蛋白编号": row["accession"], "序列长度": row.get("length", len(row["sequence"])),
-                       "检索通道": "、".join(MINING_CHANNELS[name] for name in row.get("channels", [selected]))}
-                      for row in rows], hide_index=True, alt="所选通道的蛋白编号及全长序列长度")
-        st.download_button("下载候选及证据", data=json.dumps(rows, ensure_ascii=False),
-                           file_name=f"{selected}_candidates.json", mime="application/json")
+
+    submitted = mining.get("submitted_reference_review") or {}
+    for item in submitted.get("unresolved", ()):
+        st.warning(f"示例酶 {item['submitted']} · {item['reason']}")
+    if submitted.get("reason"):
+        st.warning(submitted["reason"])
+
+    st.subheader("候选酶综合排名")
+    candidates = {row["sequence_id"]: row for row in mining["union"]}
+    overall = mining.get("overall_ranking")
+    if overall is None:
+        st.caption("这份历史结果保存了检索排名。重新运行可生成结构、文献和性质均纳入的综合结果。")
+        entries = (mining.get("r7_ranking") or {}).get("ranking", ())
     else:
-        st.caption("该范围没有可显示的候选。")
+        entries = overall["ranking"]
+        weights = overall["weights"]
+        st.caption(f"去重候选 {len(candidates):,} 条 · 筛选保留 {len(entries):,} 条 · "
+                   f"三项性质齐全 {overall['complete_scores']:,} 条")
+        if not mining.get("complete"):
+            st.caption("部分检索证据暂缺，排名基于本次取得的候选和可核对的证据。")
+        st.caption("综合分按已选性质权重计算。结构和关键位点的核对状态参与优先级。"
+                   + " · ".join(f"{PREDICTION_LABELS[key]} {weight:.0%}" for key, weight in weights.items()))
+    if not entries:
+        st.caption("当前没有可排名的候选酶。")
+        return
+
+    screening = mining.get("screening", {})
+    structure_notes = {
+        "no_reference": "提供示例酶后可进行结构和文献位点对照。",
+        "no_reference_structure": "本地缺少示例酶的可校验结构，结构比对待补。",
+        "aligner_unavailable": "US-align 当前不可用，结构比对待补。",
+        "no_eligible_alignment": "现有结构比对未达到筛选要求。",
+        "partial_alignment": "本次获得部分结构比对。",
+    }
+    if note := screening.get("reason") or structure_notes.get(screening.get("status")):
+        st.caption(note)
+    if screening.get("literature_status") == "no_verified_sites":
+        st.caption("本地文献尚未确认可用于这个反应和示例酶的关键位点。")
+    if screen := screening.get("literature"):
+        with st.expander("查看文献依据与关键位点"):
+            show_literature_sites(screen)
+
+    rows = [candidates[item["sequence_id"]] for item in entries]
+    show_mining_candidate_details(mining, rows, submitted.get("examples", ()))
+    st.download_button("下载综合排名及证据", data=json.dumps({"ranking": entries, "candidates": rows}, ensure_ascii=False),
+                       file_name="candidate_overall_ranking.json", mime="application/json")
+
+
+def show_mining_candidate_details(mining, rows, examples):
+    predictions = mining.get("property_prediction")
+    properties = {"kcat": "预测 kcat (s⁻¹)", "tm": "预测 Tm (°C)", "solubility": "预测可溶性 (%)"}
+    comparisons = {
+        "eligible": "通过", "reference": "与示例序列相同", "no_structure": "本地缺候选结构",
+        "not_aligned": "待比对", "partial_alignment": "部分比对", "below_threshold": "低于结构阈值",
+        "shared_template": "共享模板", "template_dependent": "依赖模板", "alignment_failed": "比对不可用",
+    }
+    sites = {"matched": "核对一致", "pending": "待核对", "priority_review": "辅助核对",
+             "advisory": "辅助证据", "unverified": "未能定位", "no_verified_sites": "暂无可核对位点"}
+
+    def display_values(row):
+        result = {}
+        for kind, label in properties.items():
+            value = row.get("performance", {}).get(kind)
+            if value is not None and kind == "solubility":
+                value *= 100
+            result[label] = value
+        return result
+
+    if predictions:
+        st.caption("性质为探索性模型估计。" + ("kcat 的温度和 pH 未指定，按模型的缺失条件处理。"
+                                         if predictions.get("activity_context") else ""))
+        if host := predictions.get("models", {}).get("solubility", {}).get("expression_host"):
+            st.caption(f"可溶性模型的表达宿主 · {host}")
+        if reason := predictions.get("reason"):
+            st.warning(reason)
+        for metric, reason in predictions.get("missing_reasons", {}).items():
+            st.caption(f"{properties[metric]} · {reason}")
+    if examples:
+        st.dataframe([{"示例酶": example["accession"], **(display_values(example) if predictions else {})}
+                      for example in examples], hide_index=True, alt="示例酶的性质预测基准")
+    records = []
+    for position, row in enumerate(rows, 1):
+        structure = row.get("structure_alignment", {})
+        detail = {"名次": row.get("overall_rank", position), "蛋白编号": row["accession"],
+                  "序列长度": row["length"], "综合性质分": row.get("performance_score"),
+                  "结构比对": comparisons.get(row.get("structure_status"), "待核对"),
+                  "结构参考酶": structure.get("reference_accession"),
+                  "TM-score": structure.get("tm_score"), "RMSD (Å)": structure.get("rmsd_A"),
+                  "文献关键位点": sites.get(row.get("literature_site_status"), "待核对")}
+        if predictions:
+            detail.update(display_values(row))
+        records.append(detail)
+    st.dataframe(records, hide_index=True, alt="候选综合排名、结构比对、文献位点核对和性质预测")
+    evidence = [row for row in rows if row.get("structure_alignment") or row.get("residue_screen")]
+    if evidence:
+        with st.expander("查看候选结构比对与位点明细"):
+            index = st.selectbox("候选蛋白", range(len(evidence)), format_func=lambda i: evidence[i]["accession"])
+            row = evidence[index]
+            if alignment := row.get("structure_alignment"):
+                show_structure_alignment(alignment)
+            if screen := row.get("residue_screen"):
+                st.dataframe([{"参考位点": f"{site['reference']}{site['position']}",
+                               "候选残基": site.get("structure", {}).get("candidate_residue"),
+                               "候选位置": site.get("structure", {}).get("candidate_position"),
+                               "复核状态": site.get("structure", {}).get("status")} for site in screen["sites"]],
+                             hide_index=True, alt="文献关键位点在候选结构上的对应关系")
 
 
 def show_result_summary(result, options):
@@ -1118,6 +1158,7 @@ def analyze_task(options, materials, *, prediction_checkpoint=None, prediction_s
     cancelled = Event()
     started = stage_started = monotonic()
     current, percent = "准备本地检索", 0
+    running_channels, completed_channels = set(), set()
     panel = st.empty()
     status = panel.status("检索进度", expanded=True)
     progress_bar = status.progress(percent, text=current)
@@ -1159,18 +1200,19 @@ def analyze_task(options, materials, *, prediction_checkpoint=None, prediction_s
             if tool == "run_progress":
                 current, percent = event["message"], max(percent, event["progress"])
             elif tool in MINING_CHANNELS and state == "running":
-                current = f"正在检索 {MINING_CHANNELS[tool]}"
-                percent = max(percent, 10 + tuple(MINING_CHANNELS).index(tool) * 20)
+                running_channels.add(tool)
+                current = f"并行检索 · {len(running_channels)} 个通道运行中"
+                percent = max(percent, 10)
             elif tool in MINING_CHANNELS and state == "monitor":
                 status.link_button("打开任务实时进度", event["url"])
                 continue
             elif tool in MINING_CHANNELS:
-                label = MINING_STATUS.get(state, state)
-                status.caption(f"{MINING_CHANNELS[tool]} · {label} · {event.get('candidate_count', 0)} 条候选"
-                               f" · {event.get('elapsed_seconds', 0):.1f} 秒")
-                if reason := event.get("reason"):
-                    status.caption(reason)
-                continue
+                if tool not in running_channels:
+                    continue
+                running_channels.remove(tool)
+                completed_channels.add(tool)
+                current = f"检索通道已结束 {len(completed_channels)}/{len(MINING_CHANNELS)}"
+                percent = max(percent, 10 + len(completed_channels) * 17)
             elif tool in {"resolve_nucleotide_seed", "resolve_protein_version",
                           "resolve_protein_completion", "resolve_seed_crossref"}:
                 mappings.append(event)

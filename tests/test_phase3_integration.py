@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Barrier
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -47,6 +48,26 @@ class PhaseThreeIntegrationTests(unittest.TestCase):
             self.assertFalse(report["complete"])
             self.assertEqual(report["channels"]["reaction_similarity"]["targets"]["30680"]["status"], "failed")
             self.assertTrue(report["channels"]["ezhit"]["targets"]["30680"]["complete"])
+
+    def test_interactive_dispatch_starts_all_channels_before_collecting(self):
+        with TemporaryDirectory() as folder:
+            output = Path(folder)
+            all_started = Barrier(4)
+
+            def fake_channel(args, _config, _cases):
+                all_started.wait(timeout=4)
+                if args.channel == "reaction_similarity":
+                    raise ValueError("missing index")
+                store_channel(output, args.channel, "30680",
+                              lambda: {"status": "complete", "complete": True, "candidates": []})
+
+            with patch("enzyme_miner.multichannel.run_channel", side_effect=fake_channel):
+                report = dispatch(SimpleNamespace(channel="all", search_only=True, frozen_context=(None, {})),
+                                  {}, {"30680": {}}, output)
+            self.assertEqual(report["execution"], "parallel")
+            statuses = {name: result["targets"]["30680"]["status"] for name, result in report["channels"].items()}
+            self.assertEqual(statuses, {"annotation": "complete", "reaction_similarity": "failed",
+                                        "homology": "complete", "ezhit": "complete"})
 
     def test_complete_new_reaction_preserves_smiles_and_does_not_invent_an_assay(self):
         reaction = "COC(C)=O.O>>CC(=O)O.CO"

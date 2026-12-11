@@ -1,0 +1,195 @@
+"""Compare and predict properties for the protein sequences returned by retrieval."""
+
+from collections import Counter
+import re
+
+from .benchmarks import fingerprint
+from .long_sequence import valid_protein_sequence
+from .mining_frozen import annotation_links
+from .mining_union import values
+from .models import ECOLI_EXPRESSION_HOST, predict_baselines
+from .pipeline import order_screening_candidates, score, weights_valid
+from .residues import prepare_sites, record_site_review, review_structure_sites, sites_by_reference
+from .seeds import submitted_sequence
+from .structures import StructureSearch
+
+PROPERTIES = ("kcat", "tm", "solubility")
+
+
+def resolve_examples(entries, plan, library, annotations, cached_lookup):
+    """Resolve the exact submitted sequence independently of its reaction annotation."""
+    proteins = library["proteins"]
+    linked = set()
+    if plan:
+        _, (step,), _ = plan
+        ids = tuple(step.get("required_rhea_directions") or ()) + tuple(step["rhea"])
+        linked.update(key for key, _, _ in annotation_links(
+            annotations, ids, step.get("ec", ()), opposite=step.get("opposite_rhea_id"),
+        ))
+    wanted = {entry.casefold() for entry in entries if not submitted_sequence(entry)}
+    indexed = {entry: set() for entry in wanted}
+    if wanted:
+        for key, row in proteins.items():
+            for record in row["records"]:
+                for field in ("accession", "genbank", "ncbi", "refseq", "protein_name", "name", "uniprot_aliases",
+                              "uniprot_accessions"):
+                    for text in values(record.get(field)):
+                        if not isinstance(text, str):
+                            continue
+                        for name in text.split(";"):
+                            if (alias := name.strip().casefold()) in indexed:
+                                indexed[alias].add(key)
+    examples, unresolved = [], []
+    for number, entry in enumerate(entries, 1):
+        example_id = f"example_{number}"
+        sequence = submitted_sequence(entry)
+        if sequence is None:
+            matches = indexed[entry.casefold()]
+            if len(matches) > 1:
+                unresolved.append({"example_id": example_id, "submitted": entry, "status": "ambiguous",
+                                   "reason": "该输入对应多个不同序列。请填写带版本的编号或提供完整序列。"})
+                continue
+            if matches:
+                key = next(iter(matches))
+                row = proteins[key]
+                accession, sequence, source = row["accession"], row["sequence"], "frozen_library"
+            else:
+                try:
+                    row = cached_lookup(entry)
+                except (OSError, ValueError) as error:
+                    unresolved.append({"example_id": example_id, "submitted": entry, "status": "unavailable",
+                                       "reason": str(error)})
+                    continue
+                accession, sequence, source = row["accession"], row.get("sequence"), "local_cache"
+        else:
+            accession = entry.splitlines()[0][1:] if entry.startswith(">") else f"提交序列 {number}"
+            source = "user_supplied"
+        if not valid_protein_sequence(sequence):
+            unresolved.append({"example_id": example_id, "submitted": accession, "status": "unsupported_input",
+                               "reason": "需要有效的氨基酸序列。"})
+            continue
+        key = fingerprint(sequence)
+        records = proteins.get(key, {}).get("records", ())
+        primary = next((record for record in records if record["accession"] == accession), {})
+        metadata = {"name": primary.get("protein_name") or accession, "organism": primary.get("organism") or "",
+                    "taxonomy_id": primary.get("taxonomy_id"),
+                    "pubmed": re.findall(r"PubMed:(\d+)", primary.get("catalytic_activity") or "")}
+        if source != "user_supplied":
+            try:
+                cached = cached_lookup(accession)
+            except (OSError, ValueError):
+                cached = {}
+            if cached.get("sequence") == sequence:
+                metadata.update({field: cached[field] for field in ("name", "organism", "taxonomy_id", "pubmed", "pdb",
+                                 "alphafold", "gene_names", "functional_features", "catalytic_activity", "literature_citations")
+                                 if field in cached})
+        examples.append({**metadata, "example_id": example_id, "accession": accession, "sequence_id": key,
+                         "sequence": sequence, "length": len(sequence), "source": source,
+                         "matches_reaction_annotation": key in linked})
+    return {"status": "matched" if any(row["matches_reaction_annotation"] for row in examples) else "unmatched",
+            "submitted_count": len(entries), "examples": examples, "unresolved": unresolved,
+            "matched_accessions": sorted({row["accession"] for row in examples if row["matches_reaction_annotation"]})}
+
+
+def prediction_rows(union, examples, reaction, expression_host, *, batch_report=None):
+    rows = {row["sequence_id"]: row for row in union}
+    for example in examples:
+        rows.setdefault(example["sequence_id"], example)
+    for row in rows.values():
+        row.setdefault("performance", {})
+        if any(record.get("fragment") is True for records in row.get("source_records", {}).values()
+               for record in records):
+            row["fragment"] = True
+    left, _, right = (reaction.get("smiles") or "").partition(">>")
+    activity = {"substrate": left, "conditions": [None, None]} if left and right else None
+    expression_host = expression_host or ECOLI_EXPRESSION_HOST
+    missing = {}
+    models = predict_baselines(list(rows.values()), PROPERTIES, activity=activity, expression_host=expression_host,
+                               missing_reasons=missing, batch_report=batch_report)
+    for example in examples:
+        source = rows[example["sequence_id"]]
+        for field in ("performance", "performance_evidence", "prediction_status", "prediction_missing_reasons", "prediction_risks"):
+            example[field] = source.get(field, {})
+    coverage = {metric: dict(Counter(row.get("prediction_status", {}).get(metric, "missing") for row in union))
+                for metric in PROPERTIES}
+    predicted = sum(counts.get("predicted", 0) for counts in coverage.values())
+    status = "complete" if union and predicted == len(union) * len(PROPERTIES) else "partial" if predicted else "unavailable"
+    return {"status": status, "candidate_count": len(union), "model_coverage": coverage, "models": models,
+            "missing_reasons": missing, "requested_expression_host": expression_host, "activity_context": activity}
+
+
+def screen_candidates(union, examples, step, weights, *, submitted_literature=None):
+    """Reuse verified literature and US-align without starting structure-model jobs."""
+    if not union:
+        return [], {"status": "no_candidates", "literature_status": "no_candidates", "excluded": []}
+    if not examples:
+        for row in union:
+            row["screening_status"] = "no_reference"
+        return union, {"status": "no_reference", "literature_status": "no_reference", "excluded": []}
+    candidates = []
+    for row in union:
+        records = [record for group in row.get("source_records", {}).values() for record in group]
+        candidates.append({"accession": f"{row['accession']}.{row['sequence_id'][:12]}",
+                           "sequence": row["sequence"], "evidence": "B" if "annotation" in row["channels"] else "C",
+                           "taxonomy_id": next(iter(row.get("taxonomy_id", [])), None),
+                           "pdb": list(dict.fromkeys(ref for record in records for ref in values(record.get("pdb")))),
+                           "alphafold": row.get("identifiers", {}).get("UniProtKB", ())})
+    if step:
+        literature = prepare_sites({**step, "seed_records": examples}, weights, False, reference_basis="provided",
+                                   submitted_literature=submitted_literature)
+    else:
+        literature = None
+    rules = sites_by_reference(literature)
+
+    def attach_sites(rows, usable):
+        reference = next((seed for seed in usable if rules.get(seed["accession"])), None)
+        if reference:
+            for row in rows:
+                row["residue_screen"] = {"seed_accession": reference["accession"],
+                                         "sites": [dict(site) for site in rules[reference["accession"]]]}
+
+    search = StructureSearch(sync=False)
+    structural = search.score(candidates, examples, prepare_sites=attach_sites, cached_only=True)
+    counts = Counter()
+    retained, excluded = [], []
+    for row, candidate in zip(union, candidates, strict=True):
+        row["structure_status"] = candidate["structure_status"]
+        for field in ("structure_alignment", "coordinate_source"):
+            if field in candidate:
+                row[field] = candidate[field]
+        site_result = "unverified" if rules else "no_verified_sites"
+        if "residue_screen" in candidate:
+            review_structure_sites(candidate, structural)
+            record_site_review(counts, candidate)
+            row["residue_screen"] = candidate["residue_screen"]
+            site_result = candidate["residue_screen"]["review"]
+        row["literature_site_status"] = site_result
+        if site_result == "different":
+            row["screening_status"] = "excluded_verified_required_site"
+            excluded.append({"accession": row["accession"], "sequence_id": row["sequence_id"],
+                             "reason": row["screening_status"]})
+        else:
+            row["screening_status"] = "retained"
+            retained.append(row)
+    if literature:
+        literature["counts"] = dict(counts)
+    return retained, {**structural, "literature_status": "sites_available" if rules else "no_verified_sites",
+                      "literature": literature, "excluded": excluded, "retained_count": len(retained)}
+
+
+def integrated_rank(rows, ranking, requested_weights, screening, prediction):
+    weights = weights_valid({metric: (requested_weights or {}).get(metric, 1) for metric in PROPERTIES})
+    evidence_rank = {item["sequence_id"]: item["rank"] for item in ranking["ranking"]}
+    for row in rows:
+        row.setdefault("performance", {})
+        row["evidence"] = "B" if "annotation" in row["channels"] else "C"
+    rows = score(rows, weights, include_pareto=False,
+                 tiebreaker=lambda row: (evidence_rank.get(row["sequence_id"], float("inf")), row["accession"]))
+    order_screening_candidates(rows, prediction, screening, screening.get("literature"))
+    ordered = []
+    for position, row in enumerate(rows, 1):
+        row["overall_rank"] = position
+        ordered.append({"rank": position, "accession": row["accession"], "sequence_id": row["sequence_id"],
+                        "performance_score": row["performance_score"]})
+    return {"weights": weights, "complete_scores": sum(row["performance_score"] is not None for row in rows),
+            "ranking": ordered}

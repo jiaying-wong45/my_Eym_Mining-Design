@@ -1,6 +1,7 @@
 """Run or audit independent candidate retrieval channels through the managed agent."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import copy
 import gzip
 from datetime import datetime, timezone
@@ -277,7 +278,8 @@ def full_similarity(target, key, threshold, library, metadata, legacy_index):
 
 def execute_multichannel(request, species, online, resolver, emit, *, strict=False, reranker=DEFAULT_R7_RERANKER,
                          shortlist_limit=None, confirm_reaction=False, review_references=None,
-                         structure_review_required=False, supplied_structure=None, confirmation=None):
+                         structure_review_required=False, supplied_structure=None, confirmation=None,
+                         evaluate_properties=False, expression_host=None, weights=None, submitted_literature=None):
     """Return the evidence and R7 shortlist from the retrieval path used by `mine all`."""
     if reranker not in RERANKERS:
         raise ValueError("未知 R7 重排策略。")
@@ -312,9 +314,12 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         emit("run_progress", "working", progress=8, message="读取本地蛋白库及反应证据")
     references = None
     if review_references:
-        local, db = library_context(CURRENT_LIBRARY)
-        references = review_references(target["annotation_plan"], local, annotation_index(CURRENT_LIBRARY, db["sha256"]))
-        del local
+        try:
+            local, db = library_context(CURRENT_LIBRARY)
+            options.frozen_context = local, db
+            references = review_references(target["annotation_plan"], local, annotation_index(CURRENT_LIBRARY, db["sha256"]))
+        except CHANNEL_ERRORS as error:
+            references = {"status": "unavailable", "reason": str(error), "matched_accessions": []}
     structural_retrieval(target, config["minimum_drfp_tanimoto"])
     reaction = target["reaction"]
     if confirmation:
@@ -328,7 +333,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                                                "equation": reaction["equation"], "rhea_direction": reaction["rhea_direction"]}])
     manifest = dispatch(options, config, {key: target}, options.output, emit=emit)
     if emit:
-        emit("run_progress", "working", progress=94, message="合并候选并执行 R7 排序")
+        emit("run_progress", "working", progress=82, message="合并候选并执行 R7 排序")
     requested_species = species.casefold().strip()
     taxon_ids = set()
     if requested_species:
@@ -375,7 +380,36 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         emit("structure_review", structure["action"], candidate_count=structure["scored_count"], reason=structure["reason"])
     mining = {"run_id": run_id, "artifact_directory": str(options.output.relative_to(ROOT)), "complete": manifest["complete"],
               "reaction": reaction, "channels": results, "union": union, "union_count": len(union),
-              "species_filter": species, "r7_ranking": ranking, "structure_review": structure}
+              "species_filter": species, "r7_ranking": ranking, "structure_review": structure,
+              "channel_execution": manifest.get("execution", "sequential")}
+    examples = (references or {}).get("examples", ())
+    from .mining_evaluation import PROPERTIES, integrated_rank, prediction_rows, screen_candidates
+
+    if emit:
+        emit("run_progress", "working", progress=86, message="与示例酶比对结构并核对文献关键位点")
+    annotation_step = results["annotation"].get("step")
+    try:
+        retained, screening = screen_candidates(union, examples, annotation_step, PROPERTIES,
+                                                submitted_literature=submitted_literature)
+    except CHANNEL_ERRORS as error:
+        retained, screening = union, {"status": "failed", "reason": str(error), "excluded": [], "retained_count": len(union)}
+    mining["screening"] = screening
+    write_json(options.output / "screening.json", screening)
+    evaluation = None
+    if evaluate_properties:
+        if emit:
+            emit("run_progress", "working", progress=92, message="对筛选保留的候选预测活性、稳定性和可溶性")
+        try:
+            evaluation = prediction_rows(retained, examples, reaction, expression_host)
+        except CHANNEL_ERRORS as error:
+            evaluation = {"status": "failed", "reason": str(error), "candidate_count": len(retained)}
+        mining["property_prediction"] = evaluation
+        write_json(options.output / "property_prediction.json", evaluation)
+    if emit:
+        emit("run_progress", "working", progress=97, message="生成综合排名")
+    overall = integrated_rank(retained, ranking, weights, screening, evaluation)
+    mining["overall_ranking"] = overall
+    write_json(options.output / "overall_ranking.json", overall)
     if references is not None:
         mining["submitted_reference_review"] = references
         write_json(options.output / "submitted_reference_review.json", references)
@@ -854,7 +888,7 @@ def run_channel(args, config, cases=None):
     lib_path = default_library(args, config, source)
     current = lib_path.resolve() == CURRENT_LIBRARY.resolve()
     if current:
-        library, database = library_context(lib_path)
+        library, database = getattr(args, "frozen_context", None) or library_context(lib_path)
         if database["sha256"] != CURRENT_SHA256 or not database["complete"]:
             raise ValueError("The current protein library does not match its frozen version")
         args.strict_library = True
@@ -888,7 +922,10 @@ def run_channel(args, config, cases=None):
         from .mining_ezhit_expansion import EXPANDED_TARGETS, expanded_scores
 
         lib_path = default_library(args, config, source)
-        library, library_hash = read_library(lib_path)
+        if current:
+            library_hash = database["sha256"]
+        else:
+            library, library_hash = read_library(lib_path)
         receipt = manifest_receipt(lib_path, library)
         write_json(work / "ezhit_library_receipt.json", {**receipt, "library_content_sha256": library_hash})
         bundle = args.ezhit_results or (FULL_MULTI if config.get("enriched_proteome") or
@@ -968,7 +1005,10 @@ def run_channel(args, config, cases=None):
     from .ezhit_full_worker import read_library
 
     lib_path = default_library(args, config, source)
-    library, library_hash = read_library(lib_path)
+    if current:
+        library_hash = database["sha256"]
+    else:
+        library, library_hash = read_library(lib_path)
     write_json(work / f"{args.channel}_library_receipt.json",
                {**manifest_receipt(lib_path, library), "library_content_sha256": library_hash})
     if args.channel == "homology":
@@ -1016,52 +1056,80 @@ def run_channel(args, config, cases=None):
 
 
 def dispatch(args, config, cases, output, emit=None):
-    """Keep independent channel artifacts even when a later channel cannot complete."""
+    """Persist each channel independently, including when other channels fail."""
     started = datetime.now(timezone.utc).isoformat()
     summaries, sequences = {}, {}
-    for channel in CHANNELS:
-        if emit:
-            emit(channel, "running", candidate_count=0)
+    parallel = getattr(args, "search_only", False)
+    if parallel and not getattr(args, "frozen_context", None):
+        try:
+            args.frozen_context = library_context(CURRENT_LIBRARY)
+        except CHANNEL_ERRORS:
+            pass
+
+    def invoke(channel):
         child = copy(args)
         child.channel = channel
         before = perf_counter()
         error = None
         try:
             run_channel(child, config, cases)
-        except CHANNEL_ERRORS as exception:
-            error = str(exception) or type(exception).__name__
-        targets = {}
+        except CHANNEL_ERRORS as caught:
+            error = str(caught) or type(caught).__name__
+        targets, found = {}, {}
         for key in cases:
             folder = output / channel / key
-            status_path = folder / "status.json"
-            if not status_path.is_file() or error is not None:
-                targets[key] = {"complete": False, "status": "failed", "error": error or "missing channel result"}
-                continue
-            receipt = read_json(status_path)
-            candidates = folder / "candidates.json"
-            candidate_hash = digest(candidates) if candidates.is_file() else None
-            if candidate_hash is None or candidate_hash != receipt.get("candidate_sha256"):
-                targets[key] = {"complete": False, "status": "failed", "error": "Candidate file checksum mismatch"}
-                continue
-            targets[key] = {"status": receipt["status"], "complete": receipt["complete"],
-                            "candidate_count": receipt["candidate_count"],
-                            "candidate_file": str(candidates.relative_to(output).as_posix()),
-                            "candidate_sha256": candidate_hash, "error": receipt.get("error"),
-                            "status_file": str(status_path.relative_to(output).as_posix())}
-            if database := receipt.get("database"):
-                targets[key]["database"] = database
-                sequences[channel, key] = {row["sequence_id"] for row in read_json(candidates)}
-        summaries[channel] = {"seconds": perf_counter() - before, "targets": targets}
-        manifest = {
-            "started_at_utc": started, "complete": len(summaries) == len(CHANNELS) and all(
-                detail["complete"] for result in summaries.values() for detail in result["targets"].values()),
-            "targets": {key: target.get("requested_input", f"RHEA:{key}") for key, target in cases.items()},
-            "channels": summaries}
-        write_json(output / "run_manifest.json", manifest)
+            status_path, candidates = folder / "status.json", folder / "candidates.json"
+            try:
+                if not status_path.is_file():
+                    raise ValueError(error or "missing channel result")
+                receipt = read_json(status_path)
+                candidate_hash = digest(candidates) if candidates.is_file() else None
+                if candidate_hash is None or candidate_hash != receipt.get("candidate_sha256"):
+                    raise ValueError("Candidate file checksum mismatch")
+                targets[key] = {"status": receipt["status"], "complete": receipt["complete"],
+                                "candidate_count": receipt["candidate_count"],
+                                "candidate_file": candidates.relative_to(output).as_posix(),
+                                "candidate_sha256": candidate_hash, "error": receipt.get("error"),
+                                "status_file": status_path.relative_to(output).as_posix()}
+                if database := receipt.get("database"):
+                    found[channel, key] = {row["sequence_id"] for row in read_json(candidates)}
+                    targets[key]["database"] = database
+            except CHANNEL_ERRORS as caught:
+                targets[key] = {"status": "failed", "complete": False, "error": str(caught) or type(caught).__name__}
+        return {"seconds": perf_counter() - before, "targets": targets}, found
+
+    def snapshot():
+        return {"started_at_utc": started, "execution": "parallel" if parallel else "sequential",
+                "complete": len(summaries) == len(CHANNELS) and all(
+                    detail["complete"] for result in summaries.values() for detail in result["targets"].values()),
+                "targets": {key: target.get("requested_input", f"RHEA:{key}") for key, target in cases.items()},
+                "channels": {channel: summaries[channel] for channel in CHANNELS if channel in summaries}}
+
+    def collect(channel, result):
+        summary, found = result
+        summaries[channel] = summary
+        sequences.update(found)
+        write_json(output / "run_manifest.json", snapshot())
         if emit:
-            for key, detail in targets.items():
+            for key, detail in summary["targets"].items():
                 emit(channel, detail["status"], target=key, candidate_count=detail.get("candidate_count", 0),
-                     elapsed_seconds=summaries[channel]["seconds"], reason=detail.get("error"))
+                     elapsed_seconds=summary["seconds"], reason=detail.get("error"))
+
+    if parallel:
+        with ThreadPoolExecutor(max_workers=len(CHANNELS)) as executor:
+            futures = {}
+            for channel in CHANNELS:
+                if emit:
+                    emit(channel, "running", candidate_count=0)
+                futures[executor.submit(invoke, channel)] = channel
+            for future in as_completed(futures):
+                channel = futures[future]
+                collect(channel, future.result())
+    else:
+        for channel in CHANNELS:
+            if emit:
+                emit(channel, "running", candidate_count=0)
+            collect(channel, invoke(channel))
     for (channel, key), found in sequences.items():
         others = set().union(*(items for (other, target), items in sequences.items() if other != channel and target == key))
         summary = summaries[channel]["targets"][key]
@@ -1069,6 +1137,7 @@ def dispatch(args, config, cases, output, emit=None):
         if ("annotation", key) in sequences:
             summary["additional_vs_annotation"] = len(found - sequences["annotation", key])
         summary["overlap_comparison_complete"] = all(result["targets"][key]["complete"] for result in summaries.values())
+    manifest = snapshot()
     write_json(output / "run_manifest.json", manifest)
     return manifest
 

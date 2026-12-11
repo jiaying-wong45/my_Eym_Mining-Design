@@ -20,7 +20,7 @@ def distinct(items):
 def source_record(row):
     """Keep identifiers and annotations attached to the record which supplied them."""
     return {key: row[key] for key in ("accession", "record_id", "database", "source", "protein_name", "name", "assembly",
-                                      "sequence_completeness", "fragment", "uniref", "uniprot_aliases",
+                                      "sequence_completeness", "fragment", "uniref", "uniprot_aliases", "pdb", "alphafold",
                                       "uniprot_accessions", "representative_crossrefs", "version", "catalytic_activity",
                                       *FIELDS) if key in row}
 

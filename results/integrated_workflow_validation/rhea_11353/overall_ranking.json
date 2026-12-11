@@ -1,0 +1,34 @@
+{
+  "weights": {
+    "kcat": 0.5,
+    "tm": 0.25,
+    "solubility": 0.25
+  },
+  "complete_scores": 4,
+  "ranking": [
+    {
+      "rank": 1,
+      "accession": "P37877",
+      "sequence_id": "a74e12fffde3d988fd97aeaabd7e0c217a9e6ba49c2e4c41bc6ae8ae8d3a13d9",
+      "performance_score": 0.9479258058481081
+    },
+    {
+      "rank": 2,
+      "accession": "P77845",
+      "sequence_id": "9fac5ef75ab93b922c669c51bc38b59ef842caecec0d66b7a1f039b71e5c654a",
+      "performance_score": 0.5877478704019722
+    },
+    {
+      "rank": 3,
+      "accession": "F4H2J4",
+      "sequence_id": "cb8198557908e5db91db49386acb75a3462e83a2a1002f517b21ecfc1c4e1dd6",
+      "performance_score": 0.41019698725376597
+    },
+    {
+      "rank": 4,
+      "accession": "P54532",
+      "sequence_id": "fbba248adf4115202a7b89c403627960867d34346e2c56a359cae98173e34097",
+      "performance_score": 0.3028949256984645
+    }
+  ]
+}

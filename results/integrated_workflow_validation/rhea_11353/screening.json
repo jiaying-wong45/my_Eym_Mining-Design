@@ -1,0 +1,126 @@
+{
+  "method": "US-align",
+  "candidates": 4,
+  "references": [],
+  "statuses": {
+    "no_structure": 4
+  },
+  "reference_sources": [
+    {
+      "accession": "P37877",
+      "pdb_cross_references": "no_records",
+      "pdbe": "not_cached"
+    }
+  ],
+  "af3": "cached_only",
+  "swiss_model": {},
+  "structure_gaps": [
+    {
+      "accession": "P37877",
+      "status": null,
+      "fallbacks": {}
+    },
+    {
+      "accession": "P77845.9fac5ef75ab9",
+      "status": null,
+      "fallbacks": {}
+    },
+    {
+      "accession": "P37877.a74e12fffde3",
+      "status": null,
+      "fallbacks": {}
+    },
+    {
+      "accession": "F4H2J4.cb8198557908",
+      "status": null,
+      "fallbacks": {}
+    },
+    {
+      "accession": "P54532.fbba248adf41",
+      "status": null,
+      "fallbacks": {}
+    }
+  ],
+  "fallback_models": {
+    "esmfold": {},
+    "template": {},
+    "regional_template": {}
+  },
+  "fallback_coordinates": [],
+  "candidates_with_coordinates": 0,
+  "status": "no_reference_structure",
+  "literature_status": "no_verified_sites",
+  "literature": {
+    "references": [
+      {
+        "seed": "Acetate kinase (EC 2.7.2.1) (Acetokinase)",
+        "accession": "P37877",
+        "metric": "kcat",
+        "sites": [],
+        "database_papers": [
+          {
+            "title": "UniProt 反应注释引用的 PubMed 记录 8226682",
+            "pmid": "8226682"
+          }
+        ],
+        "verified_profile": false,
+        "reference_basis": "provided",
+        "literature": {
+          "status": "not_cached",
+          "papers": []
+        }
+      },
+      {
+        "seed": "Acetate kinase (EC 2.7.2.1) (Acetokinase)",
+        "accession": "P37877",
+        "metric": "tm",
+        "sites": [],
+        "database_papers": [
+          {
+            "title": "UniProt 反应注释引用的 PubMed 记录 8226682",
+            "pmid": "8226682"
+          }
+        ],
+        "verified_profile": false,
+        "reference_basis": "provided",
+        "literature": {
+          "status": "not_cached",
+          "papers": []
+        }
+      },
+      {
+        "seed": "Acetate kinase (EC 2.7.2.1) (Acetokinase)",
+        "accession": "P37877",
+        "metric": "solubility",
+        "sites": [],
+        "database_papers": [
+          {
+            "title": "UniProt 反应注释引用的 PubMed 记录 8226682",
+            "pmid": "8226682"
+          }
+        ],
+        "verified_profile": false,
+        "reference_basis": "provided",
+        "literature": {
+          "status": "not_cached",
+          "papers": []
+        }
+      }
+    ],
+    "counts": {},
+    "paper_review": [
+      {
+        "title": "UniProt 反应注释引用的 PubMed 记录 8226682",
+        "pmid": "8226682",
+        "doi": null,
+        "accession": "P37877",
+        "source": "",
+        "status": "not_cached",
+        "provider": ""
+      }
+    ],
+    "online": false
+  },
+  "excluded": [],
+  "retained_count": 4
+}

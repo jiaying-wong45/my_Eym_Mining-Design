@@ -687,7 +687,8 @@ class StructureSearch:
             if model:
                 self.models[accession] = model
 
-    def score(self, candidates, seeds, *, prepare_sites=None, site_references=frozenset(), reference_candidates=None):
+    def score(self, candidates, seeds, *, prepare_sites=None, site_references=frozenset(), reference_candidates=None,
+              cached_only=False):
         summary = {"method": "US-align", "candidates": len(candidates), "references": [], "statuses": {}}
         if not candidates:
             return {**summary, "status": "no_candidates"}
@@ -695,26 +696,28 @@ class StructureSearch:
         references = seeds or (reaction_references(candidates, site_references) if reference_candidates is None
                                else reference_candidates)
         self.find(references, references=True)
-        self.find(candidates)
+        self.find(candidates, references=cached_only)
         summary["reference_sources"] = [
             {"accession": row["accession"], **self.reference_sources[row["accession"]]} for row in references
         ]
         proteins = {row["accession"]: row for row in [*references, *candidates]}
         missing = {key: row for key, row in proteins.items() if self.models[key] is None}
-        summary["af3"] = predict_missing(row["sequence"] for row in missing.values())
-        for accession, row in missing.items():
-            if predicted := af3_coordinates(row["sequence"]):
-                self.models[accession] = predicted
-        remaining = {key: row for key, row in missing.items() if self.models[key] is None}
-        if remaining:
-            self.supplement_models(remaining)
-            self.supplement_alternatives(proteins)
+        summary["af3"] = "cached_only" if cached_only else predict_missing(row["sequence"] for row in missing.values())
+        if not cached_only:
+            for accession, row in missing.items():
+                if predicted := af3_coordinates(row["sequence"]):
+                    self.models[accession] = predicted
+            remaining = {key: row for key, row in missing.items() if self.models[key] is None}
+            if remaining:
+                self.supplement_models(remaining)
+                self.supplement_alternatives(proteins)
         for accession in proteins:
             if self.models[accession] is None and accession in self.fragments:
                 self.models[accession] = self.fragments[accession]
                 if self.models[accession].source["type"].startswith("SWISS-MODEL"):
                     self.swiss_statuses[accession] = "partial_model"
-        self.supplement_regional_models(proteins, references)
+        if not cached_only:
+            self.supplement_regional_models(proteins, references)
         summary["swiss_model"] = dict(Counter(
             self.swiss_statuses[key] for key in proteins if key in self.swiss_statuses
         ))

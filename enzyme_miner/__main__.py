@@ -37,7 +37,8 @@ def main():
     parser.add_argument("--weight", action="append", default=[], metavar="METRIC=VALUE")
     parser.add_argument("--measurements", type=Path, help="可比较的测量值 CSV")
     parser.add_argument("--assay", help="用于跨候选比较的测定批次")
-    parser.add_argument("--exploratory-models", action="store_true", help="按选择的 kcat、Tm 或可溶表达预测优先排序")
+    parser.add_argument("--exploratory-models", action="store_true", default=None,
+                        help="在性质分析模式按所选指标预测及排序")
     parser.add_argument("--out", type=Path, default=ROOT / "results")
     args = parser.parse_args()
     try:
