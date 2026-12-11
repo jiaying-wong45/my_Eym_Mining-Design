@@ -19,6 +19,8 @@ from .benchmarks import fingerprint
 from .compatibility.inputs import CHEBI_SDF, provenance, pull, read_json, restore_chebi
 from .mining_frozen import CURRENT_LIBRARY, CURRENT_SHA256, in_library, library_context
 from .mining_library import freeze_uniprot_library, manifest_receipt
+from .mining_ranking import DEFAULT_R7_RERANKER, RERANKERS, rank_mined_union
+from .mining_structure_review import review_structure
 from .mining_union import candidate_union
 from .sources import RAW, ROOT, digest, write_json
 
@@ -54,13 +56,20 @@ def agent_options(output, online):
     win = os.name == "nt"
     tools = ROOT / "data" / "tools"
     mmseqs = tools / "compatibility_mmseqs2_20" / "mmseqs" / "bin" / "mmseqs.exe"
+    packaged_mmseqs = ROOT / "benchmark/table2/tools/mmseqs2-20-ae60e/mmseqs"
+    if not win and packaged_mmseqs.is_file():
+        mmseqs = packaged_mmseqs
+    else:
+        mmseqs = shutil.which("mmseqs") or mmseqs
+    packaged_ezhit = ROOT / "benchmark/table2/models/EzHit/benchmark_runtime"
+    ezhit = tools / "ezhit" if (tools / "ezhit").is_dir() else packaged_ezhit
     return argparse.Namespace(
         output=output, channel="all", sources=ROOT / "data" / "phase3_multispecies", online=online, refresh=False,
         drfp_index=None, library=None, legacy_drfp=False, strict_library=True, ezhit_mode="verified-full",
         ezhit_results=None, ezhit_inputs=None, prepare_declared_references=True, rebuild_index=False,
-        mmseqs=Path(os.environ.get("ENZYME_MINER_MMSEQS", shutil.which("mmseqs") or mmseqs)),
+        mmseqs=Path(os.environ.get("ENZYME_MINER_MMSEQS", mmseqs)),
         hmmer_deps=tools / "sequence_audit_sources" / "deps",
-        ezhit=Path(os.environ.get("ENZYME_MINER_EZHIT_MODEL", tools / "ezhit")),
+        ezhit=Path(os.environ.get("ENZYME_MINER_EZHIT_MODEL", ezhit)),
         ezhit_python=Path(os.environ.get("ENZYME_MINER_EZHIT_PYTHON", tools / "compatibility_env" /
                                 ("Scripts/python.exe" if win else "bin/python"))),
         device=os.environ.get("ENZYME_MINER_EZHIT_DEVICE", "cpu"), score_cache=AGENT_WORK / "ezhit_checkpoints",
@@ -238,8 +247,11 @@ def full_similarity(target, key, threshold, library, metadata, legacy_index):
             "association_scope": "archived_industrial_in_frozen_library" if curated else "structure_only"}
 
 
-def execute_multichannel(request, species, online, resolver, emit, *, strict=False):
-    """Dispatch the same retrieval path used by `mine all` and return independent materialized results."""
+def execute_multichannel(request, species, online, resolver, emit, *, strict=False, reranker=DEFAULT_R7_RERANKER,
+                         shortlist_limit=None):
+    """Return the evidence and R7 shortlist from the retrieval path used by `mine all`."""
+    if reranker not in RERANKERS:
+        raise ValueError("未知 R7 重排策略。")
     run_id = uuid4().hex
     options = agent_options(AGENT_WORK / "runs" / run_id, online)
     options.report = emit
@@ -295,11 +307,18 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         reaction["ec_retrieval"] = ec
         reaction["ec"] = ec["used_ec"]
     union = with_full_domains(candidate_union(results), options.sources, default_library(options, config, options.sources))
+    ranking = rank_mined_union(results, union, options.output / "ezhit" / key / "scores.json",
+                               reranker=reranker, limit=shortlist_limit)
+    structure = review_structure(target.get("reaction_smiles"), ranking)
+    if emit:
+        emit("structure_review", structure["action"], candidate_count=structure["scored_count"], reason=structure["reason"])
     mining = {"run_id": run_id, "artifact_directory": str(options.output.relative_to(ROOT)), "complete": manifest["complete"],
               "reaction": reaction, "channels": results, "union": union, "union_count": len(union),
-              "species_filter": species}
+              "species_filter": species, "r7_ranking": ranking, "structure_review": structure}
     write_json(options.output / "union.json", union)
     write_json(options.output / "reaction.json", reaction)
+    write_json(options.output / "r7_ranking.json", ranking)
+    write_json(options.output / "structure_review.json", structure)
     return {"workflow": "multichannel", "case": f"mining_{key}", "target_reaction": request,
             "steps": [{"id": "reaction", "label": reaction.get("equation") or request, "candidates": union}],
             "candidate_pool": {"reaction": union}, "combination_ranking": {"count": 0}, "multichannel": mining}
@@ -694,8 +713,13 @@ def run_channel(args, config, cases=None):
             dest = work / "unions" / f"{key}.json"
             union = with_full_domains(candidate_union(channels), source, default_library(args, config, source))
             write_json(dest, union)
+            rank_file = work / "r7_ranking" / f"{key}.json"
+            ranking = rank_mined_union(channels, union, work / "ezhit" / key / "scores.json",
+                                       reranker=getattr(args, "r7_reranker", None) or DEFAULT_R7_RERANKER)
+            write_json(rank_file, ranking)
             receipts[key] = {"candidate_count": len(union), "file": dest.relative_to(work).as_posix(),
-                             "sha256": digest(dest)}
+                             "sha256": digest(dest), "r7_ranking_file": rank_file.relative_to(work).as_posix(),
+                             "r7_ranking_sha256": digest(rank_file)}
         write_json(work / "union_manifest.json", receipts)
         return
     if args.channel == "audit":
@@ -936,12 +960,17 @@ def main():
         from .ezhit_remote import configured_profile
 
         options = agent_options(AGENT_WORK, False)
-        print(json.dumps({"rdkit": version("rdkit"), "drfp": version("drfp"), "mmseqs_available": options.mmseqs.is_file(),
-                          "hmmer_bundle_available": options.hmmer_deps.is_dir(), "ezhit_archive": FULL_MULTI.is_dir(),
+        from importlib.util import find_spec
+
+        print(json.dumps({"rdkit": version("rdkit"), "drfp": version("drfp"), "r7_reranker": DEFAULT_R7_RERANKER,
+                          "mmseqs_available": options.mmseqs.is_file(),
+                          "hmmer_bundle_available": options.hmmer_deps.is_dir() or find_spec("pyhmmer") is not None,
+                          "ezhit_archive": FULL_MULTI.is_dir(),
                           "ezhit_runtime_available": options.ezhit_python.is_file(),
                           "ezhit_cci_configured": configured_profile() is not None}, indent=2))
         return
     parser = argparse.ArgumentParser(description=__doc__)
+    runtime = agent_options(AGENT_WORK, False)
     parser.add_argument("channel", choices=("prepare", "library", *CHANNELS, "all", "audit"))
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--target", action="append", help="Rhea number, resolved reaction equation, or complete reaction SMILES.")
@@ -950,21 +979,25 @@ def main():
     parser.add_argument("--library", type=Path)
     parser.add_argument("--mmseqs-index", action="store_true", help="Build the persistent prefilter index for the selected library.")
     parser.add_argument("--chebi", type=Path, default=ROOT / "data" / "compatibility_stage2" / "sources" / CHEBI_SDF)
-    parser.add_argument("--mmseqs", type=Path, default=ROOT / "data/tools/compatibility_mmseqs2_20/mmseqs/bin/mmseqs.exe")
-    hmmer_deps = ROOT / "data/tools/sequence_audit_sources/deps"
+    parser.add_argument("--mmseqs", type=Path, default=runtime.mmseqs)
+    hmmer_deps = runtime.hmmer_deps
     parser.add_argument("--hmmer-deps", type=Path, default=hmmer_deps if hmmer_deps.is_dir() else None)
-    parser.add_argument("--ezhit", type=Path, default=ROOT / "data/tools/ezhit")
+    parser.add_argument("--ezhit", type=Path, default=runtime.ezhit)
     parser.add_argument("--ezhit-mode", choices=("verified-full", "author"), default="verified-full")
     parser.add_argument("--ezhit-results", type=Path, help="Override the verified score bundle for the selected library.")
     parser.add_argument("--ezhit-inputs", type=Path)
-    parser.add_argument("--ezhit-python", type=Path, default=ROOT / "data/tools/compatibility_env/Scripts/python.exe")
+    parser.add_argument("--ezhit-python", type=Path, default=runtime.ezhit_python)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--rebuild-index", action="store_true")
     parser.add_argument("--legacy-drfp", action="store_true", help="Use the original six-reaction pilot index.")
     parser.add_argument("--drfp-index", type=Path, help="Query a specific verified expanded DRFP index.")
+    parser.add_argument("--r7-reranker", choices=RERANKERS,
+                        help=f"Reranking for the all workflow. Default: {DEFAULT_R7_RERANKER}.")
     args = parser.parse_args()
+    if args.r7_reranker not in {None, "r7"} and args.channel != "all":
+        parser.error("--r7-reranker requires the all workflow")
     try:
         run_channel(args, read_json(args.config))
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:

@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from .agent import execute
+from .mining_ranking import DEFAULT_R7_RERANKER, RERANKERS
 from .pipeline import save
 from .report import make_report
 from .sources import CASES, ROOT, write_json
@@ -18,6 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description="公开数据酶证据分析")
     parser.add_argument("reaction", nargs="?", default="all", help="all、案例名称或反应式")
     parser.add_argument("--workflow", choices=("auto", "multichannel", "analysis"), default="auto")
+    parser.add_argument("--r7-reranker", choices=RERANKERS, help=f"多通道检索的重排策略，默认 {DEFAULT_R7_RERANKER}")
     parser.add_argument("--substrate", action="append", default=[], help="底物名称，可重复提供")
     parser.add_argument("--product", action="append", default=[], help="产物名称，可重复提供")
     parser.add_argument("--top", type=int)
@@ -45,7 +47,7 @@ def main():
                 reaction, args.top, args.similarity, args.species, weights or None, args.sync,
                 measurements=args.measurements, assay=args.assay,
                 exploratory_models=args.exploratory_models, seed_examples=args.seeds, expression_host=args.expression_host,
-                sync_literature=args.sync, workflow=args.workflow, emit=show_progress,
+                sync_literature=args.sync, workflow=args.workflow, r7_reranker=args.r7_reranker, emit=show_progress,
             )
             run_name = result["case"]
             if result.get("workflow") == "multichannel":

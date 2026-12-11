@@ -1,7 +1,7 @@
 """Resumable whole-library retrieval using the author's EzHit predictor."""
 
 from datetime import datetime, timezone
-from itertools import batched
+from enzyme_miner.compatibility.batching import batched
 import json
 from pathlib import Path
 from time import perf_counter

@@ -8,7 +8,7 @@ import gzip
 from hashlib import sha256
 from importlib.metadata import version
 from importlib.util import module_from_spec, spec_from_file_location
-from itertools import batched
+from enzyme_miner.compatibility.batching import batched
 import json
 import os
 from pathlib import Path

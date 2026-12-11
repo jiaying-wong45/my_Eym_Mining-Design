@@ -3,7 +3,9 @@
 import argparse
 import hashlib
 import os
+import platform
 import subprocess
+import sys
 import time
 import venv
 from contextlib import contextmanager
@@ -14,6 +16,8 @@ from enzyme_miner.sources import https_proxy
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = ROOT / "requirements.txt"
+WHEELHOUSE = ROOT / "benchmark" / "table2" / "wheelhouse"
+LINUX_LOCK = WHEELHOUSE / "agent-linux-cp311.lock"
 VERIFY = (
     "from rdkit import Chem; from drfp import DrfpEncoder; "
     "import joblib, numpy, pydantic, pypdf, scipy, sklearn, starlette, streamlit, uvicorn"
@@ -51,7 +55,11 @@ def managed_python():
     directory = ROOT / ".venv-agent"
     executable = directory / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     receipt = directory / ".requirements.sha256"
-    signature = hashlib.sha256(MANIFEST.read_bytes() + (ROOT / "requirements-chemistry.txt").read_bytes()).hexdigest()
+    use_wheelhouse = (sys.platform == "linux" and platform.machine() == "x86_64"
+                      and sys.version_info[:2] == (3, 11) and LINUX_LOCK.is_file())
+    lock = LINUX_LOCK.read_bytes() if use_wheelhouse else b""
+    signature = hashlib.sha256(MANIFEST.read_bytes() + (ROOT / "requirements-chemistry.txt").read_bytes()
+                               + lock).hexdigest()
     with installation_lock(directory):
         if not executable.is_file():
             venv.EnvBuilder(with_pip=True).create(directory)
@@ -67,7 +75,11 @@ def managed_python():
         command = [executable, "-m", "pip", "--disable-pip-version-check", "install", "--no-input", "--no-cache-dir"]
         if current:
             command.append("--force-reinstall")
-        subprocess.run([*command, "-r", MANIFEST], env=env, check=True)
+        if use_wheelhouse:
+            command.extend(("--no-index", "--find-links", WHEELHOUSE, "--require-hashes", "-r", LINUX_LOCK))
+        else:
+            command.extend(("-r", MANIFEST))
+        subprocess.run(command, env=env, check=True)
         subprocess.run([executable, "-m", "pip", "check"], check=True)
         subprocess.run([executable, "-c", VERIFY], check=True)
         receipt.write_text(signature, encoding="ascii")

@@ -1,4 +1,4 @@
-"""FP32 file-backed ProtT5 weights and untruncated upstream preprocessing."""
+"""FP32 file-backed ProtT5 weights and upstream preprocessing."""
 
 from pathlib import Path
 import os
@@ -58,10 +58,12 @@ def fp32_weights(source, cache, source_sha256):
 
 
 class FullEncoder:
-    def __init__(self, author, model_dir, cache, expected_sha, device):
+    def __init__(self, author, model_dir, cache, expected_sha, device, *, max_protein_length=None, dtype=torch.float32):
         folder = model_dir / "prott5"
         self.author = author
         self.device = torch.device(device)
+        self.max_protein_length = max_protein_length
+        self.dtype = dtype
         self.tokenizer = T5Tokenizer.from_pretrained(folder, do_lower_case=False, local_files_only=True)
         config = T5Config.from_pretrained(folder, local_files_only=True)
         with torch.device("meta"):
@@ -73,14 +75,15 @@ class FullEncoder:
         state = {key: self.weights.narrow(0, item["offset"], item["count"]).view(item["shape"])
                  for key, item in manifest["tensors"].items()}
         self.model.load_state_dict(state, strict=True, assign=True)
-        self.model.eval().to(self.device)
+        self.model.eval().to(device=self.device, dtype=self.dtype)
         self.cache_receipt = {"sha256": manifest["sha256"], "bytes": manifest["bytes"]}
 
     @torch.inference_mode()
     def encode(self, sequences):
-        inputs = native_length(self.author, self.tokenizer, sequences)
+        inputs = native_length(self.author, self.tokenizer, sequences, limit=self.max_protein_length)
         inputs = {key: value.to(self.device) for key, value in inputs.items()}
-        output = self.model(**inputs)
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=self.dtype == torch.bfloat16):
+            output = self.model(**inputs)
         vectors = self.author.mean_pool_reps(output.last_hidden_state, inputs["attention_mask"]).detach().cpu()
         if vectors.dtype != torch.float32 or not bool(vectors.isfinite().all()):
             raise ValueError("Nonfinite or non-FP32 ProtT5 embedding")

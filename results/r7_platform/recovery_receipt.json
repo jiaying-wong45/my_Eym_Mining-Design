@@ -1,0 +1,26 @@
+{
+  "checked_manifest_entries": 7689,
+  "already_verified": 7592,
+  "reference_verified": 4,
+  "restored_files": 93,
+  "bytes_written": 460281633,
+  "historical_files_with_platform_differences": [
+    "results/final_data_completion/source_checks/A10_brazier_hicks_original/transfer_attempts.json",
+    "results/final_data_completion/source_checks/D04_flashbind/transfer_attempts.json",
+    "results/final_data_completion/source_checks/d01_d04_source_directory_followup.json",
+    "results/final_data_completion/source_checks/publisher_supplement_alternate_routes.json",
+    "results/final_data_completion/a09_yang_donor_figure_run.log",
+    "results/final_data_completion/a10_yang_acceptor_figure_run.log",
+    "results/final_data_completion/a12_catnip_author_workbook_run.log",
+    "results/final_data_completion/esibank_flashbind_index_run.log",
+    "results/final_data_completion/esibank_split_integrity_run.log",
+    "results/final_data_completion/halos_experiment_scope_run.log",
+    "results/final_data_completion/regression_final_catnip_workbook.log",
+    "results/final_data_completion/regression_final_esibank_split_integrity.log",
+    "results/final_data_completion/regression_final_flashbind_yang_acceptors.log",
+    "results/final_data_completion/regression_final_halos_experiment.log",
+    "results/final_data_completion/regression_final_yang_donors.log",
+    "results/phase3_ablation_final/family_generalization.csv",
+    "results/phase3_ablation_final/fixed_a02_positive_ezhit_ranks.csv"
+  ]
+}

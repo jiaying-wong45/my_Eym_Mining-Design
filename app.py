@@ -608,6 +608,37 @@ def show_multichannel(mining):
         st.caption(f"EzHit 已评分 {ezhit['evaluated']:,} 条，复用 {ezhit.get('prediction_reused', 0):,} 条。")
     if species := mining.get("species_filter"):
         st.caption(f"所示候选按来源物种 {species} 筛选。")
+    if ranking := mining.get("r7_ranking"):
+        st.subheader("R7 优先验证名单")
+        st.caption(f"排序策略 `{ranking['requested_reranker']}` · 实际排序 `{ranking['applied_reranker']}` · "
+                   f"有证据排名 {ranking['scored_count']:,} 条 · "
+                   f"前 100 候选覆盖 {ranking['protected_count']:,} 条")
+        if reason := ranking.get("fallback_reason"):
+            reasons = {
+                "incomplete_evidence": "部分通道未完成或评分文件无法核验",
+                "adaptive_requires_full_ezhit_scores": "候选池的 EzHit 分数覆盖不足",
+                "adaptive_selector_unavailable": "自适应选择器无法读取",
+                "reranker_has_no_scores_in_protected_pool": "前 100 候选缺少所选方法的分数",
+                "incomplete_ezhit_coverage_in_protected_pool": "前 100 候选的 EzHit 分数覆盖不足",
+            }
+            st.caption(f"{reasons.get(reason, reason)}，本次按基础 R7 排序。")
+        elif ranking["status"] == "partial":
+            st.caption("本次部分证据缺失，排序使用已取得的通道分数。")
+        if ranking["shortlist"]:
+            st.dataframe([{"名次": row["rank"], "蛋白编号": row["accession"],
+                           "原 R7 名次": row["original_r7_rank"], "有分数的通道": "、".join(row["channel_ranks"])}
+                          for row in ranking["shortlist"]], hide_index=True, alt="R7 优先验证候选及通道证据")
+        elif ranking["status"] == "cutoff_tie":
+            st.caption("截点处并列，当前分数无法形成确定的优先名单。")
+    if review := mining.get("structure_review"):
+        actions = {"skip": "本次无可用的结构复核", "review": "仅比较已有结构分数的候选",
+                   "corroborate": "两路一致，首选候选可优先验证", "compare": "两路首选有分歧或并列，保留两份结果"}
+        st.caption(f"EnzymeCAGE · {actions[review['action']]} · "
+                   f"覆盖 {review['scored_count']:,}／{review['candidate_count']:,} 条 R7 候选")
+        if review["ranking"]:
+            st.dataframe([{"蛋白编号": row["accession"], "结构排名": row["structure_rank"],
+                           "R7 排名": row["r7_rank"], "结构匹配分数": row["structure_score"]}
+                          for row in review["ranking"]], hide_index=True, alt="EnzymeCAGE 结构复核分数与 R7 排名")
     st.subheader(f"候选并集 · {mining['union_count']:,} 条")
     selected = st.selectbox("查看候选来源", ("union", *channels), key="mining_selected_channel",
                             format_func=lambda key: "全部通道" if key == "union" else MINING_CHANNELS[key])

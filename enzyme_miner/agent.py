@@ -696,10 +696,13 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             measurements=None, assay=None, exploratory_models=False, seed_examples="", expression_host=None,
             reaction_choices=None, require_reaction_choices=False, *, sync_literature=True,
             require_literature=False, submitted_literature=None, skip_literature=False,
-            require_prediction_review=False, workflow="auto"):
+            require_prediction_review=False, workflow="auto", r7_reranker=None):
     if workflow not in {"auto", "multichannel", "analysis"}:
         raise ValueError("未知工作流。请选择 auto、multichannel 或 analysis。")
+    if r7_reranker not in {None, "r7"} and (workflow == "analysis" or (workflow == "auto" and reaction_choices)):
+        raise ValueError("R7 重排需要多通道检索工作流。")
     if workflow != "analysis" and (workflow == "multichannel" or not reaction_choices):
+        from .mining_ranking import DEFAULT_R7_RERANKER
         from .multichannel import execute_multichannel
 
         retrieval_trace = []
@@ -716,10 +719,14 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             return resolve(reaction)
 
         report = execute_multichannel(request, species, sync, resolve_target, record_retrieval,
-                                      strict=workflow == "multichannel")
+                                      strict=workflow == "multichannel",
+                                      reranker=DEFAULT_R7_RERANKER if r7_reranker is None else r7_reranker,
+                                      shortlist_limit=limit)
         if report is not None:
-            record_retrieval("run_progress", "working", progress=100, message="四通道结果已汇总")
+            record_retrieval("run_progress", "working", progress=100, message="四通道检索与 R7 候选排序已汇总")
             return {**report, "trace": retrieval_trace}
+        if r7_reranker not in {None, "r7"}:
+            raise ValueError("当前反应未进入多通道检索，无法应用指定的 R7 重排策略。")
     reaction, inferred_weights, inferred_limit = interpret(request)
     references = examples(request, seed_examples)
     requested = weights if weights is not None else (inferred_weights or None)

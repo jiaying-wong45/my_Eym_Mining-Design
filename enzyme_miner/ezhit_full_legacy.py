@@ -1,7 +1,7 @@
 """Recover individual EzHit outputs from verified historical encoder caches."""
 
 from hashlib import sha256
-from itertools import batched
+from enzyme_miner.compatibility.batching import batched
 import json
 import re
 import sys

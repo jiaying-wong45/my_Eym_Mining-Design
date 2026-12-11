@@ -51,7 +51,12 @@ RHEA_HEADERS = {
 
 def digest(path):
     with path.open("rb") as handle:
-        return hashlib.file_digest(handle, "sha256").hexdigest()
+        if hasattr(hashlib, "file_digest"):
+            return hashlib.file_digest(handle, "sha256").hexdigest()
+        checksum = hashlib.sha256()
+        for block in iter(lambda: handle.read(2**20), b""):
+            checksum.update(block)
+        return checksum.hexdigest()
 
 
 def write_json(path, value):

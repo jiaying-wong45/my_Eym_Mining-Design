@@ -10,6 +10,7 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 
 from .agent import execute
+from .mining_ranking import DEFAULT_R7_RERANKER
 from .sources import CASES
 
 
@@ -20,6 +21,8 @@ class ResearchRequest(BaseModel):
     substrates: list[str] | None = Field(default=None, min_length=1, max_length=20)
     products: list[str] | None = Field(default=None, min_length=1, max_length=20)
     workflow: Literal["auto", "multichannel", "analysis"] = "auto"
+    r7_reranker: Literal["r7", "sequence_weighted", "mmseqs2", "ezhit", "adaptive", "adaptive_prefix",
+                          "adaptive_shortlist"] = DEFAULT_R7_RERANKER
     limit: int | None = Field(default=None, ge=1, le=30)
     similarity: float = Field(default=0.95, ge=0.8, le=1.0)
     species: str = Field(default="", max_length=140)
@@ -55,6 +58,7 @@ async def research(http: Request):
             execute, query.reaction_input(), query.limit, query.similarity, query.species, query.weights,
             sync=query.sync, seed_examples=query.seed_examples, exploratory_models=query.exploratory_models,
             sync_literature=query.sync, workflow=query.workflow,
+            r7_reranker=query.r7_reranker if "r7_reranker" in query.model_fields_set else None,
         )
     except (ValidationError, ValueError) as error:
         return JSONResponse({"error": str(error)}, status_code=422)

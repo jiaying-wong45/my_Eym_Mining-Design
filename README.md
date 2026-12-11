@@ -2,6 +2,8 @@
 
 项目代码位于方案书同一目录。智能体将反应式或中文研究任务路由到反应识别、候选下载与检索、证据分级、去冗余、级联检查、论文回测和结果导出。CTP 与青霉素 G 可直接按预设案例运行。反应优先通过 Rhea 匹配，未匹配的步骤通过 KEGG 公开学术接口补查。自发反应需有文献依据，不参与酶候选组合。
 
+收到代码 ZIP 和结果 ZIP 后，按 [两包恢复与重放说明](benchmark/table2/README.md) 恢复 Agent、表 2、EnzymeCAGE 结构补测和逐查询结果。多通道检索默认使用 `adaptive`。
+
 ## 运行闭环
 
 在本目录运行。联网会使用已配置的系统 HTTPS 代理，或 `data/network.local.json` 的 `https_proxy` 地址。未配置代理时使用 curl 直连。已下载的快照和默认结果随项目存放，离线复跑无需重新下载。
@@ -173,7 +175,7 @@ EzHit 运行器复用作者的五个通用模型检查点、原版推理脚本�
 
 ### 第三阶段多通道检索
 
-`python run_agent.py mine` 使用主智能体管理的 Python 环境。每条通道独立运行，输出完整序列、候选证据和完成状态。检索阶段保留预测缺失记录，不进行联合排序。[第三阶段运行与验收报告](results/phase3_multichannel/README.md)
+`python run_agent.py mine` 使用主智能体管理的 Python 环境。每条通道独立输出完整序列、候选证据、预测缺失记录和完成状态。运行 `mine all` 会额外保存 R7 联合排序。[第三阶段运行与验收报告](results/phase3_multichannel/README.md)
 
 ```powershell
 $config = "experiments/phase3_hydrolysis.json"
@@ -206,7 +208,7 @@ python run_agent.py drfp query RHEA:30680 --index results/drfp_expansion/reactio
 
 ### 主智能体四通道入口
 
-网页的「自动」工作流会为已验证化学范围内的单步反应运行四个通道。「四通道候选检索」选项会明确报告各通道缺少的资源或结构。结果包括反应方向、EC、独立通道候选及不经排序的序列并集。完整缓存按反应、冻结库、模型和检查点验证后复用。新反应提交到配置好的 CCI，或使用项目管理的 EzHit 运行环境。
+网页的「自动」工作流会为已验证化学范围内的单步反应运行四个通道。「四通道候选检索」选项会明确报告各通道缺少的资源或结构。结果包括反应方向、EC、独立通道候选、全长序列并集和 R7 优先验证名单。完整缓存按反应、冻结库、模型和检查点验证后复用。新反应提交到配置好的 CCI，或使用项目管理的 EzHit 运行环境。
 
 ```powershell
 python run_agent.py cli '乙酸乙酯水解' --workflow multichannel --sync
@@ -215,6 +217,18 @@ python run_agent.py api
 ```
 
 `POST /research` 接受 `{"request":"RHEA:58149","workflow":"multichannel","sync":true}`，也可用 `substrates` 和 `products` 两个名称列表替代 `request`。`sync` 控制公共来源的联网补查。使用 `python run_agent.py check` 检查已配置的工具与运行环境。
+
+`multichannel.r7_ranking.shortlist` 提供优先验证名单，`multichannel.r7_ranking.ranking` 提供前 100 名在对应通道证据下的顺序。网页、API、CLI 和 `mine all` 的多通道检索默认采用 `adaptive`。有同类反应校准时，可用 `r7_reranker` 或 `--r7-reranker` 指定 `r7`、`sequence_weighted`、`mmseqs2` 或 `ezhit`。重排保留原 R7 前 100 名成员、来源通道及原排名。通道缺失时返回可用证据的 R7 顺序，并记录回退原因。工作目录的 `r7_ranking.json` 保存相同结果。
+
+`adaptive` 根据候选数、通道覆盖率及通道排序的一致程度选排序器。`adaptive_selection` 记录实际输入特征、预计的 MRR 和前十召回变化。候选池中任何一条缺少 EzHit 分数时回退原 R7。选择模型可由 `benchmark/table2/tools/validate_r7_selector.py` 从冻结结果重建。它在表 2 的独立研究与反应留出组上对照测试，新研究仍需验证。
+
+可显式试用 `r7_reranker=adaptive_prefix` 或 `--r7-reranker adaptive_prefix`。候选池超过 100 条且证据齐全时，候选模型比较现有前三名。得分优势超过 0.05 才调整名次。查询使用独立的同任务校准策略时，调用方可直接指定该排序器。`prefix_refinement` 给出是否执行和原因，调整后的候选记录原先名次。该模式保留原前十成员，属于表 2 的追加试验。
+
+没有独立的同任务校准时，可试用 `r7_reranker=adaptive_shortlist` 或 `--r7-reranker adaptive_shortlist`。候选池超过 100 条、证据齐全且预算正好为 10 条时，Agent 先运行前三重排。若 MMseqs2 的三条首选和当前前三完全不重合，且其中至少一条在前十之外，Agent 保留首位并交替安排两路候选。MMseqs2 并列分数用当前融合排名决胜，两路排名都并列时跳过。`shortlist_refinement` 记录是否执行及新入围候选。
+
+Agent 通过 `multichannel.structure_review` 自动返回 EnzymeCAGE 结构复核决策。它按定向反应与全长序列精确匹配本地已评分的候选。无分数时跳过，部分覆盖时只复核有分数的候选，覆盖完整时检查两路首选。唯一首选一致时交叉确认，分歧或并列时返回两路首选及名次。结果含候选数、结构分数覆盖数及决策原因，并保存为 `structure_review.json`。新配对需要先生成结构评分。
+
+本地缓存默认读取 `data/agent_multichannel/enzymecage.sqlite`，也可通过 `ENZYME_MINER_CAGE_CACHE` 指向已生成的缓存。表 2 工具 `build_agent_structure_cache.py` 根据完成的评分结果重建缓存，运行时无需启动结构模型。
 
 ### CCI 远程 GPU
 

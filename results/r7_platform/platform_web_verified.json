@@ -1,0 +1,109 @@
+{
+  "entrypoint": "app.py Streamlit widget submission",
+  "reaction": "10441",
+  "workflow": "multichannel",
+  "complete": true,
+  "union_count": 17,
+  "species": "",
+  "channels": {
+    "annotation": {
+      "status": "complete",
+      "candidate_count": 1,
+      "error": null,
+      "prediction_reused": null,
+      "prediction_executed": null
+    },
+    "reaction_similarity": {
+      "status": "complete",
+      "candidate_count": 0,
+      "error": null,
+      "prediction_reused": null,
+      "prediction_executed": null
+    },
+    "homology": {
+      "status": "complete",
+      "candidate_count": 2,
+      "error": null,
+      "prediction_reused": null,
+      "prediction_executed": null
+    },
+    "ezhit": {
+      "status": "complete",
+      "candidate_count": 15,
+      "error": null,
+      "prediction_reused": 18050,
+      "prediction_executed": false
+    }
+  },
+  "method": "R7",
+  "requested_reranker": "adaptive",
+  "applied_reranker": "r7",
+  "fallback_reason": null,
+  "adaptive_selection": {
+    "reranker": "r7",
+    "expected_mrr_change": 0.0,
+    "expected_recall_at_10_change": 0.0,
+    "features": {
+      "candidate_pool": 17,
+      "sequence_coverage": 0.11764705882352941,
+      "family_coverage": 0.11764705882352941,
+      "reaction_coverage": 0.0,
+      "annotation_coverage": 0.058823529411764705,
+      "ezhit_top1_median_margin": 0.19084101915359497,
+      "sequence_ezhit_top10_agreement": 0.0
+    }
+  },
+  "top": [
+    {
+      "rank": 1,
+      "accession": "O34940",
+      "original_r7_rank": 1
+    },
+    {
+      "rank": 2,
+      "accession": "P38235",
+      "original_r7_rank": 2
+    },
+    {
+      "rank": 3,
+      "accession": "Q8NME4",
+      "original_r7_rank": 3
+    },
+    {
+      "rank": 4,
+      "accession": "F4H1P3",
+      "original_r7_rank": 4
+    },
+    {
+      "rank": 5,
+      "accession": "P42106",
+      "original_r7_rank": 5
+    },
+    {
+      "rank": 6,
+      "accession": "O32226",
+      "original_r7_rank": 6
+    },
+    {
+      "rank": 7,
+      "accession": "Q8NL87",
+      "original_r7_rank": 7
+    },
+    {
+      "rank": 8,
+      "accession": "O07571",
+      "original_r7_rank": 8
+    },
+    {
+      "rank": 9,
+      "accession": "F4H477",
+      "original_r7_rank": 9
+    },
+    {
+      "rank": 10,
+      "accession": "F4H5E3",
+      "original_r7_rank": 10
+    }
+  ],
+  "artifact_directory": "data\\agent_multichannel\\runs\\593cb980a7384ed19066bd269092a03f"
+}
