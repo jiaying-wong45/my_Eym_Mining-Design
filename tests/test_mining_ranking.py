@@ -4,15 +4,33 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from enzyme_miner.agent import execute
+from enzyme_miner.agent import ReactionChoicesRequired, execute
 from enzyme_miner.benchmarks import fingerprint
 from enzyme_miner.compatibility.inputs import read_json
 from enzyme_miner.mining_ranking import rank_scores, rerank_prefix, rerank_shortlist
 from enzyme_miner.multichannel import store_channel
+from enzyme_miner.reactions import ReactionAmbiguous
 from enzyme_miner.sources import digest, write_json
 
 
 class MiningRankingTests(unittest.TestCase):
+    def test_reaction_confirmation_resumes_multichannel_with_adaptive_default(self):
+        text = "D-木糖 → D-木酮糖"
+        choices = [{"rhea_id": 22817}]
+        report = {"workflow": "multichannel"}
+        with patch("enzyme_miner.multichannel.execute_multichannel",
+                   side_effect=[ReactionAmbiguous("suggestion", choices), report]) as mining:
+            with self.assertRaises(ReactionChoicesRequired) as waiting:
+                execute(text, require_reaction_choices=True)
+            self.assertTrue(waiting.exception.steps[0]["resume_multichannel"])
+            result = execute(text, confirmed_rhea=22817, require_reaction_choices=True)
+        self.assertEqual(mining.call_args.args[0], "RHEA:22817")
+        self.assertEqual(mining.call_args.kwargs["reranker"], "adaptive")
+        self.assertTrue(mining.call_args.kwargs["strict"])
+        self.assertFalse(mining.call_args.kwargs["confirm_reaction"])
+        self.assertEqual(result["target_reaction"], text)
+        self.assertEqual(result["trace"][0]["rhea_id"], 22817)
+
     def test_default_reranker_allows_auto_to_fall_through_to_analysis(self):
         with (patch("enzyme_miner.multichannel.execute_multichannel", return_value=None) as mining,
               patch("enzyme_miner.agent.interpret", side_effect=RuntimeError("analysis entered"))):

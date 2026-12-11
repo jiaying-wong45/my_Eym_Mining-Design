@@ -18,9 +18,9 @@ from .pipeline import (
 )
 from .prediction_materials import apply_prediction_materials, prediction_material_requests
 from .reactions import (
-    LITERATURE, RHEA_ID, ReactionAmbiguous, ReactionCatalogUnavailable, ReactionChainMismatch, ReactionNotFound,
-    chain_equations, equation_parts, find_reaction, lookup_filename, lookup_query, reviewed_direction_accessions,
-    separate_equations,
+    LITERATURE, NO_REACTION_CONFIRMATION, RHEA_ID, ReactionAmbiguous, ReactionCatalogUnavailable,
+    ReactionChainMismatch, ReactionNotFound, chain_equations, equation_parts, find_reaction, lookup_filename,
+    lookup_query, reviewed_direction_accessions, separate_equations, suggest_reactions,
 )
 from .review import METRICS, prepare_ranking
 from .seeds import (
@@ -47,6 +47,11 @@ class ReactionChoicesRequired(ValueError):
     def __init__(self, steps):
         super().__init__("请确认可能的反应路径后继续。")
         self.steps = steps
+
+    @classmethod
+    def for_multichannel(cls, request, choices):
+        return cls([{"step": "reaction", "label": request, "equation": request,
+                     "choices": choices, "resume_multichannel": True}])
 
 
 class LiteratureTextsRequired(ValueError):
@@ -696,11 +701,13 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             measurements=None, assay=None, exploratory_models=False, seed_examples="", expression_host=None,
             reaction_choices=None, require_reaction_choices=False, *, sync_literature=True,
             require_literature=False, submitted_literature=None, skip_literature=False,
-            require_prediction_review=False, workflow="auto", r7_reranker=None):
+            require_prediction_review=False, workflow="auto", r7_reranker=None, confirmed_rhea=None):
     if workflow not in {"auto", "multichannel", "analysis"}:
         raise ValueError("未知工作流。请选择 auto、multichannel 或 analysis。")
     if r7_reranker not in {None, "r7"} and (workflow == "analysis" or (workflow == "auto" and reaction_choices)):
         raise ValueError("R7 重排需要多通道检索工作流。")
+    if confirmed_rhea is not None and (workflow == "analysis" or type(confirmed_rhea) is not int or confirmed_rhea < 1):
+        raise ValueError("请为四通道检索选择一个有效的 Rhea 编号。")
     if workflow != "analysis" and (workflow == "multichannel" or not reaction_choices):
         from .mining_ranking import DEFAULT_R7_RERANKER
         from .multichannel import execute_multichannel
@@ -718,13 +725,20 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                 return resolve_with_refresh(reaction, sync, record_retrieval)
             return resolve(reaction)
 
-        report = execute_multichannel(request, species, sync, resolve_target, record_retrieval,
-                                      strict=workflow == "multichannel",
-                                      reranker=DEFAULT_R7_RERANKER if r7_reranker is None else r7_reranker,
-                                      shortlist_limit=limit)
+        target = f"RHEA:{confirmed_rhea}" if confirmed_rhea else request
+        if confirmed_rhea:
+            record_retrieval("select_reaction", "ok", rhea_id=confirmed_rhea, input=request)
+        try:
+            report = execute_multichannel(target, species, sync, resolve_target, record_retrieval,
+                                          strict=workflow == "multichannel" or confirmed_rhea is not None,
+                                          reranker=DEFAULT_R7_RERANKER if r7_reranker is None else r7_reranker,
+                                          shortlist_limit=limit,
+                                          confirm_reaction=require_reaction_choices and confirmed_rhea is None)
+        except ReactionAmbiguous as error:
+            raise ReactionChoicesRequired.for_multichannel(request, error.choices) from error
         if report is not None:
             record_retrieval("run_progress", "working", progress=100, message="四通道检索与 R7 候选排序已汇总")
-            return {**report, "trace": retrieval_trace}
+            return {**report, "target_reaction": request, "trace": retrieval_trace}
         if r7_reranker not in {None, "r7"}:
             raise ValueError("当前反应未进入多通道检索，无法应用指定的 R7 重排策略。")
     reaction, inferred_weights, inferred_limit = interpret(request)
@@ -811,6 +825,11 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     plan = key, steps, route
     advance(8, "回查 Rhea 未匹配反应的 KEGG 记录")
     recover_reactions(steps, sync, record)
+    if (workflow == "auto" and require_reaction_choices and not references and not reaction_choices
+            and len(steps) == 1 and steps[0].get("seed_recoverable") and not steps[0].get("rhea")):
+        if choices := suggest_reactions(steps[0]["equation"]):
+            raise ReactionChoicesRequired.for_multichannel(request, choices)
+        raise ReactionNotFound(NO_REACTION_CONFIRMATION)
     advance(9, "核对各条反应的催化方向证据")
     selections = review_reaction_choices(steps, reaction_choices or {}, sync, record)
     apply_reaction_choices(steps, selections, record)

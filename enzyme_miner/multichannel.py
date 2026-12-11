@@ -98,10 +98,12 @@ def catalogue_name(index, text):
     return next(iter(matches), None)
 
 
-def plan_agent_target(request, species, index, inventory, config, resolver, *, strict):
+def plan_agent_target(request, species, index, inventory, config, resolver, *, strict, confirm_reaction=False):
     """Prepare an exact reaction identity independently of fingerprint and model availability."""
     from .drfp_index import resolve_query
-    from .reactions import ReactionCatalogUnavailable, ReactionNotFound
+    from .reactions import (
+        NO_REACTION_CONFIRMATION, ReactionAmbiguous, ReactionCatalogUnavailable, ReactionNotFound, suggest_reactions,
+    )
 
     text = request.strip()
     if not text:
@@ -115,14 +117,24 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
         try:
             plan = resolver(text)
         except (ReactionNotFound, ReactionCatalogUnavailable, ValueError) as error:
+            if confirm_reaction and isinstance(error, ReactionAmbiguous) and error.choices:
+                raise
             annotation_issue = str(error) or "Rhea 中未找到该反应。"
         else:
             if len(plan[1]) == 1 and plan[1][0].get("rhea"):
                 step = plan[1][0]
                 identifier = (step.get("rhea_url") or str(step["rhea"][0])).rsplit("/", 1)[-1]
+                if confirm_reaction and step.get("rhea_match") == "partial_equation":
+                    raise ReactionAmbiguous("请核对完整反应中补充的参与物。", [{
+                        "rhea_id": int(identifier), "record": step,
+                    }])
                 annotation_plan = plan
             else:
                 annotation_issue = "请输入一条具有唯一 Rhea 映射的反应。"
+        if confirm_reaction and not identifier and (choices := suggest_reactions(text)):
+            raise ReactionAmbiguous("请选择与输入相符的 Rhea 反应及方向。", choices)
+        if confirm_reaction and not identifier and strict:
+            raise ReactionNotFound(NO_REACTION_CONFIRMATION)
     if is_smiles or identifier:
         try:
             chemistry = resolve_query(index, text if is_smiles else f"RHEA:{identifier}")
@@ -248,7 +260,7 @@ def full_similarity(target, key, threshold, library, metadata, legacy_index):
 
 
 def execute_multichannel(request, species, online, resolver, emit, *, strict=False, reranker=DEFAULT_R7_RERANKER,
-                         shortlist_limit=None):
+                         shortlist_limit=None, confirm_reaction=False):
     """Return the evidence and R7 shortlist from the retrieval path used by `mine all`."""
     if reranker not in RERANKERS:
         raise ValueError("未知 R7 重排策略。")
@@ -261,7 +273,8 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         return None
     index = read_json(index_path) if index_path.is_file() else {"schema": 0, "reactions": []}
     inventory = structure_inventory(index_path)
-    planned = plan_agent_target(request, species, index, inventory, config, resolver, strict=strict)
+    planned = plan_agent_target(request, species, index, inventory, config, resolver, strict=strict,
+                                confirm_reaction=confirm_reaction)
     if planned is None:
         return None
     key, target = planned

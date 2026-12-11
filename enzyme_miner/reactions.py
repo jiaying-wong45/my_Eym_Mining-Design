@@ -110,6 +110,24 @@ COMMON_SEARCH_PARTICIPANTS = {
     "chebi:15377", "chebi:15378", "chebi:58349", "chebi:57783", "chebi:57540", "chebi:57945",
     "chebi:30616", "chebi:456216",
 }
+SUGAR_QUERY_NAMES = {
+    "木糖": "d-xylose", "d-木糖": "d-xylose",
+    "木酮糖": "d-xylulose", "d-木酮糖": "d-xylulose",
+    "果糖": "d-fructose", "d-果糖": "d-fructose", "fructose": "d-fructose",
+    "d-葡萄糖": "d-glucose", "xylose": "d-xylose", "xylulose": "d-xylulose",
+}
+SUGAR_FORMS = {
+    "glucose": "glucose", "glucopyranose": "glucose", "glucofuranose": "glucose",
+    "fructose": "fructose", "fructopyranose": "fructose", "fructofuranose": "fructose",
+    "xylose": "xylose", "xylopyranose": "xylose", "xylofuranose": "xylose",
+    "xylulose": "xylulose", "xylulopyranose": "xylulose", "xylulofuranose": "xylulose",
+    "galactose": "galactose", "galactopyranose": "galactose", "galactofuranose": "galactose",
+    "arabinose": "arabinose", "arabinopyranose": "arabinose", "arabinofuranose": "arabinose",
+}
+NO_REACTION_CONFIRMATION = (
+    "没有匹配到可确认的反应。请核对化合物全称、立体构型，"
+    "并补齐辅酶等参与物，也可填写有向 Rhea 编号或完整反应 SMILES。"
+)
 LITERATURE = json.loads(Path(__file__).with_name("literature_reactions.json").read_text(encoding="utf-8"))
 SPONTANEOUS_STEPS = {
     31068: ("2-酮-6-氨基己酸自发环化", "https://doi.org/10.3389/fmicb.2022.842804"),
@@ -360,7 +378,32 @@ def verified_catalog(filename="rhea-reactions.tsv"):
     return load_catalog(file, checksum)
 
 
-def match_catalog(text, filename, *, reference_ids=()):
+@lru_cache(maxsize=8192)
+def sugar_parent(name):
+    match = re.fullmatch(r"(?:alpha-|beta-)?([dl])-([a-z]+)", name)
+    if match and (parent := SUGAR_FORMS.get(match[2])):
+        return f"{match[1]}-{parent}"
+    return name
+
+
+def suggest_reactions(text):
+    """Find catalogued alternatives for a single equation without assuming a chemical form."""
+    try:
+        lhs, arrow, rhs = equation_parts(text)
+    except ValueError:
+        return []
+    if separate_equations(text):
+        return []
+    lhs, rhs = [[(count, SUGAR_QUERY_NAMES.get(name, name)) for count, name in side] for side in (lhs, rhs)]
+    if any(all(name in COMMON_SEARCH_PARTICIPANTS for _, name in side) for side in (lhs, rhs)):
+        return []
+    try:
+        return match_catalog(text, "rhea-reactions.tsv", suggestion_query=(lhs, arrow, rhs))
+    except ReactionCatalogUnavailable:
+        return []
+
+
+def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None):
     catalog = verified_catalog(filename)
     path = RAW / "rhea-directions.tsv"
     groups, by_direction = direction_groups(path, path.stat().st_mtime_ns if path.is_file() else None)
@@ -383,6 +426,29 @@ def match_catalog(text, filename, *, reference_ids=()):
             and master in groups else None,
             "opposite_rhea_id": groups[master][1 - direction] if direction in (0, 1) and master in groups else None,
         }
+
+    if suggestion_query is not None:
+        lhs, arrow, rhs = suggestion_query
+        choices = []
+        for master, (equation, _, left, right) in catalog.items():
+            if master not in groups:
+                continue
+            for direction, source_left, source_right in ((0, left, right), (1, right, left)):
+                a = match_side(lhs, [(count, names | {sugar_parent(name) for name in names}) for count, names in source_left])
+                if a is None:
+                    continue
+                b = match_side(rhs, [(count, names | {sugar_parent(name) for name in names}) for count, names in source_right])
+                if b is None or len(set(a[0] + b[0])) != 1:
+                    continue
+                missing = a[1] + b[1]
+                if any(not names & COMMON_SEARCH_PARTICIPANTS for names in missing):
+                    continue
+                selected_direction = 2 if arrow in BOTH else direction
+                selected = groups[master][selected_direction]
+                choices.append({"rhea_id": selected, "catalog_equation": equation, "reverse_lookup": direction == 1,
+                                "record": describe(master, selected, selected_direction, missing, "suggestion")})
+        return sorted({option["rhea_id"]: option for option in choices}.values(),
+                      key=lambda option: (option["record"]["unprovided_participants"], option["rhea_id"]))
 
     direct = RHEA_ID.fullmatch(text.strip())
     if direct:

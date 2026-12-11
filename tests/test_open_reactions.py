@@ -15,6 +15,7 @@ from enzyme_miner.discovery import expand_analogy, publication_leads
 from enzyme_miner.pipeline import load_fasta, ncbi_fasta_description, read_candidate, resolve, unmatched_step
 from enzyme_miner.reactions import (
     ReactionNotFound, equation_parts, find_literature, find_reaction, lookup_filename, lookup_query, normalize,
+    suggest_reactions,
 )
 from enzyme_miner.review import explain_combination, group_score_ranges, prepare_ranking, ranked_combinations, reaction_links
 from enzyme_miner.residues import annotate_sequence_sites, prepare_sites, residue_gate_priority, review_structure_sites
@@ -78,6 +79,22 @@ class OpenReactionTests(unittest.TestCase):
         self.assertEqual(equation_parts(printed), equation_parts(canonical))
         self.assertEqual(normalize("UDP-α-D-glucose"), normalize("UDP-alpha-D-glucose"))
         self.assertNotEqual(normalize("α-D-glucose"), normalize("β-D-glucose"))
+
+    def test_reaction_suggestions_preserve_direction_and_explicit_stereochemistry(self):
+        catalog = {
+            22816: ("alpha-D-xylose = alpha-D-xylulofuranose", "EC:5.3.1.5",
+                    [(1, {"alpha-d-xylose"})], [(1, {"alpha-d-xylulofuranose"})]),
+        }
+        directions = {22816: (22817, 22818, 22819)}
+        with (patch("enzyme_miner.reactions.verified_catalog", return_value=catalog),
+              patch("enzyme_miner.reactions.direction_groups", return_value=(directions, {}))):
+            result, = suggest_reactions("D-木糖 → D-木酮糖")
+            self.assertEqual(result["rhea_id"], 22817)
+            self.assertEqual(result["record"]["ec"], ["5.3.1.5"])
+            self.assertEqual(suggest_reactions("D-xylulose -> D-xylose")[0]["rhea_id"], 22818)
+            self.assertEqual(suggest_reactions("D-xylose <=> D-xylulose")[0]["rhea_id"], 22819)
+            self.assertEqual(suggest_reactions("L-xylose -> D-xylulose"), [])
+            self.assertEqual(suggest_reactions("beta-D-xylose -> D-xylulose"), [])
 
     def test_identifiers_and_reverse_direction(self):
         self.assertEqual(resolve("CHEBI:4167 + CHEBI:30616 -> D-glucose 6-phosphate + ADP")[0], "rhea_17826")

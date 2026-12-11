@@ -1,0 +1,77 @@
+{
+  "entrypoint": "app.py Streamlit widget submission",
+  "input_confirmation": [
+    {
+      "input": "D-木糖 → D-木酮糖",
+      "offered": 22817,
+      "status": "confirmed_and_dispatched",
+      "inference": "cache_only"
+    },
+    {
+      "input": "葡萄糖 -> 果糖",
+      "offered": 28547,
+      "status": "awaiting_confirmation"
+    },
+    {
+      "input": "乙醇 -> 乙酸",
+      "status": "unresolved_with_guidance"
+    }
+  ],
+  "verified_ranked_run": {
+    "input": "D-glucono-1,5-lactone -> D-gluconate",
+    "confirmed": 10441,
+    "run_id": "3e6fa99d90ce444788fc76271d85cb5b",
+    "candidate_count": 17,
+    "requested_reranker": "adaptive",
+    "applied_reranker": "r7",
+    "adaptive_fallback": null,
+    "shortlist": [
+      {
+        "rank": 1,
+        "accession": "O34940"
+      },
+      {
+        "rank": 2,
+        "accession": "P38235"
+      },
+      {
+        "rank": 3,
+        "accession": "Q8NME4"
+      },
+      {
+        "rank": 4,
+        "accession": "F4H1P3"
+      },
+      {
+        "rank": 5,
+        "accession": "P42106"
+      },
+      {
+        "rank": 6,
+        "accession": "O32226"
+      },
+      {
+        "rank": 7,
+        "accession": "Q8NL87"
+      },
+      {
+        "rank": 8,
+        "accession": "O07571"
+      },
+      {
+        "rank": 9,
+        "accession": "F4H477"
+      },
+      {
+        "rank": 10,
+        "accession": "F4H5E3"
+      }
+    ],
+    "reused_ezhit_scores": 18050
+  },
+  "unit_tests": {
+    "passed": 187,
+    "skipped": 3,
+    "failed": 0
+  }
+}

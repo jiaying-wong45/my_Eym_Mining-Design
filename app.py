@@ -898,7 +898,9 @@ def show_search_history(username, run_number):
 
 def show_reaction_choices(request):
     st.subheader("选择反应路径")
-    st.caption(f"本次输入 · {request['options']['request']}。请为每个存在多条记录的步骤选一条反应。")
+    multichannel = any(step.get("resume_multichannel") for step in request["items"])
+    st.caption("请核对底物、产物、构型和方向。确认后继续四通道检索。" if multichannel
+               else "请为每个待确认的步骤选择一条反应。")
     selected = {}
     with st.form(f"reaction_choices_{request['key']}"):
         for step in request["items"]:
@@ -907,7 +909,9 @@ def show_reaction_choices(request):
                 rhea_id = option["rhea_id"]
                 evidence = option.get("direction_evidence", {})
                 support = " · 有人工审核的同方向酶注释" if evidence.get("accessions") else ""
-                labels[rhea_id] = f"RHEA:{rhea_id} · {option['record']['equation']}{support}"
+                record = option["record"]
+                ec = f" · EC {', '.join(record['ec'])}" if record.get("ec") else ""
+                labels[rhea_id] = f"RHEA:{rhea_id} · {record['equation']}{ec}{support}"
             key = f"reaction_choice_{request['key']}_{step['step']}"
             select = st.radio if len(labels) <= 5 else st.selectbox
             selected[step["step"]] = select(step["label"], tuple(labels), index=None, format_func=labels.__getitem__, key=key)
@@ -1202,7 +1206,10 @@ if view == "task":
                 options = dict(followup["options"])
                 materials = dict(followup["materials"])
                 if selected is not None:
-                    options["reaction_choices"] = {**options.get("reaction_choices", {}), **selected}
+                    if any(step.get("resume_multichannel") for step in followup["items"]):
+                        options["confirmed_rhea"] = selected["reaction"]
+                    else:
+                        options["reaction_choices"] = {**options.get("reaction_choices", {}), **selected}
                 elif supplied is not None:
                     attachments, skip = supplied
                     materials.update(attachments)
