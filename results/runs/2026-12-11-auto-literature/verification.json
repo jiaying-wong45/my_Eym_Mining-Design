@@ -1,0 +1,112 @@
+{
+  "date_shanghai": "2026-12-11",
+  "scoped_live_article_check": {
+    "title": "A circuitous route for in vitro multi-enzyme cascade production of cytidine triphosphate to overcome the thermodynamic bottleneck.",
+    "pmid": "38647971",
+    "doi": "10.1186/s40643-023-00724-6",
+    "accession": "O67353",
+    "source": "公开全文",
+    "status": "context_insufficient",
+    "provider": "PubMed Central",
+    "reported_sites": [
+      {
+        "position": 34,
+        "reference": "R",
+        "reported_residue": "G"
+      },
+      {
+        "position": 262,
+        "reference": "R",
+        "reported_residue": "H"
+      },
+      {
+        "position": 19,
+        "reference": "I",
+        "reported_residue": "T"
+      }
+    ],
+    "direction_check": "符合本步方向"
+  },
+  "original_ctp_task_rerun": {
+    "elapsed_seconds": 333.54,
+    "literature_mode": "query_only",
+    "pending": "prediction",
+    "ranking_count": null,
+    "candidate_entries_total": 510,
+    "per_step": [
+      {
+        "step": "cda",
+        "candidate_count": 76,
+        "sites": []
+      },
+      {
+        "step": "nk",
+        "candidate_count": 88,
+        "sites": [
+          "A220",
+          "H117",
+          "H252"
+        ]
+      },
+      {
+        "step": "umpk",
+        "candidate_count": 89,
+        "sites": [
+          "D146",
+          "D159",
+          "D174",
+          "D77",
+          "R117",
+          "R62"
+        ]
+      },
+      {
+        "step": "ndk",
+        "candidate_count": 83,
+        "sites": []
+      },
+      {
+        "step": "ctps",
+        "candidate_count": 89,
+        "sites": [
+          "I19",
+          "R262",
+          "R34"
+        ]
+      },
+      {
+        "step": "ppk",
+        "candidate_count": 85,
+        "sites": [
+          "L35",
+          "T144"
+        ]
+      }
+    ],
+    "literature_review_counts": {
+      "reaction_missing": 13,
+      "unavailable": 2,
+      "direction_unconfirmed": 6,
+      "reference_missing": 22,
+      "verified": 2,
+      "context_insufficient": 1
+    },
+    "user_visible_review_entries": 11,
+    "missing_public_text": [
+      "10.1007/bf03030494",
+      "10.5352/jls.2003.13.6.856"
+    ],
+    "unrelated_regression_examples_found": 0
+  },
+  "streamlit_wiring_smoke": {
+    "uses_query_only": true,
+    "requires_uploaded_literature": false,
+    "displayed_candidate_result_from_fixture": true
+  },
+  "unittest": {
+    "collected": 207,
+    "passed": 204,
+    "skipped": 3,
+    "failed": 0
+  }
+}

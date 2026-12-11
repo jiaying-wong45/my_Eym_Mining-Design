@@ -280,7 +280,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                          shortlist_limit=None, confirm_reaction=False, review_references=None,
                          structure_review_required=False, supplied_structure=None, confirmation=None,
                          evaluate_properties=False, expression_host=None, weights=None, submitted_literature=None,
-                         candidate_lookup_online=False):
+                         candidate_lookup_online=False, literature_lookup_online=False):
     """Return the evidence and R7 shortlist from the retrieval path used by `mine all`."""
     if reranker not in RERANKERS:
         raise ValueError("未知 R7 重排策略。")
@@ -393,7 +393,8 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     try:
         retained, screening = screen_candidates(union, examples, annotation_step, PROPERTIES,
                                                 submitted_literature=submitted_literature,
-                                                structure_lookup_online=candidate_lookup_online)
+                                                structure_lookup_online=candidate_lookup_online,
+                                                literature_lookup_online=literature_lookup_online)
     except CHANNEL_ERRORS as error:
         retained, screening = union, {"status": "failed", "reason": str(error), "excluded": [], "retained_count": len(union)}
     mining["screening"] = screening

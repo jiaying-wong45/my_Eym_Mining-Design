@@ -4,13 +4,14 @@ import hashlib
 import json
 import re
 from collections import Counter
+from functools import lru_cache
 from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import quote, urlencode
 from xml.etree import ElementTree
 
 from .reactions import ALIASES, COMMON_SEARCH_PARTICIPANTS, equation_parts
-from .sources import EPMC, RAW, digest, fetch
+from .sources import EPMC, QUERY_ONLY, RAW, digest, fetch
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 EFETCH = EUTILS + "efetch.fcgi?"
@@ -25,7 +26,7 @@ AMINO_ACIDS = dict(zip(
     "ACDEFGHIKLMNPQRSTVWY", strict=True,
 ))
 SITE = re.compile(r"\b(" + "|".join(AMINO_ACIDS) + r")[\s-]*(\d{1,5})\b", re.I)
-VARIANT = re.compile(r"\b([ACDEFGHIKLMNPQRSTVWY])(\d{1,5})[ACDEFGHIKLMNPQRSTVWY]\b")
+VARIANT = re.compile(r"\b([ACDEFGHIKLMNPQRSTVWY])(\d{1,5})([ACDEFGHIKLMNPQRSTVWY])\b")
 CONVERSION = re.compile(r"\b(?:convert\w*|conversion|cataly[sz]\w*|oxidi[sz]\w*|oxidation|reduc\w*|"
                         r"hydroly[sz]\w*|hydrolysis|deamin\w*|transform\w*)\b", re.I)
 FORMATION = re.compile(r"\b(?:produc\w*|form(?:s|ed|ation|ing)?|generat\w*|yield\w*|synthesi[sz]\w*|synthesis)\b", re.I)
@@ -58,10 +59,20 @@ def paper_ids(row):
     ) if re.fullmatch(pattern, value := str(row.get(kind) or "").strip().casefold()))
 
 
+@lru_cache(maxsize=24)
+def online_literature_text(url):
+    from .compatibility.inputs import pull_interactive
+
+    body, _ = pull_interactive(url, "application/json, application/xml, text/xml, text/html")
+    if len(body) > 10_000_000:
+        raise ValueError("Literature response exceeds the single-record size limit.")
+    return body.decode("utf-8-sig")
+
+
 def read_snapshot(filename, url, sync):
     path = RAW / filename
     try:
-        if sync:
+        if sync and sync != QUERY_ONLY:
             fetch(filename, [url], "Public literature text and metadata; applicable article terms apply", timeout=15)
         meta = json.loads(path.with_name(path.name + ".meta.json").read_text(encoding="utf-8"))
         if (meta.get("requested_url") == url and path.stat().st_size <= 10_000_000
@@ -69,6 +80,11 @@ def read_snapshot(filename, url, sync):
             return path.read_text(encoding="utf-8")
     except (OSError, ValueError, AttributeError):
         pass
+    if sync == QUERY_ONLY:
+        try:
+            return online_literature_text(url)
+        except (OSError, ValueError):
+            pass
     return None
 
 
@@ -89,8 +105,15 @@ def europe_pmc_records(query, sync):
 
 def article_records(identifiers, sync):
     records = {}
+    if sync == QUERY_ONLY:
+        pmids = {value for kind, value in identifiers if kind == "pmid"}
+        for row in pubmed_records(pmids, sync, include_metadata=True).values():
+            for identity in paper_ids(row):
+                records[identity] = row
+        dois = {value for kind, value in set(identifiers) - records.keys() if kind == "doi"}
+        records.update(pubmed_doi_records(dois, sync))
     # A single article can appear under both identifiers or several search goals.
-    identifiers = sorted(identifiers)
+    identifiers = sorted(set(identifiers) - records.keys()) if sync == QUERY_ONLY else sorted(identifiers)
     for start in range(0, len(identifiers), 20):
         batch = identifiers[start:start + 20]
         query = " OR ".join(
@@ -108,18 +131,26 @@ def article_records(identifiers, sync):
         merged = {**record, **fallback}
         for identifier in paper_ids(merged):
             records[identifier] = merged
-    unresolved_dois = [value for kind, value in identifiers if kind == "doi"
-                       and not any(records.get((kind, value), {}).get(field)
-                                   for field in ("abstractText", "pmid", "pmcid"))]
+    if sync != QUERY_ONLY:
+        unresolved_dois = {value for kind, value in identifiers if kind == "doi"
+                           and not any(records.get((kind, value), {}).get(field)
+                                       for field in ("abstractText", "pmid", "pmcid"))}
+        for key, row in pubmed_doi_records(unresolved_dois, sync).items():
+            records[key] = {**records.get(key, {}), **row}
+    return records
+
+
+def pubmed_doi_records(dois, sync):
+    matches = {}
+    unresolved_dois = sorted(dois)
     for start in range(0, len(unresolved_dois), 20):
         batch = unresolved_dois[start:start + 20]
         terms = [f'"{doi}"[AID]' for doi in batch]
         for row in pubmed_search_records(terms, "dois", sync):
             doi = dict(paper_ids(row)).get("doi")
             if doi in batch:
-                key = ("doi", doi)
-                records[key] = {**records.get(key, {}), **row}
-    return records
+                matches["doi", doi] = row
+    return matches
 
 
 def pubmed_records(pmids, sync, *, include_metadata=False):
@@ -191,11 +222,11 @@ def open_article(record, sync):
     if not re.fullmatch(r"PMC\d+", pmcid or ""):
         return "", ""
     sources = []
-    if record.get("isOpenAccess") == "Y":
+    if record.get("isOpenAccess") == "Y" and sync != QUERY_ONLY:
         sources.append((f"site_review_{pmcid}.xml", EPMC + f"{pmcid}/fullTextXML", "Europe PMC"))
     query = urlencode({"db": "pmc", "id": pmcid[3:], "retmode": "xml"})
     sources.append((f"site_review_{pmcid}_ncbi.xml", EFETCH + query, "PubMed Central"))
-    if not record.get("isOpenAccess"):
+    if record.get("isOpenAccess") != "Y" or sync == QUERY_ONLY:
         sources.append((f"site_review_{pmcid}.xml", EPMC + f"{pmcid}/fullTextXML", "Europe PMC"))
     for filename, url, provider in sources:
         root = read_xml(filename, url, sync)
@@ -578,6 +609,44 @@ def has_participants(text, groups, opposing=()):
     ) for group in groups)
 
 
+def reference_names(seed):
+    names = {searchable(value) for value in [seed["accession"], seed.get("name"), *seed.get("gene_names", ()),
+                                           *seed.get("literature_names", ())]
+             if value}
+    words = searchable(seed.get("name") or "").split()
+    if 3 <= len(words) <= 8:
+        names.add("".join(word[0] for word in words))
+    return {name for name in names if len(name) >= 3}
+
+
+def relevant_literature_lead(paper, seed, sides):
+    text = f" {title_key(' '.join((paper.get('title') or '', paper.get('abstract') or '')))} "
+    return any(f" {name} " in text for name in reference_names(seed)) or (
+        bool(sides) and all(has_participants(text, side) for side in sides)
+    )
+
+
+def reported_variants(text, seed):
+    """Report explicitly identified experimental variants as contextual site evidence."""
+    sequence = seed["sequence"]
+    names = reference_names(seed)
+    found = {}
+    for passage in text.splitlines():
+        normalized = f" {title_key(passage)} "
+        if not any(f" {name} " in normalized for name in names):
+            continue
+        if not re.search(r"\b(?:mutants?|variants?|mutagenesis)\b", normalized):
+            continue
+        if not re.search(r"\b(?:measur\w*|assay\w*|kinetic\w*|inhibit\w*|activity|thermostability|half life)\b",
+                         normalized):
+            continue
+        for reference, number, alternate in VARIANT.findall(passage):
+            position = int(number)
+            if 1 <= position <= len(sequence) and sequence[position - 1] == reference and reference != alternate:
+                found[position, alternate] = {"position": position, "reference": reference, "reported_residue": alternate}
+    return list(found.values())
+
+
 def directed_passages(text):
     for sentence in re.split(r"(?<=[.!?。！？])\s+|[;；\n]+|\b(?:but|whereas|however)\b", text, flags=re.I):
         if UNCONFIRMED.search(sentence):
@@ -600,10 +669,7 @@ def inspect_text(text, seed, sides, *, cited):
     normalized = f" {searchable(cleaned)} "
     accession = searchable(seed["accession"])
     organism = searchable(" ".join((seed.get("organism") or "").split()[:2]))
-    names = {searchable(value) for value in [seed.get("name"), *seed.get("gene_names", ())] if value}
-    words = searchable(seed.get("name") or "").split()
-    if 3 <= len(words) <= 8:
-        names.add("".join(word[0] for word in words))
+    names = reference_names(seed) - {accession}
     known_organism = organism and f" {organism} " in normalized
 
     def names_reference(passage):
@@ -631,7 +697,7 @@ def inspect_text(text, seed, sides, *, cited):
         return "opposite_direction" if opposite else "direction_unconfirmed"
     sequence = seed["sequence"]
     positions = [(AMINO_ACIDS[aa.casefold()], int(index)) for aa, index in SITE.findall(cleaned)]
-    positions.extend((aa, int(index)) for aa, index in VARIANT.findall(cleaned))
+    positions.extend((aa, int(index)) for aa, index, _ in VARIANT.findall(cleaned))
     if any(1 <= index <= len(sequence) and sequence[index - 1] == aa for aa, index in positions):
         return "context_insufficient"
     return "site_missing"
@@ -642,6 +708,14 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
     cited = set()
     verified = set()
     indexed_details = {}
+    sides = reaction_terms(step)
+    explicit_citations = {("pmid", str(item["id"])) for reaction in seed.get("reactions", ())
+                          if set(reaction.get("rhea_master", ())) & set(step.get("rhea", ()))
+                          for item in reaction.get("evidence", ())
+                          if item.get("source") == "PubMed" and item.get("id")}
+    case_references = step.get("site_reference_accessions") or ()
+    if (doi := step.get("case_literature_doi")) and (not case_references or seed["accession"] in case_references):
+        explicit_citations.add(("doi", doi.casefold()))
     for entry in entries:
         screening_sites = [site for site in entry["sites"] if site["mode"] in {"retain", "prioritize"}]
         literature = entry["literature"]
@@ -652,6 +726,11 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
             for paper in group:
                 identifiers = paper_ids(paper)
                 title = title_key(paper.get("title"))
+                if (sync == QUERY_ONLY and (group is entry["database_papers"] or group is literature["papers"])
+                        and not explicit_citations.intersection(identifiers)
+                        and not (submitted and literature_key(paper) in submitted)
+                        and not relevant_literature_lead(paper, seed, sides)):
+                    continue
                 if identifiers or title:
                     candidates.setdefault(identifiers[0] if identifiers else ("title", title), paper)
                 source.update(identifiers)
@@ -683,6 +762,7 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
             record = {**record, "pmcid": details["pmcid"], "isOpenAccess": details.get("isOpenAccess")}
         papers_by_key[key] = record
     missing = [paper for key, paper in candidates.items() if not papers_by_key[key].get("abstractText")
+               and not (sync == QUERY_ONLY and (paper_ids(paper) or papers_by_key[key].get("pmcid")))
                and not set(paper_ids(paper)).intersection(verified)]
     for key, recovered in title_records(missing, sync).items():
         papers_by_key[key] = {**papers_by_key[key], **{field: value for field, value in recovered.items() if value}}
@@ -696,7 +776,6 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
     recovered_pmids = {row["pmid"] for row in papers_by_key.values()
                        if row.get("pmid") and ("pmid", row["pmid"]) not in records and not row.get("abstractText")}
     fallback = pubmed_records(recovered_pmids, sync)
-    sides = reaction_terms(step)
     reviewed = []
     missing_text = []
     seen = set()
@@ -739,7 +818,10 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
                 source, provider = "专利摘要", "Google Patents"
         if not (has_verified_evidence or abstract or body):
             identifier_doi = dict(paper_ids({"doi": doi})).get("doi")
-            if text := openalex_text(identifier_doi, sync):
+            if sync == QUERY_ONLY and identifier_doi:
+                if text := crossref_by_doi(identifier_doi, sync).get("abstract"):
+                    abstract, source, provider = text, "摘要", "Crossref"
+            elif text := openalex_text(identifier_doi, sync):
                 abstract, source, provider = text, "索引文本", "OpenAlex"
             elif identifier_doi and (text := crossref_by_doi(identifier_doi, sync).get("abstract")):
                 abstract, source, provider = text, "摘要", "Crossref"
@@ -760,9 +842,13 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
             **citation, "accession": seed["accession"], "source": source, "status": status, "provider": provider,
             **({"patent_number": patent} if patent else {}),
         })
+        if status in {"verified", "site_missing", "context_insufficient"} and (variants := reported_variants(
+            f"{abstract}\n{body}", seed
+        )):
+            reviewed[-1]["reported_sites"] = variants
         if status in MISSING_TEXT:
             missing_text.append((reviewed[-1], linked))
-    indexed_texts = openaire_texts((row for row, _ in missing_text), sync)
+    indexed_texts = {} if sync == QUERY_ONLY else openaire_texts((row for row, _ in missing_text), sync)
     unresolved = []
     for row, linked in missing_text:
         doi = dict(paper_ids(row)).get("doi")
@@ -781,7 +867,11 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
             if body:
                 status = inspect_text(f"{row['title']}\n{body}", seed, sides, cited=linked)
                 row.update(source="公开全文", status=status, provider=provider)
+                if status in {"site_missing", "context_insufficient"} and (variants := reported_variants(body, seed)):
+                    row["reported_sites"] = variants
                 continue
+        if sync == QUERY_ONLY:
+            continue
         doi = dict(paper_ids(row)).get("doi")
         indexed = semantic_scholar_record(doi, row["title"], sync)
         abstract = indexed.get("abstract")

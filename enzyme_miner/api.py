@@ -12,7 +12,7 @@ from starlette.routing import Route
 from .agent import ReactionChoicesRequired, execute
 from .mining_ranking import DEFAULT_R7_RERANKER
 from .reactions import ReactionDetailsRequired, ReactionNotFound
-from .sources import CASES
+from .sources import CASES, QUERY_ONLY
 
 
 class ResearchRequest(BaseModel):
@@ -63,7 +63,7 @@ async def research(http: Request):
         result = await run_in_threadpool(
             execute, query.reaction_input(), query.limit, query.similarity, query.species, query.weights,
             sync=False, seed_examples=query.seed_examples, exploratory_models=query.exploratory_models,
-            sync_literature=False, workflow=query.workflow, reaction_lookup_online=True, candidate_lookup_online=True,
+            sync_literature=QUERY_ONLY, workflow=query.workflow, reaction_lookup_online=True, candidate_lookup_online=True,
             r7_reranker=query.r7_reranker if "r7_reranker" in query.model_fields_set else None,
             require_reaction_choices=True, confirmed_rhea=query.confirmed_rhea, reaction_choices=query.reaction_choices,
             reaction_structure=query.reaction_structure, allow_partial_structure=query.allow_partial_structure,

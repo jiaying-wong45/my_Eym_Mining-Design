@@ -8,9 +8,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlencode
 
-from .literature_review import PATENT_URL, paper_ids, review_counts, verify_papers
+from .literature_review import PATENT_URL, paper_ids, read_snapshot, review_counts, verify_papers
 from .seeds import passes_homology
-from .sources import EPMC, RAW, digest, fetch
+from .sources import EPMC, QUERY_ONLY, RAW, digest, fetch
 from .structures import EXPERIMENTAL_PDB
 
 PROFILES = json.loads(Path(__file__).with_name("residue_profiles.json").read_text(encoding="utf-8"))
@@ -114,21 +114,35 @@ def literature_snapshot(name, urls, sync):
     path = RAW / name
     metadata = path.with_name(path.name + ".meta.json")
     failure = "not_cached"
-    if sync:
+    if sync == QUERY_ONLY:
+        sources = [(url, False) for url in urls] + [(url, QUERY_ONLY) for url in urls]
+        for source, mode in sources:
+            if content := read_snapshot(name, source, mode):
+                try:
+                    doc = json.loads(content)
+                except ValueError:
+                    continue
+                if isinstance(doc, dict) and ("resultList" in doc or "message" in doc):
+                    break
+        else:
+            return {"status": "source_unavailable", "papers": []}
+    elif sync:
         downloaded = fetch(path.name, urls, "Europe PMC or Crossref bibliographic metadata", timeout=12)
         failure = "source_unavailable" if "errors" in downloaded else "invalid_snapshot"
-    if not path.is_file() or not metadata.is_file():
-        return {"status": failure, "papers": []}
-    try:
-        receipt = json.loads(metadata.read_text(encoding="utf-8"))
-        if receipt.get("requested_url") not in urls or receipt.get("sha256") != digest(path):
+    if sync != QUERY_ONLY:
+        if not path.is_file() or not metadata.is_file():
+            return {"status": failure, "papers": []}
+        try:
+            receipt = json.loads(metadata.read_text(encoding="utf-8"))
+            source = receipt.get("requested_url")
+            if source not in urls or receipt.get("sha256") != digest(path):
+                return {"status": "invalid_snapshot", "papers": []}
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
             return {"status": "invalid_snapshot", "papers": []}
-        doc = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {"status": "invalid_snapshot", "papers": []}
     if not isinstance(doc, dict):
         return {"status": "invalid_snapshot", "papers": []}
-    if receipt["requested_url"].startswith(EPMC):
+    if source.startswith(EPMC):
         rows = doc.get("resultList", {}).get("result")
         provider = "Europe PMC"
     else:
@@ -146,7 +160,7 @@ def literature_snapshot(name, urls, sync):
                    "abstract": row.get("abstract"), "type": row.get("type")}
                   for row in rows if row.get("title") and row.get("type") not in NON_ARTICLE_TYPES]
     return {"status": "ok" if papers else "no_records", "provider": provider, "papers": papers,
-            "source": receipt["requested_url"], "snapshot": path.name}
+            "source": source, "snapshot": path.name if sync != QUERY_ONLY else None}
 
 
 def literature_links(screen):
@@ -262,6 +276,9 @@ def prepare_sites(step, goals, sync, *, reference_basis=None, advisory_only=Fals
                          if site["mode"] != "contextual" or "adverse" in site
                          else site for site in sites]
             citations = list(seed.get("literature_citations", ()))
+            if sync == QUERY_ONLY and accession in step.get("site_reference_accessions", ()):
+                if (doi := step.get("case_literature_doi")) and not any(paper.get("doi") == doi for paper in citations):
+                    citations.append({"title": doi, "doi": doi})
             indexed = {paper.get("pmid") for paper in citations}
             citations.extend({"title": f"UniProt 反应注释引用的 PubMed 记录 {pmid}", "pmid": pmid}
                              for pmid in seed.get("pubmed", ()) if pmid not in indexed)
@@ -283,6 +300,8 @@ def prepare_sites(step, goals, sync, *, reference_basis=None, advisory_only=Fals
     if step.get("equation"):
         for seed in step["seed_records"]:
             if selected_entries := by_accession.get(seed["accession"]):
+                if profile := verified_site_profile(step, seed):
+                    seed = {**seed, "literature_names": profile.get("search_names", ())}
                 paper_review.extend(verify_papers(step, seed, selected_entries, sync, submitted=submitted_literature))
         checked_direction = {(row["accession"], identity) for row in paper_review
                              if row["status"] in {"verified", "site_missing", "context_insufficient"}

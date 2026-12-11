@@ -33,6 +33,7 @@ from enzyme_miner.review import (
     METRIC_LABELS, REACTION_EVIDENCE_LABELS, coverage_counts, participating_sites,
     predicted_value, prediction_gaps, prediction_missing_reason,
 )
+from enzyme_miner.sources import QUERY_ONLY
 from enzyme_miner.structures import PDBE_STATUS_LABELS
 from enzyme_miner.swiss import SWISS_STATUS_LABELS
 from enzyme_miner.template_model import TEMPLATE_STATUS_LABELS
@@ -265,7 +266,20 @@ def show_literature_sites(screen):
                        "用参考酶的实验结构叠合候选结构，核对关键位点及其邻近 Cα。")
         if checks.get("direct_evidence_exception"):
             st.caption(f"{checks['direct_evidence_exception']} 条候选有目标反应的直接实验依据，照常参与排序。")
-    if reviews := screen.get("paper_review"):
+    reviews = screen.get("paper_review") or []
+    if screen.get("online") == QUERY_ONLY:
+        reviews = [row for row in reviews
+                   if row["status"] not in {"reference_missing", "reaction_missing", "organism_only_lead"}]
+    if reviews:
+        reported = [
+            {"参考酶": row["accession"], "参考位点": f"{site['reference']}{site['position']}",
+             "论文变体残基": site["reported_residue"], "原文链接": paper_url(row)}
+            for row in reviews for site in row.get("reported_sites", ())
+        ]
+        if reported:
+            st.markdown("**公开文献报道的变体位点**")
+            st.caption("这些位点的参考残基与参考序列吻合，供后续复核。")
+            st.dataframe(reported, hide_index=True, column_config={"原文链接": st.column_config.LinkColumn()})
         st.markdown("**文献核验记录**")
         st.dataframe([
             {"参考酶": row["accession"], "论文": row["title"], "核验材料": row["source"] or "未取得文本",
@@ -274,7 +288,7 @@ def show_literature_sites(screen):
             for row in reviews
         ], hide_index=True, height=285, alt="逐篇核验参考酶、反应方向和关键位点的结果",
             column_config={"原文链接": st.column_config.LinkColumn()})
-    elif papers := list(literature_links(screen)):
+    elif screen.get("online") != QUERY_ONLY and (papers := list(literature_links(screen))):
         st.markdown("**可查阅的文献线索**")
         st.dataframe([
             {"参考酶": f"{item['seed']}（{item['accession']}）", "论文": item["title"],
@@ -1065,10 +1079,10 @@ def uploaded_literature_text(upload):
 
 
 def show_literature_choices(request):
-    st.subheader("补充文献后继续筛选")
-    st.caption("智能体已自动查找可读摘要和正文。下表只列出仍缺少可核验文本的文献，可重新检查，也可跳过。")
+    st.subheader("可选补充文献")
+    st.caption("智能体会自动核对公开摘要和正文。你也可以附上手头的材料。")
     show_literature_list(request["items"])
-    if st.button("重新检查文献", key=f"retry_literature_{request['key']}"):
+    if st.button("自动查询并继续筛选", key=f"retry_literature_{request['key']}"):
         return {}, False
     inputs = []
     with st.form(f"literature_followup_{request['key']}"):
@@ -1080,7 +1094,7 @@ def show_literature_choices(request):
                 upload = st.file_uploader("上传 PDF 或 TXT", type=["pdf", "txt"], key=f"literature_file_{key}")
                 inputs.append((paper, excerpt.strip(), upload))
         send = st.form_submit_button("提交材料并继续筛选", type="primary")
-        skip = st.form_submit_button("不查，直接继续筛选")
+        skip = st.form_submit_button("继续筛选")
     if skip:
         return {}, True
     if not send:
@@ -1189,8 +1203,8 @@ def analyze_task(options, materials, *, prediction_checkpoint=None, prediction_s
             else:
                 local_options = {**options, "sync": False, "reaction_lookup_online": True,
                                  "protein_lookup_online": True, "candidate_lookup_online": True}
-                completed = execute(**local_options, emit=emit, require_reaction_choices=True, sync_literature=False,
-                                    require_literature=True, submitted_literature=materials,
+                completed = execute(**local_options, emit=emit, require_reaction_choices=True,
+                                    sync_literature=QUERY_ONLY, submitted_literature=materials,
                                     require_prediction_review=True)
         except BaseException as error:
             updates.put(("error", error))
@@ -1446,12 +1460,13 @@ else:
         elif view == "results":
             show_result_summary(result, result_options)
             if papers := pending_literature(result["steps"]):
-                with st.expander(f"可补充的文献（{len(papers)} 篇）", expanded=True):
+                with st.expander(f"仍缺公开文本的相关文献（{len(papers)} 篇）"):
                     show_literature_list(papers)
-                    if st.button("自动重新查找文献并筛选"):
+                    retry = st.button("自动重新查找文献并筛选")
+                    if retry or st.button("补充手头文献"):
                         options = {key: value for key, value in result_options.items() if key != "skip_literature"}
                         show_followup(username, options, "pending_literature", papers, None, f"result_{run_number}",
-                                      retry_literature=True)
+                                      retry_literature=retry)
             show_combination_results(result, run_number, show_combination_member)
         elif view == "design":
             show_design_plan(result, run_number)

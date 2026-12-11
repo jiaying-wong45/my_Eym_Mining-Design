@@ -9,7 +9,7 @@ from .mining_ranking import DEFAULT_R7_RERANKER, RERANKERS
 from .pipeline import save
 from .reactions import ReactionDetailsRequired
 from .report import make_report
-from .sources import CASES, ROOT, write_json
+from .sources import CASES, QUERY_ONLY, ROOT, write_json
 
 
 def show_progress(event):
@@ -57,7 +57,7 @@ def main():
                 reaction, args.top, args.similarity, args.species, weights or None, False,
                 measurements=args.measurements, assay=args.assay,
                 exploratory_models=args.exploratory_models, seed_examples=args.seeds, expression_host=args.expression_host,
-                sync_literature=False, workflow=args.workflow, r7_reranker=args.r7_reranker, emit=show_progress,
+                sync_literature=QUERY_ONLY, workflow=args.workflow, r7_reranker=args.r7_reranker, emit=show_progress,
                 reaction_lookup_online=True, candidate_lookup_online=True,
                 require_reaction_choices=args.reaction != "all", confirmed_rhea=args.confirm_rhea,
                 reaction_choices=choices or None,

@@ -1169,6 +1169,39 @@ class OpenReactionTests(unittest.TestCase):
         self.assertEqual((row["status"], row["provider"]), ("site_missing", "Europe PMC"))
         by_title.assert_called_once_with([], True)
 
+    def test_interactive_literature_filters_irrelevant_search_results_and_reports_variants(self):
+        from enzyme_miner.literature_review import verify_papers
+        from enzyme_miner.sources import QUERY_ONLY
+
+        unrelated = {"title": "Thermal stability of some pesticides at the melting temperature",
+                     "doi": "10.1234/pesticides"}
+        relevant = {"title": "Kinetics of model phosphorylase", "doi": "10.1234/enzyme", "pmid": "456"}
+        entry = {"sites": [], "database_papers": [unrelated],
+                 "literature": {"papers": [unrelated, relevant]}}
+        seed = {"accession": "TESTPROT", "sequence": "AKDT", "name": "Model phosphorylase"}
+        step = {"equation": "maltodextrin → glucose-1-phosphate"}
+        indexed = {("pmid", "456"): {"pmid": "456", "abstractText": "TESTPROT is an enzyme.", "pmcid": "PMC456"}}
+        body = ("TESTPROT catalyzes maltodextrin to glucose-1-phosphate.\n"
+                "The activity of the TESTPROT K2A and R4A variants was measured.")
+        with (patch("enzyme_miner.literature_review.article_records", return_value=indexed) as lookup,
+              patch("enzyme_miner.literature_review.open_article", return_value=(body, "PubMed Central"))):
+            row, = verify_papers(step, seed, [entry], QUERY_ONLY)
+        self.assertNotIn(("doi", unrelated["doi"]), lookup.call_args.args[0])
+        self.assertEqual(row["doi"], relevant["doi"])
+        self.assertEqual(row["reported_sites"], [{"position": 2, "reference": "K", "reported_residue": "A"}])
+
+    def test_interactive_literature_queries_public_text_without_fetching_snapshot(self):
+        from enzyme_miner.literature_review import read_snapshot
+        from enzyme_miner.sources import QUERY_ONLY
+
+        url = "https://example.org/articles/456"
+        with (patch("enzyme_miner.literature_review.online_literature_text", return_value="public text") as query,
+              patch("enzyme_miner.literature_review.fetch") as fetch):
+            self.assertIsNone(read_snapshot("missing-test-article.xml", url, False))
+            self.assertEqual(read_snapshot("missing-test-article.xml", url, QUERY_ONLY), "public text")
+        query.assert_called_once_with(url)
+        fetch.assert_not_called()
+
     def test_review_follows_pmc_identifier_when_index_text_is_missing(self):
         from enzyme_miner.literature_review import verify_papers
 

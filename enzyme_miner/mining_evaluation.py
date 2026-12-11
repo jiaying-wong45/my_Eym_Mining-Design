@@ -131,7 +131,8 @@ def prediction_rows(union, examples, reaction, expression_host, *, batch_report=
             "missing_reasons": missing, "requested_expression_host": expression_host, "activity_context": activity}
 
 
-def screen_candidates(union, examples, step, weights, *, submitted_literature=None, structure_lookup_online=False):
+def screen_candidates(union, examples, step, weights, *, submitted_literature=None, structure_lookup_online=False,
+                      literature_lookup_online=False):
     """Reuse verified literature and US-align without starting structure-model jobs."""
     if not union:
         return [], {"status": "no_candidates", "literature_status": "no_candidates", "excluded": []}
@@ -148,7 +149,8 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
                            "pdb": list(dict.fromkeys(ref for record in records for ref in values(record.get("pdb")))),
                            "alphafold": row.get("identifiers", {}).get("UniProtKB", ())})
     if step:
-        literature = prepare_sites({**step, "seed_records": examples}, weights, False, reference_basis="provided",
+        literature = prepare_sites({**step, "seed_records": examples}, weights,
+                                   QUERY_ONLY if literature_lookup_online else False, reference_basis="provided",
                                    submitted_literature=submitted_literature)
     else:
         literature = None

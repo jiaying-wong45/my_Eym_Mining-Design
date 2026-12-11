@@ -859,6 +859,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                                           evaluate_properties=exploratory_models is not False and measurements is None,
                                           expression_host=expression_host if expression_host is not None else species,
                                           weights=weights, submitted_literature=submitted_literature,
+                                          literature_lookup_online=sync_literature == QUERY_ONLY,
                                           candidate_lookup_online=candidate_lookup_online)
         except ReactionAmbiguous as error:
             raise ReactionChoicesRequired.for_multichannel(request, error.choices) from error
@@ -907,7 +908,12 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             seeds = [seed for seed in seeds if seed["accession"] not in searched]
         if not seeds:
             return existing
-        screen = prepare_sites({**step, "seed_records": seeds}, goals, sync_literature, reference_basis=basis,
+        literature_step = {**step, "seed_records": seeds}
+        if key in CASES and step.get("site_reference_accessions"):
+            literature_step["case_literature_doi"] = CASES[key].get("doi")
+        if sync_literature == QUERY_ONLY:
+            advance(17, f"在线核对文献与参考位点 · {step['label']}")
+        screen = prepare_sites(literature_step, goals, sync_literature, reference_basis=basis,
                                advisory_only=basis == "candidate", screening_goals=screening_goals,
                                submitted_literature=submitted_literature)
         if screen:
@@ -1046,7 +1052,13 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             site_references = []
             for accession in accessions:
                 try:
-                    site_references.append(read_exact_seed(accession, {}, sync, record))
+                    try:
+                        reference = read_exact_seed(accession, {}, sync, record)
+                    except (OSError, ValueError):
+                        if sync or not protein_lookup_online or sync_literature != QUERY_ONLY:
+                            raise
+                        reference = lookup_submitted_accession(accession, record)
+                    site_references.append(reference)
                 except (OSError, ValueError) as error:
                     record("resolve_literature_site_reference", "unavailable", step=step["id"],
                            accession=accession, message=str(error))
