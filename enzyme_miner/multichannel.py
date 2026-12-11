@@ -17,7 +17,9 @@ from uuid import uuid4
 
 from .benchmarks import fingerprint
 from .compatibility.inputs import CHEBI_SDF, provenance, pull, read_json, restore_chebi
-from .mining_frozen import CURRENT_LIBRARY, CURRENT_SHA256, in_library, library_context
+from .mining_frozen import (
+    COMPLETE_EC, CURRENT_LIBRARY, CURRENT_SHA256, annotation_index, annotation_links, in_library, library_context,
+)
 from .mining_library import freeze_uniprot_library, manifest_receipt
 from .mining_ranking import DEFAULT_R7_RERANKER, RERANKERS, rank_mined_union
 from .mining_structure_review import review_structure
@@ -65,7 +67,7 @@ def agent_options(output, online):
     ezhit = tools / "ezhit" if (tools / "ezhit").is_dir() else packaged_ezhit
     return argparse.Namespace(
         output=output, channel="all", sources=ROOT / "data" / "phase3_multispecies", online=online, refresh=False,
-        drfp_index=None, library=None, legacy_drfp=False, strict_library=True, ezhit_mode="verified-full",
+        drfp_index=None, library=None, legacy_drfp=False, strict_library=True, ezhit_mode="verified-full", search_only=True,
         ezhit_results=None, ezhit_inputs=None, prepare_declared_references=True, rebuild_index=False,
         mmseqs=Path(os.environ.get("ENZYME_MINER_MMSEQS", mmseqs)),
         hmmer_deps=tools / "sequence_audit_sources" / "deps",
@@ -270,6 +272,8 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     run_id = uuid4().hex
     options = agent_options(AGENT_WORK / "runs" / run_id, online)
     options.report = emit
+    if emit:
+        emit("run_progress", "working", progress=3, message="核对目标反应和本地结构索引")
     config = read_json(AGENT_CONFIG)
     index_path = drfp_path(options)
     if not index_path.is_file() and not strict:
@@ -281,9 +285,17 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     if planned is None:
         return None
     key, target = planned
-    references = review_references(target["annotation_plan"]) if review_references else None
+    if emit:
+        emit("run_progress", "working", progress=8, message="读取本地蛋白库及反应证据")
+    references = None
+    if review_references:
+        local, db = library_context(CURRENT_LIBRARY)
+        references = review_references(target["annotation_plan"], local, annotation_index(CURRENT_LIBRARY, db["sha256"]))
+        del local
     structural_retrieval(target, config["minimum_drfp_tanimoto"])
     manifest = dispatch(options, config, {key: target}, options.output, emit=emit)
+    if emit:
+        emit("run_progress", "working", progress=94, message="合并候选并执行 R7 排序")
     requested_species = species.casefold().strip()
     taxon_ids = set()
     if requested_species:
@@ -431,6 +443,8 @@ def score_new_reaction(args, library, library_path, library_hash, query, output,
     if public_archive is not None:
         return reuse_full_scores(library, query, output, public_archive, {}, minimum,
                                  expected_library_hash=library_hash, require_feature_versions=True)
+    if getattr(args, "search_only", False):
+        return unavailable("这个反应暂无可复用的 EzHit 全库分数。本次使用现有检索证据。")
     bundle.mkdir(parents=True, exist_ok=True)
     profile = configured_profile() if getattr(args, "strict_library", False) else None
     marker = "resume_validation.json"
@@ -570,6 +584,48 @@ def annotation_retrieval(reaction, species, *, refresh=False, online=True, resol
     return {"complete": complete, "status": "complete" if complete else "incomplete", "error": explanation,
             "step": step, "species": species, "provider_runs": provider_runs, "coverage": coverage,
             "candidates": rows, "independent_seed_count": 0}
+
+
+def frozen_annotation_retrieval(target, library, database, path):
+    from .pipeline import ec_retrieval_plan
+
+    _, (verified,), _ = target["annotation_plan"]
+    step = dict(verified)
+    step["ec_retrieval"] = ec_retrieval_plan(step, sync=False)
+    codes = [code for code in step["ec_retrieval"]["used_ec"] if COMPLETE_EC.fullmatch(code)]
+    identifiers = tuple(step.get("required_rhea_directions") or ()) + tuple(step["rhea"])
+    aliases = annotation_index(path, database["sha256"])
+    species = target["annotation_species"].casefold().strip()
+    rows = {}
+    for key, record, exact in annotation_links(aliases, identifiers, codes, opposite=step.get("opposite_rhea_id")):
+        if species and not matching_taxon(record, species):
+            continue
+        row = rows.setdefault(key, {**library["proteins"][key], "retrieval_evidence": [], "exact_reaction_annotation": False})
+        row["exact_reaction_annotation"] |= exact
+        row["retrieval_evidence"].append({"accession": record["accession"], "source": record.get("source"),
+                                          "match_types": ["exact_reaction_annotation" if exact else "full_ec_annotation"]})
+    return {"complete": True, "status": "complete" if rows else "no_hits", "step": step, "candidates": list(rows.values()),
+            "scope": "frozen_library", "database": database, "species": target["annotation_species"]}
+
+
+def frozen_reference_seeds(record, library, database, path):
+    from .mining_similarity import catalytic_annotation
+
+    identifiers = (record["rhea"], record["bidirectional"], record["master"])
+    links = annotation_links(annotation_index(path, database["sha256"]), identifiers, opposite=record["opposite"])
+    seeds, profiles = {}, {}
+    for key, source, _ in links:
+        evidence = catalytic_annotation(source.get("catalytic_activity") or "", record)
+        pmids = sorted({pmid for entry in evidence for pmid in entry["experimental_pubmed_for_source_reaction"]})
+        if not pmids:
+            continue
+        seeds.setdefault(key, {"accession": source["accession"], "sequence": library["proteins"][key]["sequence"],
+                               "sequence_sha256": key, "publication": f"https://pubmed.ncbi.nlm.nih.gov/{pmids[0]}/",
+                               "provider": database, "catalytic_annotations": evidence})
+        for pfam in re.findall(r"PF\d{5}", str(source.get("pfam") or "")):
+            if key not in profiles.setdefault(pfam, []):
+                profiles[pfam].append(key)
+    return seeds, profiles
 
 
 def store_channel(work, channel, query, run, *, database=None):
@@ -717,6 +773,7 @@ def prepare(source, chebi, cases):
 def run_channel(args, config, cases=None):
     work, source = args.output.resolve(), args.sources.resolve()
     online = getattr(args, "online", True)
+    search_only = getattr(args, "search_only", False)
     if cases is None:
         cases = select_targets(args, config)
     work.mkdir(parents=True, exist_ok=True)
@@ -785,6 +842,8 @@ def run_channel(args, config, cases=None):
                 if target.get("dynamic") and target["reaction_record"] is None and not target.get("annotation_plan"):
                     return {"status": "unresolved_rhea", "complete": False, "candidates": [],
                             "error": "No unique Rhea match for the input structures"}
+                if current and search_only:
+                    return frozen_annotation_retrieval(target, library, database, lib_path)
                 result = annotation_retrieval(f"RHEA:{key}", target["annotation_species"], refresh=args.refresh,
                                               online=online, resolved=target.get("annotation_plan"))
                 return in_library(result, library, database) if current else result
@@ -889,7 +948,13 @@ def run_channel(args, config, cases=None):
         for key, target in cases.items():
             def search():
                 reference_query = None
-                if target.get("dynamic"):
+                if target.get("dynamic") and current and search_only:
+                    seeds, profiles = frozen_reference_seeds(target["reaction_record"], library, database, lib_path)
+                    reference_query = {"scope": "frozen_library", "cited_seeds": len(seeds)}
+                    if not seeds:
+                        return {**unavailable("本地蛋白库中没有与目标反应匹配且带实验文献的参考酶。"),
+                                "status": "no_cited_reference", "reference_query": reference_query}
+                elif target.get("dynamic"):
                     entries, reference_query = independently_cited_seeds(target["reaction_record"], source,
                                                                          refresh=args.refresh, online=online)
                     if not entries:
@@ -897,7 +962,8 @@ def run_channel(args, config, cases=None):
                                 "reference_query": reference_query}
                     seeds, profiles = prepare_references(entries, source, online=online, fetch_profiles=not current)
                 else:
-                    seeds, profiles = (prepare_references(target["seeds"], source, online=online, fetch_profiles=not current)
+                    seeds, profiles = (prepare_references(target["seeds"], source, online=online and not search_only,
+                                                         fetch_profiles=not current)
                                        if getattr(args, "prepare_declared_references", False)
                                        else read_seeds(target["seeds"], source))
                 result = homology_retrieval(seeds, profiles, library, args.mmseqs, source, work / args.channel / key,
@@ -962,7 +1028,8 @@ def dispatch(args, config, cases, output, emit=None):
         write_json(output / "run_manifest.json", manifest)
         if emit:
             for key, detail in targets.items():
-                emit(channel, detail["status"], target=key, candidate_count=detail.get("candidate_count", 0))
+                emit(channel, detail["status"], target=key, candidate_count=detail.get("candidate_count", 0),
+                     elapsed_seconds=summaries[channel]["seconds"], reason=detail.get("error"))
     for (channel, key), found in sequences.items():
         others = set().union(*(items for (other, target), items in sequences.items() if other != channel and target == key))
         summary = summaries[channel]["targets"][key]

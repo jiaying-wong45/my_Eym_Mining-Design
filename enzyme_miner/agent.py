@@ -708,13 +708,15 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             measurements=None, assay=None, exploratory_models=False, seed_examples="", expression_host=None,
             reaction_choices=None, require_reaction_choices=False, *, sync_literature=True,
             require_literature=False, submitted_literature=None, skip_literature=False,
-            require_prediction_review=False, workflow="auto", r7_reranker=None, confirmed_rhea=None):
+            require_prediction_review=False, workflow="auto", r7_reranker=None, confirmed_rhea=None,
+            reaction_lookup_online=None):
     if workflow not in {"auto", "multichannel", "analysis"}:
         raise ValueError("未知工作流。请选择 auto、multichannel 或 analysis。")
     if r7_reranker not in {None, "r7"} and (workflow == "analysis" or (workflow == "auto" and reaction_choices)):
         raise ValueError("R7 重排需要多通道检索工作流。")
     if confirmed_rhea is not None and (workflow == "analysis" or type(confirmed_rhea) is not int or confirmed_rhea < 1):
         raise ValueError("请为四通道检索选择一个有效的 Rhea 编号。")
+    lookup_online = sync if reaction_lookup_online is None else reaction_lookup_online
     if workflow != "analysis" and (workflow == "multichannel" or not reaction_choices):
         from .mining_ranking import DEFAULT_R7_RERANKER
         from .multichannel import execute_multichannel
@@ -729,24 +731,28 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
 
         def resolve_target(reaction):
             if require_reaction_choices or workflow == "multichannel":
-                return resolve_with_refresh(reaction, sync, record_retrieval,
+                return resolve_with_refresh(reaction, lookup_online, record_retrieval,
                                             confirm_reaction=require_reaction_choices and not confirmed_rhea)
             return resolve(reaction)
 
-        def review_submitted_references(plan):
+        def review_submitted_references(plan, library, annotations):
+            from .mining_frozen import annotation_links
+
             inputs = examples(request, seed_examples)
             if not inputs:
                 return None
             if not plan:
                 return {"status": "unverified_reaction", "submitted_count": len(inputs), "matched_accessions": []}
-            key, records, _ = plan
-            step = dict(records[0])
-            try:
-                attach_seeds(key, [step], inputs, sync, record_retrieval)
-            except (OSError, ValueError, KeyError) as error:
-                record_retrieval("review_submitted_reference", "unavailable", reason=str(error))
-                return {"status": "unavailable", "submitted_count": len(inputs), "matched_accessions": []}
-            matched = sorted({row["accession"] for row in step.get("seed_records", ())})
+            _, (step,), _ = plan
+            names = {value.casefold() for value in inputs}
+            sequences = {sequence for value in inputs if (sequence := submitted_sequence(value))}
+            ids = tuple(step.get("required_rhea_directions") or ()) + tuple(step["rhea"])
+            codes = step.get("ec", ())
+            matched = sorted({row["accession"] for key, row, _ in
+                              annotation_links(annotations, ids, codes, opposite=step.get("opposite_rhea_id"))
+                              if row["accession"].casefold() in names
+                              or (row.get("protein_name") or "").casefold() in names
+                              or library["proteins"][key]["sequence"] in sequences})
             return {"status": "matched" if matched else "unmatched", "submitted_count": len(inputs),
                     "matched_accessions": matched}
 
@@ -832,7 +838,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     advance(5, "识别反应与反应方向")
     ambiguity = None
     try:
-        plan = resolve_with_refresh(reaction, sync, record, confirm_reaction=require_reaction_choices)
+        plan = resolve_with_refresh(reaction, lookup_online, record, confirm_reaction=require_reaction_choices)
     except (ReactionNotFound, ReactionAmbiguous) as error:
         if isinstance(error, ReactionAmbiguous):
             ambiguity = error

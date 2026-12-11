@@ -208,7 +208,7 @@ python run_agent.py drfp query RHEA:30680 --index results/drfp_expansion/reactio
 
 ### 主智能体四通道入口
 
-网页的「自动」工作流会为已验证化学范围内的单步反应运行四个通道。「四通道候选检索」选项会明确报告各通道缺少的资源或结构。结果包括反应方向、EC、独立通道候选、全长序列并集和 R7 优先验证名单。完整缓存按反应、冻结库、模型和检查点验证后复用。新反应提交到配置好的 CCI，或使用项目管理的 EzHit 运行环境。
+网页的「自动」工作流会为已验证化学范围内的单步反应运行四个通道。「四通道候选检索」选项会明确报告各通道缺少的资源或结构。网页、API 和 CLI 的四通道入口使用已冻结的本地蛋白库和索引。EzHit 读取经反应、冻结库、模型和检查点验证的完整缓存。缺少当前反应的评分时，结果会标明 EzHit 暂不可用。网页在运行时更新实际检索步骤和耗时，完成后显示反应方向、EC、独立通道候选、全长序列并集和 R7 优先验证名单。
 
 网页、API 和 CLI 先解析目标反应。当方程需要补齐参与物或核对构型与方向时，先显示可选的带方向 Rhea 记录。确认后才核对用户提交的示例酶和开始检索。没有可确认记录时，返回需要核对的反应步骤和输入提示。
 
@@ -218,7 +218,7 @@ python run_agent.py cli 'CCOC(C)=O.O>>CC(=O)O.CCO' --workflow multichannel --syn
 python run_agent.py api
 ```
 
-`POST /research` 接受 `{"request":"RHEA:58149","workflow":"multichannel","sync":true}`，也可用 `substrates` 和 `products` 两个名称列表替代 `request`。`sync` 控制公共来源的联网补查。使用 `python run_agent.py check` 检查已配置的工具与运行环境。
+`POST /research` 接受 `{"request":"RHEA:58149","workflow":"multichannel","sync":true}`，也可用 `substrates` 和 `products` 两个名称列表替代 `request`。对于四通道入口，`sync` 启用在线反应核对，蛋白候选从冻结库获取。网页可用「联网核对反应名称」启用相同的查询。使用 `python run_agent.py check` 检查已配置的工具与运行环境。
 
 需要选择反应时，API 返回 HTTP 409 和 `reaction_confirmation_required`，其中 `steps` 列明各步骤的候选。若步骤标记为 `resume_multichannel`，用原请求和所选 `confirmed_rhea` 继续；其他步骤用 `reaction_choices` 提交步骤到编号的映射。CLI 输出同样的选择信息，可用 `--confirm-rhea` 或 `--reaction-choice STEP=RHEA` 继续。
 

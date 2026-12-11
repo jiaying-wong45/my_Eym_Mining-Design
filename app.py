@@ -3,8 +3,12 @@
 import json
 import sqlite3
 from collections import Counter
+from concurrent.futures import CancelledError
 from datetime import datetime
 from pathlib import Path
+from queue import Empty, SimpleQueue
+from threading import Event, Thread
+from time import monotonic
 from urllib.parse import urlencode
 
 import streamlit as st
@@ -40,7 +44,8 @@ VIEWS = {"task": "挖酶任务", "results": "候选结果", "design": "突变设
 MINING_CHANNELS = {"annotation": "精确注释（Rhea / UniProt / NCBI）", "reaction_similarity": "相似反应（DRFP）",
                    "homology": "序列与家族（MMseqs2 / HMMER）", "ezhit": "模型检索（EzHit）"}
 MINING_STATUS = {"complete": "已完成", "incomplete": "部分完成", "failed": "失败", "unavailable": "无法运行",
-                 "running": "运行中", "no_cited_reference": "缺少带引文的参考酶", "unresolved_rhea": "Rhea 未匹配"}
+                 "running": "运行中", "no_hits": "未命中", "no_cited_reference": "缺少带引文的参考酶",
+                 "unresolved_rhea": "Rhea 未匹配"}
 
 TASK_EXAMPLES = (
     ("葡萄糖磷酸化", "D-glucose + ATP → D-glucose 6-phosphate + ADP", "P04807"),
@@ -434,21 +439,6 @@ def show_evidence(result, run_number):
             step = steps[selected_step]
             show_step_sources(step, result["candidate_pool"].get(step["id"], ()))
 
-    trace = result.get("tool_trace", [])
-    st.subheader("运行记录")
-    progress_events = [event for event in trace if event["tool"] == "run_progress"]
-    if progress_events:
-        st.dataframe(
-            [{"进度": f"{event['progress']}%", "执行步骤": event["message"]} for event in progress_events],
-            hide_index=True, height="content", alt="本次挖酶分析的实际执行步骤和进度",
-        )
-    if trace:
-        with st.expander("工具执行记录", icon=":material/terminal:"):
-            st.json(trace)
-    else:
-        st.caption("这份结果没有附带工具执行记录。")
-
-
 def set_task_example(reaction, examples):
     st.session_state.task_request = reaction
     st.session_state.task_examples = examples
@@ -519,19 +509,14 @@ def show_task_settings():
                 ).strip()
             else:
                 expression_host = selected_host or species
-        sync = st.checkbox(
-            "联网补齐候选与结构数据", value=True, key="task_sync", persist_state="session",
+        lookup_online = st.checkbox(
+            "联网核对反应名称", value=False, key="task_sync", persist_state="session",
         )
-        st.caption(
-            "- **开启时**补查候选、示例酶和底物结构，并尝试在线建模。\n"
-            "- **关闭时**候选查询和结构预测使用本地快照与模型。\n"
-            "- **文献核验**每次运行自动联网检索和取文。"
-        )
+        st.caption("常规检索使用本地蛋白库、索引和已有模型分数。")
     with context, st.container(border=True, key="workflow_card"):
         st.subheader("运行前检查")
         st.markdown("**数据来源**")
-        st.caption("候选与结构数据联网补齐，文献自动回查。" if sync
-                   else "候选与结构数据使用本地快照与模型，文献自动联网回查。")
+        st.caption("反应名称可联网核对，候选从本地索引检索。" if lookup_online else "反应和候选均从本地缓存与索引检索。")
         st.markdown("**可溶表达模型**")
         if custom_species and not species:
             st.caption("填写来源物种后可核对将使用的模型。")
@@ -562,7 +547,7 @@ def show_task_settings():
     return {
         "request": request, "species": species,
         "weights": {metric: 2 if metric in emphasis else 1 for metric in PREDICTION_LABELS},
-        "sync": sync, "seed_examples": examples, "exploratory_models": True,
+        "sync": False, "reaction_lookup_online": lookup_online, "seed_examples": examples, "exploratory_models": True,
         "expression_host": expression_host, "workflow": workflow,
     }, custom_species and not species
 
@@ -1075,48 +1060,85 @@ def show_followup(username, options, kind, items, history_id, key, materials=Non
 
 def analyze_task(options, materials, *, prediction_checkpoint=None, prediction_structures=None):
     mappings = []
-    with st.status("正在分析反应", expanded=True) as running:
-        progress_bar = st.progress(0, text="准备分析")
+    updates = SimpleQueue()
+    cancelled = Event()
+    started = stage_started = monotonic()
+    current, percent = "准备本地检索", 0
+    panel = st.empty()
+    status = panel.status("检索进度", expanded=True)
+    progress_bar = status.progress(percent, text=current)
+    status.caption(current)
 
-        def update_progress(event):
-            if event["tool"] == "run_progress":
-                progress_bar.progress(event["progress"], text=event["message"])
-            elif event["tool"] in MINING_CHANNELS and event["status"] == "running":
-                position = tuple(MINING_CHANNELS).index(event["tool"])
-                progress_bar.progress(position * 25, text=f"正在运行{MINING_CHANNELS[event['tool']]}")
-            elif event["tool"] == "ezhit" and event["status"] == "monitor":
-                st.link_button("打开 CCI 实时进度", event["url"])
-            elif event["tool"] in {"resolve_nucleotide_seed", "resolve_protein_version",
-                                   "resolve_protein_completion", "resolve_seed_crossref"}:
-                mappings.append(event)
-                show_reference_mappings((event,))
+    def emit(event):
+        if cancelled.is_set():
+            raise CancelledError()
+        updates.put(("event", event))
 
+    def run():
         try:
             if prediction_checkpoint is not None:
-                completed = finish_prediction_review(prediction_checkpoint, structures=prediction_structures,
-                                                     emit=update_progress)
+                completed = finish_prediction_review(prediction_checkpoint, structures=prediction_structures, emit=emit)
             else:
-                completed = execute(**options, emit=update_progress, require_reaction_choices=True,
+                local_options = {**options, "sync": False}
+                completed = execute(**local_options, emit=emit, require_reaction_choices=True, sync_literature=False,
                                     require_literature=True, submitted_literature=materials,
                                     require_prediction_review=True)
-        except ReactionChoicesRequired as error:
-            running.update(label="等待选择反应路径", state="complete", expanded=False)
-            return None, None, mappings, ("pending_reactions", error.steps, None)
-        except LiteratureTextsRequired as error:
-            running.update(label="等待补充文献", state="complete", expanded=False)
-            return None, None, mappings, ("pending_literature", error.papers, None)
-        except PredictionMaterialsRequired as error:
-            running.update(label="等待用户确认预测缺项", state="complete", expanded=False)
-            return None, None, mappings, ("pending_prediction", error.requests, error.checkpoint)
-        except (ValueError, OSError) as error:
-            running.update(label="分析失败", state="error", expanded=False)
-            return None, str(error) or type(error).__name__, mappings, None
-        if completed.get("workflow") == "multichannel":
-            label = "四通道检索完成" if completed["multichannel"]["complete"] else "已保存可用的检索结果"
+        except BaseException as error:
+            updates.put(("error", error))
         else:
-            label = "分析完成" if completed["combination_ranking"]["count"] else "本次检索未生成排序结果"
-        running.update(label=label, state="complete")
-        return completed, None, mappings, None
+            updates.put(("result", completed))
+
+    try:
+        Thread(target=run, name="enzyme-search", daemon=True).start()
+        while True:
+            try:
+                kind, event = updates.get(timeout=1)
+            except Empty:
+                now = monotonic()
+                progress_bar.progress(percent, text=f"{current} · 本步 {int(now - stage_started)} 秒 · 共 {int(now - started)} 秒")
+                continue
+            if kind == "result":
+                return event, None, mappings, None
+            if kind == "error":
+                raise event
+            tool, state = event["tool"], event["status"]
+            if tool == "run_progress":
+                current, percent = event["message"], max(percent, event["progress"])
+            elif tool in MINING_CHANNELS and state == "running":
+                current = f"正在检索 {MINING_CHANNELS[tool]}"
+                percent = max(percent, 10 + tuple(MINING_CHANNELS).index(tool) * 20)
+            elif tool in MINING_CHANNELS and state == "monitor":
+                status.link_button("打开任务实时进度", event["url"])
+                continue
+            elif tool in MINING_CHANNELS:
+                label = MINING_STATUS.get(state, state)
+                status.caption(f"{MINING_CHANNELS[tool]} · {label} · {event.get('candidate_count', 0)} 条候选"
+                               f" · {event.get('elapsed_seconds', 0):.1f} 秒")
+                if reason := event.get("reason"):
+                    status.caption(reason)
+                continue
+            elif tool in {"resolve_nucleotide_seed", "resolve_protein_version",
+                          "resolve_protein_completion", "resolve_seed_crossref"}:
+                mappings.append(event)
+                with status:
+                    show_reference_mappings((event,))
+                continue
+            else:
+                continue
+            stage_started = monotonic()
+            status.caption(current)
+            progress_bar.progress(percent, text=current)
+    except ReactionChoicesRequired as error:
+        return None, None, mappings, ("pending_reactions", error.steps, None)
+    except LiteratureTextsRequired as error:
+        return None, None, mappings, ("pending_literature", error.papers, None)
+    except PredictionMaterialsRequired as error:
+        return None, None, mappings, ("pending_prediction", error.requests, error.checkpoint)
+    except (ValueError, OSError) as error:
+        return None, str(error) or type(error).__name__, mappings, None
+    finally:
+        cancelled.set()
+        panel.empty()
 
 
 def set_view(view):
@@ -1189,13 +1211,6 @@ if view == "task":
             if result:
                 st.button("查看已完成的结果", key="open_previous_result", icon=":material/arrow_forward:",
                           on_click=set_view, args=("results",))
-            can_resume = options["sync"] and result and result_options and any(
-                row.get("structure_status") in {
-                    "no_structure", "template_dependent", "shared_template", "alignment_failed", "partial_alignment",
-                }
-                for rows in result["candidate_pool"].values() for row in rows
-            )
-            resume = can_resume and st.button("补查结构与比对")
             submitted = st.button("运行分析", type="primary", icon=":material/play_arrow:")
         selected = supplied = prediction_structures = None
         if followup:
@@ -1209,7 +1224,7 @@ if view == "task":
                 supplied = show_literature_choices(followup)
         retry_options = st.session_state.pop("reaction_retry_options", None)
         confirming = selected is not None or supplied is not None or prediction_structures is not None
-        if submitted or resume or confirming or retry_options is not None:
+        if submitted or confirming or retry_options is not None:
             materials = {}
             prediction_checkpoint = None
             if confirming:
@@ -1228,8 +1243,6 @@ if view == "task":
                     prediction_checkpoint = followup["prediction_checkpoint"]
             elif retry_options is not None:
                 options = retry_options
-            elif resume:
-                options = {**result_options, "sync": True}
             started = datetime.now().astimezone()
             history_warning = None
             history_id = followup["history_id"] if confirming else None
@@ -1242,7 +1255,7 @@ if view == "task":
             completed = None
             mappings = []
             pending = None
-            invalid_species = submitted and missing_species and not (resume or confirming or retry_options)
+            invalid_species = submitted and missing_species and not (confirming or retry_options)
             try:
                 if invalid_species:
                     failure = "请输入来源物种学名，或选择「不限物种」。"
@@ -1251,8 +1264,6 @@ if view == "task":
                         options, materials, prediction_checkpoint=prediction_checkpoint,
                         prediction_structures=prediction_structures,
                     )
-                    if completed is not None and resume and result.get("mutation_design_plan"):
-                        completed["mutation_design_plan"] = result["mutation_design_plan"]
             except Exception as error:
                 failure = f"分析遇到意外错误（{type(error).__name__}）。"
                 completed = None
@@ -1286,8 +1297,7 @@ if view == "task":
                               prediction_checkpoint=checkpoint)
             st.session_state.pop("analysis_followup", None)
             if completed is not None:
-                if not resume:
-                    st.session_state.combination_run = run_number + 1
+                st.session_state.combination_run = run_number + 1
                 st.session_state.mining_result = completed
                 st.session_state.mining_options = options
                 st.session_state.workbench_next_view = "results"

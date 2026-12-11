@@ -54,11 +54,26 @@ def annotation_index(path, sha):
     return rhea, ec
 
 
+def annotation_links(annotations, identifiers, codes=(), *, opposite=None):
+    rhea, ec = annotations
+    links = {}
+    for code in codes:
+        for key, record in ec.get(code, ()):
+            links[key, record.get("record_id", record["accession"])] = (record, False)
+    for identifier in identifiers:
+        for key, record in rhea.get(identifier, ()):
+            links[key, record.get("record_id", record["accession"])] = (record, True)
+    directional = identifiers[:-1] if opposite is not None else identifiers
+    for (key, _), (record, exact) in links.items():
+        annotated = {int(value) for value in RHEA_ID.findall(record.get("rhea") or "")}
+        if opposite not in annotated or annotated.intersection(directional):
+            yield key, record, exact
+
+
 def similarity_candidates(matches, library, annotations, archived_directions):
     """Collect curated industrial associations from the same frozen sequences as the other channels."""
     from .mining_similarity import catalytic_annotation
 
-    rhea, ec = annotations
     combined, queries = {}, []
     for match in matches:
         identifiers = (match["rhea"], match["bidirectional"], match["master"])
@@ -66,15 +81,8 @@ def similarity_candidates(matches, library, annotations, archived_directions):
         if match["rhea"] not in archived_directions:
             queries.append({"rhea": match["rhea"], "status": "structure_only", "ec": codes})
             continue
-        linked = {(key, record.get("record_id", record["accession"])): (record, True)
-                  for identifier in identifiers for key, record in rhea.get(identifier, ())}
-        for code in codes:
-            for key, record in ec.get(code, ()):
-                linked.setdefault((key, record.get("record_id", record["accession"])), (record, False))
-        for (key, _), (record, exact) in linked.items():
-            annotated = {int(value) for value in RHEA_ID.findall(record.get("rhea") or "")}
-            if match["opposite"] in annotated and not annotated.intersection(identifiers[:2]):
-                continue
+        linked = list(annotation_links(annotations, identifiers, codes, opposite=match["opposite"]))
+        for key, record, exact in linked:
             row = combined.setdefault(key, {**library["proteins"][key], "evidence": []})
             row["evidence"].append({"source_rhea": match["rhea"], "source": match["source"],
                                     "source_database": record.get("database"), "accession": record["accession"],
