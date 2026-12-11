@@ -1,20 +1,41 @@
 # 智能体默认联网审计
 
-核查范围为原平台网页、`/research` API 和 `python -m enzyme_miner` CLI 的默认调用。代码中 `sync=False` 关闭批量资源同步。各环节是否按需联网需结合实际调用参数及回退分支判断。
+核查范围包括原平台网页、`/research` API、`python -m enzyme_miner` CLI、直接调用 `agent.execute` 和 `run_agent.py mine`。本表核查实际参数及执行分支。普通入口以 `sync=False` 关闭批量资源同步，按需查询则由单独参数控制。
 
-| 环节 | 审计发现 | 本次处理 |
+## 普通入口仍依赖本地数据的查询
+
+| 环节 | 当前行为 | 代码 |
 | --- | --- | --- |
-| 文献搜索、摘要、公开正文及位点核验 | 网页、API、CLI 曾明确传入 `sync_literature=False`。单步四通道的文献筛选也曾直接传入 `False`。网页另设缺文献即暂停。 | 三个入口和两类工作流均接入先查本地、按需查公网；缺少公开文本时继续筛选。只有具备参考酶、匹配反应或可核对引用的线索进入正文核查。 |
-| **旧版多步或性质分析的候选池** | `agent.py` 仅在 `sync=True` 时刷新 UniProt 和 NCBI 候选；网页默认进入 `pipeline.run` 时沿用本地快照。单步多通道的候选联网回退不会传入此分支。 | 记录为尚有缺口。 |
-| **旧版多步或性质分析的结构查询** | 旧分支用 `StructureSearch(sync=False)`；四通道分支有按需查已有结构的模式。两条分支的联网行为目前不同。 | 记录为尚有缺口。 |
-| **案例内置的位点参考酶编号** | 未手填示例酶时，旧分支获取 `site_reference_accessions` 只读本地记录；手填示例酶缺序列时会进入另一个按需联网分支。 | 自动文献核对需要内置参考酶时，现已复用按编号公开核验。 |
-| **EC 映射的交叉引用表** | 查询主要读取本地 Rhea 交叉引用表；具体反应在线记录中的 EC 可以使用，但缺少交叉引用表时默认不会联网补查该部分映射。 | 记录为尚有缺口。 |
-| **旧流程性质模型的化学输入** | 旧分支调用 `pipeline.run` 时传入 `sync_model_inputs=False`，遇到缺少的 ChEBI 记录或辅助化学输入依赖现有数据。模型权重和推理本身是本地运行。 | 记录为尚有缺口。 |
-| 反应名称和 Rhea 检索 | 默认先用本地；反应式仍未能确认时可查询化合物及 Rhea，公开库未能核实的反应继续交由用户核对。 | 已经支持按需联网。 |
-| 手填蛋白编号与序列 | 默认先查已验证的本地数据，再按编号查公开来源。API 和 CLI 有显式关闭此回退的选项，默认开启。 | 已经支持按需联网。 |
-| 四通道精确注释 | 冻结数据库内先查注释，本地缺少精确命中时按需补查同库 UniProt 编号的公开注释。冻结范围之外或无本地蛋白条目的 NCBI 候选属于另一个检索范围。 | 已有按需联网，范围仍受冻结库约束。 |
-| 四通道结构处理 | 有参考酶时查询已有公开坐标。缺乏可用比对工具或参考结构时，候选端仅检查本地。交互入口只使用已有结构。 | 已有按需联网及其触发条件。 |
-| 四通道 DRFP、MMseqs2、HMMER/Pfam | 相似反应、序列与结构域检索在本地固定版本索引及蛋白库运行。 | 固定数据库的计算环节。 |
-| 交互版 EzHit | `search_only=True`，只复用反应、蛋白库及权重一致的评分；缓存缺失时标明不可用。 | 已有单独的新反应推理入口。 |
+| KEGG 反应回查 | 旧版流程的 `recover_reactions` 使用 `sync=False`，只读 KEGG 缓存；从 KEGG 特定反应给出通用 Rhea 选项时，只匹配项目内的已登记证据。 | [调用](../enzyme_miner/agent.py#L979) · [KEGG 回查](../enzyme_miner/kegg.py#L42) |
+| Rhea 方向映射和人工审核方向证据 | 有向编号依赖本地方向表；旧版反应选择的人工审核方向证据读取本地 `rhea2uniprot_sprot.tsv`，缺失时记为来源不可用。 | [方向映射](../enzyme_miner/reactions.py#L433) · [方向证据](../enzyme_miner/agent.py#L141) |
+| Rhea→EC 额外交叉引用 | 本地 Rhea 交叉引用表缺失时，普通入口无实时补查。按需查回的反应记录若自带 EC，可以使用。 | [Rhea→EC](../enzyme_miner/pipeline.py#L427) |
+| 四通道目标反应结构 | 已识别的 Rhea 编号按本地有向 SMILES 索引查结构。索引缺失时没有实时按 Rhea 编号重建结构的回退；可接收用户输入的完整 Reaction SMILES。 | [流程](../enzyme_miner/multichannel.py#L136) · [结构目录](../enzyme_miner/drfp_catalogue.py#L112) |
+| 旧版多步或性质分析的候选池 | 默认从本地 UniProt、NCBI 快照和案例资料读取。四通道的按需候选注释分支不会用于此路径。 | [同步条件](../enzyme_miner/agent.py#L1074) · [读取候选](../enzyme_miner/pipeline.py#L619) |
+| 旧版流程的蛋白结构查询 | 结构搜索接收 `StructureSearch(sync=False)`。普通结构坐标检索走本地缓存；可用的本地比对、建模按原有配置处理。 | [调用](../enzyme_miner/agent.py#L1098) · [结构查询](../enzyme_miner/structures.py#L298) |
+| 旧版性质预测的化学输入 | `sync_model_inputs=False`，ChEBI 和 PubChem 缺本地数据时没有按需补查；单步四通道 kcat 直接使用当前反应 SMILES 提取的底物。 | [旧版调用](../enzyme_miner/agent.py#L1101) · [化学输入](../enzyme_miner/activity.py#L195) · [四通道输入](../enzyme_miner/mining_evaluation.py#L107) |
+| 仅贴氨基酸序列的身份与功能注释 | 旧版的序列校验和、UniProt 注释按默认参数只读本地；四通道直接接受提交序列，在冻结库中按序列哈希关联元数据，未接入“仅凭序列联网反查蛋白注释”。结构核验可单独尝试 UniParc 匹配。 | [旧版](../enzyme_miner/agent.py#L464) · [四通道](../enzyme_miner/mining_evaluation.py#L20) · [结构核验](../enzyme_miner/structures.py#L314) |
+| 旧版示例酶的 UniRef 家族扩展 | 在需要由示例酶帮助恢复未解析步骤时，UniRef 簇和成员读取本地缓存。示例酶按编号联网核验后，也不会因此启用实时家族扩展。 | [家族查询](../enzyme_miner/agent.py#L437) · [调用条件](../enzyme_miner/agent.py#L631) |
+| 四通道同源检索的独立参考酶 | 交互版的新反应从冻结库挑选带实验文献的参考酶。本地缺少合格种子时返回对应状态；预配置反应使用项目内已准备参考酶。 | [参考酶分支](../enzyme_miner/multichannel.py#L1043) |
+| 四通道 DRFP 命中的酶关联 | 相似度由本地索引计算；关联蛋白使用本地归档注释和冻结库。只取得结构相似结果时可以有相似反应记录而无蛋白候选。 | [相似反应与候选](../enzyme_miner/multichannel.py#L260) |
 
-主要代码入口见 `app.py`、`enzyme_miner/api.py`、`enzyme_miner/__main__.py`、`enzyme_miner/agent.py`、`enzyme_miner/multichannel.py`、`enzyme_miner/pipeline.py` 和 `enzyme_miner/structures.py`。
+## 已有按需联网的路径及其边界
+
+| 环节 | 当前行为 | 代码 |
+| --- | --- | --- |
+| 反应名称和 Rhea 记录 | 输入反应从本地开始；未确认时可查询化合物及 Rhea。反应文本查询、方向证据和结构索引各有独立的可用范围。 | [反应解析](../enzyme_miner/agent.py#L648) |
+| 手填示例酶编号和案例文献参考酶 | 默认先查本地，缺失时按编号公开核验。已命中本地序列的编号可直接使用。API 和 CLI 可以显式关闭编号的联网回退；网页开启。 | [示例酶调用](../enzyme_miner/agent.py#L426) · [案例参考酶](../enzyme_miner/agent.py#L1051) |
+| 文献摘要、公开全文和位点 | 网页、API、CLI 已使用 `QUERY_ONLY`，相关文献按篇核验。缺少公开文本仍可继续筛选。 | [网页](../app.py#L1204) · [API](../enzyme_miner/api.py#L64) · [CLI](../enzyme_miner/__main__.py#L56) |
+| 四通道精确注释 | 仅当本地缺少精确反应命中才联网查 UniProt 元数据；仍要求编号及序列版本与冻结库匹配。普通四通道入口没有联机扩展到冻结库外的 UniProt/NCBI 蛋白。 | [触发条件](../enzyme_miner/multichannel.py#L659) · [联网范围](../enzyme_miner/online_proteins.py#L117) |
+| 四通道结构比较 | 提供示例酶后可按需查已有 PDB/AlphaFold DB 等坐标。有结构参考并可运行比对后，才联网查候选结构；否则候选端只查本地。没有示例酶时，当前分支返回缺参考状态。 | [参考酶条件](../enzyme_miner/mining_evaluation.py#L134) · [候选联网条件](../enzyme_miner/structures.py#L741) |
+
+## 本地计算、评分缓存和可选调用
+
+| 环节 | 当前行为 | 代码 |
+| --- | --- | --- |
+| DRFP、MMseqs2、HMMER/Pfam 和 InterPro | 在固定版本的反应索引、蛋白库及 Pfam-A 扫描结果上计算；InterPro 注释使用已归档交叉映射。 | [Pfam 与 InterPro](../enzyme_miner/mining_pfam_cache.py#L76) |
+| 交互版 EzHit | `search_only=True`，复用严格匹配的评分；缺少评分时回报不可用。独立 `mine` 路径可走正式的新反应推理。 | [交互配置](../enzyme_miner/multichannel.py#L57) · [推理分支](../enzyme_miner/multichannel.py#L500) |
+| EnzymeCAGE 结构复核 | 读取本地 SQLite，按方向和序列匹配已有的表 2 评分。缺分时跳过对应比较。 | [复核缓存](../enzyme_miner/mining_structure_review.py#L24) |
+| 结构预测与三项性质模型 | 单步四通道只使用已有结构，当前入口不提交新的 AF3、SWISS-MODEL 或 ESMFold 任务。kcat、Tm 和可溶性通过本地模型推理。 | [结构预测分支](../enzyme_miner/structures.py#L758) · [性质预测](../enzyme_miner/mining_evaluation.py#L107) |
+| DeepSeek 结果摘要 | 旧版代码仅在 `online_summary` 开启时调用，普通入口该值沿用 `sync=False`；四通道在此逻辑之前返回。网页显示的是实际阶段事件。 | [摘要条件](../enzyme_miner/agent.py#L112) · [开关来源](../enzyme_miner/agent.py#L1160) |
+
+直接调用 `agent.execute(...)` 时，反应和候选联网开关默认继承 `sync=False`，与网页提供的显式参数不同；四通道在线文献核验需要显式传入 `sync_literature=QUERY_ONLY`。独立的 `run_agent.py mine` 则分流到 `enzyme_miner.multichannel`，其 `online` 默认值为真，且默认退出交互版的仅查分模式。普通 CLI 的 `--sync` 是兼容参数，普通 CLI 仍单独设置各项按需查询开关。
