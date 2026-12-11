@@ -8,7 +8,7 @@ from unittest.mock import patch
 import joblib
 from sklearn.ensemble import ExtraTreesClassifier
 
-from enzyme_miner.agent import interpret
+from enzyme_miner.agent import ReactionChoicesRequired, interpret
 from enzyme_miner.api import app
 from enzyme_miner.models import feature_matrix, predict_baselines, solubility_artifact
 from enzyme_miner.pipeline import resolve, score, weights_valid
@@ -121,6 +121,14 @@ class AgentTests(unittest.TestCase):
         status, error = asyncio.run(request("POST", "/research", b'{"request":"unsupported"}'))
         self.assertEqual(status, 422)
         self.assertIn("error", error)
+        choices = [{"rhea_id": 16603}]
+        with patch("enzyme_miner.api.execute",
+                   side_effect=ReactionChoicesRequired.for_multichannel("target", choices)) as run:
+            status, pending = asyncio.run(request("POST", "/research", b'{"request":"target","seed_examples":"P04807"}'))
+        self.assertEqual(status, 409)
+        self.assertEqual(pending["status"], "reaction_confirmation_required")
+        self.assertEqual(pending["steps"][0]["choices"], choices)
+        self.assertTrue(run.call_args.kwargs["require_reaction_choices"])
 
 
 if __name__ == "__main__":

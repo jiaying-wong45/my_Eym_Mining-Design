@@ -93,11 +93,25 @@ class PhaseThreeIntegrationTests(unittest.TestCase):
         self.assertIsNone(target["reaction_smiles"])
         self.assertIn("相反方向", target["blocked_channels"]["ezhit"])
 
+    def test_agent_resolves_new_directed_reaction_outside_legacy_index(self):
+        index, config = self.agent_reaction_fixture()
+        reaction = "O=C([O-])/C=C/C(=O)[O-].[NH4+]>>[NH3+][C@@H](CC(=O)[O-])C(=O)[O-]"
+        row = {"rhea": 16603, "master": 16601, "opposite": 16602, "bidirectional": 16604,
+               "direction": "RL", "reaction_smiles": reaction}
+        plan = ("test", [{"rhea": [16601], "ec": ["4.3.1.1"], "equation": "fumarate + NH4(+) => L-aspartate"}], "rhea")
+        with patch("enzyme_miner.drfp_catalogue.query_catalogue", return_value=({16603: row}, {})):
+            key, target = plan_agent_target("RHEA:16603", "", index, {}, config, lambda _: plan, strict=True)
+        self.assertEqual(key, "16603")
+        self.assertEqual(target["reaction"]["direction"], "RL")
+        self.assertEqual(target["reaction_smiles"], reaction)
+        self.assertFalse(target["blocked_channels"])
+
     def test_agent_reports_missing_rhea_structures_without_hiding_annotation(self):
         index, config = self.agent_reaction_fixture()
         index["reactions"].clear()
         inventory = {"58148": {"reason": "missing_or_generic_structure", "participants": ["CHEBI:1"]}}
-        _, target = plan_agent_target("RHEA:58149", "", index, inventory, config, self.resolver, strict=True)
+        with patch("enzyme_miner.drfp_catalogue.resolve_catalogued_query", return_value=None):
+            _, target = plan_agent_target("RHEA:58149", "", index, inventory, config, self.resolver, strict=True)
         self.assertNotIn("annotation", target["blocked_channels"])
         self.assertIn("CHEBI:1", target["blocked_channels"]["reaction_similarity"])
 

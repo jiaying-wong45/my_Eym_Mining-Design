@@ -58,6 +58,12 @@ ALIASES = {
     "ethanoic acid": "acetate",
     "acetic acid": "acetate",
     "乙酸": "acetate",
+    "富马酸": "fumarate",
+    "延胡索酸": "fumarate",
+    "fumaric acid": "fumarate",
+    "l-天冬氨酸": "l-aspartate",
+    "l-天门冬氨酸": "l-aspartate",
+    "l-aspartic acid": "l-aspartate",
     "丙醛": "propanal",
     "丙酸": "propanoate",
     "propionic acid": "propanoate",
@@ -110,11 +116,13 @@ COMMON_SEARCH_PARTICIPANTS = {
     "chebi:15377", "chebi:15378", "chebi:58349", "chebi:57783", "chebi:57540", "chebi:57945",
     "chebi:30616", "chebi:456216",
 }
-SUGAR_QUERY_NAMES = {
+CONFIRMATION_ALIASES = {
     "木糖": "d-xylose", "d-木糖": "d-xylose",
     "木酮糖": "d-xylulose", "d-木酮糖": "d-xylulose",
     "果糖": "d-fructose", "d-果糖": "d-fructose", "fructose": "d-fructose",
     "d-葡萄糖": "d-glucose", "xylose": "d-xylose", "xylulose": "d-xylulose",
+    "氨": "chebi:28938", "氨气": "chebi:28938", "铵": "chebi:28938", "铵离子": "chebi:28938",
+    "ammonia": "chebi:28938", "nh3": "chebi:28938", "chebi:16134": "chebi:28938",
 }
 SUGAR_FORMS = {
     "glucose": "glucose", "glucopyranose": "glucose", "glucofuranose": "glucose",
@@ -394,7 +402,7 @@ def suggest_reactions(text):
         return []
     if separate_equations(text):
         return []
-    lhs, rhs = [[(count, SUGAR_QUERY_NAMES.get(name, name)) for count, name in side] for side in (lhs, rhs)]
+    lhs, rhs = [[(count, CONFIRMATION_ALIASES.get(name, name)) for count, name in side] for side in (lhs, rhs)]
     if any(all(name in COMMON_SEARCH_PARTICIPANTS for _, name in side) for side in (lhs, rhs)):
         return []
     try:
@@ -446,6 +454,7 @@ def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None):
                 selected_direction = 2 if arrow in BOTH else direction
                 selected = groups[master][selected_direction]
                 choices.append({"rhea_id": selected, "catalog_equation": equation, "reverse_lookup": direction == 1,
+                                "requires_confirmation": True,
                                 "record": describe(master, selected, selected_direction, missing, "suggestion")})
         return sorted({option["rhea_id"]: option for option in choices}.values(),
                       key=lambda option: (option["record"]["unprovided_participants"], option["rhea_id"]))

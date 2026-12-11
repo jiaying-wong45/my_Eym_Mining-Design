@@ -608,6 +608,15 @@ def show_multichannel(mining):
         st.caption(f"EzHit 已评分 {ezhit['evaluated']:,} 条，复用 {ezhit.get('prediction_reused', 0):,} 条。")
     if species := mining.get("species_filter"):
         st.caption(f"所示候选按来源物种 {species} 筛选。")
+    if submitted := mining.get("submitted_reference_review"):
+        if accessions := submitted["matched_accessions"]:
+            st.caption(f"示例酶与所选反应的注释匹配 · {'、'.join(accessions)}")
+        elif submitted["status"] == "unverified_reaction":
+            st.caption("缺少可核验的反应条目，无法核对示例酶是否对应当前反应。")
+        elif submitted["status"] == "unavailable":
+            st.caption("示例酶资料暂时不可用，核对未完成。")
+        else:
+            st.caption("所填示例酶暂未找到与当前反应匹配的催化注释。")
     if ranking := mining.get("r7_ranking"):
         st.subheader("R7 优先验证名单")
         st.caption(f"排序策略 `{ranking['requested_reranker']}` · 实际排序 `{ranking['applied_reranker']}` · "
@@ -908,7 +917,8 @@ def show_reaction_choices(request):
             for option in step["choices"]:
                 rhea_id = option["rhea_id"]
                 evidence = option.get("direction_evidence", {})
-                support = " · 有人工审核的同方向酶注释" if evidence.get("accessions") else ""
+                support = " · 有人工审核的同方向酶注释" if evidence.get("accessions") else (
+                    " · 当前只有反向酶注释" if evidence.get("status") == "opposite_only" else "")
                 record = option["record"]
                 ec = f" · EC {', '.join(record['ec'])}" if record.get("ec") else ""
                 labels[rhea_id] = f"RHEA:{rhea_id} · {record['equation']}{ec}{support}"

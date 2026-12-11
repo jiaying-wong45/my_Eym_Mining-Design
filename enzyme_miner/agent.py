@@ -159,7 +159,7 @@ def review_reaction_choices(steps, choices, sync, record):
             record("review_reaction_direction", status, step=step["id"], source=filename, **{
                 name: value for name, value in evidence.items() if name != "status"
             })
-            if status == "opposite_only":
+            if status == "opposite_only" and not option.get("requires_confirmation"):
                 excluded.append(evidence)
             else:
                 accepted.append({**option, "direction_evidence": evidence})
@@ -168,7 +168,8 @@ def review_reaction_choices(steps, choices, sync, record):
             step["excluded_reaction_directions"] = excluded
             if selections.get(step["id"]) in {item["rhea_id"] for item in excluded}:
                 selections.pop(step["id"])
-        if len(accepted) == 1 and excluded and accepted[0]["direction_evidence"]["status"] == "supported":
+        if (len(accepted) == 1 and excluded and not accepted[0].get("requires_confirmation")
+                and accepted[0]["direction_evidence"]["status"] == "supported"):
             selections.setdefault(step["id"], accepted[0]["rhea_id"])
         elif not accepted:
             step["resolution_error"] = "可核验的酶学注释只支持相反方向。当前方向缺少可用的酶学证据。"
@@ -607,7 +608,7 @@ def attach_seeds(key, steps, references, sync, record):
             step["source_step"] = source["id"]
 
 
-def resolve_with_refresh(reaction, sync, record):
+def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False):
     input_equations = separate_equations(reaction)
     normalized = reaction
     ambiguous_aliases = set()
@@ -654,6 +655,9 @@ def resolve_with_refresh(reaction, sync, record):
         return succeeded
 
     plan, missing, error = attempt()
+    if confirm_reaction and isinstance(error, ReactionNotFound):
+        if suggestions := suggest_reactions(reaction):
+            raise ReactionAmbiguous("请核对参与物、构型和方向后选择反应。", suggestions)
     if missing:
         normalized = normalize_reaction_names(
             reaction, missing, sync, record_name_lookup, resolve_intermediates=isinstance(error, ReactionChainMismatch),
@@ -661,6 +665,9 @@ def resolve_with_refresh(reaction, sync, record):
         if normalized != reaction:
             record("normalize_reaction_names", "ok", equation=normalized)
             plan, missing, error = attempt()
+            if confirm_reaction and isinstance(error, ReactionNotFound):
+                if suggestions := suggest_reactions(normalized):
+                    raise ReactionAmbiguous("请核对标准化后的参与物及反应方向。", suggestions)
     if isinstance(error, ReactionChainMismatch) or not sync or not missing:
         return describe_unmatched(plan, error, missing)
     directions = fetch(*rhea_table_job("rhea-directions.tsv"), refresh=True, timeout=25)
@@ -721,9 +728,27 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                 emit(event)
 
         def resolve_target(reaction):
-            if workflow == "multichannel":
-                return resolve_with_refresh(reaction, sync, record_retrieval)
+            if require_reaction_choices or workflow == "multichannel":
+                return resolve_with_refresh(reaction, sync, record_retrieval,
+                                            confirm_reaction=require_reaction_choices and not confirmed_rhea)
             return resolve(reaction)
+
+        def review_submitted_references(plan):
+            inputs = examples(request, seed_examples)
+            if not inputs:
+                return None
+            if not plan:
+                return {"status": "unverified_reaction", "submitted_count": len(inputs), "matched_accessions": []}
+            key, records, _ = plan
+            step = dict(records[0])
+            try:
+                attach_seeds(key, [step], inputs, sync, record_retrieval)
+            except (OSError, ValueError, KeyError) as error:
+                record_retrieval("review_submitted_reference", "unavailable", reason=str(error))
+                return {"status": "unavailable", "submitted_count": len(inputs), "matched_accessions": []}
+            matched = sorted({row["accession"] for row in step.get("seed_records", ())})
+            return {"status": "matched" if matched else "unmatched", "submitted_count": len(inputs),
+                    "matched_accessions": matched}
 
         target = f"RHEA:{confirmed_rhea}" if confirmed_rhea else request
         if confirmed_rhea:
@@ -733,7 +758,8 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                                           strict=workflow == "multichannel" or confirmed_rhea is not None,
                                           reranker=DEFAULT_R7_RERANKER if r7_reranker is None else r7_reranker,
                                           shortlist_limit=limit,
-                                          confirm_reaction=require_reaction_choices and confirmed_rhea is None)
+                                          confirm_reaction=require_reaction_choices and confirmed_rhea is None,
+                                          review_references=review_submitted_references if seed_examples.strip() else None)
         except ReactionAmbiguous as error:
             raise ReactionChoicesRequired.for_multichannel(request, error.choices) from error
         if report is not None:
@@ -806,7 +832,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     advance(5, "识别反应与反应方向")
     ambiguity = None
     try:
-        plan = resolve_with_refresh(reaction, sync, record)
+        plan = resolve_with_refresh(reaction, sync, record, confirm_reaction=require_reaction_choices)
     except (ReactionNotFound, ReactionAmbiguous) as error:
         if isinstance(error, ReactionAmbiguous):
             ambiguity = error
@@ -825,11 +851,23 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     plan = key, steps, route
     advance(8, "回查 Rhea 未匹配反应的 KEGG 记录")
     recover_reactions(steps, sync, record)
-    if (workflow == "auto" and require_reaction_choices and not references and not reaction_choices
-            and len(steps) == 1 and steps[0].get("seed_recoverable") and not steps[0].get("rhea")):
-        if choices := suggest_reactions(steps[0]["equation"]):
+    if require_reaction_choices:
+        for step in steps:
+            if step.get("rhea_match") == "partial_equation" and not step.get("reaction_choices"):
+                selected = step["rhea_url"].rsplit("/", 1)[-1]
+                step["reaction_choices"] = [{"rhea_id": int(selected), "record": dict(step),
+                                             "requires_confirmation": True}]
+                step["resolution_error"] = "请核对完整反应中补充的参与物。"
+            if step.get("seed_recoverable") and step.get("resolution_error") and not step.get("reaction_choices"):
+                choices = suggest_reactions(step.get("input_equation", step["equation"]))
+                if not choices and step.get("input_equation"):
+                    choices = suggest_reactions(step["equation"])
+                if choices:
+                    step["reaction_choices"] = choices
+                    step["reaction_ambiguous"] = True
+        if (workflow == "auto" and not reaction_choices and len(steps) == 1
+                and (choices := steps[0].get("reaction_choices"))):
             raise ReactionChoicesRequired.for_multichannel(request, choices)
-        raise ReactionNotFound(NO_REACTION_CONFIRMATION)
     advance(9, "核对各条反应的催化方向证据")
     selections = review_reaction_choices(steps, reaction_choices or {}, sync, record)
     apply_reaction_choices(steps, selections, record)
@@ -837,6 +875,16 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             and not (references or require_reaction_choices or reaction_choices)):
         raise ambiguity
     record("resolve_reaction", "ok", route=route, steps=[step["id"] for step in steps])
+    if require_reaction_choices:
+        undecided = [{"step": step["id"], "label": step["label"], "equation": step["equation"],
+                      "choices": step["reaction_choices"], "excluded": step.get("excluded_reaction_directions", ())}
+                     for step in steps if step.get("resolution_error") and step.get("reaction_choices")]
+        if undecided:
+            raise ReactionChoicesRequired(undecided)
+        unresolved = [f"{step['equation']}（{step['resolution_error']}）" for step in steps
+                      if step.get("resolution_error") and step["role"] != "chemical"]
+        if unresolved:
+            raise ReactionNotFound(f"{NO_REACTION_CONFIRMATION} 待核对：{'；'.join(unresolved)}")
     advance(12, "核对参考酶和公开文献")
     if sync:
         with ThreadPoolExecutor(max_workers=3) as pool:
@@ -846,12 +894,6 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                        file=row["file"], cache_hit=row.get("cache_hit", False))
     if references:
         attach_seeds(key, steps, references, sync, record)
-    if require_reaction_choices:
-        undecided = [{"step": step["id"], "label": step["label"], "equation": step["equation"],
-                      "choices": step["reaction_choices"], "excluded": step.get("excluded_reaction_directions", ())}
-                     for step in steps if step.get("resolution_error") and step.get("reaction_choices")]
-        if undecided:
-            raise ReactionChoicesRequired(undecided)
     advance(16, "核对各步的反应检索依据")
     for step in steps:
         if step["role"] == "chemical":

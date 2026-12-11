@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 from enzyme_miner.activity import activity_context, pubchem_reactant, resolve_reactants
 from enzyme_miner.agent import (
-    apply_reaction_choices, attach_seeds, interpret, resolve_nucleotide_seed, resolve_seed, resolve_with_refresh,
+    ReactionChoicesRequired, apply_reaction_choices, attach_seeds, execute, interpret, resolve_nucleotide_seed,
+    resolve_seed, resolve_with_refresh,
     review_reaction_choices, seed_family_lookup,
 )
 from enzyme_miner.compound_names import normalize_reaction_names, resolve_compound_name, wikidata_snapshot
@@ -47,6 +48,10 @@ class OpenReactionTests(unittest.TestCase):
                 "EC:2.7.1.147", "", "",
             ))
             writer.writerow((
+                "RHEA:16601", "L-aspartate = fumarate + NH4(+)", "EC:4.3.1.1",
+                "CHEBI:29991;CHEBI:29806;CHEBI:28938", "L-aspartate;fumarate;ammonium",
+            ))
+            writer.writerow((
                 "RHEA:23196",
                 "L-2-aminoadipate + L-valine + L-cysteine + 3 ATP + H2O = "
                 "N-[(5S)-5-amino-5-carboxypentanoyl]-L-cysteinyl-D-valine + 3 AMP + 3 diphosphate + 3 H(+)",
@@ -57,7 +62,8 @@ class OpenReactionTests(unittest.TestCase):
             ))
         write_json(table.with_name(table.name + ".meta.json"), {"sha256": digest(table)})
         (folder / "rhea-directions.tsv").write_text(
-            "RHEA_ID_MASTER\tRHEA_ID_LR\tRHEA_ID_RL\tRHEA_ID_BI\n17825\t17826\t17827\t17828\n",
+            "RHEA_ID_MASTER\tRHEA_ID_LR\tRHEA_ID_RL\tRHEA_ID_BI\n"
+            "17825\t17826\t17827\t17828\n16601\t16602\t16603\t16604\n",
             encoding="utf-8",
         )
         override = patch("enzyme_miner.reactions.RAW", folder)
@@ -95,6 +101,28 @@ class OpenReactionTests(unittest.TestCase):
             self.assertEqual(suggest_reactions("D-xylose <=> D-xylulose")[0]["rhea_id"], 22819)
             self.assertEqual(suggest_reactions("L-xylose -> D-xylulose"), [])
             self.assertEqual(suggest_reactions("beta-D-xylose -> D-xylulose"), [])
+
+    def test_submitted_seed_cannot_bypass_reaction_confirmation_in_any_workflow(self):
+        for workflow in ("auto", "multichannel", "analysis"):
+            with (self.subTest(workflow=workflow), patch("enzyme_miner.agent.attach_seeds") as reference,
+                  patch("enzyme_miner.multichannel.dispatch") as dispatch):
+                with self.assertRaises(ReactionChoicesRequired) as waiting:
+                    execute("富马酸 + 氨 → L-天冬氨酸", workflow=workflow, seed_examples="P04807",
+                            require_reaction_choices=True, sync=False)
+                option, = waiting.exception.steps[0]["choices"]
+                self.assertEqual(option["rhea_id"], 16603)
+                self.assertEqual(option["record"]["equation"], "fumarate + NH4(+) => L-aspartate")
+                reference.assert_not_called()
+                dispatch.assert_not_called()
+
+    def test_unresolved_reaction_with_seed_returns_guidance_before_reference_lookup(self):
+        for workflow in ("auto", "multichannel", "analysis"):
+            with (self.subTest(workflow=workflow), patch("enzyme_miner.agent.recover_reactions"),
+                  patch("enzyme_miner.agent.attach_seeds") as reference):
+                with self.assertRaisesRegex(ReactionNotFound, "构型.*辅酶"):
+                    execute("乙醇 → 乙酸", workflow=workflow, seed_examples="P04807",
+                            require_reaction_choices=True, sync=False)
+                reference.assert_not_called()
 
     def test_identifiers_and_reverse_direction(self):
         self.assertEqual(resolve("CHEBI:4167 + CHEBI:30616 -> D-glucose 6-phosphate + ADP")[0], "rhea_17826")

@@ -1,0 +1,126 @@
+{
+  "live_browser_run": 57,
+  "visible_options": [
+    16603
+  ],
+  "cache_only_validation": [
+    {
+      "rhea": 16603,
+      "complete": false,
+      "union": 0,
+      "seed_review": "unmatched",
+      "channels": {
+        "annotation": {
+          "status": "incomplete",
+          "candidate_count": 0,
+          "prediction_reused": null
+        },
+        "reaction_similarity": {
+          "status": "complete",
+          "candidate_count": 0,
+          "prediction_reused": null
+        },
+        "homology": {
+          "status": "failed",
+          "candidate_count": 0,
+          "prediction_reused": null
+        },
+        "ezhit": {
+          "status": "unavailable",
+          "candidate_count": 0,
+          "prediction_reused": null
+        }
+      },
+      "adaptive_requested": "adaptive",
+      "adaptive_fallback": "incomplete_evidence",
+      "top": []
+    },
+    {
+      "rhea": 10441,
+      "complete": true,
+      "union": 17,
+      "seed_review": "unmatched",
+      "channels": {
+        "annotation": {
+          "status": "complete",
+          "candidate_count": 1,
+          "prediction_reused": null
+        },
+        "reaction_similarity": {
+          "status": "complete",
+          "candidate_count": 0,
+          "prediction_reused": null
+        },
+        "homology": {
+          "status": "complete",
+          "candidate_count": 2,
+          "prediction_reused": null
+        },
+        "ezhit": {
+          "status": "complete",
+          "candidate_count": 15,
+          "prediction_reused": 18050
+        }
+      },
+      "adaptive_requested": "adaptive",
+      "adaptive_fallback": null,
+      "top": [
+        [
+          1,
+          "O34940"
+        ],
+        [
+          2,
+          "P38235"
+        ],
+        [
+          3,
+          "Q8NME4"
+        ],
+        [
+          4,
+          "F4H1P3"
+        ],
+        [
+          5,
+          "P42106"
+        ],
+        [
+          6,
+          "O32226"
+        ],
+        [
+          7,
+          "Q8NL87"
+        ],
+        [
+          8,
+          "O07571"
+        ],
+        [
+          9,
+          "F4H477"
+        ],
+        [
+          10,
+          "F4H5E3"
+        ]
+      ]
+    }
+  ],
+  "entrance_checks": {
+    "api": {
+      "status": 409,
+      "offered": 16603
+    },
+    "cli": {
+      "exit_code": 2,
+      "offered": 16603
+    }
+  },
+  "unit_tests": {
+    "passed": 190,
+    "skipped": 3,
+    "failed": 0
+  }
+}

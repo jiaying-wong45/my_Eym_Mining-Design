@@ -1,9 +1,10 @@
 """Command-line entry point for offline runs and publication of results."""
 
 import argparse
+import json
 from pathlib import Path
 
-from .agent import execute
+from .agent import ReactionChoicesRequired, execute
 from .mining_ranking import DEFAULT_R7_RERANKER, RERANKERS
 from .pipeline import save
 from .report import make_report
@@ -20,6 +21,8 @@ def main():
     parser.add_argument("reaction", nargs="?", default="all", help="all、案例名称或反应式")
     parser.add_argument("--workflow", choices=("auto", "multichannel", "analysis"), default="auto")
     parser.add_argument("--r7-reranker", choices=RERANKERS, help=f"多通道检索的重排策略，默认 {DEFAULT_R7_RERANKER}")
+    parser.add_argument("--confirm-rhea", type=int, help="继续已确认的单步多通道反应")
+    parser.add_argument("--reaction-choice", action="append", default=[], metavar="STEP=RHEA", help="确认指定反应步骤的编号")
     parser.add_argument("--substrate", action="append", default=[], help="底物名称，可重复提供")
     parser.add_argument("--product", action="append", default=[], help="产物名称，可重复提供")
     parser.add_argument("--top", type=int)
@@ -40,6 +43,7 @@ def main():
                 parser.error("使用 --substrate 和 --product 时，请同时提供底物和产物，并省略反应位置参数。")
             args.reaction = " + ".join(args.substrate) + " -> " + " + ".join(args.product)
         weights = dict((key, float(value)) for key, value in (item.split("=", 1) for item in args.weight))
+        choices = {key: int(value) for key, value in (item.split("=", 1) for item in args.reaction_choice)}
         reactions = list(CASES) if args.reaction == "all" else [args.reaction]
         results = []
         for reaction in reactions:
@@ -48,6 +52,8 @@ def main():
                 measurements=args.measurements, assay=args.assay,
                 exploratory_models=args.exploratory_models, seed_examples=args.seeds, expression_host=args.expression_host,
                 sync_literature=args.sync, workflow=args.workflow, r7_reranker=args.r7_reranker, emit=show_progress,
+                require_reaction_choices=args.reaction != "all", confirmed_rhea=args.confirm_rhea,
+                reaction_choices=choices or None,
             )
             run_name = result["case"]
             if result.get("workflow") == "multichannel":
@@ -65,9 +71,12 @@ def main():
             print(f"{run_name}: {sum(len(step['candidates']) for step in result['steps'])} candidate rows", flush=True)
         if results:
             make_report(results, args.out)
+    except ReactionChoicesRequired as error:
+        print(json.dumps({"status": "reaction_confirmation_required", "steps": error.steps}, ensure_ascii=False))
+        return 2
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

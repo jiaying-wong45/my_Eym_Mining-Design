@@ -100,10 +100,9 @@ def catalogue_name(index, text):
 
 def plan_agent_target(request, species, index, inventory, config, resolver, *, strict, confirm_reaction=False):
     """Prepare an exact reaction identity independently of fingerprint and model availability."""
+    from .drfp_catalogue import resolve_catalogued_query
     from .drfp_index import resolve_query
-    from .reactions import (
-        NO_REACTION_CONFIRMATION, ReactionAmbiguous, ReactionCatalogUnavailable, ReactionNotFound, suggest_reactions,
-    )
+    from .reactions import NO_REACTION_CONFIRMATION, ReactionAmbiguous, ReactionCatalogUnavailable, ReactionNotFound
 
     text = request.strip()
     if not text:
@@ -131,13 +130,17 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
                 annotation_plan = plan
             else:
                 annotation_issue = "请输入一条具有唯一 Rhea 映射的反应。"
-        if confirm_reaction and not identifier and (choices := suggest_reactions(text)):
-            raise ReactionAmbiguous("请选择与输入相符的 Rhea 反应及方向。", choices)
         if confirm_reaction and not identifier and strict:
-            raise ReactionNotFound(NO_REACTION_CONFIRMATION)
+            raise ReactionNotFound(f"{NO_REACTION_CONFIRMATION} {annotation_issue}")
     if is_smiles or identifier:
+        query = text if is_smiles else f"RHEA:{identifier}"
         try:
-            chemistry = resolve_query(index, text if is_smiles else f"RHEA:{identifier}")
+            try:
+                chemistry = resolve_query(index, query)
+            except ValueError:
+                chemistry = resolve_catalogued_query(query)
+                if chemistry is None:
+                    raise
         except ValueError as error:
             master = (annotation_plan[1][0]["rhea"][0] if annotation_plan else identifier)
             if master is not None and str(master) not in inventory and not is_smiles:
@@ -260,7 +263,7 @@ def full_similarity(target, key, threshold, library, metadata, legacy_index):
 
 
 def execute_multichannel(request, species, online, resolver, emit, *, strict=False, reranker=DEFAULT_R7_RERANKER,
-                         shortlist_limit=None, confirm_reaction=False):
+                         shortlist_limit=None, confirm_reaction=False, review_references=None):
     """Return the evidence and R7 shortlist from the retrieval path used by `mine all`."""
     if reranker not in RERANKERS:
         raise ValueError("未知 R7 重排策略。")
@@ -278,6 +281,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     if planned is None:
         return None
     key, target = planned
+    references = review_references(target["annotation_plan"]) if review_references else None
     structural_retrieval(target, config["minimum_drfp_tanimoto"])
     manifest = dispatch(options, config, {key: target}, options.output, emit=emit)
     requested_species = species.casefold().strip()
@@ -328,6 +332,9 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     mining = {"run_id": run_id, "artifact_directory": str(options.output.relative_to(ROOT)), "complete": manifest["complete"],
               "reaction": reaction, "channels": results, "union": union, "union_count": len(union),
               "species_filter": species, "r7_ranking": ranking, "structure_review": structure}
+    if references is not None:
+        mining["submitted_reference_review"] = references
+        write_json(options.output / "submitted_reference_review.json", references)
     write_json(options.output / "union.json", union)
     write_json(options.output / "reaction.json", reaction)
     write_json(options.output / "r7_ranking.json", ranking)

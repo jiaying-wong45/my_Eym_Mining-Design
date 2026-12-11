@@ -9,8 +9,9 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 
-from .agent import execute
+from .agent import ReactionChoicesRequired, execute
 from .mining_ranking import DEFAULT_R7_RERANKER
+from .reactions import ReactionNotFound
 from .sources import CASES
 
 
@@ -30,6 +31,8 @@ class ResearchRequest(BaseModel):
     weights: dict[str, float] | None = None
     sync: bool = False
     exploratory_models: bool = False
+    confirmed_rhea: int | None = Field(default=None, ge=1)
+    reaction_choices: dict[str, int] | None = None
 
     def reaction_input(self):
         if self.request is not None and self.substrates is None and self.products is None:
@@ -59,7 +62,13 @@ async def research(http: Request):
             sync=query.sync, seed_examples=query.seed_examples, exploratory_models=query.exploratory_models,
             sync_literature=query.sync, workflow=query.workflow,
             r7_reranker=query.r7_reranker if "r7_reranker" in query.model_fields_set else None,
+            require_reaction_choices=True, confirmed_rhea=query.confirmed_rhea, reaction_choices=query.reaction_choices,
         )
+    except ReactionChoicesRequired as error:
+        return JSONResponse({"status": "reaction_confirmation_required", "error": str(error), "steps": error.steps},
+                            status_code=409)
+    except ReactionNotFound as error:
+        return JSONResponse({"status": "reaction_unresolved", "error": str(error)}, status_code=422)
     except (ValidationError, ValueError) as error:
         return JSONResponse({"error": str(error)}, status_code=422)
     except OSError as error:

@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import csv
+from functools import lru_cache
 import gzip
 from importlib.metadata import version
 import json
@@ -86,11 +87,46 @@ def build_catalogue(work, industrial_index):
 
 
 def read_catalogue(path):
+    return cached_catalogue(path, path.stat().st_mtime_ns)
+
+
+@lru_cache(maxsize=2)
+def cached_catalogue(path, modified):
     with gzip.open(path, "rt", encoding="utf-8") as stream:
         catalogue = json.load(stream)
     if catalogue["schema"] != SCHEMA:
         raise ValueError("Unsupported Rhea structure catalogue format")
     return catalogue
+
+
+@lru_cache(maxsize=2)
+def query_catalogue(path, modified):
+    catalogue = cached_catalogue(path, modified)
+    by_direction = {row["rhea"]: row for row in catalogue["reactions"]}
+    by_smiles = {}
+    for row in by_direction.values():
+        by_smiles.setdefault(row["reaction_smiles"], []).append(row)
+    return by_direction, by_smiles
+
+
+def resolve_catalogued_query(query, *, path=DEFAULT):
+    """Resolve the submitted direction against the full Rhea structure catalogue."""
+    identifier = re.fullmatch(r"(?:RHEA:)?(\d+)", query.strip(), re.I)
+    if path.is_file():
+        by_direction, by_smiles = query_catalogue(path, path.stat().st_mtime_ns)
+    else:
+        by_direction, by_smiles = {}, {}
+    if identifier:
+        row = by_direction.get(int(identifier[1]))
+        if row is None:
+            return None
+        smiles = row["reaction_smiles"]
+    else:
+        smiles, _ = normalized_reaction(query)
+        matches = by_smiles.get(smiles, ())
+        row = matches[0] if len(matches) == 1 else None
+    return {"record": row, "reaction_smiles": smiles, "source_reaction_smiles": smiles,
+            "hydrolysis_orientation_applied": False}
 
 
 def search_catalogue(catalogue, query, threshold):
