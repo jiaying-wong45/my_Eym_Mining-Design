@@ -33,7 +33,9 @@ def main():
     parser.add_argument("--species", default="")
     parser.add_argument("--expression-host", help="可溶表达预测所用的宿主学名，缺省时取来源物种")
     parser.add_argument("--seeds", default="", help="示例酶名称、编号或氨基酸序列，按反应证据对应步骤")
-    parser.add_argument("--sync", action="store_true", help="联网回查文献并获取缺失的候选快照")
+    parser.add_argument("--sync", action="store_true", help="兼容以前的调用。交互检索默认自动按需联网查询")
+    parser.add_argument("--protein-lookup-online", action=argparse.BooleanOptionalAction, default=True,
+                        help="本地缺少序列时联网核验用户提交的示例酶编号")
     parser.add_argument("--weight", action="append", default=[], metavar="METRIC=VALUE")
     parser.add_argument("--measurements", type=Path, help="可比较的测量值 CSV")
     parser.add_argument("--assay", help="用于跨候选比较的测定批次")
@@ -52,13 +54,15 @@ def main():
         results = []
         for reaction in reactions:
             result = execute(
-                reaction, args.top, args.similarity, args.species, weights or None, args.sync,
+                reaction, args.top, args.similarity, args.species, weights or None, False,
                 measurements=args.measurements, assay=args.assay,
                 exploratory_models=args.exploratory_models, seed_examples=args.seeds, expression_host=args.expression_host,
-                sync_literature=args.sync, workflow=args.workflow, r7_reranker=args.r7_reranker, emit=show_progress,
+                sync_literature=False, workflow=args.workflow, r7_reranker=args.r7_reranker, emit=show_progress,
+                reaction_lookup_online=True, candidate_lookup_online=True,
                 require_reaction_choices=args.reaction != "all", confirmed_rhea=args.confirm_rhea,
                 reaction_choices=choices or None,
                 reaction_structure=args.reaction_structure, allow_partial_structure=args.allow_partial_structure,
+                protein_lookup_online=args.protein_lookup_online,
             )
             run_name = result["case"]
             if result.get("workflow") == "multichannel":

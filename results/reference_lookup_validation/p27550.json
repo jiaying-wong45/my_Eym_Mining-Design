@@ -1,0 +1,36 @@
+{
+  "verification": "web_workbench",
+  "reaction": "RHEA:23177",
+  "submitted_accession": "P27550",
+  "sequence_length": 652,
+  "sequence_sha256": "90e540d19bb97c88cef7e2198bcd5b18e2afa8d2672157f4cc88e6b05c71daea",
+  "lookup_source": "public_lookup",
+  "lookup_evidence": [
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/P27550.json",
+      "status": "verified",
+      "accession": "P27550",
+      "length": 652,
+      "sequence_sha256": "90e540d19bb97c88cef7e2198bcd5b18e2afa8d2672157f4cc88e6b05c71daea",
+      "matches_selected_sequence": true
+    },
+    {
+      "url": "https://www.ebi.ac.uk/proteins/api/proteins/P27550",
+      "status": "verified",
+      "accession": "P27550",
+      "length": 652,
+      "sequence_sha256": "90e540d19bb97c88cef7e2198bcd5b18e2afa8d2672157f4cc88e6b05c71daea",
+      "matches_selected_sequence": true
+    },
+    {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=NP_418493.1&rettype=fasta&retmode=text&tool=enzyme_miner",
+      "status": "verified",
+      "accession": "NP_418493.1",
+      "length": 652,
+      "sequence_sha256": "90e540d19bb97c88cef7e2198bcd5b18e2afa8d2672157f4cc88e6b05c71daea",
+      "matches_selected_sequence": true
+    }
+  ],
+  "candidate_count": 46,
+  "raw_sequence_download_created": false
+}

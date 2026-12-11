@@ -16,7 +16,7 @@ from .structures import StructureSearch
 PROPERTIES = ("kcat", "tm", "solubility")
 
 
-def resolve_examples(entries, plan, library, annotations, cached_lookup):
+def resolve_examples(entries, plan, library, annotations, cached_lookup, *, online_lookup=None):
     """Resolve the exact submitted sequence independently of its reaction annotation."""
     proteins = library["proteins"]
     linked = set()
@@ -43,6 +43,7 @@ def resolve_examples(entries, plan, library, annotations, cached_lookup):
     for number, entry in enumerate(entries, 1):
         example_id = f"example_{number}"
         sequence = submitted_sequence(entry)
+        cached = {}
         if sequence is None:
             matches = indexed[entry.casefold()]
             if len(matches) > 1:
@@ -53,14 +54,25 @@ def resolve_examples(entries, plan, library, annotations, cached_lookup):
                 key = next(iter(matches))
                 row = proteins[key]
                 accession, sequence, source = row["accession"], row["sequence"], "frozen_library"
+                try:
+                    cached = cached_lookup(accession)
+                except (OSError, ValueError):
+                    pass
             else:
                 try:
-                    row = cached_lookup(entry)
+                    source = "local_cache"
+                    try:
+                        cached = cached_lookup(entry)
+                    except (OSError, ValueError):
+                        if online_lookup is None:
+                            raise
+                        source = "public_lookup"
+                        cached = online_lookup(entry)
                 except (OSError, ValueError) as error:
                     unresolved.append({"example_id": example_id, "submitted": entry, "status": "unavailable",
                                        "reason": str(error)})
                     continue
-                accession, sequence, source = row["accession"], row.get("sequence"), "local_cache"
+                accession, sequence = cached["accession"], cached.get("sequence")
         else:
             accession = entry.splitlines()[0][1:] if entry.startswith(">") else f"提交序列 {number}"
             source = "user_supplied"
@@ -74,15 +86,14 @@ def resolve_examples(entries, plan, library, annotations, cached_lookup):
         metadata = {"name": primary.get("protein_name") or accession, "organism": primary.get("organism") or "",
                     "taxonomy_id": primary.get("taxonomy_id"),
                     "pubmed": re.findall(r"PubMed:(\d+)", primary.get("catalytic_activity") or "")}
-        if source != "user_supplied":
-            try:
-                cached = cached_lookup(accession)
-            except (OSError, ValueError):
-                cached = {}
-            if cached.get("sequence") == sequence:
-                metadata.update({field: cached[field] for field in ("name", "organism", "taxonomy_id", "pubmed", "pdb",
-                                 "alphafold", "gene_names", "functional_features", "catalytic_activity", "literature_citations")
-                                 if field in cached})
+        if cached.get("sequence") == sequence:
+            metadata.update({field: cached[field] for field in ("name", "organism", "taxonomy_id", "pubmed", "pdb",
+                             "alphafold", "gene_names", "functional_features", "catalytic_activity", "literature_citations")
+                             if field in cached})
+            if cached.get("source"):
+                metadata["source_url"] = cached["source"]
+            if cached.get("sequence_lookups"):
+                metadata["sequence_lookups"] = cached["sequence_lookups"]
         examples.append({**metadata, "example_id": example_id, "accession": accession, "sequence_id": key,
                          "sequence": sequence, "length": len(sequence), "source": source,
                          "matches_reaction_annotation": key in linked})

@@ -507,14 +507,11 @@ def show_task_settings():
                 ).strip()
             else:
                 expression_host = selected_host or species
-        lookup_online = st.checkbox(
-            "联网核对反应名称", value=False, key="task_sync", persist_state="session",
-        )
-        st.caption("常规检索使用本地蛋白库、索引和已有模型分数。")
+        st.caption("优先使用本地索引和已核验记录。缺少反应注释或示例酶序列时，自动联网补查。")
     with context, st.container(border=True, key="workflow_card"):
         st.subheader("运行前检查")
         st.markdown("**数据来源**")
-        st.caption("反应名称可联网核对，候选从本地索引检索。" if lookup_online else "反应和候选均从本地缓存与索引检索。")
+        st.caption("候选使用冻结库中的序列。在线查询可补反应注释和指定的示例酶记录。")
         st.markdown("**可溶表达模型**")
         if custom_species and not species:
             st.caption("填写来源物种后可核对将使用的模型。")
@@ -545,8 +542,8 @@ def show_task_settings():
     return {
         "request": request, "species": species,
         "weights": {metric: 2 if metric in emphasis else 1 for metric in PREDICTION_LABELS},
-        "sync": False, "reaction_lookup_online": lookup_online, "seed_examples": examples, "exploratory_models": True,
-        "expression_host": expression_host, "workflow": workflow,
+        "sync": False, "reaction_lookup_online": True, "seed_examples": examples, "exploratory_models": True,
+        "protein_lookup_online": True, "candidate_lookup_online": True, "expression_host": expression_host, "workflow": workflow,
     }, custom_species and not species
 
 
@@ -668,8 +665,19 @@ def show_mining_candidate_details(mining, rows, examples):
         for metric, reason in predictions.get("missing_reasons", {}).items():
             st.caption(f"{properties[metric]} · {reason}")
     if examples:
-        st.dataframe([{"示例酶": example["accession"], **(display_values(example) if predictions else {})}
+        sources = {"frozen_library": "本地蛋白库", "local_cache": "已核验缓存", "public_lookup": "在线数据库",
+                   "user_supplied": "用户提交"}
+        st.dataframe([{"示例酶": example["accession"], "序列长度": example.get("length"),
+                       "序列来源": sources.get(example.get("source"), ""),
+                       "一致的在线记录": sum(item.get("matches_selected_sequence", False)
+                                             for item in example["sequence_lookups"])
+                       if example.get("sequence_lookups") else None,
+                       **(display_values(example) if predictions else {})}
                       for example in examples], hide_index=True, alt="示例酶的性质预测基准")
+        for example in examples:
+            if any(item["status"] == "verified" and not item["matches_selected_sequence"]
+                   for item in example.get("sequence_lookups", ())):
+                st.caption(f"示例酶 {example['accession']} 的部分在线记录序列不同，本次保留所填编号的序列。")
     records = []
     for position, row in enumerate(rows, 1):
         structure = row.get("structure_alignment", {})
@@ -1174,7 +1182,8 @@ def analyze_task(options, materials, *, prediction_checkpoint=None, prediction_s
             if prediction_checkpoint is not None:
                 completed = finish_prediction_review(prediction_checkpoint, structures=prediction_structures, emit=emit)
             else:
-                local_options = {**options, "sync": False}
+                local_options = {**options, "sync": False, "reaction_lookup_online": True,
+                                 "protein_lookup_online": True, "candidate_lookup_online": True}
                 completed = execute(**local_options, emit=emit, require_reaction_choices=True, sync_literature=False,
                                     require_literature=True, submitted_literature=materials,
                                     require_prediction_review=True)

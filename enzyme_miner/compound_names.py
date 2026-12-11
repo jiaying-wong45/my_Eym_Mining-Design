@@ -15,7 +15,7 @@ from .reactions import (
     ALIASES, ReactionCatalogUnavailable, components, normalize, separate_equations, split_reaction_arrows,
     verified_catalog,
 )
-from .sources import RAW, digest, fetch, report_download, rhea_table_job
+from .sources import QUERY_ONLY, RAW, digest, fetch, report_download, rhea_table_job
 
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 RHEA_SPARQL = "https://sparql.rhea-db.org/sparql"
@@ -43,7 +43,14 @@ def name_snapshot(kind, endpoint, parameters, sync, license_note):
     path = RAW / f"compound_{kind}_{identifier}.json"
     url = f"{endpoint}?{query}"
     data = verified_snapshot(path)
-    if data is None and sync:
+    if data is None and sync == QUERY_ONLY:
+        from .compatibility.inputs import pull
+
+        try:
+            data = json.loads(pull(url, "application/json")[0])
+        except (OSError, ValueError):
+            return None
+    elif data is None and sync:
         receipt = fetch(path.name, [url], license_note, timeout=15)
         report_download(receipt)
         data = verified_snapshot(path)
@@ -204,7 +211,8 @@ def resolve_compound_name(name, sync, *, microspecies=None):
             "source": f"https://www.ebi.ac.uk/chebi/CHEBI:{matched}"}, "ok"
 
 
-def normalize_reaction_names(expression, missing, sync, record, *, resolve_intermediates=False):
+def normalize_reaction_names(expression, missing, sync, record, *, resolve_intermediates=False,
+                             allow_snapshot_download=True):
     equations = [split_reaction_arrows(equation) for equation in separate_equations(expression) or [expression]]
     if any(len(parts) < 3 for parts in equations):
         return expression
@@ -227,7 +235,7 @@ def normalize_reaction_names(expression, missing, sync, record, *, resolve_inter
     unrecognized = terms - local.keys()
     if not resolve_intermediates:
         unrecognized -= known_targets
-    mapping = microspecies_index(sync) if unrecognized or resolve_intermediates else {}
+    mapping = microspecies_index(sync and allow_snapshot_download) if unrecognized or resolve_intermediates else {}
     found = {}
     for name in sorted(terms):
         explicit = CHEBI_ID.fullmatch(name)

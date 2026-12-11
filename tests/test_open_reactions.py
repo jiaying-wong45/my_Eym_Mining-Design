@@ -70,6 +70,16 @@ class OpenReactionTests(unittest.TestCase):
         override.start()
         self.addCleanup(override.stop)
 
+    def test_interactive_rhea_lookup_reads_scoped_response_without_downloading_snapshot(self):
+        table = ("Reaction identifier\tEquation\tEC number\tChEBI identifier\tChEBI name\n"
+                 "RHEA:17000\twater + glucose = gluconate\tEC:1.1.1.1\t\t\n").encode()
+        with (patch("enzyme_miner.compatibility.inputs.pull", return_value=(table, {})) as query,
+              patch("enzyme_miner.agent.fetch") as fetch):
+            _, (step,), _ = resolve_with_refresh("RHEA:17000", True, lambda *args, **kw: None, query_only=True)
+        self.assertEqual(step["rhea"], [17000])
+        self.assertIn("query=id%3A17000", query.call_args.args[0])
+        fetch.assert_not_called()
+
     def test_chinese_equation_and_stoichiometry(self):
         reaction, _, limit = interpret("请分析葡萄糖 + ATP → 葡萄糖-6-磷酸 + ADP，前 10 个")
         key, steps, route = resolve(reaction)

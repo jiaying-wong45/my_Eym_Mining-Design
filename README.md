@@ -218,7 +218,9 @@ python run_agent.py cli 'CCOC(C)=O.O>>CC(=O)O.CCO' --workflow multichannel --syn
 python run_agent.py api
 ```
 
-`POST /research` 接受 `{"request":"RHEA:58149","workflow":"multichannel","sync":true}`，也可用 `substrates` 和 `products` 两个名称列表替代 `request`。对于四通道入口，`sync` 启用在线反应核对，蛋白候选从冻结库获取。网页可用「联网核对反应名称」启用相同的查询。使用 `python run_agent.py check` 检查已配置的工具与运行环境。
+网页先查本地反应、蛋白与注释，缺项时自动发出定向查询。反应查 Rhea，示例酶按编号查询 UniProtKB、EMBL-EBI 或 NCBI。候选缺少精确注释时，在线查询同一冻结物种范围的 UniProt 元数据，只有编号和序列版本一致的蛋白会纳入候选。查询响应直接用于核对，候选序列复用本地冻结库。
+
+`POST /research` 接受 `{"request":"RHEA:58149","workflow":"multichannel"}`，也可用 `substrates` 和 `products` 两个名称列表替代 `request`。API 和 CLI 也默认按需查询，旧请求的 `sync` 和 `--sync` 参数可以继续传入。复跑时可用 API 的 `protein_lookup_online` 和 CLI 的 `--no-protein-lookup-online` 控制示例酶编号补查。
 
 需要选择反应时，API 返回 HTTP 409 和 `reaction_confirmation_required`，其中 `steps` 列明各步骤的候选。若步骤标记为 `resume_multichannel`，用原请求和所选 `confirmed_rhea` 继续；其他步骤用 `reaction_choices` 提交步骤到编号的映射。CLI 输出同样的选择信息，可用 `--confirm-rhea` 或 `--reaction-choice STEP=RHEA` 继续。
 

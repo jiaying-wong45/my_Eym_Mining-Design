@@ -1,6 +1,7 @@
 """Resolve reaction-side chemistry for the local turnover-number model."""
 
 import hashlib
+import json
 import re
 from collections import defaultdict
 from fractions import Fraction
@@ -11,7 +12,7 @@ from urllib.parse import quote
 from .chemistry import structure_evidence
 from .pipeline import read_json, verified_snapshot
 from .reactions import ReactionCatalogUnavailable, equation_parts, load_catalog, verified_catalog
-from .sources import RAW, fetch
+from .sources import QUERY_ONLY, RAW, fetch
 
 CHEBI_ID = re.compile(r"chebi:(\d+)", re.I)
 CHEBI_API = "https://www.ebi.ac.uk/chebi/backend/api/public/compound"
@@ -63,7 +64,14 @@ def chebi_snapshot(identifier, sync):
     path = RAW / f"chebi_{identifier}.json"
     url = f"{CHEBI_API}/{identifier}/"
     doc = verified_snapshot(path)
-    if doc is None and sync:
+    if doc is None and sync == QUERY_ONLY:
+        from .compatibility.inputs import pull
+
+        try:
+            doc = json.loads(pull(url, "application/json")[0])
+        except (OSError, ValueError):
+            return None
+    elif doc is None and sync:
         fetch(path.name, [url], "ChEBI public data", timeout=15)
         doc = verified_snapshot(path)
     if not isinstance(doc, dict) or doc.get("chebi_accession") != f"CHEBI:{identifier}":

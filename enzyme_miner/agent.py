@@ -1,6 +1,7 @@
 """Plan and execute the enzyme-mining tools for a supported research request."""
 
 import hashlib
+from io import StringIO
 import re
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
@@ -20,7 +21,7 @@ from .prediction_materials import apply_prediction_materials, prediction_materia
 from .reactions import (
     LITERATURE, NO_REACTION_CONFIRMATION, RHEA_ID, ReactionAmbiguous, ReactionCatalogUnavailable,
     ReactionChainMismatch, ReactionDetailsRequired, ReactionNotFound, chain_equations, equation_parts, find_reaction, lookup_filename,
-    lookup_query, reviewed_direction_accessions, separate_equations, suggest_reactions,
+    lookup_query, match_catalog, parse_catalog, reviewed_direction_accessions, separate_equations, suggest_reactions,
 )
 from .review import METRICS, prepare_ranking
 from .seeds import (
@@ -29,7 +30,7 @@ from .seeds import (
     submitted_sequence, uniref_members, uniref_seed_job,
 )
 from .sources import (
-    CASES, RAW, candidate_catalogue_job, digest, fetch, literature_sequence_jobs, queries, report_download, rhea_search_job,
+    CASES, QUERY_ONLY, RAW, candidate_catalogue_job, digest, fetch, literature_sequence_jobs, queries, report_download, rhea_search_job,
     rhea_table_job, uniprot_search,
 )
 from .structures import StructureSearch
@@ -416,6 +417,17 @@ def resolve_seed(identifier, registered, sync, record):
     return row
 
 
+def lookup_submitted_accession(identifier, record):
+    from .online_proteins import query_protein
+
+    accession = normalize_seed_identifier(identifier)
+    if not (NUCLEOTIDE_ID.fullmatch(accession) or UNIPROT_ID.fullmatch(accession) or NCBI_ID.fullmatch(accession)
+            or protein_prefix_job(accession)):
+        raise ValueError("本地未找到该记录，请填写蛋白编号或完整氨基酸序列。")
+    record("run_progress", "working", progress=9, message="联网核对提交的示例酶编号与序列")
+    return query_protein(accession)
+
+
 def seed_family_lookup(seeds, sync, record):
     names = set()
     accessions = set()
@@ -535,7 +547,7 @@ def seed_reaction_evidence(step, protein, directions):
     return match
 
 
-def attach_seeds(key, steps, references, sync, record):
+def attach_seeds(key, steps, references, sync, record, *, protein_lookup_online=False):
     active = [step for step in steps if step["role"] != "chemical"]
     if not active:
         return
@@ -554,9 +566,14 @@ def attach_seeds(key, steps, references, sync, record):
                 proteins = resolve_example_sequence(sequence, entry, known, sync, record)
             else:
                 identifier = normalize_seed_identifier(entry)
-                if NUCLEOTIDE_ID.fullmatch(identifier.upper()):
-                    identifier = resolve_nucleotide_seed(identifier, sync, record)
-                proteins = [resolve_seed(identifier, known, sync, record)]
+                try:
+                    if NUCLEOTIDE_ID.fullmatch(identifier.upper()):
+                        identifier = resolve_nucleotide_seed(identifier, sync, record)
+                    proteins = [resolve_seed(identifier, known, sync, record)]
+                except (OSError, ValueError):
+                    if sync or not protein_lookup_online:
+                        raise
+                    proteins = [lookup_submitted_accession(entry, record)]
         except (OSError, ValueError) as error:
             record("match_seed_reaction", "unavailable", submitted=label, message=str(error))
         else:
@@ -622,7 +639,7 @@ def attach_seeds(key, steps, references, sync, record):
             step["source_step"] = source["id"]
 
 
-def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False):
+def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, query_only=False):
     input_equations = separate_equations(reaction)
     normalized = reaction
     ambiguous_aliases = set()
@@ -674,7 +691,9 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False):
             raise ReactionAmbiguous("请核对参与物、构型和方向后选择反应。", suggestions)
     if missing:
         normalized = normalize_reaction_names(
-            reaction, missing, sync, record_name_lookup, resolve_intermediates=isinstance(error, ReactionChainMismatch),
+            reaction, missing, QUERY_ONLY if sync and query_only else sync, record_name_lookup,
+            resolve_intermediates=isinstance(error, ReactionChainMismatch),
+            allow_snapshot_download=not query_only,
         )
         if normalized != reaction:
             record("normalize_reaction_names", "ok", equation=normalized)
@@ -683,6 +702,38 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False):
                 if suggestions := suggest_reactions(normalized) or reaction_confirmation(normalized):
                     raise ReactionAmbiguous("请核对标准化后的参与物及反应方向。", suggestions)
     if isinstance(error, ReactionChainMismatch) or not sync or not missing:
+        return describe_unmatched(plan, error, missing)
+    if query_only:
+        from .compatibility.inputs import pull
+
+        for text in dict.fromkeys(missing):
+            try:
+                expression = lookup_query(text)
+            except ValueError:
+                continue
+            if expression:
+                _, (url,), _ = rhea_search_job(lookup_filename(text), expression)
+                try:
+                    body, _ = pull(url, "text/tab-separated-values")
+                    catalogue = parse_catalog(StringIO(body.decode("utf-8-sig")))
+                except (OSError, ValueError, KeyError) as failure:
+                    record("lookup_rhea_reaction", "source_unavailable", source=url, reason=str(failure))
+                    continue
+                record("lookup_rhea_reaction", "ok", source=url, records=len(catalogue))
+                try:
+                    resolved = match_catalog(text, "Rhea online lookup", catalog=catalogue)
+                except ReactionNotFound:
+                    continue
+                if plan is None:
+                    return resolved
+                key, steps, route = plan
+                _, (verified,), _ = resolved
+                for index, step in enumerate(steps):
+                    if step.get("seed_recoverable") and step["equation"] == text:
+                        steps[index] = {**verified, "id": step["id"], "stage": step["stage"],
+                                        "source_case": resolved[0], "source_step": verified["id"],
+                                        "input_equation": step.get("input_equation", text)}
+                plan = key, steps, route
         return describe_unmatched(plan, error, missing)
     directions = fetch(*rhea_table_job("rhea-directions.tsv"), refresh=True, timeout=25)
     directions_ready = download_result(directions, "refresh_rhea_catalog")
@@ -723,7 +774,8 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             reaction_choices=None, require_reaction_choices=False, *, sync_literature=True,
             require_literature=False, submitted_literature=None, skip_literature=False,
             require_prediction_review=False, workflow="auto", r7_reranker=None, confirmed_rhea=None,
-            reaction_lookup_online=None, reaction_structure=None, allow_partial_structure=False):
+            reaction_lookup_online=None, reaction_structure=None, allow_partial_structure=False,
+            protein_lookup_online=True, candidate_lookup_online=None):
     if workflow not in {"auto", "multichannel", "analysis"}:
         raise ValueError("未知工作流。请选择 auto、multichannel 或 analysis。")
     if r7_reranker not in {None, "r7"} and (workflow == "analysis" or (workflow == "auto" and reaction_choices)):
@@ -733,6 +785,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     if reaction_structure and workflow == "analysis":
         raise ValueError("反应 SMILES 补充用于四通道检索。")
     lookup_online = sync if reaction_lookup_online is None else reaction_lookup_online
+    candidate_lookup_online = lookup_online if candidate_lookup_online is None else candidate_lookup_online
     if workflow != "analysis" and (workflow == "multichannel" or not reaction_choices):
         from .mining_ranking import DEFAULT_R7_RERANKER
         from .multichannel import execute_multichannel
@@ -748,18 +801,23 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
         def resolve_target(reaction):
             if require_reaction_choices or workflow == "multichannel":
                 return resolve_with_refresh(reaction, lookup_online, record_retrieval,
-                                            confirm_reaction=require_reaction_choices and not confirmed_rhea)
+                                            confirm_reaction=require_reaction_choices and not confirmed_rhea, query_only=True)
             return resolve(reaction)
 
         def review_submitted_references(plan, library, annotations):
             from .mining_evaluation import resolve_examples
 
             def cached_lookup(value):
-                if NUCLEOTIDE_ID.fullmatch(value.upper()) and not NCBI_ID.fullmatch(value.upper()):
+                value = normalize_seed_identifier(value)
+                if NUCLEOTIDE_ID.fullmatch(value):
                     value = resolve_nucleotide_seed(value, False, record_retrieval)
                 return resolve_seed(value, {}, False, record_retrieval)
 
-            return resolve_examples(submitted_examples, plan, library, annotations, cached_lookup)
+            def online_lookup(value):
+                return lookup_submitted_accession(value, record_retrieval)
+
+            return resolve_examples(submitted_examples, plan, library, annotations, cached_lookup,
+                                    online_lookup=online_lookup if protein_lookup_online else None)
 
         target = f"RHEA:{confirmed_rhea}" if confirmed_rhea else request
         submitted_examples = examples(request, seed_examples)
@@ -779,7 +837,8 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                                           review_references=review_submitted_references if submitted_examples else None,
                                           evaluate_properties=exploratory_models is not False and measurements is None,
                                           expression_host=expression_host if expression_host is not None else species,
-                                          weights=weights, submitted_literature=submitted_literature)
+                                          weights=weights, submitted_literature=submitted_literature,
+                                          candidate_lookup_online=candidate_lookup_online)
         except ReactionAmbiguous as error:
             raise ReactionChoicesRequired.for_multichannel(request, error.choices) from error
         except ReactionDetailsRequired:
@@ -858,7 +917,8 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     advance(5, "识别反应与反应方向")
     ambiguity = None
     try:
-        plan = resolve_with_refresh(reaction, lookup_online, record, confirm_reaction=require_reaction_choices)
+        plan = resolve_with_refresh(reaction, lookup_online, record, confirm_reaction=require_reaction_choices,
+                                    query_only=not sync)
     except ValueError as error:
         if not isinstance(error, (ReactionNotFound, ReactionAmbiguous)):
             if require_reaction_choices:
@@ -930,7 +990,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                 record("fetch_ncbi", "error" if "errors" in row else "ok",
                        file=row["file"], cache_hit=row.get("cache_hit", False))
     if references:
-        attach_seeds(key, steps, references, sync, record)
+        attach_seeds(key, steps, references, sync, record, protein_lookup_online=protein_lookup_online)
     advance(16, "核对各步的反应检索依据")
     for step in steps:
         if step["role"] == "chemical":

@@ -279,12 +279,14 @@ def full_similarity(target, key, threshold, library, metadata, legacy_index):
 def execute_multichannel(request, species, online, resolver, emit, *, strict=False, reranker=DEFAULT_R7_RERANKER,
                          shortlist_limit=None, confirm_reaction=False, review_references=None,
                          structure_review_required=False, supplied_structure=None, confirmation=None,
-                         evaluate_properties=False, expression_host=None, weights=None, submitted_literature=None):
+                         evaluate_properties=False, expression_host=None, weights=None, submitted_literature=None,
+                         candidate_lookup_online=False):
     """Return the evidence and R7 shortlist from the retrieval path used by `mine all`."""
     if reranker not in RERANKERS:
         raise ValueError("未知 R7 重排策略。")
     run_id = uuid4().hex
     options = agent_options(AGENT_WORK / "runs" / run_id, online)
+    options.candidate_lookup_online = candidate_lookup_online
     options.report = emit
     if emit:
         emit("run_progress", "working", progress=3, message="核对目标反应和本地结构索引")
@@ -312,14 +314,6 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     key, target = planned
     if emit:
         emit("run_progress", "working", progress=8, message="读取本地蛋白库及反应证据")
-    references = None
-    if review_references:
-        try:
-            local, db = library_context(CURRENT_LIBRARY)
-            options.frozen_context = local, db
-            references = review_references(target["annotation_plan"], local, annotation_index(CURRENT_LIBRARY, db["sha256"]))
-        except CHANNEL_ERRORS as error:
-            references = {"status": "unavailable", "reason": str(error), "matched_accessions": []}
     structural_retrieval(target, config["minimum_drfp_tanimoto"])
     reaction = target["reaction"]
     if confirmation:
@@ -331,6 +325,14 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                                                "channels": ["reaction_similarity", "ezhit"],
                                                "can_continue_partial": bool(target["annotation_plan"]),
                                                "equation": reaction["equation"], "rhea_direction": reaction["rhea_direction"]}])
+    references = None
+    if review_references:
+        try:
+            local, db = library_context(CURRENT_LIBRARY)
+            options.frozen_context = local, db
+            references = review_references(target["annotation_plan"], local, annotation_index(CURRENT_LIBRARY, db["sha256"]))
+        except CHANNEL_ERRORS as error:
+            references = {"status": "unavailable", "reason": str(error), "matched_accessions": []}
     manifest = dispatch(options, config, {key: target}, options.output, emit=emit)
     if emit:
         emit("run_progress", "working", progress=82, message="合并候选并执行 R7 排序")
@@ -652,7 +654,7 @@ def annotation_retrieval(reaction, species, *, refresh=False, online=True, resol
             "candidates": rows, "independent_seed_count": 0}
 
 
-def frozen_annotation_retrieval(target, library, database, path):
+def frozen_annotation_retrieval(target, library, database, path, *, online=False):
     from .pipeline import ec_retrieval_plan
 
     _, (verified,), _ = target["annotation_plan"]
@@ -670,8 +672,24 @@ def frozen_annotation_retrieval(target, library, database, path):
         row["exact_reaction_annotation"] |= exact
         row["retrieval_evidence"].append({"accession": record["accession"], "source": record.get("source"),
                                           "match_types": ["exact_reaction_annotation" if exact else "full_ec_annotation"]})
-    return {"complete": True, "status": "complete" if rows else "no_hits", "step": step, "candidates": list(rows.values()),
-            "scope": "frozen_library", "database": database, "species": target["annotation_species"]}
+    lookup = None
+    if online and not any(row["exact_reaction_annotation"] for row in rows.values()):
+        from .online_proteins import query_frozen_annotations
+
+        records = [(key, record) for key, protein in library["proteins"].items() for record in protein["records"]
+                   if record.get("database") == "UniProtKB" and (not species or matching_taxon(record, species))]
+        lookup, updates = query_frozen_annotations(records, identifiers, codes, step.get("opposite_rhea_id"))
+        for key, accession, exact in updates:
+            row = rows.setdefault(key, {**library["proteins"][key], "retrieval_evidence": [], "exact_reaction_annotation": False})
+            row["exact_reaction_annotation"] |= exact
+            row["retrieval_evidence"].append({"accession": accession, "source": "UniProtKB",
+                                              "scope": "live_annotation_same_sequence_version",
+                                              "match_types": ["exact_reaction_annotation" if exact else "full_ec_annotation"]})
+    complete = lookup is None or lookup["status"] in {"complete", "not_applicable"}
+    return {"complete": complete, "status": ("complete" if rows else "no_hits") if complete else "incomplete",
+            "error": lookup.get("reason") if lookup else None, "step": step, "candidates": list(rows.values()),
+            "scope": "frozen_library", "database": database, "species": target["annotation_species"],
+            "lookup": lookup}
 
 
 def frozen_reference_seeds(record, library, database, path):
@@ -909,7 +927,8 @@ def run_channel(args, config, cases=None):
                     return {"status": "unresolved_rhea", "complete": False, "candidates": [],
                             "error": "No unique Rhea match for the input structures"}
                 if current and search_only:
-                    return frozen_annotation_retrieval(target, library, database, lib_path)
+                    return frozen_annotation_retrieval(target, library, database, lib_path,
+                                                       online=getattr(args, "candidate_lookup_online", False))
                 result = annotation_retrieval(f"RHEA:{key}", target["annotation_species"], refresh=args.refresh,
                                               online=online, resolved=target.get("annotation_plan"))
                 return in_library(result, library, database) if current else result

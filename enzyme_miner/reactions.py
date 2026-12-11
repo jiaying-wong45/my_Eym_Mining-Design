@@ -274,30 +274,34 @@ def find_literature(text):
 def load_catalog(table, checksum):
     if digest(table) != checksum:
         raise ReactionCatalogUnavailable("本地 Rhea 反应快照未通过校验。")
-    reactions = {}
     with table.open(encoding="utf-8-sig", newline="") as handle:
-        for row in csv.DictReader(handle, delimiter="\t"):
-            identifier = RHEA_ID.fullmatch(row["Reaction identifier"])
-            if not identifier:
-                continue
-            try:
-                left, _, right = equation_parts(row["Equation"])
-            except ValueError:
-                continue
-            participants = left + right
-            ids = row["ChEBI identifier"].split(";")
-            names = row["ChEBI name"].split(";")
-            # Rhea lists participants in the order used in the equation.
-            if len(participants) == len(ids) == len(names):
-                slots = [
-                    (count, frozenset({term, normalize(chebi_id), normalize(name)}))
-                    for (count, term), chebi_id, name in zip(participants, ids, names)
-                ]
-            else:
-                slots = [(count, frozenset({term})) for count, term in participants]
-            reactions[int(identifier[1])] = (
-                row["Equation"], row["EC number"], slots[:len(left)], slots[len(left):],
-            )
+        return parse_catalog(handle)
+
+
+def parse_catalog(handle):
+    reactions = {}
+    for row in csv.DictReader(handle, delimiter="\t"):
+        identifier = RHEA_ID.fullmatch(row["Reaction identifier"])
+        if not identifier:
+            continue
+        try:
+            left, _, right = equation_parts(row["Equation"])
+        except ValueError:
+            continue
+        participants = left + right
+        ids = row["ChEBI identifier"].split(";")
+        names = row["ChEBI name"].split(";")
+        # Rhea lists participants in the order used in the equation.
+        if len(participants) == len(ids) == len(names):
+            slots = [
+                (count, frozenset({term, normalize(chebi_id), normalize(name)}))
+                for (count, term), chebi_id, name in zip(participants, ids, names)
+            ]
+        else:
+            slots = [(count, frozenset({term})) for count, term in participants]
+        reactions[int(identifier[1])] = (
+            row["Equation"], row["EC number"], slots[:len(left)], slots[len(left):],
+        )
     return reactions
 
 
@@ -417,8 +421,9 @@ def suggest_reactions(text):
         return []
 
 
-def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None):
-    catalog = verified_catalog(filename)
+def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, catalog=None):
+    if catalog is None:
+        catalog = verified_catalog(filename)
     path = RAW / "rhea-directions.tsv"
     groups, by_direction = direction_groups(path, path.stat().st_mtime_ns if path.is_file() else None)
 

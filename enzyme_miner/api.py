@@ -30,6 +30,7 @@ class ResearchRequest(BaseModel):
     seed_examples: str = Field(default="", max_length=6500)
     weights: dict[str, float] | None = None
     sync: bool = False
+    protein_lookup_online: bool = True
     exploratory_models: bool | None = None
     confirmed_rhea: int | None = Field(default=None, ge=1)
     reaction_choices: dict[str, int] | None = None
@@ -61,11 +62,12 @@ async def research(http: Request):
         query = ResearchRequest.model_validate_json(body)
         result = await run_in_threadpool(
             execute, query.reaction_input(), query.limit, query.similarity, query.species, query.weights,
-            sync=query.sync, seed_examples=query.seed_examples, exploratory_models=query.exploratory_models,
-            sync_literature=query.sync, workflow=query.workflow,
+            sync=False, seed_examples=query.seed_examples, exploratory_models=query.exploratory_models,
+            sync_literature=False, workflow=query.workflow, reaction_lookup_online=True, candidate_lookup_online=True,
             r7_reranker=query.r7_reranker if "r7_reranker" in query.model_fields_set else None,
             require_reaction_choices=True, confirmed_rhea=query.confirmed_rhea, reaction_choices=query.reaction_choices,
             reaction_structure=query.reaction_structure, allow_partial_structure=query.allow_partial_structure,
+            protein_lookup_online=query.protein_lookup_online,
         )
     except ReactionChoicesRequired as error:
         return JSONResponse({"status": "reaction_confirmation_required", "error": str(error), "steps": error.steps},

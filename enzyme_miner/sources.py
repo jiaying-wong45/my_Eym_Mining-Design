@@ -21,6 +21,7 @@ RAW = ROOT / "data" / "raw"
 NETWORK_CONFIG = ROOT / "data" / "network.local.json"
 CASES = json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf-8"))
 UNIPROT = "https://rest.uniprot.org/uniprotkb"
+QUERY_ONLY = "query_only"
 UNIPROT_KEYS = {f"https://rest.uniprot.org/{database}/search?": field for database, field in
                 (("uniprotkb", "primaryAccession"), ("uniref", "id"), ("uniparc", "uniParcId"))}
 QUERY_BATCH_SIZE = 40

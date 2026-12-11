@@ -1,6 +1,7 @@
 """Regression checks for verified EzHit reuse and independent channel dispatch."""
 
 from pathlib import Path
+import json
 from tempfile import TemporaryDirectory
 from threading import Barrier
 from types import SimpleNamespace
@@ -11,9 +12,37 @@ from enzyme_miner.compatibility.inputs import read_json
 from enzyme_miner.mining_ezhit_cache import reuse_full_scores
 from enzyme_miner.multichannel import (dispatch, independently_cited_seeds, plan_agent_target, run_channel,
                                        select_targets, store_channel)
+from enzyme_miner.online_proteins import query_frozen_annotations, query_protein
 
 
 class PhaseThreeIntegrationTests(unittest.TestCase):
+    def test_protein_lookup_checks_independent_public_records(self):
+        doc = {"primaryAccession": "P27550", "sequence": {"value": "ACDF"}, "uniProtKBCrossReferences": [
+            {"database": "RefSeq", "id": "NP_418493.1"},
+        ]}
+
+        def service(url, _accept):
+            if "ncbi.nlm.nih.gov" in url:
+                return b">NP_418493.1 example\nACDF\n", {}
+            return json.dumps(doc).encode(), {}
+
+        with patch("enzyme_miner.online_proteins.pull", side_effect=service) as query:
+            row = query_protein("P27550")
+        self.assertEqual(query.call_count, 3)
+        self.assertEqual(row["sequence"], "ACDF")
+        self.assertTrue(all(path["matches_selected_sequence"] for path in row["sequence_lookups"]))
+
+    def test_online_annotation_only_reuses_matching_frozen_sequence_versions(self):
+        records = [("known", {"accession": "P27550", "taxonomy_id": "83333", "sequence_version": "1"}),
+                   ("previous", {"accession": "P37877", "taxonomy_id": "83333", "sequence_version": "1"})]
+        body = b"Entry\tSequence version\tRhea ID\nP27550\t1\t23177\nP37877\t2\t23177\n"
+        headers = {"X-Total-Results": "2", "X-UniProt-Release": "fixture"}
+        with patch("enzyme_miner.online_proteins.pull", return_value=(body, headers)) as query:
+            receipt, hits = query_frozen_annotations(records, (23177, 23175), ("6.2.1.1",), 23176)
+        self.assertEqual(receipt["status"], "complete")
+        self.assertEqual(hits, [("known", "P27550", True)])
+        self.assertNotIn("fields=sequence", query.call_args.args[0])
+
     def test_ezhit_reuses_matching_rows_and_exposes_unscored_proteins(self):
         library = {"complete": True, "proteins": {
             "known": {"length": 3, "sequence_id": "known"},
