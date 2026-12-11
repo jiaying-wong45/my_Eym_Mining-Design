@@ -9,6 +9,18 @@ from enzyme_miner import history
 
 
 class HistoryTests(unittest.TestCase):
+    def test_revised_reaction_is_shown_in_history_without_losing_original_submission(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(history, "HISTORY_DB", Path(directory) / "history.sqlite3"):
+            original = "谷氨酸 → 谷氨酰胺"
+            revised = "L-glutamate + ammonia + ATP -> L-glutamine + ADP + phosphate"
+            run = history.save_search("one", {"request": original}, started=datetime.now(history.SHANGHAI))
+            history.update_search_options(run, {"request": revised, "pending_reactions": []})
+            self.assertEqual(history.list_searches("one")[0]["request"], revised)
+            with history.history_connection() as connection:
+                self.assertEqual(connection.execute("SELECT request FROM search_runs WHERE id = ?", (run,)).fetchone()[0],
+                                 original)
+
     def test_prediction_checkpoint_is_replaced_only_when_result_is_saved(self):
         with tempfile.TemporaryDirectory() as directory, \
                 patch.object(history, "HISTORY_DB", Path(directory) / "history.sqlite3"):

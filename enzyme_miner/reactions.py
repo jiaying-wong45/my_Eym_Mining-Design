@@ -58,6 +58,11 @@ ALIASES = {
     "ethanoic acid": "acetate",
     "acetic acid": "acetate",
     "乙酸": "acetate",
+    "乙酰磷酸": "acetyl phosphate",
+    "h+": "h(+)",
+    "nh4+": "nh4(+)",
+    "nad+": "nad(+)",
+    "nadp+": "nadp(+)",
     "富马酸": "fumarate",
     "延胡索酸": "fumarate",
     "fumaric acid": "fumarate",
@@ -123,6 +128,10 @@ CONFIRMATION_ALIASES = {
     "d-葡萄糖": "d-glucose", "xylose": "d-xylose", "xylulose": "d-xylulose",
     "氨": "chebi:28938", "氨气": "chebi:28938", "铵": "chebi:28938", "铵离子": "chebi:28938",
     "ammonia": "chebi:28938", "nh3": "chebi:28938", "chebi:16134": "chebi:28938",
+    "谷氨酸": "l-glutamate", "l-谷氨酸": "l-glutamate", "l-glutamic acid": "l-glutamate",
+    "谷氨酰胺": "l-glutamine", "l-谷氨酰胺": "l-glutamine",
+    "磷酸": "phosphate", "无机磷酸": "phosphate", "磷酸盐": "phosphate", "磷酸根": "phosphate",
+    "inorganic phosphate": "phosphate", "orthophosphate": "phosphate",
 }
 SUGAR_FORMS = {
     "glucose": "glucose", "glucopyranose": "glucose", "glucofuranose": "glucose",
@@ -353,8 +362,9 @@ def reaction_search_terms(text):
     left, _, right = equation_parts(text)
     terms = []
     for side in (left, right):
-        names = [name for _, name in side]
-        preferred = [name for name in names if name not in COMMON_SEARCH_PARTICIPANTS]
+        names = [CONFIRMATION_ALIASES.get(name, name) for _, name in side]
+        preferred = [name for name in names
+                     if name not in COMMON_SEARCH_PARTICIPANTS and name not in {"chebi:28938", "nh4(+)"}]
         terms.append(next(iter(preferred or names)))
     return tuple(terms)
 
@@ -404,7 +414,7 @@ def sugar_parent(name):
     return name
 
 
-def suggest_reactions(text):
+def suggest_reactions(text, *, catalog=None, source="rhea-reactions.tsv"):
     """Find catalogued alternatives for a single equation without assuming a chemical form."""
     try:
         lhs, arrow, rhs = equation_parts(text)
@@ -416,7 +426,7 @@ def suggest_reactions(text):
     if any(all(name in COMMON_SEARCH_PARTICIPANTS for _, name in side) for side in (lhs, rhs)):
         return []
     try:
-        return match_catalog(text, "rhea-reactions.tsv", suggestion_query=(lhs, arrow, rhs))
+        return match_catalog(text, source, suggestion_query=(lhs, arrow, rhs), catalog=catalog)
     except ReactionCatalogUnavailable:
         return []
 
@@ -435,12 +445,21 @@ def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, ca
                 left, right = right, left
             arrow = "<=>" if direction == 2 else "=>"
             equation = f"{left} {arrow} {right}"
+        omitted = []
+        if missing:
+            left, _, right = split_reaction_arrows(equation)
+            for side in (left, right):
+                for participant in side.split(" + "):
+                    name = re.sub(r"^\d+\s+", "", participant.strip())
+                    if any(normalize(name) in names for names in missing) and name not in omitted:
+                        omitted.append(name)
         return {
             "id": "reaction", "label": f"RHEA:{selected}", "equation": equation,
             "ec": re.findall(r"EC:([0-9.-]+)", ec), "rhea": [master], "lookup": [],
             "role": "chemical" if selected in SPONTANEOUS_STEPS else "core", "stage": 1, "rhea_match": match,
             "rhea_url": f"https://www.rhea-db.org/rhea/{selected}",
             "rhea_snapshot": filename, "unprovided_participants": len(missing),
+            "unprovided_participant_labels": omitted,
             "required_rhea_directions": sorted({selected, groups[master][2]}) if direction is not None
             and master in groups else None,
             "opposite_rhea_id": groups[master][1 - direction] if direction in (0, 1) and master in groups else None,

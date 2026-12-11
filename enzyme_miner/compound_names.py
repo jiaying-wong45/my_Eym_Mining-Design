@@ -44,10 +44,10 @@ def name_snapshot(kind, endpoint, parameters, sync, license_note):
     url = f"{endpoint}?{query}"
     data = verified_snapshot(path)
     if data is None and sync == QUERY_ONLY:
-        from .compatibility.inputs import pull
+        from .compatibility.inputs import pull_interactive
 
         try:
-            data = json.loads(pull(url, "application/json")[0])
+            data = json.loads(pull_interactive(url, "application/json")[0])
         except (OSError, ValueError):
             return None
     elif data is None and sync:

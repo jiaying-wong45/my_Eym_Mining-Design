@@ -65,10 +65,10 @@ def chebi_snapshot(identifier, sync):
     url = f"{CHEBI_API}/{identifier}/"
     doc = verified_snapshot(path)
     if doc is None and sync == QUERY_ONLY:
-        from .compatibility.inputs import pull
+        from .compatibility.inputs import pull_interactive
 
         try:
-            doc = json.loads(pull(url, "application/json")[0])
+            doc = json.loads(pull_interactive(url, "application/json")[0])
         except (OSError, ValueError):
             return None
     elif doc is None and sync:

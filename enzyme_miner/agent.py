@@ -62,8 +62,14 @@ def reaction_detail(step, equation, message, events):
         left = right = []
     names = {name for _, name in left + right}
     uncertain = {event["input_name"] for event in events if event["tool"] == "resolve_compound_name"
-                 and event["status"] in {"ambiguous", "no_exact_name", "no_chebi_identifier", "not_cached"}
+                 and event["status"] in {"ambiguous", "no_exact_name", "no_chebi_identifier", "not_cached",
+                                         "source_unavailable", "unverified_chebi_identifier"}
                  and event["input_name"] in names}
+    lookup_states = {event["status"] for event in events if event["tool"] == "lookup_rhea_reaction"}
+    if "no_match" in lookup_states:
+        message += " Rhea 联网查询也没有找到能核实该反应式的记录。"
+    elif "source_unavailable" in lookup_states:
+        message += " Rhea 这次未能返回查询结果，可暂用有向编号或完整反应 SMILES。"
     return {"step": step, "label": equation, "equation": equation, "choices": [], "issue": message,
             "names_to_check": sorted(uncertain), "scope": "reaction",
             "has_reaction_identifier_or_equation": bool(names or RHEA_ID.fullmatch(equation.strip()))}
@@ -690,6 +696,8 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
         if suggestions := suggest_reactions(reaction) or reaction_confirmation(reaction):
             raise ReactionAmbiguous("请核对参与物、构型和方向后选择反应。", suggestions)
     if missing:
+        if sync and query_only:
+            record("run_progress", "working", progress=4, message="本地未能确认，联网核对化合物名称和构型")
         normalized = normalize_reaction_names(
             reaction, missing, QUERY_ONLY if sync and query_only else sync, record_name_lookup,
             resolve_intermediates=isinstance(error, ReactionChainMismatch),
@@ -704,7 +712,9 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
     if isinstance(error, ReactionChainMismatch) or not sync or not missing:
         return describe_unmatched(plan, error, missing)
     if query_only:
-        from .compatibility.inputs import pull
+        from .compatibility.inputs import pull_interactive
+
+        record("run_progress", "working", progress=6, message="联网核对 Rhea 反应式和方向")
 
         for text in dict.fromkeys(missing):
             try:
@@ -714,7 +724,7 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
             if expression:
                 _, (url,), _ = rhea_search_job(lookup_filename(text), expression)
                 try:
-                    body, _ = pull(url, "text/tab-separated-values")
+                    body, _ = pull_interactive(url, "text/tab-separated-values")
                     catalogue = parse_catalog(StringIO(body.decode("utf-8-sig")))
                 except (OSError, ValueError, KeyError) as failure:
                     record("lookup_rhea_reaction", "source_unavailable", source=url, reason=str(failure))
@@ -723,6 +733,11 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
                 try:
                     resolved = match_catalog(text, "Rhea online lookup", catalog=catalogue)
                 except ReactionNotFound:
+                    if confirm_reaction and (choices := suggest_reactions(
+                        text, catalog=catalogue, source="Rhea online lookup"
+                    )):
+                        raise ReactionAmbiguous("请核对 Rhea 联网查询返回的参与物及方向。", choices)
+                    record("lookup_rhea_reaction", "no_match", source=url)
                     continue
                 if plan is None:
                     return resolved
@@ -786,11 +801,11 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
         raise ValueError("反应 SMILES 补充用于四通道检索。")
     lookup_online = sync if reaction_lookup_online is None else reaction_lookup_online
     candidate_lookup_online = lookup_online if candidate_lookup_online is None else candidate_lookup_online
+    retrieval_trace = []
+    attempted_resolutions = {}
     if workflow != "analysis" and (workflow == "multichannel" or not reaction_choices):
         from .mining_ranking import DEFAULT_R7_RERANKER
         from .multichannel import execute_multichannel
-
-        retrieval_trace = []
 
         def record_retrieval(tool, state, **details):
             event = {"tool": tool, "status": state, **details}
@@ -800,8 +815,14 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
 
         def resolve_target(reaction):
             if require_reaction_choices or workflow == "multichannel":
-                return resolve_with_refresh(reaction, lookup_online, record_retrieval,
-                                            confirm_reaction=require_reaction_choices and not confirmed_rhea, query_only=True)
+                confirmation_required = require_reaction_choices and not confirmed_rhea
+                try:
+                    return resolve_with_refresh(reaction, lookup_online, record_retrieval,
+                                                confirm_reaction=confirmation_required, query_only=True)
+                except ValueError as error:
+                    if workflow == "auto" and confirmation_required and not sync:
+                        attempted_resolutions[reaction] = error
+                    raise
             return resolve(reaction)
 
         def review_submitted_references(plan, library, annotations):
@@ -917,6 +938,9 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     advance(5, "识别反应与反应方向")
     ambiguity = None
     try:
+        if reaction in attempted_resolutions:
+            trace.extend(retrieval_trace)
+            raise attempted_resolutions[reaction]
         plan = resolve_with_refresh(reaction, lookup_online, record, confirm_reaction=require_reaction_choices,
                                     query_only=not sync)
     except ValueError as error:

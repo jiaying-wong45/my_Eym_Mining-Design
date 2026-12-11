@@ -40,16 +40,16 @@ def rows(path, delimiter=","):
         yield from csv.DictReader(handle, delimiter=delimiter)
 
 
-def pull(url, accept="*/*"):
+def pull(url, accept="*/*", *, timeout=9, retry_delays=(0, 1, 3)):
     request = Request(url, headers={"User-Agent": "enzyme-miner-compatibility-data/1.0", "Accept": accept})
     proxy = https_proxy()
-    for pause in (0, 1, 3):
+    for pause in retry_delays:
         if pause:
             time.sleep(pause)
         routes = (ProxyHandler({"https": proxy}), ProxyHandler({})) if proxy else (ProxyHandler({}),)
         for route in routes:
             try:
-                with build_opener(route).open(request, timeout=9) as response:
+                with build_opener(route).open(request, timeout=timeout) as response:
                     return response.read(), response.headers
             except HTTPError as error:
                 if error.code == 429:
@@ -59,6 +59,11 @@ def pull(url, accept="*/*"):
             except (TimeoutError, URLError, OSError):
                 continue
     raise OSError(f"Request failed: {url.split('?')[0]}")
+
+
+def pull_interactive(url, accept):
+    """Try the configured and direct routes once each for an interactive identity lookup."""
+    return pull(url, accept, timeout=5, retry_delays=(0,))
 
 
 def author_sources(cache, *, online):

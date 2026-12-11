@@ -12,11 +12,12 @@ from enzyme_miner.agent import (
     review_reaction_choices, seed_family_lookup,
 )
 from enzyme_miner.compound_names import normalize_reaction_names, resolve_compound_name, wikidata_snapshot
+from enzyme_miner.compatibility.inputs import pull_interactive
 from enzyme_miner.discovery import expand_analogy, publication_leads
 from enzyme_miner.pipeline import load_fasta, ncbi_fasta_description, read_candidate, resolve, unmatched_step
 from enzyme_miner.reactions import (
-    ReactionDetailsRequired, ReactionNotFound, equation_parts, find_literature, find_reaction, lookup_filename, lookup_query, normalize,
-    suggest_reactions,
+    ReactionAmbiguous, ReactionDetailsRequired, ReactionNotFound, equation_parts, find_literature, find_reaction,
+    lookup_filename, lookup_query, normalize, suggest_reactions,
 )
 from enzyme_miner.review import explain_combination, group_score_ranges, prepare_ranking, ranked_combinations, reaction_links
 from enzyme_miner.residues import annotate_sequence_sites, prepare_sites, residue_gate_priority, review_structure_sites
@@ -26,6 +27,15 @@ from enzyme_miner.seeds import (
     nucleotide_feature_job,
 )
 from enzyme_miner.sources import digest, write_json
+
+
+GLUTAMINE_REACTION_ZH = "L-谷氨酸 + 氨 + ATP → L-谷氨酰胺 + ADP + 磷酸"
+GLUTAMINE_REACTION_EN = "L-glutamic acid + ammonia + ATP -> L-glutamine + ADP + inorganic phosphate"
+GLUTAMINE_CATALOG_ROW = (
+    "RHEA:16169", "L-glutamate + NH4(+) + ATP = L-glutamine + ADP + phosphate + H(+)",
+    "EC:6.3.1.2", "CHEBI:29985;CHEBI:28938;CHEBI:30616;CHEBI:58359;CHEBI:456216;CHEBI:43474;CHEBI:15378",
+    "L-glutamate(1-);ammonium;ATP(4-);L-glutamine zwitterion;ADP(3-);hydrogenphosphate;hydron",
+)
 
 
 class OpenReactionTests(unittest.TestCase):
@@ -51,6 +61,7 @@ class OpenReactionTests(unittest.TestCase):
                 "RHEA:16601", "L-aspartate = fumarate + NH4(+)", "EC:4.3.1.1",
                 "CHEBI:29991;CHEBI:29806;CHEBI:28938", "L-aspartate;fumarate;ammonium",
             ))
+            writer.writerow(GLUTAMINE_CATALOG_ROW)
             writer.writerow((
                 "RHEA:23196",
                 "L-2-aminoadipate + L-valine + L-cysteine + 3 ATP + H2O = "
@@ -63,7 +74,7 @@ class OpenReactionTests(unittest.TestCase):
         write_json(table.with_name(table.name + ".meta.json"), {"sha256": digest(table)})
         (folder / "rhea-directions.tsv").write_text(
             "RHEA_ID_MASTER\tRHEA_ID_LR\tRHEA_ID_RL\tRHEA_ID_BI\n"
-            "17825\t17826\t17827\t17828\n16601\t16602\t16603\t16604\n",
+            "17825\t17826\t17827\t17828\n16601\t16602\t16603\t16604\n16169\t16170\t16171\t16172\n",
             encoding="utf-8",
         )
         override = patch("enzyme_miner.reactions.RAW", folder)
@@ -80,6 +91,56 @@ class OpenReactionTests(unittest.TestCase):
         self.assertIn("query=id%3A17000", query.call_args.args[0])
         fetch.assert_not_called()
 
+    def test_interactive_lookup_tries_each_route_once_if_endpoint_times_out(self):
+        with (patch("enzyme_miner.compatibility.inputs.https_proxy", return_value="https://proxy.invalid"),
+              patch("enzyme_miner.compatibility.inputs.build_opener") as opener,
+              patch("enzyme_miner.compatibility.inputs.time.sleep") as delay):
+            opener.return_value.open.side_effect = TimeoutError
+            with self.assertRaises(OSError):
+                pull_interactive("https://source.invalid/reaction", "application/json")
+        self.assertEqual(opener.return_value.open.call_count, 2)
+        self.assertTrue(all(attempt.kwargs["timeout"] == 5 for attempt in opener.return_value.open.call_args_list))
+        delay.assert_not_called()
+
+    def test_glutamine_suggestions_require_confirmation_for_both_input_languages(self):
+        for submitted in (GLUTAMINE_REACTION_ZH, GLUTAMINE_REACTION_EN):
+            with (self.subTest(submitted=submitted), patch("enzyme_miner.compatibility.inputs.pull") as query,
+                  self.assertRaises(ReactionAmbiguous) as error):
+                resolve_with_refresh(submitted, True, lambda *args, **kwargs: None,
+                                     confirm_reaction=True, query_only=True)
+            choice, = error.exception.choices
+            self.assertEqual(choice["rhea_id"], 16170)
+            self.assertEqual(choice["record"]["ec"], ["6.3.1.2"])
+            self.assertEqual(choice["record"]["unprovided_participant_labels"], ["H(+)"])
+            query.assert_not_called()
+        left, right = GLUTAMINE_REACTION_ZH.split(" → ")
+        self.assertEqual(suggest_reactions(f"{right} → {left}")[0]["rhea_id"], 16171)
+        for original, wrong in (("L-谷氨酸", "D-谷氨酸"), ("ADP", "AMP"), ("ATP", "2 ATP")):
+            self.assertEqual(suggest_reactions(GLUTAMINE_REACTION_ZH.replace(original, wrong)), [])
+
+    def test_interactive_rhea_lookup_can_propose_a_standardized_equation(self):
+        columns = "Reaction identifier\tEquation\tEC number\tChEBI identifier\tChEBI name\n"
+        table = (columns + "\t".join(GLUTAMINE_CATALOG_ROW) + "\n").encode()
+        with (patch("enzyme_miner.reactions.verified_catalog", return_value={}),
+              patch("enzyme_miner.agent.reaction_confirmation", return_value=[]),
+              patch("enzyme_miner.agent.normalize_reaction_names", return_value=GLUTAMINE_REACTION_ZH),
+              patch("enzyme_miner.compatibility.inputs.pull", return_value=(table, {})) as query,
+              self.assertRaises(ReactionAmbiguous) as error):
+            resolve_with_refresh(GLUTAMINE_REACTION_ZH, True, lambda *args, **kwargs: None,
+                                 confirm_reaction=True, query_only=True)
+        choice, = error.exception.choices
+        self.assertEqual(choice["rhea_id"], 16170)
+        self.assertEqual(choice["record"]["rhea_snapshot"], "Rhea online lookup")
+        self.assertEqual(parse_qs(urlsplit(query.call_args.args[0]).query)["query"],
+                         ['"l-glutamate" AND "l-glutamine"'])
+
+    def test_auto_reuses_the_same_failed_interactive_resolution(self):
+        submitted = "unknown substrate -> unknown product"
+        with (patch("enzyme_miner.agent.resolve_with_refresh", side_effect=ReactionNotFound("no match")) as identify,
+              self.assertRaises(ReactionDetailsRequired)):
+            execute(submitted, sync=False, reaction_lookup_online=True, require_reaction_choices=True)
+        identify.assert_called_once()
+
     def test_chinese_equation_and_stoichiometry(self):
         reaction, _, limit = interpret("请分析葡萄糖 + ATP → 葡萄糖-6-磷酸 + ADP，前 10 个")
         key, steps, route = resolve(reaction)
@@ -95,6 +156,13 @@ class OpenReactionTests(unittest.TestCase):
         self.assertEqual(equation_parts(printed), equation_parts(canonical))
         self.assertEqual(normalize("UDP-α-D-glucose"), normalize("UDP-alpha-D-glucose"))
         self.assertNotEqual(normalize("α-D-glucose"), normalize("β-D-glucose"))
+
+    def test_explicit_charges_are_equivalent_across_common_notations(self):
+        explicit = "L-glutamate + NH₄⁺ + ATP → L-glutamine + ADP + phosphate + H⁺"
+        canonical = GLUTAMINE_CATALOG_ROW[1].replace(" = ", " → ")
+        self.assertEqual(equation_parts(explicit), equation_parts(canonical))
+        self.assertEqual(find_reaction(explicit)[0], "rhea_16170")
+        self.assertNotEqual(normalize("NH3"), normalize("NH₄⁺"))
 
     def test_reaction_suggestions_preserve_direction_and_explicit_stereochemistry(self):
         catalog = {

@@ -1,0 +1,137 @@
+{
+  "date_shanghai": "2026-12-11",
+  "verification_scope": "Interactive reaction identification and Streamlit with existing local assets and scoped public API queries",
+  "reaction_identification": [
+    {
+      "case": "acetate_kinase_zh",
+      "equation": "乙酸 + ATP → 乙酰磷酸 + ADP",
+      "status": "exact",
+      "rhea_ids": [
+        11353
+      ],
+      "seconds": 1.91,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "fumarase",
+      "equation": "(S)-malate -> fumarate + H2O",
+      "status": "exact",
+      "rhea_ids": [
+        12461
+      ],
+      "seconds": 0.03,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "xylose_stereochemistry",
+      "equation": "D-木糖 → D-木酮糖",
+      "status": "confirmation_required",
+      "rhea_ids": [
+        22817
+      ],
+      "seconds": 0.21,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "glutamine_zh",
+      "equation": "L-谷氨酸 + 氨 + ATP → L-谷氨酰胺 + ADP + 磷酸",
+      "status": "confirmation_required",
+      "rhea_ids": [
+        16170
+      ],
+      "seconds": 0.23,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "glutamine_en",
+      "equation": "L-glutamic acid + ammonia + ATP -> L-glutamine + ADP + inorganic phosphate",
+      "status": "confirmation_required",
+      "rhea_ids": [
+        16170
+      ],
+      "seconds": 0.25,
+      "events": [],
+      "passed": true
+    },
+    {
+      "case": "inconsistent_labels",
+      "equation": "L-xylose + ATP -> D-xylulose + 2 ADP",
+      "status": "unresolved",
+      "rhea_ids": [],
+      "seconds": 1.83,
+      "events": [
+        [
+          "run_progress",
+          "working"
+        ],
+        [
+          "run_progress",
+          "working"
+        ],
+        [
+          "lookup_rhea_reaction",
+          "ok"
+        ],
+        [
+          "lookup_rhea_reaction",
+          "no_match"
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "live_rhea_search": {
+    "query": "\"l-glutamate\" AND \"l-glutamine\"",
+    "bytes": 71034,
+    "records": 256,
+    "matching_direction": 16170
+  },
+  "workbench": {
+    "english_preserved_on_submit_and_revision": true,
+    "rhea_direction": 16170,
+    "execution": "parallel",
+    "all_channels_complete": false,
+    "channels": {
+      "annotation": {
+        "status": "complete",
+        "candidate_count": 5
+      },
+      "reaction_similarity": {
+        "status": "complete",
+        "candidate_count": 0
+      },
+      "homology": {
+        "status": "complete",
+        "candidate_count": 6
+      },
+      "ezhit": {
+        "status": "unavailable",
+        "candidate_count": 0
+      }
+    },
+    "ranked_candidates": 6,
+    "properties": {
+      "kcat": {
+        "predicted": 6
+      },
+      "tm": {
+        "predicted": 6
+      },
+      "solubility": {
+        "predicted": 6
+      }
+    },
+    "structure_screening_status": "ok",
+    "literature_site_status": "no_verified_sites"
+  },
+  "test_suite": {
+    "executed": 205,
+    "passed": 202,
+    "skipped": 3,
+    "failed": 0
+  }
+}

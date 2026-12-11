@@ -73,7 +73,7 @@ def finish_search(run_id, *, result=None, error=None, options=None):
 def list_searches(username):
     with history_connection() as connection:
         rows = connection.execute("""
-            SELECT id, run_date, created_at, request, daily_number,
+            SELECT id, run_date, created_at, COALESCE(json_extract(options, '$.request'), request) AS request, daily_number,
                    CASE WHEN error = ? THEN 'interrupted'
                         WHEN error IS NOT NULL THEN 'failed'
                         WHEN result IS NULL AND json_type(options, '$.pending_reactions') = 'array'

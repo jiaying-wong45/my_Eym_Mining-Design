@@ -443,6 +443,8 @@ def set_task_example(reaction, examples):
 
 
 def show_task_settings():
+    if "task_request_update" in st.session_state:
+        st.session_state.task_request = st.session_state.pop("task_request_update")
     st.session_state.setdefault("task_request", "胞苷 → CTP")
     settings, context = st.columns((3, 2), gap="medium")
     with settings, st.container(border=True, key="reaction_workspace"):
@@ -995,6 +997,8 @@ def show_reaction_choices(request):
                     ec = f" · EC {', '.join(record['ec'])}" if record.get("ec") else ""
                     scope = " · 通用反应" if option.get("confirmation_scope") == "generic_rhea" else ""
                     labels[rhea_id] = f"RHEA:{rhea_id}{scope} · {record['equation']}{ec}{support}"
+                    if omitted := record.get("unprovided_participant_labels"):
+                        st.caption(f"RHEA:{rhea_id} 对照记录另有 · " + "、".join(omitted))
                     if scope:
                         st.caption(f"具体反应 · {option['specific_equation']} · [KEGG {option['kegg_id']}]({option['kegg_url']})")
                 key = f"reaction_choice_{request['key']}_{step['step']}"
@@ -1151,6 +1155,7 @@ def show_prediction_choices(request):
 
 def show_followup(username, options, kind, items, history_id, key, materials=None, *,
                   retry_literature=False, prediction_checkpoint=None):
+    st.session_state.task_request_update = options["request"]
     st.session_state.analysis_followup = {
         "username": username, "options": options, "kind": kind, "items": items,
         "history_id": history_id, "key": key, "materials": materials or {}, "retry_literature": retry_literature,
@@ -1278,7 +1283,7 @@ with st.sidebar:
                 label = {"pending_reactions": "待核对反应", "pending_literature": "待补充文献",
                          "pending_prediction": "待确认预测缺项"}[followup["kind"]]
                 st.badge(label, color="orange")
-                st.caption(followup["options"]["request"])
+                st.caption(f"上次提交 · {followup['options']['request']}")
             elif result:
                 if result.get("workflow") == "multichannel":
                     complete = result["multichannel"]["complete"]
@@ -1318,7 +1323,9 @@ if view == "task":
                           on_click=set_view, args=("results",))
             submitted = st.button("运行分析", type="primary", icon=":material/play_arrow:")
         selected = reaction_changes = supplied = prediction_structures = None
-        if followup:
+        if followup and options["request"].strip() != followup["options"]["request"].strip():
+            st.info("目标反应已编辑。点击「运行分析」提交当前输入。")
+        elif followup:
             if followup["kind"] == "pending_reactions":
                 selected, reaction_changes = show_reaction_choices(followup)
             elif followup["kind"] == "pending_prediction":
@@ -1339,6 +1346,7 @@ if view == "task":
                     if "request" in reaction_changes:
                         for field in ("confirmed_rhea", "reaction_choices", "reaction_structure", "allow_partial_structure"):
                             options.pop(field, None)
+                        st.session_state.task_request_update = reaction_changes["request"]
                     options.update(reaction_changes)
                 elif selected is not None:
                     if any(step.get("resume_multichannel") for step in followup["items"]):
