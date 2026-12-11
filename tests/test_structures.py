@@ -9,8 +9,9 @@ from unittest.mock import patch
 from enzyme_miner.af3 import cached_prediction, predict_missing
 from enzyme_miner.esmfold import predict as predict_esmfold
 from enzyme_miner.review import METRICS, rank_group
+from enzyme_miner.sources import QUERY_ONLY
 from enzyme_miner.structures import (
-    Coordinates, StructureSearch, compare_fragments, compare_pair, coordinate_mapping, find_coordinates,
+    Coordinates, StructureSearch, alphafold_model, compare_fragments, compare_pair, coordinate_mapping, find_coordinates,
     match_chain, parse_detailed_alignment, read_cif_chains, swiss_coordinates,
 )
 from enzyme_miner.swiss import Project, coordinates_url, project_models
@@ -18,6 +19,21 @@ from enzyme_miner.template_model import Template, reconstruct_region
 
 
 class StructureTests(unittest.TestCase):
+    def test_online_model_checks_sequence_and_keeps_structure_responses_in_memory(self):
+        name = "AF-P27550-F1-model_v6.pdb"
+        api = json.dumps([{"uniprotSequence": "A", "entryId": "AF-P27550-F1",
+                           "pdbUrl": f"https://alphafold.ebi.ac.uk/files/{name}"}]).encode()
+        pdb = b"ATOM      1  CA  ALA A   1      12.000  11.000  10.000  1.00 90.00           C\n"
+        with TemporaryDirectory() as directory, patch("enzyme_miner.structures.RAW", Path(directory)), \
+                patch("enzyme_miner.structures.fetch") as download, \
+                patch("enzyme_miner.compatibility.inputs.pull", side_effect=[(api, {}), (pdb, {}), (api, {})]) as query:
+            model = alphafold_model("P27550", "A", QUERY_ONLY)
+            self.assertEqual(model.positions, (1,))
+            self.assertIsNone(alphafold_model("P27550", "C", QUERY_ONLY))
+            self.assertEqual(list(Path(directory).iterdir()), [])
+        self.assertEqual(query.call_count, 3)
+        download.assert_not_called()
+
     def test_alphafold_keeps_confident_coordinates_when_full_coverage_fails(self):
         chain = {str(index + 1): ("ALA", (float(index), 0.0, 0.0), 85 if index < 60 else 42)
                  for index in range(100)}

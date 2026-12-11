@@ -1,0 +1,398 @@
+{
+  "reaction": "RHEA:23177",
+  "reference": "P27550",
+  "reused_candidates": 46,
+  "reused_property_predictions": 46,
+  "candidate_statuses": {
+    "below_threshold": 26,
+    "eligible": 12,
+    "no_structure": 8
+  },
+  "literature_status": "no_verified_sites",
+  "reference_structure": {
+    "type": "AlphaFold DB 预测结构",
+    "id": "AF-P27550-F1",
+    "url": "https://alphafold.ebi.ac.uk/entry/P27550",
+    "file": "AF-P27550-F1-model_v6.pdb",
+    "sha256": "44a8d3d82b1fcc0b80a6c95f70027e7434c4a9e8a457919a8e973c6f7b47e893",
+    "chain": "A",
+    "coordinate_coverage": 0.9754601226993865,
+    "mean_plddt": 94.90221698113207
+  },
+  "alignments": [
+    {
+      "accession": "P39062",
+      "status": "below_threshold",
+      "tm_score": 0.672,
+      "rmsd_A": 1.74,
+      "reference_coverage": 0.6779141104294478,
+      "candidate_coverage": 0.7727272727272727,
+      "eligible": false
+    },
+    {
+      "accession": "Q01574",
+      "status": "eligible",
+      "tm_score": 0.7954,
+      "rmsd_A": 2.75,
+      "reference_coverage": 0.8190184049079755,
+      "candidate_coverage": 0.7489481065918654,
+      "eligible": true
+    },
+    {
+      "accession": "P52910",
+      "status": "eligible",
+      "tm_score": 0.9546,
+      "rmsd_A": 1.01,
+      "reference_coverage": 0.9616564417177914,
+      "candidate_coverage": 0.91800878477306,
+      "eligible": true
+    },
+    {
+      "accession": "C0SPB0",
+      "status": "eligible",
+      "tm_score": 0.7712,
+      "rmsd_A": 2.25,
+      "reference_coverage": 0.7929447852760736,
+      "candidate_coverage": 0.9773156899810964,
+      "eligible": true
+    },
+    {
+      "accession": "P94547",
+      "status": "eligible",
+      "tm_score": 0.6489,
+      "rmsd_A": 3.56,
+      "reference_coverage": 0.7024539877300614,
+      "candidate_coverage": 0.8178571428571428,
+      "eligible": true
+    },
+    {
+      "accession": "O07610",
+      "status": "below_threshold",
+      "tm_score": 0.637,
+      "rmsd_A": 3.47,
+      "reference_coverage": 0.6871165644171779,
+      "candidate_coverage": 0.8732943469785575,
+      "eligible": false
+    },
+    {
+      "accession": "F4H629",
+      "status": "below_threshold",
+      "tm_score": 0.6396,
+      "rmsd_A": 3.25,
+      "reference_coverage": 0.6825153374233128,
+      "candidate_coverage": 0.8412098298676749,
+      "eligible": false
+    },
+    {
+      "accession": "Q8NTM2",
+      "status": "below_threshold",
+      "tm_score": 0.6264,
+      "rmsd_A": 3.48,
+      "reference_coverage": 0.6763803680981595,
+      "candidate_coverage": 0.861328125,
+      "eligible": false
+    },
+    {
+      "accession": "P38137",
+      "status": "below_threshold",
+      "tm_score": 0.6017,
+      "rmsd_A": 3.74,
+      "reference_coverage": 0.6579754601226994,
+      "candidate_coverage": 0.7900552486187845,
+      "eligible": false
+    },
+    {
+      "accession": "P96575",
+      "status": "below_threshold",
+      "tm_score": 0.603,
+      "rmsd_A": 3.63,
+      "reference_coverage": 0.6549079754601227,
+      "candidate_coverage": 0.8489065606361829,
+      "eligible": false
+    },
+    {
+      "accession": "O31826",
+      "status": "eligible",
+      "tm_score": 0.65,
+      "rmsd_A": 3.5,
+      "reference_coverage": 0.7024539877300614,
+      "candidate_coverage": 0.8342440801457195,
+      "eligible": true
+    },
+    {
+      "accession": "P23971",
+      "status": "below_threshold",
+      "tm_score": 0.572,
+      "rmsd_A": 3.68,
+      "reference_coverage": 0.6211656441717791,
+      "candidate_coverage": 0.8333333333333334,
+      "eligible": false
+    },
+    {
+      "accession": "F4H8S3",
+      "status": "eligible",
+      "tm_score": 0.644,
+      "rmsd_A": 3.65,
+      "reference_coverage": 0.7024539877300614,
+      "candidate_coverage": 0.8163992869875223,
+      "eligible": true
+    },
+    {
+      "accession": "Q8NTA7",
+      "status": "below_threshold",
+      "tm_score": 0.6357,
+      "rmsd_A": 3.42,
+      "reference_coverage": 0.6855828220858896,
+      "candidate_coverage": 0.7869718309859155,
+      "eligible": false
+    },
+    {
+      "accession": "F4H186",
+      "status": "below_threshold",
+      "tm_score": 0.3933,
+      "rmsd_A": 4.15,
+      "reference_coverage": 0.44631901840490795,
+      "candidate_coverage": 0.6674311926605505,
+      "eligible": false
+    },
+    {
+      "accession": "O31782",
+      "status": "no_structure"
+    },
+    {
+      "accession": "P40806",
+      "status": "no_structure"
+    },
+    {
+      "accession": "Q04747",
+      "status": "no_structure"
+    },
+    {
+      "accession": "P27206",
+      "status": "no_structure"
+    },
+    {
+      "accession": "P94459",
+      "status": "no_structure"
+    },
+    {
+      "accession": "P45745",
+      "status": "below_threshold",
+      "tm_score": 0.1916,
+      "rmsd_A": 3.96,
+      "reference_coverage": 0.647239263803681,
+      "candidate_coverage": 0.1774600504625736,
+      "eligible": false
+    },
+    {
+      "accession": "P39847",
+      "status": "below_threshold",
+      "tm_score": 0.1982,
+      "rmsd_A": 3.09,
+      "reference_coverage": 0.7147239263803681,
+      "candidate_coverage": 0.18238747553816048,
+      "eligible": false
+    },
+    {
+      "accession": "P39846",
+      "status": "below_threshold",
+      "tm_score": 0.1955,
+      "rmsd_A": 3.14,
+      "reference_coverage": 0.6993865030674846,
+      "candidate_coverage": 0.178125,
+      "eligible": false
+    },
+    {
+      "accession": "P39845",
+      "status": "below_threshold",
+      "tm_score": 0.2019,
+      "rmsd_A": 3.31,
+      "reference_coverage": 0.7300613496932515,
+      "candidate_coverage": 0.18586489652479501,
+      "eligible": false
+    },
+    {
+      "accession": "Q08787",
+      "status": "below_threshold",
+      "tm_score": 0.3273,
+      "rmsd_A": 4.43,
+      "reference_coverage": 0.696319018404908,
+      "candidate_coverage": 0.356078431372549,
+      "eligible": false
+    },
+    {
+      "accession": "O31827",
+      "status": "below_threshold",
+      "tm_score": 0.3998,
+      "rmsd_A": 3.01,
+      "reference_coverage": 0.7208588957055214,
+      "candidate_coverage": 0.3674745895230649,
+      "eligible": false
+    },
+    {
+      "accession": "P39581",
+      "status": "eligible",
+      "tm_score": 0.7023,
+      "rmsd_A": 3.08,
+      "reference_coverage": 0.7484662576687117,
+      "candidate_coverage": 0.9701789264413518,
+      "eligible": true
+    },
+    {
+      "accession": "P40871",
+      "status": "below_threshold",
+      "tm_score": 0.6407,
+      "rmsd_A": 3.56,
+      "reference_coverage": 0.6947852760736196,
+      "candidate_coverage": 0.8404452690166976,
+      "eligible": false
+    },
+    {
+      "accession": "F4H1K4",
+      "status": "below_threshold",
+      "tm_score": 0.6209,
+      "rmsd_A": 3.71,
+      "reference_coverage": 0.6809815950920245,
+      "candidate_coverage": 0.7387687188019967,
+      "eligible": false
+    },
+    {
+      "accession": "F4H5X4",
+      "status": "below_threshold",
+      "tm_score": 0.6229,
+      "rmsd_A": 3.61,
+      "reference_coverage": 0.6794478527607362,
+      "candidate_coverage": 0.7334437086092715,
+      "eligible": false
+    },
+    {
+      "accession": "P30624",
+      "status": "eligible",
+      "tm_score": 0.6343,
+      "rmsd_A": 4.1,
+      "reference_coverage": 0.7561349693251533,
+      "candidate_coverage": 0.7042857142857143,
+      "eligible": true
+    },
+    {
+      "accession": "Q8NR59",
+      "status": "eligible",
+      "tm_score": 0.6441,
+      "rmsd_A": 4.02,
+      "reference_coverage": 0.7131901840490797,
+      "candidate_coverage": 0.808695652173913,
+      "eligible": true
+    },
+    {
+      "accession": "Q8NNA8",
+      "status": "below_threshold",
+      "tm_score": 0.6283,
+      "rmsd_A": 3.61,
+      "reference_coverage": 0.6855828220858896,
+      "candidate_coverage": 0.7268292682926829,
+      "eligible": false
+    },
+    {
+      "accession": "Q8NM67",
+      "status": "no_structure"
+    },
+    {
+      "accession": "P47912",
+      "status": "eligible",
+      "tm_score": 0.6326,
+      "rmsd_A": 4.04,
+      "reference_coverage": 0.754601226993865,
+      "candidate_coverage": 0.7089337175792507,
+      "eligible": true
+    },
+    {
+      "accession": "O07619",
+      "status": "below_threshold",
+      "tm_score": 0.5871,
+      "rmsd_A": 3.62,
+      "reference_coverage": 0.6395705521472392,
+      "candidate_coverage": 0.8705636743215032,
+      "eligible": false
+    },
+    {
+      "accession": "P39002",
+      "status": "eligible",
+      "tm_score": 0.6359,
+      "rmsd_A": 4.02,
+      "reference_coverage": 0.7515337423312883,
+      "candidate_coverage": 0.7060518731988472,
+      "eligible": true
+    },
+    {
+      "accession": "P07702",
+      "status": "below_threshold",
+      "tm_score": 0.3694,
+      "rmsd_A": 3.74,
+      "reference_coverage": 0.7699386503067485,
+      "candidate_coverage": 0.36063218390804597,
+      "eligible": false
+    },
+    {
+      "accession": "P39518",
+      "status": "below_threshold",
+      "tm_score": 0.6009,
+      "rmsd_A": 4.24,
+      "reference_coverage": 0.7622699386503068,
+      "candidate_coverage": 0.668010752688172,
+      "eligible": false
+    },
+    {
+      "accession": "Q8NLR6",
+      "status": "below_threshold",
+      "tm_score": 0.629,
+      "rmsd_A": 3.8,
+      "reference_coverage": 0.696319018404908,
+      "candidate_coverage": 0.761744966442953,
+      "eligible": false
+    },
+    {
+      "accession": "WP_011015452.1",
+      "status": "no_structure"
+    },
+    {
+      "accession": "P38225",
+      "status": "eligible",
+      "tm_score": 0.6533,
+      "rmsd_A": 4.42,
+      "reference_coverage": 0.74079754601227,
+      "candidate_coverage": 0.7219730941704036,
+      "eligible": true
+    },
+    {
+      "accession": "Q12275",
+      "status": "below_threshold",
+      "tm_score": 0.3169,
+      "rmsd_A": 4.62,
+      "reference_coverage": 0.7162576687116564,
+      "candidate_coverage": 0.283373786407767,
+      "eligible": false
+    },
+    {
+      "accession": "WP_011013660.1",
+      "status": "no_structure"
+    },
+    {
+      "accession": "Q8NT60",
+      "status": "below_threshold",
+      "tm_score": 0.4279,
+      "rmsd_A": 4.01,
+      "reference_coverage": 0.4831288343558282,
+      "candidate_coverage": 0.7142857142857143,
+      "eligible": false
+    },
+    {
+      "accession": "F4H6I2",
+      "status": "below_threshold",
+      "tm_score": 0.4039,
+      "rmsd_A": 5.39,
+      "reference_coverage": 0.49846625766871167,
+      "candidate_coverage": 0.6052141527001862,
+      "eligible": false
+    }
+  ]
+}

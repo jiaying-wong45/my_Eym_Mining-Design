@@ -11,6 +11,7 @@ from .models import ECOLI_EXPRESSION_HOST, predict_baselines
 from .pipeline import order_screening_candidates, score, weights_valid
 from .residues import prepare_sites, record_site_review, review_structure_sites, sites_by_reference
 from .seeds import submitted_sequence
+from .sources import QUERY_ONLY
 from .structures import StructureSearch
 
 PROPERTIES = ("kcat", "tm", "solubility")
@@ -88,7 +89,8 @@ def resolve_examples(entries, plan, library, annotations, cached_lookup, *, onli
                     "pubmed": re.findall(r"PubMed:(\d+)", primary.get("catalytic_activity") or "")}
         if cached.get("sequence") == sequence:
             metadata.update({field: cached[field] for field in ("name", "organism", "taxonomy_id", "pubmed", "pdb",
-                             "alphafold", "gene_names", "functional_features", "catalytic_activity", "literature_citations")
+                             "alphafold", "gene_names", "functional_features", "catalytic_activity", "literature_citations",
+                             "reviewed", "reactions", "active_sites", "experimental_site_annotations")
                              if field in cached})
             if cached.get("source"):
                 metadata["source_url"] = cached["source"]
@@ -129,7 +131,7 @@ def prediction_rows(union, examples, reaction, expression_host, *, batch_report=
             "missing_reasons": missing, "requested_expression_host": expression_host, "activity_context": activity}
 
 
-def screen_candidates(union, examples, step, weights, *, submitted_literature=None):
+def screen_candidates(union, examples, step, weights, *, submitted_literature=None, structure_lookup_online=False):
     """Reuse verified literature and US-align without starting structure-model jobs."""
     if not union:
         return [], {"status": "no_candidates", "literature_status": "no_candidates", "excluded": []}
@@ -159,7 +161,7 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
                 row["residue_screen"] = {"seed_accession": reference["accession"],
                                          "sites": [dict(site) for site in rules[reference["accession"]]]}
 
-    search = StructureSearch(sync=False)
+    search = StructureSearch(sync=QUERY_ONLY if structure_lookup_online else False)
     structural = search.score(candidates, examples, prepare_sites=attach_sites, cached_only=True)
     counts = Counter()
     retained, excluded = [], []

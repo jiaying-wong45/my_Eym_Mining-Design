@@ -388,11 +388,12 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     from .mining_evaluation import PROPERTIES, integrated_rank, prediction_rows, screen_candidates
 
     if emit:
-        emit("run_progress", "working", progress=86, message="与示例酶比对结构并核对文献关键位点")
+        emit("run_progress", "working", progress=86, message="查询已有结构，与示例酶比对并核对文献关键位点")
     annotation_step = results["annotation"].get("step")
     try:
         retained, screening = screen_candidates(union, examples, annotation_step, PROPERTIES,
-                                                submitted_literature=submitted_literature)
+                                                submitted_literature=submitted_literature,
+                                                structure_lookup_online=candidate_lookup_online)
     except CHANNEL_ERRORS as error:
         retained, screening = union, {"status": "failed", "reason": str(error), "excluded": [], "retained_count": len(union)}
     mining["screening"] = screening

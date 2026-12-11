@@ -18,7 +18,7 @@ from urllib.parse import urlencode, urlsplit
 from .af3 import cached_prediction, predict_missing
 from . import esmfold, template_model
 from .seeds import global_alignment
-from .sources import RAW, ROOT, digest, fetch
+from .sources import QUERY_ONLY, RAW, ROOT, digest, fetch
 from .swiss import (
     MIN_QMEAN_DISCO, SWISS_ORIGIN, authenticated_coordinates, coordinates_url, project_models, qmean_disco,
 )
@@ -54,6 +54,8 @@ class Coordinates:
 
 
 def public_file(name, urls, license_note, sync):
+    if sync == QUERY_ONLY:
+        sync = False
     path = RAW / name
     if not path.is_file() and sync:
         fetch(name, urls, license_note, timeout=15)
@@ -70,9 +72,27 @@ def public_file(name, urls, license_note, sync):
     return None
 
 
-def read_pdb_chains(filename):
+def public_payload(name, urls, license_note, sync, accept):
+    """Use verified local files or an individual in-memory public response."""
+    stored = public_file(name, urls, license_note, sync)
+    if stored:
+        path, metadata = stored
+        return path.read_bytes(), metadata["sha256"]
+    if sync == QUERY_ONLY:
+        from .compatibility.inputs import pull
+
+        for url in urls:
+            try:
+                body, _ = pull(url, accept)
+            except (OSError, ValueError):
+                continue
+            return body, hashlib.sha256(body).hexdigest()
+    return None
+
+
+def parse_pdb_chains(lines):
     chains = defaultdict(dict)
-    for line in filename.read_text(encoding="ascii", errors="replace").splitlines():
+    for line in lines:
         if line.startswith("ENDMDL"):
             break
         if (line[:6] not in ("ATOM  ", "HETATM") or line[12:16].strip() != "CA"
@@ -86,6 +106,10 @@ def read_pdb_chains(filename):
         if all(math.isfinite(value) for value in (*xyz, confidence)):
             chains[line[21]].setdefault(line[22:27], (line[17:20], xyz, confidence))
     return chains
+
+
+def read_pdb_chains(filename):
+    return parse_pdb_chains(filename.read_text(encoding="ascii", errors="replace").splitlines())
 
 
 def read_cif_chains(filename):
@@ -159,22 +183,27 @@ def pdb_model(identifier, sequence, sync):
         f"https://www.ebi.ac.uk/pdbe/entry-files/download/pdb{code}.ent",
         f"https://files.rcsb.org/download/{identifier}.pdb",
     ]
-    stored = public_file(f"structure_pdb_{identifier}.pdb", urls, "wwPDB CC0", sync)
+    name = f"structure_pdb_{identifier}.pdb"
+    stored = public_payload(name, urls, "wwPDB CC0", sync, "text/plain")
     if stored:
-        path, metadata = stored
-        return match_chain(read_pdb_chains(path), sequence, {
+        body, checksum = stored
+        return match_chain(parse_pdb_chains(body.decode("ascii", errors="replace").splitlines()), sequence, {
             "type": EXPERIMENTAL_PDB, "id": identifier, "url": f"https://www.rcsb.org/structure/{identifier}",
-            "file": path.name, "sha256": metadata["sha256"],
+            "file": name, "sha256": checksum,
         }, predicted=False)
     return None
 
 
 def alphafold_model(accession, sequence, sync):
     api = f"https://alphafold.ebi.ac.uk/api/prediction/{accession}"
-    receipt = public_file(f"structure_afdb_{accession}.json", [api], "AlphaFold DB CC BY 4.0", sync)
+    receipt = public_payload(f"structure_afdb_{accession}.json", [api], "AlphaFold DB CC BY 4.0", sync,
+                             "application/json")
     if receipt is None:
         return None
-    entries = json.loads(receipt[0].read_text(encoding="utf-8"))
+    try:
+        entries = json.loads(receipt[0])
+    except ValueError:
+        return None
     if not isinstance(entries, list):
         return None
     for entry in entries:
@@ -188,13 +217,15 @@ def alphafold_model(accession, sequence, sync):
             f"https://alphafold.ebi.ac.uk/files/{name}",
             f"https://www.alphafold.ebi.ac.uk/files/{name}",
         ]
-        stored = public_file(name, urls, "AlphaFold DB CC BY 4.0", sync)
+        stored = public_payload(name, urls, "AlphaFold DB CC BY 4.0", sync, "text/plain")
         if stored:
-            path, metadata = stored
-            return match_chain(read_pdb_chains(path), sequence, {
+            body, checksum = stored
+            model = match_chain(parse_pdb_chains(body.decode("ascii", errors="replace").splitlines()), sequence, {
                 "type": "AlphaFold DB 预测结构", "id": entry.get("entryId", accession),
-                "url": f"https://alphafold.ebi.ac.uk/entry/{accession}", "file": name, "sha256": metadata["sha256"],
+                "url": f"https://alphafold.ebi.ac.uk/entry/{accession}", "file": name, "sha256": checksum,
             }, predicted=True, allow_partial=True)
+            if model:
+                return model
     return None
 
 
@@ -208,10 +239,14 @@ def sequence_uniprot_ids(sequence, sync):
     url = "https://rest.uniprot.org/uniparc/search?" + urlencode({
         "query": f"checksum:{checksum}", "format": "json", "size": 5,
     })
-    snapshot = public_file(f"structure_uniparc_{checksum}.json", [url], "UniProt CC BY 4.0", sync)
+    snapshot = public_payload(f"structure_uniparc_{checksum}.json", [url], "UniProt CC BY 4.0", sync,
+                              "application/json")
     if snapshot is None:
         return []
-    doc = json.loads(snapshot[0].read_text(encoding="utf-8"))
+    try:
+        doc = json.loads(snapshot[0])
+    except ValueError:
+        return []
     if not isinstance(doc, dict):
         return []
     ids = {
@@ -227,15 +262,27 @@ def pdbe_structures(accession, sync):
     url = f"https://www.ebi.ac.uk/pdbe/api/mappings/best_structures/{accession}"
     name = f"structure_pdbe_{accession}.json"
     stored = public_file(name, [url], "PDBe PDB mappings", False)
-    if stored is None and sync:
+    if stored is None and sync == QUERY_ONLY:
+        from urllib.error import HTTPError
+
+        from .compatibility.inputs import pull
+
+        try:
+            doc = json.loads(pull(url, "application/json")[0])
+        except HTTPError as error:
+            return [], "no_records" if error.code == 404 else "source_unavailable"
+        except (OSError, ValueError):
+            return [], "source_unavailable"
+    elif stored is None and sync:
         downloaded = fetch(name, [url], "PDBe PDB mappings", timeout=12)
         if errors := downloaded.get("errors"):
             missing = all(re.search(r"returned error: 404\b", item["error"]) for item in errors)
             return [], "no_records" if missing else "source_unavailable"
         stored = public_file(name, [url], "PDBe PDB mappings", False)
-    if stored is None:
+    if stored is not None:
+        doc = json.loads(stored[0].read_text(encoding="utf-8"))
+    elif sync != QUERY_ONLY:
         return [], "invalid_snapshot" if (RAW / name).is_file() or sync else "not_cached"
-    doc = json.loads(stored[0].read_text(encoding="utf-8"))
     rows = doc.get(accession) if isinstance(doc, dict) else None
     if not isinstance(rows, list):
         return [], "invalid_snapshot"
@@ -248,6 +295,10 @@ def pdbe_structures(accession, sync):
 
 
 def find_coordinates(protein, sync, *, reference_sources=None):
+    if sync == QUERY_ONLY:
+        local = find_coordinates(protein, False, reference_sources=reference_sources)
+        if local and not local.source.get("partial"):
+            return local
     sequence = protein["sequence"]
     pdb_ids = list(dict.fromkeys(identifier.upper() for identifier in protein.get("pdb", [])))
     for identifier in pdb_ids:
@@ -533,16 +584,16 @@ class StructureSearch:
         self.fallback_statuses = {}
         self.esmfold_requests = 0
 
-    def find(self, proteins, *, references=False):
+    def find(self, proteins, *, references=False, local_only=False):
         checked = self.reference_sources if references else self.models
         jobs = {protein["accession"]: protein for protein in proteins if protein["accession"] not in checked}
         if jobs:
             def lookup(protein):
                 discovery = {} if references else None
-                model = find_coordinates(protein, self.sync, reference_sources=discovery)
+                model = find_coordinates(protein, False if local_only else self.sync, reference_sources=discovery)
                 return model, discovery
 
-            with ThreadPoolExecutor(max_workers=8) as pool:
+            with ThreadPoolExecutor(max_workers=4 if self.sync == QUERY_ONLY and not local_only else 8) as pool:
                 for accession, (model, discovery) in zip(jobs, pool.map(lookup, jobs.values()), strict=True):
                     if model and model.source.get("partial"):
                         self.fragments[accession] = model
@@ -696,7 +747,9 @@ class StructureSearch:
         references = seeds or (reaction_references(candidates, site_references) if reference_candidates is None
                                else reference_candidates)
         self.find(references, references=True)
-        self.find(candidates, references=cached_only)
+        can_align = self.engine and any(self.models[row["accession"]] or self.fragments.get(row["accession"])
+                                       for row in references)
+        self.find(candidates, references=cached_only, local_only=self.sync == QUERY_ONLY and not can_align)
         summary["reference_sources"] = [
             {"accession": row["accession"], **self.reference_sources[row["accession"]]} for row in references
         ]

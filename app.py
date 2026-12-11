@@ -616,7 +616,7 @@ def show_multichannel(mining, *, username, options):
     screening = mining.get("screening", {})
     structure_notes = {
         "no_reference": "提供示例酶后可进行结构和文献位点对照。",
-        "no_reference_structure": "本地缺少示例酶的可校验结构，结构比对待补。",
+        "no_reference_structure": "尚未取得与示例酶序列相符的结构，结构比对待补。",
         "aligner_unavailable": "US-align 当前不可用，结构比对待补。",
         "no_eligible_alignment": "现有结构比对未达到筛选要求。",
         "partial_alignment": "本次获得部分结构比对。",
@@ -639,7 +639,7 @@ def show_mining_candidate_details(mining, rows, examples):
     predictions = mining.get("property_prediction")
     properties = {"kcat": "预测 kcat (s⁻¹)", "tm": "预测 Tm (°C)", "solubility": "预测可溶性 (%)"}
     comparisons = {
-        "eligible": "通过", "reference": "与示例序列相同", "no_structure": "本地缺候选结构",
+        "eligible": "通过", "reference": "与示例序列相同", "no_structure": "暂无可用候选结构",
         "not_aligned": "待比对", "partial_alignment": "部分比对", "below_threshold": "低于结构阈值",
         "shared_template": "共享模板", "template_dependent": "依赖模板", "alignment_failed": "比对不可用",
     }
