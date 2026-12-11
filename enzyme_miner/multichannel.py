@@ -100,7 +100,8 @@ def catalogue_name(index, text):
     return next(iter(matches), None)
 
 
-def plan_agent_target(request, species, index, inventory, config, resolver, *, strict, confirm_reaction=False):
+def plan_agent_target(request, species, index, inventory, config, resolver, *, strict, confirm_reaction=False,
+                      supplied_structure=None):
     """Prepare an exact reaction identity independently of fingerprint and model availability."""
     from .drfp_catalogue import resolve_catalogued_query
     from .drfp_index import resolve_query
@@ -134,7 +135,12 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
                 annotation_issue = "请输入一条具有唯一 Rhea 映射的反应。"
         if confirm_reaction and not identifier and strict:
             raise ReactionNotFound(f"{NO_REACTION_CONFIRMATION} {annotation_issue}")
-    if is_smiles or identifier:
+    if supplied_structure and identifier:
+        chemistry = resolve_catalogued_query(supplied_structure)
+        if chemistry is None:
+            raise ReactionNotFound("请提交完整的反应 SMILES，格式为 底物>>产物。")
+        chemistry["record"] = None
+    elif is_smiles or identifier:
         query = text if is_smiles else f"RHEA:{identifier}"
         try:
             try:
@@ -171,7 +177,8 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
             identifier = str(row["opposite"])
         structure_issue = "当前索引仅提供该反应的相反方向，无法验证所请求方向的模型输入。"
         chemistry = row = None
-    if not chemistry and not (strict or rhea or is_smiles):
+    resolved_rhea = confirm_reaction and annotation_plan and annotation_plan[2] == "rhea_match"
+    if not chemistry and not (strict or rhea or is_smiles or resolved_rhea):
         return None
     if row:
         exact = str(row["rhea"])
@@ -182,6 +189,8 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
             annotation_plan = resolver(f"RHEA:{identifier}")
         except (ReactionNotFound, ReactionCatalogUnavailable, ValueError) as error:
             annotation_issue = str(error)
+    if confirm_reaction and identifier and not annotation_plan and not is_smiles:
+        raise ReactionNotFound(annotation_issue or "无法验证该 Rhea 反应编号。")
     if not annotation_plan:
         annotation_issue = annotation_issue or "未获得唯一的 Rhea 反应记录。"
     key = identifier or "smiles_" + fingerprint((chemistry or {}).get("reaction_smiles", text))[:24]
@@ -204,16 +213,18 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
                       "products": [structure_evidence(component) for component in products.split(".")]}
     return key, {**declared, "dynamic": not declared,
                  "requested_input": text, "reaction_record": row, "annotation_plan": annotation_plan,
+                 "supplied_structure": bool(supplied_structure),
                  "annotation_species": species, "blocked_channels": blocked,
                  "similarity_protein_scope": declared.get("similarity_protein_scope", config["protein_library_query"]),
-                 "index_query": text if is_smiles else f"RHEA:{identifier}",
+                 "index_query": supplied_structure or (text if is_smiles else f"RHEA:{identifier}"),
                  "reaction_smiles": (chemistry or {}).get("source_reaction_smiles"),
                  "reaction": {"input": text, "equation": step.get("equation"), "rhea_direction": identifier,
                               "rhea_masters": step.get("rhea", []), "ec": step.get("ec", []),
                               "smiles": (chemistry or {}).get("source_reaction_smiles"),
                               "normalized_smiles": (chemistry or {}).get("reaction_smiles"),
                               "direction": row.get("direction") if row else None, "structures": structures,
-                              "structure_issue": structure_issue, "source": step.get("rhea_url")}}
+                              "structure_issue": structure_issue, "source": step.get("rhea_url"),
+                              "structure_source": "user_supplied" if supplied_structure or is_smiles else "rhea" if chemistry else None}}
 
 
 def matching_taxon(record, species):
@@ -265,7 +276,8 @@ def full_similarity(target, key, threshold, library, metadata, legacy_index):
 
 
 def execute_multichannel(request, species, online, resolver, emit, *, strict=False, reranker=DEFAULT_R7_RERANKER,
-                         shortlist_limit=None, confirm_reaction=False, review_references=None):
+                         shortlist_limit=None, confirm_reaction=False, review_references=None,
+                         structure_review_required=False, supplied_structure=None, confirmation=None):
     """Return the evidence and R7 shortlist from the retrieval path used by `mine all`."""
     if reranker not in RERANKERS:
         raise ValueError("未知 R7 重排策略。")
@@ -280,8 +292,19 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         return None
     index = read_json(index_path) if index_path.is_file() else {"schema": 0, "reactions": []}
     inventory = structure_inventory(index_path)
-    planned = plan_agent_target(request, species, index, inventory, config, resolver, strict=strict,
-                                confirm_reaction=confirm_reaction)
+    from .reactions import ReactionDetailsRequired
+
+    if supplied_structure and not re.fullmatch(r"[^\s>]*>[^\s>]*>[^\s>]*", supplied_structure):
+        issue = "请填写完整反应 SMILES，且在箭头两侧填写具体分子。"
+        raise ReactionDetailsRequired(issue, [{"step": "reaction", "scope": "structure", "issue": issue}])
+    try:
+        planned = plan_agent_target(request, species, index, inventory, config, resolver, strict=strict,
+                                    confirm_reaction=confirm_reaction, supplied_structure=supplied_structure)
+    except ValueError as error:
+        if not supplied_structure:
+            raise
+        issue = "无法解析提交的反应 SMILES。请核对立体构型、分隔符及箭头两侧的分子。"
+        raise ReactionDetailsRequired(issue, [{"step": "reaction", "scope": "structure", "issue": issue}]) from error
     if planned is None:
         return None
     key, target = planned
@@ -293,6 +316,16 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         references = review_references(target["annotation_plan"], local, annotation_index(CURRENT_LIBRARY, db["sha256"]))
         del local
     structural_retrieval(target, config["minimum_drfp_tanimoto"])
+    reaction = target["reaction"]
+    if confirmation:
+        reaction["confirmation"] = {name: value for name, value in confirmation.items() if name != "record"}
+    if (structure_review_required and reaction.get("structure_issue")
+            and (target["annotation_plan"] or request.count(">") == 2)):
+        issue = reaction["structure_issue"]
+        raise ReactionDetailsRequired(issue, [{"step": "reaction", "scope": "structure", "issue": issue,
+                                               "channels": ["reaction_similarity", "ezhit"],
+                                               "can_continue_partial": bool(target["annotation_plan"]),
+                                               "equation": reaction["equation"], "rhea_direction": reaction["rhea_direction"]}])
     manifest = dispatch(options, config, {key: target}, options.output, emit=emit)
     if emit:
         emit("run_progress", "working", progress=94, message="合并候选并执行 R7 排序")
@@ -331,7 +364,6 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
             others = set().union(*(rows for channel, rows in sequence_sets.items() if channel != name))
             results[name]["exclusive_candidates"] = len(found - others)
             results[name]["additional_vs_annotation"] = len(found - sequence_sets["annotation"])
-    reaction = target["reaction"]
     if ec := results["annotation"].get("step", {}).get("ec_retrieval"):
         reaction["ec_retrieval"] = ec
         reaction["ec"] = ec["used_ec"]
@@ -868,10 +900,10 @@ def run_channel(args, config, cases=None):
             def search():
                 output = work / "ezhit" / key
                 minimum = config["minimum_ezhit_probability"]
-                if current and key in EXPANDED_TARGETS and not args.ezhit_results:
+                if current and key in EXPANDED_TARGETS and not args.ezhit_results and not target.get("supplied_structure"):
                     query = input_queries.get(key) or {"id": key, "reaction_smiles": target["reaction_smiles"]}
                     return expanded_scores(library, query, output, minimum)
-                if key in input_queries and not target.get("dynamic"):
+                if key in input_queries and not target.get("dynamic") and not target.get("supplied_structure"):
                     return reuse_full_scores(library, input_queries[key], output, bundle, cache, minimum,
                                              expected_library_hash=library_hash if getattr(args, "strict_library", False) else None)
                 query = {"id": key, "reaction_smiles": target["reaction_smiles"]}

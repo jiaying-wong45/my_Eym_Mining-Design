@@ -11,7 +11,7 @@ from starlette.routing import Route
 
 from .agent import ReactionChoicesRequired, execute
 from .mining_ranking import DEFAULT_R7_RERANKER
-from .reactions import ReactionNotFound
+from .reactions import ReactionDetailsRequired, ReactionNotFound
 from .sources import CASES
 
 
@@ -33,6 +33,8 @@ class ResearchRequest(BaseModel):
     exploratory_models: bool = False
     confirmed_rhea: int | None = Field(default=None, ge=1)
     reaction_choices: dict[str, int] | None = None
+    reaction_structure: str | None = Field(default=None, min_length=1, max_length=12000)
+    allow_partial_structure: bool = False
 
     def reaction_input(self):
         if self.request is not None and self.substrates is None and self.products is None:
@@ -54,7 +56,7 @@ async def catalog(_request):
 async def research(http: Request):
     try:
         body = await http.body()
-        if len(body) > 8192:
+        if len(body) > 24576:
             return JSONResponse({"error": "请求体超出大小上限。"}, status_code=413)
         query = ResearchRequest.model_validate_json(body)
         result = await run_in_threadpool(
@@ -63,10 +65,15 @@ async def research(http: Request):
             sync_literature=query.sync, workflow=query.workflow,
             r7_reranker=query.r7_reranker if "r7_reranker" in query.model_fields_set else None,
             require_reaction_choices=True, confirmed_rhea=query.confirmed_rhea, reaction_choices=query.reaction_choices,
+            reaction_structure=query.reaction_structure, allow_partial_structure=query.allow_partial_structure,
         )
     except ReactionChoicesRequired as error:
         return JSONResponse({"status": "reaction_confirmation_required", "error": str(error), "steps": error.steps},
                             status_code=409)
+    except ReactionDetailsRequired as error:
+        status_code = 422 if all(step.get("has_reaction_identifier_or_equation") is False for step in error.steps) else 409
+        return JSONResponse({"status": "reaction_details_required", "error": str(error), "steps": error.steps},
+                            status_code=status_code)
     except ReactionNotFound as error:
         return JSONResponse({"status": "reaction_unresolved", "error": str(error)}, status_code=422)
     except (ValidationError, ValueError) as error:

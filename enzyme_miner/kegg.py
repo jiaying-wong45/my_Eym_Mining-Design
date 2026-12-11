@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 from .compound_names import microspecies_index
 from .pipeline import read_json
-from .reactions import equation_parts, match_side, normalize
+from .reactions import BOTH, ReactionNotFound, direction_groups, equation_parts, find_reaction, match_side, normalize
 from .sources import RAW, digest, fetch
 
 API = "https://rest.kegg.jp/"
@@ -167,6 +167,41 @@ def match_reaction(equation, sync):
     return {"kegg_id": identifier, "kegg_url": f"https://www.kegg.jp/entry/{identifier}",
             "kegg_equation": fields.get("DEFINITION", fields["EQUATION"]),
             "ec": ecs, "lookup": ecs, "role": "chemical" if chemical else "core", **evidence}, "ok"
+
+
+def reaction_confirmation(equation):
+    """Offer a documented Rhea parent after matching a specific KEGG equation."""
+    try:
+        left, arrow, right = equation_parts(equation)
+    except ValueError:
+        return []
+    choices = []
+    for kegg_id, evidence in EVIDENCE.items():
+        if not (link := evidence.get("confirmation")):
+            continue
+        aliases = link["participant_aliases"]
+        query = [sorted((count, aliases.get(term, term)) for count, term in side) for side in (left, right)]
+        reactants, _, products = equation_parts(link["equation"])
+        expected = [sorted(reactants), sorted(products)]
+        if query not in (expected, expected[::-1]):
+            continue
+        path = RAW / "rhea-directions.tsv"
+        groups, directions = direction_groups(path, path.stat().st_mtime_ns if path.is_file() else None)
+        forward = directions.get(link["parent_rhea_forward"])
+        if forward is None or forward[1] == 2:
+            continue
+        master, direction = forward
+        selected_direction = 2 if arrow in BOTH else 1 - direction if query != expected else direction
+        rhea_id = master if arrow == "=" else groups[master][selected_direction]
+        try:
+            _, (reaction,), _ = find_reaction(f"RHEA:{rhea_id}")
+        except ReactionNotFound:
+            continue
+        choices.append({"rhea_id": rhea_id, "record": reaction, "requires_confirmation": True,
+                        "confirmation_scope": "generic_rhea", "kegg_id": kegg_id,
+                        "specific_equation": link["equation"], "kegg_url": f"https://www.kegg.jp/entry/{kegg_id}",
+                        "parent_kegg_url": f"https://www.kegg.jp/entry/{link['parent_kegg']}"})
+    return choices
 
 
 def recover_reactions(steps, sync, record):

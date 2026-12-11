@@ -8,7 +8,7 @@ from copy import deepcopy
 from .compound_names import normalize_reaction_names
 from .deepseek import summarize
 from .discovery import expand_analogy, publication_leads
-from .kegg import recover_reactions
+from .kegg import reaction_confirmation, recover_reactions
 from .literature_review import pending_literature
 from .long_sequence import valid_protein_sequence
 from .ncbi_candidates import sync_ncbi
@@ -19,7 +19,7 @@ from .pipeline import (
 from .prediction_materials import apply_prediction_materials, prediction_material_requests
 from .reactions import (
     LITERATURE, NO_REACTION_CONFIRMATION, RHEA_ID, ReactionAmbiguous, ReactionCatalogUnavailable,
-    ReactionChainMismatch, ReactionNotFound, chain_equations, equation_parts, find_reaction, lookup_filename,
+    ReactionChainMismatch, ReactionDetailsRequired, ReactionNotFound, chain_equations, equation_parts, find_reaction, lookup_filename,
     lookup_query, reviewed_direction_accessions, separate_equations, suggest_reactions,
 )
 from .review import METRICS, prepare_ranking
@@ -52,6 +52,20 @@ class ReactionChoicesRequired(ValueError):
     def for_multichannel(cls, request, choices):
         return cls([{"step": "reaction", "label": request, "equation": request,
                      "choices": choices, "resume_multichannel": True}])
+
+
+def reaction_detail(step, equation, message, events):
+    try:
+        left, _, right = equation_parts(equation)
+    except ValueError:
+        left = right = []
+    names = {name for _, name in left + right}
+    uncertain = {event["input_name"] for event in events if event["tool"] == "resolve_compound_name"
+                 and event["status"] in {"ambiguous", "no_exact_name", "no_chebi_identifier", "not_cached"}
+                 and event["input_name"] in names}
+    return {"step": step, "label": equation, "equation": equation, "choices": [], "issue": message,
+            "names_to_check": sorted(uncertain), "scope": "reaction",
+            "has_reaction_identifier_or_equation": bool(names or RHEA_ID.fullmatch(equation.strip()))}
 
 
 class LiteratureTextsRequired(ValueError):
@@ -656,7 +670,7 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False):
 
     plan, missing, error = attempt()
     if confirm_reaction and isinstance(error, ReactionNotFound):
-        if suggestions := suggest_reactions(reaction):
+        if suggestions := suggest_reactions(reaction) or reaction_confirmation(reaction):
             raise ReactionAmbiguous("请核对参与物、构型和方向后选择反应。", suggestions)
     if missing:
         normalized = normalize_reaction_names(
@@ -666,7 +680,7 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False):
             record("normalize_reaction_names", "ok", equation=normalized)
             plan, missing, error = attempt()
             if confirm_reaction and isinstance(error, ReactionNotFound):
-                if suggestions := suggest_reactions(normalized):
+                if suggestions := suggest_reactions(normalized) or reaction_confirmation(normalized):
                     raise ReactionAmbiguous("请核对标准化后的参与物及反应方向。", suggestions)
     if isinstance(error, ReactionChainMismatch) or not sync or not missing:
         return describe_unmatched(plan, error, missing)
@@ -709,13 +723,15 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             reaction_choices=None, require_reaction_choices=False, *, sync_literature=True,
             require_literature=False, submitted_literature=None, skip_literature=False,
             require_prediction_review=False, workflow="auto", r7_reranker=None, confirmed_rhea=None,
-            reaction_lookup_online=None):
+            reaction_lookup_online=None, reaction_structure=None, allow_partial_structure=False):
     if workflow not in {"auto", "multichannel", "analysis"}:
         raise ValueError("未知工作流。请选择 auto、multichannel 或 analysis。")
     if r7_reranker not in {None, "r7"} and (workflow == "analysis" or (workflow == "auto" and reaction_choices)):
         raise ValueError("R7 重排需要多通道检索工作流。")
     if confirmed_rhea is not None and (workflow == "analysis" or type(confirmed_rhea) is not int or confirmed_rhea < 1):
         raise ValueError("请为四通道检索选择一个有效的 Rhea 编号。")
+    if reaction_structure and workflow == "analysis":
+        raise ValueError("反应 SMILES 补充用于四通道检索。")
     lookup_online = sync if reaction_lookup_online is None else reaction_lookup_online
     if workflow != "analysis" and (workflow == "multichannel" or not reaction_choices):
         from .mining_ranking import DEFAULT_R7_RERANKER
@@ -757,17 +773,28 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                     "matched_accessions": matched}
 
         target = f"RHEA:{confirmed_rhea}" if confirmed_rhea else request
+        confirmation = None
         if confirmed_rhea:
             record_retrieval("select_reaction", "ok", rhea_id=confirmed_rhea, input=request)
+            confirmation = next((choice for choice in reaction_confirmation(request)
+                                 if choice["rhea_id"] == confirmed_rhea), None)
         try:
             report = execute_multichannel(target, species, sync, resolve_target, record_retrieval,
-                                          strict=workflow == "multichannel" or confirmed_rhea is not None,
+                                          strict=workflow == "multichannel" or confirmed_rhea is not None or bool(reaction_structure),
                                           reranker=DEFAULT_R7_RERANKER if r7_reranker is None else r7_reranker,
                                           shortlist_limit=limit,
                                           confirm_reaction=require_reaction_choices and confirmed_rhea is None,
+                                          structure_review_required=require_reaction_choices and not allow_partial_structure,
+                                          supplied_structure=reaction_structure, confirmation=confirmation,
                                           review_references=review_submitted_references if seed_examples.strip() else None)
         except ReactionAmbiguous as error:
             raise ReactionChoicesRequired.for_multichannel(request, error.choices) from error
+        except ReactionDetailsRequired:
+            raise
+        except ReactionNotFound as error:
+            if not require_reaction_choices:
+                raise
+            raise ReactionDetailsRequired(str(error), [reaction_detail("reaction", request, str(error), retrieval_trace)]) from error
         if report is not None:
             record_retrieval("run_progress", "working", progress=100, message="四通道检索与 R7 候选排序已汇总")
             return {**report, "target_reaction": request, "trace": retrieval_trace}
@@ -839,13 +866,24 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     ambiguity = None
     try:
         plan = resolve_with_refresh(reaction, lookup_online, record, confirm_reaction=require_reaction_choices)
-    except (ReactionNotFound, ReactionAmbiguous) as error:
+    except ValueError as error:
+        if not isinstance(error, (ReactionNotFound, ReactionAmbiguous)):
+            if require_reaction_choices:
+                raise ReactionDetailsRequired(str(error), [reaction_detail("reaction", reaction, str(error), trace)]) from error
+            raise
         if isinstance(error, ReactionAmbiguous):
             ambiguity = error
         if RHEA_ID.fullmatch(reaction.strip()) and not references:
+            if require_reaction_choices:
+                raise ReactionDetailsRequired(str(error), [reaction_detail("reaction", reaction, str(error), trace)]) from error
             raise
         if not RHEA_ID.fullmatch(reaction.strip()):
-            equation_parts(reaction)
+            try:
+                equation_parts(reaction)
+            except ValueError as invalid:
+                if require_reaction_choices:
+                    raise ReactionDetailsRequired(str(invalid), [reaction_detail("reaction", reaction, str(invalid), trace)]) from invalid
+                raise
         identifier = hashlib.sha256(reaction.encode()).hexdigest()[:12]
         lookup_equation = next((event["equation"] for event in reversed(trace)
                                 if event["tool"] == "normalize_reaction_names"), reaction)
@@ -887,10 +925,10 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                      for step in steps if step.get("resolution_error") and step.get("reaction_choices")]
         if undecided:
             raise ReactionChoicesRequired(undecided)
-        unresolved = [f"{step['equation']}（{step['resolution_error']}）" for step in steps
-                      if step.get("resolution_error") and step["role"] != "chemical"]
+        unresolved = [reaction_detail(step["id"], step.get("input_equation", step["equation"]), step["resolution_error"], trace)
+                      for step in steps if step.get("resolution_error") and step["role"] != "chemical"]
         if unresolved:
-            raise ReactionNotFound(f"{NO_REACTION_CONFIRMATION} 待核对：{'；'.join(unresolved)}")
+            raise ReactionDetailsRequired(NO_REACTION_CONFIRMATION, unresolved)
     advance(12, "核对参考酶和公开文献")
     if sync:
         with ThreadPoolExecutor(max_workers=3) as pool:

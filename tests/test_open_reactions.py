@@ -15,7 +15,7 @@ from enzyme_miner.compound_names import normalize_reaction_names, resolve_compou
 from enzyme_miner.discovery import expand_analogy, publication_leads
 from enzyme_miner.pipeline import load_fasta, ncbi_fasta_description, read_candidate, resolve, unmatched_step
 from enzyme_miner.reactions import (
-    ReactionNotFound, equation_parts, find_literature, find_reaction, lookup_filename, lookup_query, normalize,
+    ReactionDetailsRequired, ReactionNotFound, equation_parts, find_literature, find_reaction, lookup_filename, lookup_query, normalize,
     suggest_reactions,
 )
 from enzyme_miner.review import explain_combination, group_score_ranges, prepare_ranking, ranked_combinations, reaction_links
@@ -119,10 +119,31 @@ class OpenReactionTests(unittest.TestCase):
         for workflow in ("auto", "multichannel", "analysis"):
             with (self.subTest(workflow=workflow), patch("enzyme_miner.agent.recover_reactions"),
                   patch("enzyme_miner.agent.attach_seeds") as reference):
-                with self.assertRaisesRegex(ReactionNotFound, "构型.*辅酶"):
+                with self.assertRaisesRegex(ReactionDetailsRequired, "构型.*辅酶") as pending:
                     execute("乙醇 → 乙酸", workflow=workflow, seed_examples="P04807",
                             require_reaction_choices=True, sync=False)
+                self.assertEqual(pending.exception.steps[0]["scope"], "reaction")
                 reference.assert_not_called()
+
+    def test_documented_generic_confirmation_preserves_direction_and_stoichiometry(self):
+        from enzyme_miner.kegg import reaction_confirmation
+
+        cases = {
+            "青霉素G + 水 → 6-氨基青霉烷酸 + 苯乙酸": 18694,
+            "Phenylacetic acid + 6-aminopenicillanic acid -> Penicillin G + water": 18695,
+            "Penicillin G + 2 water -> 6-aminopenicillanic acid + phenylacetic acid": None,
+            "Penicillin V + water -> 6-aminopenicillanic acid + phenylacetic acid": None,
+        }
+        with (patch("enzyme_miner.kegg.direction_groups", return_value=(
+                  {18693: (18694, 18695, 18696)}, {18694: (18693, 0)})),
+              patch("enzyme_miner.kegg.find_reaction", return_value=("rhea", [{}], "rhea_match"))):
+            for equation, expected in cases.items():
+                with self.subTest(equation=equation):
+                    choices = reaction_confirmation(equation)
+                    self.assertEqual([choice["rhea_id"] for choice in choices], [] if expected is None else [expected])
+                    for choice in choices:
+                        self.assertEqual(choice["confirmation_scope"], "generic_rhea")
+                        self.assertEqual(choice["kegg_id"], "R04103")
 
     def test_identifiers_and_reverse_direction(self):
         self.assertEqual(resolve("CHEBI:4167 + CHEBI:30616 -> D-glucose 6-phosphate + ADP")[0], "rhea_17826")

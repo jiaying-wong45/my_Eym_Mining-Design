@@ -210,7 +210,7 @@ python run_agent.py drfp query RHEA:30680 --index results/drfp_expansion/reactio
 
 网页的「自动」工作流会为已验证化学范围内的单步反应运行四个通道。「四通道候选检索」选项会明确报告各通道缺少的资源或结构。网页、API 和 CLI 的四通道入口使用已冻结的本地蛋白库和索引。EzHit 读取经反应、冻结库、模型和检查点验证的完整缓存。缺少当前反应的评分时，结果会标明 EzHit 暂不可用。网页在运行时更新实际检索步骤和耗时，完成后显示反应方向、EC、独立通道候选、全长序列并集和 R7 优先验证名单。
 
-网页、API 和 CLI 先解析目标反应。当方程需要补齐参与物或核对构型与方向时，先显示可选的带方向 Rhea 记录。确认后才核对用户提交的示例酶和开始检索。没有可确认记录时，返回需要核对的反应步骤和输入提示。
+网页、API 和 CLI 先解析目标反应。当方程需要补齐参与物或核对构型与方向时，显示候选记录及需要核对的步骤。网页可从当前任务或历史记录补充标准名称、ChEBI 编号、有向 Rhea 编号或完整反应 SMILES。具有数据库交叉引用的案例可确认通用 Rhea 反应，同时保留具体反应来源。通道需要具体结构时，可提交反应 SMILES 后继续，也可先运行已有证据支持的通道。
 
 ```powershell
 python run_agent.py cli '乙酸乙酯水解' --workflow multichannel --sync
@@ -221,6 +221,8 @@ python run_agent.py api
 `POST /research` 接受 `{"request":"RHEA:58149","workflow":"multichannel","sync":true}`，也可用 `substrates` 和 `products` 两个名称列表替代 `request`。对于四通道入口，`sync` 启用在线反应核对，蛋白候选从冻结库获取。网页可用「联网核对反应名称」启用相同的查询。使用 `python run_agent.py check` 检查已配置的工具与运行环境。
 
 需要选择反应时，API 返回 HTTP 409 和 `reaction_confirmation_required`，其中 `steps` 列明各步骤的候选。若步骤标记为 `resume_multichannel`，用原请求和所选 `confirmed_rhea` 继续；其他步骤用 `reaction_choices` 提交步骤到编号的映射。CLI 输出同样的选择信息，可用 `--confirm-rhea` 或 `--reaction-choice STEP=RHEA` 继续。
+
+需要补充反应或结构时，API 返回 `reaction_details_required`。已有反应式或编号时返回 HTTP 409。缺少可识别的反应输入时返回 HTTP 422。修正名称或构型后，以更新后的 `request` 重新提交。对于已核对的反应，可保留原请求及 `confirmed_rhea` 并提供 `reaction_structure`。使用 `allow_partial_structure=true` 可先运行可用通道。CLI 对应参数为 `--reaction-structure` 和 `--allow-partial-structure`。
 
 `multichannel.r7_ranking.shortlist` 提供优先验证名单，`multichannel.r7_ranking.ranking` 提供前 100 名在对应通道证据下的顺序。网页、API、CLI 和 `mine all` 的多通道检索默认采用 `adaptive`。有同类反应校准时，可用 `r7_reranker` 或 `--r7-reranker` 指定 `r7`、`sequence_weighted`、`mmseqs2` 或 `ezhit`。重排保留原 R7 前 100 名成员、来源通道及原排名。通道缺失时返回可用证据的 R7 顺序，并记录回退原因。工作目录的 `r7_ranking.json` 保存相同结果。
 

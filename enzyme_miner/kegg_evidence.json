@@ -1,4 +1,30 @@
 {
+  "R04103": {
+    "confirmation": {
+      "equation": "Penicillin G + H2O => 6-aminopenicillanate + phenylacetate",
+      "participant_aliases": {
+        "penicillin g": "penicillin g",
+        "benzylpenicillin": "penicillin g",
+        "青霉素g": "penicillin g",
+        "青霉素 g": "penicillin g",
+        "苄青霉素": "penicillin g",
+        "chebi:18208": "penicillin g",
+        "chebi:51354": "penicillin g",
+        "6-aminopenicillanic acid": "6-aminopenicillanate",
+        "6-氨基青霉烷酸": "6-aminopenicillanate",
+        "6-apa": "6-aminopenicillanate",
+        "chebi:57869": "6-aminopenicillanate",
+        "chebi:16705": "6-aminopenicillanate",
+        "phenylacetic acid": "phenylacetate",
+        "苯乙酸": "phenylacetate",
+        "chebi:18401": "phenylacetate",
+        "chebi:30745": "phenylacetate",
+        "chebi:15377": "h2o"
+      },
+      "parent_kegg": "R02170",
+      "parent_rhea_forward": 18694
+    }
+  },
   "R07400": {
     "doi": "10.1016/s0141-0229(00)00247-7",
     "experiments": [

@@ -7,6 +7,7 @@ from pathlib import Path
 from .agent import ReactionChoicesRequired, execute
 from .mining_ranking import DEFAULT_R7_RERANKER, RERANKERS
 from .pipeline import save
+from .reactions import ReactionDetailsRequired
 from .report import make_report
 from .sources import CASES, ROOT, write_json
 
@@ -22,6 +23,8 @@ def main():
     parser.add_argument("--workflow", choices=("auto", "multichannel", "analysis"), default="auto")
     parser.add_argument("--r7-reranker", choices=RERANKERS, help=f"多通道检索的重排策略，默认 {DEFAULT_R7_RERANKER}")
     parser.add_argument("--confirm-rhea", type=int, help="继续已确认的单步多通道反应")
+    parser.add_argument("--reaction-structure", help="为已确认反应提供完整的反应 SMILES")
+    parser.add_argument("--allow-partial-structure", action="store_true", help="缺少反应结构时继续可用通道")
     parser.add_argument("--reaction-choice", action="append", default=[], metavar="STEP=RHEA", help="确认指定反应步骤的编号")
     parser.add_argument("--substrate", action="append", default=[], help="底物名称，可重复提供")
     parser.add_argument("--product", action="append", default=[], help="产物名称，可重复提供")
@@ -54,6 +57,7 @@ def main():
                 sync_literature=args.sync, workflow=args.workflow, r7_reranker=args.r7_reranker, emit=show_progress,
                 require_reaction_choices=args.reaction != "all", confirmed_rhea=args.confirm_rhea,
                 reaction_choices=choices or None,
+                reaction_structure=args.reaction_structure, allow_partial_structure=args.allow_partial_structure,
             )
             run_name = result["case"]
             if result.get("workflow") == "multichannel":
@@ -73,6 +77,9 @@ def main():
             make_report(results, args.out)
     except ReactionChoicesRequired as error:
         print(json.dumps({"status": "reaction_confirmation_required", "steps": error.steps}, ensure_ascii=False))
+        return 2
+    except ReactionDetailsRequired as error:
+        print(json.dumps({"status": "reaction_details_required", "error": str(error), "steps": error.steps}, ensure_ascii=False))
         return 2
     except (ValueError, OSError) as exc:
         parser.error(str(exc))

@@ -15,7 +15,8 @@ import streamlit as st
 
 from combination_view import show_combination_results, show_design_plan
 from enzyme_miner.agent import (
-    LiteratureTextsRequired, PredictionMaterialsRequired, ReactionChoicesRequired, execute, finish_prediction_review,
+    LiteratureTextsRequired, PredictionMaterialsRequired, ReactionChoicesRequired, ReactionDetailsRequired, execute,
+    finish_prediction_review,
 )
 from enzyme_miner.discovery import DISCOVERY_LABELS
 from enzyme_miner.esmfold import ESMFOLD_STATUS_LABELS
@@ -569,7 +570,7 @@ def show_reference_mappings(events):
                 st.warning(f"{event['submitted']} · {event['message']}")
 
 
-def show_multichannel(mining):
+def show_multichannel(mining, *, username, options):
     reaction = mining["reaction"]
     if reaction.get("equation"):
         st.subheader(reaction["equation"])
@@ -579,9 +580,19 @@ def show_multichannel(mining):
         st.caption(" · ".join(identity))
     if reaction.get("smiles"):
         with st.expander("查看完整反应 SMILES"):
+            if reaction.get("structure_source") == "user_supplied":
+                st.caption("结构由用户提交。")
             st.code(reaction["smiles"], language=None)
     if reaction.get("structure_issue"):
         st.warning(reaction["structure_issue"])
+        if st.button("补充反应结构并继续分析"):
+            step = {"scope": "structure", "step": "reaction", "issue": reaction["structure_issue"],
+                    "channels": ["reaction_similarity", "ezhit"], "equation": reaction.get("equation"),
+                    "rhea_direction": reaction.get("rhea_direction")}
+            show_followup(username, options, "pending_reactions", [step], None, mining["run_id"])
+    if confirmation := reaction.get("confirmation"):
+        st.caption(f"具体反应 · {confirmation['specific_equation']} · "
+                   f"[KEGG {confirmation['kegg_id']}]({confirmation['kegg_url']})")
     channels = mining["channels"]
     st.dataframe([
         {"通道": MINING_CHANNELS[name], "状态": MINING_STATUS.get(row["status"], row["status"]),
@@ -857,7 +868,7 @@ def show_search_history(username, run_number):
         st.caption(f"主要筛选目标 · {' + '.join(SITE_GOALS.get(metric, metric) for metric in prioritized)}。")
     previous = saved["result"]
     if previous is None:
-        followups = {"pending_reactions": "继续选择反应路径", "pending_literature": "继续分析并自动查找文献",
+        followups = {"pending_reactions": "继续核对反应", "pending_literature": "继续分析并自动查找文献",
                      "pending_prediction": "继续处理预测缺项"}
         if kind := next((key for key in followups if key in options), None):
             if st.button(followups[kind], type="primary", key=f"resume_history_{chosen}"):
@@ -891,33 +902,76 @@ def show_search_history(username, run_number):
 
 
 def show_reaction_choices(request):
-    st.subheader("选择反应路径")
+    items = request["items"]
+    if all(step.get("scope") == "structure" for step in items):
+        step = items[0]
+        st.subheader("补充反应结构")
+        st.warning(step["issue"])
+        if equation := step.get("equation"):
+            st.caption(equation)
+        if step.get("channels"):
+            st.caption("受影响通道 · " + "、".join(MINING_CHANNELS[name] for name in step["channels"]))
+        with st.form(f"reaction_structure_{request['key']}"):
+            smiles = st.text_area("完整反应 SMILES", placeholder="底物1.底物2>>产物", max_chars=12000,
+                                  key=f"supplement_structure_{request['key']}")
+            st.caption("请按已核对的反应方向填写具体分子，并保留立体构型。")
+            submit = st.form_submit_button("提交结构并继续分析", type="primary")
+            partial = step.get("can_continue_partial") and st.form_submit_button("先用可用通道检索")
+        if submit:
+            if smiles.strip():
+                has_identity = step.get("rhea_direction") or any(
+                    request["options"].get(key) for key in ("confirmed_rhea", "reaction_structure")
+                )
+                field = "reaction_structure" if has_identity else "request"
+                return None, {field: smiles.strip(), "allow_partial_structure": False}
+            st.warning("请填写完整反应 SMILES。")
+        if partial:
+            return None, {"reaction_structure": None, "allow_partial_structure": True}
+        return None, None
+
+    st.subheader("核对反应路径")
     multichannel = any(step.get("resume_multichannel") for step in request["items"])
-    st.caption("请核对底物、产物、构型和方向。确认后继续四通道检索。" if multichannel
-               else "请为每个待确认的步骤选择一条反应。")
+    if any(step.get("choices") for step in items):
+        st.caption("请核对底物、产物、构型和方向。" + ("确认后继续四通道检索。" if multichannel else ""))
     selected = {}
-    with st.form(f"reaction_choices_{request['key']}"):
-        for step in request["items"]:
-            labels = {}
-            for option in step["choices"]:
-                rhea_id = option["rhea_id"]
-                evidence = option.get("direction_evidence", {})
-                support = " · 有人工审核的同方向酶注释" if evidence.get("accessions") else (
-                    " · 当前只有反向酶注释" if evidence.get("status") == "opposite_only" else "")
-                record = option["record"]
-                ec = f" · EC {', '.join(record['ec'])}" if record.get("ec") else ""
-                labels[rhea_id] = f"RHEA:{rhea_id} · {record['equation']}{ec}{support}"
-            key = f"reaction_choice_{request['key']}_{step['step']}"
-            select = st.radio if len(labels) <= 5 else st.selectbox
-            selected[step["step"]] = select(step["label"], tuple(labels), index=None, format_func=labels.__getitem__, key=key)
-            show_excluded_reaction_directions(step.get("excluded", ()))
-        confirmed = st.form_submit_button("确认反应并继续分析", type="primary")
-    if confirmed:
-        if any(value is None for value in selected.values()):
+    if all(step.get("choices") for step in items):
+        with st.form(f"reaction_choices_{request['key']}"):
+            for step in items:
+                labels = {}
+                for option in step["choices"]:
+                    rhea_id = option["rhea_id"]
+                    evidence = option.get("direction_evidence", {})
+                    support = " · 有人工审核的同方向酶注释" if evidence.get("accessions") else (
+                        " · 当前只有反向酶注释" if evidence.get("status") == "opposite_only" else "")
+                    record = option["record"]
+                    ec = f" · EC {', '.join(record['ec'])}" if record.get("ec") else ""
+                    scope = " · 通用反应" if option.get("confirmation_scope") == "generic_rhea" else ""
+                    labels[rhea_id] = f"RHEA:{rhea_id}{scope} · {record['equation']}{ec}{support}"
+                    if scope:
+                        st.caption(f"具体反应 · {option['specific_equation']} · [KEGG {option['kegg_id']}]({option['kegg_url']})")
+                key = f"reaction_choice_{request['key']}_{step['step']}"
+                select = st.radio if len(labels) <= 5 else st.selectbox
+                selected[step["step"]] = select(step["label"], tuple(labels), index=None, format_func=labels.__getitem__, key=key)
+                show_excluded_reaction_directions(step.get("excluded", ()))
+            confirmed = st.form_submit_button("确认反应并继续分析", type="primary")
+        if confirmed:
+            if all(value is not None for value in selected.values()):
+                return selected, None
             st.warning("请为每个待确认的反应步骤选择一条路径。")
-        else:
-            return selected
-    return None
+    else:
+        for step in items:
+            st.warning(step.get("issue") or step["equation"])
+            if names := step.get("names_to_check"):
+                st.caption("请核对这些名称 · " + "、".join(names))
+    with st.form(f"correct_reaction_{request['key']}"):
+        revised = st.text_area("补充或修正反应", value=request["options"]["request"],
+                               key=f"supplement_reaction_{request['key']}", height=100)
+        st.caption("可补充标准名称、ChEBI 编号、立体构型或缺少的参与物，也可填写有向 Rhea 编号或完整反应 SMILES。")
+        if st.form_submit_button("提交补充并重新核对"):
+            if revised.strip() and revised.strip() != request["options"]["request"].strip():
+                return None, {"request": revised.strip()}
+            st.warning("请先补充或修正反应信息。")
+    return None, None
 
 
 def show_literature_list(papers):
@@ -1128,7 +1182,7 @@ def analyze_task(options, materials, *, prediction_checkpoint=None, prediction_s
             stage_started = monotonic()
             status.caption(current)
             progress_bar.progress(percent, text=current)
-    except ReactionChoicesRequired as error:
+    except (ReactionChoicesRequired, ReactionDetailsRequired) as error:
         return None, None, mappings, ("pending_reactions", error.steps, None)
     except LiteratureTextsRequired as error:
         return None, None, mappings, ("pending_literature", error.papers, None)
@@ -1170,7 +1224,7 @@ with st.sidebar:
         with st.container(border=True, key="workbench_sidebar_status", gap="small"):
             st.markdown("**当前任务**")
             if followup:
-                label = {"pending_reactions": "待选反应路径", "pending_literature": "待补充文献",
+                label = {"pending_reactions": "待核对反应", "pending_literature": "待补充文献",
                          "pending_prediction": "待确认预测缺项"}[followup["kind"]]
                 st.badge(label, color="orange")
                 st.caption(followup["options"]["request"])
@@ -1212,10 +1266,10 @@ if view == "task":
                 st.button("查看已完成的结果", key="open_previous_result", icon=":material/arrow_forward:",
                           on_click=set_view, args=("results",))
             submitted = st.button("运行分析", type="primary", icon=":material/play_arrow:")
-        selected = supplied = prediction_structures = None
+        selected = reaction_changes = supplied = prediction_structures = None
         if followup:
             if followup["kind"] == "pending_reactions":
-                selected = show_reaction_choices(followup)
+                selected, reaction_changes = show_reaction_choices(followup)
             elif followup["kind"] == "pending_prediction":
                 prediction_structures = show_prediction_choices(followup)
             elif followup.pop("retry_literature", False):
@@ -1223,14 +1277,19 @@ if view == "task":
             else:
                 supplied = show_literature_choices(followup)
         retry_options = st.session_state.pop("reaction_retry_options", None)
-        confirming = selected is not None or supplied is not None or prediction_structures is not None
+        confirming = any(value is not None for value in (selected, reaction_changes, supplied, prediction_structures))
         if submitted or confirming or retry_options is not None:
             materials = {}
             prediction_checkpoint = None
             if confirming:
                 options = dict(followup["options"])
                 materials = dict(followup["materials"])
-                if selected is not None:
+                if reaction_changes is not None:
+                    if "request" in reaction_changes:
+                        for field in ("confirmed_rhea", "reaction_choices", "reaction_structure", "allow_partial_structure"):
+                            options.pop(field, None)
+                    options.update(reaction_changes)
+                elif selected is not None:
                     if any(step.get("resume_multichannel") for step in followup["items"]):
                         options["confirmed_rhea"] = selected["reaction"]
                     else:
@@ -1322,7 +1381,7 @@ else:
         st.caption(result["target_reaction"])
         if result.get("workflow") == "multichannel":
             if view in {"results", "evidence"}:
-                show_multichannel(result["multichannel"])
+                show_multichannel(result["multichannel"], username=username, options=result_options)
             else:
                 st.info("本次工作流的结果是候选检索与来源证据。")
         elif view == "results":

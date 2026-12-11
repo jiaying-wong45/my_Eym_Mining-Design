@@ -146,6 +146,12 @@ class ReactionNotFound(ValueError):
     pass
 
 
+class ReactionDetailsRequired(ReactionNotFound):
+    def __init__(self, message, steps):
+        super().__init__(message)
+        self.steps = steps
+
+
 class ReactionCatalogUnavailable(ReactionNotFound):
     pass
 
