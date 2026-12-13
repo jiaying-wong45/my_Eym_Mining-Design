@@ -79,11 +79,11 @@ def public_payload(name, urls, license_note, sync, accept):
         path, metadata = stored
         return path.read_bytes(), metadata["sha256"]
     if sync == QUERY_ONLY:
-        from .compatibility.inputs import pull
+        from .compatibility.inputs import pull_interactive
 
         for url in urls:
             try:
-                body, _ = pull(url, accept)
+                body, _ = pull_interactive(url, accept)
             except (OSError, ValueError):
                 continue
             return body, hashlib.sha256(body).hexdigest()
@@ -265,10 +265,10 @@ def pdbe_structures(accession, sync):
     if stored is None and sync == QUERY_ONLY:
         from urllib.error import HTTPError
 
-        from .compatibility.inputs import pull
+        from .compatibility.inputs import pull_interactive
 
         try:
-            doc = json.loads(pull(url, "application/json")[0])
+            doc = json.loads(pull_interactive(url, "application/json")[0])
         except HTTPError as error:
             return [], "no_records" if error.code == 404 else "source_unavailable"
         except (OSError, ValueError):
@@ -578,6 +578,8 @@ class StructureSearch:
         self.sync = sync
         self.engine = aligner_path()
         self.models = {}
+        self.sequences = {}
+        self.local_only_checked = set()
         self.fragments = {}
         self.reference_sources = {}
         self.swiss_statuses = {}
@@ -586,7 +588,18 @@ class StructureSearch:
 
     def find(self, proteins, *, references=False, local_only=False):
         checked = self.reference_sources if references else self.models
-        jobs = {protein["accession"]: protein for protein in proteins if protein["accession"] not in checked}
+        jobs = {}
+        for protein in proteins:
+            accession, sequence = protein["accession"], protein["sequence"]
+            if accession in self.sequences and self.sequences[accession] != sequence:
+                for cache in (self.models, self.fragments, self.reference_sources, self.swiss_statuses, self.fallback_statuses):
+                    cache.pop(accession, None)
+                self.local_only_checked.discard(accession)
+            self.sequences[accession] = sequence
+            if accession not in checked or (
+                not local_only and accession in self.local_only_checked and not self.models.get(accession)
+            ):
+                jobs[accession] = protein
         if jobs:
             def lookup(protein):
                 discovery = {} if references else None
@@ -602,6 +615,10 @@ class StructureSearch:
                         self.models[accession] = model
                     if discovery is not None:
                         self.reference_sources[accession] = discovery
+                    if local_only:
+                        self.local_only_checked.add(accession)
+                    else:
+                        self.local_only_checked.discard(accession)
 
     def supplement_models(self, missing):
         with ThreadPoolExecutor(max_workers=4) as pool:

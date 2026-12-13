@@ -132,7 +132,7 @@ def prediction_rows(union, examples, reaction, expression_host, *, batch_report=
 
 
 def screen_candidates(union, examples, step, weights, *, submitted_literature=None, structure_lookup_online=False,
-                      literature_lookup_online=False):
+                      literature_lookup_online=False, reference_basis="provided"):
     """Reuse verified literature and US-align without starting structure-model jobs."""
     if not union:
         return [], {"status": "no_candidates", "literature_status": "no_candidates", "excluded": []}
@@ -150,7 +150,7 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
                            "alphafold": row.get("identifiers", {}).get("UniProtKB", ())})
     if step:
         literature = prepare_sites({**step, "seed_records": examples}, weights,
-                                   QUERY_ONLY if literature_lookup_online else False, reference_basis="provided",
+                                   QUERY_ONLY if literature_lookup_online else False, reference_basis=reference_basis,
                                    submitted_literature=submitted_literature)
     else:
         literature = None
@@ -188,7 +188,8 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
             retained.append(row)
     if literature:
         literature["counts"] = dict(counts)
-    return retained, {**structural, "literature_status": "sites_available" if rules else "no_verified_sites",
+    return retained, {**structural, "reference_basis": reference_basis,
+                      "literature_status": "sites_available" if rules else "no_verified_sites",
                       "literature": literature, "excluded": excluded, "retained_count": len(retained)}
 
 

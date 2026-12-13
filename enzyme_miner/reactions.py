@@ -414,7 +414,7 @@ def sugar_parent(name):
     return name
 
 
-def suggest_reactions(text, *, catalog=None, source="rhea-reactions.tsv"):
+def suggest_reactions(text, *, catalog=None, source="rhea-reactions.tsv", direction_lookup=None):
     """Find catalogued alternatives for a single equation without assuming a chemical form."""
     try:
         lhs, arrow, rhs = equation_parts(text)
@@ -426,25 +426,45 @@ def suggest_reactions(text, *, catalog=None, source="rhea-reactions.tsv"):
     if any(all(name in COMMON_SEARCH_PARTICIPANTS for _, name in side) for side in (lhs, rhs)):
         return []
     try:
-        return match_catalog(text, source, suggestion_query=(lhs, arrow, rhs), catalog=catalog)
+        return match_catalog(text, source, suggestion_query=(lhs, arrow, rhs), catalog=catalog,
+                             direction_lookup=direction_lookup)
     except ReactionCatalogUnavailable:
         return []
 
 
-def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, catalog=None):
+def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, catalog=None, direction_lookup=None):
     if catalog is None:
         catalog = verified_catalog(filename)
     path = RAW / "rhea-directions.tsv"
     groups, by_direction = direction_groups(path, path.stat().st_mtime_ns if path.is_file() else None)
+    online = {}
+
+    def group_for(number):
+        if number not in groups and direction_lookup and number not in online:
+            online[number] = direction_lookup(number)
+        record = online.get(number) or {}
+        return groups.get(number) or record.get("directions")
 
     def describe(master, selected, direction, missing, match):
-        equation, ec, _, _ = catalog[master]
+        equation, ec, left_slots, right_slots = catalog[master]
+        group = groups.get(master) or (online.get(master) or {}).get("directions")
+        remote = online.get(master) or {}
+        participants = []
+        for side in ((right_slots, left_slots) if direction == 1 else (left_slots, right_slots)):
+            entries = []
+            for count, names in side:
+                chebi = {int(identifier[1]) for name in names if (identifier := re.fullmatch(r"chebi:(\d+)", name))}
+                entries.append({"count": count, "chebi": next(iter(chebi)) if len(chebi) == 1 else None})
+            participants.append(entries)
         if direction is not None:
             left, right = equation.split(" = ", 1)
             if direction == 1:
                 left, right = right, left
             arrow = "<=>" if direction == 2 else "=>"
             equation = f"{left} {arrow} {right}"
+        for side, terms in zip(participants, equation_parts(equation)[::2], strict=True):
+            for item, (_, name) in zip(side, terms, strict=True):
+                item["name"] = name
         omitted = []
         if missing:
             left, _, right = split_reaction_arrows(equation)
@@ -455,22 +475,23 @@ def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, ca
                         omitted.append(name)
         return {
             "id": "reaction", "label": f"RHEA:{selected}", "equation": equation,
-            "ec": re.findall(r"EC:([0-9.-]+)", ec), "rhea": [master], "lookup": [],
+            "ec": sorted(set(re.findall(r"EC:([0-9.-]+)", ec)) | set(remote.get("ec", []))),
+            "rhea": [master], "lookup": [],
+            "rhea_direction_id": selected, "rhea_direction_ids": list(group) if group else [],
+            "rhea_participants": participants, "rhea_transport": remote.get("transport", False),
+            "rhea_direction_source": remote.get("source"),
             "role": "chemical" if selected in SPONTANEOUS_STEPS else "core", "stage": 1, "rhea_match": match,
             "rhea_url": f"https://www.rhea-db.org/rhea/{selected}",
             "rhea_snapshot": filename, "unprovided_participants": len(missing),
             "unprovided_participant_labels": omitted,
-            "required_rhea_directions": sorted({selected, groups[master][2]}) if direction is not None
-            and master in groups else None,
-            "opposite_rhea_id": groups[master][1 - direction] if direction in (0, 1) and master in groups else None,
+            "required_rhea_directions": sorted({selected, group[2]}) if direction is not None and group else None,
+            "opposite_rhea_id": group[1 - direction] if direction in (0, 1) and group else None,
         }
 
     if suggestion_query is not None:
         lhs, arrow, rhs = suggestion_query
         choices = []
         for master, (equation, _, left, right) in catalog.items():
-            if master not in groups:
-                continue
             for direction, source_left, source_right in ((0, left, right), (1, right, left)):
                 a = match_side(lhs, [(count, names | {sugar_parent(name) for name in names}) for count, names in source_left])
                 if a is None:
@@ -481,8 +502,10 @@ def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, ca
                 missing = a[1] + b[1]
                 if any(not names & COMMON_SEARCH_PARTICIPANTS for names in missing):
                     continue
+                if not (group := group_for(master)):
+                    continue
                 selected_direction = 2 if arrow in BOTH else direction
-                selected = groups[master][selected_direction]
+                selected = group[selected_direction]
                 choices.append({"rhea_id": selected, "catalog_equation": equation, "reverse_lookup": direction == 1,
                                 "requires_confirmation": True,
                                 "record": describe(master, selected, selected_direction, missing, "suggestion")})
@@ -493,6 +516,10 @@ def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, ca
     if direct:
         selected = int(direct[1])
         master, direction = by_direction.get(selected, (selected, None))
+        if master not in catalog and direction_lookup and (remote := direction_lookup(selected)):
+            master = remote["master"]
+            online[master] = remote
+            direction = remote["directions"].index(selected) if selected in remote["directions"] else None
         if master not in catalog:
             raise ReactionNotFound(f"当前 Rhea 快照未收录 RHEA:{selected}。")
         missing = []
@@ -529,7 +556,9 @@ def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, ca
             choices = []
             for partial, number, reverse, equation, missing in options:
                 direction = (2 if arrow in BOTH else int(reverse)) if arrow != "=" else None
-                selected = groups[number][direction] if direction is not None and number in groups else number
+                group = group_for(number) if direction is not None else None
+                selected = group[direction] if group else number
+                direction = direction if group else None
                 choices.append({
                     "rhea_id": selected, "catalog_equation": equation, "reverse_lookup": direction == 1,
                     "record": describe(number, selected, direction, missing, "partial_equation" if partial else "equation"),
@@ -539,7 +568,9 @@ def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, ca
             )
         partial, master, reverse, _, missing = options[0]
         direction = (2 if arrow in BOTH else int(reverse)) if arrow != "=" else None
-        selected = groups[master][direction] if direction is not None and master in groups else master
+        group = group_for(master) if direction is not None else None
+        selected = group[direction] if group else master
+        direction = direction if group else None
         match = "partial_equation" if partial else "equation"
     rhea = describe(master, selected, direction, missing, match)
     if not direct and disambiguated:

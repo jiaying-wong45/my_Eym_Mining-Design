@@ -152,7 +152,7 @@ def review_reaction_choices(steps, choices, sync, record):
         return selections
 
     filename = "rhea2uniprot_sprot.tsv"
-    if sync:
+    if sync and sync != QUERY_ONLY:
         fetch(*rhea_table_job(filename), timeout=20)
     try:
         checksum = read_json(RAW / f"{filename}.meta.json", {}).get("sha256")
@@ -160,6 +160,15 @@ def review_reaction_choices(steps, choices, sync, record):
                        if checksum else None)
     except (OSError, ValueError, KeyError):
         annotations = None
+    if sync == QUERY_ONLY and any(not (annotations or {}).get(value) for value in identifiers):
+        from .online_proteins import reviewed_direction_lookup
+
+        try:
+            missing = sorted(value for value in identifiers if not (annotations or {}).get(value))
+            annotations = {**(annotations or {}), **reviewed_direction_lookup(missing)}
+            filename = "UniProtKB online"
+        except (OSError, ValueError, TypeError, KeyError):
+            pass
     if annotations is None:
         record("review_reaction_direction", "source_unavailable", source=filename)
         return selections
@@ -649,6 +658,18 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
     input_equations = separate_equations(reaction)
     normalized = reaction
     ambiguous_aliases = set()
+    direction_checks = {}
+
+    def public_direction(identifier):
+        from .online_reactions import rhea_record
+
+        if identifier not in direction_checks:
+            try:
+                direction_checks[identifier] = rhea_record(identifier)
+            except (OSError, ValueError, KeyError, TypeError) as failure:
+                direction_checks[identifier] = None
+                record("lookup_rhea_directions", "source_unavailable", rhea_id=identifier, reason=str(failure))
+        return direction_checks[identifier]
 
     def record_name_lookup(tool, status, **fields):
         if tool == "resolve_compound_name" and status == "ambiguous":
@@ -692,6 +713,12 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
         return succeeded
 
     plan, missing, error = attempt()
+    if sync and query_only and plan and len(plan[1]) == 1:
+        step = plan[1][0]
+        snapshot = step.get("rhea_snapshot")
+        if (plan[2] == "rhea_match" and snapshot and not step.get("rhea_direction_ids")
+                and not RHEA_ID.fullmatch(reaction.strip())):
+            plan = match_catalog(reaction, snapshot, direction_lookup=public_direction)
     if confirm_reaction and isinstance(error, ReactionNotFound):
         if suggestions := suggest_reactions(reaction) or reaction_confirmation(reaction):
             raise ReactionAmbiguous("请核对参与物、构型和方向后选择反应。", suggestions)
@@ -726,15 +753,22 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
                 try:
                     body, _ = pull_interactive(url, "text/tab-separated-values")
                     catalogue = parse_catalog(StringIO(body.decode("utf-8-sig")))
+                    if not catalogue and (identifier := RHEA_ID.fullmatch(text.strip())):
+                        remote = public_direction(int(identifier[1]))
+                        if remote:
+                            _, (url,), _ = rhea_search_job(lookup_filename(text), f"id:{remote['master']}")
+                            body, _ = pull_interactive(url, "text/tab-separated-values")
+                            catalogue = parse_catalog(StringIO(body.decode("utf-8-sig")))
                 except (OSError, ValueError, KeyError) as failure:
                     record("lookup_rhea_reaction", "source_unavailable", source=url, reason=str(failure))
                     continue
                 record("lookup_rhea_reaction", "ok", source=url, records=len(catalogue))
                 try:
-                    resolved = match_catalog(text, "Rhea online lookup", catalog=catalogue)
+                    resolved = match_catalog(text, "Rhea online lookup", catalog=catalogue,
+                                             direction_lookup=public_direction)
                 except ReactionNotFound:
                     if confirm_reaction and (choices := suggest_reactions(
-                        text, catalog=catalogue, source="Rhea online lookup"
+                        text, catalog=catalogue, source="Rhea online lookup", direction_lookup=public_direction
                     )):
                         raise ReactionAmbiguous("请核对 Rhea 联网查询返回的参与物及方向。", choices)
                     record("lookup_rhea_reaction", "no_match", source=url)
@@ -801,6 +835,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
         raise ValueError("反应 SMILES 补充用于四通道检索。")
     lookup_online = sync if reaction_lookup_online is None else reaction_lookup_online
     candidate_lookup_online = lookup_online if candidate_lookup_online is None else candidate_lookup_online
+    reaction_mode = QUERY_ONLY if lookup_online and not sync else sync
     retrieval_trace = []
     attempted_resolutions = {}
     if workflow != "analysis" and (workflow == "multichannel" or not reaction_choices):
@@ -860,6 +895,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                                           expression_host=expression_host if expression_host is not None else species,
                                           weights=weights, submitted_literature=submitted_literature,
                                           literature_lookup_online=sync_literature == QUERY_ONLY,
+                                          reaction_lookup_online=lookup_online,
                                           candidate_lookup_online=candidate_lookup_online)
         except ReactionAmbiguous as error:
             raise ReactionChoicesRequired.for_multichannel(request, error.choices) from error
@@ -977,7 +1013,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     steps = [dict(step) for step in steps]
     plan = key, steps, route
     advance(8, "回查 Rhea 未匹配反应的 KEGG 记录")
-    recover_reactions(steps, sync, record)
+    recover_reactions(steps, reaction_mode, record)
     if require_reaction_choices:
         for step in steps:
             if step.get("rhea_match") == "partial_equation" and not step.get("reaction_choices"):
@@ -996,7 +1032,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                 and (choices := steps[0].get("reaction_choices"))):
             raise ReactionChoicesRequired.for_multichannel(request, choices)
     advance(9, "核对各条反应的催化方向证据")
-    selections = review_reaction_choices(steps, reaction_choices or {}, sync, record)
+    selections = review_reaction_choices(steps, reaction_choices or {}, reaction_mode, record)
     apply_reaction_choices(steps, selections, record)
     if (ambiguity and steps[0].get("reaction_choices")
             and not (references or require_reaction_choices or reaction_choices)):
@@ -1068,7 +1104,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     for step in steps:
         if step["role"] == "chemical" or step.get("resolution_error"):
             continue
-        ec_plan = ec_retrieval_plan(step, sync=sync)
+        ec_plan = ec_retrieval_plan(step, sync=reaction_mode)
         step["ec_retrieval"] = ec_plan
         status = "mapped" if ec_plan["rhea_mapped_ec"] else "original_only" if ec_plan["used_ec"] else "unmapped"
         record("resolve_retrieval_ec", status, step=step["id"], **ec_plan)
@@ -1098,8 +1134,10 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     result = run(
         reaction, limit if limit is not None else (inferred_limit if inferred_limit is not None else 30),
         threshold, species, requested,
-        measurements, assay, exploratory_models, resolved=plan, structural_search=StructureSearch(sync),
-        sync_model_inputs=sync, expression_host=expression_host, progress=advance,
+        measurements, assay, exploratory_models, resolved=plan,
+        structural_search=StructureSearch(QUERY_ONLY if candidate_lookup_online and not sync else sync),
+        sync_model_inputs=reaction_mode, expression_host=expression_host, progress=advance,
+        candidate_lookup_online=candidate_lookup_online and not sync,
         screening_goals=screening_goals,
         structure_literature=structure_literature,
     )

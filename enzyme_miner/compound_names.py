@@ -80,7 +80,7 @@ def read_microspecies(path, checksum):
 def microspecies_index(sync):
     path = RAW / MICROSPECIES_TABLE
     meta = path.with_name(path.name + ".meta.json")
-    for can_fetch in ((True, False) if sync else (False,)):
+    for can_fetch in ((True, False) if sync and sync != QUERY_ONLY else (False,)):
         try:
             metadata = read_json(meta, {})
             if path.is_file() and metadata.get("sha256"):

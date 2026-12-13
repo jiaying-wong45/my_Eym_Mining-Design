@@ -104,7 +104,14 @@ def pubchem_reactant(name, sync):
     path = RAW / f"pubchem_reactant_{key}.json"
     url = f"{PUBCHEM_API}/{quote(name, safe='')}/property/Title,SMILES,InChIKey/JSON?name_type=complete"
     data = verified_snapshot(path)
-    if data is None and sync:
+    if data is None and sync == QUERY_ONLY:
+        from .compatibility.inputs import pull_interactive
+
+        try:
+            data = json.loads(pull_interactive(url, "application/json")[0])
+        except (OSError, ValueError):
+            return None
+    elif data is None and sync:
         fetch(path.name, [url], "PubChem public compound identifiers and structures", timeout=12)
         data = verified_snapshot(path)
     if not isinstance(data, dict):
@@ -194,6 +201,9 @@ def reaction_structures(step, reactants, missing):
 
 def activity_context(step, stages, sync):
     reactants = resolve_reactants(step)
+    if participants := step.get("rhea_participants"):
+        ids = {row["name"]: row["chebi"] for row in participants[0] if row.get("chebi") and row.get("name")}
+        reactants = [(name, ids.get(name, identifier)) for name, identifier in reactants]
     records = [chemical_record(identifier, sync) if identifier is not None else pubchem_reactant(name, sync)
                for name, identifier in reactants]
     missing = [index for index, record in enumerate(records) if record is None]

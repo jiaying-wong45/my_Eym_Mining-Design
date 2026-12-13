@@ -24,7 +24,7 @@ from .residues import (
     residue_priority, review_structure_sites, site_positions, sites_by_reference, verified_site_profile,
 )
 from .seeds import align_to_seeds, passes_homology
-from .sources import CASES, LITERATURE_ALTERNATIVES, RAW, digest, ncbi_protein_references, queries, write_json
+from .sources import CASES, LITERATURE_ALTERNATIVES, QUERY_ONLY, RAW, digest, ncbi_protein_references, queries, write_json
 from .structures import MIN_COVERAGE, reaction_references, structure_priority
 
 ALIASES = {
@@ -438,7 +438,7 @@ def ec_retrieval_plan(step, *, sync=False):
         path = RAW / filename
         metadata_path = path.with_name(filename + ".meta.json")
         metadata = read_json(metadata_path, {})
-        if sync and (not valid(path, ".tsv", filename) or metadata.get("sha256") != digest(path)):
+        if sync and sync != QUERY_ONLY and (not valid(path, ".tsv", filename) or metadata.get("sha256") != digest(path)):
             fetch(*rhea_table_job(filename), timeout=25)
             metadata = read_json(metadata_path, {})
         if not valid(path, ".tsv", filename) or metadata.get("sha256") != digest(path):
@@ -458,6 +458,18 @@ def ec_retrieval_plan(step, *, sync=False):
                                  "mapping": "rhea_direct_ec", **direct_source})
                 seen.add(key)
         missing = masters - {value for value, _ in seen}
+        if missing and sync == QUERY_ONLY and not step.get("ec"):
+            from .online_reactions import rhea_record
+
+            for master in sorted(missing):
+                try:
+                    online = rhea_record(int(master))
+                except (OSError, ValueError, KeyError, TypeError):
+                    unavailable.append(f"Rhea online:{master}")
+                    continue
+                evidence.extend({"rhea": int(master), "ec": ec, "mapping": "rhea_online_ec", "url": online["source"]}
+                                for ec in online["ec"])
+            missing -= {str(entry["rhea"]) for entry in evidence}
         if missing:
             from .kegg import API, reaction_records
 
@@ -882,7 +894,9 @@ def mine_with_seeds(rows, literature, seeds, threshold, structural_search=None, 
             row["residue_screen"] = {"seed_accession": reference, "sites": [], "requires_sites": True}
         alignment.pop("mapped_positions", None)
         pool.append(row)
-    structure = structural_search.score(pool, seeds, prepare_sites=prepare_sites) if structural_search else None
+    structure = (structural_search.score(pool, seeds, prepare_sites=prepare_sites,
+                                        **({"cached_only": True} if getattr(structural_search, "sync", None) == QUERY_ONLY
+                                           else {})) if structural_search else None)
     accepted = []
     site_counts = Counter()
     disagreements = []
@@ -1032,7 +1046,8 @@ def order_screening_candidates(ordered, prediction, structure, site_screen):
 
 def run(reaction, limit=30, threshold=0.95, species="", weights=None, measurements=None, assay=None,
         exploratory_models=False, *, resolved=None, structural_search=None, sync_model_inputs=False,
-        expression_host=None, progress=None, structure_literature=None, screening_goals=()):
+        expression_host=None, progress=None, structure_literature=None, screening_goals=(),
+        candidate_lookup_online=False):
     if not 1 <= limit <= 30 or not 0.8 <= threshold <= 1:
         raise ValueError("候选上限须为 1–30，序列相似性阈值须为 0.80–1.00。")
     key, steps, route_source = resolved or resolve(reaction)
@@ -1102,6 +1117,15 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
             if not mining:
                 advance(0.04, "按本步反应检索数据库参考酶")
             rows, coverage = retrieve(source_key, source_step, directions, species)
+            if candidate_lookup_online and not any(row.get("exact_reaction_annotation") and row["evidence"] in {"A", "B"}
+                                                  and not row.get("opposite_direction_only") for row in rows):
+                from .online_proteins import merge_reaction_candidates, reaction_candidates
+
+                advance(0.12, "按目标反应补查 UniProt 和 NCBI")
+                public, status = reaction_candidates(step, species)
+                before = len(rows)
+                rows = merge_reaction_candidates(rows, public)
+                coverage["public_lookup"] = {**status, "added_sequences": len(rows) - before}
             if mining:
                 raw_pools[step["id"]] = rows
                 alternatives = literature_proteins(step, species, alternatives=True) if step.get("alternatives") else []
@@ -1153,6 +1177,7 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
             structure = structural_search.score(
                 ordered, [], prepare_sites=identify_sites if structure_literature else None,
                 site_references=site_references, reference_candidates=reference_candidates,
+                **({"cached_only": True} if candidate_lookup_online else {}),
             )
             if site_screen := step.get("literature_site_screen"):
                 site_counts = Counter()

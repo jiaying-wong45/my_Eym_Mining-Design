@@ -30,6 +30,7 @@ REFERENCE_BASIS_LABELS = {
     "provided": "用户示例酶",
     "case": "案例文献中的酶",
     "candidate": "有反应证据的候选酶",
+    "database": "自动检索的文献参考酶",
 }
 # Automatic site import is limited to vetted organisms, including Allomeiothermus silvanus VI-R2.
 ANNOTATION_TAXA = {9606, 83333, 416870, 4932, 559292, 526227}

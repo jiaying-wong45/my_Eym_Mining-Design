@@ -1,0 +1,194 @@
+{
+  "date_shanghai": "2026-12-13",
+  "purpose": "interactive regression, not a frozen benchmark",
+  "real_public_chemistry_with_local_structure_miss": {
+    "id": 11353,
+    "rhea": {
+      "master": 11352,
+      "directions": [
+        11353,
+        11354,
+        11355
+      ],
+      "ec": [
+        "2.7.2.1"
+      ]
+    },
+    "chemistry_sources": [
+      "https://www.ebi.ac.uk/chebi/backend/api/public/compound/22191/",
+      "https://www.ebi.ac.uk/chebi/backend/api/public/compound/30089/",
+      "https://www.ebi.ac.uk/chebi/backend/api/public/compound/30616/",
+      "https://www.ebi.ac.uk/chebi/backend/api/public/compound/456216/"
+    ],
+    "kcat_inputs": [
+      {
+        "chebi": "CHEBI:30089",
+        "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/30089/"
+      },
+      {
+        "chebi": "CHEBI:30616",
+        "source": "https://www.ebi.ac.uk/chebi/backend/api/public/compound/30616/"
+      }
+    ],
+    "kegg": {
+      "id": "R00253",
+      "provider_response_verified": true
+    }
+  },
+  "multichannel_real_public_candidates": {
+    "seconds": 28.67,
+    "artifact": "data\\agent_multichannel\\runs\\64aca844550944d29c9715a9a4736725",
+    "reaction": "11353",
+    "channel_states": {
+      "annotation": {
+        "status": "complete",
+        "candidates": 2
+      },
+      "reaction_similarity": {
+        "status": "complete",
+        "candidates": 0
+      },
+      "homology": {
+        "status": "complete",
+        "candidates": 0
+      },
+      "ezhit": {
+        "status": "unavailable",
+        "candidates": 0
+      }
+    },
+    "public_lookup": {
+      "status": "complete",
+      "scope": "interactive_public_reaction",
+      "uniprot": {
+        "status": "complete",
+        "query": "(rhea:11353 OR rhea:11355) AND organism_name:\"Escherichia coli\"",
+        "release": "2026_04",
+        "database_matches": 2
+      },
+      "ncbi": {
+        "status": "complete",
+        "query": "(\"Rhea:11353\"[All Fields] OR \"Rhea:11355\"[All Fields]) AND srcdb_refseq[PROP] AND \"Escherichia coli\"[Organism]",
+        "query_translation": "(\"rhea:11353\"[all fields] or \"rhea:11355\"[all fields]) and srcdb_refseq[prop] and \"escherichia coli\"[organism]",
+        "database_matches": 0
+      }
+    },
+    "outside_frozen": 2,
+    "candidates": 2,
+    "structure": {
+      "status": "no_eligible_alignment",
+      "statuses": {
+        "below_threshold": 2
+      },
+      "reference_basis": "database",
+      "candidates_with_coordinates": 2
+    },
+    "predictions": {
+      "kcat": {
+        "predicted": 2
+      },
+      "tm": {
+        "predicted": 2
+      },
+      "solubility": {
+        "predicted": 2
+      }
+    },
+    "ranked": 2
+  },
+  "legacy_analysis": {
+    "seconds": 11.59,
+    "ranked": 2,
+    "steps": [
+      {
+        "id": "reaction",
+        "public_lookup": {
+          "status": "complete",
+          "scope": "interactive_public_reaction",
+          "uniprot": {
+            "status": "complete",
+            "query": "(rhea:11353 OR rhea:11355) AND organism_name:\"Escherichia coli\"",
+            "release": "2026_04",
+            "database_matches": 2
+          },
+          "ncbi": {
+            "status": "complete",
+            "query": "(\"Rhea:11353\"[All Fields] OR \"Rhea:11355\"[All Fields]) AND srcdb_refseq[PROP] AND \"Escherichia coli\"[Organism]",
+            "query_translation": "(\"rhea:11353\"[all fields] or \"rhea:11355\"[all fields]) and srcdb_refseq[prop] and \"escherichia coli\"[organism]",
+            "database_matches": 0
+          },
+          "added_sequences": 2
+        },
+        "candidates": 2,
+        "structures": {
+          "reference": 1,
+          "below_threshold": 1
+        },
+        "predictions": {
+          "kcat": {
+            "predicted": 2
+          },
+          "solubility": {
+            "predicted": 2
+          },
+          "tm": {
+            "predicted": 2
+          }
+        }
+      }
+    ]
+  },
+  "streamlit_single_reaction": {
+    "seconds": 31.18,
+    "candidates": 4,
+    "ranked": 4,
+    "eligible_structures": 3,
+    "model_coverage": {
+      "kcat": 4,
+      "tm": 4,
+      "solubility": 4
+    },
+    "artifact": "data\\agent_multichannel\\runs\\ea5d402d496641b39c1f4f86c50c8c92"
+  },
+  "streamlit_two_step": {
+    "seconds": 59.36,
+    "ranked": 18,
+    "steps": [
+      {
+        "id": "step_1",
+        "candidates": 2,
+        "structure_status": {
+          "reference": 1,
+          "below_threshold": 1
+        },
+        "model_coverage": {
+          "kcat": 2,
+          "solubility": 2,
+          "tm": 2
+        },
+        "kcat_reactants": 2
+      },
+      {
+        "id": "step_2",
+        "candidates": 9,
+        "structure_status": {
+          "eligible": 3,
+          "reference": 1,
+          "below_threshold": 5
+        },
+        "model_coverage": {
+          "kcat": 9,
+          "solubility": 9,
+          "tm": 9
+        },
+        "kcat_reactants": 2
+      }
+    ]
+  },
+  "unittest": {
+    "collected": 213,
+    "passed": 210,
+    "skipped": 3,
+    "failed": 0
+  }
+}

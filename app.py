@@ -23,7 +23,7 @@ from enzyme_miner.esmfold import ESMFOLD_STATUS_LABELS
 from enzyme_miner.history import INTERRUPTED, finish_search, list_searches, load_search, save_search, update_search_options
 from enzyme_miner.literature_review import REVIEW_LABELS, SUBMISSION_LIMIT, pending_literature, validate_literature_text
 from enzyme_miner.models import host_key, solubility_model_hosts, solubility_prediction_model
-from enzyme_miner.prediction_materials import structure_material
+from enzyme_miner.prediction_materials import prediction_material_requests, structure_material
 from enzyme_miner.seeds import examples as submitted_examples, submitted_sequence
 from enzyme_miner.residues import (
     LITERATURE_STATUS_LABELS, REFERENCE_BASIS_LABELS, SITE_USE_LABELS, literature_links, paper_url,
@@ -595,6 +595,8 @@ def show_multichannel(mining, *, username, options):
         with st.expander("查看完整反应 SMILES"):
             if reaction.get("structure_source") == "user_supplied":
                 st.caption("结构由用户提交。")
+            elif reaction.get("structure_source") == "rhea_chebi_query":
+                st.caption("反应结构按有向 Rhea 记录及 ChEBI 参与物补齐。")
             st.code(reaction["smiles"], language=None)
     if reaction.get("structure_issue"):
         st.warning(reaction["structure_issue"])
@@ -640,7 +642,7 @@ def show_multichannel(mining, *, username, options):
     if note := screening.get("reason") or structure_notes.get(screening.get("status")):
         st.caption(note)
     if screening.get("literature_status") == "no_verified_sites":
-        st.caption("本地文献尚未确认可用于这个反应和示例酶的关键位点。")
+        st.caption("已核验的材料尚未提供可用于本次比较的关键位点。")
     if screen := screening.get("literature"):
         with st.expander("查看文献依据与关键位点"):
             show_literature_sites(screen)
@@ -723,7 +725,8 @@ def show_mining_candidate_details(mining, rows, examples):
 
 
 def show_result_summary(result, options):
-    data_mode = "允许联网补齐" if options.get("sync") else "本地快照与模型"
+    data_mode = ("本地优先，按需查询公开数据库" if options.get("candidate_lookup_online") or options.get("sync")
+                 else "本地快照与模型")
     st.caption(f"本次候选与结构数据 · {data_mode}。")
     if result.get("literature_online"):
         st.caption("本次文献核验已启用自动联网回查。")
@@ -1204,8 +1207,7 @@ def analyze_task(options, materials, *, prediction_checkpoint=None, prediction_s
                 local_options = {**options, "sync": False, "reaction_lookup_online": True,
                                  "protein_lookup_online": True, "candidate_lookup_online": True}
                 completed = execute(**local_options, emit=emit, require_reaction_choices=True,
-                                    sync_literature=QUERY_ONLY, submitted_literature=materials,
-                                    require_prediction_review=True)
+                                    sync_literature=QUERY_ONLY, submitted_literature=materials)
         except BaseException as error:
             updates.put(("error", error))
         else:
@@ -1459,6 +1461,12 @@ else:
                 st.info("本次工作流的结果是候选检索与来源证据。")
         elif view == "results":
             show_result_summary(result, result_options)
+            if gaps := prediction_material_requests(result):
+                if st.button("补充底物结构并更新活性预测"):
+                    checkpoint = {"result": result, "requested_weights": result_options.get("weights"),
+                                  "online_summary": False}
+                    show_followup(username, result_options, "pending_prediction", gaps, None,
+                                  f"prediction_{run_number}", prediction_checkpoint=checkpoint)
             if papers := pending_literature(result["steps"]):
                 with st.expander(f"仍缺公开文本的相关文献（{len(papers)} 篇）"):
                     show_literature_list(papers)

@@ -11,7 +11,7 @@ from urllib.parse import quote
 from .compound_names import microspecies_index
 from .pipeline import read_json
 from .reactions import BOTH, ReactionNotFound, direction_groups, equation_parts, find_reaction, match_side, normalize
-from .sources import RAW, digest, fetch
+from .sources import QUERY_ONLY, RAW, digest, fetch
 
 API = "https://rest.kegg.jp/"
 COMPOUND = re.compile(r"(?:cpd:)?(C\d{5})")
@@ -52,6 +52,15 @@ def snapshot(query, sync):
             return content
         sleep(max(0, last_request + 0.35 - monotonic()))
         last_request = monotonic()
+        if sync == QUERY_ONLY:
+            from .compatibility.inputs import pull_interactive
+
+            try:
+                body, _ = pull_interactive(url, "text/plain")
+                text = body.decode("utf-8")
+                return "" if text.lstrip().startswith("<") else text
+            except (OSError, ValueError):
+                return ""
         fetch(path.name, [url], "KEGG API, for academic use", refresh=path.is_file(), timeout=12)
         return cached_text(path, url)
 

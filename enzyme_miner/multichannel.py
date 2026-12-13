@@ -102,7 +102,7 @@ def catalogue_name(index, text):
 
 
 def plan_agent_target(request, species, index, inventory, config, resolver, *, strict, confirm_reaction=False,
-                      supplied_structure=None):
+                      supplied_structure=None, reaction_lookup_online=False):
     """Prepare an exact reaction identity independently of fingerprint and model availability."""
     from .drfp_catalogue import resolve_catalogued_query
     from .drfp_index import resolve_query
@@ -178,12 +178,23 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
             identifier = str(row["opposite"])
         structure_issue = "当前索引仅提供该反应的相反方向，无法验证所请求方向的模型输入。"
         chemistry = row = None
+    if not chemistry and identifier and reaction_lookup_online:
+        from .online_reactions import reaction_structure
+
+        try:
+            annotation_plan = annotation_plan or resolver(f"RHEA:{identifier}")
+            chemistry = reaction_structure(annotation_plan[1][0])
+            row = chemistry["record"]
+            structure_issue = None
+        except (OSError, ValueError, TypeError, KeyError, RuntimeError) as error:
+            structure_issue = str(error) or structure_issue
     resolved_rhea = confirm_reaction and annotation_plan and annotation_plan[2] == "rhea_match"
     if not chemistry and not (strict or rhea or is_smiles or resolved_rhea):
         return None
     if row:
         exact = str(row["rhea"])
-        annotation_plan = None
+        if not annotation_plan or not annotation_plan[1][0].get("rhea_url", "").endswith("/" + exact):
+            annotation_plan = None
         identifier = exact
     if identifier and annotation_plan is None:
         try:
@@ -217,7 +228,8 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
                  "supplied_structure": bool(supplied_structure),
                  "annotation_species": species, "blocked_channels": blocked,
                  "similarity_protein_scope": declared.get("similarity_protein_scope", config["protein_library_query"]),
-                 "index_query": supplied_structure or (text if is_smiles else f"RHEA:{identifier}"),
+                 "index_query": supplied_structure or (text if is_smiles else
+                     chemistry["reaction_smiles"] if chemistry and chemistry.get("structure_source") else f"RHEA:{identifier}"),
                  "reaction_smiles": (chemistry or {}).get("source_reaction_smiles"),
                  "reaction": {"input": text, "equation": step.get("equation"), "rhea_direction": identifier,
                               "rhea_masters": step.get("rhea", []), "ec": step.get("ec", []),
@@ -225,7 +237,9 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
                               "normalized_smiles": (chemistry or {}).get("reaction_smiles"),
                               "direction": row.get("direction") if row else None, "structures": structures,
                               "structure_issue": structure_issue, "source": step.get("rhea_url"),
-                              "structure_source": "user_supplied" if supplied_structure or is_smiles else "rhea" if chemistry else None}}
+                              "structure_source": ("user_supplied" if supplied_structure or is_smiles else
+                                                   chemistry.get("structure_source", "rhea") if chemistry else None),
+                              "structure_sources": chemistry.get("sources", []) if chemistry else []}}
 
 
 def matching_taxon(record, species):
@@ -280,7 +294,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                          shortlist_limit=None, confirm_reaction=False, review_references=None,
                          structure_review_required=False, supplied_structure=None, confirmation=None,
                          evaluate_properties=False, expression_host=None, weights=None, submitted_literature=None,
-                         candidate_lookup_online=False, literature_lookup_online=False):
+                         candidate_lookup_online=False, literature_lookup_online=False, reaction_lookup_online=False):
     """Return the evidence and R7 shortlist from the retrieval path used by `mine all`."""
     if reranker not in RERANKERS:
         raise ValueError("未知 R7 重排策略。")
@@ -303,7 +317,8 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         raise ReactionDetailsRequired(issue, [{"step": "reaction", "scope": "structure", "issue": issue}])
     try:
         planned = plan_agent_target(request, species, index, inventory, config, resolver, strict=strict,
-                                    confirm_reaction=confirm_reaction, supplied_structure=supplied_structure)
+                                    confirm_reaction=confirm_reaction, supplied_structure=supplied_structure,
+                                    reaction_lookup_online=reaction_lookup_online)
     except ValueError as error:
         if not supplied_structure:
             raise
@@ -312,6 +327,22 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     if planned is None:
         return None
     key, target = planned
+    public_result = None
+    if candidate_lookup_online and target.get("annotation_plan"):
+        from threading import Lock
+
+        from .online_proteins import reaction_candidates
+
+        lookup_lock = Lock()
+
+        def public_lookup():
+            nonlocal public_result
+            with lookup_lock:
+                if public_result is None:
+                    public_result = reaction_candidates(target["annotation_plan"][1][0], species)
+                return public_result
+
+        options.public_reaction_lookup = public_lookup
     if emit:
         emit("run_progress", "working", progress=8, message="读取本地蛋白库及反应证据")
     structural_retrieval(target, config["minimum_drfp_tanimoto"])
@@ -390,11 +421,32 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     if emit:
         emit("run_progress", "working", progress=86, message="查询已有结构，与示例酶比对并核对文献关键位点")
     annotation_step = results["annotation"].get("step")
+    reference_basis = "provided"
+    if candidate_lookup_online and not examples and annotation_step:
+        automatic = results["annotation"].get("experimental_references", [])
+        if not automatic and target.get("reaction_record"):
+            path = default_library(options, config, options.sources)
+            try:
+                local, database = getattr(options, "frozen_context", None) or library_context(path)
+                seeds, _ = frozen_reference_seeds(target["reaction_record"], local, database, path)
+                automatic = list(seeds.values())
+            except CHANNEL_ERRORS:
+                pass
+        if not automatic and public_result:
+            automatic = [{**row, "sequence_id": row["sequence_sha256"]} for row in public_result[0]
+                         if row["evidence"] == "A" and row["pubmed"]]
+            if not automatic:
+                automatic = [{**row, "sequence_id": row["sequence_sha256"]} for row in public_result[0]
+                             if row["evidence"] == "B" and row["exact_reaction_annotation"]]
+        if automatic:
+            examples = sorted(automatic, key=lambda row: (not row.get("pdb"), row["accession"]))[:3]
+            reference_basis = "database"
     try:
         retained, screening = screen_candidates(union, examples, annotation_step, PROPERTIES,
                                                 submitted_literature=submitted_literature,
                                                 structure_lookup_online=candidate_lookup_online,
-                                                literature_lookup_online=literature_lookup_online)
+                                                literature_lookup_online=literature_lookup_online,
+                                                reference_basis=reference_basis)
     except CHANNEL_ERRORS as error:
         retained, screening = union, {"status": "failed", "reason": str(error), "excluded": [], "retained_count": len(union)}
     mining["screening"] = screening
@@ -606,6 +658,10 @@ def with_full_domains(union, sources, library_path):
             candidate["pfam_full_scan_error"] = str(error)
         return union
     for candidate in union:
+        if candidate["sequence_id"] not in library["proteins"]:
+            candidate["pfam_full_scan_status"] = "outside_frozen_library"
+            candidate["pfam_full_domains"] = []
+            continue
         rows = domain_evidence(domains.get(candidate["sequence_id"], ()), candidate["length"], links)
         candidate["pfam_full_scan_status"] = "hit" if rows else "no_hits"
         candidate["pfam_full_domains"] = rows
@@ -656,7 +712,7 @@ def annotation_retrieval(reaction, species, *, refresh=False, online=True, resol
             "candidates": rows, "independent_seed_count": 0}
 
 
-def frozen_annotation_retrieval(target, library, database, path, *, online=False):
+def frozen_annotation_retrieval(target, library, database, path, *, online=False, public_lookup=None):
     from .pipeline import ec_retrieval_plan
 
     _, (verified,), _ = target["annotation_plan"]
@@ -675,7 +731,20 @@ def frozen_annotation_retrieval(target, library, database, path, *, online=False
         row["retrieval_evidence"].append({"accession": record["accession"], "source": record.get("source"),
                                           "match_types": ["exact_reaction_annotation" if exact else "full_ec_annotation"]})
     lookup = None
-    if online and not any(row["exact_reaction_annotation"] for row in rows.values()):
+    experimental = []
+    if public_lookup and not any(row["exact_reaction_annotation"] for row in rows.values()):
+        public, lookup = public_lookup()
+        for record in public:
+            key = record["sequence_sha256"]
+            candidate = rows.setdefault(key, {**record, "sequence_id": key, "length": len(record["sequence"]),
+                                              "records": [], "retrieval_evidence": [],
+                                              "exact_reaction_annotation": False})
+            candidate["records"] = [*candidate.get("records", ()), record]
+            candidate["exact_reaction_annotation"] |= record["exact_reaction_annotation"]
+            candidate["retrieval_evidence"].extend(record["retrieval_evidence"])
+            if record["evidence"] == "A" and record["pubmed"]:
+                experimental.append({**record, "sequence_id": key})
+    elif online and not any(row["exact_reaction_annotation"] for row in rows.values()):
         from .online_proteins import query_frozen_annotations
 
         records = [(key, record) for key, protein in library["proteins"].items() for record in protein["records"]
@@ -691,7 +760,8 @@ def frozen_annotation_retrieval(target, library, database, path, *, online=False
     return {"complete": complete, "status": ("complete" if rows else "no_hits") if complete else "incomplete",
             "error": lookup.get("reason") if lookup else None, "step": step, "candidates": list(rows.values()),
             "scope": "frozen_library", "database": database, "species": target["annotation_species"],
-            "lookup": lookup}
+            "lookup": lookup, "experimental_references": experimental,
+            "interactive_sequences_outside_frozen_library": sum(key not in library["proteins"] for key in rows)}
 
 
 def frozen_reference_seeds(record, library, database, path):
@@ -706,6 +776,9 @@ def frozen_reference_seeds(record, library, database, path):
         if not pmids:
             continue
         seeds.setdefault(key, {"accession": source["accession"], "sequence": library["proteins"][key]["sequence"],
+                               "name": source.get("protein_name") or source["accession"],
+                               "organism": source.get("organism", ""), "pdb": source.get("pdb", ()),
+                               "sequence_id": key, "pubmed": pmids,
                                "sequence_sha256": key, "publication": f"https://pubmed.ncbi.nlm.nih.gov/{pmids[0]}/",
                                "provider": database, "catalytic_annotations": evidence})
         for pfam in re.findall(r"PF\d{5}", str(source.get("pfam") or "")):
@@ -930,7 +1003,8 @@ def run_channel(args, config, cases=None):
                             "error": "No unique Rhea match for the input structures"}
                 if current and search_only:
                     return frozen_annotation_retrieval(target, library, database, lib_path,
-                                                       online=getattr(args, "candidate_lookup_online", False))
+                                                       online=getattr(args, "candidate_lookup_online", False),
+                                                       public_lookup=getattr(args, "public_reaction_lookup", None))
                 result = annotation_retrieval(f"RHEA:{key}", target["annotation_species"], refresh=args.refresh,
                                               online=online, resolved=target.get("annotation_plan"))
                 return in_library(result, library, database) if current else result
@@ -1044,6 +1118,14 @@ def run_channel(args, config, cases=None):
                 if target.get("dynamic") and current and search_only:
                     seeds, profiles = frozen_reference_seeds(target["reaction_record"], library, database, lib_path)
                     reference_query = {"scope": "frozen_library", "cited_seeds": len(seeds)}
+                    if not seeds and (lookup := getattr(args, "public_reaction_lookup", None)):
+                        records, receipt = lookup()
+                        seeds = {row["sequence_sha256"]: row for row in records
+                                 if row["evidence"] == "A" and row["pubmed"]}
+                        for checksum, row in seeds.items():
+                            for profile in row["pfam"]:
+                                profiles.setdefault(profile, []).append(checksum)
+                        reference_query.update(public=receipt, public_cited_seeds=len(seeds))
                     if not seeds:
                         return {**unavailable("本地蛋白库中没有与目标反应匹配且带实验文献的参考酶。"),
                                 "status": "no_cited_reference", "reference_query": reference_query}
