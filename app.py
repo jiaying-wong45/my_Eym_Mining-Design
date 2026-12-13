@@ -459,11 +459,12 @@ def set_task_example(reaction, examples):
 def show_task_settings():
     if "task_request_update" in st.session_state:
         st.session_state.task_request = st.session_state.pop("task_request_update")
-    st.session_state.setdefault("task_request", "胞苷 → CTP")
     settings, context = st.columns((3, 2), gap="medium")
     with settings, st.container(border=True, key="reaction_workspace"):
         st.subheader("反应与筛选条件")
-        request = st.text_area("目标反应", height=96, key="task_request", persist_state="session")
+        request = st.text_area(
+            "目标反应", height=96, key="task_request", persist_state="session", placeholder="例如 胞苷 → CTP",
+        )
         with st.expander("目标反应填写说明", type="compact"):
             st.caption(
                 "- **简式**可填 `底物 → 产物`，多步反应依次写出中间产物。\n"
@@ -1372,6 +1373,9 @@ if view == "task":
                 st.button("查看已完成的结果", key="open_previous_result", icon=":material/arrow_forward:",
                           on_click=set_view, args=("results",))
             submitted = st.button("运行分析", type="primary", icon=":material/play_arrow:")
+        if submitted and not options["request"].strip():
+            st.warning("请输入目标反应，或选择一个反应示例。")
+            submitted = False
         selected = reaction_changes = supplied = prediction_structures = None
         if followup and options["request"].strip() != followup["options"]["request"].strip():
             st.info("目标反应已编辑。点击「运行分析」提交当前输入。")
