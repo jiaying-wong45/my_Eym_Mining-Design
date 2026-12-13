@@ -471,9 +471,6 @@ def show_task_settings():
                 "- **化合物名称**支持中文全称、英文全称和 ChEBI 编号。\n"
                 "- **四通道检索**也支持常见反应名称、Rhea 编号或完整反应 SMILES。"
             )
-        workflows = {"auto": "自动", "multichannel": "四通道候选检索", "analysis": "性质预测与排序"}
-        workflow = st.selectbox("工作流", tuple(workflows), format_func=workflows.__getitem__, key="task_workflow",
-                                help="适用的单步反应依次完成反应确认、四通道并行检索、示例酶比较和性质预测。")
         examples = st.text_area(
             "示例酶（可选）", height=88, key="task_examples", persist_state="session",
             placeholder="例如 P04807、WP_132585145.1，或粘贴氨基酸序列",
@@ -566,7 +563,7 @@ def show_task_settings():
         "request": request, "species": species,
         "weights": {metric: 2 if metric in emphasis else 1 for metric in PREDICTION_LABELS},
         "sync": False, "reaction_lookup_online": True, "seed_examples": examples, "exploratory_models": True,
-        "protein_lookup_online": True, "candidate_lookup_online": True, "expression_host": expression_host, "workflow": workflow,
+        "protein_lookup_online": True, "candidate_lookup_online": True, "expression_host": expression_host, "workflow": "auto",
     }, custom_species and not species
 
 
