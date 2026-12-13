@@ -1,5 +1,6 @@
 """Regression tests for CCI routing and local SSH authorization failures."""
 
+from contextlib import contextmanager
 import json
 from hashlib import sha256
 import os
@@ -149,7 +150,7 @@ class CciConnectionTests(unittest.TestCase):
                 "Path('result/status.json').write_text(json.dumps({'complete': True}))\n"
                 "print('worker finished')\n"
             )
-            spec = {"local": [sys.executable, "-c", worker]}
+            spec = {"local": [sys.executable, "-c", worker], "resume_local": True}
             with patch.object(cci_job, "serve_monitor"), patch.object(cci_job, "finish_publication") as publish:
                 cci_job.process_local(root, target, folder, "task", spec, page)
             state = json.loads((folder / "route.json").read_text(encoding="utf-8"))
@@ -158,6 +159,65 @@ class CciConnectionTests(unittest.TestCase):
             self.assertEqual(json.loads(state["monitor_view"]["progress"]), {"completed": 1, "total": 1})
             self.assertIn("worker finished", state["monitor_view"]["log"])
             publish.assert_called_once_with(root, target, folder, "task", spec, page)
+
+    def test_legacy_cpu_fallback_serves_progress_without_managed_status_file(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            worker = (
+                "import os\n"
+                "from pathlib import Path\n"
+                "Path(os.environ['CCI_PROGRESS_FILE']).write_text('{\"completed\": 2, \"total\": 2}')\n"
+                "Path('result').mkdir()\n"
+            )
+            spec = self.write_spec(root, local=[sys.executable, "-c", worker])
+            argv = ["cci_job", str(spec), "--project", str(root), "--local-after-notice"]
+            timeout = subprocess.CalledProcessError(255, "ssh", stderr="Connection timed out")
+            with (patch.object(sys, "argv", argv), patch.object(cci_job, "require_ssh_alias"),
+                  patch.object(cci_job, "ssh", side_effect=timeout), patch.object(cci_job, "serve_monitor") as monitor,
+                  patch.object(cci_job, "finish_publication") as publish):
+                cci_job.main()
+            receipt, = (root / ".cci-jobs").glob("*/route.json")
+            state = json.loads(receipt.read_text(encoding="utf-8"))
+            self.assertTrue(state["complete"])
+            self.assertEqual(state["route"], "local")
+            self.assertEqual(json.loads(state["monitor_view"]["progress"]), {"completed": 2, "total": 2})
+            monitor.assert_called_once()
+            publish.assert_called_once()
+
+    def test_direct_local_ezhit_reports_and_saves_cpu_monitor(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "output"
+            output.mkdir()
+            options = multichannel.agent_options(output, False)
+            options.ezhit_python = Path(sys.executable)
+            options.device = "cpu"
+            options.report = MagicMock()
+            worker = (
+                "import os\n"
+                "from pathlib import Path\n"
+                "Path(os.environ['CCI_PROGRESS_FILE']).write_text('{\"completed\": 3, \"total\": 3}')\n"
+                "Path('output/status.json').write_text('{\"complete\": true}')\n"
+                "Path('output/resume_validation.json').write_text('{}')\n"
+            )
+
+            @contextmanager
+            def serve(page, *, report_url, wait_for_final_view):
+                self.assertIn('aria-label="等待进度数据"', page.read_text(encoding="utf-8"))
+                self.assertTrue(wait_for_final_view)
+                report_url("http://127.0.0.1:32100/")
+                yield
+
+            with (patch.object(multichannel, "ROOT", root), patch.object(cci_job, "serve_monitor", serve),
+                  patch.object(multichannel, "local_ezhit_command", return_value=[sys.executable, "-c", worker])):
+                code = multichannel.run_local_ezhit(options, root / "library", root / "query", output, output / "log")
+            self.assertEqual(code, 0)
+            options.report.assert_called_once_with("ezhit", "monitor", url="http://127.0.0.1:32100/")
+            page = (output / "monitor.html").read_text(encoding="utf-8")
+            self.assertIn("本机 CPU", page)
+            self.assertIn("本机 EzHit 计算已完成", page)
+            self.assertIn('value="3" max="3"', page)
+            self.assertNotIn('http-equiv="refresh"', page)
 
     def test_submitted_remote_route_cannot_start_cpu_on_retry(self):
         with TemporaryDirectory() as directory:

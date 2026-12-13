@@ -15,7 +15,7 @@ import shlex
 import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
-from threading import Thread
+from threading import Event, Thread
 import time
 
 if __package__:
@@ -154,7 +154,10 @@ def finish_publication(root, target, folder, task, spec, page):
                        publication_url=publication["url"], finished=True, **view)
 
 
-def render_monitor(page, state, *, detail="", gpu="", progress="", log="", publication_url="", finished=False):
+def render_monitor(page, state, *, detail="", gpu="", progress="", log="", elapsed_seconds=None,
+                   publication_url="", finished=False):
+    local = gpu.startswith("本机 ")
+    title = "本机任务监控" if local else "CCI 任务监控"
     try:
         metrics = json.loads(progress) if progress else {}
         completed, total = int(metrics["completed"]), int(metrics["total"])
@@ -165,14 +168,19 @@ def render_monitor(page, state, *, detail="", gpu="", progress="", log="", publi
         if metrics.get("message"):
             update += "<p>" + escape(str(metrics["message"])) + "</p>"
     except (ValueError, TypeError, KeyError, OverflowError):
-        update = ""
-    refresh = "" if finished else '<meta http-equiv="refresh" content="15">'
+        update = '<progress aria-label="等待进度数据"></progress>' if local and not finished else ""
+    refresh_interval = 5 if local else 15
+    refresh = "" if finished else f'<meta http-equiv="refresh" content="{refresh_interval}">'
+    elapsed = ""
+    if elapsed_seconds is not None:
+        minutes, seconds = divmod(elapsed_seconds, 60)
+        elapsed = f'<p class="muted">已用时 {minutes} 分 {seconds:02d} 秒</p>'
     publication = (f'<p><a href="{escape(publication_url, quote=True)}">查看 GitHub 结果</a></p>'
                    if publication_url else "")
     markup = f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">{refresh}
-<title>CCI 任务监控</title>
+<title>{title}</title>
 <style>
 html {{ background:#10151c; color:#edf3fa; font:16px/1.55 system-ui,sans-serif }}
 main {{ margin:auto; max-width:880px; padding:clamp(16px,5vw,56px) }}
@@ -183,21 +191,33 @@ progress {{ width:100%; display:block; margin:10px 0; accent-color:#8ae4cb }}
 pre {{ white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.5 ui-monospace,monospace }}
 .muted {{ color:#a9b9cc }}
 </style></head>
-<body><main><h1>CCI 任务监控</h1><p class="state">{escape(state)}</p>
+<body><main><h1>{title}</h1><p class="state">{escape(state)}</p>
 <p>{escape(detail)}</p><section>{update}<h2>计算设备</h2>{escape(gpu or "等待服务器状态")}</section>
 <section><h2>最近日志</h2><pre>{escape(log or "等待任务输出")}</pre></section>
-{publication}
+{publication}{elapsed}
 <p class="muted">更新于 {escape(datetime.now(SHANGHAI).isoformat(timespec="seconds"))}</p>
 </main></body></html>
 """
     temporary = page.with_suffix(".html.tmp")
     temporary.write_text(markup, encoding="utf-8")
-    temporary.replace(page)
+    try:
+        for attempt in range(5):
+            try:
+                temporary.replace(page)
+                break
+            except PermissionError:
+                if attempt == 4:
+                    raise
+                time.sleep(0.05)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 @contextmanager
-def serve_monitor(page):
+def serve_monitor(page, *, report_url=None, wait_for_final_view=False):
     """Expose only this job's generated monitor on the local loopback interface."""
+    viewed, viewed_final = Event(), Event()
+
     class MonitorHandler(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.path != "/":
@@ -214,6 +234,9 @@ def serve_monitor(page):
             self.send_header("Content-Length", str(len(payload)))
             self.end_headers()
             self.wfile.write(payload)
+            viewed.set()
+            if b'<meta http-equiv="refresh"' not in payload:
+                viewed_final.set()
 
         def log_message(self, format, *args):
             pass
@@ -227,10 +250,15 @@ def serve_monitor(page):
     with server:
         monitor = Thread(target=server.serve_forever, daemon=True)
         monitor.start()
-        print(f"CCI monitor URL: http://127.0.0.1:{server.server_port}/", flush=True)
+        url = f"http://127.0.0.1:{server.server_port}/"
+        print(f"CCI monitor URL: {url}", flush=True)
         try:
+            if report_url:
+                report_url(url)
             yield
         finally:
+            if wait_for_final_view and viewed.is_set():
+                viewed_final.wait(timeout=6)
             server.shutdown()
             monitor.join()
 
@@ -368,38 +396,63 @@ def process_remote(host, remote, folder, output, target, page):
     print(f"Downloaded and verified: {target}", flush=True)
 
 
-def process_local(root, target, folder, task, spec, page):
+@contextmanager
+def monitor_local_command(command, *, cwd, page, progress, log, device="cpu", environment=None, report_url=None):
     page.parent.mkdir(parents=True, exist_ok=True)
-    progress = folder / "progress.json"
-    local_log = folder / "local.log"
-    environment = {**os.environ, "CCI_PROGRESS_FILE": str(progress)}
-    save_state(folder, route="local", complete=False, monitor=str(page))
+    progress.unlink(missing_ok=True)
+    environment = {**os.environ, **(environment or {}), "CCI_PROGRESS_FILE": str(progress)}
+    label = "本机 CPU" if device == "cpu" else f"本机 {device}"
+    state = f"正在使用{label}计算"
+    started = time.monotonic()
 
     def view():
         update, tail = "", ""
-        if progress.is_file():
+        try:
             update = progress.read_text(encoding="utf-8")
-        if local_log.is_file():
-            with local_log.open("rb") as stream:
-                stream.seek(max(0, local_log.stat().st_size - 9000))
+        except (OSError, UnicodeError):
+            pass
+        try:
+            with log.open("rb") as stream:
+                stream.seek(max(0, os.fstat(stream.fileno()).st_size - 9000))
                 tail = "\n".join(stream.read(9000).decode("utf-8", errors="replace").splitlines()[-12:])
-        return {"gpu": "本机 CPU", "progress": update, "log": tail}
+        except OSError:
+            pass
+        return {"gpu": label, "progress": update, "log": tail,
+                "elapsed_seconds": int(time.monotonic() - started)}
 
-    render_monitor(page, "正在本机 CPU 计算", **view())
-    with serve_monitor(page), local_log.open("ab") as log:
-        with subprocess.Popen(spec["local"], cwd=root, env=environment, stdout=log, stderr=subprocess.STDOUT) as worker:
-            while True:
-                try:
-                    code = worker.wait(timeout=5)
-                    break
-                except subprocess.TimeoutExpired:
-                    render_monitor(page, "正在本机 CPU 计算", **view())
+    render_monitor(page, state, **view())
+    print(f"Local monitor: {page}", flush=True)
+    with serve_monitor(page, report_url=report_url, wait_for_final_view=True):
+        try:
+            with log.open("ab") as stream, subprocess.Popen(
+                command, cwd=cwd, env=environment, stdout=stream, stderr=subprocess.STDOUT,
+            ) as worker:
+                while True:
+                    try:
+                        code = worker.wait(timeout=2)
+                        break
+                    except subprocess.TimeoutExpired:
+                        render_monitor(page, state, **view())
+        except OSError as error:
+            render_monitor(page, "本机任务启动失败", detail=str(error), finished=True, **view())
+            raise
+        yield code, view()
+
+
+def process_local(root, target, folder, task, spec, page):
+    progress = folder / "progress.json"
+    log = folder / "local.log"
+    save_state(folder, route="local", complete=False, monitor=str(page))
+    with monitor_local_command(spec["local"], cwd=root, page=page, progress=progress, log=log) as (code, view):
         status_path = target / "status.json"
-        complete = status_path.is_file() and json.loads(status_path.read_text(encoding="utf-8")).get("complete")
+        complete = target.is_dir()
+        if spec.get("resume_local"):
+            complete = status_path.is_file() and json.loads(status_path.read_text(encoding="utf-8")).get("complete")
         if code or not complete:
-            render_monitor(page, "本机 CPU 任务中断", detail=f"退出码 {code}", finished=True, **view())
-            raise SystemExit(f"Local CPU task incomplete (exit code {code}). See {local_log}")
-        save_state(folder, route="local", complete=True, monitor=str(page), monitor_view=view())
+            detail = f"退出码 {code}" if code else "输出尚未完成"
+            render_monitor(page, "本机 CPU 任务中断", detail=detail, finished=True, **view)
+            raise SystemExit(f"Local CPU task incomplete (exit code {code}). See {log}")
+        save_state(folder, route="local", complete=True, monitor=str(page), monitor_view=view)
         finish_publication(root, target, folder, task, spec, page)
 
 
@@ -476,15 +529,7 @@ def main():
             if not args.local_after_notice:
                 raise SystemExit(f"CCI_UNREACHABLE: {reason}\nNotify the user before rerunning with --local-after-notice.")
             print(f"CCI unreachable. Using the notified local CPU fallback: {reason}", flush=True)
-            if spec.get("resume_local"):
-                process_local(root, target, folder, task, spec, page)
-                return
-            save_state(folder, route="local", complete=False)
-            run(spec["local"], cwd=root)
-            if not target.is_dir():
-                raise ValueError(f"Local CPU task did not create its output: {target}")
-            save_state(folder, route="local", complete=True)
-            finish_publication(root, target, folder, task, spec, page)
+            process_local(root, target, folder, task, spec, page)
             return
         try:
             gpu = available_gpu(args.host)

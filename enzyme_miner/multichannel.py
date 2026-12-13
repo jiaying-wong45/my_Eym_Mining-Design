@@ -684,6 +684,7 @@ def score_new_reaction(args, library, library_path, library_hash, query, output,
                                                        local_command=cpu)
             status_path = result_dir / "status.json"
         else:
+            monitor = bundle / "monitor.html"
             returncode = run_local_ezhit(args, library_path, query_path, result_dir, log)
         launch = receipt()
         if not (result_dir / marker).is_file():
@@ -716,13 +717,33 @@ def local_ezhit_command(args, library_path, query_path, bundle, *, device):
 
 
 def run_local_ezhit(args, library_path, query_path, bundle, log):
+    from tools.cci_job import monitor_local_command, render_monitor
+
     if not args.ezhit_python.is_file():
         raise ValueError("本机缺少项目管理的 EzHit 模型环境，也没有配置 CCI 模型环境。")
     command = local_ezhit_command(args, library_path, query_path, bundle, device=args.device)
-    environment = {**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}
-    with log.open("ab") as stream:
-        return subprocess.run(command, cwd=ROOT, env=environment, stdout=stream, stderr=subprocess.STDOUT,
-                              check=False).returncode
+    environment = {"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}
+    monitor = bundle / "monitor.html"
+    live = bundle / "live_monitor.json"
+    live.unlink(missing_ok=True)
+    report = getattr(args, "report", None)
+
+    def report_url(url):
+        write_json(live, {"url": url})
+        if report:
+            report("ezhit", "monitor", url=url)
+
+    with monitor_local_command(command, cwd=ROOT, page=monitor, progress=bundle / "progress.json", log=log,
+                               device=args.device, environment=environment, report_url=report_url) as (code, view):
+        status = bundle / "status.json"
+        if code:
+            state, detail = "本机 EzHit 任务中断", f"退出码 {code}"
+        elif status.is_file() and read_json(status).get("complete") and (bundle / "resume_validation.json").is_file():
+            state, detail = "本机 EzHit 计算已完成", str(bundle)
+        else:
+            state, detail = "本机 EzHit 输出待核验", str(bundle)
+        render_monitor(monitor, state, detail=detail, finished=True, **view)
+        return code
 
 
 def keep_best_unconfirmed_ezhit(result, library, output, species):
