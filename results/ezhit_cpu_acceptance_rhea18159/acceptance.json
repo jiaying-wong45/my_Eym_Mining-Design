@@ -1,0 +1,47 @@
+{
+  "reaction": "RHEA:18159",
+  "device": "cpu",
+  "scope": "RHEA:18159 prior exact-annotation and homology candidate subset",
+  "original_library_sequences": 18050,
+  "processed": 7,
+  "failed": 0,
+  "pending": 0,
+  "minimum_ezhit_probability": 0.5,
+  "candidates": [
+    {
+      "accession": "P52489",
+      "sequence_id": "88e83a6fb8c7a0ed32d74cda58d1728e29ad29ea5bb5b1d11041d06633ba4f0e",
+      "probability": 0.9290315508842468,
+      "below_minimum_probability": false
+    },
+    {
+      "accession": "P00549",
+      "sequence_id": "9053409eb6b1cc580f154d6e02cdcf780ca81e89fe0dce42e1084ab83aab2b76",
+      "probability": 0.9181183576583862,
+      "below_minimum_probability": false
+    },
+    {
+      "accession": "Q46078",
+      "sequence_id": "09bbca31fb79fee735d390227bd14e4473c125230e06df70fd57eebcf428710b",
+      "probability": 0.8782617449760437,
+      "below_minimum_probability": false
+    },
+    {
+      "accession": "P80885",
+      "sequence_id": "f051b1232257b5952d039de60649c314fe65e97bfe39fdbd07023e1a37b74502",
+      "probability": 0.7771494388580322,
+      "below_minimum_probability": false
+    },
+    {
+      "accession": "F4GYF4",
+      "sequence_id": "6b06af40b8b9c658ce27832f05fd23091b0f51470469b91148689c3ac1c6ec8a",
+      "probability": 0.7192369103431702,
+      "below_minimum_probability": false
+    }
+  ],
+  "subset_library_sha256": "ee6e2febba9e411710e718583b6a762cb2c8174e5b2cd2f235bfec7d46d1b83a",
+  "source_library_sha256": "3f40d3a020c6cb4bd836861bac07c480177df734a7edeb233db57ea6b8bda5fa",
+  "scores_sha256": "5b13b08761684693a3830eb1a48b334c1d2458bf30d7e36156c7809819deaad7",
+  "fp32_cache_sha256": "d68d76968806eefc637e462a523abf6fde11c4261787e5e0006e316be3a9b2e5",
+  "scoring_seconds": 162.16
+}

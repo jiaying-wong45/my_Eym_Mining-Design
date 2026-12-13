@@ -1,0 +1,296 @@
+[
+  {
+    "batch": 1,
+    "started_unix": 1797140224.643478,
+    "error": null,
+    "memory_after": {
+      "available_ram": 546762752,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1774862336,
+      "rss": 5236813824,
+      "system_commit_free": 850182144
+    },
+    "memory_before": {
+      "available_ram": 1628307456,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1668792320,
+      "rss": 667078656,
+      "system_commit_free": 527507456
+    },
+    "padded_tokens": 620,
+    "sampled_peak": {
+      "minimum_available_ram": 10158080,
+      "rss": 5236813824
+    },
+    "seconds": 40.85475309999856,
+    "sequences": [
+      "31bbcf7ab6f1f7d6268348ea904332dd30f18b8442b1a9db0e55d4e376d34896"
+    ],
+    "status": "scored",
+    "token_budget": 512
+  },
+  {
+    "batch": 2,
+    "started_unix": 1797140265.5117998,
+    "error": null,
+    "memory_after": {
+      "available_ram": 718798848,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1775910912,
+      "rss": 5176610816,
+      "system_commit_free": 993415168
+    },
+    "memory_before": {
+      "available_ram": 535986176,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1774862336,
+      "rss": 5237170176,
+      "system_commit_free": 849289216
+    },
+    "padded_tokens": 586,
+    "sampled_peak": {
+      "minimum_available_ram": 396210176,
+      "rss": 5490110464
+    },
+    "seconds": 23.83045630000015,
+    "sequences": [
+      "f051b1232257b5952d039de60649c314fe65e97bfe39fdbd07023e1a37b74502"
+    ],
+    "status": "scored",
+    "token_budget": 512
+  },
+  {
+    "batch": 3,
+    "started_unix": 1797140289.3578584,
+    "error": null,
+    "memory_after": {
+      "available_ram": 816910336,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1774858240,
+      "rss": 5172858880,
+      "system_commit_free": 931213312
+    },
+    "memory_before": {
+      "available_ram": 718872576,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1775910912,
+      "rss": 5176635392,
+      "system_commit_free": 991453184
+    },
+    "padded_tokens": 540,
+    "sampled_peak": {
+      "minimum_available_ram": 511647744,
+      "rss": 5279887360
+    },
+    "seconds": 20.656756099999257,
+    "sequences": [
+      "6b58e192e3e75df994bd3b4718cd93cb6c2f59daf28dd852bb1e6c90c132eea6"
+    ],
+    "status": "scored",
+    "token_budget": 512
+  },
+  {
+    "batch": 4,
+    "started_unix": 1797140310.0225568,
+    "error": null,
+    "memory_after": {
+      "available_ram": 576499712,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1776926720,
+      "rss": 5156945920,
+      "system_commit_free": 703422464
+    },
+    "memory_before": {
+      "available_ram": 816877568,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1774858240,
+      "rss": 5172879360,
+      "system_commit_free": 930492416
+    },
+    "padded_tokens": 507,
+    "sampled_peak": {
+      "minimum_available_ram": 496267264,
+      "rss": 5224427520
+    },
+    "seconds": 20.20470010000099,
+    "sequences": [
+      "88e83a6fb8c7a0ed32d74cda58d1728e29ad29ea5bb5b1d11041d06633ba4f0e"
+    ],
+    "status": "scored",
+    "token_budget": 512
+  },
+  {
+    "batch": 5,
+    "started_unix": 1797140330.2367063,
+    "error": null,
+    "memory_after": {
+      "available_ram": 680239104,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1743233024,
+      "rss": 5149237248,
+      "system_commit_free": 779583488
+    },
+    "memory_before": {
+      "available_ram": 576524288,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1776926720,
+      "rss": 5156954112,
+      "system_commit_free": 701292544
+    },
+    "padded_tokens": 501,
+    "sampled_peak": {
+      "minimum_available_ram": 483082240,
+      "rss": 5234941952
+    },
+    "seconds": 19.56702089999999,
+    "sequences": [
+      "9053409eb6b1cc580f154d6e02cdcf780ca81e89fe0dce42e1084ab83aab2b76"
+    ],
+    "status": "scored",
+    "token_budget": 512
+  },
+  {
+    "batch": 6,
+    "started_unix": 1797140349.8112051,
+    "error": null,
+    "memory_after": {
+      "available_ram": 895393792,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1709084672,
+      "rss": 5144645632,
+      "system_commit_free": 801488896
+    },
+    "memory_before": {
+      "available_ram": 680247296,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1743233024,
+      "rss": 5149261824,
+      "system_commit_free": 777543680
+    },
+    "padded_tokens": 479,
+    "sampled_peak": {
+      "minimum_available_ram": 629145600,
+      "rss": 5203333120
+    },
+    "seconds": 18.923480800000107,
+    "sequences": [
+      "6b06af40b8b9c658ce27832f05fd23091b0f51470469b91148689c3ac1c6ec8a"
+    ],
+    "status": "scored",
+    "token_budget": 512
+  },
+  {
+    "batch": 7,
+    "started_unix": 1797140368.7432203,
+    "error": null,
+    "memory_after": {
+      "available_ram": 1064419328,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1709084672,
+      "rss": 5141331968,
+      "system_commit_free": 844242944
+    },
+    "memory_before": {
+      "available_ram": 895549440,
+      "gpu": {
+        "allocated": null,
+        "free": null,
+        "peak_reserved": null,
+        "reserved": null,
+        "total": null
+      },
+      "private": 1709084672,
+      "rss": 5144666112,
+      "system_commit_free": 800780288
+    },
+    "padded_tokens": 476,
+    "sampled_peak": {
+      "minimum_available_ram": 846413824,
+      "rss": 5203619840
+    },
+    "seconds": 18.120342100000926,
+    "sequences": [
+      "09bbca31fb79fee735d390227bd14e4473c125230e06df70fd57eebcf428710b"
+    ],
+    "status": "scored",
+    "token_budget": 512
+  }
+]

@@ -5,7 +5,6 @@ import os
 import tempfile
 
 import torch
-from transformers import T5Config, T5EncoderModel, T5Tokenizer
 
 from .compatibility.inputs import read_json
 from .sources import digest, write_json
@@ -21,6 +20,36 @@ def native_length(author, tokenizer, sequences, *, limit=None):
     return dict(result)
 
 
+def write_windows_fp32(source, output):
+    """Read checkpoint storage in bounded blocks without PyTorch's Windows ZIP mapping."""
+    from torch._subclasses.fake_tensor import FakeTensorMode
+
+    with FakeTensorMode():
+        state = torch.load(source, weights_only=True, map_location="cpu", mmap=True)
+    entries = {}
+    block_bytes = 4 * 1024 * 1024
+    file_size = source.stat().st_size
+    with source.open("rb") as stream:
+        for key, weight in state.items():
+            offset = getattr(weight.untyped_storage(), "_checkpoint_offset", None)
+            size = weight.numel() * weight.element_size()
+            if offset is None or not weight.is_contiguous() or weight.dtype != torch.float16:
+                raise ValueError(f"Unsupported ProtT5 checkpoint storage for {key}")
+            start = offset + weight.storage_offset() * weight.element_size()
+            if start < 0 or start + size > file_size:
+                raise ValueError(f"ProtT5 checkpoint storage is out of bounds for {key}")
+            entries[key] = {"offset": output.tell() // 4, "shape": list(weight.shape), "count": weight.numel()}
+            stream.seek(start)
+            for position in range(0, size, block_bytes):
+                length = min(block_bytes, size - position)
+                data = bytearray(stream.read(length))
+                if len(data) != length:
+                    raise ValueError(f"Incomplete ProtT5 checkpoint storage for {key}")
+                values = torch.frombuffer(data, dtype=weight.dtype).float().numpy()
+                output.write(memoryview(values).cast("B"))
+    return entries
+
+
 def fp32_weights(source, cache, source_sha256):
     """Convert exact half-weight values to FP32 once, incrementally, on disk."""
     blob, receipt = cache / "weights.f32", cache / "weights.json"
@@ -33,21 +62,24 @@ def fp32_weights(source, cache, source_sha256):
                 return blob, manifest
         except (OSError, ValueError, KeyError):
             pass
-    source_state = torch.load(source, weights_only=True, map_location="cpu", mmap=True)
-    entries = {}
     with tempfile.NamedTemporaryFile(dir=cache, delete=False) as handle:
         temporary = Path(handle.name)
         try:
-            for key, weight in source_state.items():
-                entries[key] = {"offset": handle.tell() // 4, "shape": list(weight.shape), "count": weight.numel()}
-                weight.detach().float().contiguous().numpy().tofile(handle)
+            if os.name == "nt":
+                entries = write_windows_fp32(source, handle)
+            else:
+                entries = {}
+                source_state = torch.load(source, weights_only=True, map_location="cpu", mmap=True)
+                for key, weight in source_state.items():
+                    entries[key] = {"offset": handle.tell() // 4, "shape": list(weight.shape), "count": weight.numel()}
+                    weight.detach().float().contiguous().numpy().tofile(handle)
+                del source_state
             handle.flush()
             os.fsync(handle.fileno())
         except BaseException:
             handle.close()
             temporary.unlink(missing_ok=True)
             raise
-    del source_state
     try:
         temporary.replace(blob)
     finally:
@@ -59,6 +91,8 @@ def fp32_weights(source, cache, source_sha256):
 
 class FullEncoder:
     def __init__(self, author, model_dir, cache, expected_sha, device, *, max_protein_length=None, dtype=torch.float32):
+        from transformers import T5Config, T5EncoderModel, T5Tokenizer
+
         folder = model_dir / "prott5"
         self.author = author
         self.device = torch.device(device)
