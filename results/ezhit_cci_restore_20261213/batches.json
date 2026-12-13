@@ -1,0 +1,91 @@
+[
+  {
+    "batch": 1,
+    "started_unix": 1797145629.1606054,
+    "error": null,
+    "memory_after": {
+      "available_ram": 2031736246272,
+      "gpu": {
+        "allocated": 4832567296,
+        "free": 78536572928,
+        "peak_reserved": 5760876544,
+        "reserved": 5760876544,
+        "total": 85017624576
+      },
+      "private": null,
+      "rss": 6433767424,
+      "system_commit_free": null
+    },
+    "memory_before": {
+      "available_ram": 2032165675008,
+      "gpu": {
+        "allocated": 4832567296,
+        "free": 79631286272,
+        "peak_reserved": 4833935360,
+        "reserved": 4833935360,
+        "total": 85017624576
+      },
+      "private": null,
+      "rss": 5964107776,
+      "system_commit_free": null
+    },
+    "padded_tokens": 2480,
+    "sampled_peak": {
+      "minimum_available_ram": 2031736246272,
+      "rss": 6433767424
+    },
+    "seconds": 0.4332005884498358,
+    "sequences": [
+      "31bbcf7ab6f1f7d6268348ea904332dd30f18b8442b1a9db0e55d4e376d34896",
+      "f051b1232257b5952d039de60649c314fe65e97bfe39fdbd07023e1a37b74502",
+      "6b58e192e3e75df994bd3b4718cd93cb6c2f59daf28dd852bb1e6c90c132eea6",
+      "88e83a6fb8c7a0ed32d74cda58d1728e29ad29ea5bb5b1d11041d06633ba4f0e"
+    ],
+    "status": "scored",
+    "token_budget": 3000
+  },
+  {
+    "batch": 2,
+    "started_unix": 1797145629.7990468,
+    "error": null,
+    "memory_after": {
+      "available_ram": 2031715373056,
+      "gpu": {
+        "allocated": 4832567296,
+        "free": 78534475776,
+        "peak_reserved": 5762973696,
+        "reserved": 5762973696,
+        "total": 85017624576
+      },
+      "private": null,
+      "rss": 6434455552,
+      "system_commit_free": null
+    },
+    "memory_before": {
+      "available_ram": 2031728189440,
+      "gpu": {
+        "allocated": 4832567296,
+        "free": 78536572928,
+        "peak_reserved": 5760876544,
+        "reserved": 5760876544,
+        "total": 85017624576
+      },
+      "private": null,
+      "rss": 6433767424,
+      "system_commit_free": null
+    },
+    "padded_tokens": 1503,
+    "sampled_peak": {
+      "minimum_available_ram": 2031715373056,
+      "rss": 6434455552
+    },
+    "seconds": 0.11667014099657536,
+    "sequences": [
+      "9053409eb6b1cc580f154d6e02cdcf780ca81e89fe0dce42e1084ab83aab2b76",
+      "6b06af40b8b9c658ce27832f05fd23091b0f51470469b91148689c3ac1c6ec8a",
+      "09bbca31fb79fee735d390227bd14e4473c125230e06df70fd57eebcf428710b"
+    ],
+    "status": "scored",
+    "token_budget": 3000
+  }
+]
