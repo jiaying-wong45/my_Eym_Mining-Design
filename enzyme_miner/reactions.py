@@ -27,6 +27,8 @@ ALIASES = {
     "glucose-6-phosphate": "d-glucose 6-phosphate",
     "glucose 6-phosphate": "d-glucose 6-phosphate",
     "d-glucose-6-phosphate": "d-glucose 6-phosphate",
+    "d-阿洛酮糖": "d-allulose",
+    "d-psicose": "d-allulose",
     "乙醇": "ethanol",
     "乙醛": "acetaldehyde",
     "丙酮酸": "pyruvate",
@@ -408,7 +410,7 @@ def verified_catalog(filename="rhea-reactions.tsv"):
 
 @lru_cache(maxsize=8192)
 def sugar_parent(name):
-    match = re.fullmatch(r"(?:alpha-|beta-)?([dl])-([a-z]+)", name)
+    match = re.fullmatch(r"(?:alpha-|beta-|keto-)?([dl])-([a-z]+)", name)
     if match and (parent := SUGAR_FORMS.get(match[2])):
         return f"{match[1]}-{parent}"
     return name

@@ -63,6 +63,10 @@ class OpenReactionTests(unittest.TestCase):
             ))
             writer.writerow(GLUTAMINE_CATALOG_ROW)
             writer.writerow((
+                "RHEA:42360", "D-allulose = keto-D-fructose", "EC:5.1.3.30;EC:5.1.3.31",
+                "CHEBI:27605;CHEBI:48095", "D-psicose;keto-D-fructose",
+            ))
+            writer.writerow((
                 "RHEA:23196",
                 "L-2-aminoadipate + L-valine + L-cysteine + 3 ATP + H2O = "
                 "N-[(5S)-5-amino-5-carboxypentanoyl]-L-cysteinyl-D-valine + 3 AMP + 3 diphosphate + 3 H(+)",
@@ -74,7 +78,8 @@ class OpenReactionTests(unittest.TestCase):
         write_json(table.with_name(table.name + ".meta.json"), {"sha256": digest(table)})
         (folder / "rhea-directions.tsv").write_text(
             "RHEA_ID_MASTER\tRHEA_ID_LR\tRHEA_ID_RL\tRHEA_ID_BI\n"
-            "17825\t17826\t17827\t17828\n16601\t16602\t16603\t16604\n16169\t16170\t16171\t16172\n",
+            "17825\t17826\t17827\t17828\n16601\t16602\t16603\t16604\n16169\t16170\t16171\t16172\n"
+            "42360\t42361\t42362\t42363\n",
             encoding="utf-8",
         )
         override = patch("enzyme_miner.reactions.RAW", folder)
@@ -179,6 +184,20 @@ class OpenReactionTests(unittest.TestCase):
             self.assertEqual(suggest_reactions("D-xylose <=> D-xylulose")[0]["rhea_id"], 22819)
             self.assertEqual(suggest_reactions("L-xylose -> D-xylulose"), [])
             self.assertEqual(suggest_reactions("beta-D-xylose -> D-xylulose"), [])
+
+    def test_common_fructose_and_allulose_names_offer_the_open_chain_reaction(self):
+        for submitted in ("D-Fructose -> D-Allulose", "D-果糖 → D-阿洛酮糖", "D-fructose -> D-psicose"):
+            with self.subTest(submitted=submitted):
+                with self.assertRaises(ReactionChoicesRequired) as waiting:
+                    execute(submitted, require_reaction_choices=True, reaction_lookup_online=False)
+                option, = waiting.exception.steps[0]["choices"]
+                self.assertEqual(option["rhea_id"], 42362)
+                self.assertEqual(option["record"]["equation"], "keto-D-fructose => D-allulose")
+                self.assertTrue(option["requires_confirmation"])
+
+        self.assertEqual(suggest_reactions("D-allulose -> D-fructose")[0]["rhea_id"], 42361)
+        self.assertEqual(suggest_reactions("L-fructose -> D-allulose"), [])
+        self.assertEqual(suggest_reactions("beta-D-fructopyranose -> D-allulose"), [])
 
     def test_submitted_seed_cannot_bypass_reaction_confirmation_in_any_workflow(self):
         for workflow in ("auto", "multichannel", "analysis"):
