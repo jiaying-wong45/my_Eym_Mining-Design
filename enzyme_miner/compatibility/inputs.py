@@ -40,7 +40,7 @@ def rows(path, delimiter=","):
         yield from csv.DictReader(handle, delimiter=delimiter)
 
 
-def pull(url, accept="*/*", *, timeout=9, retry_delays=(0, 1, 3)):
+def pull(url, accept="*/*", *, timeout=9, retry_delays=(0, 1, 3), max_bytes=None):
     request = Request(url, headers={"User-Agent": "enzyme-miner-compatibility-data/1.0", "Accept": accept})
     proxy = https_proxy()
     for pause in retry_delays:
@@ -50,7 +50,10 @@ def pull(url, accept="*/*", *, timeout=9, retry_delays=(0, 1, 3)):
         for route in routes:
             try:
                 with build_opener(route).open(request, timeout=timeout) as response:
-                    return response.read(), response.headers
+                    body = response.read() if max_bytes is None else response.read(max_bytes + 1)
+                    if max_bytes is not None and len(body) > max_bytes:
+                        raise ValueError("Public response exceeds the permitted size for this lookup")
+                    return body, response.headers
             except HTTPError as error:
                 if error.code == 429:
                     break
@@ -61,9 +64,10 @@ def pull(url, accept="*/*", *, timeout=9, retry_delays=(0, 1, 3)):
     raise OSError(f"Request failed: {url.split('?')[0]}")
 
 
-def pull_interactive(url, accept):
+def pull_interactive(url, accept, *, max_bytes=None):
     """Try the configured and direct routes once each for an interactive identity lookup."""
-    return pull(url, accept, timeout=5, retry_delays=(0,))
+    limits = {} if max_bytes is None else {"max_bytes": max_bytes}
+    return pull(url, accept, timeout=5, retry_delays=(0,), **limits)
 
 
 def author_sources(cache, *, online):

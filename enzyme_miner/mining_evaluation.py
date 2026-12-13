@@ -9,7 +9,7 @@ from .mining_frozen import annotation_links
 from .mining_union import values
 from .models import ECOLI_EXPRESSION_HOST, predict_baselines
 from .pipeline import order_screening_candidates, score, weights_valid
-from .residues import prepare_sites, record_site_review, review_structure_sites, sites_by_reference
+from .residues import assign_sequence_sites, prepare_sites, record_site_review, review_structure_sites, sites_by_reference
 from .seeds import submitted_sequence
 from .sources import QUERY_ONLY
 from .structures import StructureSearch
@@ -97,7 +97,7 @@ def resolve_examples(entries, plan, library, annotations, cached_lookup, *, onli
             if cached.get("sequence_lookups"):
                 metadata["sequence_lookups"] = cached["sequence_lookups"]
         examples.append({**metadata, "example_id": example_id, "accession": accession, "sequence_id": key,
-                         "sequence": sequence, "length": len(sequence), "source": source,
+                         "sequence_sha256": key, "sequence": sequence, "length": len(sequence), "source": source,
                          "matches_reaction_annotation": key in linked})
     return {"status": "matched" if any(row["matches_reaction_annotation"] for row in examples) else "unmatched",
             "submitted_count": len(entries), "examples": examples, "unresolved": unresolved,
@@ -132,7 +132,7 @@ def prediction_rows(union, examples, reaction, expression_host, *, batch_report=
 
 
 def screen_candidates(union, examples, step, weights, *, submitted_literature=None, structure_lookup_online=False,
-                      literature_lookup_online=False, reference_basis="provided"):
+                      literature_lookup_online=False, reference_basis="provided", literature=None):
     """Reuse verified literature and US-align without starting structure-model jobs."""
     if not union:
         return [], {"status": "no_candidates", "literature_status": "no_candidates", "excluded": []}
@@ -143,28 +143,24 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
     candidates = []
     for row in union:
         records = [record for group in row.get("source_records", {}).values() for record in group]
+        exact_experiment = any(record.get("evidence") == "A" and record.get("exact_reaction_annotation")
+                               for record in records)
+        row["evidence"] = "A" if exact_experiment else "B" if "annotation" in row["channels"] else "C"
         candidates.append({"accession": f"{row['accession']}.{row['sequence_id'][:12]}",
-                           "sequence": row["sequence"], "evidence": "B" if "annotation" in row["channels"] else "C",
+                           "sequence": row["sequence"], "evidence": row["evidence"],
                            "taxonomy_id": next(iter(row.get("taxonomy_id", [])), None),
                            "pdb": list(dict.fromkeys(ref for record in records for ref in values(record.get("pdb")))),
                            "alphafold": row.get("identifiers", {}).get("UniProtKB", ())})
-    if step:
+    if step and literature is None:
         literature = prepare_sites({**step, "seed_records": examples}, weights,
                                    QUERY_ONLY if literature_lookup_online else False, reference_basis=reference_basis,
                                    submitted_literature=submitted_literature)
-    else:
-        literature = None
     rules = sites_by_reference(literature)
-
-    def attach_sites(rows, usable):
-        reference = next((seed for seed in usable if rules.get(seed["accession"])), None)
-        if reference:
-            for row in rows:
-                row["residue_screen"] = {"seed_accession": reference["accession"],
-                                         "sites": [dict(site) for site in rules[reference["accession"]]]}
+    for candidate in candidates:
+        assign_sequence_sites(candidate, examples, rules)
 
     search = StructureSearch(sync=QUERY_ONLY if structure_lookup_online else False)
-    structural = search.score(candidates, examples, prepare_sites=attach_sites, cached_only=True)
+    structural = search.score(candidates, examples, cached_only=True)
     counts = Counter()
     retained, excluded = [], []
     for row, candidate in zip(union, candidates, strict=True):
@@ -179,7 +175,7 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
             row["residue_screen"] = candidate["residue_screen"]
             site_result = candidate["residue_screen"]["review"]
         row["literature_site_status"] = site_result
-        if site_result == "different":
+        if site_result == "different" and row["evidence"] != "A":
             row["screening_status"] = "excluded_verified_required_site"
             excluded.append({"accession": row["accession"], "sequence_id": row["sequence_id"],
                              "reason": row["screening_status"]})
@@ -189,6 +185,7 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
     if literature:
         literature["counts"] = dict(counts)
     return retained, {**structural, "reference_basis": reference_basis,
+                      "sequence_site_comparisons": sum("residue_screen" in row for row in candidates),
                       "literature_status": "sites_available" if rules else "no_verified_sites",
                       "literature": literature, "excluded": excluded, "retained_count": len(retained)}
 
@@ -198,7 +195,7 @@ def integrated_rank(rows, ranking, requested_weights, screening, prediction):
     evidence_rank = {item["sequence_id"]: item["rank"] for item in ranking["ranking"]}
     for row in rows:
         row.setdefault("performance", {})
-        row["evidence"] = "B" if "annotation" in row["channels"] else "C"
+        row.setdefault("evidence", "B" if "annotation" in row["channels"] else "C")
     rows = score(rows, weights, include_pareto=False,
                  tiebreaker=lambda row: (evidence_rank.get(row["sequence_id"], float("inf")), row["accession"]))
     order_screening_candidates(rows, prediction, screening, screening.get("literature"))

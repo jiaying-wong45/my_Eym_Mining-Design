@@ -612,6 +612,14 @@ def show_multichannel(mining, *, username, options):
     if submitted.get("reason"):
         st.warning(submitted["reason"])
 
+    reference_selection = mining.get("reference_selection") or {}
+    if reference_selection.get("basis") == "database" and (references := reference_selection.get("proteins")):
+        st.dataframe([{"示例酶": row["accession"], "蛋白名称": row.get("name"), "物种": row.get("organism"),
+                       "反应证据": "实验支持" if row.get("evidence") == "A" else "人工审核注释",
+                       "序列版本": (row.get("version") or {}).get("sequenceVersion"),
+                       "家族": ", ".join(row.get("reference_families") or ())} for row in references],
+                     hide_index=True, alt="自动选出的示例酶及反应证据")
+
     st.subheader("候选酶综合排名")
     candidates = {row["sequence_id"]: row for row in mining["union"]}
     overall = mining.get("overall_ranking")
@@ -627,10 +635,6 @@ def show_multichannel(mining, *, username, options):
             st.caption("部分检索证据暂缺，排名基于本次取得的候选和可核对的证据。")
         st.caption("综合分按已选性质权重计算。结构和关键位点的核对状态参与优先级。"
                    + " · ".join(f"{PREDICTION_LABELS[key]} {weight:.0%}" for key, weight in weights.items()))
-    if not entries:
-        st.caption("当前没有可排名的候选酶。")
-        return
-
     screening = mining.get("screening", {})
     structure_notes = {
         "no_reference": "提供示例酶后可进行结构和文献位点对照。",
@@ -646,10 +650,14 @@ def show_multichannel(mining, *, username, options):
     if screen := screening.get("literature"):
         with st.expander("查看文献依据与关键位点"):
             show_literature_sites(screen)
+    if not entries:
+        st.caption("当前没有可排名的候选酶。")
+        return
 
     rows = [candidates[item["sequence_id"]] for item in entries]
     show_mining_candidate_details(mining, rows, submitted.get("examples", ()))
-    st.download_button("下载综合排名及证据", data=json.dumps({"ranking": entries, "candidates": rows}, ensure_ascii=False),
+    st.download_button("下载综合排名及证据", data=json.dumps({"ranking": entries, "candidates": rows,
+                       "reference_selection": reference_selection, "screening": screening}, ensure_ascii=False),
                        file_name="candidate_overall_ranking.json", mime="application/json")
 
 
@@ -662,7 +670,8 @@ def show_mining_candidate_details(mining, rows, examples):
         "shared_template": "共享模板", "template_dependent": "依赖模板", "alignment_failed": "比对不可用",
     }
     sites = {"matched": "核对一致", "pending": "待核对", "priority_review": "辅助核对",
-             "advisory": "辅助证据", "unverified": "未能定位", "no_verified_sites": "暂无可核对位点"}
+             "advisory": "辅助证据", "different": "与参考位点不同", "unverified": "未能定位",
+             "no_verified_sites": "暂无可核对位点"}
 
     def display_values(row):
         result = {}
@@ -718,9 +727,13 @@ def show_mining_candidate_details(mining, rows, examples):
                 show_structure_alignment(alignment)
             if screen := row.get("residue_screen"):
                 st.dataframe([{"参考位点": f"{site['reference']}{site['position']}",
-                               "候选残基": site.get("structure", {}).get("candidate_residue"),
-                               "候选位置": site.get("structure", {}).get("candidate_position"),
-                               "复核状态": site.get("structure", {}).get("status")} for site in screen["sites"]],
+                               "序列对应残基": site.get("candidate_residue"),
+                               "序列对应位置": site.get("candidate_position"),
+                               "结构对应残基": site.get("structure", {}).get("candidate_residue"),
+                               "结构对应位置": site.get("structure", {}).get("candidate_position"),
+                               "结构复核": site.get("structure", {}).get("status"),
+                               "候选位点 pLDDT": site.get("structure", {}).get("candidate_plddt")}
+                              for site in screen["sites"]],
                              hide_index=True, alt="文献关键位点在候选结构上的对应关系")
 
 

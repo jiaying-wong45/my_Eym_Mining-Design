@@ -22,6 +22,7 @@ def source_record(row):
     return {key: row[key] for key in ("accession", "record_id", "database", "source", "protein_name", "name", "assembly",
                                       "sequence_completeness", "fragment", "uniref", "uniprot_aliases", "pdb", "alphafold",
                                       "uniprot_accessions", "representative_crossrefs", "version", "catalytic_activity",
+                                      "evidence", "exact_reaction_annotation",
                                       *FIELDS) if key in row}
 
 

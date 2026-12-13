@@ -1,0 +1,376 @@
+{
+  "date_shanghai": "2026-12-13",
+  "purpose": "Normal interactive retrieval with reference and literature evidence before scoring",
+  "unittest": {
+    "collected": 220,
+    "passed": 220,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cli_live": {
+    "acetate_kinase_automatic": {
+      "reaction": "11353",
+      "species": "Escherichia coli",
+      "artifact_directory": "data\\agent_multichannel\\runs\\5da2bac437b845738f0f61c754c94a18",
+      "reference_selection": {
+        "basis": "database",
+        "status": "found",
+        "proteins": [
+          {
+            "accession": "P37877",
+            "name": "Acetate kinase (EC 2.7.2.1) (Acetokinase)",
+            "organism": "Bacillus subtilis (strain 168)",
+            "evidence": "A",
+            "pubmed": [
+              "8226682"
+            ],
+            "reference_families": [
+              "PF00871"
+            ],
+            "version": {
+              "firstPublicDate": "1994-10-01",
+              "lastAnnotationUpdateDate": "2026-11-04",
+              "lastSequenceUpdateDate": "1994-10-01",
+              "entryVersion": 156,
+              "sequenceVersion": 1
+            },
+            "reference_sequence_check": {
+              "status": "exact_sequence",
+              "public_version": {
+                "firstPublicDate": "1994-10-01",
+                "lastAnnotationUpdateDate": "2026-11-04",
+                "lastSequenceUpdateDate": "1994-10-01",
+                "entryVersion": 156,
+                "sequenceVersion": 1
+              },
+              "source": "https://www.uniprot.org/uniprotkb/P37877/entry"
+            }
+          }
+        ]
+      },
+      "channels": {
+        "annotation": {
+          "status": "complete",
+          "candidate_count": 2
+        },
+        "reaction_similarity": {
+          "status": "complete",
+          "candidate_count": 0
+        },
+        "homology": {
+          "status": "complete",
+          "candidate_count": 0
+        },
+        "ezhit": {
+          "status": "unavailable",
+          "candidate_count": 0
+        }
+      },
+      "union_count": 2,
+      "confirmed_reference_sites": [],
+      "sequence_site_comparisons": 0,
+      "structures_available": 2,
+      "reference_structures": [
+        {
+          "accession": "P37877",
+          "id": "AF-P37877-F1",
+          "mapping": null
+        }
+      ],
+      "excluded_by_required_sites": 0,
+      "property_model_coverage": {
+        "kcat": {
+          "predicted": 2
+        },
+        "tm": {
+          "predicted": 2
+        },
+        "solubility": {
+          "predicted": 2
+        }
+      },
+      "ranking": [
+        {
+          "rank": 1,
+          "accession": "P76555",
+          "score": 0.6666666666666666,
+          "structure_status": "below_threshold",
+          "site_status": "no_verified_sites"
+        },
+        {
+          "rank": 2,
+          "accession": "P76556",
+          "score": 0.3333333333333333,
+          "structure_status": "below_threshold",
+          "site_status": "no_verified_sites"
+        }
+      ]
+    },
+    "pyruvate_kinase_provided": {
+      "reaction": "18159",
+      "species": "Saccharomyces cerevisiae",
+      "artifact_directory": "data\\agent_multichannel\\runs\\587df042ad824894b32852b91c2c964e",
+      "reference_selection": {
+        "basis": "provided",
+        "status": "found",
+        "proteins": [
+          {
+            "accession": "P11974",
+            "name": "Pyruvate kinase PKM",
+            "organism": "Oryctolagus cuniculus",
+            "evidence": "C",
+            "pubmed": [],
+            "reference_families": null,
+            "version": {
+              "firstPublicDate": "1989-10-01",
+              "lastAnnotationUpdateDate": "2026-11-04",
+              "lastSequenceUpdateDate": "2007-01-23",
+              "entryVersion": 203,
+              "sequenceVersion": 4
+            },
+            "reference_sequence_check": {
+              "status": "exact_sequence",
+              "public_version": {
+                "firstPublicDate": "1989-10-01",
+                "lastAnnotationUpdateDate": "2026-11-04",
+                "lastSequenceUpdateDate": "2007-01-23",
+                "entryVersion": 203,
+                "sequenceVersion": 4
+              },
+              "source": "https://www.uniprot.org/uniprotkb/P11974/entry"
+            }
+          }
+        ]
+      },
+      "channels": {
+        "annotation": {
+          "status": "complete",
+          "candidate_count": 2
+        },
+        "reaction_similarity": {
+          "status": "complete",
+          "candidate_count": 0
+        },
+        "homology": {
+          "status": "complete",
+          "candidate_count": 2
+        },
+        "ezhit": {
+          "status": "unavailable",
+          "candidate_count": 0
+        }
+      },
+      "union_count": 2,
+      "confirmed_reference_sites": [
+        {
+          "position": 73,
+          "reference": "R",
+          "mode": "prioritize",
+          "evidence": "M-CSA 人工核验的催化位点",
+          "evidence_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/326/"
+        },
+        {
+          "position": 270,
+          "reference": "K",
+          "mode": "prioritize",
+          "evidence": "M-CSA 人工核验的催化位点",
+          "evidence_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/326/"
+        },
+        {
+          "position": 328,
+          "reference": "T",
+          "mode": "prioritize",
+          "evidence": "M-CSA 人工核验的催化位点",
+          "evidence_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/326/"
+        },
+        {
+          "position": 120,
+          "reference": "R",
+          "mode": "prioritize",
+          "evidence": "M-CSA 人工核验的催化位点",
+          "evidence_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/326/"
+        }
+      ],
+      "sequence_site_comparisons": 2,
+      "structures_available": 2,
+      "reference_structures": [
+        {
+          "accession": "P11974",
+          "id": "1A49",
+          "mapping": {
+            "method": "PDBe SIFTS",
+            "url": "https://ftp.ebi.ac.uk/pub/databases/msd/sifts/xml/1a49.xml.gz",
+            "sha256": "29989b18cff43c7c7d37b1452b9363c60a6cf257d918e613b130e70e29426b56",
+            "uniprot": "P11974"
+          }
+        }
+      ],
+      "excluded_by_required_sites": 0,
+      "property_model_coverage": {
+        "kcat": {
+          "predicted": 2
+        },
+        "tm": {
+          "predicted": 2
+        },
+        "solubility": {
+          "predicted": 2
+        }
+      },
+      "ranking": [
+        {
+          "rank": 1,
+          "accession": "P52489",
+          "score": 0.6666666666666666,
+          "structure_status": "eligible",
+          "site_status": "priority_review"
+        },
+        {
+          "rank": 2,
+          "accession": "P00549",
+          "score": 0.3333333333333333,
+          "structure_status": "eligible",
+          "site_status": "priority_review"
+        }
+      ]
+    },
+    "pyruvate_kinase_automatic": {
+      "reaction": "18159",
+      "species": "Saccharomyces cerevisiae",
+      "artifact_directory": "data\\agent_multichannel\\runs\\3bf84a76660141d0a8991ea50d31cc53",
+      "reference_selection": {
+        "basis": "database",
+        "status": "found",
+        "proteins": [
+          {
+            "accession": "P11974",
+            "name": "Pyruvate kinase PKM",
+            "organism": "Oryctolagus cuniculus",
+            "evidence": "B",
+            "pubmed": [],
+            "reference_families": [
+              "PF00224",
+              "PF02887"
+            ],
+            "version": {
+              "firstPublicDate": "1989-10-01",
+              "lastAnnotationUpdateDate": "2026-11-04",
+              "lastSequenceUpdateDate": "2007-01-23",
+              "entryVersion": 203,
+              "sequenceVersion": 4
+            },
+            "reference_sequence_check": {
+              "status": "exact_sequence",
+              "public_version": {
+                "firstPublicDate": "1989-10-01",
+                "lastAnnotationUpdateDate": "2026-11-04",
+                "lastSequenceUpdateDate": "2007-01-23",
+                "entryVersion": 203,
+                "sequenceVersion": 4
+              },
+              "source": "https://www.uniprot.org/uniprotkb/P11974/entry"
+            },
+            "reference_source": "M-CSA"
+          }
+        ]
+      },
+      "channels": {
+        "annotation": {
+          "status": "complete",
+          "candidate_count": 2
+        },
+        "reaction_similarity": {
+          "status": "complete",
+          "candidate_count": 0
+        },
+        "homology": {
+          "status": "complete",
+          "candidate_count": 2
+        },
+        "ezhit": {
+          "status": "unavailable",
+          "candidate_count": 0
+        }
+      },
+      "union_count": 2,
+      "confirmed_reference_sites": [
+        {
+          "position": 73,
+          "reference": "R",
+          "mode": "prioritize",
+          "evidence": "M-CSA 人工核验的催化位点",
+          "evidence_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/326/"
+        },
+        {
+          "position": 270,
+          "reference": "K",
+          "mode": "prioritize",
+          "evidence": "M-CSA 人工核验的催化位点",
+          "evidence_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/326/"
+        },
+        {
+          "position": 328,
+          "reference": "T",
+          "mode": "prioritize",
+          "evidence": "M-CSA 人工核验的催化位点",
+          "evidence_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/326/"
+        },
+        {
+          "position": 120,
+          "reference": "R",
+          "mode": "prioritize",
+          "evidence": "M-CSA 人工核验的催化位点",
+          "evidence_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/326/"
+        }
+      ],
+      "sequence_site_comparisons": 2,
+      "structures_available": 2,
+      "reference_structures": [
+        {
+          "accession": "P11974",
+          "id": "1A49",
+          "mapping": {
+            "method": "PDBe SIFTS",
+            "url": "https://ftp.ebi.ac.uk/pub/databases/msd/sifts/xml/1a49.xml.gz",
+            "sha256": "29989b18cff43c7c7d37b1452b9363c60a6cf257d918e613b130e70e29426b56",
+            "uniprot": "P11974"
+          }
+        }
+      ],
+      "excluded_by_required_sites": 0,
+      "property_model_coverage": {
+        "kcat": {
+          "predicted": 2
+        },
+        "tm": {
+          "predicted": 2
+        },
+        "solubility": {
+          "predicted": 2
+        }
+      },
+      "ranking": [
+        {
+          "rank": 1,
+          "accession": "P52489",
+          "score": 0.6666666666666666,
+          "structure_status": "eligible",
+          "site_status": "priority_review"
+        },
+        {
+          "rank": 2,
+          "accession": "P00549",
+          "score": 0.3333333333333333,
+          "structure_status": "eligible",
+          "site_status": "priority_review"
+        }
+      ]
+    }
+  },
+  "streamlit_rendering": {
+    "method": "AppTest with recorded live results",
+    "automatic_reference_table": true,
+    "ranking": true,
+    "sequence_and_structure_site_details": true
+  }
+}

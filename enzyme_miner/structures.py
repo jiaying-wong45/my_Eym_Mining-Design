@@ -1,6 +1,7 @@
 """Compare sequence-verified protein chains with US-align before applying the output limit."""
 
 import hashlib
+import gzip
 import json
 import math
 import re
@@ -11,9 +12,12 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from difflib import SequenceMatcher
+from functools import lru_cache
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlencode, urlsplit
+from xml.etree import ElementTree
 
 from .af3 import cached_prediction, predict_missing
 from . import esmfold, template_model
@@ -177,7 +181,69 @@ def match_chain(chains, sequence, metadata, predicted, *, allow_partial=False):
     return best
 
 
-def pdb_model(identifier, sequence, sync):
+@lru_cache(maxsize=96)
+def pdbe_residue_mapping(identifier, sync):
+    name = f"{identifier.lower()}.xml.gz"
+    url = f"https://ftp.ebi.ac.uk/pub/databases/msd/sifts/xml/{name}"
+    stored = public_payload(f"structure_sifts_{name}", [url], "PDBe SIFTS", sync, "application/gzip")
+    if not stored:
+        return {}, None
+    try:
+        with gzip.GzipFile(fileobj=BytesIO(stored[0])) as stream:
+            data = stream.read(12_000_001)
+        if len(data) > 12_000_000:
+            return {}, None
+        document = ElementTree.fromstring(data)
+    except (OSError, EOFError, ElementTree.ParseError):
+        return {}, None
+    if str(document.get("dbAccessionId", "")).casefold() != identifier.casefold():
+        return {}, None
+    matches = defaultdict(dict)
+    ambiguous = set()
+    for residue in document.iterfind(".//{*}residue"):
+        links = residue.findall("{*}crossRefDb")
+        atom = next((row for row in links if row.get("dbSource") == "PDB"), None)
+        if atom is None or str(atom.get("dbAccessionId", "")).casefold() != identifier.casefold():
+            continue
+        chain, number = atom.get("dbChainId"), atom.get("dbResNum")
+        if chain is None or not number or number == "null":
+            continue
+        for row in links:
+            position, accession = row.get("dbResNum", ""), row.get("dbAccessionId")
+            if row.get("dbSource") != "UniProt" or not accession or not position.isdecimal():
+                continue
+            key = (accession, chain.strip())
+            match = (int(position), row.get("dbResName"))
+            if number in matches[key] and matches[key][number] != match:
+                ambiguous.add((key, number))
+            matches[key][number] = match
+    for key, number in ambiguous:
+        matches[key].pop(number, None)
+    return dict(matches), {"method": "PDBe SIFTS", "url": url, "sha256": stored[1]}
+
+
+def sifts_chain(chains, sequence, metadata, accessions, mappings, source):
+    best = None
+    for chain, atoms in chains.items():
+        for accession in accessions:
+            numbers = mappings.get((accession, chain.strip()), {})
+            pairs = {}
+            for number, atom in atoms.items():
+                if entry := numbers.get(number.strip()):
+                    position, residue = entry
+                    if 1 <= position <= len(sequence) and residue == sequence[position - 1] == AMINO_ACIDS[atom[0]]:
+                        pairs[position] = atom
+            coverage = len(pairs) / len(sequence)
+            if coverage >= MIN_COVERAGE and (best is None or len(pairs) > len(best.residues)):
+                positions = tuple(sorted(pairs))
+                best = Coordinates(tuple(pairs[position] for position in positions), {
+                    **metadata, "chain": chain.strip() or "空白链", "coordinate_coverage": coverage,
+                    "residue_mapping": {**source, "uniprot": accession},
+                }, positions)
+    return best
+
+
+def pdb_model(identifier, sequence, sync, *, accessions=()):
     code = identifier.lower()
     urls = [
         f"https://www.ebi.ac.uk/pdbe/entry-files/download/pdb{code}.ent",
@@ -187,10 +253,17 @@ def pdb_model(identifier, sequence, sync):
     stored = public_payload(name, urls, "wwPDB CC0", sync, "text/plain")
     if stored:
         body, checksum = stored
-        return match_chain(parse_pdb_chains(body.decode("ascii", errors="replace").splitlines()), sequence, {
+        chains = parse_pdb_chains(body.decode("ascii", errors="replace").splitlines())
+        metadata = {
             "type": EXPERIMENTAL_PDB, "id": identifier, "url": f"https://www.rcsb.org/structure/{identifier}",
             "file": name, "sha256": checksum,
-        }, predicted=False)
+        }
+        if accessions:
+            mappings, source = pdbe_residue_mapping(identifier, sync)
+            if source and (model := sifts_chain(chains, sequence, metadata, accessions, mappings, source)):
+                return model
+        return match_chain(chains, sequence, {**metadata, "residue_mapping": {"method": "sequence_alignment"}},
+                           predicted=False)
     return None
 
 
@@ -295,20 +368,25 @@ def pdbe_structures(accession, sync):
 
 
 def find_coordinates(protein, sync, *, reference_sources=None):
+    local = None
     if sync == QUERY_ONLY:
         local = find_coordinates(protein, False, reference_sources=reference_sources)
         if local and not local.source.get("partial"):
-            return local
+            if local.source["type"] == EXPERIMENTAL_PDB:
+                if accessions := protein_ids(protein):
+                    return pdb_model(local.source["id"], protein["sequence"], QUERY_ONLY, accessions=accessions) or local
+                return local
     sequence = protein["sequence"]
+    accessions = protein_ids(protein)
+    mapping = {"accessions": accessions} if sync == QUERY_ONLY and accessions else {}
     pdb_ids = list(dict.fromkeys(identifier.upper() for identifier in protein.get("pdb", [])))
     for identifier in pdb_ids:
         if re.fullmatch("[0-9][A-Z0-9]{3}", identifier):
-            model = pdb_model(identifier, sequence, sync)
+            model = pdb_model(identifier, sequence, sync, **mapping)
             if model:
                 if reference_sources is not None:
                     reference_sources["pdb_cross_references"] = "matched"
                 return model
-    accessions = protein_ids(protein)
     if reference_sources is not None:
         reference_sources["pdb_cross_references"] = "unusable" if pdb_ids else "no_records"
         reference_sources["pdbe"] = "no_uniprot_id"
@@ -319,16 +397,19 @@ def find_coordinates(protein, sync, *, reference_sources=None):
             ids, status = pdbe_structures(accession, sync)
             reference_sources["pdbe"] = status
             for identifier in (ident for ident in ids if ident not in pdb_ids):
-                if model := pdb_model(identifier, sequence, sync):
+                mapping = {"accessions": [accession]} if sync == QUERY_ONLY else {}
+                if model := pdb_model(identifier, sequence, sync, **mapping):
                     reference_sources["pdbe"] = "matched"
                     return model
             if ids:
                 reference_sources["pdbe"] = "unusable"
+    if local and not local.source.get("partial"):
+        return local
     for accession in accessions:
         model = alphafold_model(accession, sequence, sync)
         if model:
             return model
-    return af3_coordinates(sequence)
+    return local or af3_coordinates(sequence)
 
 
 def af3_coordinates(sequence):
@@ -528,12 +609,16 @@ def coordinate_mapping(columns, reference, candidate):
         if aligned.replace("-", "") != expected:
             return {}
     ref_positions, candidate_positions = iter(reference.positions), iter(candidate.positions)
+    confidence = dict(zip(candidate.positions, (atom[2] for atom in candidate.residues), strict=True)) \
+        if candidate.source.get("type") == "AlphaFold DB 预测结构" else {}
     mapping = {}
     for ref_residue, distance, candidate_residue in zip(left, distances, right, strict=True):
         position = next(ref_positions) if ref_residue != "-" else None
         equivalent = next(candidate_positions) if candidate_residue != "-" else None
         if position is not None and equivalent is not None:
             mapping[position] = {"candidate_position": equivalent, "close": distance == ":"}
+            if equivalent in confidence:
+                mapping[position]["candidate_plddt"] = confidence[equivalent]
     return mapping
 
 

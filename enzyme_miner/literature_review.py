@@ -7,8 +7,10 @@ from collections import Counter
 from functools import lru_cache
 from html import unescape
 from html.parser import HTMLParser
+from io import BytesIO
 from urllib.parse import quote, urlencode
 from xml.etree import ElementTree
+from zipfile import BadZipFile, ZipFile
 
 from .reactions import ALIASES, COMMON_SEARCH_PARTICIPANTS, equation_parts
 from .sources import EPMC, QUERY_ONLY, RAW, digest, fetch
@@ -27,6 +29,24 @@ AMINO_ACIDS = dict(zip(
 ))
 SITE = re.compile(r"\b(" + "|".join(AMINO_ACIDS) + r")[\s-]*(\d{1,5})\b", re.I)
 VARIANT = re.compile(r"\b([ACDEFGHIKLMNPQRSTVWY])(\d{1,5})([ACDEFGHIKLMNPQRSTVWY])\b")
+TESTED_VARIANT = re.compile(r"\b(?:mutants?|variants?|mutations?|substitutions?|mutagenesis)\b", re.I)
+AMBIGUOUS_VARIANT = re.compile(
+    r"\b(?:double|triple|combined|multiple|truncated|chimera|isoform|predicted|suggested|may|might|could|not|"
+    r"unlike|whereas|while|but)\b", re.I,
+)
+LOSS_OF_ACTIVITY = re.compile(
+    r"\b(?:abolished|eliminated|completely lost)\s+(?:all\s+|the\s+)?"
+    r"(?:(?:catalytic|enzymatic|enzyme)\s+)?activity\b|\b(?:had|showed|exhibited|retained)\s+no detectable activity\b",
+    re.I,
+)
+EXPERIMENTAL_OUTCOMES = {
+    "kcat": re.compile(r"\b(?:reduced|decreased|increased|improved|impaired)\s+(?:the\s+)?"
+                       r"(?:(?:catalytic|enzymatic|enzyme)\s+)?(?:activity|turnover|kcat)\b", re.I),
+    "tm": re.compile(r"\b(?:reduced|decreased|increased|improved)\s+(?:the\s+)?"
+                     r"(?:thermostability|thermal stability|melting temperature)\b", re.I),
+    "solubility": re.compile(r"\b(?:reduced|decreased|increased|improved)\s+(?:the\s+)?"
+                             r"(?:solubility|soluble expression)\b", re.I),
+}
 CONVERSION = re.compile(r"\b(?:convert\w*|conversion|cataly[sz]\w*|oxidi[sz]\w*|oxidation|reduc\w*|"
                         r"hydroly[sz]\w*|hydrolysis|deamin\w*|transform\w*)\b", re.I)
 FORMATION = re.compile(r"\b(?:produc\w*|form(?:s|ed|ation|ing)?|generat\w*|yield\w*|synthesi[sz]\w*|synthesis)\b", re.I)
@@ -243,6 +263,35 @@ def open_article(record, sync):
                 if result.strip():
                     return result, provider
     return "", ""
+
+
+@lru_cache(maxsize=16)
+def public_supplements(pmcid):
+    """Read text-bearing attachments from the linked Europe PMC article in memory."""
+    from .compatibility.inputs import pull_interactive
+
+    url = EPMC + f"{pmcid}/supplementaryFiles"
+    try:
+        body, _ = pull_interactive(url, "application/zip", max_bytes=10_000_000)
+        with ZipFile(BytesIO(body)) as archive:
+            result = []
+            for item in archive.infolist():
+                if item.is_dir() or item.file_size > 500_000 or len(result) >= 8:
+                    continue
+                extension = item.filename.rsplit(".", 1)[-1].casefold()
+                if extension not in {"txt", "csv", "tsv", "xml"}:
+                    continue
+                data = archive.read(item)
+                if extension == "xml":
+                    text = "\n".join(" ".join(node.itertext()) for node in ElementTree.fromstring(data).iter()
+                                     if node.tag in {"p", "table-wrap", "tr"})
+                else:
+                    text = data.decode("utf-8-sig", errors="replace")
+                if text.strip():
+                    result.append((item.filename, text))
+            return tuple(result)
+    except (OSError, ValueError, BadZipFile, ElementTree.ParseError, NotImplementedError, RuntimeError):
+        return ()
 
 
 def openalex_text(doi, sync):
@@ -647,6 +696,39 @@ def reported_variants(text, seed):
     return list(found.values())
 
 
+def experimental_variant_sites(text, seed, *, source, sides=(), exact_citation=False):
+    """Import explicit single-site experimental outcomes for a verified paper and reaction."""
+    accession = searchable(seed["accession"])
+    aliases = reference_names(seed) - {accession}
+    sequence = seed["sequence"]
+    for passage in re.split(r"(?<=[.!?。！？])\s+|[\n;；]+", text):
+        normalized = f" {searchable(passage)} "
+        if f" {accession} " not in normalized and not (
+            exact_citation and any(f" {alias} " in normalized for alias in aliases)
+        ):
+            continue
+        matches = list(VARIANT.finditer(passage))
+        if len(matches) != 1 or not TESTED_VARIANT.search(passage) or AMBIGUOUS_VARIANT.search(passage):
+            continue
+        variant, = matches
+        reference, number, substitute = variant.groups()
+        position = int(number)
+        if not 1 <= position <= len(sequence) or sequence[position - 1] != reference or reference == substitute:
+            continue
+        outcome = passage[variant.end():]
+        if LOSS_OF_ACTIVITY.search(outcome):
+            reaction_in_assay = bool(sides) and all(has_participants(normalized, side) for side in sides)
+            metric, mode = "kcat", "retain" if reaction_in_assay else "prioritize"
+        else:
+            metric = next((name for name, pattern in EXPERIMENTAL_OUTCOMES.items() if pattern.search(outcome)), None)
+            if metric is None:
+                continue
+            mode = "prioritize" if re.search(r"\b(?:reduced|decreased|impaired)\b", outcome, re.I) else "contextual"
+        yield {"position": position, "reference": reference, "reported_residue": substitute,
+               "metric": metric, "mode": mode, "evidence": "原始文献的单残基突变实验",
+               "evidence_source": source, "evidence_text": " ".join(passage.split()[:22])[:360]}
+
+
 def directed_passages(text):
     for sentence in re.split(r"(?<=[.!?。！？])\s+|[;；\n]+|\b(?:but|whereas|however)\b", text, flags=re.I):
         if UNCONFIRMED.search(sentence):
@@ -709,6 +791,12 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
     verified = set()
     indexed_details = {}
     sides = reaction_terms(step)
+    directions = set(step.get("required_rhea_directions") or ())
+    directional_citations = {("pmid", str(item["id"])) for reaction in seed.get("reactions", ())
+                             if directions.intersection([*reaction.get("rhea", ()),
+                                                         *reaction.get("physiological_rhea", ())])
+                             for item in reaction.get("evidence", ()) if item.get("source") == "PubMed"
+                             and item.get("evidenceCode") == "ECO:0000269" and item.get("id")}
     explicit_citations = {("pmid", str(item["id"])) for reaction in seed.get("reactions", ())
                           if set(reaction.get("rhea_master", ())) & set(step.get("rhea", ()))
                           for item in reaction.get("evidence", ())
@@ -846,6 +934,21 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
             f"{abstract}\n{body}", seed
         )):
             reviewed[-1]["reported_sites"] = variants
+        exact_citation = bool(directional_citations.intersection(ids))
+        if not patent and (seed.get("reference_sequence_check") or {}).get("status") != "sequence_version_mismatch" \
+                and (status in {"site_missing", "context_insufficient"}
+                           or status == "verified" and exact_citation):
+            outcome = list(experimental_variant_sites(f"{abstract}\n{body}", seed, sides=sides,
+                                                      source=source, exact_citation=exact_citation))
+            pmcid = record.get("pmcid") or ""
+            if not outcome and sync == QUERY_ONLY and exact_citation and record.get("isOpenAccess") == "Y" \
+                    and re.fullmatch(r"PMC\d+", pmcid):
+                for filename, text in public_supplements(pmcid):
+                    outcome.extend(experimental_variant_sites(text, seed, sides=sides,
+                                                              source=f"Europe PMC 补充材料 · {filename}",
+                                                              exact_citation=exact_citation))
+            if outcome:
+                reviewed[-1].update(verified_sites=outcome, status="verified")
         if status in MISSING_TEXT:
             missing_text.append((reviewed[-1], linked))
     indexed_texts = {} if sync == QUERY_ONLY else openaire_texts((row for row, _ in missing_text), sync)

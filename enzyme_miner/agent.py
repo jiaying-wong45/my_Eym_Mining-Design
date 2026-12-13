@@ -947,7 +947,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
         literature_step = {**step, "seed_records": seeds}
         if key in CASES and step.get("site_reference_accessions"):
             literature_step["case_literature_doi"] = CASES[key].get("doi")
-        if sync_literature == QUERY_ONLY:
+        if sync_literature == QUERY_ONLY and basis != "structure":
             advance(17, f"在线核对文献与参考位点 · {step['label']}")
         screen = prepare_sites(literature_step, goals, sync_literature, reference_basis=basis,
                                advisory_only=basis == "candidate", screening_goals=screening_goals,

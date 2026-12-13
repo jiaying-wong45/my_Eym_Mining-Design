@@ -25,7 +25,7 @@ from .mining_library import freeze_uniprot_library, manifest_receipt
 from .mining_ranking import DEFAULT_R7_RERANKER, RERANKERS, rank_mined_union
 from .mining_structure_review import review_structure
 from .mining_union import candidate_union
-from .sources import RAW, ROOT, digest, write_json
+from .sources import QUERY_ONLY, RAW, ROOT, digest, write_json
 
 
 CHANNELS = ("annotation", "reaction_similarity", "homology", "ezhit")
@@ -339,7 +339,10 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
             nonlocal public_result
             with lookup_lock:
                 if public_result is None:
-                    public_result = reaction_candidates(target["annotation_plan"][1][0], species)
+                    try:
+                        public_result = reaction_candidates(target["annotation_plan"][1][0], species)
+                    except CHANNEL_ERRORS as error:
+                        public_result = [], {"status": "incomplete", "reason": str(error)}
                 return public_result
 
         options.public_reaction_lookup = public_lookup
@@ -357,13 +360,67 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                                                "can_continue_partial": bool(target["annotation_plan"]),
                                                "equation": reaction["equation"], "rhea_direction": reaction["rhea_direction"]}])
     references = None
-    if review_references:
+    if review_references or candidate_lookup_online and target.get("annotation_plan"):
         try:
             local, db = library_context(CURRENT_LIBRARY)
             options.frozen_context = local, db
-            references = review_references(target["annotation_plan"], local, annotation_index(CURRENT_LIBRARY, db["sha256"]))
+            if review_references:
+                references = review_references(target["annotation_plan"], local, annotation_index(CURRENT_LIBRARY, db["sha256"]))
         except CHANNEL_ERRORS as error:
             references = {"status": "unavailable", "reason": str(error), "matched_accessions": []}
+    from .mining_evaluation import PROPERTIES, integrated_rank, prediction_rows, screen_candidates
+    from .online_proteins import curated_reference_examples, reference_examples, verify_reference_entry
+    from .residues import prepare_sites, sites_by_reference
+
+    plan = target.get("annotation_plan")
+    annotation_step = plan[1][0] if plan else None
+    examples = list((references or {}).get("examples", ()))
+    reference_basis = "provided" if examples else "database"
+    if emit:
+        emit("run_progress", "working", progress=12, message="先查找示例酶并核验文献关键位点")
+    if not examples and annotation_step and candidate_lookup_online:
+        if target.get("reaction_record") and (context := getattr(options, "frozen_context", None)):
+            try:
+                seeds, _ = frozen_reference_seeds(target["reaction_record"], *context, CURRENT_LIBRARY)
+                examples = reference_examples(seeds.values())
+            except CHANNEL_ERRORS:
+                pass
+        if not examples and (lookup := getattr(options, "public_reaction_lookup", None)):
+            records, _ = lookup()
+            examples = reference_examples(records)
+            target["merge_public_candidates"] = True
+    if examples and candidate_lookup_online:
+        from concurrent.futures import ThreadPoolExecutor
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            examples = list(pool.map(verify_reference_entry, examples))
+    literature = None
+    literature_mode = QUERY_ONLY if literature_lookup_online else False
+    if annotation_step and (examples or candidate_lookup_online):
+        try:
+            if examples:
+                literature = prepare_sites({**annotation_step, "seed_records": examples}, PROPERTIES,
+                                           literature_mode, reference_basis=reference_basis,
+                                           submitted_literature=submitted_literature)
+            if reference_basis == "database" and candidate_lookup_online and not sites_by_reference(literature):
+                if curated := curated_reference_examples(annotation_step, literature_mode, examples):
+                    families = {row["reference_families"] for row in curated}
+                    retained = [row for row in examples if row.get("reference_families") not in families]
+                    extra = prepare_sites({**annotation_step, "seed_records": curated}, PROPERTIES,
+                                          literature_mode, reference_basis=reference_basis,
+                                          submitted_literature=submitted_literature)
+                    examples = [*curated, *retained]
+                    retained_ids = {row["accession"] for row in retained}
+                    for field in ("references", "paper_review"):
+                        extra[field].extend(row for row in (literature or {}).get(field, ())
+                                            if row["accession"] in retained_ids)
+                    literature = extra
+        except CHANNEL_ERRORS as error:
+            literature = {}
+            if emit:
+                emit("literature_sites", "unavailable", reason=str(error))
+    if examples:
+        target["interactive_references"] = examples
     manifest = dispatch(options, config, {key: target}, options.output, emit=emit)
     if emit:
         emit("run_progress", "working", progress=82, message="合并候选并执行 R7 排序")
@@ -414,39 +471,20 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     mining = {"run_id": run_id, "artifact_directory": str(options.output.relative_to(ROOT)), "complete": manifest["complete"],
               "reaction": reaction, "channels": results, "union": union, "union_count": len(union),
               "species_filter": species, "r7_ranking": ranking, "structure_review": structure,
+              "reference_selection": {"basis": reference_basis, "status": "found" if examples else "unavailable",
+                                      "proteins": [{name: row.get(name) for name in (
+                                          "accession", "name", "organism", "evidence", "pubmed", "reference_families",
+                                          "version", "reference_sequence_check", "reference_source",
+                                      )} for row in examples]},
               "channel_execution": manifest.get("execution", "sequential")}
-    examples = (references or {}).get("examples", ())
-    from .mining_evaluation import PROPERTIES, integrated_rank, prediction_rows, screen_candidates
-
     if emit:
-        emit("run_progress", "working", progress=86, message="查询已有结构，与示例酶比对并核对文献关键位点")
-    annotation_step = results["annotation"].get("step")
-    reference_basis = "provided"
-    if candidate_lookup_online and not examples and annotation_step:
-        automatic = results["annotation"].get("experimental_references", [])
-        if not automatic and target.get("reaction_record"):
-            path = default_library(options, config, options.sources)
-            try:
-                local, database = getattr(options, "frozen_context", None) or library_context(path)
-                seeds, _ = frozen_reference_seeds(target["reaction_record"], local, database, path)
-                automatic = list(seeds.values())
-            except CHANNEL_ERRORS:
-                pass
-        if not automatic and public_result:
-            automatic = [{**row, "sequence_id": row["sequence_sha256"]} for row in public_result[0]
-                         if row["evidence"] == "A" and row["pubmed"]]
-            if not automatic:
-                automatic = [{**row, "sequence_id": row["sequence_sha256"]} for row in public_result[0]
-                             if row["evidence"] == "B" and row["exact_reaction_annotation"]]
-        if automatic:
-            examples = sorted(automatic, key=lambda row: (not row.get("pdb"), row["accession"]))[:3]
-            reference_basis = "database"
+        emit("run_progress", "working", progress=86, message="定位候选酶关键位点，再用三维结构比对复核")
     try:
         retained, screening = screen_candidates(union, examples, annotation_step, PROPERTIES,
                                                 submitted_literature=submitted_literature,
                                                 structure_lookup_online=candidate_lookup_online,
                                                 literature_lookup_online=literature_lookup_online,
-                                                reference_basis=reference_basis)
+                                                reference_basis=reference_basis, literature=literature)
     except CHANNEL_ERRORS as error:
         retained, screening = union, {"status": "failed", "reason": str(error), "excluded": [], "retained_count": len(union)}
     mining["screening"] = screening
@@ -732,7 +770,8 @@ def frozen_annotation_retrieval(target, library, database, path, *, online=False
                                           "match_types": ["exact_reaction_annotation" if exact else "full_ec_annotation"]})
     lookup = None
     experimental = []
-    if public_lookup and not any(row["exact_reaction_annotation"] for row in rows.values()):
+    if public_lookup and (target.get("merge_public_candidates")
+                          or not any(row["exact_reaction_annotation"] for row in rows.values())):
         public, lookup = public_lookup()
         for record in public:
             key = record["sequence_sha256"]
@@ -778,6 +817,7 @@ def frozen_reference_seeds(record, library, database, path):
         seeds.setdefault(key, {"accession": source["accession"], "sequence": library["proteins"][key]["sequence"],
                                "name": source.get("protein_name") or source["accession"],
                                "organism": source.get("organism", ""), "pdb": source.get("pdb", ()),
+                               "pfam": source.get("pfam"), "interpro": source.get("interpro"), "evidence": "A",
                                "sequence_id": key, "pubmed": pmids,
                                "sequence_sha256": key, "publication": f"https://pubmed.ncbi.nlm.nih.gov/{pmids[0]}/",
                                "provider": database, "catalytic_annotations": evidence})
@@ -1115,7 +1155,14 @@ def run_channel(args, config, cases=None):
         for key, target in cases.items():
             def search():
                 reference_query = None
-                if target.get("dynamic") and current and search_only:
+                if current and search_only and (examples := target.get("interactive_references")):
+                    seeds = {row["sequence_id"]: row for row in examples}
+                    profiles = {}
+                    for checksum, row in seeds.items():
+                        for profile in set(re.findall(r"PF\d{5}", str(row.get("pfam") or ""))):
+                            profiles.setdefault(profile, []).append(checksum)
+                    reference_query = {"scope": "references_selected_before_retrieval", "seeds": len(seeds)}
+                elif target.get("dynamic") and current and search_only:
                     seeds, profiles = frozen_reference_seeds(target["reaction_record"], library, database, lib_path)
                     reference_query = {"scope": "frozen_library", "cited_seeds": len(seeds)}
                     if not seeds and (lookup := getattr(args, "public_reaction_lookup", None)):

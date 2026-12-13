@@ -8,10 +8,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlencode
 
-from .literature_review import PATENT_URL, paper_ids, read_snapshot, review_counts, verify_papers
-from .seeds import passes_homology
+from .literature_review import PATENT_URL, online_literature_text, paper_ids, read_snapshot, review_counts, verify_papers
+from .seeds import UNIPROT_ID, align_to_seeds, passes_homology
 from .sources import EPMC, QUERY_ONLY, RAW, digest, fetch
-from .structures import EXPERIMENTAL_PDB
+from .structures import AMINO_ACIDS, EXPERIMENTAL_PDB
 
 PROFILES = json.loads(Path(__file__).with_name("residue_profiles.json").read_text(encoding="utf-8"))
 GOAL_TERMS = {
@@ -72,7 +72,7 @@ def paper_url(paper):
         return f"https://doi.org/{doi}"
     if pmid := paper.get("pmid"):
         return f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
-    return None
+    return paper.get("evidence_url")
 
 
 def literature_search(seed, profile, metric, sync):
@@ -184,7 +184,7 @@ def literature_links(screen):
 
 
 def experimental_sites(seed, step, metric):
-    if seed.get("taxonomy_id") not in ANNOTATION_TAXA or not seed.get("reviewed"):
+    if not seed.get("reviewed"):
         return []
     reaction_ids = set(step["rhea"])
     directions = set(step.get("required_rhea_directions") or ())
@@ -226,12 +226,93 @@ def experimental_sites(seed, step, metric):
         decrease = re.fullmatch(r"(?:more than )?(\d+)-fold decrease in catalytic activity\.?", detail)
         experimentally_important = catalytic or (decrease and int(decrease[1]) >= 10)
         matched_paper = next((pmid for pmid in papers if pmid in reaction_papers), None)
-        priority = rank_activity and experimentally_important and matched_paper
+        if seed.get("taxonomy_id") not in ANNOTATION_TAXA and not (directions and matched_paper):
+            continue
+        priority = experimentally_important and matched_paper and (rank_activity or bool(directions and catalytic))
         if position not in sites or priority:
             sites[position] = {"position": position, "reference": sequence[position - 1],
                                "mode": "prioritize" if priority else "contextual",
                                "pmid": matched_paper or papers[0], "evidence": evidence,
                                "requires_direction_check": True}
+    return list(sites.values())
+
+
+MCSA = "https://www.ebi.ac.uk/thornton-srv/m-csa/"
+
+
+def mcsa_reaction_entries(step, sync, **filters):
+    """Require exact ChEBI participants, stoichiometry and reaction direction."""
+    participants = step.get("rhea_participants") or ()
+    if (sync != QUERY_ONLY or not step.get("rhea_direction_id") or len(participants) != 2
+            or any(not side or any(not item.get("chebi") for item in side) for side in participants)):
+        return []
+
+    def counts(side, field):
+        result = Counter()
+        for item in side:
+            result[str(item[field]).removeprefix("CHEBI:")] += item["count"]
+        return result
+
+    expected = tuple(counts(side, "chebi") for side in participants)
+    query = urlencode({"format": "json", **filters})
+    try:
+        entries = json.loads(online_literature_text(MCSA + "api/entries/?" + query))["results"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    if not isinstance(entries, list):
+        return []
+    matched = []
+    for entry in entries:
+        if not entry.get("is_reference_uniprot_id"):
+            continue
+        reaction = entry.get("reaction") or {}
+        compounds = reaction.get("compounds", ())
+        try:
+            observed = tuple(counts((item for item in compounds if item.get("type") == role), "chebi_id")
+                             for role in ("reactant", "product"))
+        except (KeyError, TypeError):
+            continue
+        if observed == expected:
+            matched.append(entry)
+    return matched
+
+
+def mcsa_reference_accessions(step, sync):
+    codes = sorted({code for code in step.get("ec", ()) if re.fullmatch(r"(?:\d+\.){3}\d+", code)})
+    if not codes:
+        return []
+    entries = mcsa_reaction_entries(step, sync, **{"entries.reactions.ecs.codes": ",".join(codes)})
+    return list(dict.fromkeys(accession for entry in entries if entry.get("residues")
+                              and UNIPROT_ID.fullmatch(accession := entry.get("reference_uniprot_id") or "")))
+
+
+def mcsa_sites(seed, step, sync):
+    """Import curated reference residues for the same accession and directed chemistry."""
+    accession = seed["accession"]
+    if not UNIPROT_ID.fullmatch(accession) or (seed.get("reference_sequence_check") or {}).get("status") \
+            == "sequence_version_mismatch":
+        return []
+    entries = mcsa_reaction_entries(step, sync, **{"entries.proteins.sequences.uniprot_ids": accession})
+    sites = {}
+    for entry in entries:
+        if entry.get("reference_uniprot_id") != accession:
+            continue
+        reaction = entry["reaction"]
+        publications = [{"pmid": row.get("pubmed_id"), "doi": row.get("doi"), "title": row.get("title")}
+                        for mechanism in reaction.get("mechanisms", ()) for row in mechanism.get("references", ())
+                        if row.get("pubmed_id") or row.get("doi")]
+        for residue in entry.get("residues", ()):
+            for row in residue.get("residue_sequences", ()):
+                if row.get("uniprot_id") != accession or not row.get("is_reference"):
+                    continue
+                position = row.get("resid")
+                reference = AMINO_ACIDS.get(str(row.get("code")).upper())
+                if isinstance(position, int) and 1 <= position <= len(seed["sequence"]) \
+                        and seed["sequence"][position - 1] == reference:
+                    sites[position] = {"position": position, "reference": reference, "mode": "prioritize",
+                                       "evidence": "M-CSA 人工核验的催化位点",
+                                       "evidence_url": MCSA + f"entry/{entry['mcsa_id']}/",
+                                       "publications": publications}
     return list(sites.values())
 
 
@@ -272,6 +353,9 @@ def prepare_sites(step, goals, sync, *, reference_basis=None, advisory_only=Fals
                 sites = [{**site, "requires_direction_check": True} for site in sites]
             positions = {site["position"] for site in sites}
             sites.extend(site for site in experimental_sites(seed, step, metric) if site["position"] not in positions)
+            if metric == "kcat":
+                positions.update(site["position"] for site in sites)
+                sites.extend(site for site in mcsa_sites(seed, step, sync) if site["position"] not in positions)
             if advisory_only or (screening_goals is not None and metric not in screening_goals):
                 sites = [{**site, "mode": "contextual", "adverse": None}
                          if site["mode"] != "contextual" or "adverse" in site
@@ -312,6 +396,21 @@ def prepare_sites(step, goals, sync, *, reference_basis=None, advisory_only=Fals
                 site for site in entry["sites"] if not site.get("requires_direction_check")
                 or any((entry["accession"], identity) in checked_direction for identity in paper_ids(site))
             ]
+            sites = {site["position"]: site for site in entry["sites"]}
+            strength = {"contextual": 0, "prioritize": 1, "retain": 2}
+            for paper in paper_review:
+                if paper["accession"] != entry["accession"]:
+                    continue
+                for site in paper.get("verified_sites", ()):
+                    if site["metric"] != entry["metric"]:
+                        continue
+                    incoming = {**site, "pmid": paper.get("pmid"), "doi": paper.get("doi")}
+                    if advisory_only or screening_goals is not None and entry["metric"] not in screening_goals:
+                        incoming["mode"] = "contextual"
+                    previous = sites.get(site["position"])
+                    if previous is None or strength[incoming["mode"]] > strength[previous["mode"]]:
+                        sites[site["position"]] = incoming
+            entry["sites"] = list(sites.values())
     for entry in entries:
         for paper in entry["literature"]["papers"]:
             paper.pop("abstract", None)
@@ -432,6 +531,22 @@ def annotate_sequence_sites(row, seed, alignment, sites):
     }
 
 
+def assign_sequence_sites(row, references, rules):
+    """Use the best sequence-compatible reference before the three-dimensional review."""
+    if not rules:
+        return
+    length = len(row["sequence"])
+    comparable = {ref["accession"]: ref for ref in references
+                  if min(length, len(ref["sequence"])) >= 0.75 * max(length, len(ref["sequence"]))}
+    if not comparable:
+        return
+    alignment = align_to_seeds(row["sequence"], comparable.values(),
+                               {key: site_positions(rules.get(key, ())) for key in comparable})
+    accession = alignment["seed_accession"]
+    if passes_homology(alignment) and (sites := rules.get(accession)):
+        annotate_sequence_sites(row, comparable[accession], alignment, sites)
+
+
 def site_review_blocker(row, screen, search):
     alignment = screen.get("structure_alignment")
     if not alignment:
@@ -489,6 +604,8 @@ def review_structure_sites(row, search):
             "candidate_position": equivalent, "candidate_residue": residue,
             "ca_within_5_A": pair["close"] if pair else None, "close_neighbors": anchors,
         }
+        if pair and "candidate_plddt" in pair:
+            site["structure"]["candidate_plddt"] = pair["candidate_plddt"]
     counts = Counter(site["structure"]["status"] for site in screen["sites"])
     required = {site["structure"]["status"] for site in screen["sites"] if site["mode"] == "retain"}
     if not required:

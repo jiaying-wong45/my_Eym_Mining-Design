@@ -4,6 +4,7 @@ import csv
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from urllib.parse import urlencode
 
 from .benchmarks import fingerprint
@@ -55,9 +56,9 @@ def resolve_public_identifier(accession):
     raise ValueError(f"无法确认示例酶编号 {accession} 的唯一完整记录，请补充完整编号。")
 
 
-def query_protein_route(accession, url):
+def query_protein_route(accession, url, *, read=None):
     is_uniprot = bool(UNIPROT_ID.fullmatch(accession))
-    body, _ = pull(url, "application/json" if is_uniprot else "text/plain")
+    body, _ = (read or pull)(url, "application/json" if is_uniprot else "text/plain")
     if not is_uniprot:
         records = fasta_records(body)
         version = matching_version(accession, records)
@@ -79,6 +80,67 @@ def query_protein_route(accession, url):
                                                 for item in citation.get("citationCrossReferences", ())})
                                    and (links.get("DOI") or links.get("PubMed"))][:12]
     return row
+
+
+@lru_cache(maxsize=96)
+def reference_entry(accession):
+    return query_protein_route(accession, f"{UNIPROT}/{accession}.json", read=pull_interactive)
+
+
+def verify_reference_entry(row):
+    accession = row["accession"]
+    if not UNIPROT_ID.fullmatch(accession):
+        return row
+    try:
+        record = reference_entry(accession)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+        return {**row, "reference_sequence_check": {"status": "source_unavailable", "reason": str(error)}}
+    if record["sequence"] != row["sequence"]:
+        return {**row, "reference_sequence_check": {"status": "sequence_version_mismatch",
+                                                     "public_version": record.get("version")}}
+    enriched = {**record, **row}
+    for field in ("reactions", "active_sites", "experimental_site_annotations", "literature_citations", "version",
+                  "reviewed", "pdb", "alphafold", "pfam", "interpro", "taxonomy_id"):
+        if field in record:
+            enriched[field] = record[field]
+    enriched["reference_sequence_check"] = {"status": "exact_sequence", "public_version": record.get("version"),
+                                             "source": record.get("source")}
+    return enriched
+
+
+def reference_examples(rows):
+    """Prefer experimental evidence and keep distinct annotated families represented."""
+    direct = [row for row in rows if row.get("evidence") == "A" and (row.get("pubmed") or row.get("literature_source"))]
+    eligible = direct or [row for row in rows if row.get("evidence") == "B" and row.get("reviewed")
+                          and row.get("exact_reaction_annotation") and not row.get("opposite_direction_only")]
+    selected = {}
+    for row in sorted(eligible, key=lambda item: (not item.get("pdb"), item["accession"])):
+        key = row.get("sequence_id") or fingerprint(row["sequence"])
+        families = tuple(sorted(set(re.findall(r"PF\d{5}", str(row.get("pfam") or "")))))
+        if not families:
+            families = tuple(sorted(set(re.findall(r"IPR\d{6}", str(row.get("interpro") or "")))))
+        selected.setdefault(families, {**row, "sequence_id": key, "sequence_sha256": key,
+                                      "reference_families": families})
+    return list({row["sequence_id"]: row for row in selected.values()}.values())
+
+
+def curated_reference_examples(step, sync, existing):
+    """Find a directly curated reference for the reaction when chosen examples lack sites."""
+    from .residues import mcsa_reference_accessions, mcsa_sites
+
+    seen = {row["accession"] for row in existing}
+    references = []
+    for accession in mcsa_reference_accessions(step, sync):
+        if accession in seen:
+            continue
+        try:
+            row = verify_reference_entry(reference_entry(accession))
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            continue
+        if mcsa_sites(row, step, sync):
+            references.append({**row, "evidence": "B", "exact_reaction_annotation": True,
+                               "reference_source": "M-CSA"})
+    return reference_examples(references)
 
 
 def query_protein(accession):
