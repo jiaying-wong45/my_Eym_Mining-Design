@@ -13,8 +13,12 @@ from .sources import CASES, QUERY_ONLY, ROOT, write_json
 
 
 def show_progress(event):
-    if event["tool"] == "ezhit" and event["status"] == "monitor":
+    if event["tool"] != "ezhit":
+        return
+    if event["status"] == "monitor":
         print(f"CCI monitor URL: {event['url']}", flush=True)
+    elif event.get("message"):
+        print(event["message"], flush=True)
 
 
 def main():

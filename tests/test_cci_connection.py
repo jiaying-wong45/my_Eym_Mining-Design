@@ -1,15 +1,18 @@
 """Regression tests for CCI routing and local SSH authorization failures."""
 
 import json
+from hashlib import sha256
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tarfile
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
-from enzyme_miner import ezhit_remote
+from enzyme_miner import ezhit_remote, multichannel
+from enzyme_miner.sources import write_json
 from tools import cci_job
 
 
@@ -70,6 +73,162 @@ class CciConnectionTests(unittest.TestCase):
             route, = (root / ".cci-jobs").glob("*/route.json")
             self.assertEqual(json.loads(route.read_text())["route"], "cci")
 
+    def test_managed_ezhit_notifies_then_retries_the_same_manifest_on_transport_failure(self):
+        with TemporaryDirectory() as directory:
+            root, bundle, profile = self.ezhit_paths(directory)
+            events = []
+            library, queries = root / "library.json", root / "queries.json"
+
+            def launch(command, **kwargs):
+                events.append(("launch", list(command)))
+                worker = MagicMock()
+                if "--local-after-notice" in command:
+                    worker.stdout = ["CCI monitor URL: http://127.0.0.1:32100/\n",
+                                     "Verified GitHub result: https://example.test/result\n"]
+                    worker.wait.return_value = 0
+                else:
+                    worker.stdout = ["CCI_UNREACHABLE: Connection timed out\n"]
+                    worker.wait.return_value = 1
+                worker.__enter__.return_value = worker
+                return worker
+
+            def report(tool, status, **details):
+                events.append((status, details))
+
+            cpu = ["local-python", "--device", "cpu", "--output", str(bundle / "cci_result")]
+            with patch.object(ezhit_remote, "ROOT", root), patch.object(ezhit_remote.subprocess, "Popen", side_effect=launch):
+                code, result, _ = ezhit_remote.run_cci(profile, bundle, library, queries, bundle / "log", report,
+                                                        local_command=cpu)
+            self.assertEqual(code, 0)
+            self.assertEqual(result, bundle / "cci_result")
+            self.assertEqual([item[0] for item in events], ["launch", "cpu_fallback", "launch", "monitor"])
+            self.assertIn("Connection timed out", events[1][1]["message"])
+            self.assertEqual(events[2][1], [*events[0][1], "--local-after-notice"])
+            spec = json.loads((bundle / "cci_job.json").read_text(encoding="utf-8"))
+            self.assertEqual(spec["local"], cpu)
+            self.assertIn("cuda:0", spec["remote"])
+            self.assertEqual(json.loads((bundle / "launch_status.json").read_text())["status"], "published")
+
+    def test_managed_ezhit_does_not_treat_rejected_key_as_offline(self):
+        with TemporaryDirectory() as directory:
+            root, bundle, profile = self.ezhit_paths(directory)
+            with patch.object(ezhit_remote, "ROOT", root), patch.object(ezhit_remote.subprocess, "Popen") as launch:
+                worker = launch.return_value.__enter__.return_value
+                worker.stdout = ["CCI_SSH_AUTHORIZATION_REQUIRED: Permission denied (publickey)\n"]
+                worker.wait.return_value = 1
+                code, _, _ = ezhit_remote.run_cci(profile, bundle, root / "library", root / "query", bundle / "log",
+                                                  local_command=["local-python", "--device", "cpu"])
+            self.assertEqual(code, 1)
+            launch.assert_called_once()
+            self.assertNotIn("--local-after-notice", launch.call_args.args[0])
+
+    def test_managed_cpu_resume_uses_original_route_even_if_output_exists(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            spec = self.write_spec(root, resume_local=True)
+            (root / "result").mkdir()
+            self.write_route(root, spec, "local")
+            argv = ["cci_job", str(spec), "--project", str(root)]
+            with (patch.object(sys, "argv", argv), patch.object(cci_job, "ssh") as ssh,
+                  patch.object(cci_job, "process_local") as local):
+                cci_job.main()
+            local.assert_called_once()
+            ssh.assert_not_called()
+
+    def test_cpu_worker_reports_progress_and_only_publishes_after_completion(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            target, folder = root / "result", root / "job"
+            target.mkdir()
+            folder.mkdir()
+            page = folder / "monitor.html"
+            worker = (
+                "import json, os\n"
+                "from pathlib import Path\n"
+                "Path(os.environ['CCI_PROGRESS_FILE']).write_text(json.dumps({'completed': 1, 'total': 1}))\n"
+                "Path('result/status.json').write_text(json.dumps({'complete': True}))\n"
+                "print('worker finished')\n"
+            )
+            spec = {"local": [sys.executable, "-c", worker]}
+            with patch.object(cci_job, "serve_monitor"), patch.object(cci_job, "finish_publication") as publish:
+                cci_job.process_local(root, target, folder, "task", spec, page)
+            state = json.loads((folder / "route.json").read_text(encoding="utf-8"))
+            self.assertEqual(state["route"], "local")
+            self.assertTrue(state["complete"])
+            self.assertEqual(json.loads(state["monitor_view"]["progress"]), {"completed": 1, "total": 1})
+            self.assertIn("worker finished", state["monitor_view"]["log"])
+            publish.assert_called_once_with(root, target, folder, "task", spec, page)
+
+    def test_submitted_remote_route_cannot_start_cpu_on_retry(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            spec = self.write_spec(root, resume_local=True)
+            self.write_route(root, spec, "cci")
+            argv = ["cci_job", str(spec), "--project", str(root), "--local-after-notice"]
+            with (patch.object(sys, "argv", argv), patch.object(cci_job, "require_ssh_alias"),
+                  patch.object(cci_job, "process_local") as local, patch.object(cci_job, "process_remote") as remote,
+                  patch.object(cci_job, "serve_monitor"), patch.object(cci_job, "finish_publication")):
+                cci_job.main()
+            remote.assert_called_once()
+            local.assert_not_called()
+
+    def test_interactive_ezhit_cache_miss_runs_launcher_then_reads_verified_scores(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            options = multichannel.agent_options(root / "output", False)
+            self.assertTrue(options.search_only)
+            self.assertTrue(options.infer_missing_ezhit)
+            options.score_cache = root / "cache"
+            options.ezhit = root / "model"
+            library = {"proteins": {"sample": {}}}
+
+            def launch(profile, bundle, lib_path, query_path, log, report, *, local_command):
+                target = bundle / "cci_result"
+                self.assertEqual(local_command[local_command.index("--device") + 1], "cpu")
+                self.assertEqual(local_command[local_command.index("--output") + 1], str(target))
+                self.assertEqual(json.loads(query_path.read_text(encoding="utf-8"))[0]["id"], "test")
+                write_json(target / "status.json", {"complete": True, "full_length_scored": 1, "failed": 0,
+                                                     "config": {"device": "cuda:0"}})
+                write_json(target / "resume_validation.json", {})
+                write_json(bundle / "cci_job.json", {"output": str(target)})
+                write_json(bundle / "launch_status.json", {"status": "published"})
+                return 0, target, bundle / "monitor.html"
+
+            query = {"id": "test", "reaction_smiles": "CCO>>CC=O"}
+            with (patch.dict(os.environ, {"ENZYME_MINER_EZHIT_CACHE_ONLY": "0"}),
+                  patch.object(ezhit_remote, "configured_profile", return_value=root / "profile"),
+                  patch.object(ezhit_remote, "run_cci", side_effect=launch) as run,
+                  patch("enzyme_miner.mining_ezhit_cache.reuse_full_scores",
+                        return_value={"evaluated": 1, "complete": True}) as validate):
+                first = multichannel.score_new_reaction(options, library, root / "lib", "unique-test-input", query,
+                                                        root / "output", 0.5)
+                second = multichannel.score_new_reaction(options, library, root / "lib", "unique-test-input", query,
+                                                         root / "output", 0.5)
+                run.assert_called_once()
+                receipt, = options.score_cache.glob("*/launch_status.json")
+                receipt.unlink()
+                recovered = multichannel.score_new_reaction(options, library, root / "lib", "unique-test-input", query,
+                                                             root / "output", 0.5)
+            self.assertEqual(first["device"], "cuda:0")
+            self.assertTrue(first["prediction_executed"])
+            self.assertEqual(second["device"], "cuda:0")
+            self.assertEqual(recovered["predictions_computed_this_run"], 0)
+            self.assertEqual(run.call_count, 2)
+            self.assertEqual(validate.call_count, 3)
+
+    def test_below_threshold_lead_respects_the_requested_species(self):
+        with TemporaryDirectory() as directory:
+            output = Path(directory)
+            write_json(output / "scores.json", {"a": {"probability": 0.4}, "b": {"probability": 0.3}})
+            proteins = {"a": {"sequence_id": "a", "records": [{"organism": "other species"}]},
+                        "b": {"sequence_id": "b", "records": [{"organism": "selected species"}]}}
+            original = {"evaluated": 2, "candidates": []}
+            result = multichannel.keep_best_unconfirmed_ezhit(original, {"proteins": proteins}, output, "selected species")
+            lead, = result["candidates"]
+            self.assertEqual(lead["sequence_id"], "b")
+            self.assertTrue(lead["evidence"]["below_minimum_probability"])
+            self.assertEqual(result["exploratory_candidate_count"], 1)
+
     def test_ssh_key_error_is_distinct_from_transport_timeout(self):
         for reason in ("Permission denied (publickey).", "Host key verification failed."):
             with self.subTest(reason=reason), self.assertRaises(cci_job.LocalSSHError):
@@ -97,7 +256,25 @@ class CciConnectionTests(unittest.TestCase):
             self.assertEqual((target / "status.json").read_bytes(), (source / "status.json").read_bytes())
 
     @staticmethod
-    def write_spec(root):
+    def write_spec(root, **options):
         spec = root / "job.json"
-        spec.write_text(json.dumps({"output": "result", "local": ["cpu"], "remote": ["gpu"]}), encoding="utf-8")
+        spec.write_text(json.dumps({"output": "result", "local": ["cpu"], "remote": ["gpu"], **options}),
+                        encoding="utf-8")
         return spec
+
+    @staticmethod
+    def write_route(root, spec, route):
+        signature = [json.loads(spec.read_text()), cci_job.HOST, []]
+        task = sha256(json.dumps(signature, sort_keys=True).encode()).hexdigest()
+        folder = root / ".cci-jobs" / task
+        folder.mkdir(parents=True)
+        cci_job.save_state(folder, route=route, complete=False)
+
+    @staticmethod
+    def ezhit_paths(directory):
+        root = Path(directory)
+        bundle = root / "work"
+        bundle.mkdir()
+        profile = root / "profile.json"
+        profile.write_text(json.dumps({"python": "/python", "model": "/model", "weight_cache": "/weights"}))
+        return root, bundle, profile

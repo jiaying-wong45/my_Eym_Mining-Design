@@ -19,8 +19,13 @@ def configured_profile():
     return selected if selected.is_file() else None
 
 
-def run_cci(profile, bundle, library, queries, log, report=None, *, reuse_full=None):
-    """Use the same job manifest on retry and keep the returned score bundle intact."""
+def prepare_cci_manifest(profile, bundle, library, queries, *, reuse_full=None, local_command=None):
+    """Freeze the inputs and both device commands before the first launch."""
+    manifest = bundle / "cci_job.json"
+    if manifest.is_file() and reuse_full is None:
+        return manifest
+    if profile is None:
+        raise ValueError("没有配置 EzHit 所需的 CCI 模型环境。")
     options = read_json(profile)
     required = ("python", "model", "weight_cache")
     for key in required:
@@ -33,8 +38,6 @@ def run_cci(profile, bundle, library, queries, log, report=None, *, reuse_full=N
     library_name, query_name = relative(library), relative(queries)
     result = bundle / "cci_result"
     destination = relative(result)
-    monitor = bundle / "monitor.html"
-    manifest = bundle / "cci_job.json"
     code = bundle / "worker_source"
     command = ["env", f"PYTHONPATH={relative(code)}", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1",
                options["python"], "-u", "-m", "enzyme_miner.ezhit_full_worker", "--device", "cuda:0",
@@ -57,21 +60,76 @@ def run_cci(profile, bundle, library, queries, log, report=None, *, reuse_full=N
             frozen.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, frozen)
             sources.append(relative(frozen))
-        write_json(manifest, {"inputs": [*inputs, *sources], "output": destination, "remote": command,
-                          "local": ["python", "-c", "raise SystemExit('Use the configured agent CPU backend')"],
-                          "publish": {"directory": f"results/ezhit_agent_runs/{bundle.name}",
-                                      "files": ["status.json", "resume_validation.json", "scores.sqlite3", "batches.json",
-                                                "run_config.json", "fusion.tsv", "checkpoints.tsv", "per_protein.tsv", *reuse_artifacts]}})
+        spec = {"inputs": [*inputs, *sources], "output": destination, "remote": command,
+                "local": local_command or ["python", "-c", "raise SystemExit('No CPU worker in this manifest')"],
+                "publish": {"directory": f"results/ezhit_agent_runs/{bundle.name}",
+                            "files": ["status.json", "resume_validation.json", "scores.sqlite3", "batches.json",
+                                      "run_config.json", "fusion.tsv", "checkpoints.tsv", "per_protein.tsv", *reuse_artifacts]}}
+        if local_command:
+            spec["resume_local"] = True
+        write_json(manifest, spec)
     elif reuse_full is not None and command != read_json(manifest)["remote"]:
         raise ValueError("CCI resume must use the original scoring and reuse inputs")
+    return manifest
+
+
+def run_cci(profile, bundle, library, queries, log, report=None, *, reuse_full=None, local_command=None):
+    """Resume an existing route or allow a notified CPU fallback before remote submission."""
+    manifest = prepare_cci_manifest(profile, bundle, library, queries, reuse_full=reuse_full, local_command=local_command)
+    spec = read_json(manifest)
+    result = ROOT / spec["output"]
+    monitor = bundle / "monitor.html"
+    receipt = bundle / "launch_status.json"
     environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "Never", "PYTHONIOENCODING": "utf-8"}
+    environment.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
     launch = [sys.executable, "-u", str(ROOT / "tools" / "cci_job.py"), str(manifest), "--monitor-page", str(monitor)]
-    with log.open("a", encoding="utf-8", buffering=1) as stream:
-        with subprocess.Popen(launch, cwd=ROOT, env=environment, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                              text=True, encoding="utf-8", errors="replace") as worker:
+    if local_command or spec.get("resume_local"):
+        launch.append("--wait-for-dispatch")
+
+    def notify(state, **details):
+        if report:
+            report("ezhit", state, **details)
+        elif message := details.get("message"):
+            print(message, flush=True)
+        elif url := details.get("url"):
+            print(f"EzHit 实时进度 {url}", flush=True)
+
+    def invoke(stream, options):
+        state = {}
+        with subprocess.Popen([*launch, *options], cwd=ROOT, env=environment, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace") as worker:
             for line in worker.stdout:
                 stream.write(line)
-                if report and (match := re.fullmatch(r"CCI monitor URL: (http://127\.0\.0\.1:\d+/)", line.strip())):
-                    report("ezhit", "monitor", url=match[1])
+                line = line.strip()
+                if match := re.fullmatch(r"CCI monitor URL: (http://127\.0\.0\.1:\d+/)", line):
+                    url = match[1]
+                    write_json(bundle / "live_monitor.json", {"url": url})
+                    notify("monitor", url=url)
+                elif line.startswith("CCI_UNREACHABLE:"):
+                    state.update(status="unreachable", reason=line.partition(":")[2].strip())
+                elif line.startswith(("CCI_SSH_AUTHORIZATION_REQUIRED:", "CCI_GPU_CHECK_FAILED:", "CCI job exited",
+                                      "Local CPU task incomplete")):
+                    state.update(status="failed", reason=line)
+                elif line.startswith("Results saved locally. GitHub publication pending:"):
+                    state.update(status="publication_pending", reason=line.partition(":")[2].strip())
+                    notify("publication_pending", message="EzHit 分数已保存在本地，GitHub 同步待重试。")
+                elif line.startswith("Verified GitHub result: "):
+                    state.update(status="published", publication_url=line.split(": ", 1)[1])
+                elif line.startswith("CCI dispatch queue:"):
+                    notify("queued", message="EzHit 正在等待前一个 CCI 任务释放执行入口。")
+                elif line.startswith(("CCI connection interrupted.", "CCI completed. Waiting to retry result download.")):
+                    notify("reconnecting", message="CCI 连接中断，正在接续原任务并等待回传。")
+                elif line.startswith("CCI unreachable. Using the notified local CPU fallback:"):
+                    notify("cpu_running", message="再次连接 CCI 失败，已开始本机 CPU 推理。")
             returncode = worker.wait()
+        state["returncode"] = returncode
+        write_json(receipt, state)
+        return returncode, state
+
+    with log.open("a", encoding="utf-8", buffering=1) as stream:
+        (bundle / "live_monitor.json").unlink(missing_ok=True)
+        returncode, state = invoke(stream, [])
+        if returncode and state.get("status") == "unreachable" and spec.get("resume_local"):
+            notify("cpu_fallback", message=f"CCI 连接失败（{state['reason']}）。将重新检查连接；仍无法连接时，改用本机 CPU 计算 EzHit。")
+            returncode, _ = invoke(stream, ["--local-after-notice"])
     return returncode, result, monitor

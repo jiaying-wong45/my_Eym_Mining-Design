@@ -2,7 +2,9 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import contextmanager, ExitStack
 from copy import copy
+import errno
 import gzip
 from datetime import datetime, timezone
 import json
@@ -13,7 +15,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
-from time import perf_counter
+from time import perf_counter, sleep
 from uuid import uuid4
 
 from .benchmarks import fingerprint
@@ -69,6 +71,7 @@ def agent_options(output, online):
     return argparse.Namespace(
         output=output, channel="all", sources=ROOT / "data" / "phase3_multispecies", online=online, refresh=False,
         drfp_index=None, library=None, legacy_drfp=False, strict_library=True, ezhit_mode="verified-full", search_only=True,
+        infer_missing_ezhit=True,
         ezhit_results=None, ezhit_inputs=None, prepare_declared_references=True, rebuild_index=False,
         mmseqs=Path(os.environ.get("ENZYME_MINER_MMSEQS", mmseqs)),
         hmmer_deps=tools / "sequence_audit_sources" / "deps",
@@ -587,9 +590,37 @@ def independently_cited_seeds(record, source, *, refresh, online=True):
     return references, {key: value for key, value in response.items() if key != "records"}
 
 
+@contextmanager
+def wait_for_ezhit_request(bundle, report):
+    from .ezhit_full_worker import exclusive
+
+    notified, monitor_url = False, None
+    with ExitStack() as acquired:
+        while True:
+            try:
+                acquired.enter_context(exclusive(bundle / "request.lock"))
+                break
+            except OSError as error:
+                if error.errno not in {errno.EACCES, errno.EAGAIN, errno.EDEADLK} or getattr(error, "winerror", None) == 5:
+                    raise
+                if report:
+                    if not notified:
+                        report("ezhit", "queued", message="同一反应的 EzHit 任务正在运行，本次将复用它的结果。")
+                        notified = True
+                    metadata = bundle / "live_monitor.json"
+                    try:
+                        url = read_json(metadata).get("url") or ""
+                    except FileNotFoundError:
+                        url = ""
+                    if url != monitor_url and re.fullmatch(r"http://127\.0\.0\.1:\d+/", url):
+                        report("ezhit", "monitor", url=url)
+                        monitor_url = url
+                sleep(2)
+        yield
+
+
 def score_new_reaction(args, library, library_path, library_hash, query, output, minimum):
     """Use the full-length scorer only for a new input with no verified run."""
-    from .ezhit_full_worker import exclusive
     from .ezhit_remote import configured_profile, run_cci
     from .mining_ezhit_cache import reuse_full_scores
     from .mining_ezhit_expansion import locate_archive
@@ -599,76 +630,117 @@ def score_new_reaction(args, library, library_path, library_hash, query, output,
                                         "native_full_fp32_author_reaction_v1"], sort_keys=True))
     bundle = getattr(args, "score_cache", AGENT_WORK / "ezhit_checkpoints") / signature
     remote_result = bundle / "cci_result"
-    public_archive = locate_archive(signature, remote_result)
-    if public_archive is not None:
-        return reuse_full_scores(library, query, output, public_archive, {}, minimum,
-                                 expected_library_hash=library_hash, require_feature_versions=True)
-    if getattr(args, "search_only", False):
-        return unavailable("这个反应暂无可复用的 EzHit 全库分数。本次使用现有检索证据。")
-    bundle.mkdir(parents=True, exist_ok=True)
-    profile = configured_profile() if getattr(args, "strict_library", False) else None
     marker = "resume_validation.json"
-    if (remote_result / marker).is_file():
-        result_dir = remote_result
-    elif (bundle / marker).is_file() and (not profile or read_json(bundle / "status.json")["complete"]):
-        result_dir = bundle
-    else:
-        result_dir = remote_result if profile else bundle
-    status_path = result_dir / "status.json"
-    seal = result_dir / marker
-    monitor = bundle / "monitor.html" if profile or result_dir == remote_result else None
+    manifest = bundle / "cci_job.json"
+    launch_receipt = bundle / "launch_status.json"
     log = bundle / "inference.log"
-    locked = False
-    try:
-        with exclusive(bundle / "request.lock"):
-            locked = True
-            before = read_json(status_path)["full_length_scored"] if status_path.is_file() else 0
-            executed = before != len(library["proteins"]) or not seal.is_file()
-            if executed:
-                if os.environ.get("ENZYME_MINER_EZHIT_CACHE_ONLY") == "1":
-                    return unavailable("缓存验收模式下未找到该反应与蛋白库的完整 EzHit 评分。")
-                if not profile and (bundle / "cci_job.json").is_file() and not seal.is_file():
-                    return unavailable("已有此反应的 CCI 任务记录，需要恢复 CCI 配置后继续跟踪原任务。")
-                query_path = bundle / "queries.json"
-                write_json(query_path, [query])
-                if profile:
-                    returncode, _, _ = run_cci(profile, bundle, library_path, query_path, log, getattr(args, "report", None))
-                else:
-                    returncode = run_local_ezhit(args, library_path, query_path, bundle, log)
-                if returncode != 0 and not seal.is_file():
-                    return {**unavailable(f"EzHit 运行未完成（退出码 {returncode}）。详见 {log}"),
-                            "status": "incomplete", "prediction_attempted": True,
-                            "library_sequences": len(library["proteins"]), "monitor": str(monitor) if monitor else None}
-            result = reuse_full_scores(library, query, output, result_dir, {}, minimum, allow_incomplete=True,
-                                       expected_library_hash=library_hash, require_feature_versions=True)
-            final = read_json(status_path)
-    except (BlockingIOError, PermissionError):
-        if locked:
-            raise
-        return {**unavailable("同一反应、蛋白库和模型的 EzHit 任务正在运行。"), "status": "running",
-                "monitor": str(monitor) if monitor else None}
+    report = getattr(args, "report", None)
+    managed = getattr(args, "infer_missing_ezhit", False)
+    cache_only = (os.environ.get("ENZYME_MINER_EZHIT_CACHE_ONLY") == "1"
+                  or getattr(args, "search_only", False) and not managed)
+
+    def complete_archive():
+        for path in (locate_archive(signature, remote_result), locate_archive(signature), bundle):
+            if path and (path / marker).is_file() and (path / "status.json").is_file() \
+                    and read_json(path / "status.json")["complete"]:
+                return path
+        return None
+
+    def receipt():
+        return read_json(launch_receipt) if launch_receipt.is_file() else {}
+
+    def needs_publication(path):
+        state = receipt().get("status")
+        return state == "publication_pending" or (path == remote_result and manifest.is_file() and state != "published")
+
+    def reuse(path):
+        result = reuse_full_scores(library, query, output, path, {}, minimum,
+                                   expected_library_hash=library_hash, require_feature_versions=True)
+        return {**result, "device": read_json(path / "status.json")["config"]["device"],
+                "publication_url": receipt().get("publication_url")}
+
+    if (archive := complete_archive()) and (cache_only or not needs_publication(archive)):
+        return reuse(archive)
+    if cache_only:
+        return unavailable("缓存验收模式下未找到该反应与蛋白库的完整 EzHit 评分。")
+    bundle.mkdir(parents=True, exist_ok=True)
+    profile = configured_profile() if managed or getattr(args, "strict_library", False) else None
+    with wait_for_ezhit_request(bundle, report):
+        if (archive := complete_archive()) and not needs_publication(archive):
+            return reuse(archive)
+        if managed and not profile and not manifest.is_file():
+            return {**unavailable("本机缺少 CCI 的 EzHit 模型配置，无法启动此反应的推理。"), "status": "incomplete"}
+        query_path = bundle / "queries.json"
+        if not query_path.is_file():
+            write_json(query_path, [query])
+        use_launcher = bool(profile or manifest.is_file())
+        result_dir = remote_result if use_launcher else bundle
+        status_path = result_dir / "status.json"
+        before = read_json(status_path)["full_length_scored"] if status_path.is_file() else 0
+        monitor = None
+        if use_launcher:
+            cpu = local_ezhit_command(args, library_path, query_path, remote_result, device="cpu") if managed else None
+            returncode, result_dir, monitor = run_cci(profile, bundle, library_path, query_path, log, report,
+                                                       local_command=cpu)
+            status_path = result_dir / "status.json"
+        else:
+            returncode = run_local_ezhit(args, library_path, query_path, result_dir, log)
+        launch = receipt()
+        if not (result_dir / marker).is_file():
+            reason = launch.get("reason") or f"EzHit 运行未完成（退出码 {returncode}）。"
+            return {**unavailable(f"{reason} 日志：{log}"), "status": "incomplete", "prediction_attempted": True,
+                    "library_sequences": len(library["proteins"]), "monitor": str(monitor) if monitor else None}
+        result = reuse_full_scores(library, query, output, result_dir, {}, minimum, allow_incomplete=True,
+                                   expected_library_hash=library_hash, require_feature_versions=True)
+        final = read_json(status_path)
     new = max(0, final["full_length_scored"] - before)
     return {**result, "prediction_executed": new > 0, "prediction_reused": result["evaluated"] - new,
             "predictions_computed_this_run": new, "worker_status": str(status_path),
             "inference_log": str(log), "monitor": str(monitor) if monitor else None,
-            "worker_terminal_failures": final["failed"], "device": final["config"]["device"]}
+            "worker_terminal_failures": final["failed"], "device": final["config"]["device"],
+            "publication_url": launch.get("publication_url"),
+            "publication_pending": launch.get("status") == "publication_pending",
+            "error": launch.get("reason") if returncode else None}
+
+
+def local_ezhit_command(args, library_path, query_path, bundle, *, device):
+    command = [str(args.ezhit_python.resolve()), "-u", "-m", "enzyme_miner.ezhit_full_worker",
+               "--library", str(library_path.resolve()), "--query-file", str(query_path),
+               "--model", str(args.ezhit.resolve()), "--output", str(bundle), "--dependencies",
+               str(ROOT / "data" / "tools" / "sequence_audit_sources" / "deps"), "--device", device, "--seal",
+               "--agent-contract"]
+    weight_cache = args.ezhit / "prott5_cpu_float32"
+    if weight_cache.is_dir():
+        command.extend(("--weight-cache", str(weight_cache.resolve())))
+    return command
 
 
 def run_local_ezhit(args, library_path, query_path, bundle, log):
     if not args.ezhit_python.is_file():
         raise ValueError("本机缺少项目管理的 EzHit 模型环境，也没有配置 CCI 模型环境。")
-    command = [str(args.ezhit_python.resolve()), "-u", "-m", "enzyme_miner.ezhit_full_worker",
-               "--library", str(library_path.resolve()), "--query-file", str(query_path),
-               "--model", str(args.ezhit.resolve()), "--output", str(bundle), "--dependencies",
-               str(ROOT / "data" / "tools" / "sequence_audit_sources" / "deps"), "--device", args.device, "--seal",
-               "--agent-contract"]
-    weight_cache = args.ezhit / "prott5_cpu_float32"
-    if weight_cache.is_dir():
-        command.extend(("--weight-cache", str(weight_cache.resolve())))
+    command = local_ezhit_command(args, library_path, query_path, bundle, device=args.device)
     environment = {**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}
     with log.open("ab") as stream:
         return subprocess.run(command, cwd=ROOT, env=environment, stdout=stream, stderr=subprocess.STDOUT,
                               check=False).returncode
+
+
+def keep_best_unconfirmed_ezhit(result, library, output, species):
+    """Keep an exploratory lead when the scored target pool has no hit above the cutoff."""
+    species = species.casefold().strip()
+
+    def eligible(protein):
+        return not species or any(matching_taxon(record, species) for record in protein.get("records", ()))
+
+    if not result.get("evaluated") or any(eligible(row) for row in result["candidates"]):
+        return result
+    scores = read_json(output / "scores.json")
+    best = min((key for key in scores if eligible(library["proteins"][key])),
+               key=lambda key: (-scores[key]["probability"], key), default=None)
+    if best is None:
+        return {**result, "no_candidates_reason": "no_scored_sequences_for_requested_species"}
+    lead = {**library["proteins"][best], "evidence": {**scores[best], "below_minimum_probability": True}}
+    return {**result, "candidates": [*result["candidates"], lead], "exploratory_candidate_count": 1}
 
 
 def default_library(args, config, source):
@@ -1081,7 +1153,10 @@ def run_channel(args, config, cases=None):
                 query = {"id": key, "reaction_smiles": target["reaction_smiles"]}
                 if args.ezhit_results:
                     return reuse_full_scores(library, query, output, bundle, cache, minimum)
-                return score_new_reaction(args, library, lib_path, library_hash, query, output, minimum)
+                scores = score_new_reaction(args, library, lib_path, library_hash, query, output, minimum)
+                if getattr(args, "infer_missing_ezhit", False):
+                    scores = keep_best_unconfirmed_ezhit(scores, library, output, target["annotation_species"])
+                return scores
 
             store_channel(work, "ezhit", key, search, database=database)
         return

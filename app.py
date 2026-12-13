@@ -606,6 +606,17 @@ def show_multichannel(mining, *, username, options):
                     "rhea_direction": reaction.get("rhea_direction")}
             show_followup(username, options, "pending_reactions", [step], None, mining["run_id"])
 
+    ezhit = mining.get("channels", {}).get("ezhit", {})
+    if error := ezhit.get("error"):
+        if "CCI_SSH_AUTHORIZATION_REQUIRED" in error and "permission denied" in error.casefold():
+            st.warning("EzHit 的 CCI 服务器拒绝了当前 SSH 凭据。请在 CCI 账号上授权本机公钥后重试。")
+        else:
+            st.warning(f"EzHit · {error}")
+    if ezhit.get("exploratory_candidate_count"):
+        st.caption("EzHit 保留了一条低于分数阈值的探索性候选。")
+    if url := ezhit.get("publication_url"):
+        st.link_button("查看已核验的 EzHit 评分", url)
+
     submitted = mining.get("submitted_reference_review") or {}
     for item in submitted.get("unresolved", ()):
         st.warning(f"示例酶 {item['submitted']} · {item['reason']}")
@@ -714,6 +725,8 @@ def show_mining_candidate_details(mining, rows, examples):
                   "结构参考酶": structure.get("reference_accession"),
                   "TM-score": structure.get("tm_score"), "RMSD (Å)": structure.get("rmsd_A"),
                   "文献关键位点": sites.get(row.get("literature_site_status"), "待核对")}
+        if any(hit.get("below_minimum_probability") for hit in row.get("channel_evidence", {}).get("ezhit", ())):
+            detail["EzHit"] = "低于阈值 · 探索性候选"
         if predictions:
             detail.update(display_values(row))
         records.append(detail)
@@ -1249,6 +1262,10 @@ def analyze_task(options, materials, *, prediction_checkpoint=None, prediction_s
             elif tool in MINING_CHANNELS and state == "monitor":
                 status.link_button("打开任务实时进度", event["url"])
                 continue
+            elif tool == "ezhit" and state in {"cpu_fallback", "cpu_running", "queued", "reconnecting", "publication_pending"}:
+                current = event["message"]
+                if state in {"cpu_fallback", "publication_pending"}:
+                    status.warning(current)
             elif tool in MINING_CHANNELS:
                 if tool not in running_channels:
                     continue

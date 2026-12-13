@@ -3,6 +3,7 @@
 import argparse
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
+import errno
 from hashlib import file_digest, sha256
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -97,20 +98,31 @@ def project_path(root, raw):
 
 
 @contextmanager
-def lock(path):
+def lock(path, *, wait=False):
     with path.open("a+b") as handle:
         if handle.tell() == 0:
             handle.write(b"\0")
             handle.flush()
         handle.seek(0)
-        if os.name == "nt":
-            import msvcrt
+        notified = False
+        while True:
+            try:
+                if os.name == "nt":
+                    import msvcrt
 
-            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
-        else:
-            import fcntl
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
 
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except OSError as error:
+                if not wait or error.errno not in {errno.EACCES, errno.EAGAIN, errno.EDEADLK}:
+                    raise
+                if not notified:
+                    print("CCI dispatch queue: waiting for the current job", flush=True)
+                    notified = True
+                time.sleep(3)
         yield
 
 
@@ -126,19 +138,19 @@ def finish_publication(root, target, folder, task, spec, page):
     view = state.get("monitor_view", {})
     if not publication:
         print(f"Publishing verified results to GitHub: {target}", flush=True)
-        if state["route"] == "cci" and page.is_file():
-            render_monitor(page, "已回传，正在同步到 GitHub", detail=str(target), **view)
+        if page.is_file():
+            render_monitor(page, "结果已校验，正在同步到 GitHub", detail=str(target), **view)
         try:
             publication = publish_results(root, target, folder, task, spec.get("publish", {}))
         except (OSError, ValueError, subprocess.SubprocessError) as error:
-            if state["route"] == "cci" and page.is_file():
-                render_monitor(page, "已回传，等待 GitHub 同步", detail=str(error), finished=True, **view)
+            if page.is_file():
+                render_monitor(page, "结果已校验，等待 GitHub 同步", detail=str(error), finished=True, **view)
             raise SystemExit(f"Results saved locally. GitHub publication pending: {error}\n"
                              "Rerun the same job specification to retry publication only.") from error
         save_state(folder, **{**state, "publication": publication})
     print(f"Verified GitHub result: {publication['url']}", flush=True)
-    if state["route"] == "cci" and page.is_file():
-        render_monitor(page, "已回传并同步到 GitHub", detail=str(target),
+    if page.is_file():
+        render_monitor(page, "结果已校验并同步到 GitHub", detail=str(target),
                        publication_url=publication["url"], finished=True, **view)
 
 
@@ -172,7 +184,7 @@ pre {{ white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.5 ui-monospace,
 .muted {{ color:#a9b9cc }}
 </style></head>
 <body><main><h1>CCI 任务监控</h1><p class="state">{escape(state)}</p>
-<p>{escape(detail)}</p><section>{update}<h2>GPU</h2>{escape(gpu or "等待服务器状态")}</section>
+<p>{escape(detail)}</p><section>{update}<h2>计算设备</h2>{escape(gpu or "等待服务器状态")}</section>
 <section><h2>最近日志</h2><pre>{escape(log or "等待任务输出")}</pre></section>
 {publication}
 <p class="muted">更新于 {escape(datetime.now(SHANGHAI).isoformat(timespec="seconds"))}</p>
@@ -356,6 +368,41 @@ def process_remote(host, remote, folder, output, target, page):
     print(f"Downloaded and verified: {target}", flush=True)
 
 
+def process_local(root, target, folder, task, spec, page):
+    page.parent.mkdir(parents=True, exist_ok=True)
+    progress = folder / "progress.json"
+    local_log = folder / "local.log"
+    environment = {**os.environ, "CCI_PROGRESS_FILE": str(progress)}
+    save_state(folder, route="local", complete=False, monitor=str(page))
+
+    def view():
+        update, tail = "", ""
+        if progress.is_file():
+            update = progress.read_text(encoding="utf-8")
+        if local_log.is_file():
+            with local_log.open("rb") as stream:
+                stream.seek(max(0, local_log.stat().st_size - 9000))
+                tail = "\n".join(stream.read(9000).decode("utf-8", errors="replace").splitlines()[-12:])
+        return {"gpu": "本机 CPU", "progress": update, "log": tail}
+
+    render_monitor(page, "正在本机 CPU 计算", **view())
+    with serve_monitor(page), local_log.open("ab") as log:
+        with subprocess.Popen(spec["local"], cwd=root, env=environment, stdout=log, stderr=subprocess.STDOUT) as worker:
+            while True:
+                try:
+                    code = worker.wait(timeout=5)
+                    break
+                except subprocess.TimeoutExpired:
+                    render_monitor(page, "正在本机 CPU 计算", **view())
+        status_path = target / "status.json"
+        complete = status_path.is_file() and json.loads(status_path.read_text(encoding="utf-8")).get("complete")
+        if code or not complete:
+            render_monitor(page, "本机 CPU 任务中断", detail=f"退出码 {code}", finished=True, **view())
+            raise SystemExit(f"Local CPU task incomplete (exit code {code}). See {local_log}")
+        save_state(folder, route="local", complete=True, monitor=str(page), monitor_view=view())
+        finish_publication(root, target, folder, task, spec, page)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("spec", type=Path, nargs="?")
@@ -365,6 +412,7 @@ def main():
     parser.add_argument("--check-connection", action="store_true", help="Verify effective SSH access and the visible GPU.")
     parser.add_argument("--local-after-notice", action="store_true",
                         help="Permit CPU only after notifying the user about this job's failed CCI connection")
+    parser.add_argument("--wait-for-dispatch", action="store_true", help="Queue behind an active job")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.host):
         parser.error("Expected an SSH alias or IP address")
@@ -393,7 +441,7 @@ def main():
     folder = workspace / task
     folder.mkdir(parents=True, exist_ok=True)
     remote = f"{REMOTE_ROOT}/{task}"
-    with lock(workspace / "dispatch.lock"):
+    with lock(workspace / "dispatch.lock", wait=args.wait_for_dispatch):
         receipt = folder / "route.json"
         state = json.loads(receipt.read_text()) if receipt.exists() else {}
         page = (args.monitor_page or Path(state.get("monitor", folder / "monitor.html"))).resolve()
@@ -402,6 +450,9 @@ def main():
             if state.get("route") == "cci" and page.is_file():
                 print(f"CCI monitor: {page}", flush=True)
             finish_publication(root, target, folder, task, spec, page)
+            return
+        if state.get("route") == "local" and spec.get("resume_local"):
+            process_local(root, target, folder, task, spec, page)
             return
         if target.exists():
             parser.error(f"Output already exists. Use a new output path or verify the existing result: {target}")
@@ -425,6 +476,9 @@ def main():
             if not args.local_after_notice:
                 raise SystemExit(f"CCI_UNREACHABLE: {reason}\nNotify the user before rerunning with --local-after-notice.")
             print(f"CCI unreachable. Using the notified local CPU fallback: {reason}", flush=True)
+            if spec.get("resume_local"):
+                process_local(root, target, folder, task, spec, page)
+                return
             save_state(folder, route="local", complete=False)
             run(spec["local"], cwd=root)
             if not target.is_dir():

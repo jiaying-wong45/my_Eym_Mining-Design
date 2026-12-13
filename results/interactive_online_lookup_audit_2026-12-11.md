@@ -11,7 +11,7 @@
 - 单步与多步的交互结构对照均可按需读取已有公开坐标。在未提供示例酶时，参考选择优先使用带目标方向实验文献的酶；审核过的精确反应注释可作为次级参考。缺结构时保留候选和对应缺项。
 - 旧版 kcat 输入可按需核对 ChEBI 或 PubChem，三项性质仍使用现有本地模型。网页先输出可计算的性质与排名，再提供可选的底物结构补充。
 
-模型缓存、同源计算索引和论文评测数据沿用其冻结版本。新反应缺乏 EzHit 缓存时，交互入口返回该通道不可用。
+模型缓存、同源计算索引和论文评测数据沿用其冻结版本。交互入口收到新反应时，EzHit 先核对反应结构与蛋白库是否已有可复用评分。缺分时提交单卡 CCI 推理，验收回传评分后继续筛选。连接超时等传输故障会先通知用户并重试，仍无法连接且未提交远端时才转本机 CPU。SSH 认证被拒会显示原因，允许在恢复权限后用原清单重试。
 
 ## 普通入口仍依赖本地数据的查询
 
@@ -44,9 +44,9 @@
 | 环节 | 当前行为 | 代码 |
 | --- | --- | --- |
 | DRFP、MMseqs2、HMMER/Pfam 和 InterPro | 在固定版本的反应索引、蛋白库及 Pfam-A 扫描结果上计算；InterPro 注释使用已归档交叉映射。 | [Pfam 与 InterPro](../enzyme_miner/mining_pfam_cache.py#L76) |
-| 交互版 EzHit | `search_only=True`，复用严格匹配的评分；缺少评分时回报不可用。独立 `mine` 路径可走正式的新反应推理。 | [交互配置](../enzyme_miner/multichannel.py#L57) · [推理分支](../enzyme_miner/multichannel.py#L500) |
+| 交互版 EzHit | 复用与反应结构和蛋白库严格匹配的评分。缺分时先尝试 CCI 单卡 GPU。符合回退条件时用本机 CPU 计算。同一任务复用清单和检查点。 | [交互配置](../enzyme_miner/multichannel.py#L73) · [推理分支](../enzyme_miner/multichannel.py#L621) |
 | EnzymeCAGE 结构复核 | 读取本地 SQLite，按方向和序列匹配已有的表 2 评分。缺分时跳过对应比较。 | [复核缓存](../enzyme_miner/mining_structure_review.py#L24) |
 | 结构预测与三项性质模型 | 单步四通道只使用已有结构，当前入口不提交新的 AF3、SWISS-MODEL 或 ESMFold 任务。kcat、Tm 和可溶性通过本地模型推理。 | [结构预测分支](../enzyme_miner/structures.py#L758) · [性质预测](../enzyme_miner/mining_evaluation.py#L107) |
 | DeepSeek 结果摘要 | 旧版代码仅在 `online_summary` 开启时调用，普通入口该值沿用 `sync=False`；四通道在此逻辑之前返回。网页显示的是实际阶段事件。 | [摘要条件](../enzyme_miner/agent.py#L112) · [开关来源](../enzyme_miner/agent.py#L1160) |
 
-直接调用 `agent.execute(...)` 时，反应和候选联网开关默认继承 `sync=False`，与网页提供的显式参数不同；四通道在线文献核验需要显式传入 `sync_literature=QUERY_ONLY`。独立的 `run_agent.py mine` 则分流到 `enzyme_miner.multichannel`，其 `online` 默认值为真，且默认退出交互版的仅查分模式。普通 CLI 的 `--sync` 是兼容参数，普通 CLI 仍单独设置各项按需查询开关。
+直接调用 `agent.execute(...)` 时，反应和候选联网开关默认继承 `sync=False`，与网页提供的显式参数不同；四通道在线文献核验需要显式传入 `sync_literature=QUERY_ONLY`。独立的 `run_agent.py mine` 则分流到 `enzyme_miner.multichannel`，其 `online` 默认值为真。普通 CLI 的 `--sync` 是兼容参数，普通 CLI 仍单独设置各项按需查询开关。
