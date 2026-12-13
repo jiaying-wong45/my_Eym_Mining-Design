@@ -339,8 +339,6 @@ def run(args):
             sys.path.insert(0, str(dependencies.resolve()))
     import psutil
     import torch
-    from transformers import T5Tokenizer
-    from .ezhit_full_legacy import recover
     import transformers
 
     torch.set_num_threads(args.threads)
@@ -396,6 +394,10 @@ def run(args):
             author = author_module(args.model)
             run_head = predictor(author, args.model, args.queries, torch)
             if args.legacy is not None:
+                from transformers import T5Tokenizer
+
+                from .ezhit_full_legacy import recover
+
                 tokenizer = T5Tokenizer.from_pretrained(args.model / "prott5", do_lower_case=False, local_files_only=True)
                 count = recover(author, tokenizer, proteins, args.queries, args.legacy_python or Path(sys.executable),
                                 args.legacy, store, run_head,

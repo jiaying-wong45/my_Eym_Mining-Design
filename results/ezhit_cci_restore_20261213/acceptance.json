@@ -1,0 +1,32 @@
+{
+  "query": "18159",
+  "device": "cuda:0",
+  "scored": 7,
+  "failed": 0,
+  "minimum_probability": 0.5,
+  "library_sha256": "ee6e2febba9e411710e718583b6a762cb2c8174e5b2cd2f235bfec7d46d1b83a",
+  "scores_sha256": "207e9388da9332024ebf6763f7771dcc5ac322cf8a69a7070724f512d86c8b51",
+  "runtime_storage": "CCI persistent file storage",
+  "candidates": [
+    {
+      "accession": "P52489",
+      "probability": 0.9290313720703125
+    },
+    {
+      "accession": "P00549",
+      "probability": 0.9181182980537415
+    },
+    {
+      "accession": "Q46078",
+      "probability": 0.8782617449760437
+    },
+    {
+      "accession": "P80885",
+      "probability": 0.7771492600440979
+    },
+    {
+      "accession": "F4GYF4",
+      "probability": 0.7192366719245911
+    }
+  ]
+}
