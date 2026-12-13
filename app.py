@@ -53,11 +53,6 @@ TASK_EXAMPLES = (
     ("D-lactate + NAD(+) → pyruvate + NADH", "D-lactate + NAD(+) → pyruvate + NADH", ""),
     ("Ethyl acetate + water → ethanol + acetate", "Ethyl acetate + water → ethanol + acetate", ""),
     ("5-Aminopentanal → 5-aminovalerate", "5-Aminopentanal → 5-aminovalerate", "NP_415903.4"),
-    ("L-lactic acid + NAD(+) → pyruvate + NADH", "L-lactic acid + NAD(+) → pyruvate + NADH", ""),
-    ("Pyruvate + L-glutamate → L-alanine + 2-oxoglutarate",
-     "Pyruvate + L-glutamate → L-alanine + 2-oxoglutarate", ""),
-    ("Succinate + FAD → fumarate + FADH2", "Succinate + FAD → fumarate + FADH2", ""),
-    ("Cyclohexanol → cyclohexanone → ε-caprolactone", "Cyclohexanol → cyclohexanone → ε-caprolactone", ""),
 )
 
 SCREENING_GOALS = {
@@ -460,7 +455,7 @@ def show_task_settings():
     if "task_request_update" in st.session_state:
         st.session_state.task_request = st.session_state.pop("task_request_update")
     settings, context = st.columns((3, 2), gap="medium")
-    with settings, st.container(border=True, key="reaction_workspace"):
+    with settings, st.container(border=True, key="reaction_workspace", height="stretch"):
         st.subheader("反应与筛选条件")
         request = st.text_area(
             "目标反应", height=96, key="task_request", persist_state="session", placeholder="例如 胞苷 → CTP",
@@ -524,7 +519,8 @@ def show_task_settings():
                 ).strip()
             else:
                 expression_host = selected_host or species
-    with context, st.container(border=True, key="workflow_card"):
+    context_cards = context.container(height="stretch")
+    with context_cards, st.container(border=True, key="workflow_card"):
         st.subheader("运行前检查")
         with st.expander("数据来源与联网说明", type="compact"):
             st.caption(
@@ -553,7 +549,8 @@ def show_task_settings():
                             f"- **使用后备模型的原因** {reason}。\n"
                             f"- **实际使用的模型** 大肠杆菌的 {model_name}，预测值按大肠杆菌宿主解释。"
                         )
-    with context, st.container(border=True, key="task_examples_card", gap="xsmall"):
+    with context_cards, st.container(border=True, key="task_examples_card", height="stretch",
+                                     vertical_alignment="distribute", gap="xsmall"):
         st.subheader("反应示例", help="点击可填入反应和示例酶，提交前可编辑。")
         for index, (label, reaction, accessions) in enumerate(TASK_EXAMPLES):
             st.button(label, key=f"fill_example_{index}", width="stretch", wrap=True, icon=":material/arrow_left_alt:",
