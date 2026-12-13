@@ -1,4 +1,5 @@
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,7 +9,7 @@ from unittest.mock import patch
 from enzyme_miner.activity import activity_context, pubchem_reactant, resolve_reactants
 from enzyme_miner.agent import (
     ReactionChoicesRequired, apply_reaction_choices, attach_seeds, execute, interpret, resolve_nucleotide_seed,
-    resolve_seed, resolve_with_refresh,
+    reaction_detail, resolve_seed, resolve_with_refresh,
     review_reaction_choices, seed_family_lookup,
 )
 from enzyme_miner.compound_names import normalize_reaction_names, resolve_compound_name, wikidata_snapshot
@@ -43,6 +44,7 @@ class OpenReactionTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         folder = Path(temporary.name)
+        self.fixture_dir = folder
         table = folder / "rhea-reactions.tsv"
         with table.open("w", encoding="utf-8", newline="") as handle:
             writer = csv.writer(handle, delimiter="\t")
@@ -198,6 +200,134 @@ class OpenReactionTests(unittest.TestCase):
         self.assertEqual(suggest_reactions("D-allulose -> D-fructose")[0]["rhea_id"], 42361)
         self.assertEqual(suggest_reactions("L-fructose -> D-allulose"), [])
         self.assertEqual(suggest_reactions("beta-D-fructopyranose -> D-allulose"), [])
+
+    def test_chebi_hierarchy_uses_whole_reaction_and_reuses_public_snapshots(self):
+        parent = {"chebi_accession": "CHEBI:15824", "name": "D-fructose", "default_structure": None,
+                  "secondary_ids": ["CHEBI:4118"], "ontology_relations": {"incoming_relations": [
+                      {"init_id": 48095, "final_id": 15824, "relation_type": "is a"},
+                      {"init_id": 17011, "final_id": 15824, "relation_type": "has functional parent"},
+                      {"init_id": 37724, "final_id": 15824, "relation_type": "is enantiomer of"},
+                  ]}}
+        exact = {"chebi_accession": "CHEBI:27605", "name": "D-allulose", "default_structure": {"smiles": "OCC"}}
+
+        def public_response(url, accept, **kwargs):
+            if url.endswith(("/15824/", "/4118/")):
+                document = parent
+            elif url.endswith("/27605/"):
+                document = exact
+            elif url.startswith("https://sparql.rhea-db.org/"):
+                document = {"results": {"bindings": []}}
+            else:
+                self.fail(f"Unexpected public query: {url}")
+            return json.dumps(document).encode(), {}
+
+        with (patch("enzyme_miner.compound_names.RAW", self.fixture_dir),
+              patch("enzyme_miner.compound_names.chebi_snapshot", return_value=None),
+              patch("enzyme_miner.compatibility.inputs.pull_interactive", side_effect=public_response) as query):
+            cases = ((True, "CHEBI:15824 -> CHEBI:27605", 42362),
+                     (False, "CHEBI:27605 -> CHEBI:15824", 42361),
+                     (True, "CHEBI:4118 -> CHEBI:27605", 42362))
+            for online, equation, expected in cases:
+                with self.subTest(equation=equation):
+                    with self.assertRaises(ReactionAmbiguous) as pending:
+                        resolve_with_refresh(equation, online, lambda *_args, **_kwargs: None,
+                                             confirm_reaction=True, query_only=True)
+                    choice, = pending.exception.choices
+                    self.assertEqual(choice["rhea_id"], expected)
+                    evidence, = choice["compound_matches"]
+                    self.assertEqual((evidence["parent_chebi"], evidence["chebi"]), (15824, 48095))
+                    self.assertTrue(choice["requires_confirmation"])
+            queried = [call.args[0] for call in query.call_args_list]
+            self.assertEqual(sum(url.endswith("/15824/") for url in queried), 1)
+            self.assertEqual(sum(url.startswith("https://sparql.rhea-db.org/") for url in queried), 1)
+            self.assertNotIn("CHEBI:17011", str(pending.exception.choices))
+
+    def test_chebi_primary_name_takes_precedence_over_a_local_name_for_a_specific_form(self):
+        from enzyme_miner.reactions import verified_catalog
+
+        catalog = {**verified_catalog(), 50000: (
+            "D-fructose = D-glucose", "", [(1, {"d-fructose", "d-fructofuranose", "chebi:37721"})],
+            [(1, {"d-glucose", "chebi:4167"})],
+        )}
+        parent = {"chebi_accession": "CHEBI:15824", "name": "D-fructose", "default_structure": None,
+                  "ontology_relations": {"incoming_relations": [
+                      {"init_id": 48095, "final_id": 15824, "relation_type": "is a"},
+                  ]}}
+        exact = {"chebi_accession": "CHEBI:27605", "name": "D-allulose", "default_structure": {"smiles": "OCC"}}
+
+        def name_search(kind, endpoint, parameters, sync, license_note, **kwargs):
+            number = {"d-fructose": 15824, "d-allulose": 27605}[parameters["term"]]
+            return {"results": [{"_source": {"name": parameters["term"], "chebi_accession": f"CHEBI:{number}"}}]}
+
+        with (patch("enzyme_miner.reactions.verified_catalog", return_value=catalog),
+              patch("enzyme_miner.compound_names.verified_catalog", return_value=catalog),
+              patch("enzyme_miner.compound_names.name_snapshot", side_effect=name_search),
+              patch("enzyme_miner.compound_names.reaction_chebi_record", side_effect=lambda number, _: {
+                  15824: parent, 27605: exact,
+              }.get(number)),
+              patch("enzyme_miner.compound_names.rhea_form_descendants", return_value=(set(), "fixture")),
+              self.assertRaises(ReactionAmbiguous) as pending):
+            resolve_with_refresh("D-fructose -> D-allulose", True, lambda *_args, **_kwargs: None,
+                                 confirm_reaction=True, query_only=True)
+        choice, = pending.exception.choices
+        self.assertEqual(choice["rhea_id"], 42362)
+        self.assertEqual(choice["compound_matches"][0]["parent_chebi"], 15824)
+
+    def test_scope_rhea_lookup_preserves_cofactors_and_stoichiometry(self):
+        equation = "CHEBI:15824 -> CHEBI:27605"
+        columns = "Reaction identifier\tEquation\tEC number\tChEBI identifier\tChEBI name\n"
+        rows = ("RHEA:42360\tD-allulose = keto-D-fructose + H(+)\tEC:5.1.3.30\t"
+                "CHEBI:27605;CHEBI:48095;CHEBI:15378\tD-allulose;keto-D-fructose;hydron\n")
+        forms = {"chebi:15824": {15824: {"relationship": "exact"},
+                                48095: {"relationship": "is_a", "parent_chebi": 15824, "source": "fixture"}}}
+
+        def capture_ids(*args, **kwargs):
+            kwargs["identifiers"]["chebi:15824"] = {15824}
+            return args[0]
+
+        with (patch("enzyme_miner.reactions.verified_catalog", return_value={}),
+              patch("enzyme_miner.agent.reaction_confirmation", return_value=[]),
+              patch("enzyme_miner.agent.normalize_reaction_names", side_effect=capture_ids),
+              patch("enzyme_miner.agent.reaction_form_options", return_value=forms),
+              patch("enzyme_miner.compound_names.RAW", self.fixture_dir),
+              patch("enzyme_miner.compatibility.inputs.pull_interactive", return_value=((columns + rows).encode(), {})) as query):
+            with self.assertRaises(ReactionAmbiguous) as pending:
+                resolve_with_refresh(equation, True, lambda *_args, **_kwargs: None,
+                                     confirm_reaction=True, query_only=True)
+            choice, = pending.exception.choices
+            self.assertEqual(choice["rhea_id"], 42362)
+            self.assertEqual(choice["record"]["unprovided_participant_labels"], ["H(+)"])
+            self.assertEqual(parse_qs(urlsplit(query.call_args.args[0]).query)["query"],
+                             ["chebi:15824 AND chebi_exact:27605"])
+            query.reset_mock()
+            with self.assertRaises(ReactionAmbiguous):
+                resolve_with_refresh(equation, False, lambda *_args, **_kwargs: None,
+                                     confirm_reaction=True, query_only=True)
+            query.assert_not_called()
+            with self.assertRaises(ReactionNotFound):
+                resolve_with_refresh("2 " + equation, False, lambda *_args, **_kwargs: None,
+                                     confirm_reaction=True, query_only=True)
+
+    def test_ontology_suggestions_list_distinct_structures_and_keep_explicit_ids(self):
+        catalog = {
+            42360: ("D-allulose = keto-D-fructose", "", [(1, {"chebi:27605"})], [(1, {"chebi:48095"})]),
+            50000: ("D-allulose = D-fructopyranose", "", [(1, {"chebi:27605"})], [(1, {"chebi:37714"})]),
+        }
+        options = {"chebi:15824": {number: {"relationship": "is_a", "parent_chebi": 15824}
+                                  for number in (48095, 37714)}}
+        directions = {42360: (42361, 42362, 42363), 50000: (50001, 50002, 50003)}
+        with patch("enzyme_miner.reactions.direction_groups", return_value=(directions, {})):
+            choices = suggest_reactions("CHEBI:15824 -> CHEBI:27605", catalog=catalog, compound_options=options)
+            self.assertEqual([choice["rhea_id"] for choice in choices], [42362, 50002])
+            self.assertEqual(suggest_reactions("CHEBI:37724 -> CHEBI:27605", catalog=catalog, compound_options=options), [])
+            self.assertEqual(suggest_reactions("CHEBI:15824 -> 2 CHEBI:27605", catalog=catalog, compound_options=options), [])
+
+    def test_reaction_diagnostics_distinguish_remote_failure_from_no_match(self):
+        equation = "CHEBI:15824 -> CHEBI:27605"
+        no_match = reaction_detail("reaction", equation, "待核对", [{"tool": "lookup_rhea_reaction", "status": "no_match"}])
+        failed = reaction_detail("reaction", equation, "待核对", [{"tool": "lookup_rhea_reaction", "status": "source_unavailable"}])
+        self.assertIn("没有找到能核实", no_match["issue"])
+        self.assertIn("未能完成联网核对", failed["issue"])
 
     def test_submitted_seed_cannot_bypass_reaction_confirmation_in_any_workflow(self):
         for workflow in ("auto", "multichannel", "analysis"):

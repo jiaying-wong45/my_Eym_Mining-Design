@@ -360,18 +360,18 @@ def lookup_filename(text):
     return f"rhea-lookup-{hashlib.sha256(normalized.encode('utf-8')).hexdigest()[:20]}.tsv"
 
 
-def reaction_search_terms(text):
+def reaction_search_terms(text, *, preserve_names=()):
     left, _, right = equation_parts(text)
     terms = []
     for side in (left, right):
-        names = [CONFIRMATION_ALIASES.get(name, name) for _, name in side]
+        names = [name if name in preserve_names else CONFIRMATION_ALIASES.get(name, name) for _, name in side]
         preferred = [name for name in names
                      if name not in COMMON_SEARCH_PARTICIPANTS and name not in {"chebi:28938", "nh4(+)"}]
         terms.append(next(iter(preferred or names)))
     return tuple(terms)
 
 
-def lookup_query(text):
+def lookup_query(text, *, compound_options=None):
     direct = RHEA_ID.fullmatch(text.strip())
     if direct:
         selected = int(direct[1])
@@ -379,7 +379,16 @@ def lookup_query(text):
         _, by_direction = direction_groups(path, path.stat().st_mtime_ns if path.is_file() else None)
         return f"id:{by_direction.get(selected, (selected, None))[0]}"
     terms = []
-    for term in reaction_search_terms(text):
+    for term in reaction_search_terms(text, preserve_names=compound_options or ()):
+        if options := (compound_options or {}).get(term):
+            parents = {entry["parent_chebi"] for entry in options.values() if entry["relationship"] == "is_a"}
+            parents.update(number for number, entry in options.items() if entry.get("search_descendants"))
+            identities = {number for number, entry in options.items() if entry["relationship"] == "exact"}
+            fields = [f"chebi:{number}" for number in sorted(parents)]
+            fields.extend(f"chebi_exact:{number}" for number in sorted(identities - parents))
+            if fields:
+                terms.append(fields[0] if len(fields) == 1 else f"({' OR '.join(fields)})")
+                continue
         term = term.replace('"', " ")
         chebi = re.fullmatch(r"chebi:(\d+)", term)
         terms.append(f"chebi_exact:{chebi[1]}" if chebi else f'"{term}"')
@@ -416,7 +425,8 @@ def sugar_parent(name):
     return name
 
 
-def suggest_reactions(text, *, catalog=None, source="rhea-reactions.tsv", direction_lookup=None):
+def suggest_reactions(text, *, catalog=None, source="rhea-reactions.tsv", direction_lookup=None,
+                      compound_options=None):
     """Find catalogued alternatives for a single equation without assuming a chemical form."""
     try:
         lhs, arrow, rhs = equation_parts(text)
@@ -424,17 +434,72 @@ def suggest_reactions(text, *, catalog=None, source="rhea-reactions.tsv", direct
         return []
     if separate_equations(text):
         return []
-    lhs, rhs = [[(count, CONFIRMATION_ALIASES.get(name, name)) for count, name in side] for side in (lhs, rhs)]
+    lhs, rhs = [[(count, name if name in (compound_options or {}) else CONFIRMATION_ALIASES.get(name, name))
+                 for count, name in side] for side in (lhs, rhs)]
     if any(all(name in COMMON_SEARCH_PARTICIPANTS for _, name in side) for side in (lhs, rhs)):
         return []
     try:
         return match_catalog(text, source, suggestion_query=(lhs, arrow, rhs), catalog=catalog,
-                             direction_lookup=direction_lookup)
+                             direction_lookup=direction_lookup, compound_options=compound_options)
     except ReactionCatalogUnavailable:
         return []
 
 
-def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, catalog=None, direction_lookup=None):
+def ontology_side_matches(query, slots, compound_options):
+    """Find one-to-one participant assignments with a common stoichiometric scale."""
+    edges = []
+    for count, name in query:
+        compatible = []
+        options = compound_options.get(name, {})
+        for index, (coefficient, names) in enumerate(slots):
+            if name in names:
+                compatible.append((index, Fraction(count, coefficient), None))
+            elif options:
+                identifiers = {int(token[6:]) for token in names if re.fullmatch(r"chebi:\d+", token)}
+                if matches := identifiers & options.keys():
+                    number = min(matches, key=lambda item: (options[item]["relationship"] != "exact", item))
+                    compatible.append((index, Fraction(count, coefficient), {"input": name, "chebi": number, **options[number]}))
+        if not compatible:
+            return
+        edges.append(compatible)
+
+    def assign(depth, used, ratio, evidence):
+        if depth == len(edges):
+            yield ratio, [names for index, (_, names) in enumerate(slots) if index not in used], evidence
+            return
+        for index, scale, item in edges[depth]:
+            if index not in used and (ratio is None or scale == ratio):
+                yield from assign(depth + 1, used | {index}, scale, evidence + ([item] if item else []))
+
+    yield from assign(0, set(), None, [])
+
+
+def suggestion_match(lhs, rhs, left, right, compound_options):
+    if compound_options:
+        for ratio, left_missing, left_evidence in ontology_side_matches(lhs, left, compound_options):
+            if any(not names & COMMON_SEARCH_PARTICIPANTS for names in left_missing):
+                continue
+            for other_ratio, right_missing, right_evidence in ontology_side_matches(rhs, right, compound_options):
+                if ratio == other_ratio and (left_evidence or right_evidence) and all(
+                    names & COMMON_SEARCH_PARTICIPANTS for names in right_missing
+                ):
+                    return left_missing + right_missing, left_evidence + right_evidence, False
+        return None
+    a = match_side(lhs, [(count, names | {sugar_parent(name) for name in names}) for count, names in left])
+    if a is None:
+        return None
+    b = match_side(rhs, [(count, names | {sugar_parent(name) for name in names}) for count, names in right])
+    if b is None or len(set(a[0] + b[0])) != 1:
+        return None
+    missing = a[1] + b[1]
+    if any(not names & COMMON_SEARCH_PARTICIPANTS for names in missing):
+        return None
+    uses_name_hint = match_side(lhs, left) is None or match_side(rhs, right) is None
+    return missing, [], uses_name_hint
+
+
+def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, catalog=None, direction_lookup=None,
+                  compound_options=None):
     if catalog is None:
         catalog = verified_catalog(filename)
     path = RAW / "rhea-directions.tsv"
@@ -495,22 +560,23 @@ def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, ca
         choices = []
         for master, (equation, _, left, right) in catalog.items():
             for direction, source_left, source_right in ((0, left, right), (1, right, left)):
-                a = match_side(lhs, [(count, names | {sugar_parent(name) for name in names}) for count, names in source_left])
-                if a is None:
+                found = suggestion_match(lhs, rhs, source_left, source_right, compound_options)
+                if found is None or not (group := group_for(master)):
                     continue
-                b = match_side(rhs, [(count, names | {sugar_parent(name) for name in names}) for count, names in source_right])
-                if b is None or len(set(a[0] + b[0])) != 1:
-                    continue
-                missing = a[1] + b[1]
-                if any(not names & COMMON_SEARCH_PARTICIPANTS for names in missing):
-                    continue
-                if not (group := group_for(master)):
-                    continue
+                missing, evidence, uses_name_hint = found
                 selected_direction = 2 if arrow in BOTH else direction
-                selected = group[selected_direction]
-                choices.append({"rhea_id": selected, "catalog_equation": equation, "reverse_lookup": direction == 1,
-                                "requires_confirmation": True,
-                                "record": describe(master, selected, selected_direction, missing, "suggestion")})
+                directions = (direction, 1 - direction) if compound_options and arrow == "=" else (selected_direction,)
+                for selected_direction in directions:
+                    selected = group[selected_direction]
+                    reversed_match = direction if selected_direction == 2 else selected_direction
+                    choice = {"rhea_id": selected, "catalog_equation": equation, "reverse_lookup": reversed_match == 1,
+                              "requires_confirmation": True,
+                              "record": describe(master, selected, selected_direction, missing, "suggestion")}
+                    if evidence:
+                        choice["compound_matches"] = evidence
+                    if uses_name_hint:
+                        choice["uses_sugar_form_hint"] = True
+                    choices.append(choice)
         return sorted({option["rhea_id"]: option for option in choices}.values(),
                       key=lambda option: (option["record"]["unprovided_participants"], option["rhea_id"]))
 

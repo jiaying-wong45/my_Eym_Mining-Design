@@ -6,7 +6,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 
-from .compound_names import normalize_reaction_names
+from .compound_names import identity_snapshot, normalize_reaction_names, reaction_form_options
 from .deepseek import summarize
 from .discovery import expand_analogy, publication_leads
 from .kegg import reaction_confirmation, recover_reactions
@@ -61,15 +61,21 @@ def reaction_detail(step, equation, message, events):
     except ValueError:
         left = right = []
     names = {name for _, name in left + right}
-    uncertain = {event["input_name"] for event in events if event["tool"] == "resolve_compound_name"
-                 and event["status"] in {"ambiguous", "no_exact_name", "no_chebi_identifier", "not_cached",
-                                         "source_unavailable", "unverified_chebi_identifier"}
-                 and event["input_name"] in names}
+    name_events = [event for event in events if event["tool"] in {"resolve_compound_name", "lookup_chebi_forms"}
+                   and event.get("input_name") in names]
+    uncertain = {event["input_name"] for event in name_events
+                 if event["status"] in {"ambiguous", "no_exact_name", "no_chebi_identifier", "not_cached",
+                                        "source_unavailable", "unverified_chebi_identifier", "too_broad"}}
+    name_states = {event["status"] for event in name_events}
+    if "too_broad" in name_states:
+        message += " 部分名称涵盖的化合物较多，请提供具体形态或 ChEBI 编号。"
+    if "source_unavailable" in name_states or "unverified_chebi_identifier" in name_states:
+        message += " 部分化合物名称或 ChEBI 结构关系暂时无法联网核验。"
     lookup_states = {event["status"] for event in events if event["tool"] == "lookup_rhea_reaction"}
-    if "no_match" in lookup_states:
+    if "source_unavailable" in lookup_states:
+        message += " Rhea 这次未能完成联网核对，可暂用有向编号或完整反应 SMILES。"
+    elif "no_match" in lookup_states:
         message += " Rhea 联网查询也没有找到能核实该反应式的记录。"
-    elif "source_unavailable" in lookup_states:
-        message += " Rhea 这次未能返回查询结果，可暂用有向编号或完整反应 SMILES。"
     return {"step": step, "label": equation, "equation": equation, "choices": [], "issue": message,
             "names_to_check": sorted(uncertain), "scope": "reaction",
             "has_reaction_identifier_or_equation": bool(names or RHEA_ID.fullmatch(equation.strip()))}
@@ -659,6 +665,9 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
     normalized = reaction
     ambiguous_aliases = set()
     direction_checks = {}
+    identifiers = {}
+    compound_options = {}
+    sugar_form_hints = []
 
     def public_direction(identifier):
         from .online_reactions import rhea_record
@@ -687,6 +696,8 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
 
     def describe_unmatched(plan, error, equations):
         if error:
+            if sugar_form_hints and isinstance(error, ReactionNotFound):
+                raise ReactionAmbiguous("请核对该糖在反应中使用的具体形态和方向。", sugar_form_hints)
             if note := alias_note(equations):
                 raise type(error)(f"{error}{note}") from error
             raise error
@@ -694,6 +705,23 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
             if step.get("resolution_error"):
                 step["resolution_error"] += alias_note([step["equation"]])
         return plan
+
+    def local_suggestions(text):
+        nonlocal sugar_form_hints
+        if suggestions := suggest_reactions(text):
+            if all(choice.get("uses_sugar_form_hint") for choice in suggestions):
+                sugar_form_hints = suggestions
+                return []
+            return suggestions
+        return reaction_confirmation(text)
+
+    def keep_choices(text, choices, plan):
+        if plan is None:
+            raise ReactionAmbiguous("请核对数据库给出的具体参与物、构型和方向。", choices)
+        for step in plan[1]:
+            if step.get("seed_recoverable") and step["equation"] == text:
+                step.update(reaction_choices=choices, reaction_ambiguous=True, seed_recoverable=False,
+                            resolution_error="请确认该步的具体参与物和反应方向。")
 
     def attempt():
         try:
@@ -720,7 +748,7 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
                 and not RHEA_ID.fullmatch(reaction.strip())):
             plan = match_catalog(reaction, snapshot, direction_lookup=public_direction)
     if confirm_reaction and isinstance(error, ReactionNotFound):
-        if suggestions := suggest_reactions(reaction) or reaction_confirmation(reaction):
+        if suggestions := local_suggestions(reaction):
             raise ReactionAmbiguous("请核对参与物、构型和方向后选择反应。", suggestions)
     if missing:
         if sync and query_only:
@@ -729,54 +757,92 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
             reaction, missing, QUERY_ONLY if sync and query_only else sync, record_name_lookup,
             resolve_intermediates=isinstance(error, ReactionChainMismatch),
             allow_snapshot_download=not query_only,
+            **({"identifiers": identifiers} if confirm_reaction else {}),
         )
         if normalized != reaction:
             record("normalize_reaction_names", "ok", equation=normalized)
             plan, missing, error = attempt()
             if confirm_reaction and isinstance(error, ReactionNotFound):
-                if suggestions := suggest_reactions(normalized) or reaction_confirmation(normalized):
+                if suggestions := local_suggestions(normalized):
                     raise ReactionAmbiguous("请核对标准化后的参与物及反应方向。", suggestions)
-    if isinstance(error, ReactionChainMismatch) or not sync or not missing:
+    if confirm_reaction and identifiers and missing and not isinstance(error, ReactionChainMismatch):
+        if sync and query_only:
+            record("run_progress", "working", progress=5, message="核对 ChEBI 结构关系与完整反应式")
+        compound_options = reaction_form_options(identifiers, QUERY_ONLY if sync else False, record)
+        remaining = []
+        for text in dict.fromkeys(missing):
+            choices = suggest_reactions(text, compound_options=compound_options,
+                                        direction_lookup=public_direction if sync else None)
+            if choices:
+                keep_choices(text, choices, plan)
+            else:
+                remaining.append(text)
+        missing = remaining
+    if isinstance(error, ReactionChainMismatch) or not missing or (not sync and not (query_only and compound_options)):
         return describe_unmatched(plan, error, missing)
     if query_only:
         from .compatibility.inputs import pull_interactive
 
-        record("run_progress", "working", progress=6, message="联网核对 Rhea 反应式和方向")
+        def read_lookup(url):
+            if compound_options:
+                expected = {"Reaction identifier", "Equation", "EC number", "ChEBI identifier", "ChEBI name"}
+                data = identity_snapshot(
+                    url, sync, lambda raw: isinstance(raw, str) and bool(raw.splitlines())
+                    and expected <= set(raw.splitlines()[0].split("\t")), accept="text/tab-separated-values",
+                    decode=lambda body: body.decode("utf-8-sig"), max_bytes=2 * 1024 * 1024,
+                )
+                if data is None:
+                    raise OSError("Rhea 未返回有效的反应表。")
+            else:
+                body, _ = pull_interactive(url, "text/tab-separated-values", max_bytes=2 * 1024 * 1024)
+                data = body.decode("utf-8-sig")
+            return parse_catalog(StringIO(data))
+
+        get_direction = public_direction if sync else None
+        if sync:
+            record("run_progress", "working", progress=6, message="联网核对 Rhea 反应式和方向")
 
         for text in dict.fromkeys(missing):
             try:
-                expression = lookup_query(text)
+                expression = lookup_query(text, compound_options=compound_options)
             except ValueError:
                 continue
             if expression:
                 _, (url,), _ = rhea_search_job(lookup_filename(text), expression)
                 try:
-                    body, _ = pull_interactive(url, "text/tab-separated-values")
-                    catalogue = parse_catalog(StringIO(body.decode("utf-8-sig")))
-                    if not catalogue and (identifier := RHEA_ID.fullmatch(text.strip())):
+                    catalogue = read_lookup(url)
+                    if not catalogue and sync and (identifier := RHEA_ID.fullmatch(text.strip())):
                         remote = public_direction(int(identifier[1]))
                         if remote:
                             _, (url,), _ = rhea_search_job(lookup_filename(text), f"id:{remote['master']}")
-                            body, _ = pull_interactive(url, "text/tab-separated-values")
-                            catalogue = parse_catalog(StringIO(body.decode("utf-8-sig")))
+                            catalogue = read_lookup(url)
                 except (OSError, ValueError, KeyError) as failure:
-                    record("lookup_rhea_reaction", "source_unavailable", source=url, reason=str(failure))
+                    record("lookup_rhea_reaction", "source_unavailable" if sync else "not_cached",
+                           source=url, reason=str(failure))
                     continue
                 record("lookup_rhea_reaction", "ok", source=url, records=len(catalogue))
                 try:
                     resolved = match_catalog(text, "Rhea online lookup", catalog=catalogue,
-                                             direction_lookup=public_direction)
+                                             direction_lookup=get_direction)
                 except ReactionNotFound:
-                    if confirm_reaction and (choices := suggest_reactions(
-                        text, catalog=catalogue, source="Rhea online lookup", direction_lookup=public_direction
-                    )):
-                        raise ReactionAmbiguous("请核对 Rhea 联网查询返回的参与物及方向。", choices)
+                    if confirm_reaction:
+                        match_options = {"catalog": catalogue, "source": "Rhea online lookup",
+                                         "direction_lookup": get_direction}
+                        choices = (suggest_reactions(text, compound_options=compound_options, **match_options)
+                                   if compound_options else []) or suggest_reactions(text, **match_options)
+                        if choices:
+                            keep_choices(text, choices, plan)
+                            continue
                     record("lookup_rhea_reaction", "no_match", source=url)
+                    continue
+                _, (verified,), _ = resolved
+                if confirm_reaction and verified.get("rhea_match") == "partial_equation":
+                    keep_choices(text, [{"rhea_id": verified["rhea_direction_id"], "record": verified,
+                                         "requires_confirmation": True}], plan)
                     continue
                 if plan is None:
                     return resolved
                 key, steps, route = plan
-                _, (verified,), _ = resolved
                 for index, step in enumerate(steps):
                     if step.get("seed_recoverable") and step["equation"] == text:
                         steps[index] = {**verified, "id": step["id"], "stage": step["stage"],

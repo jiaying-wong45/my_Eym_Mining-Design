@@ -1044,6 +1044,10 @@ def show_reaction_choices(request):
                     labels[rhea_id] = f"RHEA:{rhea_id}{scope} · {record['equation']}{ec}{support}"
                     if omitted := record.get("unprovided_participant_labels"):
                         st.caption(f"RHEA:{rhea_id} 对照记录另有 · " + "、".join(omitted))
+                    forms = [f"{item['input']} 对应到 CHEBI:{item['chebi']}" for item in option.get("compound_matches", ())
+                             if item["relationship"] == "is_a"]
+                    if forms:
+                        st.caption(f"RHEA:{rhea_id} 的具体分子 · " + "、".join(forms))
                     if scope:
                         st.caption(f"具体反应 · {option['specific_equation']} · [KEGG {option['kegg_id']}]({option['kegg_url']})")
                 key = f"reaction_choice_{request['key']}_{step['step']}"
