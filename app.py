@@ -464,12 +464,13 @@ def show_task_settings():
     with settings, st.container(border=True, key="reaction_workspace"):
         st.subheader("反应与筛选条件")
         request = st.text_area("目标反应", height=96, key="task_request", persist_state="session")
-        st.caption(
-            "- **简式**可填 `底物 → 产物`，多步反应依次写出中间产物。\n"
-            "- **完整反应式**按反应顺序每行填一条，程序会识别相邻两步共有的中间体。\n"
-            "- **化合物名称**支持中文全称、英文全称和 ChEBI 编号。\n"
-            "- **四通道检索**也支持常见反应名称、Rhea 编号或完整反应 SMILES。"
-        )
+        with st.expander("目标反应填写说明", type="compact"):
+            st.caption(
+                "- **简式**可填 `底物 → 产物`，多步反应依次写出中间产物。\n"
+                "- **完整反应式**按反应顺序每行填一条，程序会识别相邻两步共有的中间体。\n"
+                "- **化合物名称**支持中文全称、英文全称和 ChEBI 编号。\n"
+                "- **四通道检索**也支持常见反应名称、Rhea 编号或完整反应 SMILES。"
+            )
         workflows = {"auto": "自动", "multichannel": "四通道候选检索", "analysis": "性质预测与排序"}
         workflow = st.selectbox("工作流", tuple(workflows), format_func=workflows.__getitem__, key="task_workflow",
                                 help="适用的单步反应依次完成反应确认、四通道并行检索、示例酶比较和性质预测。")
@@ -478,20 +479,22 @@ def show_task_settings():
             placeholder="例如 P04807、WP_132585145.1，或粘贴氨基酸序列",
             help="支持蛋白编号、已登记酶简称、原始氨基酸序列和 FASTA。",
         )
-        st.caption(
-            "- **UniProt 蛋白编号**可填 `P04807`，末位缺失时可联网核对。\n"
-            "- **NCBI 蛋白编号**可填 `BAB21578.1`，也可省略版本号或填较长的编号前缀。\n"
-            "- **NCBI 核酸编号**通过 CDS 注释查找唯一对应的蛋白编号。\n"
-            "- **蛋白序列**可直接粘贴。多条序列可按 FASTA 格式粘贴，编号列表用逗号分隔。\n"
-            "- **多步反应**示例酶可少填或乱序输入。智能体按反应证据对应，空缺步骤自动检索参考酶。"
-        )
+        with st.expander("示例酶填写说明", type="compact"):
+            st.caption(
+                "- **UniProt 蛋白编号**可填 `P04807`，末位缺失时可联网核对。\n"
+                "- **NCBI 蛋白编号**可填 `BAB21578.1`，也可省略版本号或填较长的编号前缀。\n"
+                "- **NCBI 核酸编号**通过 CDS 注释查找唯一对应的蛋白编号。\n"
+                "- **蛋白序列**可直接粘贴。多条序列可按 FASTA 格式粘贴，编号列表用逗号分隔。\n"
+                "- **多步反应**示例酶可少填或乱序输入。智能体按反应证据对应，空缺步骤自动检索参考酶。"
+            )
         screening_goal = st.selectbox(
             "主要筛选目标", tuple(SCREENING_GOALS), key="task_goal", persist_state="session",
         )
-        st.caption(
-            "- **性能指标**数据具备时，评估活性、可溶性和热稳定性。\n"
-            "- **排序权重**所选性质指标按双倍权重计入综合分数。"
-        )
+        with st.expander("筛选与排序说明", type="compact"):
+            st.caption(
+                "- **性能指标**数据具备时，评估活性、可溶性和热稳定性。\n"
+                "- **排序权重**所选性质指标按双倍权重计入综合分数。"
+            )
         source_field, host_field = st.columns(2, gap="small")
         with source_field:
             species = st.selectbox(
@@ -523,33 +526,37 @@ def show_task_settings():
                 ).strip()
             else:
                 expression_host = selected_host or species
-        st.caption("优先使用本地索引和已核验记录。缺少反应注释或示例酶序列时，自动联网补查。")
     with context, st.container(border=True, key="workflow_card"):
         st.subheader("运行前检查")
-        st.markdown("**数据来源**")
-        st.caption("候选使用冻结库中的序列。在线查询可补反应注释和指定的示例酶记录。")
-        st.markdown("**可溶表达模型**")
+        with st.expander("数据来源与联网说明", type="compact"):
+            st.caption(
+                "候选使用冻结库中的序列。在线查询可补反应注释和指定的示例酶记录。\n\n"
+                "优先使用本地索引和已核验记录。缺少反应注释或示例酶序列时，自动联网补查。"
+            )
         if custom_species and not species:
-            st.caption("填写来源物种后可核对将使用的模型。")
+            with st.expander("可溶表达模型 · 待填写物种", type="compact"):
+                st.caption("填写来源物种后可核对将使用的模型。")
         else:
             model = solubility_prediction_model(expression_host)
             if model is None:
-                st.warning("目前缺少可用的可溶表达模型，结果中会标明该项缺失。")
+                with st.expander("可溶表达模型 · 暂不可用", type="compact"):
+                    st.warning("目前缺少可用的可溶表达模型，结果中会标明该项缺失。")
             else:
                 _, card = model
                 actual_host = card["expression_host"]
                 model_name = card["model_name"]
                 if host_key(expression_host) == host_key(actual_host):
-                    st.caption(f"将使用 {actual_host} 的 {model_name} 模型预测可溶表达。")
+                    with st.expander("可溶表达模型 · 已匹配", type="compact"):
+                        st.caption(f"将使用 {actual_host} 的 {model_name} 模型预测可溶表达。")
                 else:
                     reason = f"当前缺少适用于 {expression_host} 的可溶表达模型" if expression_host else "当前未选择表达宿主"
-                    st.warning(
-                        f"- **使用后备模型的原因** {reason}。\n"
-                        f"- **实际使用的模型** 大肠杆菌的 {model_name}，预测值按大肠杆菌宿主解释。"
-                    )
+                    with st.expander("可溶表达模型 · 使用后备模型", type="compact"):
+                        st.warning(
+                            f"- **使用后备模型的原因** {reason}。\n"
+                            f"- **实际使用的模型** 大肠杆菌的 {model_name}，预测值按大肠杆菌宿主解释。"
+                        )
     with context, st.container(border=True, key="task_examples_card", gap="xsmall"):
-        st.subheader("反应示例")
-        st.caption("点击可填入反应和示例酶，提交前可编辑。")
+        st.subheader("反应示例", help="点击可填入反应和示例酶，提交前可编辑。")
         for index, (label, reaction, accessions) in enumerate(TASK_EXAMPLES):
             st.button(label, key=f"fill_example_{index}", width="stretch", wrap=True, icon=":material/arrow_left_alt:",
                       on_click=set_task_example, args=(reaction, accessions))
