@@ -22,6 +22,7 @@ from xml.etree import ElementTree
 
 from .af3 import cached_prediction, predict_missing
 from . import esmfold, template_model
+from . import structure_cache
 from .checkpoints import input_signature
 from .seeds import global_alignment
 from .sources import QUERY_ONLY, RAW, ROOT, digest, fetch
@@ -78,10 +79,12 @@ def public_file(name, urls, license_note, sync):
     return None
 
 
-def public_payload(name, urls, license_note, sync, accept, *, diagnosis=None):
+def public_payload(name, urls, license_note, sync, accept, *, diagnosis=None, checksum=None, prefer_online=False):
     """Use verified local files or an individual in-memory public response."""
     stored = public_file(name, urls, license_note, sync)
-    if stored:
+    if stored and checksum is not None and stored[1]["sha256"] != checksum:
+        stored = None
+    if stored and not prefer_online:
         path, metadata = stored
         return path.read_bytes(), metadata["sha256"]
     if sync == QUERY_ONLY:
@@ -98,11 +101,15 @@ def public_payload(name, urls, license_note, sync, accept, *, diagnosis=None):
             except (OSError, ValueError):
                 failures.append(None)
                 continue
-            return body, hashlib.sha256(body).hexdigest()
+            received = hashlib.sha256(body).hexdigest()
+            if checksum is None or received == checksum:
+                return body, received
         if diagnosis is not None:
             diagnosis["status"] = "no_records" if failures and all(code == 404 for code in failures) else "source_unavailable"
     elif diagnosis is not None:
         diagnosis["status"] = "source_unavailable" if sync else "not_cached"
+    if stored:
+        return stored[0].read_bytes(), stored[1]["sha256"]
     return None
 
 
@@ -275,17 +282,21 @@ def sifts_chain(chains, sequence, metadata, accessions, mappings, source):
     return best
 
 
-def pdb_model(identifier, sequence, sync, *, accessions=(), diagnosis=None):
+def pdb_model(identifier, sequence, sync, *, accessions=(), diagnosis=None, recorded_source=None):
     code = identifier.lower()
     urls = [
         f"https://www.ebi.ac.uk/pdbe/entry-files/download/pdb{code}.ent",
         f"https://files.rcsb.org/download/{identifier}.pdb",
     ]
     name = f"structure_pdb_{identifier}.pdb"
-    stored = public_payload(name, urls, "wwPDB CC0", sync, "text/plain", diagnosis=diagnosis)
+    stored = public_payload(name, urls, "wwPDB CC0", sync, "text/plain", diagnosis=diagnosis,
+                            **({"checksum": recorded_source["sha256"]} if recorded_source else {}))
     if stored:
         body, checksum = stored
         chains = parse_pdb_chains(body.decode("ascii", errors="replace").splitlines())
+        if recorded_source:
+            chains = {chain: atoms for chain, atoms in chains.items()
+                      if (chain.strip() or "空白链") == recorded_source.get("chain")}
         metadata = {
             "type": EXPERIMENTAL_PDB, "id": identifier, "url": f"https://www.rcsb.org/structure/{identifier}",
             "file": name, "sha256": checksum,
@@ -299,10 +310,11 @@ def pdb_model(identifier, sequence, sync, *, accessions=(), diagnosis=None):
     return None
 
 
-def alphafold_model(accession, sequence, sync, *, diagnosis=None):
+def alphafold_model(accession, sequence, sync, *, diagnosis=None, prefer_online=False):
     api = f"https://alphafold.ebi.ac.uk/api/prediction/{accession}"
     receipt = public_payload(f"structure_afdb_{accession}.json", [api], "AlphaFold DB CC BY 4.0", sync,
-                             "application/json", diagnosis=diagnosis)
+                             "application/json", diagnosis=diagnosis,
+                             **({"prefer_online": True} if prefer_online else {}))
     if receipt is None:
         return None
     try:
@@ -329,7 +341,8 @@ def alphafold_model(accession, sequence, sync, *, diagnosis=None):
             f"https://www.alphafold.ebi.ac.uk/files/{name}",
         ]
         retrieval = {}
-        stored = public_payload(name, urls, "AlphaFold DB CC BY 4.0", sync, "text/plain", diagnosis=retrieval)
+        stored = public_payload(name, urls, "AlphaFold DB CC BY 4.0", sync, "text/plain", diagnosis=retrieval,
+                                **({"prefer_online": True} if prefer_online else {}))
         if stored:
             body, checksum = stored
             model = match_chain(parse_pdb_chains(body.decode("ascii", errors="replace").splitlines()), sequence, {
@@ -631,7 +644,9 @@ def compare_pair(executable, reference, candidate, ref_length, candidate_length,
             capture_output=True, encoding="utf-8", errors="replace", timeout=45, check=True,
         )
         if detailed:
-            return parse_detailed_alignment(process.stdout, ref_length, candidate_length)
+            return (parse_detailed_alignment(process.stdout, ref_length, candidate_length)
+                    or compare_pair(executable, reference, candidate, ref_length, candidate_length,
+                                    fixed_alignment=fixed_alignment))
         for line in process.stdout.splitlines():
             columns = line.split("\t")
             if not line.startswith("#") and len(columns) == 11:
@@ -743,6 +758,7 @@ class StructureSearch:
         self.sync = sync
         self.checkpoints = None
         self.progress = None
+        self.cache_alignment_inputs = False
         self.engine = aligner_path()
         self.models = {}
         self.sequences = {}
@@ -1069,7 +1085,10 @@ class StructureSearch:
                 fields = ("structure_status", "structure_alignment", "residue_screen")
                 for offset in range(0, len(candidates), 16):
                     batch = candidates[offset:offset + 16]
-                    signature = input_signature([engine_hash, reference_inputs, [inputs(row) for row in batch]])
+                    signature_inputs = [engine_hash, reference_inputs, [inputs(row) for row in batch]]
+                    if self.cache_alignment_inputs:
+                        signature_inputs.append(structure_cache.CACHE_VERSION)
+                    signature = input_signature(signature_inputs)
                     name = f"batch_{offset // 16 + 1}"
                     if (saved := self.checkpoints.load(name, identity=signature)) is not None:
                         for row, data in zip(batch, saved, strict=True):
@@ -1094,24 +1113,33 @@ class StructureSearch:
             row["structure_status"] = "reference"
             return
         comparisons = []
+        correspondences = {}
         for reference in references:
             seed = reference["accession"]
             reference_model, candidate_model = self.models[seed], self.models[accession]
             site_screen = row.get("residue_screen", {})
             check_sites = bool(site_screen.get("sites") and site_screen["seed_accession"] == seed)
+            detailed = check_sites or self.cache_alignment_inputs
             if reference_model.source.get("partial") or candidate_model.source.get("partial"):
                 prefix = files[seed].with_name(f"{files[seed].stem}-{files[accession].stem}")
                 alignment, reference_model, candidate_model = compare_fragments(
                     self.engine, prefix, reference_model, candidate_model, reference["sequence"], row["sequence"],
-                    detailed=check_sites,
+                    detailed=detailed,
                 )
             else:
                 alignment = compare_pair(
                     self.engine, files[seed], files[accession], len(reference["sequence"]), len(row["sequence"]),
-                    detailed=check_sites,
+                    detailed=detailed,
                 )
             if alignment:
                 columns = alignment.pop("alignment_columns", None)
+                if self.cache_alignment_inputs and not check_sites:
+                    # The compact US-align report used for ranking gives TM-scores to four decimal places.
+                    for field in ("tm_score", "tm_reference", "tm_candidate"):
+                        alignment[field] = round(alignment[field], 4)
+                    alignment["eligible"] = (not alignment.get("partial") and alignment["tm_score"] >= MIN_TM_SCORE
+                                             and min(alignment["reference_coverage"], alignment["candidate_coverage"])
+                                             >= MIN_COVERAGE)
                 alignment.update(
                     reference_accession=seed, reference_structure=reference_model.source,
                     candidate_structure=candidate_model.source,
@@ -1121,9 +1149,16 @@ class StructureSearch:
                     template_dependent=bool(candidate_model.source.get("template_dependent")
                                             or reference_model.source.get("template_dependent")),
                 )
+                mapping = coordinate_mapping(columns, reference_model, candidate_model) if detailed else {}
+                if self.cache_alignment_inputs:
+                    originals = self.models[seed], self.models[accession]
+                    keys = [structure_cache.save_model(sequence, model)
+                            for sequence, model in zip((reference["sequence"], row["sequence"]), originals, strict=True)]
+                    if mapping:
+                        correspondences[seed] = structure_cache.save_correspondence(keys, originals[0].positions, mapping)
                 if check_sites:
                     site_screen["structure_alignment"] = alignment
-                    site_screen["coordinate_mapping"] = coordinate_mapping(columns, reference_model, candidate_model)
+                    site_screen["coordinate_mapping"] = mapping
                 comparisons.append(alignment)
         if comparisons:
             best = max(comparisons, key=lambda alignment: (
@@ -1132,6 +1167,8 @@ class StructureSearch:
                 full_length_structure_score(alignment) or 0,
             ))
             row["structure_alignment"] = best
+            if correspondences:
+                best["site_correspondences"] = correspondences
             if best.get("partial"):
                 row["structure_status"] = "partial_alignment"
             elif best["template_dependent"]:

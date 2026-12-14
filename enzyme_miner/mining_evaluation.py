@@ -176,6 +176,7 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
                                    submitted_literature=submitted_literature)
     rules = sites_by_reference(literature)
     search = StructureSearch(sync=QUERY_ONLY if structure_lookup_online else False)
+    search.cache_alignment_inputs = True
     search.progress = progress
     if checkpoints is not None:
         search.checkpoints = checkpoints

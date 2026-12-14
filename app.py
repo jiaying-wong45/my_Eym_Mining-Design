@@ -666,7 +666,7 @@ def show_manual_site_review(mining, rows, screen, *, key):
         return label + "（文献待核对）" if sites[identity]["pending"] else label
 
     with st.expander("选择文献位点和候选酶进行结构对照", expanded=True):
-        st.caption("在已取得的三维结构上核对所选位置。对照结果供查看，候选主表照常排序。")
+        st.caption("优先使用原来的结构比对记录。需要复查时，页面会标明所用的结构版本。")
         with st.form(f"manual_site_comparison_{key}"):
             selected_sites = st.multiselect("文献位点", tuple(sites), format_func=site_label)
             selected_rows = st.multiselect("候选酶", range(len(rows)),
@@ -690,18 +690,31 @@ def show_manual_site_review(mining, rows, screen, *, key):
                     bar.empty()
         result_key, observations = st.session_state.get("site_comparison", (None, ()))
         if result_key == key and observations:
-            table = []
+            table, revised_table = [], []
+            version_changes = {}
             for item in observations:
                 site = item["site"]
                 position = item.get("candidate_position")
-                table.append({
+                row = {
                     "候选酶": item["accession"],
                     "示例酶位点": f"{site['accession']} {site['reference']}{site['position']}",
                     "候选酶对应位点": f"{item['candidate_residue']}{position}" if position is not None else "—",
                     "结构对照": item["status"],
                     "文献状态": "待核对" if site["pending"] else "已核对",
-                })
-            st.dataframe(table, hide_index=True, alt="所选示例位点与候选酶在三维结构上的对应位置")
+                }
+                if item.get("revised"):
+                    revised_table.append(row)
+                    version_changes.setdefault(item["accession"], set()).add(item["version_change"])
+                else:
+                    table.append({**row, "比对依据": item.get("basis", "—")})
+            if table:
+                st.dataframe(table, hide_index=True, alt="所选示例位点与候选酶在三维结构上的对应位置")
+            if revised_table:
+                st.markdown("**新版结构复查**")
+                st.dataframe(revised_table, hide_index=True, alt="使用新版结构复查的位点对应关系")
+                for accession, changes in version_changes.items():
+                    for change in sorted(changes):
+                        st.caption(f"{accession} · {change}")
             st.caption("局部重合表示两处 Cα 距离小于 5 Å，且前后三位中至少有两处邻近残基贴合。"
                        "它描述的是位置关系，催化表现仍要结合实验判断。")
 

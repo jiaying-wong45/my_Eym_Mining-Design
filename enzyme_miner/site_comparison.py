@@ -1,15 +1,19 @@
 """Compare user-selected positions using the structures already cited by a result."""
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from functools import lru_cache
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
+from threading import Lock
 
+from . import structure_cache
 from .checkpoints import Checkpoints
-from .sources import QUERY_ONLY, ROOT
+from .sources import QUERY_ONLY, RAW, ROOT, digest
 from .structures import (
-    EXPERIMENTAL_PDB, af3_coordinates, aligner_path, alphafold_model, compare_fragments, compare_pair,
-    coordinate_mapping, pdb_model, protein_ids, write_chain,
+    EXPERIMENTAL_PDB, Coordinates, af3_coordinates, aligner_path, alphafold_model, compare_fragments, compare_pair,
+    coordinate_mapping, find_coordinates, match_chain, parse_pdb_chains, pdb_model, protein_ids, public_payload,
+    read_pdb_chains, swiss_repository, write_chain,
 )
 
 AMINO_ACID_NAMES = dict(zip(
@@ -73,32 +77,83 @@ def saved_references(mining):
     return references
 
 
-def recorded_model(protein, source):
-    """Reuse only the coordinate version and chain recorded in the result."""
-    if not source or not source.get("sha256"):
+def recorded_chain(chains, source):
+    return {key: atoms for key, atoms in chains.items() if (key.strip() or "空白链") == source.get("chain")}
+
+
+def original_alphafold(sequence, source):
+    name = source.get("file") or ""
+    if not re.fullmatch(rf"{re.escape(source['id'])}-model_v\d+\.pdb", name):
         return None
-    kind, identifier, sequence = source.get("type"), source.get("id") or "", protein["sequence"]
-    if kind == EXPERIMENTAL_PDB and re.fullmatch(r"[0-9][A-Z0-9]{3}", identifier.upper()):
-        mapped = (source.get("residue_mapping") or {}).get("method") == "PDBe SIFTS"
-        xrefs = {"accessions": protein_ids(protein)} if mapped else {}
-        model = pdb_model(identifier.upper(), sequence, QUERY_ONLY, **xrefs)
-    elif kind == "AlphaFold DB 预测结构" and (match := re.fullmatch(r"AF-([A-Z0-9]+)-F\d+", identifier)):
-        model = alphafold_model(match[1], sequence, QUERY_ONLY)
-    elif kind == "AlphaFold 3 本地预测":
-        model = af3_coordinates(sequence)
-    else:
-        return None
-    if model and all(model.source.get(key) == source.get(key) for key in ("sha256", "chain")):
-        saved_mapping = source.get("residue_mapping") or {}
-        if not saved_mapping.get("sha256") or saved_mapping == model.source.get("residue_mapping"):
-            return model
+    urls = [f"https://{domain}/files/{name}" for domain in ("alphafold.ebi.ac.uk", "www.alphafold.ebi.ac.uk")]
+    stored = public_payload(name, urls, "AlphaFold DB CC BY 4.0", QUERY_ONLY, "text/plain", checksum=source["sha256"])
+    if stored:
+        chains = parse_pdb_chains(stored[0].decode("ascii", errors="replace").splitlines())
+        return match_chain(recorded_chain(chains, source), sequence, source, predicted=True, allow_partial=True)
     return None
 
 
-def compare_site_pair(engine, reference, candidate, ref_model, cand_model, sites):
-    if not ref_model or not cand_model:
-        reason = "未能复用示例酶的原结构坐标" if not ref_model else "未能复用候选酶的原结构坐标"
-        return [{"site": site, "status": reason} for site in sites]
+def original_local_model(sequence, source):
+    path = (RAW / (source.get("file") or "")).resolve()
+    if not path.is_relative_to(RAW.resolve()) or not path.is_file() or digest(path) != source["sha256"]:
+        return None
+    start, stop = (source["residue_start"], source["residue_end"]) if source.get("partial") else (1, len(sequence))
+    predicted = source["type"].startswith("ESMFold")
+    model = match_chain(recorded_chain(read_pdb_chains(path), source), sequence[start - 1:stop], source, predicted)
+    if model and len(model.positions) / len(sequence) == source.get("coordinate_coverage"):
+        return Coordinates(model.residues, source, tuple(start + position - 1 for position in model.positions))
+    return None
+
+
+def recorded_model(protein, source):
+    """Return authenticated original coordinates, or a separately labelled current version."""
+    if not source.get("sha256"):
+        return None, False
+    kind, identifier, sequence = source.get("type") or "", source.get("id") or "", protein["sequence"]
+    if model := structure_cache.load_model(sequence, source):
+        return model, False
+
+    def use_original(model):
+        fields = ("sha256", "chain", "residue_mapping", "coordinate_coverage", "residue_start", "residue_end")
+        if model and all(key not in source or model.source.get(key) == source[key] for key in fields):
+            return Coordinates(model.residues, source, model.positions)
+        return None
+
+    def use_revision(model):
+        if (model and model.source.get("sha256") != source["sha256"]
+                and model.source.get("chain") == source.get("chain")
+                and model.source.get("id") == source.get("id")):
+            return model, True
+        return None, False
+
+    if kind == EXPERIMENTAL_PDB and re.fullmatch(r"[0-9][A-Z0-9]{3}", identifier.upper()):
+        mapped = (source.get("residue_mapping") or {}).get("method") == "PDBe SIFTS"
+        xrefs = {"accessions": protein_ids(protein)} if mapped else {}
+        if model := use_original(pdb_model(identifier.upper(), sequence, QUERY_ONLY, recorded_source=source, **xrefs)):
+            return model, False
+        return use_revision(pdb_model(identifier.upper(), sequence, QUERY_ONLY, **xrefs))
+    if kind == "AlphaFold DB 预测结构" and (match := re.fullmatch(r"AF-([A-Z0-9]+)-F\d+", identifier)):
+        if model := use_original(original_alphafold(sequence, source)):
+            return model, False
+        current = alphafold_model(match[1], sequence, QUERY_ONLY, prefer_online=True)
+        if current:
+            previous = re.search(r"_v(\d+)\.pdb$", source.get("file") or "")
+            latest = re.search(r"_v(\d+)\.pdb$", current.source["file"])
+            if previous and latest and int(latest[1]) < int(previous[1]):
+                return None, False
+        return use_revision(current)
+    if kind == "AlphaFold 3 本地预测":
+        current = af3_coordinates(sequence)
+        return (model, False) if (model := use_original(current)) else use_revision(current)
+    if kind.startswith(("ESMFold", "PDBFixer/OpenMM", "SWISS-MODEL")):
+        model = original_local_model(sequence, source)
+        if not model and kind == "SWISS-MODEL 仓库同源模型":
+            model = swiss_repository(protein, False)
+        return use_original(model), False
+    return None, False
+
+
+def align_sites(engine, reference, candidate, ref_model, cand_model):
     available_ref = set(ref_model.positions)
     with TemporaryDirectory() as folder:
         path = Path(folder) / "pair"
@@ -113,6 +168,10 @@ def compare_site_pair(engine, reference, candidate, ref_model, cand_model, sites
             alignment = compare_pair(engine, ref_path, cand_path, len(reference["sequence"]), len(candidate["sequence"]),
                                      detailed=True)
     mapping = coordinate_mapping(alignment.get("alignment_columns"), ref_model, cand_model) if alignment else {}
+    return available_ref, mapping
+
+
+def site_observations(reference, candidate, sites, available_ref, mapping):
     result = []
     for site in sites:
         position = site["position"]
@@ -137,31 +196,101 @@ def compare_site_pair(engine, reference, candidate, ref_model, cand_model, sites
     return result
 
 
+def compare_site_pair(engine, reference, candidate, ref_model, cand_model, sites):
+    if not ref_model or not cand_model:
+        reason = "未能复用示例酶的原结构坐标" if not ref_model else "未能复用候选酶的原结构坐标"
+        return [{"site": site, "status": reason} for site in sites]
+    return site_observations(reference, candidate, sites, *align_sites(engine, reference, candidate, ref_model, cand_model))
+
+
+def version_label(source):
+    name = source.get("file") or source.get("id") or source.get("type") or "缺少版本记录"
+    checksum = source.get("sha256")
+    return f"{name}（SHA-256 {checksum[:12]}）" if checksum else name
+
+
 def inspect_selected_sites(mining, candidates, selected, *, progress=None):
     references = saved_references(mining)
     sources = {row["accession"]: row["structure"] for row in (mining.get("screening") or {}).get("references", ())}
     groups = {}
     for site in selected:
         groups.setdefault(site["accession"], []).append(site)
-    engine = aligner_path()
-    reference_models = {key: recorded_model(ref, sources.get(key)) for key in groups
-                        if engine and (ref := references.get(key))}
+
+    current_engine = lru_cache(maxsize=1)(aligner_path)
+
+    reference_lock = Lock()
+    reference_models = {}
+
+    def reference_model(reference, source):
+        key = reference["accession"], structure_cache.model_key(reference["sequence"], source)
+        with reference_lock:
+            if key not in reference_models:
+                if source:
+                    reference_models[key] = recorded_model(reference, source)
+                else:
+                    model = find_coordinates(reference, False) or find_coordinates(reference, QUERY_ONLY, reference_sources={})
+                    reference_models[key] = model, False
+            return reference_models[key]
+
+    def inspect_pair(reference, ref_source, protein, source, sites, saved_key, candidate_model):
+        if ref_source:
+            keys = (structure_cache.model_key(reference["sequence"], ref_source),
+                    structure_cache.model_key(protein["sequence"], source))
+            if saved_key and (saved := structure_cache.load_correspondence(saved_key, keys)) is not None:
+                return [{**row, "basis": "原始结构比对记录"} for row in site_observations(reference, protein, sites, *saved)]
+            if (saved := structure_cache.load_manual(keys)) is not None:
+                return [{**row, "basis": "原版结构复查"} for row in site_observations(reference, protein, sites, *saved)]
+        if not (engine := current_engine()):
+            return [{"site": site, "status": "缺少可复用的残基对应记录，且结构比对程序不可用"} for site in sites]
+        ref_model, ref_revised = reference_model(reference, ref_source)
+        if not ref_model:
+            reason = "示例酶原版坐标未找回，也未取得可核验的新版" if ref_source else "未取得所选示例酶的可用结构"
+            return [{"site": site, "status": reason} for site in sites]
+        cand_model, cand_revised = candidate_model()
+        if not cand_model:
+            return [{"site": site, "status": "候选酶原版坐标未找回，也未取得可核验的新版"} for site in sites]
+
+        keys = (structure_cache.save_model(reference["sequence"], ref_model),
+                structure_cache.save_model(protein["sequence"], cand_model))
+        saved = structure_cache.load_manual(keys)
+        if saved is None:
+            saved = align_sites(engine, reference, protein, ref_model, cand_model)
+            if saved[1]:
+                structure_cache.save_manual(keys, sorted(saved[0]), saved[1])
+        revised = ref_revised or cand_revised
+        details = {"basis": "新版结构复查" if revised else "原版结构复查" if ref_source else "所选示例酶结构复查"}
+        if revised:
+            details["revised"] = True
+            changes = []
+            if ref_revised:
+                changes.append(f"示例酶 {version_label(ref_source)} → {version_label(ref_model.source)}")
+            if cand_revised:
+                changes.append(f"候选酶 {version_label(source)} → {version_label(cand_model.source)}")
+            details["version_change"] = " · ".join(changes)
+        return [{**row, **details} for row in site_observations(reference, protein, sites, *saved)]
 
     def inspect(candidate):
         ids = (candidate.get("identifiers") or {}).get("UniProtKB", ())
-        protein = {**candidate, "alphafold": ids}
-        source = candidate.get("coordinate_source") or (candidate.get("structure_alignment") or {}).get("candidate_structure")
-        model = recorded_model(protein, source) if engine and any(reference_models.values()) else None
+        protein = {**candidate, "alphafold": candidate.get("alphafold") or ids}
+        alignment = candidate.get("structure_alignment") or {}
+        source = candidate.get("coordinate_source") or alignment.get("candidate_structure")
+
+        @lru_cache(maxsize=1)
+        def candidate_model():
+            return recorded_model(protein, source)
+
         observations = []
         for key, sites in groups.items():
-            if not engine:
-                observations.extend({"site": site, "status": "结构比对程序不可用"} for site in sites)
-            elif not (reference := references.get(key)):
+            if not (reference := references.get(key)):
                 observations.extend({"site": site, "status": "缺少可核验的参考酶序列"} for site in sites)
             elif not source:
                 observations.extend({"site": site, "status": "本次候选结果缺少结构坐标"} for site in sites)
             else:
-                observations.extend(compare_site_pair(engine, reference, protein, reference_models.get(key), model, sites))
+                ref_source = sources.get(key)
+                if not ref_source and alignment.get("reference_accession") == key:
+                    ref_source = alignment.get("reference_structure")
+                saved_key = alignment.get("site_correspondences", {}).get(key)
+                observations.extend(inspect_pair(reference, ref_source, protein, source, sites, saved_key, candidate_model))
         return [{"accession": candidate["accession"], **row} for row in observations]
 
     output = {}

@@ -1079,6 +1079,8 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
         if solubility_requested:
             solubility_model = solubility_prediction_model(expression_host)
     model_info = {}
+    if manual_site_review and structural_search is not None:
+        structural_search.cache_alignment_inputs = True
     ranked = {}
     raw_pools = {}
     step_results = []

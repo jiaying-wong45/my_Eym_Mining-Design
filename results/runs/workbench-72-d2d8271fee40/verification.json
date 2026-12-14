@@ -93,5 +93,18 @@
     "locally_overlapping_pairs": 1,
     "candidates_without_structure": 1,
     "candidate_table_unchanged": true
+  },
+  "structure_review_cache_validation": {
+    "checked_at": "2026-12-14T21:57:06+08:00",
+    "legacy_task_original_version_recovered": true,
+    "legacy_task_repeat_without_network_or_aligner": true,
+    "new_alignment_replayed_without_network_or_aligner": true,
+    "validated_reference_sites": 1,
+    "validated_candidate_pairs": 1,
+    "original_alignment_metrics_preserved_for_validated_pair": true,
+    "candidate_table_unchanged": true,
+    "version_fallback_validated_using_simulated_newer_model": true,
+    "version_fallback_displayed_separately": true,
+    "cached_coordinate_models": 2
   }
 }
