@@ -6,7 +6,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 from enzyme_miner.literature_review import experimental_variant_sites, public_supplements
-from enzyme_miner.mining_evaluation import prediction_rows, save_reference_predictions, screen_candidates
+from enzyme_miner.mining_evaluation import integrated_rank, prediction_rows, save_reference_predictions, screen_candidates
 from enzyme_miner.online_proteins import reference_examples, verify_reference_entry
 from enzyme_miner.residues import mcsa_reference_accessions, mcsa_sites, prepare_sites
 from enzyme_miner.sources import QUERY_ONLY
@@ -18,6 +18,25 @@ SEED = {"accession": "P01234", "name": "Reference enzyme", "sequence": "ACDEFGHI
 
 
 class ReferenceScreeningTests(unittest.TestCase):
+    def test_structure_similarity_breaks_ties_after_reaction_evidence_and_performance(self):
+        close = {"eligible": True, "tm_score": 0.85, "tm_reference": 0.85, "tm_candidate": 0.85,
+                 "reference_input_fraction": 1.0, "candidate_input_fraction": 1.0}
+        rows = [
+            {"sequence_id": "weak", "accession": "weak", "evidence": "C",
+             "performance": {"kcat": 2, "tm": 50, "solubility": 0.5}, "structure_alignment": close},
+            {"sequence_id": "better", "accession": "better", "evidence": "C",
+             "performance": {"kcat": 4, "tm": 50, "solubility": 0.5}},
+            {"sequence_id": "tied", "accession": "tied", "evidence": "C",
+             "performance": {"kcat": 4, "tm": 50, "solubility": 0.5}, "structure_alignment": close},
+            {"sequence_id": "verified", "accession": "verified", "evidence": "A",
+             "performance": {"kcat": 1, "tm": 50, "solubility": 0.5}},
+        ]
+        for row in rows:
+            row["channels"] = ["annotation"] if row["evidence"] == "A" else ["ezhit"]
+        result = integrated_rank(rows, {"ranking": []}, {"kcat": 2}, {})
+        self.assertEqual([item["accession"] for item in result["ranking"]], ["verified", "tied", "better", "weak"])
+        self.assertEqual([item["structure_similarity"] for item in result["ranking"]], [None, 0.85, None, 0.85])
+
     def test_example_predictions_survive_loading_separate_reference_copies(self):
         sequence_id = "exact-sequence"
         example = {**SEED, "sequence_id": sequence_id}

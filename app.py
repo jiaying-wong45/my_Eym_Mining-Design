@@ -31,7 +31,7 @@ from enzyme_miner.sources import QUERY_ONLY
 from enzyme_miner.workbench_tasks import (
     ACTIVE, estimate_completion, latest_task, past_completion_times, start_task, submit_task, task_inputs, task_status,
 )
-from enzyme_miner.structures import MIN_COVERAGE, PDBE_STATUS_LABELS
+from enzyme_miner.structures import MIN_COVERAGE, PDBE_STATUS_LABELS, full_length_structure_score
 from enzyme_miner.swiss import SWISS_STATUS_LABELS
 from enzyme_miner.template_model import TEMPLATE_STATUS_LABELS
 from page_scrollbars import show_page_scrollbars
@@ -678,7 +678,9 @@ def show_multichannel(mining, *, username, options):
                    f"三项性质齐全 {overall['complete_scores']:,} 条")
         if not mining.get("complete"):
             st.caption("部分检索证据暂缺，排名基于本次取得的候选和可核对的证据。")
-        st.caption("综合分按已选性质权重计算。结构和关键位点的核对状态参与优先级。"
+        priority = ("综合排名优先看反应证据、位点核对和性能，结构分在这些条件相同时辅助排序。"
+                    if overall.get("structure_priority") == "tiebreak" else "此历史结果保留任务完成时的综合排序。")
+        st.caption(priority + "综合性质分按已选性质权重计算。"
                    + " · ".join(f"{PREDICTION_LABELS[key]} {weight:.0%}" for key, weight in weights.items()))
     screening = mining.get("screening", {})
     structure_notes = {
@@ -702,7 +704,9 @@ def show_multichannel(mining, *, username, options):
         st.caption("当前没有可排名的候选酶。")
         return
 
-    st.download_button("下载综合排名及证据", data=json.dumps({"ranking": entries, "candidates": rows,
+    exported_ranking = [{**entry, "structure_similarity": full_length_structure_score(row.get("structure_alignment"))}
+                        for entry, row in zip(entries, rows, strict=True)]
+    st.download_button("下载综合排名及证据", data=json.dumps({"ranking": exported_ranking, "candidates": rows,
                        "reference_selection": reference_selection, "screening": screening}, ensure_ascii=False),
                        file_name="candidate_overall_ranking.json", mime="application/json")
 
@@ -770,7 +774,7 @@ def show_mining_candidate_details(mining, rows, examples):
     records = []
     show_missing_reasons = any(row.get("structure_status") == "no_structure" for row in rows)
     for position, row in enumerate(rows, 1):
-        structure = row.get("structure_alignment", {})
+        structure = row.get("structure_alignment") or {}
         missing_reason = None
         if row.get("structure_status") == "no_structure":
             recheck = row.get("structure_lookup_recheck")
@@ -780,16 +784,21 @@ def show_mining_candidate_details(mining, rows, examples):
         detail = {"名次": row.get("overall_rank", position), "蛋白编号": row["accession"],
                   "序列长度": row["length"], "综合性质分": row.get("performance_score"),
                   "结构比对": comparisons.get(row.get("structure_status"), "待核对"),
+                  "结构相似度": full_length_structure_score(structure),
                   **({"结构缺失原因": missing_reason} if show_missing_reasons else {}),
                   "结构参考酶": structure.get("reference_accession"),
-                  "TM-score": structure.get("tm_score"), "RMSD (Å)": structure.get("rmsd_A"),
                   "文献关键位点": sites.get(row.get("literature_site_status"), "待核对")}
         if any(hit.get("below_minimum_probability") for hit in row.get("channel_evidence", {}).get("ezhit", ())):
             detail["EzHit"] = "低于阈值 · 探索性候选"
         if predictions:
             detail.update(display_values(row))
         records.append(detail)
-    st.dataframe(records, hide_index=True, alt="候选综合排名、结构比对、文献位点核对和性质预测")
+    st.caption("**结构相似度为 0–1，越接近 1，全长结构越像示例酶。** "
+               "两侧分别计算 TM-score ×（送入比对的残基坐标数 ÷ 完整序列长度），取较低值。"
+               "缺少可用比对时留空。可点击列标题按结构相似度排序。")
+    st.dataframe(records, hide_index=True, column_config={
+        "结构相似度": st.column_config.NumberColumn(format="%.4f"),
+    }, alt="候选综合排名、结构相似度、文献位点核对和性质预测")
     evidence = [row for row in rows if row.get("structure_alignment") or row.get("residue_screen")
                 or row.get("structure_status") == "no_structure"]
     if evidence:

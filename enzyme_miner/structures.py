@@ -582,6 +582,27 @@ def alignment_summary(tm_reference, tm_candidate, rmsd, aligned, ref_length, can
     }
 
 
+def full_length_structure_score(alignment):
+    """Rescale each TM-score by its input coordinate count divided by full sequence length."""
+    if not alignment:
+        return None
+    fractions = [alignment.get(f"{side}_input_fraction") for side in ("reference", "candidate")]
+    if all(fraction is None for fraction in fractions):
+        # Older records have model coverage, except that fixed fragment alignments
+        # wrote a subset of each model without storing the exact input lengths.
+        reference = alignment.get("reference_structure") or {}
+        candidate = alignment.get("candidate_structure") or {}
+        if alignment.get("partial") and (alignment.get("template_dependent") or not (
+            reference.get("confidence_filtered_fragment") or candidate.get("confidence_filtered_fragment")
+        )):
+            return None
+        fractions = [model.get("coordinate_coverage") for model in (reference, candidate)]
+    scores = [alignment.get(f"tm_{side}") for side in ("reference", "candidate")]
+    if not all(isinstance(value, (int, float)) and 0 <= value <= 1 for value in (*fractions, *scores)):
+        return None
+    return min(score * fraction for score, fraction in zip(scores, fractions, strict=True))
+
+
 def parse_detailed_alignment(output, ref_length, candidate_length):
     scores = re.findall(r"^TM-score=\s*([\d.]+)", output, re.MULTILINE)
     fit = re.search(r"^Aligned length=\s*(\d+), RMSD=\s*([\d.]+)", output, re.MULTILINE)
@@ -1094,6 +1115,8 @@ class StructureSearch:
                 alignment.update(
                     reference_accession=seed, reference_structure=reference_model.source,
                     candidate_structure=candidate_model.source,
+                    reference_input_fraction=len(reference_model.residues) / len(reference["sequence"]),
+                    candidate_input_fraction=len(candidate_model.residues) / len(row["sequence"]),
                     shared_template=shared_template(reference, row, reference_model, candidate_model),
                     template_dependent=bool(candidate_model.source.get("template_dependent")
                                             or reference_model.source.get("template_dependent")),
@@ -1106,7 +1129,7 @@ class StructureSearch:
             best = max(comparisons, key=lambda alignment: (
                 alignment["eligible"] and not alignment["shared_template"] and not alignment["template_dependent"],
                 not alignment.get("partial"),
-                alignment["tm_score"],
+                full_length_structure_score(alignment) or 0,
             ))
             row["structure_alignment"] = best
             if best.get("partial"):

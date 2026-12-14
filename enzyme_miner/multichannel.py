@@ -565,7 +565,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         write_json(options.output / "property_prediction.json", evaluation)
     if emit:
         emit("run_progress", "working", progress=97, message="生成综合排名")
-    overall = integrated_rank(retained, ranking, weights, screening, evaluation)
+    overall = integrated_rank(retained, ranking, weights, evaluation)
     mining["overall_ranking"] = overall
     write_json(options.output / "overall_ranking.json", overall)
     if references is not None:

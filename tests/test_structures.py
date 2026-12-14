@@ -13,13 +13,26 @@ from enzyme_miner.review import METRICS, rank_group
 from enzyme_miner.sources import QUERY_ONLY
 from enzyme_miner.structures import (
     Coordinates, StructureSearch, alphafold_model, compare_fragments, compare_pair, coordinate_mapping, find_coordinates,
-    match_chain, parse_detailed_alignment, read_cif_chains, swiss_coordinates,
+    full_length_structure_score, match_chain, parse_detailed_alignment, read_cif_chains, swiss_coordinates,
 )
 from enzyme_miner.swiss import Project, coordinates_url, project_models
 from enzyme_miner.template_model import Template, reconstruct_region
 
 
 class StructureTests(unittest.TestCase):
+    def test_structure_similarity_rescales_the_two_tm_scores_independently(self):
+        alignment = {"tm_reference": 0.8, "tm_candidate": 0.9,
+                     "reference_input_fraction": 0.9, "candidate_input_fraction": 0.5,
+                     "reference_coverage": 0.45, "candidate_coverage": 0.45}
+        self.assertAlmostEqual(full_length_structure_score(alignment), 0.45)
+        # This fixture's best local TM-score does not describe its full sequence.
+        archived = {"tm_reference": 0.2184, "tm_candidate": 0.3494, "partial": True,
+                    "reference_structure": {"coordinate_coverage": 162 / 165},
+                    "candidate_structure": {"coordinate_coverage": 77 / 164, "confidence_filtered_fragment": True}}
+        self.assertAlmostEqual(full_length_structure_score(archived), 0.3494 * 77 / 164)
+        self.assertIsNone(full_length_structure_score({**archived, "template_dependent": True}))
+        self.assertIsNone(full_length_structure_score(None))
+
     def test_structure_lookup_distinguishes_low_confidence_from_database_misses(self):
         protein = {"accession": "P27550", "sequence": "A" * 64}
         filename = "AF-P27550-F1-model_v6.pdb"

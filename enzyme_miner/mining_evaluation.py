@@ -8,11 +8,14 @@ from .long_sequence import valid_protein_sequence
 from .mining_frozen import annotation_links
 from .mining_union import values
 from .models import ECOLI_EXPRESSION_HOST, predict_baselines
-from .pipeline import order_screening_candidates, score, weights_valid
-from .residues import assign_sequence_sites, prepare_sites, record_site_review, review_structure_sites, sites_by_reference
+from .pipeline import performance_order, score, weights_valid
+from .residues import (
+    assign_sequence_sites, prepare_sites, record_site_review, residue_gate_priority, residue_priority,
+    review_structure_sites, sites_by_reference,
+)
 from .seeds import submitted_sequence
 from .sources import QUERY_ONLY
-from .structures import StructureSearch
+from .structures import StructureSearch, full_length_structure_score, structure_priority
 
 PROPERTIES = ("kcat", "tm", "solubility")
 PREDICTION_FIELDS = ("performance", "performance_evidence", "prediction_status", "prediction_missing_reasons",
@@ -217,7 +220,7 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
                       "literature": literature, "excluded": excluded, "retained_count": len(retained)}
 
 
-def integrated_rank(rows, ranking, requested_weights, screening, prediction):
+def integrated_rank(rows, ranking, requested_weights, prediction):
     weights = weights_valid({metric: (requested_weights or {}).get(metric, 1) for metric in PROPERTIES})
     evidence_rank = {item["sequence_id"]: item["rank"] for item in ranking["ranking"]}
     for row in rows:
@@ -225,11 +228,21 @@ def integrated_rank(rows, ranking, requested_weights, screening, prediction):
         row.setdefault("evidence", "B" if "annotation" in row["channels"] else "C")
     rows = score(rows, weights, include_pareto=False,
                  tiebreaker=lambda row: (evidence_rank.get(row["sequence_id"], float("inf")), row["accession"]))
-    order_screening_candidates(rows, prediction, screening, screening.get("literature"))
+    similarities = {row["sequence_id"]: full_length_structure_score(row.get("structure_alignment")) for row in rows}
+
+    def priority(row):
+        structural = similarities[row["sequence_id"]] if structure_priority(row)[0] == 0 else None
+        return (row["evidence"] != "A", residue_gate_priority(row), performance_order(row), residue_priority(row),
+                structural is None, -(structural or 0))
+
+    rows.sort(key=priority)
+    complete_scores = sum(row["performance_score"] is not None for row in rows)
+    if prediction is not None:
+        prediction["complete_scores"] = complete_scores
     ordered = []
     for position, row in enumerate(rows, 1):
         row["overall_rank"] = position
         ordered.append({"rank": position, "accession": row["accession"], "sequence_id": row["sequence_id"],
-                        "performance_score": row["performance_score"]})
-    return {"weights": weights, "complete_scores": sum(row["performance_score"] is not None for row in rows),
-            "ranking": ordered}
+                        "performance_score": row["performance_score"],
+                        "structure_similarity": similarities[row["sequence_id"]]})
+    return {"weights": weights, "complete_scores": complete_scores, "structure_priority": "tiebreak", "ranking": ordered}
