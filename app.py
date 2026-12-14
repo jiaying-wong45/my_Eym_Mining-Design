@@ -267,6 +267,7 @@ def show_prediction_summary(step, proteins):
 
 def show_literature_sites(screen):
     verified = []
+    pending = []
     lookups = []
     for entry in sorted(screen["references"], key=lambda item: item.get("reference_basis") != "structure"):
         metric = SITE_GOALS[entry["metric"]]
@@ -284,8 +285,13 @@ def show_literature_sites(screen):
                 "参考位点": f"{site['reference']}{site['position']}",
                 "论文变体残基": site.get("reported_residue"),
                 "用法": SITE_USE_LABELS[site["mode"]],
-                "实验依据": site["evidence"], "论文": paper_url(site),
+                "实验依据": " · ".join(filter(None, (site["evidence"], site.get("direction_check")))),
+                "论文": paper_url(site),
             })
+        for site in entry.get("pending_sites", ()):
+            pending.append({**identity, "参考位点": f"{site['reference']}{site['position']}",
+                            "实验依据": site["evidence"], "待核对原因": REVIEW_LABELS[site["review_status"]],
+                            "论文": paper_url(site)})
     if lookups:
         st.dataframe(lookups, hide_index=True, height=min(306, 36 * (len(lookups) + 1)))
     if verified:
@@ -311,6 +317,10 @@ def show_literature_sites(screen):
                        "用参考酶的实验结构叠合候选结构，核对关键位点及其邻近 Cα。")
         if checks.get("direct_evidence_exception"):
             st.caption(f"{checks['direct_evidence_exception']} 条候选有目标反应的直接实验依据，照常参与排序。")
+    if pending:
+        st.markdown("**已找到证据、待核对的位点**")
+        st.caption("这些位点留作辅助查阅。完成核验后才能参与候选筛选。")
+        st.dataframe(pending, hide_index=True, column_config={"论文": st.column_config.LinkColumn()})
     reviews = screen.get("paper_review") or []
     if screen.get("online") == QUERY_ONLY:
         reviews = [row for row in reviews
@@ -703,9 +713,12 @@ def show_multichannel(mining, *, username, options):
     }
     if note := screening.get("reason") or structure_notes.get(screening.get("status")):
         st.caption(note)
-    if screening.get("literature_status") == "no_verified_sites":
+    recheck = screening.get("literature_recheck") or {}
+    if recheck:
+        st.caption("示例酶文献证据已复查，此次历史结果保留原有候选比对和名次。")
+    elif screening.get("literature_status") == "no_verified_sites":
         st.caption("已核验的材料尚未提供可用于本次比较的关键位点。")
-    if screen := screening.get("literature"):
+    if screen := recheck.get("literature") or screening.get("literature"):
         with st.expander("查看文献依据与关键位点"):
             show_literature_sites(screen)
     rows = [candidates[item["sequence_id"]] for item in entries]

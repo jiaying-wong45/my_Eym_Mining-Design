@@ -1308,6 +1308,49 @@ class OpenReactionTests(unittest.TestCase):
         self.assertEqual(legacy["paper_review"][0]["status"], "opposite_direction")
         self.assertEqual(legacy["references"][0]["sites"], [])
 
+    def test_literature_can_complete_one_omitted_product_for_a_curated_exact_reference(self):
+        from enzyme_miner.residues import sites_by_reference
+
+        citation = {"evidenceCode": "ECO:0000269", "source": "PubMed", "id": "123456"}
+        seed = {
+            "accession": "TESTPROT", "name": "Example lyase", "sequence": "AEK",
+            "taxonomy_id": 83333, "reviewed": True, "reference_sequence_check": {"status": "exact_sequence"},
+            "reactions": [{"rhea_master": [16505], "rhea": [16505], "evidence": [citation]}],
+            "experimental_site_annotations": [{
+                "location": {"start": {"value": 2}, "end": {"value": 2}},
+                "description": "Loss of activity.", "evidences": [citation],
+            }],
+        }
+        step = {"equation": "chorismate → 4-hydroxybenzoate + pyruvate", "rhea": [16505],
+                "rhea_direction_id": 16506, "opposite_rhea_id": 16507, "required_rhea_directions": [16506, 16508]}
+        cases = (
+            ("TESTPROT converts chorismate to 4-hydroxybenzoate.", {}, True),
+            ("TESTPROT converts chorismate to 4-hydroxybenzoate and acetate.", {}, False),
+            ("Chorismate lyase converts isochorismate to 4-hydroxybenzoate.",
+             {"name": "Chorismate lyase"}, False),
+            ("TESTPROT converts 4-hydroxybenzoate and pyruvate to chorismate.", {}, False),
+            ("TESTPROT was predicted to convert chorismate to 4-hydroxybenzoate.", {}, False),
+            ("TESTPROT converts chorismate to 4-hydroxybenzoate.",
+             {"reference_sequence_check": {"status": "sequence_version_mismatch"}}, False),
+            ("TESTPROT converts chorismate to 4-hydroxybenzoate.",
+             {"reactions": [{"rhea_master": [16505], "rhea": [16505], "evidence": []}]}, False),
+        )
+        for passage, overrides, qualified in cases:
+            with self.subTest(passage=passage, overrides=overrides):
+                record = {"pmid": "123456", "abstractText": passage}
+                with (patch("enzyme_miner.residues.literature_search", return_value={"status": "ok", "papers": []}),
+                      patch("enzyme_miner.literature_review.article_records", return_value={("pmid", "123456"): record})):
+                    screen = prepare_sites({**step, "seed_records": [{**seed, **overrides}]}, {"kcat": 1}, False)
+                entry, = screen["references"]
+                sites = sites_by_reference(screen)
+                if qualified:
+                    self.assertEqual(sites["TESTPROT"][0]["mode"], "contextual")
+                    self.assertEqual(sites["TESTPROT"][0]["direction_evidence_rhea"], 16506)
+                    self.assertEqual(screen["paper_review"][0]["status"], "direction_from_reaction_record")
+                else:
+                    self.assertFalse(sites)
+                    self.assertEqual([site["position"] for site in entry["pending_sites"]], [2])
+
     def test_literature_fallback_checks_pmc_manuscript_and_pubmed_abstract(self):
         from enzyme_miner.literature_review import open_article, pubmed_records
 

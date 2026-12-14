@@ -56,6 +56,7 @@ TEXT_DIRECTIONS = {
     "verified": "已有经核验的方向证据",
     "site_missing": "符合本步方向",
     "context_insufficient": "符合本步方向",
+    "direction_from_reaction_record": "摘要与反应记录共同支持本步方向",
     "opposite_direction": "与本步相反",
     "direction_unconfirmed": "方向未确认",
 }
@@ -67,6 +68,7 @@ REVIEW_LABELS = {
     "opposite_direction": "文本描述的是与本步相反的转化方向",
     "site_missing": "可查文本中未找到与参考序列吻合的残基编号",
     "context_insufficient": "可查文本中有相符残基编号，位点的实验作用仍待核验",
+    "direction_from_reaction_record": "摘要省略一个产物，已用关联的反应记录补核",
     "unavailable": "未取得可核验的摘要或正文",
     "not_cached": "本次记录缺少本地文献文本",
     "organism_only_lead": "题录仅关联物种，尚无本步参考酶或反应的证据",
@@ -746,7 +748,15 @@ def directed_passages(text):
             yield searchable(before), searchable(after), f" {searchable(sentence)} "
 
 
-def inspect_text(text, seed, sides, *, cited):
+def explicit_participants(text, groups, expected):
+    stated = [part.strip().removeprefix("the ") for part in re.split(r"\s+(?:and|plus)\s+", text)]
+    matched = {index for index, group in enumerate(groups) if any(part in group for part in stated)}
+    return expected > 0 and len(stated) == len(matched) == expected and all(
+        any(part in group for group in groups) for part in stated
+    )
+
+
+def inspect_text(text, seed, sides, *, cited, allow_omitted_product=False):
     cleaned = unescape(re.sub(r"</?[A-Za-z][^<>]*>", " ", text))
     normalized = f" {searchable(cleaned)} "
     accession = searchable(seed["accession"])
@@ -761,10 +771,14 @@ def inspect_text(text, seed, sides, *, cited):
 
     if not names_reference(normalized):
         return "reference_missing"
-    if not sides or not all(has_participants(normalized, side) for side in sides):
+    if not sides:
+        return "reaction_missing"
+    mentions_all = all(has_participants(normalized, side) for side in sides)
+    if not mentions_all and not allow_omitted_product:
         return "reaction_missing"
     left, right = sides
     opposite = False
+    partial_forward = partial_reverse = False
     title_names_reference = "\n" in cleaned and names_reference(f" {searchable(cleaned.splitlines()[0])} ")
     for before, after, passage in directed_passages(cleaned):
         if not names_reference(passage) and not (
@@ -775,8 +789,21 @@ def inspect_text(text, seed, sides, *, cited):
             break
         if has_participants(before, right, left) and has_participants(after, left, right):
             opposite = True
+        if allow_omitted_product:
+            # The enzyme name itself can contain a substrate name. Use the
+            # explicitly named reactants and products in the conversion clause.
+            reactants = CONVERSION.split(before)[-1].strip().removeprefix("of ")
+            products = FORMATION.split(after)[-1].strip().removeprefix("of ")
+            partial_forward |= (explicit_participants(reactants, left, len(left))
+                                and explicit_participants(products, right, len(right) - 1))
+            partial_reverse |= (explicit_participants(reactants, right, len(right))
+                                and explicit_participants(products, left, len(left) - 1))
     else:
-        return "opposite_direction" if opposite else "direction_unconfirmed"
+        if opposite:
+            return "opposite_direction"
+        if partial_forward and not partial_reverse:
+            return "direction_from_reaction_record"
+        return "direction_unconfirmed" if mentions_all else "reaction_missing"
     sequence = seed["sequence"]
     positions = [(AMINO_ACIDS[aa.casefold()], int(index)) for aa, index in SITE.findall(cleaned)]
     positions.extend((aa, int(index)) for aa, index, _ in VARIANT.findall(cleaned))
@@ -792,6 +819,36 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
     indexed_details = {}
     sides = reaction_terms(step)
     directions = set(step.get("required_rhea_directions") or ())
+    direction_id = step.get("rhea_direction_id")
+    master_ids = set(step.get("rhea", ()))
+    canonical_sides = reaction_terms({"equation": step.get("equation")})
+    # Use a curated experimental citation for this exact reference and resolved reaction.
+    # An undirected database annotation alone never establishes the direction.
+    completion_citations = set()
+    exact_reference = seed.get("reviewed") and (seed.get("reference_sequence_check") or {}).get("status") == "exact_sequence"
+    if (exact_reference and direction_id and direction_id in directions and len(master_ids) == 1 and canonical_sides
+            and not step.get("direction_note") and step.get("discovery_method") != "reaction_analogy"):
+        for reaction in seed.get("reactions", ()):
+            if not master_ids.intersection(reaction.get("rhea_master", ())):
+                continue
+            physiological = reaction.get("physiological_rhea") or ()
+            annotated = reaction.get("rhea") or ()
+            if physiological and not directions.intersection(physiological):
+                continue
+            if step.get("opposite_rhea_id") in annotated and not directions.intersection(annotated):
+                continue
+            completion_citations.update(("pmid", str(item["id"])) for item in reaction.get("evidence", ())
+                                        if item.get("source") == "PubMed" and item.get("id")
+                                        and item.get("evidenceCode") == "ECO:0000269")
+
+    def review_text(text, linked, ids):
+        status = inspect_text(text, seed, sides, cited=linked)
+        if status in {"reaction_missing", "direction_unconfirmed"} and completion_citations.intersection(ids):
+            resolved = inspect_text(text, seed, canonical_sides, cited=True, allow_omitted_product=True)
+            if resolved == "direction_from_reaction_record":
+                return resolved
+        return status
+
     directional_citations = {("pmid", str(item["id"])) for reaction in seed.get("reactions", ())
                              if directions.intersection([*reaction.get("rhea", ()),
                                                          *reaction.get("physiological_rhea", ())])
@@ -808,7 +865,7 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
         screening_sites = [site for site in entry["sites"] if site["mode"] in {"retain", "prioritize"}]
         literature = entry["literature"]
         reviewed_sites = [site for site in screening_sites if not site.get("requires_direction_check")]
-        pending_sites = [site for site in screening_sites if site.get("requires_direction_check")]
+        pending_sites = [site for site in entry["sites"] if site.get("requires_direction_check")]
         for group, source in ((entry["database_papers"], cited), (reviewed_sites, verified),
                               (pending_sites, cited), (literature["papers"], set())):
             for paper in group:
@@ -923,7 +980,7 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
             status = "verified"
             source = source or "已核验的位点注释或文献记录"
         elif abstract or body:
-            status = inspect_text(f"{title or ''}\n{abstract}\n{body}", seed, sides, cited=linked)
+            status = review_text(f"{title or ''}\n{abstract}\n{body}", linked, ids)
         else:
             status = "unavailable" if sync or (record and not record.get("pmcid")) else "not_cached"
         reviewed.append({
@@ -958,7 +1015,7 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
         title = row["title"]
         expected = title_key(title) if title not in {doi, row.get("pmid")} else ""
         if text := indexed_texts.get((doi, expected)):
-            status = inspect_text(f"{title}\n{text}", seed, sides, cited=linked)
+            status = review_text(f"{title}\n{text}", linked, paper_ids(row))
             row.update(source="索引文本", status=status, provider="OpenAIRE")
         else:
             unresolved.append((row, linked))
@@ -968,7 +1025,7 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
         if len(matches) == 1:
             body, provider = open_article({"pmcid": matches.pop()}, sync)
             if body:
-                status = inspect_text(f"{row['title']}\n{body}", seed, sides, cited=linked)
+                status = review_text(f"{row['title']}\n{body}", linked, paper_ids(row))
                 row.update(source="公开全文", status=status, provider=provider)
                 if status in {"site_missing", "context_insufficient"} and (variants := reported_variants(body, seed)):
                     row["reported_sites"] = variants
@@ -979,7 +1036,7 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
         indexed = semantic_scholar_record(doi, row["title"], sync)
         abstract = indexed.get("abstract")
         if isinstance(abstract, str) and abstract.strip():
-            status = inspect_text(f"{row['title']}\n{abstract}", seed, sides, cited=linked)
+            status = review_text(f"{row['title']}\n{abstract}", linked, paper_ids(row))
             row.update(source="索引摘要", status=status, provider="Semantic Scholar")
         elif not linked and organism_only_lead(row["title"], seed, sides):
             row.update(source="仅核对题录", status="organism_only_lead")
@@ -988,6 +1045,8 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
     for row in reviewed:
         if direction := TEXT_DIRECTIONS.get(row["status"]):
             row["direction_check"] = direction
+        if row["status"] == "direction_from_reaction_record":
+            row["direction_evidence_rhea"] = direction_id
     return reviewed
 
 

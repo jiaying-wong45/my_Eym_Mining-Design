@@ -74,5 +74,16 @@
         "status": "not_cached"
       }
     ]
+  },
+  "literature_recheck": {
+    "checked_at": "2026-12-14T20:32:41+08:00",
+    "rhea_direction": 16506,
+    "accession": "P26602",
+    "article_pmid": "8012607",
+    "direction_status": "direction_from_reaction_record",
+    "position": 156,
+    "reference": "E",
+    "use": "contextual",
+    "review_sha256": "974db56f56e4dad2d63a953b732de819db7bd2f9ce4ae7f226ef5f347ff99aa5"
   }
 }

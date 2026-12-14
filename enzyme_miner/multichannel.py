@@ -38,6 +38,7 @@ MULTI_LIBRARY = ROOT / "experiments" / "phase3_multispecies_protein_library.json
 DRFP_INDEX = ROOT / "results" / "phase3_closeout" / "drfp" / "reaction_index.json"
 AGENT_CONFIG = ROOT / "experiments" / "phase3_multispecies_hydrolysis.json"
 AGENT_WORK = ROOT / "data" / "agent_multichannel"
+REFERENCE_EVIDENCE_VERSION = 2
 REACTION_NAMES = {"纤维二糖水解": "30680", "cellobiose hydrolysis": "30680", "乙酸乙酯水解": "58149",
                   "乙酸甲酯水解": "60441", "d-来苏糖异构化": "14202", "来苏糖异构化": "14202",
                   "d-葡糖酸-1,5-内酯水解": "10441", "d-glucono-1,5-lactone hydrolysis": "10441"}
@@ -435,7 +436,8 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                     emit("literature_sites", "unavailable", reason=str(error))
         return [references, annotation_step, examples, reference_basis, literature, bool(target.get("merge_public_candidates"))]
 
-    examples_and_sites = checkpoints.reuse("reference_evidence", select_examples) if checkpoints is not None else select_examples()
+    examples_and_sites = (checkpoints.reuse("reference_evidence", select_examples, identity=REFERENCE_EVIDENCE_VERSION)
+                          if checkpoints is not None else select_examples())
     references, annotation_step, examples, reference_basis, literature, merge_public = examples_and_sites
     if merge_public:
         target["merge_public_candidates"] = True
@@ -514,7 +516,9 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
 
     if emit:
         emit("run_progress", "working", progress=86, message="定位候选酶关键位点，再用三维结构比对复核")
-    screened = checkpoints.load("candidate_screening", identity=evidence_signature) if checkpoints is not None else None
+    screening_signature = (input_signature([evidence_signature, examples, literature])
+                           if checkpoints is not None else None)
+    screened = checkpoints.load("candidate_screening", identity=screening_signature) if checkpoints is not None else None
     if screened is not None:
         screening = screened["screening"]
         selected = set(screened["retained"])
@@ -541,7 +545,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                       "structure_lookup", "residue_screen", "literature_site_status")
             checkpoints.save("candidate_screening", {"screening": screening, "retained": [row["sequence_id"] for row in retained],
                              "rows": {row["sequence_id"]: {field: row[field] for field in fields if field in row} for row in union}},
-                             identity=evidence_signature)
+                             identity=screening_signature)
     mining["screening"] = screening
     write_json(options.output / "screening.json", screening)
     evaluation = None

@@ -388,14 +388,29 @@ def prepare_sites(step, goals, sync, *, reference_basis=None, advisory_only=Fals
                 if profile := verified_site_profile(step, seed):
                     seed = {**seed, "literature_names": profile.get("search_names", ())}
                 paper_review.extend(verify_papers(step, seed, selected_entries, sync, submitted=submitted_literature))
-        checked_direction = {(row["accession"], identity) for row in paper_review
-                             if row["status"] in {"verified", "site_missing", "context_insufficient"}
-                             for identity in paper_ids(row)}
+        reviewed_papers = {(row["accession"], identity): row for row in paper_review for identity in paper_ids(row)}
+        direct_statuses = {"verified", "site_missing", "context_insufficient"}
         for entry in entries:
-            entry["sites"] = [
-                site for site in entry["sites"] if not site.get("requires_direction_check")
-                or any((entry["accession"], identity) in checked_direction for identity in paper_ids(site))
-            ]
+            qualified, pending = [], []
+            for site in entry["sites"]:
+                if not site.get("requires_direction_check"):
+                    qualified.append(site)
+                    continue
+                matching = [review for identity in paper_ids(site)
+                            if (review := reviewed_papers.get((entry["accession"], identity)))]
+                if any(review["status"] in direct_statuses for review in matching):
+                    qualified.append(site)
+                elif supplemental := next((review for review in matching
+                                           if review["status"] == "direction_from_reaction_record"), None):
+                    qualified.append({**site, "mode": "contextual",
+                                      "direction_check": supplemental["direction_check"],
+                                      "direction_evidence_rhea": supplemental["direction_evidence_rhea"]})
+                else:
+                    reason = next((row["status"] for row in matching), "direction_unconfirmed")
+                    pending.append({**site, "review_status": reason})
+            entry["sites"] = qualified
+            if pending:
+                entry["pending_sites"] = pending
             sites = {site["position"]: site for site in entry["sites"]}
             strength = {"contextual": 0, "prioritize": 1, "retain": 2}
             for paper in paper_review:
