@@ -9,6 +9,7 @@ from enzyme_miner.literature_review import experimental_variant_sites, public_su
 from enzyme_miner.mining_evaluation import integrated_rank, prediction_rows, save_reference_predictions, screen_candidates
 from enzyme_miner.online_proteins import reference_examples, verify_reference_entry
 from enzyme_miner.residues import mcsa_reference_accessions, mcsa_sites, prepare_sites
+from enzyme_miner.site_comparison import chinese_site_evidence, compare_site_pair
 from enzyme_miner.sources import QUERY_ONLY
 from enzyme_miner.structures import Coordinates, EXPERIMENTAL_PDB, find_coordinates, pdbe_residue_mapping, sifts_chain
 
@@ -18,6 +19,27 @@ SEED = {"accession": "P01234", "name": "Reference enzyme", "sequence": "ACDEFGHI
 
 
 class ReferenceScreeningTests(unittest.TestCase):
+    def test_manual_site_comparison_reports_both_residues_and_local_geometry(self):
+        reference = {"sequence": "ACDE"}
+        candidate = {"sequence": "AKDE"}
+        ref_model = Coordinates(tuple((name, (0,0,0), 90) for name in ("ALA", "CYS", "ASP", "GLU")), {}, (1,2,3,4))
+        cand_model = Coordinates(tuple((name, (0,0,0), 90) for name in ("ALA", "LYS", "ASP", "GLU")), {}, (1,2,3,4))
+        sites = [{"position": 2, "reference": "C"}]
+        for distance_marks, expected in (("::::", "局部重合"), (".:..", "已对齐，邻近支撑不足"),
+                                         ("....", "已对齐，局部距离偏大")):
+            with self.subTest(distance_marks=distance_marks), patch(
+                "enzyme_miner.site_comparison.compare_pair",
+                return_value={"alignment_columns": ("ACDE", distance_marks, "AKDE")},
+            ):
+                item, = compare_site_pair("fixture", reference, candidate, ref_model, cand_model, sites)
+                self.assertEqual((item["candidate_position"], item["candidate_residue"], item["status"]),
+                                 (2, "K", expected))
+        item, = compare_site_pair("fixture", reference, candidate, ref_model, None, sites)
+        self.assertIn("结构坐标", item["status"])
+        self.assertEqual(chinese_site_evidence({"position": 156, "reference": "E", "reported_residue": "K",
+                                                "evidence": "UniProt 收录的位点实验。Loss of activity."}),
+                         "第 156 位由谷氨酸换成赖氨酸后，实验记录活性丧失。")
+
     def test_structure_similarity_breaks_ties_after_reaction_evidence_and_performance(self):
         close = {"eligible": True, "tm_score": 0.85, "tm_reference": 0.85, "tm_candidate": 0.85,
                  "reference_input_fraction": 1.0, "candidate_input_fraction": 1.0}
@@ -105,7 +127,7 @@ class ReferenceScreeningTests(unittest.TestCase):
         self.assertEqual(reverse, [])
         self.assertEqual(references, ["P01234"])
 
-    def test_sequence_screen_precedes_structure_and_preserves_direct_experimental_candidates(self):
+    def test_literature_does_not_compare_or_filter_candidates_before_manual_selection(self):
         site = {"position": 3, "reference": "D", "mode": "retain"}
         literature = {"references": [{"accession": "P01234", "metric": "kcat", "sites": [site]}]}
         candidates = [{"accession": f"P0100{i}", "sequence_id": str(i), "length": 12,
@@ -117,19 +139,28 @@ class ReferenceScreeningTests(unittest.TestCase):
             self.assertTrue(cached_only)
             self.assertEqual(refs[0]["accession"], "P01234")
             for row in rows:
-                screen = row["residue_screen"]
-                self.assertEqual(screen["sites"][0]["candidate_position"], 3)
+                self.assertNotIn("residue_screen", row)
                 row["structure_status"] = "eligible"
-                screen["structure_alignment"] = {"reference_structure": {"type": EXPERIMENTAL_PDB},
-                                                 "shared_template": False, "eligible": True}
-                screen["coordinate_mapping"] = {pos: {"candidate_position": pos, "close": True} for pos in (1, 2, 3)}
             return {"status": "ok"}
 
         with patch("enzyme_miner.mining_evaluation.StructureSearch.score", side_effect=structure_check):
             retained, result = screen_candidates(candidates, [SEED], {}, ("kcat",), literature=literature)
-        self.assertEqual([row["evidence"] for row in retained], ["A"])
-        self.assertEqual(result["sequence_site_comparisons"], 2)
-        self.assertEqual(len(result["excluded"]), 1)
+        self.assertEqual([row["evidence"] for row in retained], ["B", "A"])
+        self.assertEqual(result["sequence_site_comparisons"], 0)
+        self.assertEqual(result["excluded"], [])
+
+    def test_step_workflow_manual_mode_does_not_pass_sites_into_seed_screening(self):
+        from enzyme_miner.pipeline import run
+
+        step = {"id": "fixture", "role": "enzyme", "equation": "glucose -> glucose-6-phosphate", "label": "Fixture",
+                "seed_records": [SEED], "rhea": [41732], "literature_site_screen": {"references": []}}
+        with (patch("enzyme_miner.pipeline.step_source", return_value=("fixture", step)),
+              patch("enzyme_miner.pipeline.retrieve", return_value=([], {})),
+              patch("enzyme_miner.pipeline.mine_with_seeds", return_value=([], 0, None)) as mine,
+              patch("enzyme_miner.pipeline.mapped_ec", return_value={})):
+            result = run(step["equation"], resolved=("fixture", [step], "explicit_chain"), manual_site_review=True)
+        self.assertIsNone(mine.call_args.args[5])
+        self.assertIn("literature_site_screen", result["steps"][0])
 
     def test_sifts_maps_author_numbers_to_reference_positions(self):
         xml = '<entry xmlns="urn:sifts" dbAccessionId="1abc"><entity><segment><listResidue>' + "".join(

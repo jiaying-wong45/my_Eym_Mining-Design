@@ -11,6 +11,7 @@ from urllib.parse import urlencode
 import streamlit as st
 
 from combination_view import show_combination_results, show_design_plan
+from enzyme_miner.checkpoints import input_signature
 from enzyme_miner.compound_names import review_compound_aliases
 from enzyme_miner.discovery import DISCOVERY_LABELS
 from enzyme_miner.esmfold import ESMFOLD_STATUS_LABELS
@@ -18,6 +19,7 @@ from enzyme_miner.history import SHANGHAI, confirmed_compound_aliases, list_sear
 from enzyme_miner.literature_review import REVIEW_LABELS, SUBMISSION_LIMIT, pending_literature, validate_literature_text
 from enzyme_miner.models import host_key, solubility_model_hosts, solubility_prediction_model
 from enzyme_miner.prediction_materials import prediction_material_requests, structure_material
+from enzyme_miner.site_comparison import chinese_site_evidence, inspect_selected_sites
 from enzyme_miner.seeds import examples as submitted_examples, submitted_sequence
 from enzyme_miner.residues import (
     LITERATURE_STATUS_LABELS, REFERENCE_BASIS_LABELS, SITE_USE_LABELS, literature_links, paper_url,
@@ -265,7 +267,7 @@ def show_prediction_summary(step, proteins):
                        f"pH {f'{ph:g}' if ph is not None else '未知'}。")
 
 
-def show_literature_sites(screen):
+def show_literature_sites(screen, *, manual=False):
     verified = []
     pending = []
     lookups = []
@@ -283,21 +285,22 @@ def show_literature_sites(screen):
             verified.append({
                 **identity,
                 "参考位点": f"{site['reference']}{site['position']}",
-                "论文变体残基": site.get("reported_residue"),
-                "用法": SITE_USE_LABELS[site["mode"]],
-                "实验依据": " · ".join(filter(None, (site["evidence"], site.get("direction_check")))),
+                "论文变体残基": site.get("reported_residue") or site.get("adverse") or "未注明",
+                "用法": "供选择比对" if manual else SITE_USE_LABELS[site["mode"]],
+                "实验依据": " · ".join(filter(None, (chinese_site_evidence(site), site.get("direction_check")))),
                 "论文": paper_url(site),
             })
         for site in entry.get("pending_sites", ()):
             pending.append({**identity, "参考位点": f"{site['reference']}{site['position']}",
-                            "实验依据": site["evidence"], "待核对原因": REVIEW_LABELS[site["review_status"]],
+                            "论文变体残基": site.get("reported_residue") or site.get("adverse") or "未注明",
+                            "实验依据": chinese_site_evidence(site), "待核对原因": REVIEW_LABELS[site["review_status"]],
                             "论文": paper_url(site)})
     if lookups:
         st.dataframe(lookups, hide_index=True, height=min(306, 36 * (len(lookups) + 1)))
     if verified:
         st.markdown("**已核验的参考位点**")
         st.dataframe(verified, hide_index=True, column_config={"论文": st.column_config.LinkColumn()})
-        checks = screen["counts"]
+        checks = {} if manual else screen["counts"]
         if checks.get("priority_review"):
             st.caption(f"{checks['priority_review']} 条候选完成位点结构核查流程。"
                        f"其中 {checks.get('priority_supported', 0)} 条获得排序支持，"
@@ -308,7 +311,7 @@ def show_literature_sites(screen):
                        f"整体和局部结构比对支持保留必需位点的有 {checks.get('matched', 0)} 条，"
                        f"必需位点结构对应残基不同的有 {checks.get('different', 0)} 条，"
                        f"必需位点结构证据待补的有 {checks.get('pending', 0)} 条。")
-        elif not checks.get("checked"):
+        elif not manual and not checks.get("checked"):
             st.caption("已核对论文位点及参考序列，本次结果暂未逐条复核候选酶的对应位点。")
         if advisory := checks.get("advisory"):
             st.caption(f"其中 {advisory} 条候选执行辅助位点比较，局部对应与证据状态见候选详情。")
@@ -319,7 +322,7 @@ def show_literature_sites(screen):
             st.caption(f"{checks['direct_evidence_exception']} 条候选有目标反应的直接实验依据，照常参与排序。")
     if pending:
         st.markdown("**已找到证据、待核对的位点**")
-        st.caption("这些位点留作辅助查阅。完成核验后才能参与候选筛选。")
+        st.caption("可选择几何对照。文献证据仍待核对。" if manual else "这些位点留作辅助查阅。完成核验后才能参与候选筛选。")
         st.dataframe(pending, hide_index=True, column_config={"论文": st.column_config.LinkColumn()})
     reviews = screen.get("paper_review") or []
     if screen.get("online") == QUERY_ONLY:
@@ -417,7 +420,7 @@ def show_step_sources(step, proteins):
     if step.get("resolution_error"):
         st.warning(step["resolution_error"])
         if site_screen := step.get("literature_site_screen"):
-            show_literature_sites(site_screen)
+            show_literature_sites(site_screen, manual=bool(step.get("site_inspection_references")))
         return
     if step.get("experiments"):
         st.caption(f"[查看本步的实验论文](https://doi.org/{step['doi']})")
@@ -642,6 +645,67 @@ def show_reference_mappings(events):
                 st.warning(f"{event['submitted']} · {event['message']}")
 
 
+def show_manual_site_review(mining, rows, screen, *, key):
+    sites = {}
+    for entry in screen.get("references", ()):
+        for field in ("sites", "pending_sites"):
+            for site in entry.get(field, ()):
+                identity = (entry["accession"], site["position"], site["reference"])
+                if identity not in sites or (field == "sites" and sites[identity]["pending"]):
+                    sites[identity] = {**site, "accession": entry["accession"], "pending": field == "pending_sites"}
+    if not sites or not rows:
+        return
+    key = input_signature([key, list(sites), [
+        (row["accession"], row.get("sequence_id") or row.get("sequence"), (row.get("coordinate_source") or {}).get("sha256"))
+        for row in rows
+    ]])[:24]
+
+    def site_label(identity):
+        accession, position, reference = identity
+        label = f"{accession} {reference}{position}"
+        return label + "（文献待核对）" if sites[identity]["pending"] else label
+
+    with st.expander("选择文献位点和候选酶进行结构对照"):
+        st.caption("在已取得的三维结构上核对所选位置。对照结果供查看，候选主表照常排序。")
+        with st.form(f"manual_site_comparison_{key}"):
+            selected_sites = st.multiselect("文献位点", tuple(sites), format_func=site_label)
+            selected_rows = st.multiselect("候选酶", range(len(rows)),
+                                           format_func=lambda i: f"{rows[i].get('overall_rank', i + 1)} · {rows[i]['accession']}")
+            submitted = st.form_submit_button("比对所选位点")
+        if submitted:
+            if not selected_sites or not selected_rows:
+                st.warning("请至少选择一个文献位点和一条候选酶。")
+            else:
+                bar = st.progress(0.0, text="核对已保存的参考酶和候选酶结构来源")
+                try:
+                    observations = inspect_selected_sites(
+                        mining, [rows[i] for i in selected_rows], [sites[identity] for identity in selected_sites],
+                        progress=lambda done, total: bar.progress(done / total, text=f"已核对 {done}/{total} 条候选酶"),
+                    )
+                except (OSError, ValueError) as error:
+                    st.warning(f"这次未能完成位点对照 · {error}")
+                else:
+                    st.session_state.site_comparison = (key, observations)
+                finally:
+                    bar.empty()
+        result_key, observations = st.session_state.get("site_comparison", (None, ()))
+        if result_key == key and observations:
+            table = []
+            for item in observations:
+                site = item["site"]
+                position = item.get("candidate_position")
+                table.append({
+                    "候选酶": item["accession"],
+                    "示例酶位点": f"{site['accession']} {site['reference']}{site['position']}",
+                    "候选酶对应位点": f"{item['candidate_residue']}{position}" if position is not None else "—",
+                    "结构对照": item["status"],
+                    "文献状态": "待核对" if site["pending"] else "已核对",
+                })
+            st.dataframe(table, hide_index=True, alt="所选示例位点与候选酶在三维结构上的对应位置")
+            st.caption("局部重合表示两处 Cα 距离小于 5 Å，且前后三位中至少有两处邻近残基贴合。"
+                       "它描述的是位置关系，催化表现仍要结合实验判断。")
+
+
 def show_multichannel(mining, *, username, options):
     reaction = mining["reaction"]
     if reaction.get("equation"):
@@ -699,8 +763,8 @@ def show_multichannel(mining, *, username, options):
                    f"三项性质齐全 {overall['complete_scores']:,} 条")
         if not mining.get("complete"):
             st.caption("部分检索证据暂缺，排名基于本次取得的候选和可核对的证据。")
-        priority = ("综合排名优先看反应证据、位点核对和性能，结构分在这些条件相同时辅助排序。"
-                    if overall.get("structure_priority") == "tiebreak" else "此历史结果保留任务完成时的综合排序。")
+        priority = ("综合排名优先看反应证据和性能，结构分在这些条件相同时辅助排序。"
+                    if overall.get("manual_site_review") else "此历史结果保留任务完成时的综合排序。")
         st.caption(priority + "综合性质分按已选性质权重计算。"
                    + " · ".join(f"{PREDICTION_LABELS[key]} {weight:.0%}" for key, weight in weights.items()))
     screening = mining.get("screening", {})
@@ -720,13 +784,15 @@ def show_multichannel(mining, *, username, options):
         st.caption("已核验的材料尚未提供可用于本次比较的关键位点。")
     if screen := recheck.get("literature") or screening.get("literature"):
         with st.expander("查看文献依据与关键位点"):
-            show_literature_sites(screen)
+            show_literature_sites(screen, manual=True)
     rows = [candidates[item["sequence_id"]] for item in entries]
     examples = submitted.get("examples") or reference_selection.get("proteins", ())
     show_mining_candidate_details(mining, rows, examples)
     if not rows:
         st.caption("当前没有可排名的候选酶。")
         return
+    if screen:
+        show_manual_site_review(mining, rows, screen, key=f"{username}_{mining['run_id']}")
 
     exported_ranking = [{**entry, "structure_similarity": full_length_structure_score(row.get("structure_alignment"))}
                         for entry, row in zip(entries, rows, strict=True)]
@@ -743,10 +809,6 @@ def show_mining_candidate_details(mining, rows, examples):
         "not_aligned": "待比对", "partial_alignment": "部分比对", "below_threshold": "低于结构阈值",
         "shared_template": "共享模板", "template_dependent": "依赖模板", "alignment_failed": "比对不可用",
     }
-    sites = {"matched": "核对一致", "pending": "待核对", "priority_review": "辅助核对",
-             "advisory": "辅助证据", "different": "与参考位点不同", "unverified": "未能定位",
-             "no_verified_sites": "暂无可核对位点"}
-
     def display_values(row, *, prediction_only=False):
         result = {}
         for kind, label in properties.items():
@@ -822,8 +884,7 @@ def show_mining_candidate_details(mining, rows, examples):
         detail = {"名次": row.get("overall_rank", position), "蛋白编号": row["accession"],
                   "序列长度": row["length"], "综合性质分": row.get("performance_score"),
                   "结构相似度": similarity_display,
-                  "结构参考酶": structure.get("reference_accession"),
-                  "文献关键位点": sites.get(row.get("literature_site_status"), "待核对")}
+                  "结构参考酶": structure.get("reference_accession")}
         if any(hit.get("below_minimum_probability") for hit in row.get("channel_evidence", {}).get("ezhit", ())):
             detail["EzHit"] = "低于阈值 · 探索性候选"
         if predictions:
@@ -836,11 +897,10 @@ def show_mining_candidate_details(mining, rows, examples):
         records.sort(key=lambda item: (item[0] is None, -(item[0] or 0)))
     st.dataframe([detail for _, detail in records], hide_index=True, column_config={
         "结构相似度": st.column_config.TextColumn(width="medium"),
-    }, alt="候选综合排名、结构相似度、文献位点核对和性质预测")
-    evidence = [row for row in rows if row.get("structure_alignment") or row.get("residue_screen")
-                or row.get("structure_status") == "no_structure"]
+    }, alt="候选综合排名、结构相似度和性质预测")
+    evidence = [row for row in rows if row.get("structure_alignment") or row.get("structure_status") == "no_structure"]
     if evidence:
-        with st.expander("查看候选结构比对与位点明细"):
+        with st.expander("查看候选结构比对明细"):
             index = st.selectbox("候选蛋白", range(len(evidence)), format_func=lambda i: evidence[i]["accession"])
             row = evidence[index]
             if status := comparisons.get(row.get("structure_status")):
@@ -859,16 +919,6 @@ def show_mining_candidate_details(mining, rows, examples):
                     st.caption("本次结果未记录分项原因。")
             if alignment := row.get("structure_alignment"):
                 show_structure_alignment(alignment)
-            if screen := row.get("residue_screen"):
-                st.dataframe([{"参考位点": f"{site['reference']}{site['position']}",
-                               "序列对应残基": site.get("candidate_residue"),
-                               "序列对应位置": site.get("candidate_position"),
-                               "结构对应残基": site.get("structure", {}).get("candidate_residue"),
-                               "结构对应位置": site.get("structure", {}).get("candidate_position"),
-                               "结构复核": site.get("structure", {}).get("status"),
-                               "候选位点 pLDDT": site.get("structure", {}).get("candidate_plddt")}
-                              for site in screen["sites"]],
-                             hide_index=True, alt="文献关键位点在候选结构上的对应关系")
 
 
 def show_result_summary(result, options):
@@ -937,6 +987,10 @@ def show_result_summary(result, options):
                 "关键位点筛选": site_screen_summary(step, len(excluded.get(step["id"], ()))),
             })
     if discovery:
+        if result.get("manual_site_review"):
+            for row in discovery:
+                row.pop("参与筛选的位点", None)
+                row.pop("关键位点筛选", None)
         st.dataframe(
             discovery, hide_index=True,
             column_config={
@@ -944,7 +998,7 @@ def show_result_summary(result, options):
                     help="参考酶编号、参考序列中的残基位置及筛选目标。仅列出实际用于候选过滤或排序的位点。"
                 ),
             },
-            alt="各反应步骤的候选数量、结构参考酶和实际用于筛选的位点",
+            alt="各反应步骤的候选数量和结构参考酶",
         )
     unmatched = [{"反应步骤": step["label"], "原因": step["resolution_error"]}
                  for step in result["steps"] if step.get("resolution_error")]
@@ -1652,6 +1706,16 @@ else:
                         show_followup(username, options, "pending_literature", papers, None, f"result_{run_number}",
                                       retry_literature=retry)
             show_combination_results(result, run_number, show_combination_member)
+            for step in result["steps"]:
+                if screen := step.get("literature_site_screen"):
+                    with st.expander(f"文献位点 · {step['label']}"):
+                        show_literature_sites(screen, manual=True)
+                    show_manual_site_review(
+                        {"screening": step.get("structure_search"), "site_inspection_references":
+                         step.get("site_inspection_references", ())},
+                        result["candidate_pool"].get(step["id"], ()), screen,
+                        key=f"{username}_{run_number}_{step['id']}",
+                    )
         elif view == "design":
             show_design_plan(result, run_number)
             st.button("返回候选结果", on_click=set_view, args=("results",), icon=":material/arrow_back:")

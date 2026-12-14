@@ -515,8 +515,8 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         emit("run_progress", "working", progress=progress, message=phase, completed=completed, total=total)
 
     if emit:
-        emit("run_progress", "working", progress=86, message="定位候选酶关键位点，再用三维结构比对复核")
-    screening_signature = (input_signature([evidence_signature, examples, literature])
+        emit("run_progress", "working", progress=86, message="核查候选酶结构并与示例酶整体比对")
+    screening_signature = (input_signature([evidence_signature, examples, literature, "manual_site_review"])
                            if checkpoints is not None else None)
     screened = checkpoints.load("candidate_screening", identity=screening_signature) if checkpoints is not None else None
     if screened is not None:
@@ -542,7 +542,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
             retained, screening = union, {"status": "failed", "reason": str(error), "excluded": [], "retained_count": len(union)}
         if checkpoints is not None and screening.get("status") != "failed":
             fields = ("evidence", "screening_status", "structure_status", "structure_alignment", "coordinate_source",
-                      "structure_lookup", "residue_screen", "literature_site_status")
+                      "structure_lookup")
             checkpoints.save("candidate_screening", {"screening": screening, "retained": [row["sequence_id"] for row in retained],
                              "rows": {row["sequence_id"]: {field: row[field] for field in fields if field in row} for row in union}},
                              identity=screening_signature)

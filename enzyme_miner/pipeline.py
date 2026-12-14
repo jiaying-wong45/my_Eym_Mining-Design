@@ -305,7 +305,7 @@ def read_candidate(record, step, directions, origin):
         },
         "active_sites": [feature for feature in record.get("features", []) if feature.get("type") == "Active site"],
         "experimental_site_annotations": [
-            {key: feature[key] for key in ("location", "description", "evidences") if key in feature}
+            {key: feature[key] for key in ("location", "description", "evidences", "alternativeSequence") if key in feature}
             for feature in record.get("features", ()) if feature.get("type") == "Mutagenesis"
             and feature.get("description")
         ] if reviewed and organism.get("taxonId") in ANNOTATION_TAXA else [],
@@ -1052,7 +1052,7 @@ def order_screening_candidates(ordered, prediction, structure, site_screen):
 def run(reaction, limit=30, threshold=0.95, species="", weights=None, measurements=None, assay=None,
         exploratory_models=False, *, resolved=None, structural_search=None, sync_model_inputs=False,
         expression_host=None, progress=None, structure_literature=None, screening_goals=(),
-        candidate_lookup_online=False, checkpoints=None):
+        candidate_lookup_online=False, checkpoints=None, manual_site_review=False):
     if not 1 <= limit <= 30 or not 0.8 <= threshold <= 1:
         raise ValueError("候选上限须为 1–30，序列相似性阈值须为 0.80–1.00。")
     key, steps, route_source = resolved or resolve(reaction)
@@ -1090,7 +1090,8 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
             step_checkpoint = checkpoints.section(f"{step['id']}_{input_signature(step)[:16]}")
             if structural_search is not None:
                 structural_search.checkpoints = step_checkpoint.section("alignment_batches")
-        if step_checkpoint is not None and (saved := step_checkpoint.load("ranked")) is not None:
+        screening_mode = "manual_site_review" if manual_site_review else None
+        if step_checkpoint is not None and (saved := step_checkpoint.load("ranked", identity=screening_mode)) is not None:
             stepped, ordered, used, raw, enriched_step = saved
             retrieved = step_checkpoint.load("retrieved") if raw else None
             if not raw or retrieved is not None:
@@ -1107,7 +1108,7 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
 
         prediction = None
         used = {}
-        screened = step_checkpoint.load("screened") if step_checkpoint is not None else None
+        screened = step_checkpoint.load("screened", identity=screening_mode) if step_checkpoint is not None else None
         if screened is not None and screened["raw"] and step_checkpoint.load("retrieved") is None:
             screened = None
         if screened is not None:
@@ -1135,7 +1136,7 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
                 if not structure_literature:
                     return
                 screen = structure_literature(step, references)
-                if mining or not screen:
+                if manual_site_review or mining or not screen:
                     return
                 reference, = references
                 rules = [site for site in sites_by_reference(screen).get(reference["accession"], ())
@@ -1174,14 +1175,15 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
                         alternatives += literature_proteins(step, species)
                     advance(0.22, "检索三维坐标、补齐模型并复核结构")
                     rows, hit_count, structure = mine_with_seeds(
-                        rows, alternatives, seeds, threshold, structural_search, step.get("literature_site_screen"),
+                        rows, alternatives, seeds, threshold, structural_search,
+                        None if manual_site_review else step.get("literature_site_screen"),
                         prepare_sites=identify_sites if structure_literature else None,
                         audit=mining_audit,
                     )
                 else:
                     site_references = {
                         row["accession"] for row in rows
-                        if row.get("pdb") and (profile := verified_site_profile(step, row))
+                        if not manual_site_review and row.get("pdb") and (profile := verified_site_profile(step, row))
                         and any(site["mode"] in {"retain", "prioritize"}
                                 for goal in screening_goals for site in profile["sites"].get(goal, ()))
                     }
@@ -1202,7 +1204,7 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
                             structure_literature(step, reference_candidates)
                             rules = sites_by_reference(step.get("literature_site_screen"))
                             selected = curated
-                        if selected:
+                        if selected and not manual_site_review:
                             for row in rows:
                                 assign_sequence_sites(row, reference_candidates, rules)
                             compare_prepared_sites = True
@@ -1214,14 +1216,14 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
                                  for row in (seeds if mining else reference_candidates)],
                 }
             if structural_search and not mining and step["role"] != "chemical":
-                advance(0.52, "检索三维坐标、比对结构并复核关键位点")
+                advance(0.52, "检索三维坐标并比较整体结构" if manual_site_review else "检索三维坐标、比对结构并复核关键位点")
                 structure = structural_search.score(
                     rows, reference_candidates if compare_prepared_sites else [],
                     prepare_sites=identify_sites if structure_literature and not compare_prepared_sites else None,
                     site_references=site_references, reference_candidates=reference_candidates,
                     **({"cached_only": True} if candidate_lookup_online else {}),
                 )
-                if site_screen := step.get("literature_site_screen"):
+                if not manual_site_review and (site_screen := step.get("literature_site_screen")):
                     site_counts = Counter()
                     retained = []
                     excluded_sites = []
@@ -1243,7 +1245,7 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
                     "rows": rows, "coverage": coverage, "structure": structure, "seeds": seeds,
                     "mining_expected": mining_expected, "hit_count": hit_count, "mining_audit": mining_audit,
                     "step": step, "raw": step["id"] in raw_pools,
-                })
+                }, identity=screening_mode)
         for row in rows:
             row["stage_optimum_alignment"] = compare_stage_conditions(row, step, case["stages"])
         if measured:
@@ -1292,7 +1294,8 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
             "evidence_counts": dict(Counter(row["evidence"] for row in top)), "candidates": top,
         })
         if step_checkpoint is not None:
-            step_checkpoint.save("ranked", [step_results[-1], ordered, used, step["id"] in raw_pools, step])
+            step_checkpoint.save("ranked", [step_results[-1], ordered, used, step["id"] in raw_pools, step],
+                                 identity=screening_mode)
     return {
         "case": key, "title": case["title"], "input": reaction,
         "target_reaction": case["target"] if reaction in CASES else reaction, "route_source": route_source,

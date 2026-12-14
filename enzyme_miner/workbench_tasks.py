@@ -254,7 +254,7 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
             result = finish_prediction_review(payload["prediction"], structures=payload["structures"], emit=emit)
         else:
             search = {**options, "sync": False, "reaction_lookup_online": True,
-                      "protein_lookup_online": True, "candidate_lookup_online": True}
+                      "protein_lookup_online": True, "candidate_lookup_online": True, "manual_site_review": True}
             result = execute(**search, emit=emit, require_reaction_choices=True, sync_literature=QUERY_ONLY,
                              submitted_literature=payload["materials"], checkpoints=checkpoint)
         finish_search(run_id, result=result, options=options)

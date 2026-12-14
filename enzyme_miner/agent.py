@@ -912,7 +912,8 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             require_literature=False, submitted_literature=None, skip_literature=False,
             require_prediction_review=False, workflow="auto", r7_reranker=None, confirmed_rhea=None,
             reaction_lookup_online=None, reaction_structure=None, allow_partial_structure=False,
-            protein_lookup_online=True, candidate_lookup_online=None, checkpoints=None, compound_aliases=None):
+            protein_lookup_online=True, candidate_lookup_online=None, checkpoints=None, compound_aliases=None,
+            manual_site_review=False):
     if workflow not in {"auto", "multichannel", "analysis"}:
         raise ValueError("未知工作流。请选择 auto、multichannel 或 analysis。")
     if r7_reranker not in {None, "r7"} and (workflow == "analysis" or (workflow == "auto" and reaction_choices)):
@@ -1023,6 +1024,12 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     def collect_literature(step, seeds, basis):
         from .residues import prepare_sites
 
+        if manual_site_review:
+            references = {row["accession"]: row for row in step.get("site_inspection_references", ())}
+            for seed in seeds:
+                references.setdefault(seed["accession"], {field: seed[field] for field in ("accession", "sequence")
+                                                          if field in seed})
+            step["site_inspection_references"] = list(references.values())
         existing = step.get("literature_site_screen")
         if existing and basis == "structure":
             selected = {seed["accession"] for seed in seeds}
@@ -1238,8 +1245,11 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
         candidate_lookup_online=candidate_lookup_online and not sync,
         screening_goals=screening_goals,
         structure_literature=structure_literature,
+        **({"manual_site_review": True} if manual_site_review else {}),
         **({"checkpoints": checkpoints.section("steps")} if checkpoints is not None else {}),
     )
+    if manual_site_review:
+        result["manual_site_review"] = True
     for step in result["steps"]:
         coverage = step["query_rows"]
         if coverage and queries(step, 1) and not coverage.get("retrieval_complete"):

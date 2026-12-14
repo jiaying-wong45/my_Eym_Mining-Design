@@ -84,6 +84,14 @@
     "position": 156,
     "reference": "E",
     "use": "contextual",
-    "review_sha256": "974db56f56e4dad2d63a953b732de819db7bd2f9ce4ae7f226ef5f347ff99aa5"
+    "review_sha256": "530b7d4ada90926faf4f086a0529d1dfac634d2aa4f0d8b394ea08b957027747",
+    "reported_residue": "K"
+  },
+  "manual_site_comparison_validation": {
+    "selected_reference_sites": 1,
+    "selected_candidates": 2,
+    "locally_overlapping_pairs": 1,
+    "candidates_without_structure": 1,
+    "candidate_table_unchanged": true
   }
 }

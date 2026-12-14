@@ -9,10 +9,7 @@ from .mining_frozen import annotation_links
 from .mining_union import values
 from .models import ECOLI_EXPRESSION_HOST, predict_baselines
 from .pipeline import performance_order, score, weights_valid
-from .residues import (
-    assign_sequence_sites, prepare_sites, record_site_review, residue_gate_priority, residue_priority,
-    review_structure_sites, sites_by_reference,
-)
+from .residues import prepare_sites, sites_by_reference
 from .seeds import submitted_sequence
 from .sources import QUERY_ONLY
 from .structures import StructureSearch, full_length_structure_score, structure_priority
@@ -155,7 +152,7 @@ def prediction_rows(union, examples, reaction, expression_host, *, batch_report=
 def screen_candidates(union, examples, step, weights, *, submitted_literature=None, structure_lookup_online=False,
                       literature_lookup_online=False, reference_basis="provided", literature=None, checkpoints=None,
                       progress=None):
-    """Reuse verified literature and US-align without starting structure-model jobs."""
+    """Collect literature and compare whole structures independently of site inspection."""
     if not union:
         return [], {"status": "no_candidates", "literature_status": "no_candidates", "excluded": []}
     if not examples:
@@ -178,46 +175,21 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
                                    QUERY_ONLY if literature_lookup_online else False, reference_basis=reference_basis,
                                    submitted_literature=submitted_literature)
     rules = sites_by_reference(literature)
-    total = len(candidates)
-    if progress:
-        progress("关键位点核对", 0, total)
-    for completed, candidate in enumerate(candidates, 1):
-        assign_sequence_sites(candidate, examples, rules)
-        if progress:
-            progress("关键位点核对", completed, total)
-
     search = StructureSearch(sync=QUERY_ONLY if structure_lookup_online else False)
     search.progress = progress
     if checkpoints is not None:
         search.checkpoints = checkpoints
     structural = search.score(candidates, examples, cached_only=True)
-    counts = Counter()
-    retained, excluded = [], []
     for row, candidate in zip(union, candidates, strict=True):
         row["structure_status"] = candidate["structure_status"]
         for field in ("structure_alignment", "coordinate_source", "structure_lookup"):
             if field in candidate:
                 row[field] = candidate[field]
-        site_result = "unverified" if rules else "no_verified_sites"
-        if "residue_screen" in candidate:
-            review_structure_sites(candidate, structural)
-            record_site_review(counts, candidate)
-            row["residue_screen"] = candidate["residue_screen"]
-            site_result = candidate["residue_screen"]["review"]
-        row["literature_site_status"] = site_result
-        if site_result == "different" and row["evidence"] != "A":
-            row["screening_status"] = "excluded_verified_required_site"
-            excluded.append({"accession": row["accession"], "sequence_id": row["sequence_id"],
-                             "reason": row["screening_status"]})
-        else:
-            row["screening_status"] = "retained"
-            retained.append(row)
-    if literature:
-        literature["counts"] = dict(counts)
-    return retained, {**structural, "reference_basis": reference_basis,
-                      "sequence_site_comparisons": sum("residue_screen" in row for row in candidates),
+        row["screening_status"] = "retained"
+    return union, {**structural, "reference_basis": reference_basis,
+                      "sequence_site_comparisons": 0,
                       "literature_status": "sites_available" if rules else "no_verified_sites",
-                      "literature": literature, "excluded": excluded, "retained_count": len(retained)}
+                      "literature": literature, "excluded": [], "retained_count": len(union)}
 
 
 def integrated_rank(rows, ranking, requested_weights, prediction):
@@ -232,8 +204,7 @@ def integrated_rank(rows, ranking, requested_weights, prediction):
 
     def priority(row):
         structural = similarities[row["sequence_id"]] if structure_priority(row)[0] == 0 else None
-        return (row["evidence"] != "A", residue_gate_priority(row), performance_order(row), residue_priority(row),
-                structural is None, -(structural or 0))
+        return row["evidence"] != "A", performance_order(row), structural is None, -(structural or 0)
 
     rows.sort(key=priority)
     complete_scores = sum(row["performance_score"] is not None for row in rows)
@@ -245,4 +216,5 @@ def integrated_rank(rows, ranking, requested_weights, prediction):
         ordered.append({"rank": position, "accession": row["accession"], "sequence_id": row["sequence_id"],
                         "performance_score": row["performance_score"],
                         "structure_similarity": similarities[row["sequence_id"]]})
-    return {"weights": weights, "complete_scores": complete_scores, "structure_priority": "tiebreak", "ranking": ordered}
+    return {"weights": weights, "complete_scores": complete_scores, "structure_priority": "tiebreak",
+            "manual_site_review": True, "ranking": ordered}

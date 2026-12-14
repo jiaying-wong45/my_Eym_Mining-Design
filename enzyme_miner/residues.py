@@ -230,9 +230,14 @@ def experimental_sites(seed, step, metric):
             continue
         priority = experimentally_important and matched_paper and (rank_activity or bool(directions and catalytic))
         if position not in sites or priority:
+            change = feature.get("alternativeSequence") or {}
+            alternates = change.get("alternativeSequences") or ()
+            mutation = (alternates[0] if len(alternates) == 1 and re.fullmatch(r"[ACDEFGHIKLMNPQRSTVWY]", alternates[0])
+                        and change.get("originalSequence") == sequence[position - 1] else None)
             sites[position] = {"position": position, "reference": sequence[position - 1],
                                "mode": "prioritize" if priority else "contextual",
                                "pmid": matched_paper or papers[0], "evidence": evidence,
+                               **({"reported_residue": mutation} if mutation else {}),
                                "requires_direction_check": True}
     return list(sites.values())
 
