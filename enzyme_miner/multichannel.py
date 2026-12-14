@@ -807,7 +807,8 @@ def run_local_ezhit(args, library_path, query_path, bundle, log):
             report("ezhit", "monitor", url=url)
 
     with monitor_local_command(command, cwd=ROOT, page=monitor, progress=bundle / "progress.json", log=log,
-                               device=args.device, environment=environment, report_url=report_url) as (code, view):
+                               device=args.device, environment=environment, report_url=report_url,
+                               memory_retry_output=bundle if args.device == "cpu" else None) as (code, view):
         status = bundle / "status.json"
         if code:
             state, detail = "本机 EzHit 任务中断", f"退出码 {code}"

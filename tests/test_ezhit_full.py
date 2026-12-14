@@ -4,9 +4,13 @@ import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 
+from enzyme_miner import ezhit_full_worker as worker
 from enzyme_miner.ezhit_full_store import ScoreStore, valid_scores
 from enzyme_miner.ezhit_full_worker import dynamic_batches, scoring_sequences
 
@@ -22,6 +26,70 @@ def score():
 
 
 class FullEzHitTests(unittest.TestCase):
+    def test_cpu_model_start_waits_for_more_headroom_then_retries(self):
+        with TemporaryDirectory() as folder:
+            steps = Mock(side_effect=[MemoryError("model allocation"), "ready"])
+            headroom = Mock(side_effect=[700, 600, 800, 1100])
+            report = Mock()
+            with patch.object(worker, "sleep") as pause:
+                result = worker.cpu_step(steps, Path(folder), lambda: headroom() * worker.MiB, report, "加载模型")
+        self.assertEqual(result, "ready")
+        self.assertEqual(steps.call_count, 2)
+        self.assertEqual(pause.call_count, 2)
+        self.assertEqual(report.call_args_list[0].kwargs, {"waiting": True})
+        self.assertIn("加载模型 · 继续运行", report.call_args.args[0])
+
+    def test_cpu_wait_honors_stop_and_does_not_retry_unrelated_errors(self):
+        with TemporaryDirectory() as folder:
+            output = Path(folder)
+            untouched = Mock()
+            with patch.object(worker, "sleep", side_effect=lambda _: (output / "request_stop").touch()):
+                with self.assertRaises(worker.MemoryWaitStopped):
+                    worker.cpu_step(untouched, output, lambda: 0, Mock(), "读取候选库")
+            untouched.assert_not_called()
+            (output / "request_stop").unlink()
+            with patch.object(worker, "sleep") as pause:
+                with self.assertRaisesRegex(ValueError, "checksum"):
+                    worker.cpu_step(Mock(side_effect=ValueError("bad checksum")), output,
+                                    lambda: 2 * worker.CPU_RETRY_RESERVE, Mock(), "读取候选库")
+                pause.assert_not_called()
+
+    def test_cpu_splits_batches_and_recovers_deferred_singletons_after_other_scores(self):
+        for recovered in (True, False):
+            with self.subTest(recovered=recovered), TemporaryDirectory() as folder:
+                proteins = {key: {"length": 17, "accession": key, "sequence": key} for key in ("A", "B")}
+                args = SimpleNamespace(output=Path(folder), model=Path(folder), weight_cache=None, device="cpu",
+                                       recover_only=False, max_tokens=1000, queries=CONTRACT["queries"])
+                encoder = Mock()
+                encoder.encode.side_effect = [
+                    MemoryError("batch allocation"), MemoryError("singleton allocation"), ["B"],
+                    MemoryError("singleton allocation"), ["A"] if recovered else MemoryError("singleton allocation"),
+                ]
+                encoder_module = SimpleNamespace(FullEncoder=Mock(return_value=encoder))
+                torch = SimpleNamespace(device=lambda _: SimpleNamespace(type="cpu"), __version__=CONTRACT["torch"])
+                system = SimpleNamespace(available=4 * 1024**3)
+                psutil = SimpleNamespace(virtual_memory=lambda: system,
+                                         Process=lambda: SimpleNamespace(memory_info=lambda: SimpleNamespace(rss=0)))
+                with (patch.dict(sys.modules, {"enzyme_miner.ezhit_full_encoder": encoder_module}),
+                      patch.object(worker, "memory_sample", return_value={
+                          "rss": 0, "available_ram": system.available, "gpu": {"free": None},
+                      }),
+                      patch.object(worker, "cpu_headroom", return_value=system.available),
+                      patch.object(worker, "dynamic_batches", return_value=iter([(["A", "B"], 1000)])),
+                      patch.object(worker, "export"), patch.object(worker, "sleep"), patch.object(worker, "progress")):
+                    store = ScoreStore(args.output / "scores.sqlite3", CONTRACT, {"A": 17, "B": 17})
+                    try:
+                        worker.score_batches(args, store, proteins, lambda keys, _: {
+                            key: score()["scores"] for key in keys
+                        }, None, torch, psutil, True)
+                        self.assertEqual([call.args[0] for call in encoder.encode.call_args_list],
+                                         [["A", "B"], ["A"], ["B"], ["A"], ["A"]])
+                        self.assertEqual(store.completed()[0], {"A", "B"} if recovered else {"B"})
+                        failures = list(store.db.execute("SELECT sequence FROM failures"))
+                        self.assertEqual(failures, [] if recovered else [("A",)])
+                    finally:
+                        store.close()
+
     def test_scoring_load_keeps_sequence_and_verified_library_identity(self):
         sequence = "ACDEFGHIK"
         key = sha256(sequence.encode()).hexdigest()

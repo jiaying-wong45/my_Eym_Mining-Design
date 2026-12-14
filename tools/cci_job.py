@@ -175,15 +175,22 @@ def render_monitor(page, state, *, detail="", gpu="", progress="", log="", elaps
     title = "本机任务监控" if local else "CCI 任务监控"
     try:
         metrics = json.loads(progress) if progress else {}
+    except ValueError:
+        metrics = {}
+    if not isinstance(metrics, dict):
+        metrics = {}
+    if not finished and metrics.get("phase") == "waiting_memory":
+        state = "等待内存释放"
+    try:
         completed, total = int(metrics["completed"]), int(metrics["total"])
         if total < 1 or not 0 <= completed <= total:
             raise ValueError("Out-of-range progress")
         update = (f"<strong>{completed:,} / {total:,}</strong>"
                   f'<progress aria-label="任务进度" value="{completed}" max="{total}"></progress>')
-        if metrics.get("message"):
-            update += "<p>" + escape(str(metrics["message"])) + "</p>"
     except (ValueError, TypeError, KeyError, OverflowError):
         update = '<progress aria-label="等待进度数据"></progress>' if local and not finished else ""
+    if metrics.get("message"):
+        update += "<p>" + escape(str(metrics["message"])) + "</p>"
     refresh_interval = 5 if local else 15
     refresh = "" if finished else f'<meta http-equiv="refresh" content="{refresh_interval}">'
     elapsed = ""
@@ -437,7 +444,8 @@ def process_remote(host, remote, folder, output, target, page, *, resume=False):
 
 
 @contextmanager
-def monitor_local_command(command, *, cwd, page, progress, log, device="cpu", environment=None, report_url=None):
+def monitor_local_command(command, *, cwd, page, progress, log, device="cpu", environment=None, report_url=None,
+                          memory_retry_output=None):
     page.parent.mkdir(parents=True, exist_ok=True)
     progress.unlink(missing_ok=True)
     environment = {**os.environ, **(environment or {}), "CCI_PROGRESS_FILE": str(progress)}
@@ -467,26 +475,48 @@ def monitor_local_command(command, *, cwd, page, progress, log, device="cpu", en
     print(f"Local monitor: {page}", flush=True)
     with serve_monitor(page, report_url=report_url, wait_for_final_view=True):
         try:
-            with log.open("ab") as stream, subprocess.Popen(
-                command, cwd=cwd, env=environment, stdout=stream, stderr=subprocess.STDOUT,
-            ) as worker:
-                while True:
-                    try:
-                        code = worker.wait(timeout=2)
-                        break
-                    except subprocess.TimeoutExpired:
-                        render_monitor(page, state, **view())
+            for retry in range(3):
+                with log.open("ab") as stream:
+                    offset = stream.tell()
+                    with subprocess.Popen(command, cwd=cwd, env=environment, stdout=stream,
+                                          stderr=subprocess.STDOUT) as worker:
+                        while True:
+                            try:
+                                code = worker.wait(timeout=2)
+                                break
+                            except subprocess.TimeoutExpired:
+                                render_monitor(page, state, **view())
+                if (not code or memory_retry_output is None or retry == 2
+                        or (memory_retry_output / "request_stop").exists()
+                        or not native_memory_failure(log, offset, code)):
+                    break
+                render_monitor(page, "等待内存释放", detail="本机运行库内存不足，正在等待后重新启动评分进程。", **view())
+                time.sleep(5)
+                if (memory_retry_output / "request_stop").exists():
+                    break
         except OSError as error:
             render_monitor(page, "本机任务启动失败", detail=str(error), finished=True, **view())
             raise
         yield code, view()
 
 
+def native_memory_failure(log, offset, code):
+    # Native workers can exit before Python can catch the allocation error.
+    if os.name == "nt" and (code & 0xffffffff) in (0xc0000017, 0xc000009a, 0xc000012d):
+        return True
+    with log.open("rb") as stream:
+        stream.seek(max(offset, os.fstat(stream.fileno()).st_size - 9000))
+        return b"openblas error: memory allocation still failed" in stream.read().lower()
+
+
 def process_local(root, target, folder, task, spec, page):
     progress = folder / "progress.json"
     log = folder / "local.log"
     save_state(folder, route="local", complete=False, monitor=str(page))
-    with monitor_local_command(spec["local"], cwd=root, page=page, progress=progress, log=log) as (code, view):
+    command = spec["local"]
+    memory_retry = target if "enzyme_miner.ezhit_full_worker" in command else None
+    with monitor_local_command(command, cwd=root, page=page, progress=progress, log=log,
+                               memory_retry_output=memory_retry) as (code, view):
         status_path = target / "status.json"
         complete = target.is_dir()
         if spec.get("resume_local"):

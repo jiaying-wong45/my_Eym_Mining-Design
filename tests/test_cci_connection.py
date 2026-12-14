@@ -181,6 +181,37 @@ class CciConnectionTests(unittest.TestCase):
             self.assertIn("worker finished", state["monitor_view"]["log"])
             publish.assert_called_once_with(root, target, folder, "task", spec, page)
 
+    def test_memory_wait_is_visible_before_candidate_total_is_known(self):
+        with TemporaryDirectory() as directory:
+            page = Path(directory) / "monitor.html"
+            cci_job.render_monitor(page, "正在使用本机 CPU 计算", gpu="本机 CPU",
+                                   progress=json.dumps({"phase": "waiting_memory", "message": "正在读取候选库"}))
+            markup = page.read_text(encoding="utf-8")
+            self.assertIn('class="state">等待内存释放', markup)
+            self.assertIn("正在读取候选库", markup)
+
+    def test_cpu_retries_recognized_native_memory_exit_only_from_current_worker(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            launch = (
+                "from pathlib import Path\n"
+                "marker = Path('started')\n"
+                "if not marker.exists():\n"
+                "    marker.touch()\n"
+                "    print('OpenBLAS error: Memory allocation still failed')\n"
+                "    raise SystemExit(1)\n"
+                "raise SystemExit(2)\n"
+            )
+            with (patch.object(cci_job, "serve_monitor"), patch.object(cci_job.time, "sleep") as pause,
+                  patch.object(cci_job, "render_monitor", wraps=cci_job.render_monitor) as render):
+                with cci_job.monitor_local_command(
+                    [sys.executable, "-c", launch], cwd=root, page=root / "monitor.html",
+                    progress=root / "progress.json", log=root / "local.log", memory_retry_output=root,
+                ) as (code, _):
+                    self.assertEqual(code, 2)
+                    self.assertTrue(any(call.args[1] == "等待内存释放" for call in render.call_args_list))
+            pause.assert_called_once_with(5)
+
     def test_legacy_cpu_fallback_serves_progress_without_managed_status_file(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

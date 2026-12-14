@@ -4,6 +4,8 @@ import argparse
 from collections import deque
 from contextlib import closing, contextmanager
 import csv
+import errno
+import gc
 import gzip
 from hashlib import sha256
 from importlib.metadata import version
@@ -14,7 +16,7 @@ import os
 from pathlib import Path
 import sqlite3
 import sys
-from time import perf_counter
+from time import perf_counter, sleep
 from uuid import uuid4
 
 from .compatibility.inputs import read_json
@@ -25,6 +27,14 @@ from .sources import digest, write_json
 
 
 MiB = 1024 * 1024
+CPU_MEMORY_RESERVE = 512 * MiB
+CPU_RETRY_RESERVE = 1024 * MiB
+MEMORY_CHECK_INTERVAL = 5
+MEMORY_RETRIES = 2
+
+
+class MemoryWaitStopped(Exception):
+    """The existing stop marker was set while waiting for CPU memory."""
 
 
 @contextmanager
@@ -100,6 +110,56 @@ def memory_sample(psutil, torch, device):
     commit_free = windows_commit_available() if sys.platform == "win32" else None
     return {"rss": process.rss, "private": getattr(process, "private", None), "available_ram": system.available,
             "system_commit_free": commit_free, "gpu": gpu}
+
+
+def cpu_memory_pressure(error):
+    if isinstance(error, MemoryError):
+        return True
+    if isinstance(error, OSError) and (error.errno == errno.ENOMEM
+                                      or getattr(error, "winerror", None) in (8, 14, 1450, 1455)):
+        return True
+    return any(term in str(error).casefold() for term in (
+        "out of memory", "paging file", "cannot allocate memory", "can't allocate memory",
+        "not enough memory", "insufficient memory", "memory allocation", "can't start new thread",
+        "内存不足", "页面文件太小",
+    ))
+
+
+def cpu_headroom(psutil):
+    available = psutil.virtual_memory().available
+    commit_free = windows_commit_available() if sys.platform == "win32" else None
+    return min(available, commit_free) if commit_free is not None else available
+
+
+def wait_for_cpu_memory(output, headroom, report, step, *, minimum=CPU_MEMORY_RESERVE, retry=False):
+    waited = False
+    while True:
+        if (output / "request_stop").exists():
+            raise MemoryWaitStopped
+        available = headroom()
+        if available >= minimum and not retry:
+            if waited:
+                report(f"{step} · 继续运行")
+            return
+        message = f"等待内存释放 · {step} · 当前可用额度 {available // MiB:,} MiB，重试门槛 {minimum // MiB:,} MiB"
+        report(message, waiting=True)
+        if not waited:
+            print(message, flush=True)
+        waited = True
+        retry = False
+        sleep(MEMORY_CHECK_INTERVAL)
+
+
+def cpu_step(operation, output, headroom, report, description):
+    for retry in range(MEMORY_RETRIES + 1):
+        minimum = CPU_RETRY_RESERVE if retry else CPU_MEMORY_RESERVE
+        wait_for_cpu_memory(output, headroom, report, description, minimum=minimum, retry=bool(retry))
+        try:
+            return operation()
+        except (MemoryError, OSError, RuntimeError, ValueError, ImportError) as error:
+            if not cpu_memory_pressure(error) or retry == MEMORY_RETRIES:
+                raise
+        gc.collect()
 
 
 def windows_commit_available():
@@ -229,16 +289,20 @@ def seal_scores(output):
         raise
 
 
-def progress(completed, total):
+def progress(completed=None, total=None, *, message=None, waiting=False):
     if destination := os.environ.get("CCI_PROGRESS_FILE"):
         path = Path(destination)
         temporary = path.with_suffix(".tmp")
-        write_json(temporary, {"completed": completed, "total": total})
+        state = {"completed": completed, "total": total}
+        if message:
+            state["message"] = message
+        if waiting:
+            state["phase"] = "waiting_memory"
+        write_json(temporary, state)
         temporary.replace(path)
 
 
 def score_batches(args, store, proteins, run_head, author, torch, psutil, library_complete):
-    import gc
     import threading
     from .ezhit_full_encoder import FullEncoder
 
@@ -260,11 +324,23 @@ def score_batches(args, store, proteins, run_head, author, torch, psutil, librar
     if (args.output / "request_stop").exists():
         print("A stop marker is present; startup validation finished.", flush=True)
         return
-    encoder = FullEncoder(author, args.model, args.weight_cache or args.output / "fp32", result_sha, device)
+    def count_scores():
+        return store.db.execute("SELECT count(*) FROM scores").fetchone()[0]
+
+    def report(message, *, waiting=False):
+        progress(count_scores(), len(proteins), message=message, waiting=waiting)
+
+    def load_encoder():
+        return FullEncoder(author, args.model, args.weight_cache or args.output / "fp32", result_sha, device)
+
+    headroom = lambda: cpu_headroom(psutil)
+    encoder = (cpu_step(load_encoder, args.output, headroom, report, "加载 EzHit 编码模型")
+               if device.type == "cpu" else load_encoder())
     print(f"Native {device} FP32 encoder mapped {encoder.cache_receipt}", flush=True)
     previous_limit = [None]
+    deferred = {}
 
-    def attempt(keys, budget):
+    def attempt(keys, budget, *, defer_on_memory=True):
         before = memory()
         if device.type == "cuda":
             torch.cuda.reset_peak_memory_stats(device)
@@ -281,42 +357,50 @@ def score_batches(args, store, proteins, run_head, author, torch, psutil, librar
                   (max(proteins[key]["length"] for key in keys) + 1), "memory_before": before}
         ticket = store.start_attempt(detail)
         monitor = threading.Thread(target=sample, daemon=True)
-        monitor.start()
         started = perf_counter()
         error = None
+        memory_error = False
         try:
+            monitor.start()
             vectors = encoder.encode([proteins[key]["sequence"] for key in keys])
             scores = run_head(keys, vectors)
             store.save({key: {"encoded_length": proteins[key]["length"], "scores": pairs, "source": "native_full_fp32",
                               "device": str(device), "torch_runtime": str(torch.__version__)}
                         for key, pairs in scores.items()})
-        except (MemoryError, RuntimeError, ValueError) as exc:
+        except (MemoryError, RuntimeError, ValueError, OSError) as exc:
             error = f"{type(exc).__name__}: {exc}"
+            memory_error = cpu_memory_pressure(exc)
         finally:
             gate.set()
-            monitor.join()
+            if monitor.ident is not None:
+                monitor.join()
         elapsed = perf_counter() - started
         after = memory()
         peak["rss"] = max(peak["rss"], after["rss"])
         peak["minimum_available_ram"] = min(peak["minimum_available_ram"], after["available_ram"])
-        isolated_error = error is not None and any(message in error.casefold() for message in (
-            "memory", "paging file", "cannot allocate", "can't allocate", "token count", "nonfinite", "allocation"))
+        isolated_error = memory_error or (error is not None and any(message in error.casefold() for message in (
+            "memory", "paging file", "cannot allocate", "can't allocate", "token count", "nonfinite", "allocation")))
         if error is None:
             status, failure = "scored", None
         elif not isolated_error:
             status, failure = "aborted", None
         elif len(keys) > 1:
             status, failure = "split_retry", None
+        elif memory_error and device.type == "cpu" and defer_on_memory:
+            status, failure = "memory_deferred", None
+            deferred[keys[0]] = budget
         else:
             status, failure = "failed_singleton", (keys[0], error)
         store.finish_attempt(ticket, {**detail, "status": status, "seconds": elapsed, "memory_after": after,
                                       "sampled_peak": peak, "error": error}, failure)
-        progress(store.db.execute("SELECT count(*) FROM scores").fetchone()[0], len(proteins))
+        progress(count_scores(), len(proteins))
         print(f"Batch {ticket} {status} aa-tokens={detail['padded_tokens']} at {elapsed:.2f}s"
               f" peak RSS={peak['rss'] / MiB:.1f} MiB", flush=True)
         if error is not None:
             if not isolated_error:
                 raise RuntimeError(error)
+            if failure:
+                print(f"{proteins[keys[0]]['accession']} 未完成评分 · {error}", flush=True)
             gc.collect()
             if device.type == "cuda":
                 torch.cuda.empty_cache()
@@ -326,6 +410,7 @@ def score_batches(args, store, proteins, run_head, author, torch, psutil, librar
                 previous_limit[0] = lower
                 attempt(keys[:middle], lower)
                 attempt(keys[middle:], lower)
+        return status
 
     try:
         historical = {row[0] for row in store.db.execute("SELECT DISTINCT sequence FROM legacy")}
@@ -335,7 +420,15 @@ def score_batches(args, store, proteins, run_head, author, torch, psutil, librar
             if index % 10 == 0:
                 export(args.output, store, proteins, args.queries, library_complete)
             if (args.output / "request_stop").exists():
-                break
+                return
+        for key, budget in tuple(deferred.items()):
+            estimate = attention_bytes(proteins[key]["length"] + 1) + CPU_MEMORY_RESERVE
+            minimum = min(2 * CPU_RETRY_RESERVE, max(CPU_RETRY_RESERVE, estimate))
+            for retry in range(MEMORY_RETRIES):
+                step = f"补算候选酶 {proteins[key]['accession']}"
+                wait_for_cpu_memory(args.output, headroom, report, step, minimum=minimum, retry=bool(retry))
+                if attempt([key], budget, defer_on_memory=retry + 1 < MEMORY_RETRIES) != "memory_deferred":
+                    break
     finally:
         export(args.output, store, proteins, args.queries, library_complete)
 
@@ -347,11 +440,24 @@ def run(args):
     for dependencies in (args.model / "deps", args.dependencies):
         if dependencies.is_dir():
             sys.path.insert(0, str(dependencies.resolve()))
-    proteins, library_complete, library_hash = scoring_sequences(args.library)
-
     import psutil
-    import torch
-    import transformers
+
+    def progress_startup(message, *, waiting=False):
+        progress(message=message, waiting=waiting)
+
+    def startup_step(operation, description):
+        if args.device.split(":", 1)[0] == "cpu":
+            return cpu_step(operation, args.output, lambda: cpu_headroom(psutil), progress_startup, description)
+        return operation()
+
+    def load_runtime():
+        import torch
+        import transformers
+
+        return torch, transformers
+
+    proteins, library_complete, library_hash = startup_step(lambda: scoring_sequences(args.library), "读取候选库")
+    torch, transformers = startup_step(load_runtime, "加载推理运行环境")
 
     torch.set_num_threads(args.threads)
     torch.set_float32_matmul_precision("highest")
@@ -401,8 +507,11 @@ def run(args):
                 write_json(args.output / "cross_library_reuse.json", {
                     "source": receipt, "matching_complete_sequences": len(compatible),
                     "new_inserts": len(set(compatible) - completed), "target_library_sha256": library_hash})
-            author = author_module(args.model)
-            run_head = predictor(author, args.model, args.queries, torch)
+            def prepare_score_head():
+                author = author_module(args.model)
+                return author, predictor(author, args.model, args.queries, torch)
+
+            author, run_head = startup_step(prepare_score_head, "加载 EzHit 评分模型")
             if args.legacy is not None:
                 from transformers import T5Tokenizer
 
@@ -435,7 +544,10 @@ def main():
     parser.add_argument("--recover-only", action="store_true")
     parser.add_argument("--seal", action="store_true", help="Verify the closed SQLite bundle for read-only retrieval.")
     parser.add_argument("--agent-contract", action="store_true", help="Record managed reaction feature versions.")
-    run(parser.parse_args())
+    try:
+        run(parser.parse_args())
+    except MemoryWaitStopped:
+        print("收到停止请求；已完成的评分将在续跑时复用。", flush=True)
 
 
 if __name__ == "__main__":
