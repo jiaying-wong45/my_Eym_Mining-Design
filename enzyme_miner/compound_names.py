@@ -13,7 +13,8 @@ from urllib.parse import urlencode
 from .activity import CHEBI_API, CHEBI_ID, chebi_snapshot, chemical_record, compound_ids
 from .pipeline import read_json, verified_snapshot
 from .reactions import (
-    ALIASES, CONFIRMATION_ALIASES, ReactionCatalogUnavailable, components, normalize, separate_equations, split_reaction_arrows,
+    ALIASES, CONFIRMATION_ALIASES, ReactionCatalogUnavailable, benzoic_position_names, components, normalize,
+    separate_equations, split_reaction_arrows,
     verified_catalog,
 )
 from .sources import QUERY_ONLY, RAW, digest, fetch, report_download, rhea_table_job, write_json
@@ -303,18 +304,24 @@ def chebi_alias_records(name, sync, *, cache_identity=False):
 
 def wikidata_compound(name, sync, *, candidates=None):
     cache_args = {"cache_identity": True} if candidates is not None else {}
-    result = wikidata_snapshot("names", {
-        "action": "wbsearchentities", "search": name, "language": "zh", "uselang": "en", "limit": 10,
-    }, sync, **cache_args)
-    if result is None or "search" not in result:
-        return None, "source_unavailable" if sync else "not_cached"
-    items = sorted({item["id"] for item in result["search"]
-                    if re.fullmatch(r"Q\d+", item.get("id", ""))
-                    and normalize(item.get("match", {}).get("text", "")) == name})
+    items = set()
+    unavailable = False
+    for term in dict.fromkeys((name, *benzoic_position_names(name))):
+        result = wikidata_snapshot("names", {
+            "action": "wbsearchentities", "search": term, "language": "zh", "uselang": "en", "limit": 10,
+        }, sync, **cache_args)
+        if result is None or "search" not in result:
+            unavailable = True
+            continue
+        items.update(item["id"] for item in result["search"]
+                     if re.fullmatch(r"Q\d+", item.get("id", ""))
+                     and normalize(item.get("match", {}).get("text", "")) == name)
     if not items:
+        if unavailable:
+            return None, "source_unavailable" if sync else "not_cached"
         return None, "no_exact_name"
     details = wikidata_snapshot("identifiers", {
-        "action": "wbgetentities", "ids": "|".join(items), "props": "claims",
+        "action": "wbgetentities", "ids": "|".join(sorted(items)), "props": "claims",
     }, sync, **cache_args)
     if details is None or "entities" not in details:
         return None, "source_unavailable" if sync else "not_cached"
@@ -431,8 +438,9 @@ def normalize_reaction_names(expression, missing, sync, record, *, resolve_inter
         standard = CONFIRMATION_ALIASES.get(name, name)
         if explicit := CHEBI_ID.fullmatch(standard):
             number = int(explicit[1])
-            if standard != name or name in local:
-                return (None, "ok"), {number}
+            mapped = mapping.get(number, number)
+            if mapped != number or standard != name or name in local:
+                return (None, "ok"), {number, mapped}
             if doc := reaction_chebi_record(number, sync):
                 accession = doc["chebi_accession"]
                 canonical = int(CHEBI_ID.fullmatch(accession)[1])

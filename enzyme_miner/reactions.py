@@ -15,6 +15,11 @@ RHEA_ID = re.compile(r"RHEA:\s*(\d+)", re.I)
 REACTION_TOKENS = re.compile(r"[()\[\]]|<=>|<->|⇌|↔|=>|->|→|=|<-|←")
 REVERSE = {"<-", "←"}
 BOTH = {"<=>", "<->", "⇌", "↔"}
+BENZOIC_LOCANTS = {"邻": "2", "鄰": "2", "间": "3", "間": "3", "对": "4", "對": "4"}
+BENZOIC_POSITION_NAME = re.compile(
+    r"(?:([234])\s*-?\s*|([邻鄰间間对對])(?:位)?\s*-?\s*)"
+    r"([羟羥]基|氨基|甲基|甲氧基|硝基|氟|氯|溴|碘)苯甲酸"
+)
 ALIASES = {
     "甘油": "glycerol",
     "甘油酸": "glycerate",
@@ -32,6 +37,15 @@ ALIASES = {
     "乙醇": "ethanol",
     "乙醛": "acetaldehyde",
     "丙酮酸": "pyruvate",
+    "分支酸": "chebi:17333",
+    "chorismic acid": "chebi:17333",
+    "2-羟基苯甲酸": "chebi:16914",
+    "2-hydroxybenzoic acid": "chebi:16914",
+    "3-羟基苯甲酸": "chebi:30764",
+    "3-hydroxybenzoic acid": "chebi:30764",
+    "4-羟基苯甲酸": "chebi:30763",
+    "4-hydroxybenzoic acid": "chebi:30763",
+    "p-hydroxybenzoic acid": "chebi:30763",
     "l-乳酸": "(s)-lactate",
     "l-lactate": "(s)-lactate",
     "d-乳酸": "(r)-lactate",
@@ -177,9 +191,22 @@ class ReactionChainMismatch(ValueError):
     pass
 
 
+def benzoic_position_names(name):
+    """Return equivalent numeric and Chinese locants for a named benzoic acid."""
+    if not (match := BENZOIC_POSITION_NAME.fullmatch(name)):
+        return ()
+    position, orientation, substituent = match.groups()
+    position = position or BENZOIC_LOCANTS[orientation]
+    positional_prefix = {"2": "邻", "3": "间", "4": "对"}[position]
+    parent = substituent.replace("羥", "羟") + "苯甲酸"
+    return f"{position}-{parent}", f"{positional_prefix}{parent}"
+
+
 def normalize(name):
     name = " ".join(unicodedata.normalize("NFKC", name).casefold().split())
     name = re.sub(r"(?<=\w)\s*[-‐‑–—−]\s*(?=\w)", "-", name)
+    if variants := benzoic_position_names(name):
+        name = variants[0]
     if name not in ALIASES:
         name = re.sub(r"(?<!\w)[αβ](?=[,-])", lambda match: {"α": "alpha", "β": "beta"}[match[0]], name)
     if synonyms := re.fullmatch(r"(.+?)\s*\(([^()]+)\)", name):

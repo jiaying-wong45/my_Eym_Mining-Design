@@ -69,6 +69,14 @@ class OpenReactionTests(unittest.TestCase):
                 "CHEBI:27605;CHEBI:48095", "D-psicose;keto-D-fructose",
             ))
             writer.writerow((
+                "RHEA:16505", "chorismate = 4-hydroxybenzoate + pyruvate", "EC:4.1.3.40",
+                "CHEBI:29748;CHEBI:17879;CHEBI:15361", "chorismate(2-);4-hydroxybenzoate;pyruvate",
+            ))
+            writer.writerow((
+                "RHEA:38315", "chorismate = 3-hydroxybenzoate + pyruvate", "EC:4.1.3.45",
+                "CHEBI:29748;CHEBI:16193;CHEBI:15361", "chorismate(2-);3-hydroxybenzoate;pyruvate",
+            ))
+            writer.writerow((
                 "RHEA:23196",
                 "L-2-aminoadipate + L-valine + L-cysteine + 3 ATP + H2O = "
                 "N-[(5S)-5-amino-5-carboxypentanoyl]-L-cysteinyl-D-valine + 3 AMP + 3 diphosphate + 3 H(+)",
@@ -81,7 +89,7 @@ class OpenReactionTests(unittest.TestCase):
         (folder / "rhea-directions.tsv").write_text(
             "RHEA_ID_MASTER\tRHEA_ID_LR\tRHEA_ID_RL\tRHEA_ID_BI\n"
             "17825\t17826\t17827\t17828\n16601\t16602\t16603\t16604\n16169\t16170\t16171\t16172\n"
-            "42360\t42361\t42362\t42363\n",
+            "42360\t42361\t42362\t42363\n16505\t16506\t16507\t16508\n38315\t38316\t38317\t38318\n",
             encoding="utf-8",
         )
         override = patch("enzyme_miner.reactions.RAW", folder)
@@ -200,6 +208,47 @@ class OpenReactionTests(unittest.TestCase):
         self.assertEqual(suggest_reactions("D-allulose -> D-fructose")[0]["rhea_id"], 42361)
         self.assertEqual(suggest_reactions("L-fructose -> D-allulose"), [])
         self.assertEqual(suggest_reactions("beta-D-fructopyranose -> D-allulose"), [])
+
+    def test_chorismate_names_match_the_same_direction_and_keep_positional_isomers(self):
+        cases = (
+            ("Chorismate -> 4-Hydroxybenzoate + Pyruvate", 16506),
+            ("Chorismic acid -> 4-hydroxybenzoic acid + pyruvate", 16506),
+            ("分支酸 → 4-羟基苯甲酸 + 丙酮酸", 16506),
+            ("分支酸 → 對羥基苯甲酸 + 丙酮酸", 16506),
+            ("分支酸 → ４–羥基苯甲酸 + 丙酮酸", 16506),
+            ("对位羟基苯甲酸 + 丙酮酸 → 分支酸", 16507),
+            ("分支酸 → 间羟基苯甲酸 + 丙酮酸", 38316),
+        )
+        mapping = {17333: 29748, 30763: 17879, 30764: 16193}
+        with (patch("enzyme_miner.compound_names.microspecies_index", return_value=mapping),
+              patch("enzyme_miner.compound_names.chebi_alias_records", return_value=({}, "not_cached")),
+              patch("enzyme_miner.compound_names.rhea_alias_records", return_value=({}, "not_cached")),
+              patch("enzyme_miner.compound_names.reaction_chebi_record") as fetch_compound,
+              patch("enzyme_miner.compatibility.inputs.pull_interactive") as fetch_reaction):
+            for submitted, expected in cases:
+                with self.subTest(submitted=submitted):
+                    _, (step,), _ = resolve_with_refresh(submitted, False, lambda *_args, **_kwargs: None,
+                                                        confirm_reaction=True, query_only=True)
+                    self.assertEqual(step["rhea_direction_id"], expected)
+        fetch_compound.assert_not_called()
+        fetch_reaction.assert_not_called()
+        self.assertEqual({normalize(f"{position}-羟基苯甲酸") for position in (2, 3, 4)},
+                         {"chebi:16914", "chebi:30764", "chebi:30763"})
+
+    def test_chinese_positional_name_lookup_only_verifies_matching_isomer(self):
+        wrong = {"search": [{"id": "Q2", "match": {"text": "间氨基苯甲酸"}}]}
+        exact = {"search": [{"id": "Q1", "match": {"text": "对氨基苯甲酸"}}]}
+        claims = {"P683": [{"mainsnak": {"datavalue": {"value": "90001"}}}]}
+        entries = {"entities": {"Q1": {"claims": claims}}}
+        compound = {"chebi_accession": "CHEBI:90001", "name": "4-aminobenzoic acid"}
+        with (patch("enzyme_miner.compound_names.wikidata_snapshot", side_effect=[wrong, exact, entries]) as query,
+              patch("enzyme_miner.compound_names.reaction_chebi_record", return_value=compound) as verify):
+            candidates = set()
+            result, status = resolve_compound_name("對位氨基苯甲酸", True, candidates=candidates)
+        self.assertEqual((result["chebi"], status, candidates), ("CHEBI:90001", "ok", {90001}))
+        self.assertEqual([call.args[1]["search"] for call in query.call_args_list[:2]], ["4-氨基苯甲酸", "对氨基苯甲酸"])
+        self.assertEqual(query.call_args.args[1]["ids"], "Q1")
+        verify.assert_called_once_with(90001, True)
 
     def test_chebi_hierarchy_uses_whole_reaction_and_reuses_public_snapshots(self):
         parent = {"chebi_accession": "CHEBI:15824", "name": "D-fructose", "default_structure": None,
