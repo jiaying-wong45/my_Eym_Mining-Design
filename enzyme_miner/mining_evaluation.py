@@ -192,7 +192,7 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
     retained, excluded = [], []
     for row, candidate in zip(union, candidates, strict=True):
         row["structure_status"] = candidate["structure_status"]
-        for field in ("structure_alignment", "coordinate_source"):
+        for field in ("structure_alignment", "coordinate_source", "structure_lookup"):
             if field in candidate:
                 row[field] = candidate[field]
         site_result = "unverified" if rules else "no_verified_sites"

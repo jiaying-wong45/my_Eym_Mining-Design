@@ -45,5 +45,34 @@
     "tm_celsius": 49.85882356458336,
     "solubility_fraction": 0.5595833333333332,
     "expression_host": "Escherichia coli"
+  },
+  "structure_lookup_recheck": {
+    "accession": "Q8NTM6",
+    "checked_at": "2026-12-14T17:00:59+08:00",
+    "online": true,
+    "attempts": [
+      {
+        "source": "PDBe",
+        "id": "Q8NTM6",
+        "status": "no_records"
+      },
+      {
+        "source": "AlphaFold DB",
+        "id": "Q8NTM6",
+        "status": "low_confidence",
+        "model_id": "AF-Q8NTM6-F1",
+        "usable_residues": 0,
+        "mapped_residues": 64,
+        "sequence_length": 64,
+        "required_residues": 45,
+        "max_plddt": 67.56,
+        "minimum_plddt": 70
+      },
+      {
+        "source": "AlphaFold 3 缓存",
+        "id": null,
+        "status": "not_cached"
+      }
+    ]
   }
 }

@@ -16,6 +16,7 @@ from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree
 
@@ -77,7 +78,7 @@ def public_file(name, urls, license_note, sync):
     return None
 
 
-def public_payload(name, urls, license_note, sync, accept):
+def public_payload(name, urls, license_note, sync, accept, *, diagnosis=None):
     """Use verified local files or an individual in-memory public response."""
     stored = public_file(name, urls, license_note, sync)
     if stored:
@@ -86,12 +87,22 @@ def public_payload(name, urls, license_note, sync, accept):
     if sync == QUERY_ONLY:
         from .compatibility.inputs import pull_interactive
 
+        failures = []
         for url in urls:
             try:
                 body, _ = pull_interactive(url, accept)
+            except HTTPError as error:
+                failures.append(error.code)
+                error.close()
+                continue
             except (OSError, ValueError):
+                failures.append(None)
                 continue
             return body, hashlib.sha256(body).hexdigest()
+        if diagnosis is not None:
+            diagnosis["status"] = "no_records" if failures and all(code == 404 for code in failures) else "source_unavailable"
+    elif diagnosis is not None:
+        diagnosis["status"] = "source_unavailable" if sync else "not_cached"
     return None
 
 
@@ -150,13 +161,16 @@ def read_cif_chains(filename):
     return chains
 
 
-def match_chain(chains, sequence, metadata, predicted, *, allow_partial=False):
+def match_chain(chains, sequence, metadata, predicted, *, allow_partial=False, diagnosis=None):
     best = None
+    observed_coordinates = False
+    best_counts = None
     for chain, atoms in chains.items():
         residues = list(atoms.values())
         observed = "".join(AMINO_ACIDS[item[0]] for item in residues)
         if not observed:
             continue
+        observed_coordinates = True
         blocks = SequenceMatcher(None, sequence, observed, autojunk=False).get_matching_blocks()
         matches = sum(block.size for block in blocks)
         if matches / min(len(sequence), len(observed)) < 0.98:
@@ -166,6 +180,11 @@ def match_chain(chains, sequence, metadata, predicted, *, allow_partial=False):
             for block in blocks for offset in range(block.size)
             if not predicted or residues[block.b + offset][2] >= MIN_PLDDT
         )
+        if diagnosis is not None:
+            scores = [residues[block.b + offset][2] for block in blocks for offset in range(block.size)] if predicted else []
+            counts = (len(mapped), matches, max(scores) if scores else None)
+            if best_counts is None or counts[:2] > best_counts[:2]:
+                best_counts = counts
         coverage = len(mapped) / len(sequence)
         partial = coverage < MIN_COVERAGE
         if partial and (not allow_partial or len(mapped) < MIN_FRAGMENT_RESIDUES):
@@ -179,6 +198,18 @@ def match_chain(chains, sequence, metadata, predicted, *, allow_partial=False):
             if predicted:
                 details["mean_plddt"] = sum(atom[2] for atom in atoms) / len(atoms)
             best = Coordinates(atoms, details, positions)
+    if diagnosis is not None and best is None:
+        if best_counts is None:
+            diagnosis["status"] = "sequence_mismatch" if observed_coordinates else "no_coordinates"
+        else:
+            usable, mapped, max_plddt = best_counts
+            minimum = min(math.ceil(len(sequence) * MIN_COVERAGE), MIN_FRAGMENT_RESIDUES) if allow_partial \
+                else math.ceil(len(sequence) * MIN_COVERAGE)
+            diagnosis.update(status="low_confidence" if predicted and mapped >= minimum > usable else "insufficient_coverage",
+                             usable_residues=usable, mapped_residues=mapped, sequence_length=len(sequence),
+                             required_residues=minimum)
+            if max_plddt is not None:
+                diagnosis.update(max_plddt=max_plddt, minimum_plddt=MIN_PLDDT)
     return best
 
 
@@ -244,14 +275,14 @@ def sifts_chain(chains, sequence, metadata, accessions, mappings, source):
     return best
 
 
-def pdb_model(identifier, sequence, sync, *, accessions=()):
+def pdb_model(identifier, sequence, sync, *, accessions=(), diagnosis=None):
     code = identifier.lower()
     urls = [
         f"https://www.ebi.ac.uk/pdbe/entry-files/download/pdb{code}.ent",
         f"https://files.rcsb.org/download/{identifier}.pdb",
     ]
     name = f"structure_pdb_{identifier}.pdb"
-    stored = public_payload(name, urls, "wwPDB CC0", sync, "text/plain")
+    stored = public_payload(name, urls, "wwPDB CC0", sync, "text/plain", diagnosis=diagnosis)
     if stored:
         body, checksum = stored
         chains = parse_pdb_chains(body.decode("ascii", errors="replace").splitlines())
@@ -264,42 +295,51 @@ def pdb_model(identifier, sequence, sync, *, accessions=()):
             if source and (model := sifts_chain(chains, sequence, metadata, accessions, mappings, source)):
                 return model
         return match_chain(chains, sequence, {**metadata, "residue_mapping": {"method": "sequence_alignment"}},
-                           predicted=False)
+                           predicted=False, diagnosis=diagnosis)
     return None
 
 
-def alphafold_model(accession, sequence, sync):
+def alphafold_model(accession, sequence, sync, *, diagnosis=None):
     api = f"https://alphafold.ebi.ac.uk/api/prediction/{accession}"
     receipt = public_payload(f"structure_afdb_{accession}.json", [api], "AlphaFold DB CC BY 4.0", sync,
-                             "application/json")
+                             "application/json", diagnosis=diagnosis)
     if receipt is None:
         return None
     try:
         entries = json.loads(receipt[0])
     except ValueError:
-        return None
+        entries = None
     if not isinstance(entries, list):
+        if diagnosis is not None:
+            diagnosis["status"] = "invalid_response"
         return None
-    for entry in entries:
-        if entry.get("isComplex") or entry.get("sequence", entry.get("uniprotSequence")) != sequence:
-            continue
+    matching = [entry for entry in entries if isinstance(entry, dict) and not entry.get("isComplex")
+                and entry.get("sequence", entry.get("uniprotSequence")) == sequence]
+    if diagnosis is not None:
+        diagnosis["status"] = "no_records" if not entries else "no_matching_model" if not matching else "no_coordinate_file"
+    for entry in matching:
         location = urlsplit(entry.get("pdbUrl") or "")
         name = Path(location.path).name
         if not re.fullmatch(rf"AF-{accession}-F[0-9]+-model_v[0-9]+\.pdb", name):
             continue
+        if diagnosis is not None:
+            diagnosis["model_id"] = entry.get("entryId", name)
         urls = [
             f"https://alphafold.ebi.ac.uk/files/{name}",
             f"https://www.alphafold.ebi.ac.uk/files/{name}",
         ]
-        stored = public_payload(name, urls, "AlphaFold DB CC BY 4.0", sync, "text/plain")
+        retrieval = {}
+        stored = public_payload(name, urls, "AlphaFold DB CC BY 4.0", sync, "text/plain", diagnosis=retrieval)
         if stored:
             body, checksum = stored
             model = match_chain(parse_pdb_chains(body.decode("ascii", errors="replace").splitlines()), sequence, {
                 "type": "AlphaFold DB 预测结构", "id": entry.get("entryId", accession),
                 "url": f"https://alphafold.ebi.ac.uk/entry/{accession}", "file": name, "sha256": checksum,
-            }, predicted=True, allow_partial=True)
+            }, predicted=True, allow_partial=True, diagnosis=diagnosis)
             if model:
                 return model
+        elif diagnosis is not None and retrieval.get("status") != "no_records":
+            diagnosis.update(retrieval)
     return None
 
 
@@ -344,7 +384,9 @@ def pdbe_structures(accession, sync):
         try:
             doc = json.loads(pull_interactive(url, "application/json")[0])
         except HTTPError as error:
-            return [], "no_records" if error.code == 404 else "source_unavailable"
+            status = "no_records" if error.code == 404 else "source_unavailable"
+            error.close()
+            return [], status
         except (OSError, ValueError):
             return [], "source_unavailable"
     elif stored is None and sync:
@@ -368,7 +410,17 @@ def pdbe_structures(accession, sync):
     return list(dict.fromkeys(ids)), "ok" if ids else "below_threshold" if rows else "no_records"
 
 
-def find_coordinates(protein, sync, *, reference_sources=None):
+def find_coordinates(protein, sync, *, reference_sources=None, attempts=None):
+    def read_model(source, identifier, reader, *args, **kwargs):
+        if attempts is None:
+            return reader(*args, **kwargs)
+        detail = {"source": source, "id": identifier}
+        model = reader(*args, **kwargs, diagnosis=detail)
+        if model:
+            detail["status"] = "matched"
+        attempts.append(detail)
+        return model
+
     local = None
     if sync == QUERY_ONLY:
         local = find_coordinates(protein, False, reference_sources=reference_sources)
@@ -383,7 +435,7 @@ def find_coordinates(protein, sync, *, reference_sources=None):
     pdb_ids = list(dict.fromkeys(identifier.upper() for identifier in protein.get("pdb", [])))
     for identifier in pdb_ids:
         if re.fullmatch("[0-9][A-Z0-9]{3}", identifier):
-            model = pdb_model(identifier, sequence, sync, **mapping)
+            model = read_model("PDB", identifier, pdb_model, identifier, sequence, sync, **mapping)
             if model:
                 if reference_sources is not None:
                     reference_sources["pdb_cross_references"] = "matched"
@@ -399,28 +451,34 @@ def find_coordinates(protein, sync, *, reference_sources=None):
             reference_sources["pdbe"] = status
             for identifier in (ident for ident in ids if ident not in pdb_ids):
                 mapping = {"accessions": [accession]} if sync == QUERY_ONLY else {}
-                if model := pdb_model(identifier, sequence, sync, **mapping):
+                if model := read_model("PDB", identifier, pdb_model, identifier, sequence, sync, **mapping):
                     reference_sources["pdbe"] = "matched"
                     return model
             if ids:
                 reference_sources["pdbe"] = "unusable"
+            elif attempts is not None:
+                attempts.append({"source": "PDBe", "id": accession, "status": status})
     if local and not local.source.get("partial"):
         return local
     for accession in accessions:
-        model = alphafold_model(accession, sequence, sync)
+        model = read_model("AlphaFold DB", accession, alphafold_model, accession, sequence, sync)
         if model:
             return model
-    return local or af3_coordinates(sequence)
+    if attempts is not None and not accessions:
+        attempts.append({"source": "AlphaFold DB", "status": "no_uniprot_id"})
+    return local or read_model("AlphaFold 3 缓存", None, af3_coordinates, sequence)
 
 
-def af3_coordinates(sequence):
+def af3_coordinates(sequence, *, diagnosis=None):
     cached = cached_prediction(sequence)
     if cached:
         path, metadata = cached
         return match_chain(read_cif_chains(path), sequence, {
             "type": "AlphaFold 3 本地预测", "id": metadata["sequence_id"],
             "file": f"af3/{path.name}", "sha256": metadata["sha256"],
-        }, predicted=True)
+        }, predicted=True, diagnosis=diagnosis)
+    if diagnosis is not None:
+        diagnosis["status"] = "not_cached"
     return None
 
 
@@ -670,6 +728,7 @@ class StructureSearch:
         self.local_only_checked = set()
         self.fragments = {}
         self.reference_sources = {}
+        self.lookup_details = {}
         self.swiss_statuses = {}
         self.fallback_statuses = {}
         self.esmfold_requests = 0
@@ -680,7 +739,8 @@ class StructureSearch:
         for protein in proteins:
             accession, sequence = protein["accession"], protein["sequence"]
             if accession in self.sequences and self.sequences[accession] != sequence:
-                for cache in (self.models, self.fragments, self.reference_sources, self.swiss_statuses, self.fallback_statuses):
+                for cache in (self.models, self.fragments, self.reference_sources, self.lookup_details,
+                              self.swiss_statuses, self.fallback_statuses):
                     cache.pop(accession, None)
                 self.local_only_checked.discard(accession)
             self.sequences[accession] = sequence
@@ -695,8 +755,10 @@ class StructureSearch:
         if jobs:
             def lookup(protein):
                 discovery = {} if references else None
-                model = find_coordinates(protein, False if local_only else self.sync, reference_sources=discovery)
-                return model, discovery
+                mode = False if local_only else self.sync
+                attempts = []
+                model = find_coordinates(protein, mode, reference_sources=discovery, attempts=attempts)
+                return model, discovery, {"online": bool(mode), "attempts": attempts}
 
             with ThreadPoolExecutor(max_workers=4 if self.sync == QUERY_ONLY and not local_only else 8) as pool:
                 futures = {key: pool.submit(lookup, row) for key, row in jobs.items()}
@@ -705,7 +767,8 @@ class StructureSearch:
                         future.result()
                         report("候选结构查询", completed, total)
                 for accession, future in futures.items():
-                    model, discovery = future.result()
+                    model, discovery, details = future.result()
+                    self.lookup_details[accession] = details
                     if model and model.source.get("partial"):
                         self.fragments[accession] = model
                         model = None
@@ -891,7 +954,8 @@ class StructureSearch:
             self.swiss_statuses[key] for key in proteins if key in self.swiss_statuses
         ))
         summary["structure_gaps"] = [
-            {"accession": key, "status": self.swiss_statuses.get(key), "fallbacks": self.fallback_statuses.get(key, {})}
+            {"accession": key, "status": self.swiss_statuses.get(key), "fallbacks": self.fallback_statuses.get(key, {}),
+             **({"lookup": self.lookup_details[key]} if self.lookup_details.get(key, {}).get("attempts") else {})}
             for key in proteins if self.models[key] is None
         ]
         summary["fallback_models"] = {
@@ -908,10 +972,13 @@ class StructureSearch:
             row.pop("modeling_status", None)
             row.pop("coordinate_source", None)
             row.pop("structure_alignment", None)
+            row.pop("structure_lookup", None)
             if model := self.models[accession]:
                 row["coordinate_source"] = model.source
-            elif accession in self.swiss_statuses:
-                row["modeling_status"] = self.swiss_statuses[accession]
+            else:
+                row["structure_lookup"] = self.lookup_details.get(accession, {})
+                if accession in self.swiss_statuses:
+                    row["modeling_status"] = self.swiss_statuses[accession]
         summary["candidates_with_coordinates"] = sum(self.models[row["accession"]] is not None for row in candidates)
         usable = [row for row in references if self.models[row["accession"]] is not None]
         if not seeds:

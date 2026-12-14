@@ -31,7 +31,7 @@ from enzyme_miner.sources import QUERY_ONLY
 from enzyme_miner.workbench_tasks import (
     ACTIVE, estimate_completion, latest_task, past_completion_times, start_task, submit_task, task_inputs, task_status,
 )
-from enzyme_miner.structures import PDBE_STATUS_LABELS
+from enzyme_miner.structures import MIN_COVERAGE, PDBE_STATUS_LABELS
 from enzyme_miner.swiss import SWISS_STATUS_LABELS
 from enzyme_miner.template_model import TEMPLATE_STATUS_LABELS
 from page_scrollbars import show_page_scrollbars
@@ -91,6 +91,47 @@ STRUCTURE_STATUS = {
 }
 
 
+def structure_lookup_notes(lookup):
+    labels = {
+        "source_unavailable": "查询失败，未取得可核验响应",
+        "no_records": "未查到结构记录",
+        "not_cached": "无可用的本地缓存",
+        "no_uniprot_id": "缺少可核验的 UniProt 编号",
+        "no_matching_model": "返回的模型中没有序列一致的单链结构",
+        "no_coordinate_file": "有模型记录，坐标文件不可用",
+        "invalid_response": "返回格式无效",
+        "invalid_snapshot": "映射记录无法核验",
+        "no_coordinates": "结构文件中没有可读的 Cα 坐标",
+        "sequence_mismatch": "坐标链与候选序列不匹配",
+        "below_threshold": f"有结构映射，覆盖率低于 {MIN_COVERAGE:.0%}",
+    }
+    notes = []
+    for entry in lookup.get("attempts", ()):
+        status = entry.get("status")
+        if status == "matched":
+            continue
+        if status == "low_confidence":
+            usable, length = entry["usable_residues"], entry["sequence_length"]
+            reason = (f"{usable}/{length} 个残基达到 pLDDT ≥ {entry['minimum_plddt']}，"
+                      f"最高 {entry['max_plddt']:.2f}，至少需要 {entry['required_residues']} 个可用残基")
+        elif status == "insufficient_coverage":
+            reason = (f"只有 {entry['usable_residues']}/{entry['sequence_length']} 个可用残基，"
+                      f"至少需要 {entry['required_residues']} 个")
+        else:
+            reason = labels.get(status, "查询结果无法确认")
+        source = entry["source"]
+        identifier = entry.get("model_id") or entry.get("id")
+        if identifier:
+            source += f" {identifier}"
+        priority = (0 if status in {"low_confidence", "insufficient_coverage", "sequence_mismatch", "below_threshold"}
+                    else 1 if status == "source_unavailable" else 2)
+        notes.append((priority, f"{source} · {reason}"))
+    reasons = list(dict.fromkeys(note for _, note in sorted(notes, key=lambda pair: pair[0])))
+    if lookup and not lookup.get("online"):
+        reasons.insert(0, "本次只查询本地结构缓存")
+    return reasons
+
+
 def show_structure_alignment(alignment):
     if reference := alignment.get("reference_accession"):
         st.write(f"比对对象为本步参考酶 {reference}。")
@@ -136,6 +177,7 @@ def show_combination_member(label, row, step):
             ESMFOLD_STATUS_LABELS.get(fallbacks.get("esmfold")),
             TEMPLATE_STATUS_LABELS.get(fallbacks.get("template")),
             TEMPLATE_STATUS_LABELS.get(fallbacks.get("regional_template")),
+            *structure_lookup_notes(row.get("structure_lookup") or gap.get("lookup") or {}),
         ]
         detail = "；".join(dict.fromkeys(reason for reason in reasons if reason))
         st.caption(f"{row['accession']} 缺少可用的三维坐标。{detail}" if detail
@@ -726,11 +768,19 @@ def show_mining_candidate_details(mining, rows, examples):
     if not rows:
         return
     records = []
+    show_missing_reasons = any(row.get("structure_status") == "no_structure" for row in rows)
     for position, row in enumerate(rows, 1):
         structure = row.get("structure_alignment", {})
+        missing_reason = None
+        if row.get("structure_status") == "no_structure":
+            recheck = row.get("structure_lookup_recheck")
+            reasons = structure_lookup_notes(recheck or row.get("structure_lookup") or {})
+            missing_reason = (("复查 · " if recheck else "") + reasons[0]
+                              if reasons else "本次结果未记录分项原因")
         detail = {"名次": row.get("overall_rank", position), "蛋白编号": row["accession"],
                   "序列长度": row["length"], "综合性质分": row.get("performance_score"),
                   "结构比对": comparisons.get(row.get("structure_status"), "待核对"),
+                  **({"结构缺失原因": missing_reason} if show_missing_reasons else {}),
                   "结构参考酶": structure.get("reference_accession"),
                   "TM-score": structure.get("tm_score"), "RMSD (Å)": structure.get("rmsd_A"),
                   "文献关键位点": sites.get(row.get("literature_site_status"), "待核对")}
@@ -740,11 +790,22 @@ def show_mining_candidate_details(mining, rows, examples):
             detail.update(display_values(row))
         records.append(detail)
     st.dataframe(records, hide_index=True, alt="候选综合排名、结构比对、文献位点核对和性质预测")
-    evidence = [row for row in rows if row.get("structure_alignment") or row.get("residue_screen")]
+    evidence = [row for row in rows if row.get("structure_alignment") or row.get("residue_screen")
+                or row.get("structure_status") == "no_structure"]
     if evidence:
         with st.expander("查看候选结构比对与位点明细"):
             index = st.selectbox("候选蛋白", range(len(evidence)), format_func=lambda i: evidence[i]["accession"])
             row = evidence[index]
+            if row.get("structure_status") == "no_structure":
+                recheck = row.get("structure_lookup_recheck")
+                if recheck:
+                    st.caption(f"结构来源复查 · {recheck['checked_at']}。原运行未保存分项原因。")
+                reasons = structure_lookup_notes(recheck or row.get("structure_lookup") or {})
+                if reasons:
+                    for reason in reasons:
+                        st.text(reason)
+                else:
+                    st.caption("本次结果未记录分项原因。")
             if alignment := row.get("structure_alignment"):
                 show_structure_alignment(alignment)
             if screen := row.get("residue_screen"):

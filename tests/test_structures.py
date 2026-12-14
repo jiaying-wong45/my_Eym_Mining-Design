@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from enzyme_miner.af3 import cached_prediction, predict_missing
 from enzyme_miner.esmfold import predict as predict_esmfold
@@ -19,6 +20,38 @@ from enzyme_miner.template_model import Template, reconstruct_region
 
 
 class StructureTests(unittest.TestCase):
+    def test_structure_lookup_distinguishes_low_confidence_from_database_misses(self):
+        protein = {"accession": "P27550", "sequence": "A" * 64}
+        filename = "AF-P27550-F1-model_v6.pdb"
+        entry = {"uniprotSequence": protein["sequence"], "entryId": "AF-P27550-F1",
+                 "pdbUrl": f"https://alphafold.ebi.ac.uk/files/{filename}"}
+        pdb = "\n".join(f"ATOM  {i:5d}  CA  ALA A{i:4d}    {i:8.3f}  11.000  10.000  1.00 67.56           C"
+                        for i in range(1, 65)).encode()
+
+        def query(url, _accept):
+            if "mappings" in url:
+                raise HTTPError(url, 404, "not found", None, BytesIO())
+            return (pdb if url.endswith(".pdb") else json.dumps([entry]).encode()), {}
+
+        attempts = []
+        with (TemporaryDirectory() as temp, patch("enzyme_miner.structures.RAW", Path(temp)),
+              patch("enzyme_miner.structures.cached_prediction", return_value=None),
+              patch("enzyme_miner.compatibility.inputs.pull_interactive", side_effect=query)):
+            self.assertIsNone(find_coordinates(protein, QUERY_ONLY, reference_sources={}, attempts=attempts))
+        self.assertEqual([(row["source"], row["status"]) for row in attempts],
+                         [("PDBe", "no_records"), ("AlphaFold DB", "low_confidence"), ("AlphaFold 3 缓存", "not_cached")])
+        self.assertEqual((attempts[1]["usable_residues"], attempts[1]["sequence_length"], attempts[1]["max_plddt"]),
+                         (0, 64, 67.56))
+
+    def test_alphafold_lookup_reports_unavailable_source_separately_from_missing_record(self):
+        with TemporaryDirectory() as temp, patch("enzyme_miner.structures.RAW", Path(temp)):
+            for error, expected in [(OSError("timeout"), "source_unavailable"),
+                                    (HTTPError("https://example.com", 404, "missing", None, BytesIO()), "no_records")]:
+                diagnosis = {}
+                with patch("enzyme_miner.compatibility.inputs.pull_interactive", side_effect=error):
+                    self.assertIsNone(alphafold_model("P27550", "A", QUERY_ONLY, diagnosis=diagnosis))
+                self.assertEqual(diagnosis["status"], expected)
+
     def test_online_model_checks_sequence_and_keeps_structure_responses_in_memory(self):
         name = "AF-P27550-F1-model_v6.pdb"
         api = json.dumps([{"uniprotSequence": "A", "entryId": "AF-P27550-F1",

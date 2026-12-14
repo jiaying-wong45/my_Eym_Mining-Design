@@ -538,7 +538,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
             retained, screening = union, {"status": "failed", "reason": str(error), "excluded": [], "retained_count": len(union)}
         if checkpoints is not None and screening.get("status") != "failed":
             fields = ("evidence", "screening_status", "structure_status", "structure_alignment", "coordinate_source",
-                      "residue_screen", "literature_site_status")
+                      "structure_lookup", "residue_screen", "literature_site_status")
             checkpoints.save("candidate_screening", {"screening": screening, "retained": [row["sequence_id"] for row in retained],
                              "rows": {row["sequence_id"]: {field: row[field] for field in fields if field in row} for row in union}},
                              identity=evidence_signature)
