@@ -3,7 +3,9 @@
 import json
 import sqlite3
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
+from time import time
 from urllib.parse import urlencode
 
 import streamlit as st
@@ -12,7 +14,7 @@ from combination_view import show_combination_results, show_design_plan
 from enzyme_miner.compound_names import review_compound_aliases
 from enzyme_miner.discovery import DISCOVERY_LABELS
 from enzyme_miner.esmfold import ESMFOLD_STATUS_LABELS
-from enzyme_miner.history import confirmed_compound_aliases, list_searches, load_search, search_status
+from enzyme_miner.history import SHANGHAI, confirmed_compound_aliases, list_searches, load_search, search_status
 from enzyme_miner.literature_review import REVIEW_LABELS, SUBMISSION_LIMIT, pending_literature, validate_literature_text
 from enzyme_miner.models import host_key, solubility_model_hosts, solubility_prediction_model
 from enzyme_miner.prediction_materials import prediction_material_requests, structure_material
@@ -26,7 +28,9 @@ from enzyme_miner.review import (
     predicted_value, prediction_gaps, prediction_missing_reason,
 )
 from enzyme_miner.sources import QUERY_ONLY
-from enzyme_miner.workbench_tasks import ACTIVE, latest_task, start_task, submit_task, task_inputs, task_status
+from enzyme_miner.workbench_tasks import (
+    ACTIVE, estimate_completion, latest_task, past_completion_times, start_task, submit_task, task_inputs, task_status,
+)
 from enzyme_miner.structures import PDBE_STATUS_LABELS
 from enzyme_miner.swiss import SWISS_STATUS_LABELS
 from enzyme_miner.template_model import TEMPLATE_STATUS_LABELS
@@ -1287,6 +1291,34 @@ def open_saved_task(saved, run_number):
     st.rerun()
 
 
+@st.cache_data(ttl=30, max_entries=64, show_spinner=False)
+def completion_samples(username, run_id):
+    return past_completion_times(username, run_id)
+
+
+def show_candidate_progress(username, run_id, state):
+    now = time()
+    current_time = datetime.fromtimestamp(now, SHANGHAI).strftime("%H:%M:%S")
+    minutes, seconds = divmod(max(0, int(now - state["started"])), 60)
+    st.caption(f"后台正在运行 · 已用 {minutes} 分 {seconds:02d} 秒 · 页面更新于 {current_time}")
+    count = state.get("candidate_progress")
+    if not count:
+        st.caption("当前阶段暂无逐条进度 · 预计完成时间待估")
+        return
+    phase, completed, total = count["phase"], count["completed"], count["total"]
+    local_end, task_end = estimate_completion(count, now, completion_samples(username, run_id).get(phase, ()))
+    eta = "本阶段预计完成时间估算中"
+    if completed == total:
+        eta = "本阶段已处理完毕"
+    elif local_end is not None:
+        eta = f"本阶段预计 {datetime.fromtimestamp(local_end, SHANGHAI):%m-%d %H:%M:%S} 完成"
+    st.progress(completed / total, text=f"{phase} · 已处理 {completed:,} / {total:,} 条 · {eta}")
+    if task_end is not None:
+        st.caption(f"整项任务预计 {datetime.fromtimestamp(task_end, SHANGHAI):%m-%d %H:%M:%S} 完成 · 按相近任务估计")
+    else:
+        st.caption("整项任务预计完成时间待估，后续阶段暂缺可比的运行记录。")
+
+
 @st.fragment(run_every=2)
 def show_task_progress(username, run_id, run_number):
     try:
@@ -1308,6 +1340,7 @@ def show_task_progress(username, run_id, run_number):
             st.progress(state["progress"], text=state["message"])
         if state["status"] in ACTIVE:
             st.session_state.watched_task = (username, run_id)
+            show_candidate_progress(username, run_id, state)
             if url := state.get("monitor_url"):
                 st.link_button("打开任务实时进度", url)
         if state.get("cci_task_id"):

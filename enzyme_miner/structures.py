@@ -9,7 +9,7 @@ import shlex
 import shutil
 import subprocess
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 from functools import lru_cache
@@ -663,6 +663,7 @@ class StructureSearch:
     def __init__(self, sync):
         self.sync = sync
         self.checkpoints = None
+        self.progress = None
         self.engine = aligner_path()
         self.models = {}
         self.sequences = {}
@@ -673,7 +674,7 @@ class StructureSearch:
         self.fallback_statuses = {}
         self.esmfold_requests = 0
 
-    def find(self, proteins, *, references=False, local_only=False):
+    def find(self, proteins, *, references=False, local_only=False, report=None):
         checked = self.reference_sources if references else self.models
         jobs = {}
         for protein in proteins:
@@ -687,6 +688,10 @@ class StructureSearch:
                 not local_only and accession in self.local_only_checked and not self.models.get(accession)
             ):
                 jobs[accession] = protein
+        total = len(proteins)
+        cached = total - len(jobs)
+        if report:
+            report("候选结构查询", cached, total)
         if jobs:
             def lookup(protein):
                 discovery = {} if references else None
@@ -694,7 +699,13 @@ class StructureSearch:
                 return model, discovery
 
             with ThreadPoolExecutor(max_workers=4 if self.sync == QUERY_ONLY and not local_only else 8) as pool:
-                for accession, (model, discovery) in zip(jobs, pool.map(lookup, jobs.values()), strict=True):
+                futures = {key: pool.submit(lookup, row) for key, row in jobs.items()}
+                if report:
+                    for completed, future in enumerate(as_completed(futures.values()), cached + 1):
+                        future.result()
+                        report("候选结构查询", completed, total)
+                for accession, future in futures.items():
+                    model, discovery = future.result()
                     if model and model.source.get("partial"):
                         self.fragments[accession] = model
                         model = None
@@ -853,7 +864,8 @@ class StructureSearch:
         self.find(references, references=True)
         can_align = self.engine and any(self.models[row["accession"]] or self.fragments.get(row["accession"])
                                        for row in references)
-        self.find(candidates, references=cached_only, local_only=self.sync == QUERY_ONLY and not can_align)
+        self.find(candidates, references=cached_only, local_only=self.sync == QUERY_ONLY and not can_align,
+                  report=self.progress)
         summary["reference_sources"] = [
             {"accession": row["accession"], **self.reference_sources[row["accession"]]} for row in references
         ]
@@ -929,6 +941,19 @@ class StructureSearch:
         return {**summary, "status": status, "statuses": dict(Counter(row["structure_status"] for row in candidates))}
 
     def align(self, candidates, references):
+        total = len(candidates)
+        completed = 0
+        if self.progress:
+            self.progress("候选结构比对检查", completed, total)
+
+        def run_batch(pool, work, batch):
+            nonlocal completed
+            for future in as_completed([pool.submit(work, row) for row in batch]):
+                future.result()
+                completed += 1
+                if self.progress:
+                    self.progress("候选结构比对检查", completed, total)
+
         with TemporaryDirectory() as temp:
             directory = Path(temp)
             files = {}
@@ -941,7 +966,7 @@ class StructureSearch:
             with ThreadPoolExecutor(max_workers=4) as pool:
                 work = lambda row: self.align_candidate(row, references, files)
                 if self.checkpoints is None:
-                    list(pool.map(work, candidates))
+                    run_batch(pool, work, candidates)
                     return
 
                 def inputs(row):
@@ -963,8 +988,11 @@ class StructureSearch:
                             if mapping := data.get("residue_screen", {}).get("coordinate_mapping"):
                                 data["residue_screen"]["coordinate_mapping"] = {int(key): value for key, value in mapping.items()}
                             row.update(data)
+                        completed += len(batch)
+                        if self.progress:
+                            self.progress("候选结构比对检查", completed, total)
                         continue
-                    list(pool.map(work, batch))
+                    run_batch(pool, work, batch)
                     if all(row["structure_status"] != "alignment_failed" for row in batch):
                         self.checkpoints.save(name, [{key: row[key] for key in fields if key in row} for row in batch],
                                               identity=signature)

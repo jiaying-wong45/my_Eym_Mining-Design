@@ -12,11 +12,12 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import shlex
+import shutil
 import subprocess
 import tarfile
-from tempfile import TemporaryDirectory
 from threading import Event, Thread
 import time
+from uuid import uuid4
 
 if __package__:
     from .publish_job_results import publish_results
@@ -342,14 +343,21 @@ def extract_result(package, output, target):
         return tarfile.data_filter(member.replace(name=name.relative_to(prefix).as_posix()), destination)
 
     target.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix=".cci-result-", dir=target.parent) as temp:
-        staging = Path(temp) / "result"
-        staging.mkdir()
+    # On Windows a 0700 temporary directory imposes an owner-only ACL which
+    # survives the rename. Stage beside the target to inherit the project ACL.
+    parent = target.parent.resolve()
+    staging = parent / f".cci-result-{uuid4().hex}"
+    staging.mkdir(mode=0o777 if os.name == "nt" else 0o700)
+    try:
         with tarfile.open(package) as archive:
             if not any(PurePosixPath(member.name) == prefix and member.isdir() for member in archive.getmembers()):
                 raise ValueError("CCI result archive is missing the declared output directory")
             archive.extractall(staging, filter=strip_output_prefix)
         staging.rename(target)
+    except BaseException:
+        if staging.resolve().parent == parent:
+            shutil.rmtree(staging)
+        raise
 
 
 def process_remote(host, remote, folder, output, target, page, *, resume=False):

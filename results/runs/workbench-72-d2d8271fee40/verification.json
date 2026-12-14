@@ -1,0 +1,40 @@
+{
+  "workbench_run": 72,
+  "status": "completed",
+  "retrieval_channels": {
+    "annotation": true,
+    "reaction_similarity": true,
+    "homology": true,
+    "ezhit": true
+  },
+  "candidates": 871,
+  "ranked_candidates": 871,
+  "property_model_coverage": {
+    "kcat": {
+      "predicted": 871
+    },
+    "tm": {
+      "predicted": 871
+    },
+    "solubility": {
+      "predicted": 871
+    }
+  },
+  "structure_outcomes": {
+    "below_threshold": 702,
+    "no_structure": 122,
+    "partial_alignment": 33,
+    "alignment_failed": 14
+  },
+  "property_checkpoint_rows_including_reference": [
+    872,
+    872,
+    872
+  ],
+  "verified_artifact_sha256": {
+    "run_manifest.json": "fa167c24d366610a76b73d53341d36caa18c523ceacda4ffedbe9b7317852f25",
+    "screening.json": "620775205236bfb057e9bdaf344b2fc74d664e0684b3295805847f17bcfb6d42",
+    "property_prediction.json": "fff2cab1058a5bb2eb94767e33a52bff2f5d649140c021a5818cf0504d2e633a",
+    "overall_ranking.json": "d1c20e490905336c7cab310f02db99ccad7bdd53670f5758b8221dc232385d3c"
+  }
+}

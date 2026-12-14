@@ -6,7 +6,7 @@ import json
 from .compatibility.inputs import read_json
 from .mining_ezhit_cache import read_full_scores, reuse_full_scores
 from .mining_frozen import CURRENT_LIBRARY, CURRENT_SHA256
-from .sources import ROOT, write_json
+from .sources import ROOT, readable_archive, write_json
 
 
 BASE_LIBRARY = ROOT / "experiments/phase3_multispecies_protein_library.json.gz"
@@ -18,24 +18,22 @@ LYXOSE_ARCHIVE = "aacfdf54ce279782fee46643065f30fc0599f551db338844adf5ca89a50db3
 DELTA_ARCHIVE = "phase3-v2-delta-four-species"
 DELTA_WORK = ROOT / "data/agent_multichannel/expansion" / DELTA_ARCHIVE
 PUBLISHED = ROOT / "github_publish/my_Eym_Mining-Design"
+SCORE_FILES = ("resume_validation.json", "status.json", "scores.sqlite3")
 EXPANDED_TARGETS = {"30680", "58149", "14202"}
 
 
 def locate_archive(name, local=None):
     public = f"results/ezhit_agent_runs/{name}"
-    for path in (local, ROOT / public, PUBLISHED / public):
-        try:
-            if path is not None and (path / "resume_validation.json").is_file():
-                return path
-        except PermissionError:
-            continue
-    return None
+    paths = [ROOT / public, PUBLISHED / public]
+    if local is not None:
+        paths.insert(0, local)
+    return readable_archive(paths, SCORE_FILES)
 
 
 def historical_archive(identifier):
     if identifier == "14202":
         return locate_archive(LYXOSE_ARCHIVE, ROOT / "data/agent_multichannel/ezhit_checkpoints" / LYXOSE_ARCHIVE / "cci_result")
-    return ROOT / BASE_ARCHIVE
+    return readable_archive((ROOT / BASE_ARCHIVE, PUBLISHED / BASE_ARCHIVE), SCORE_FILES)
 
 
 def prepare_delta(output):

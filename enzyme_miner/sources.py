@@ -9,6 +9,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
+from tempfile import mkstemp
 from time import monotonic
 from urllib.error import HTTPError
 from urllib.parse import urlencode
@@ -60,11 +61,33 @@ def digest(path):
         return checksum.hexdigest()
 
 
+def readable_archive(directories, filenames):
+    """Select a readable copy before the caller verifies its contents and checksums."""
+    denied = None
+    for directory in directories:
+        try:
+            for name in filenames:
+                # Windows can return file metadata even when the content is inaccessible.
+                with (directory / name).open("rb") as stream:
+                    stream.read(1)
+        except (FileNotFoundError, NotADirectoryError):
+            continue
+        except PermissionError as error:
+            denied = error
+            continue
+        return directory
+    if denied is not None:
+        raise denied
+    return None
+
+
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_name(f".{path.name}.{uuid4().hex}.tmp")
+    # Use a short sibling filename so deep Windows checkpoints can be written atomically.
+    fd, filename = mkstemp(dir=path.parent, prefix=".", suffix=".tmp")
+    temp = Path(filename)
     try:
-        with temp.open("w", encoding="utf-8") as handle:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
             json.dump(value, handle, ensure_ascii=False, indent=2, allow_nan=False)
             handle.write("\n")
         os.replace(temp, path)

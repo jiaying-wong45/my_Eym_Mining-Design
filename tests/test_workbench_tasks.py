@@ -16,6 +16,38 @@ from enzyme_miner.structures import StructureSearch
 
 
 class WorkbenchCheckpointTests(unittest.TestCase):
+    def test_deep_prediction_batch_checkpoint_is_atomic_on_windows(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            deep = root / ("x" * (230 - len(str(root)) - 1))
+            checkpoint = Checkpoints(deep)
+            checkpoint.save("batch_1", [[0, 1.0, None]])
+            self.assertEqual(checkpoint.load("batch_1"), [[0, 1.0, None]])
+            self.assertEqual(sorted(path.name for path in deep.iterdir()), ["batch_1.json", "batch_1.sha256.json"])
+
+    def test_completion_estimate_uses_measured_progress_and_comparable_runs(self):
+        count = {"total": 100, "completed": 0, "started": 100, "updated": 100}
+        comparable = {"total": 100, "started": 5, "finished": 105, "remaining": 50}
+        unrelated = {"total": 1000, "started": 0, "finished": 70, "remaining": 500}
+        self.assertEqual(workbench_tasks.estimate_completion(count, 110, [unrelated]), (None, None))
+        self.assertEqual(workbench_tasks.estimate_completion(count, 110, [comparable]), (200, 250))
+        self.assertEqual(workbench_tasks.estimate_completion(count, 225, [comparable]), (None, None))
+        count.update(completed=25, updated=125)
+        self.assertEqual(workbench_tasks.estimate_completion(count, 125, []), (200, None))
+        self.assertEqual(workbench_tasks.estimate_completion(count, 125, [comparable, unrelated]), (200, 250))
+        self.assertEqual(workbench_tasks.estimate_completion(count, 150, [comparable]), (300, 350))
+
+    def test_candidate_lookup_reports_cached_and_newly_checked_rows(self):
+        search = StructureSearch(False)
+        proteins = [{"accession": accession, "sequence": "A"} for accession in ("cached", "second", "third")]
+        search.models["cached"] = None
+        search.sequences["cached"] = "A"
+        reports = []
+        with patch("enzyme_miner.structures.find_coordinates", return_value=None) as lookup:
+            search.find(proteins, report=lambda *event: reports.append(event))
+        self.assertEqual(lookup.call_count, 2)
+        self.assertEqual([(done, total) for _, done, total in reports], [(1, 3), (2, 3), (3, 3)])
+
     def test_confirmed_compound_aliases_follow_the_owner_and_are_frozen_per_run(self):
         alias = "样品俗名"
         options = {"request": f"chorismate -> {alias} + pyruvate"}
@@ -134,6 +166,8 @@ with patch('enzyme_miner.agent.execute', execute):
             Path(search.engine).write_text("fixture", encoding="utf-8")
             search.models = {row["accession"]: model for row in [reference, *candidates]}
             search.checkpoints = Checkpoints(root / "alignments")
+            reports = []
+            search.progress = lambda _, done, total: reports.append((done, total))
             calls = Counter()
 
             def compare(row, *_args):
@@ -147,7 +181,9 @@ with patch('enzyme_miner.agent.execute', execute):
             with patch.object(search, "align_candidate", side_effect=compare):
                 with self.assertRaisesRegex(RuntimeError, "interrupted"):
                     search.align([dict(row) for row in candidates], [reference])
+                reports.clear()
                 search.align(candidates, [reference])
             self.assertEqual(calls["candidate_16"], 2)
             self.assertEqual(calls["candidate_0"], 1)
+            self.assertEqual(reports, [(0, 17), (16, 17), (17, 17)])
             self.assertEqual(candidates[0]["residue_screen"]["coordinate_mapping"][1]["candidate_position"], 1)

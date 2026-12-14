@@ -252,6 +252,7 @@ class CciConnectionTests(unittest.TestCase):
                 write_json(target / "status.json", {"complete": True, "full_length_scored": 1, "failed": 0,
                                                      "config": {"device": "cuda:0"}})
                 write_json(target / "resume_validation.json", {})
+                (target / "scores.sqlite3").touch()
                 write_json(bundle / "cci_job.json", {"output": str(target)})
                 write_json(bundle / "launch_status.json", {"status": "published"})
                 return 0, target, bundle / "monitor.html"

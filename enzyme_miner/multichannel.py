@@ -513,6 +513,9 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                                           "version", "reference_sequence_check", "reference_source",
                                       )} for row in examples]},
               "channel_execution": manifest.get("execution", "sequential")}
+    def report_candidate_progress(phase, completed, total, progress):
+        emit("run_progress", "working", progress=progress, message=phase, completed=completed, total=total)
+
     if emit:
         emit("run_progress", "working", progress=86, message="定位候选酶关键位点，再用三维结构比对复核")
     screened = checkpoints.load("candidate_screening", identity=evidence_signature) if checkpoints is not None else None
@@ -529,6 +532,8 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                                                     structure_lookup_online=candidate_lookup_online,
                                                     literature_lookup_online=literature_lookup_online,
                                                     reference_basis=reference_basis, literature=literature,
+                                                    progress=(lambda phase, done, total: report_candidate_progress(
+                                                        phase, done, total, 86)) if emit else None,
                                                     **({"checkpoints": checkpoints.section("alignment_batches")}
                                                        if checkpoints is not None else {}))
         except CHANNEL_ERRORS as error:
@@ -551,9 +556,10 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
             prediction_options = {}
             if checkpoints is not None:
                 prediction_options["checkpoints"] = checkpoints.section("property_batches")
-                if emit:
-                    prediction_options["batch_report"] = lambda **batch: emit(
-                        "run_progress", "working", progress=92, message=f"已保存 {batch['kind']} 第 {batch['batch']} 批预测进度")
+            if emit:
+                labels = {"kcat": "活性预测", "tm": "热稳定性预测", "solubility": "可溶性预测"}
+                prediction_options["candidate_report"] = lambda kind, done, total: report_candidate_progress(
+                    labels[kind], done, total, 92)
             evaluation = prediction_rows(retained, examples, reaction, expression_host, **prediction_options)
         except CHANNEL_ERRORS as error:
             if checkpoints is not None:
@@ -682,7 +688,8 @@ def score_new_reaction(args, library, library_path, library_hash, query, output,
     """Use the full-length scorer only for a new input with no verified run."""
     from .ezhit_remote import configured_profile, run_cci
     from .mining_ezhit_cache import reuse_full_scores
-    from .mining_ezhit_expansion import locate_archive
+    from .mining_ezhit_expansion import SCORE_FILES, locate_archive
+    from .sources import readable_archive
     from .screening_assets import ASSETS, REVISIONS
 
     signature = fingerprint(json.dumps([library_hash, query, REVISIONS, {asset.name: asset.sha256 for asset in ASSETS},
@@ -699,10 +706,15 @@ def score_new_reaction(args, library, library_path, library_hash, query, output,
                   or getattr(args, "search_only", False) and not managed)
 
     def complete_archive():
-        for path in (locate_archive(signature, remote_result), locate_archive(signature), bundle):
-            if path and (path / marker).is_file() and (path / "status.json").is_file() \
-                    and read_json(path / "status.json")["complete"]:
-                return path
+        path = locate_archive(signature, remote_result)
+        if path and read_json(path / "status.json")["complete"]:
+            return path
+        if path == remote_result:
+            published = locate_archive(signature)
+            if published and read_json(published / "status.json")["complete"]:
+                return published
+        if readable_archive([bundle], SCORE_FILES) and read_json(bundle / "status.json")["complete"]:
+            return bundle
         return None
 
     def receipt():
@@ -1377,12 +1389,19 @@ def dispatch(args, config, cases, output, emit=None):
             folder = output / channel / key
             status_path, candidates = folder / "status.json", folder / "candidates.json"
             try:
+                if error:
+                    raise ValueError(error)
                 if not status_path.is_file():
-                    raise ValueError(error or "missing channel result")
+                    raise ValueError("missing channel result")
                 receipt = read_json(status_path)
+                if receipt["channel"] != channel or receipt["query"] != key:
+                    raise ValueError("Channel checkpoint belongs to a different request")
                 candidate_hash = digest(candidates) if candidates.is_file() else None
                 if candidate_hash is None or candidate_hash != receipt.get("candidate_sha256"):
                     raise ValueError("Candidate file checksum mismatch")
+                if channel == "ezhit" and receipt.get("scores_sha256"):
+                    if digest(folder / "scores.json") != receipt["scores_sha256"]:
+                        raise ValueError("EzHit score file checksum mismatch")
                 targets[key] = {"status": receipt["status"], "complete": receipt["complete"],
                                 "candidate_count": receipt["candidate_count"],
                                 "candidate_file": candidates.relative_to(output).as_posix(),
@@ -1393,7 +1412,7 @@ def dispatch(args, config, cases, output, emit=None):
                     targets[key]["database"] = database
                 if receipt.get("publication_pending"):
                     targets[key]["publication_pending"] = True
-            except CHANNEL_ERRORS as caught:
+            except (*CHANNEL_ERRORS, TypeError, AttributeError) as caught:
                 targets[key] = {"status": "failed", "complete": False, "error": str(caught) or type(caught).__name__}
         return {"seconds": perf_counter() - before, "targets": targets}, found
 
@@ -1428,7 +1447,8 @@ def dispatch(args, config, cases, output, emit=None):
         write_json(output / "run_manifest.json", snapshot())
         if emit:
             for key, detail in summary["targets"].items():
-                emit(channel, detail["status"], target=key, candidate_count=detail.get("candidate_count", 0),
+                emit(channel, detail["status"], target=key, complete=detail["complete"],
+                     candidate_count=detail.get("candidate_count", 0),
                      elapsed_seconds=summary["seconds"], reason=detail.get("error"))
 
     if parallel:

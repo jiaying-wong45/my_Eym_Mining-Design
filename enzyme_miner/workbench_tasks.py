@@ -9,6 +9,7 @@ import subprocess
 import sys
 import traceback
 from datetime import datetime
+from statistics import median
 from threading import Lock
 from time import time
 from uuid import uuid4
@@ -72,6 +73,42 @@ def latest_task(username):
     return latest
 
 
+def past_completion_times(username, run_id):
+    samples = {}
+    for previous_id in recent_search_ids(username, limit=12):
+        if previous_id == run_id:
+            continue
+        state = read_task_file(task_directory(previous_id) / "status.json")
+        if not state or state["status"] != "completed" or "finished" not in state:
+            continue
+        for phase, timing in state.get("candidate_timings", {}).items():
+            samples.setdefault(phase, []).append({**timing, "remaining": state["finished"] - timing["finished"]})
+    return samples
+
+
+def estimate_completion(count, now, samples):
+    total, completed = count["total"], count["completed"]
+    # Compare runs of a similar size and scale by the current amount of work.
+    comparable = [row for row in samples if total / 2 <= row["total"] <= total * 2]
+    elapsed = max(0, now - count["started"])
+    if completed == total:
+        phase_end = count["updated"]
+    elif completed >= min(3, total) and elapsed >= 2:
+        phase_end = now + elapsed * (total - completed) / completed
+    elif comparable:
+        seconds_per_row = median((row["finished"] - row["started"]) / row["total"] for row in comparable)
+        estimated_duration = seconds_per_row * total
+        if elapsed >= estimated_duration:
+            return None, None
+        phase_end = count["started"] + estimated_duration
+    else:
+        return None, None
+    if not comparable:
+        return phase_end, None
+    remaining = median(row["remaining"] * total / row["total"] for row in comparable)
+    return phase_end, max(now, phase_end) + remaining
+
+
 def task_inputs(run_id):
     folder = task_directory(run_id)
     status = read_task_file(folder / "status.json") or {}
@@ -128,9 +165,10 @@ def start_task(username, run_id, *, options=None, materials=None, prediction=Non
                  "message": "准备接续已保存的分析", "progress": 0,
                  "artifact_directory": str(folder / "stages" / signature)}
         if status.get("signature") == signature:
-            for key in ("cci_task_id", "cci_manifest", "notice", "progress"):
+            for key in ("cci_task_id", "cci_manifest", "progress"):
                 if key in status:
                     state[key] = status[key]
+            state["progress"] = min(99, state["progress"])
         write_json(folder / "status.json", state)
         flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
         try:
@@ -175,16 +213,38 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
         tool, status = event["tool"], event["status"]
         with updates:
             if tool == "run_progress":
-                update(message=event["message"], progress=max(state["progress"], event["progress"]))
+                if event.get("total", 0):
+                    now = time()
+                    phase = event["message"]
+                    previous = state.get("candidate_progress", {})
+                    completed, total = event["completed"], event["total"]
+                    if previous.get("phase") == phase and previous["total"] == total:
+                        started = previous["started"]
+                        if now - previous["updated"] < 1 and completed < total:
+                            return
+                    else:
+                        started = now
+                    state["candidate_progress"] = {"phase": phase, "completed": completed, "total": total,
+                                                   "started": started, "updated": now}
+                    if completed == total:
+                        state.setdefault("candidate_timings", {})[phase] = {
+                            "total": total, "started": started, "finished": now,
+                        }
+                else:
+                    state.pop("candidate_progress", None)
+                update(message=event["message"], progress=min(99, max(state["progress"], event["progress"])))
             elif tool == "ezhit" and status == "monitor" and re.fullmatch(r"http://127\.0\.0\.1:\d+/", event["url"]):
                 update(monitor_url=event["url"])
             elif tool == "ezhit" and status == "task_identity":
                 update(**{name: event[name] for name in ("cci_task_id", "cci_manifest") if name in event})
             elif tool == "ezhit" and status in {"cpu_fallback", "cpu_running", "queued", "reconnecting", "publication_pending"}:
                 update(message=event["message"], **({"notice": event["message"]} if status in {"cpu_fallback", "publication_pending"} else {}))
-            elif tool in CHANNELS and status != "running":
-                completed_channels.add(tool)
-                update(message=f"已保存 {len(completed_channels)}/{len(CHANNELS)} 个检索通道的状态",
+            elif tool in CHANNELS and "target" in event:
+                if event["complete"]:
+                    completed_channels.add(tool)
+                if tool == "ezhit":
+                    state.pop("monitor_url", None)
+                update(message=f"已完成 {len(completed_channels)}/{len(CHANNELS)} 个检索通道",
                        progress=max(state["progress"], 10 + len(completed_channels) * 17))
 
     options = payload["options"]
@@ -198,7 +258,7 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
             result = execute(**search, emit=emit, require_reaction_choices=True, sync_literature=QUERY_ONLY,
                              submitted_literature=payload["materials"], checkpoints=checkpoint)
         finish_search(run_id, result=result, options=options)
-        update(status="completed", progress=100, message="分析完成，结果已保存")
+        update(status="completed", progress=100, message="分析完成，结果已保存", finished=time())
     except (ReactionChoicesRequired, ReactionDetailsRequired) as error:
         pending = {"pending_reactions": error.steps}
     except LiteratureTextsRequired as error:

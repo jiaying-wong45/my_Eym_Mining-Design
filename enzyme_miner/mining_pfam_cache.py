@@ -7,7 +7,7 @@ import json
 from xml.etree import ElementTree
 
 from .compatibility.inputs import read_json
-from .sources import ROOT, digest, write_json
+from .sources import ROOT, digest, readable_archive, write_json
 
 
 PFAM_DIRECTORY = "results/phase3_final/pfam_full"
@@ -40,13 +40,11 @@ def build_crosswalk(archive, output):
 
 def scan_directory():
     published = ROOT / "github_publish/my_Eym_Mining-Design"
-    for directory in (ROOT / PFAM_DIRECTORY, published / PFAM_DIRECTORY):
-        try:
-            if (directory / "status.json").is_file():
-                return directory
-        except PermissionError:
-            continue
-    raise FileNotFoundError("The verified Pfam-A scan is unavailable")
+    directory = readable_archive((ROOT / PFAM_DIRECTORY, published / PFAM_DIRECTORY),
+                                 ("status.json", "domains.jsonl.gz", "batches.json"))
+    if directory is None:
+        raise FileNotFoundError("The verified Pfam-A scan is unavailable")
+    return directory
 
 
 @lru_cache(maxsize=2)
