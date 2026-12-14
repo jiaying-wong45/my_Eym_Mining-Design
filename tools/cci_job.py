@@ -75,6 +75,20 @@ def connection_error(error):
     return reason
 
 
+def preflight_connection_failure(host, *, managed_fallback):
+    try:
+        require_ssh_alias(host)
+        try:
+            ssh(host, "true")
+        except (OSError, subprocess.SubprocessError) as error:
+            return connection_error(error)
+    except LocalSSHError as error:
+        if not managed_fallback:
+            raise
+        return f"当前进程无法使用 CCI 的 SSH 配置或认证（{error}）"
+    return None
+
+
 def available_gpu(host):
     output = ssh(host, "nvidia-smi --query-gpu=name --format=csv,noheader").splitlines()
     devices = [device.strip() for device in output if device.strip()]
@@ -427,6 +441,9 @@ def monitor_local_command(command, *, cwd, page, progress, log, device="cpu", en
     page.parent.mkdir(parents=True, exist_ok=True)
     progress.unlink(missing_ok=True)
     environment = {**os.environ, **(environment or {}), "CCI_PROGRESS_FILE": str(progress)}
+    if device == "cpu":
+        for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+            environment.setdefault(variable, "1")
     label = "本机 CPU" if device == "cpu" else f"本机 {device}"
     state = f"正在使用{label}计算"
     started = time.monotonic()
@@ -549,11 +566,7 @@ def main():
             return
         if state.get("route") == "local":
             parser.error("A local worker was already started for this job. Check it before retrying.")
-        require_ssh_alias(args.host)
-        try:
-            ssh(args.host, "true")
-        except (OSError, subprocess.SubprocessError) as error:
-            reason = connection_error(error)
+        if reason := preflight_connection_failure(args.host, managed_fallback=spec.get("resume_local")):
             if not args.local_after_notice:
                 raise SystemExit(f"CCI_UNREACHABLE: {reason}\nNotify the user before rerunning with --local-after-notice.")
             print(f"CCI unreachable. Using the notified local CPU fallback: {reason}", flush=True)

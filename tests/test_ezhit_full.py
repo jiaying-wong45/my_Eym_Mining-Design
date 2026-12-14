@@ -1,11 +1,14 @@
 """Regression tests for per-protein recovery and length-aware scheduling."""
 
+import gzip
+from hashlib import sha256
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from enzyme_miner.ezhit_full_store import ScoreStore, valid_scores
-from enzyme_miner.ezhit_full_worker import dynamic_batches
+from enzyme_miner.ezhit_full_worker import dynamic_batches, scoring_sequences
 
 
 CHECKPOINTS = tuple(f"checkpoint-{index}" for index in range(5))
@@ -19,6 +22,19 @@ def score():
 
 
 class FullEzHitTests(unittest.TestCase):
+    def test_scoring_load_keeps_sequence_and_verified_library_identity(self):
+        sequence = "ACDEFGHIK"
+        key = sha256(sequence.encode()).hexdigest()
+        record = {"accession": "example", "sequence": sequence, "length": len(sequence)}
+        library = {"schema": 1, "complete": True, "accessions": 1, "source": {"complete": True, "total": 1},
+                   "excluded": [], "proteins": {key: {**record, "sequence_id": key,
+                                                      "records": [{"accession": "example"}]}}}
+        payload = json.dumps(library).encode()
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "library.json.gz"
+            path.write_bytes(gzip.compress(payload))
+            self.assertEqual(scoring_sequences(path), ({key: record}, True, sha256(payload).hexdigest()))
+
     def test_requires_all_five_finite_outputs_and_consistent_ensemble(self):
         record = score()
         self.assertTrue(valid_scores(record, ("hydrolysis",), CHECKPOINTS))

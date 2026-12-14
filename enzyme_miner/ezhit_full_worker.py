@@ -167,6 +167,16 @@ def read_library(path):
     return verify_library(read_json(path)), digest(path)
 
 
+def scoring_sequences(path):
+    """Keep only the fields required for inference once the full manifest is verified."""
+    manifest, library_hash = read_library(path)
+    proteins = {
+        key: {field: record[field] for field in ("accession", "sequence", "length")}
+        for key, record in manifest["proteins"].items()
+    }
+    return proteins, manifest["complete"], library_hash
+
+
 def export(output, store, proteins, queries, library_complete):
     rows = dict(store.score_rows())
     blocked = dict(store.db.execute("SELECT sequence, reason FROM failures"))
@@ -337,6 +347,8 @@ def run(args):
     for dependencies in (args.model / "deps", args.dependencies):
         if dependencies.is_dir():
             sys.path.insert(0, str(dependencies.resolve()))
+    proteins, library_complete, library_hash = scoring_sequences(args.library)
+
     import psutil
     import torch
     import transformers
@@ -345,8 +357,6 @@ def run(args):
     torch.set_float32_matmul_precision("highest")
     if torch.cuda.is_available():
         torch.backends.cuda.matmul.allow_tf32 = False
-    manifest, library_hash = read_library(args.library)
-    proteins = manifest["proteins"]
     args.queries = read_json(args.query_file)
     if not args.queries or len({query["id"] for query in args.queries}) != len(args.queries):
         raise ValueError("EzHit requires uniquely identified, frozen reaction inputs")
@@ -403,8 +413,8 @@ def run(args):
                                 args.legacy, store, run_head,
                                 {"output": args.output, "old_predictor": Path(__file__).with_name("ezhit_worker.py")})
                 print(f"Verified {count} legacy full-length scores against reloaded cache", flush=True)
-            export(args.output, store, proteins, args.queries, manifest["complete"])
-            score_batches(args, store, proteins, run_head, author, torch, psutil, manifest["complete"])
+            export(args.output, store, proteins, args.queries, library_complete)
+            score_batches(args, store, proteins, run_head, author, torch, psutil, library_complete)
         finally:
             store.close()
         if args.seal:

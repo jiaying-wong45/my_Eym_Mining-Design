@@ -57,6 +57,27 @@ class CciConnectionTests(unittest.TestCase):
             launch.assert_not_called()
             self.assertEqual(list((root / ".cci-jobs").glob("*/route.json")), [])
 
+    def test_managed_job_requires_notice_before_cpu_for_ssh_configuration_or_key_failure(self):
+        alias_error = cci_job.LocalSSHError("OpenSSH did not load the configured alias")
+        key_error = subprocess.CalledProcessError(255, "ssh", stderr="Permission denied (publickey)")
+        for config_failure, ssh_failure in ((alias_error, None), (None, key_error)):
+            with self.subTest(config_failure=config_failure), TemporaryDirectory() as directory:
+                root = Path(directory)
+                spec = self.write_spec(root, resume_local=True)
+                argv = ["cci_job", str(spec), "--project", str(root)]
+                with (patch.object(cci_job, "require_ssh_alias", side_effect=config_failure) as check,
+                      patch.object(cci_job, "ssh", side_effect=ssh_failure),
+                      patch.object(cci_job, "process_local") as cpu, patch.object(cci_job, "prepare") as upload):
+                    with patch.object(sys, "argv", argv), self.assertRaisesRegex(SystemExit, "CCI_UNREACHABLE:"):
+                        cci_job.main()
+                    cpu.assert_not_called()
+                    self.assertEqual(list((root / ".cci-jobs").glob("*/route.json")), [])
+                    with patch.object(sys, "argv", [*argv, "--local-after-notice"]):
+                        cci_job.main()
+                    cpu.assert_called_once()
+                    upload.assert_not_called()
+                    self.assertEqual(check.call_count, 2)
+
     def test_active_connection_prefers_remote_even_with_notified_fallback(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
@@ -74,7 +95,7 @@ class CciConnectionTests(unittest.TestCase):
             route, = (root / ".cci-jobs").glob("*/route.json")
             self.assertEqual(json.loads(route.read_text())["route"], "cci")
 
-    def test_managed_ezhit_notifies_then_retries_the_same_manifest_on_transport_failure(self):
+    def test_managed_ezhit_notifies_then_retries_the_same_manifest_when_ssh_unavailable(self):
         with TemporaryDirectory() as directory:
             root, bundle, profile = self.ezhit_paths(directory)
             events = []
@@ -88,7 +109,7 @@ class CciConnectionTests(unittest.TestCase):
                                      "Verified GitHub result: https://example.test/result\n"]
                     worker.wait.return_value = 0
                 else:
-                    worker.stdout = ["CCI_UNREACHABLE: Connection timed out\n"]
+                    worker.stdout = ["CCI_UNREACHABLE: 当前进程无法使用 CCI 的 SSH 配置或认证（OpenSSH did not load the configured alias）\n"]
                     worker.wait.return_value = 1
                 worker.__enter__.return_value = worker
                 return worker
@@ -103,14 +124,14 @@ class CciConnectionTests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertEqual(result, bundle / "cci_result")
             self.assertEqual([item[0] for item in events], ["task_identity", "launch", "cpu_fallback", "launch", "monitor"])
-            self.assertIn("Connection timed out", events[2][1]["message"])
+            self.assertIn("OpenSSH did not load", events[2][1]["message"])
             self.assertEqual(events[3][1], [*events[1][1], "--local-after-notice"])
             spec = json.loads((bundle / "cci_job.json").read_text(encoding="utf-8"))
             self.assertEqual(spec["local"], cpu)
             self.assertIn("cuda:0", spec["remote"])
             self.assertEqual(json.loads((bundle / "launch_status.json").read_text())["status"], "published")
 
-    def test_managed_ezhit_does_not_treat_rejected_key_as_offline(self):
+    def test_managed_ezhit_does_not_retry_authorization_error_from_existing_remote_route(self):
         with TemporaryDirectory() as directory:
             root, bundle, profile = self.ezhit_paths(directory)
             with patch.object(ezhit_remote, "ROOT", root), patch.object(ezhit_remote.subprocess, "Popen") as launch:
@@ -226,9 +247,15 @@ class CciConnectionTests(unittest.TestCase):
             write_json(spec, {**json.loads(spec.read_text()), "resume_remote": True})
             self.write_route(root, spec, "cci")
             argv = ["cci_job", str(spec), "--project", str(root), "--local-after-notice"]
-            with (patch.object(sys, "argv", argv), patch.object(cci_job, "require_ssh_alias"),
+            with (patch.object(sys, "argv", argv), patch.object(cci_job, "require_ssh_alias") as check,
                   patch.object(cci_job, "process_local") as local, patch.object(cci_job, "process_remote") as remote,
                   patch.object(cci_job, "serve_monitor"), patch.object(cci_job, "finish_publication")):
+                check.side_effect = cci_job.LocalSSHError("OpenSSH did not load the configured alias")
+                with self.assertRaises(cci_job.LocalSSHError):
+                    cci_job.main()
+                local.assert_not_called()
+                remote.assert_not_called()
+                check.side_effect = None
                 cci_job.main()
             remote.assert_called_once()
             self.assertTrue(remote.call_args.kwargs["resume"])
