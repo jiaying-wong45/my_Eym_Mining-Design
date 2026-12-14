@@ -665,7 +665,7 @@ def show_manual_site_review(mining, rows, screen, *, key):
         label = f"{accession} {reference}{position}"
         return label + "（文献待核对）" if sites[identity]["pending"] else label
 
-    with st.expander("选择文献位点和候选酶进行结构对照"):
+    with st.expander("选择文献位点和候选酶进行结构对照", expanded=True):
         st.caption("在已取得的三维结构上核对所选位置。对照结果供查看，候选主表照常排序。")
         with st.form(f"manual_site_comparison_{key}"):
             selected_sites = st.multiselect("文献位点", tuple(sites), format_func=site_label)
@@ -787,13 +787,11 @@ def show_multichannel(mining, *, username, options):
             show_literature_sites(screen, manual=True)
     rows = [candidates[item["sequence_id"]] for item in entries]
     examples = submitted.get("examples") or reference_selection.get("proteins", ())
-    show_mining_candidate_details(mining, rows, examples)
+    show_mining_candidate_details(mining, rows, examples, literature=screen,
+                                  comparison_key=f"{username}_{mining['run_id']}")
     if not rows:
         st.caption("当前没有可排名的候选酶。")
         return
-    if screen:
-        show_manual_site_review(mining, rows, screen, key=f"{username}_{mining['run_id']}")
-
     exported_ranking = [{**entry, "structure_similarity": full_length_structure_score(row.get("structure_alignment"))}
                         for entry, row in zip(entries, rows, strict=True)]
     st.download_button("下载综合排名及证据", data=json.dumps({"ranking": exported_ranking, "candidates": rows,
@@ -801,7 +799,7 @@ def show_multichannel(mining, *, username, options):
                        file_name="candidate_overall_ranking.json", mime="application/json")
 
 
-def show_mining_candidate_details(mining, rows, examples):
+def show_mining_candidate_details(mining, rows, examples, *, literature, comparison_key):
     predictions = mining.get("property_prediction")
     properties = {"kcat": "预测 kcat (s⁻¹)", "tm": "预测 Tm (°C)", "solubility": "预测可溶性 (%)"}
     comparisons = {
@@ -898,6 +896,8 @@ def show_mining_candidate_details(mining, rows, examples):
     st.dataframe([detail for _, detail in records], hide_index=True, column_config={
         "结构相似度": st.column_config.TextColumn(width="medium"),
     }, alt="候选综合排名、结构相似度和性质预测")
+    if literature:
+        show_manual_site_review(mining, rows, literature, key=comparison_key)
     evidence = [row for row in rows if row.get("structure_alignment") or row.get("structure_status") == "no_structure"]
     if evidence:
         with st.expander("查看候选结构比对明细"):
