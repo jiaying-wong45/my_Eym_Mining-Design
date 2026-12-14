@@ -783,7 +783,7 @@ def show_multichannel(mining, *, username, options):
     elif screening.get("literature_status") == "no_verified_sites":
         st.caption("已核验的材料尚未提供可用于本次比较的关键位点。")
     if screen := recheck.get("literature") or screening.get("literature"):
-        with st.expander("查看文献依据与关键位点"):
+        with st.expander("查看文献依据与关键位点", expanded=True):
             show_literature_sites(screen, manual=True)
     rows = [candidates[item["sequence_id"]] for item in entries]
     examples = submitted.get("examples") or reference_selection.get("proteins", ())
