@@ -6,7 +6,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 from enzyme_miner.literature_review import experimental_variant_sites, public_supplements
-from enzyme_miner.mining_evaluation import screen_candidates
+from enzyme_miner.mining_evaluation import prediction_rows, save_reference_predictions, screen_candidates
 from enzyme_miner.online_proteins import reference_examples, verify_reference_entry
 from enzyme_miner.residues import mcsa_reference_accessions, mcsa_sites, prepare_sites
 from enzyme_miner.sources import QUERY_ONLY
@@ -18,6 +18,31 @@ SEED = {"accession": "P01234", "name": "Reference enzyme", "sequence": "ACDEFGHI
 
 
 class ReferenceScreeningTests(unittest.TestCase):
+    def test_example_predictions_survive_loading_separate_reference_copies(self):
+        sequence_id = "exact-sequence"
+        example = {**SEED, "sequence_id": sequence_id}
+        submitted = json.loads(json.dumps([example, {**example, "sequence_id": "different-sequence"}]))
+        values = {"kcat": 1.0, "tm": 50.0, "solubility": 0.8}
+        evidence = {key: {"origin": "exploratory_baseline"} for key in values}
+
+        def predict(rows, _weights, **_options):
+            self.assertEqual([row["sequence_id"] for row in rows], [sequence_id])
+            rows[0].update(performance=dict(values), performance_evidence=evidence,
+                           prediction_status=dict.fromkeys(values, "predicted"))
+            return {}
+
+        with patch("enzyme_miner.mining_evaluation.predict_baselines", side_effect=predict):
+            prediction_rows([], [example], {"smiles": "C>>O"}, None)
+        for basis in ("provided", "database"):
+            mining = {"reference_selection": {"basis": basis}}
+            if basis == "provided":
+                mining["submitted_reference_review"] = {"examples": submitted}
+            save_reference_predictions(mining, [example])
+            self.assertEqual(mining["reference_selection"]["proteins"][0]["performance"], values)
+            self.assertEqual(mining["reference_selection"]["proteins"][0]["performance_evidence"], evidence)
+        self.assertEqual(submitted[0]["performance"], values)
+        self.assertNotIn("performance", submitted[1])
+
     def test_reference_selection_keeps_distinct_experimental_families(self):
         same = {**SEED, "accession": "P01235", "sequence": "ACDEFGHIKLMQ"}
         other = {**same, "accession": "P01236", "sequence": "ACDEFGHIKLMP", "pfam": ["PF00002"]}

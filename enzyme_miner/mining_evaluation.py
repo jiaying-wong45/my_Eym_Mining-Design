@@ -15,6 +15,22 @@ from .sources import QUERY_ONLY
 from .structures import StructureSearch
 
 PROPERTIES = ("kcat", "tm", "solubility")
+PREDICTION_FIELDS = ("performance", "performance_evidence", "prediction_status", "prediction_missing_reasons",
+                     "prediction_risks")
+
+
+def save_reference_predictions(mining, examples):
+    """Attach predictions to the displayed references by exact sequence identity."""
+    by_sequence = {row["sequence_id"]: row for row in examples}
+    submitted = mining.get("submitted_reference_review") or {}
+    for row in submitted.get("examples", ()):
+        if source := by_sequence.get(row.get("sequence_id")):
+            row.update({field: source[field] for field in PREDICTION_FIELDS if field in source})
+    fields = ("accession", "name", "organism", "evidence", "pubmed", "reference_families", "length", "source",
+              "sequence_id", "version", "reference_sequence_check", "reference_source", *PREDICTION_FIELDS)
+    mining["reference_selection"]["proteins"] = [
+        {field: row[field] for field in fields if field in row} for row in examples
+    ]
 
 
 def resolve_examples(entries, plan, library, annotations, cached_lookup, *, online_lookup=None):
@@ -123,7 +139,7 @@ def prediction_rows(union, examples, reaction, expression_host, *, batch_report=
                                **({"checkpoints": checkpoints} if checkpoints is not None else {}))
     for example in examples:
         source = rows[example["sequence_id"]]
-        for field in ("performance", "performance_evidence", "prediction_status", "prediction_missing_reasons", "prediction_risks"):
+        for field in PREDICTION_FIELDS:
             example[field] = source.get(field, {})
     coverage = {metric: dict(Counter(row.get("prediction_status", {}).get(metric, "missing") for row in union))
                 for metric in PROPERTIES}

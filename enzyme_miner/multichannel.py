@@ -371,7 +371,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                                                "channels": ["reaction_similarity", "ezhit"],
                                                "can_continue_partial": bool(target["annotation_plan"]),
                                                "equation": reaction["equation"], "rhea_direction": reaction["rhea_direction"]}])
-    from .mining_evaluation import PROPERTIES, integrated_rank, prediction_rows, screen_candidates
+    from .mining_evaluation import PROPERTIES, integrated_rank, prediction_rows, save_reference_predictions, screen_candidates
 
     def select_examples():
         references = None
@@ -507,11 +507,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     mining = {"run_id": run_id, "artifact_directory": str(options.output.relative_to(ROOT)), "complete": manifest["complete"],
               "reaction": reaction, "channels": results, "union": union, "union_count": len(union),
               "species_filter": species, "r7_ranking": ranking, "structure_review": structure,
-              "reference_selection": {"basis": reference_basis, "status": "found" if examples else "unavailable",
-                                      "proteins": [{name: row.get(name) for name in (
-                                          "accession", "name", "organism", "evidence", "pubmed", "reference_families",
-                                          "version", "reference_sequence_check", "reference_source",
-                                      )} for row in examples]},
+              "reference_selection": {"basis": reference_basis, "status": "found" if examples else "unavailable"},
               "channel_execution": manifest.get("execution", "sequential")}
     def report_candidate_progress(phase, completed, total, progress):
         emit("run_progress", "working", progress=progress, message=phase, completed=completed, total=total)
@@ -574,6 +570,8 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     write_json(options.output / "overall_ranking.json", overall)
     if references is not None:
         mining["submitted_reference_review"] = references
+    save_reference_predictions(mining, examples)
+    if references is not None:
         write_json(options.output / "submitted_reference_review.json", references)
     write_json(options.output / "union.json", union)
     write_json(options.output / "reaction.json", reaction)

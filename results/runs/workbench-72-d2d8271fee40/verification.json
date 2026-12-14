@@ -35,6 +35,15 @@
     "run_manifest.json": "fa167c24d366610a76b73d53341d36caa18c523ceacda4ffedbe9b7317852f25",
     "screening.json": "620775205236bfb057e9bdaf344b2fc74d664e0684b3295805847f17bcfb6d42",
     "property_prediction.json": "fff2cab1058a5bb2eb94767e33a52bff2f5d649140c021a5818cf0504d2e633a",
-    "overall_ranking.json": "d1c20e490905336c7cab310f02db99ccad7bdd53670f5758b8221dc232385d3c"
+    "overall_ranking.json": "d1c20e490905336c7cab310f02db99ccad7bdd53670f5758b8221dc232385d3c",
+    "submitted_reference_review.json": "a62e364b266eb7f57ed132cf77f6ec359ce733270e6fde0751afa35c3d9bd0c5"
+  },
+  "reference_prediction": {
+    "accession": "P26602",
+    "origin": "reused_verified_property_checkpoints",
+    "kcat_per_second": 5.337776888284215,
+    "tm_celsius": 49.85882356458336,
+    "solubility_fraction": 0.5595833333333332,
+    "expression_host": "Escherichia coli"
   }
 }

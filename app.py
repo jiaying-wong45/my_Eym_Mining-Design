@@ -623,13 +623,6 @@ def show_multichannel(mining, *, username, options):
         st.warning(submitted["reason"])
 
     reference_selection = mining.get("reference_selection") or {}
-    if reference_selection.get("basis") == "database" and (references := reference_selection.get("proteins")):
-        st.dataframe([{"示例酶": row["accession"], "蛋白名称": row.get("name"), "物种": row.get("organism"),
-                       "反应证据": "实验支持" if row.get("evidence") == "A" else "人工审核注释",
-                       "序列版本": (row.get("version") or {}).get("sequenceVersion"),
-                       "家族": ", ".join(row.get("reference_families") or ())} for row in references],
-                     hide_index=True, alt="自动选出的示例酶及反应证据")
-
     st.subheader("候选酶综合排名")
     candidates = {row["sequence_id"]: row for row in mining["union"]}
     overall = mining.get("overall_ranking")
@@ -660,12 +653,13 @@ def show_multichannel(mining, *, username, options):
     if screen := screening.get("literature"):
         with st.expander("查看文献依据与关键位点"):
             show_literature_sites(screen)
-    if not entries:
+    rows = [candidates[item["sequence_id"]] for item in entries]
+    examples = submitted.get("examples") or reference_selection.get("proteins", ())
+    show_mining_candidate_details(mining, rows, examples)
+    if not rows:
         st.caption("当前没有可排名的候选酶。")
         return
 
-    rows = [candidates[item["sequence_id"]] for item in entries]
-    show_mining_candidate_details(mining, rows, submitted.get("examples", ()))
     st.download_button("下载综合排名及证据", data=json.dumps({"ranking": entries, "candidates": rows,
                        "reference_selection": reference_selection, "screening": screening}, ensure_ascii=False),
                        file_name="candidate_overall_ranking.json", mime="application/json")
@@ -683,10 +677,10 @@ def show_mining_candidate_details(mining, rows, examples):
              "advisory": "辅助证据", "different": "与参考位点不同", "unverified": "未能定位",
              "no_verified_sites": "暂无可核对位点"}
 
-    def display_values(row):
+    def display_values(row, *, prediction_only=False):
         result = {}
         for kind, label in properties.items():
-            value = row.get("performance", {}).get(kind)
+            value = predicted_value(row, kind) if prediction_only else row.get("performance", {}).get(kind)
             if value is not None and kind == "solubility":
                 value *= 100
             result[label] = value
@@ -704,17 +698,33 @@ def show_mining_candidate_details(mining, rows, examples):
     if examples:
         sources = {"frozen_library": "本地蛋白库", "local_cache": "已核验缓存", "public_lookup": "在线数据库",
                    "user_supplied": "用户提交"}
-        st.dataframe([{"示例酶": example["accession"], "序列长度": example.get("length"),
-                       "序列来源": sources.get(example.get("source"), ""),
-                       "一致的在线记录": sum(item.get("matches_selected_sequence", False)
-                                             for item in example["sequence_lookups"])
-                       if example.get("sequence_lookups") else None,
-                       **(display_values(example) if predictions else {})}
-                      for example in examples], hide_index=True, alt="示例酶的性质预测基准")
+        reference_rows = []
+        automatic = (mining.get("reference_selection") or {}).get("basis") == "database"
+        for example in examples:
+            metadata = {"序列来源": sources.get(example.get("source"), ""),
+                        "一致的在线记录": sum(item.get("matches_selected_sequence", False)
+                                               for item in example["sequence_lookups"])
+                        if example.get("sequence_lookups") else None}
+            if automatic:
+                metadata = {"蛋白名称": example.get("name"), "物种": example.get("organism"),
+                            "反应证据": "实验支持" if example.get("evidence") == "A" else "人工审核注释",
+                            "序列版本": (example.get("version") or {}).get("sequenceVersion"),
+                            "家族": ", ".join(example.get("reference_families") or ())}
+            reference_rows.append({"示例酶": example["accession"], "序列长度": example.get("length"), **metadata,
+                                   **(display_values(example, prediction_only=True) if predictions else {})})
+        st.dataframe(reference_rows, hide_index=True, alt="示例酶的性质预测基准")
         for example in examples:
             if any(item["status"] == "verified" and not item["matches_selected_sequence"]
                    for item in example.get("sequence_lookups", ())):
                 st.caption(f"示例酶 {example['accession']} 的部分在线记录序列不同，本次保留所填编号的序列。")
+            if predictions:
+                details = {"performance_prediction": predictions}
+                for kind in properties:
+                    if predicted_value(example, kind) is None:
+                        reason = prediction_missing_reason(details, example, kind)
+                        st.caption(f"{example['accession']} · {properties[kind]} · {reason}")
+    if not rows:
+        return
     records = []
     for position, row in enumerate(rows, 1):
         structure = row.get("structure_alignment", {})
