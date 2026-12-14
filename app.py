@@ -1294,6 +1294,12 @@ with st.sidebar:
         username_value = st.text_input("用户名", value=None, key="history_username", max_chars=80,
                                        help="检索记录按用户名保存在本机。", persist_state="session")
         username = (username_value or "").strip() or "本地用户"
+        try:
+            watched_user, watched_id = st.session_state.get("watched_task", (None, None))
+            active_task = watched_id if watched_user == username else latest_task(username)
+            active_status = task_status(active_task) if active_task is not None else None
+        except (OSError, sqlite3.Error, ValueError):
+            active_task = active_status = None
         followup = st.session_state.get("analysis_followup")
         if followup and followup["username"] != username:
             followup = None
@@ -1304,6 +1310,9 @@ with st.sidebar:
                          "pending_prediction": "待确认预测缺项"}[followup["kind"]]
                 st.badge(label, color="orange")
                 st.caption(f"上次提交 · {followup['options']['request']}")
+            elif active_status and active_status["status"] in (ACTIVE | {"interrupted"}):
+                label = "分析中断，可继续" if active_status["status"] == "interrupted" else "后台分析中"
+                st.badge(label, color="orange" if active_status["status"] == "interrupted" else "blue")
             elif result:
                 if result.get("workflow") == "multichannel":
                     complete = result["multichannel"]["complete"]
@@ -1317,11 +1326,6 @@ with st.sidebar:
                 st.badge("等待分析", color="gray")
 
 if view == "task":
-    try:
-        watched_user, watched_id = st.session_state.get("watched_task", (None, None))
-        active_task = watched_id if watched_user == username else latest_task(username)
-    except (OSError, sqlite3.Error, ValueError):
-        active_task = None
     with st.container(key="workbench_hero"):
         introduction, artwork = st.columns((3, 1), vertical_alignment="center")
         with introduction:
