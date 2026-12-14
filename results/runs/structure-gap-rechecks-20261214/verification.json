@@ -1,0 +1,38 @@
+{
+  "mode": "public_database_recheck",
+  "structure_predictions_started": 0,
+  "runs": {
+    "63": {
+      "candidates_rechecked": 46,
+      "checkpoints_sha256": "3e443ef5150eb8e0016e1b031082db988abea8baf00da7996093ef3dc1caac1d",
+      "lookup_outcomes_by_candidate": {
+        "matched": 38,
+        "no_records": 39,
+        "not_cached": 8,
+        "below_threshold": 1
+      },
+      "structures_available_on_recheck": 38
+    },
+    "64": {
+      "candidates_rechecked": 8,
+      "checkpoints_sha256": "efeb37e0a0f43aa8a03b755e7b210ab1c325eb73d151ead4636c49a594e70f63",
+      "lookup_outcomes_by_candidate": {
+        "no_records": 8,
+        "not_cached": 8,
+        "below_threshold": 1
+      },
+      "structures_available_on_recheck": 0
+    },
+    "72": {
+      "candidates_rechecked": 122,
+      "checkpoints_sha256": "3542d02671bbc3c7fdcebcc7d65b016658a25d0e04876ecb00679da6d1b39711",
+      "lookup_outcomes_by_candidate": {
+        "no_records": 119,
+        "not_cached": 122,
+        "low_confidence": 86,
+        "no_uniprot_id": 3
+      },
+      "structures_available_on_recheck": 0
+    }
+  }
+}

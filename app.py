@@ -91,7 +91,7 @@ STRUCTURE_STATUS = {
 }
 
 
-def structure_lookup_notes(lookup):
+def structure_lookup_notes(lookup, *, compact=False):
     labels = {
         "source_unavailable": "查询失败，未取得可核验响应",
         "no_records": "未查到结构记录",
@@ -112,22 +112,33 @@ def structure_lookup_notes(lookup):
             continue
         if status == "low_confidence":
             usable, length = entry["usable_residues"], entry["sequence_length"]
-            reason = (f"{usable}/{length} 个残基达到 pLDDT ≥ {entry['minimum_plddt']}，"
-                      f"最高 {entry['max_plddt']:.2f}，至少需要 {entry['required_residues']} 个可用残基")
+            if compact:
+                reason = (f"可信坐标不足（{usable}/{length}）" if usable
+                          else f"置信度不足（最高 {entry['max_plddt']:.2f}）")
+            else:
+                reason = (f"{usable}/{length} 个残基达到 pLDDT ≥ {entry['minimum_plddt']}，"
+                          f"最高 {entry['max_plddt']:.2f}，至少需要 {entry['required_residues']} 个可用残基")
         elif status == "insufficient_coverage":
-            reason = (f"只有 {entry['usable_residues']}/{entry['sequence_length']} 个可用残基，"
-                      f"至少需要 {entry['required_residues']} 个")
+            counts = f"{entry['usable_residues']}/{entry['sequence_length']}"
+            reason = (f"坐标覆盖不足（{counts}）" if compact
+                      else f"只有 {counts} 个可用残基，至少需要 {entry['required_residues']} 个")
         else:
             reason = labels.get(status, "查询结果无法确认")
         source = entry["source"]
         identifier = entry.get("model_id") or entry.get("id")
-        if identifier:
+        if identifier and not compact:
             source += f" {identifier}"
-        priority = (0 if status in {"low_confidence", "insufficient_coverage", "sequence_mismatch", "below_threshold"}
+        priority = (0 if status in {"low_confidence", "insufficient_coverage", "sequence_mismatch",
+                                    "no_matching_model", "no_coordinate_file", "below_threshold"}
                     else 1 if status == "source_unavailable" else 2)
-        notes.append((priority, f"{source} · {reason}"))
+        note = reason if compact and status in {"low_confidence", "insufficient_coverage"} else f"{source} · {reason}"
+        notes.append((priority, note))
+    if compact and notes and all(priority == 2 for priority, _ in notes):
+        absent = {entry["source"] for entry in lookup.get("attempts", ()) if entry.get("status") == "no_records"}
+        if {"PDBe", "AlphaFold DB"} <= absent:
+            return ["实验和预测库均无匹配"]
     reasons = list(dict.fromkeys(note for _, note in sorted(notes, key=lambda pair: pair[0])))
-    if lookup and not lookup.get("online"):
+    if lookup and not lookup.get("online") and (not compact or not reasons):
         reasons.insert(0, "本次只查询本地结构缓存")
     return reasons
 
@@ -772,32 +783,47 @@ def show_mining_candidate_details(mining, rows, examples):
     if not rows:
         return
     records = []
-    show_missing_reasons = any(row.get("structure_status") == "no_structure" for row in rows)
+    screening = (mining.get("screening") or {}).get("status")
     for position, row in enumerate(rows, 1):
         structure = row.get("structure_alignment") or {}
-        missing_reason = None
-        if row.get("structure_status") == "no_structure":
+        similarity = full_length_structure_score(structure)
+        status = row.get("structure_status")
+        if similarity is not None:
+            similarity_display = f"{similarity:.4f}"
+        elif status == "no_structure":
             recheck = row.get("structure_lookup_recheck")
-            reasons = structure_lookup_notes(recheck or row.get("structure_lookup") or {})
-            missing_reason = (("复查 · " if recheck else "") + reasons[0]
-                              if reasons else "本次结果未记录分项原因")
+            reasons = structure_lookup_notes(recheck or row.get("structure_lookup") or {}, compact=True)
+            if recheck and recheck.get("available_structure"):
+                similarity_display = "复查找到结构，待比对"
+            else:
+                similarity_display = (("复查 · " if recheck else "") + reasons[0]
+                                      if reasons else "历史结果缺查询记录")
+        elif structure:
+            similarity_display = "缺少原比对长度"
+        else:
+            similarity_display = {
+                "no_reference": "缺少可用示例酶",
+                "no_reference_structure": "缺少示例酶结构",
+                "aligner_unavailable": "比对程序不可用",
+            }.get(screening, comparisons.get(status, "本次未执行结构比对"))
         detail = {"名次": row.get("overall_rank", position), "蛋白编号": row["accession"],
                   "序列长度": row["length"], "综合性质分": row.get("performance_score"),
-                  "结构比对": comparisons.get(row.get("structure_status"), "待核对"),
-                  "结构相似度": full_length_structure_score(structure),
-                  **({"结构缺失原因": missing_reason} if show_missing_reasons else {}),
+                  "结构比对": comparisons.get(status, "待核对"),
+                  "结构相似度": similarity_display,
                   "结构参考酶": structure.get("reference_accession"),
                   "文献关键位点": sites.get(row.get("literature_site_status"), "待核对")}
         if any(hit.get("below_minimum_probability") for hit in row.get("channel_evidence", {}).get("ezhit", ())):
             detail["EzHit"] = "低于阈值 · 探索性候选"
         if predictions:
             detail.update(display_values(row))
-        records.append(detail)
+        records.append((similarity, detail))
     st.caption("**结构相似度为 0–1，越接近 1，全长结构越像示例酶。** "
                "两侧分别计算 TM-score ×（送入比对的残基坐标数 ÷ 完整序列长度），取较低值。"
-               "缺少可用比对时留空。可点击列标题按结构相似度排序。")
-    st.dataframe(records, hide_index=True, column_config={
-        "结构相似度": st.column_config.NumberColumn(format="%.4f"),
+               "无法评分时，同一格显示原因。")
+    if any(similarity is not None for similarity, _ in records) and st.checkbox("按结构相似度排序"):
+        records.sort(key=lambda item: (item[0] is None, -(item[0] or 0)))
+    st.dataframe([detail for _, detail in records], hide_index=True, column_config={
+        "结构相似度": st.column_config.TextColumn(width="medium"),
     }, alt="候选综合排名、结构相似度、文献位点核对和性质预测")
     evidence = [row for row in rows if row.get("structure_alignment") or row.get("residue_screen")
                 or row.get("structure_status") == "no_structure"]
@@ -809,6 +835,8 @@ def show_mining_candidate_details(mining, rows, examples):
                 recheck = row.get("structure_lookup_recheck")
                 if recheck:
                     st.caption(f"结构来源复查 · {recheck['checked_at']}。原运行未保存分项原因。")
+                    if found := recheck.get("available_structure"):
+                        st.caption(f"复查已取得 {found['type']} {found['id']}，待结构比对。")
                 reasons = structure_lookup_notes(recheck or row.get("structure_lookup") or {})
                 if reasons:
                     for reason in reasons:
