@@ -34,6 +34,24 @@ def history_connection():
         yield connection
 
 
+def confirmed_compound_aliases(username, updates=None):
+    with history_connection() as connection:
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS compound_aliases (
+                username TEXT NOT NULL,
+                name TEXT NOT NULL,
+                chebi INTEGER NOT NULL,
+                PRIMARY KEY (username, name)
+            )
+        """)
+        if updates:
+            connection.executemany("""
+                INSERT INTO compound_aliases (username, name, chebi) VALUES (?, ?, ?)
+                ON CONFLICT(username, name) DO UPDATE SET chebi = excluded.chebi
+            """, ((username, name, number) for name, number in updates.items()))
+        return dict(connection.execute("SELECT name, chebi FROM compound_aliases WHERE username = ?", (username,)))
+
+
 def save_search(username, options, *, started, result=None):
     started = started.astimezone(SHANGHAI)
     day = started.date().isoformat()

@@ -12,7 +12,7 @@ from enzyme_miner.agent import (
     reaction_detail, resolve_seed, resolve_with_refresh,
     review_reaction_choices, seed_family_lookup,
 )
-from enzyme_miner.compound_names import normalize_reaction_names, resolve_compound_name, wikidata_snapshot
+from enzyme_miner.compound_names import normalize_reaction_names, resolve_compound_name, review_compound_aliases, wikidata_snapshot
 from enzyme_miner.compatibility.inputs import pull_interactive
 from enzyme_miner.discovery import expand_analogy, publication_leads
 from enzyme_miner.pipeline import load_fasta, ncbi_fasta_description, read_candidate, resolve, unmatched_step
@@ -249,6 +249,43 @@ class OpenReactionTests(unittest.TestCase):
         self.assertEqual([call.args[1]["search"] for call in query.call_args_list[:2]], ["4-氨基苯甲酸", "对氨基苯甲酸"])
         self.assertEqual(query.call_args.args[1]["ids"], "Q1")
         verify.assert_called_once_with(90001, True)
+
+    def test_unknown_chinese_name_can_be_confirmed_without_guessing_the_isomer(self):
+        name = "样品俗名"
+        equation = f"chorismate -> {name} + pyruvate"
+        events = []
+
+        def record(tool, status, **fields):
+            events.append({"tool": tool, "status": status, **fields})
+
+        with patch("enzyme_miner.compound_names.resolve_compound_name", return_value=(None, "no_exact_name")):
+            with self.assertRaises(ReactionNotFound) as pending:
+                resolve_with_refresh(equation, False, record, confirm_reaction=True, query_only=True)
+            detail = reaction_detail("reaction", equation, str(pending.exception), events)
+            self.assertEqual(detail["alias_review_names"], [name])
+            self.assertEqual([(item["chebi"], item["rhea_id"]) for item in detail["alias_suggestions"][name]],
+                             [(17879, 16506), (16193, 38316)])
+            self.assertEqual(suggest_reactions(f"chorismate -> 2 {name} + pyruvate", unresolved_name=name), [])
+            self.assertEqual(suggest_reactions(f"chorismate -> {name}", unresolved_name=name), [])
+            self.assertEqual(suggest_reactions(f"chorismate = {name} + pyruvate", unresolved_name=name), [])
+            for text, expected in ((equation, 16506), (f"{name} + pyruvate -> chorismate", 16507)):
+                _, (step,), _ = resolve_with_refresh(text, False, record, confirm_reaction=True, query_only=True,
+                                                    compound_aliases={name: 17879})
+                self.assertEqual(step["rhea_direction_id"], expected)
+        self.assertTrue(any(event["status"] == "user_confirmed" and event["chebi"] == "CHEBI:17879" for event in events))
+
+    def test_compound_alias_review_requires_a_verified_chebi_record(self):
+        record = {"name": "4-hydroxybenzoate", "chebi_accession": "CHEBI:17879", "default_structure": {"smiles": "O"}}
+        with patch("enzyme_miner.compound_names.reaction_chebi_record", side_effect=[record, None]) as lookup:
+            name = "样品俗名"
+            self.assertEqual(review_compound_aliases({name: "CHEBI:17879"}, True), {
+                name: {"name": "4-hydroxybenzoate", "number": 17879, "specific": True},
+            })
+            with self.assertRaisesRegex(ValueError, "CHEBI:123456789"):
+                review_compound_aliases({name: "123456789"}, True)
+            with self.assertRaises(ValueError):
+                review_compound_aliases({name: "RHEA:16506"}, True)
+        self.assertEqual([call.args[0] for call in lookup.call_args_list], [17879, 123456789])
 
     def test_chebi_hierarchy_uses_whole_reaction_and_reuses_public_snapshots(self):
         parent = {"chebi_accession": "CHEBI:15824", "name": "D-fructose", "default_structure": None,

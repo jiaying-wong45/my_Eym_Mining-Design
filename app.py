@@ -9,9 +9,10 @@ from urllib.parse import urlencode
 import streamlit as st
 
 from combination_view import show_combination_results, show_design_plan
+from enzyme_miner.compound_names import review_compound_aliases
 from enzyme_miner.discovery import DISCOVERY_LABELS
 from enzyme_miner.esmfold import ESMFOLD_STATUS_LABELS
-from enzyme_miner.history import list_searches, load_search, search_status
+from enzyme_miner.history import confirmed_compound_aliases, list_searches, load_search, search_status
 from enzyme_miner.literature_review import REVIEW_LABELS, SUBMISSION_LIMIT, pending_literature, validate_literature_text
 from enzyme_miner.models import host_key, solubility_model_hosts, solubility_prediction_model
 from enzyme_miner.prediction_materials import prediction_material_requests, structure_material
@@ -994,6 +995,61 @@ def show_search_history(username, run_number):
         st.rerun()
 
 
+def show_compound_alias_review(request):
+    names = sorted({name for step in request["items"] for name in step.get("alias_review_names", ())})
+    if not names:
+        return None
+    key = request["key"]
+    st.markdown("**核对中文化合物名称**")
+    if not (review := request.get("compound_alias_review")):
+        options = {name: choices for step in request["items"] for name, choices in step.get("alias_suggestions", {}).items()}
+        with st.form(f"review_compound_aliases_{key}"):
+            submitted = {}
+            for index, name in enumerate(names):
+                selected = None
+                if choices := options.get(name):
+                    labels = [f"CHEBI:{item['chebi']} · RHEA:{item['rhea_id']} · {item['equation']}" for item in choices]
+                    selected = st.selectbox(f"「{name}」可能对应的化合物", range(len(choices)), index=None,
+                                            format_func=labels.__getitem__, key=f"alias_hint_{key}_{index}")
+                value = st.text_input(f"「{name}」的 ChEBI 编号", placeholder="例如 CHEBI:15361", max_chars=24,
+                                      key=f"alias_number_{key}_{index}")
+                if value.strip():
+                    submitted[name] = value
+                elif selected is not None:
+                    submitted[name] = str(choices[selected]["chebi"])
+            checked = st.form_submit_button("核对化合物编号")
+        if checked:
+            if not submitted:
+                st.warning("请先选择建议或填写至少一个 ChEBI 编号。")
+            else:
+                try:
+                    request["compound_alias_review"] = review_compound_aliases(submitted, QUERY_ONLY)
+                except ValueError as error:
+                    st.warning(str(error))
+                else:
+                    st.rerun()
+        return None
+
+    for name, compound in review.items():
+        st.text(f"{name} → {compound['name']} (CHEBI:{compound['number']})")
+    remember = st.checkbox("以后复用已确认的具体化合物名称", value=True, key=f"remember_aliases_{key}",
+                          disabled=not any(compound["specific"] for compound in review.values()))
+    if st.button("确认这些对应关系并重新核对反应", type="primary", key=f"confirm_aliases_{key}"):
+        mappings = {name: compound["number"] for name, compound in review.items()}
+        if remember:
+            reusable = {name: compound["number"] for name, compound in review.items() if compound["specific"]}
+            try:
+                confirmed_compound_aliases(request["username"], reusable)
+            except (OSError, sqlite3.Error) as error:
+                st.error(f"无法保存已确认的名称 · {error}")
+                return None
+        return {"compound_aliases": {**request["options"].get("compound_aliases", {}), **mappings}}
+    if st.button("修改编号", key=f"edit_compound_aliases_{key}"):
+        request.pop("compound_alias_review", None)
+        st.rerun()
+    return None
+
+
 def show_reaction_choices(request):
     items = request["items"]
     if all(step.get("scope") == "structure" for step in items):
@@ -1062,6 +1118,8 @@ def show_reaction_choices(request):
             st.warning(step.get("issue") or step["equation"])
             if names := step.get("names_to_check"):
                 st.caption("请核对这些名称 · " + "、".join(names))
+        if changes := show_compound_alias_review(request):
+            return None, changes
     with st.form(f"correct_reaction_{request['key']}"):
         revised = st.text_area("补充或修正反应", value=request["options"]["request"],
                                key=f"supplement_reaction_{request['key']}", height=100)
@@ -1376,7 +1434,8 @@ if view == "task":
                 materials = dict(followup["materials"])
                 if reaction_changes is not None:
                     if "request" in reaction_changes:
-                        for field in ("confirmed_rhea", "reaction_choices", "reaction_structure", "allow_partial_structure"):
+                        for field in ("confirmed_rhea", "reaction_choices", "reaction_structure", "allow_partial_structure",
+                                      "compound_aliases"):
                             options.pop(field, None)
                         st.session_state.task_request_update = reaction_changes["request"]
                     options.update(reaction_changes)

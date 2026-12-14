@@ -16,6 +16,22 @@ from enzyme_miner.structures import StructureSearch
 
 
 class WorkbenchCheckpointTests(unittest.TestCase):
+    def test_confirmed_compound_aliases_follow_the_owner_and_are_frozen_per_run(self):
+        alias = "样品俗名"
+        options = {"request": f"chorismate -> {alias} + pyruvate"}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with (patch.object(history, "HISTORY_DB", root / "history.sqlite3"),
+                  patch.object(workbench_tasks, "TASKS", root / "tasks"),
+                  patch.object(workbench_tasks.subprocess, "Popen")):
+                history.confirmed_compound_aliases("owner", {alias: 17879, "另一俗名": 16193})
+                owner_run = workbench_tasks.submit_task("owner", options)
+                other_run = workbench_tasks.submit_task("another", options)
+                self.assertEqual(workbench_tasks.task_inputs(owner_run)["options"]["compound_aliases"], {alias: 17879})
+                self.assertNotIn("compound_aliases", workbench_tasks.task_inputs(other_run)["options"])
+                history.confirmed_compound_aliases("owner", {alias: 16193})
+                self.assertEqual(workbench_tasks.task_inputs(owner_run)["options"]["compound_aliases"], {alias: 17879})
+
     def test_worker_exit_releases_lock_and_same_task_recovers_its_saved_stage(self):
         command = """
 import os, sys

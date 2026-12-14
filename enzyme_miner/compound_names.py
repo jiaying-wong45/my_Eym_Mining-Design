@@ -196,6 +196,24 @@ def plain_name(name):
     return unescape(re.sub(r"<[^>]*>", "", name))
 
 
+def review_compound_aliases(submissions, sync):
+    """Return official identities for the user to compare with the submitted names."""
+    entries = {}
+    for name, value in submissions.items():
+        match = re.fullmatch(r"(?:CHEBI:\s*)?([1-9][0-9]{0,11})", value.strip(), re.I)
+        if match is None:
+            raise ValueError(f"「{name}」请填写有效的 ChEBI 编号，例如 CHEBI:15361。")
+        number = int(match[1])
+        doc = reaction_chebi_record(number, sync)
+        if doc is None:
+            raise ValueError(f"暂时无法核验「{name}」的 CHEBI:{number}，请检查编号后重试。")
+        structure = doc.get("default_structure") or {}
+        entries[name] = {"number": int(CHEBI_ID.fullmatch(doc["chebi_accession"])[1]),
+                         "name": plain_name(doc["name"]),
+                         "specific": bool(structure.get("smiles") and not structure.get("is_r_group"))}
+    return entries
+
+
 @lru_cache(maxsize=2)
 def read_microspecies(path, checksum):
     if digest(path) != checksum:
@@ -387,8 +405,21 @@ def resolve_compound_name(name, sync, *, microspecies=None, candidates=None):
             "source": f"https://www.ebi.ac.uk/chebi/CHEBI:{matched}"}, "ok"
 
 
+def matching_compound_aliases(expression, aliases):
+    """Keep only aliases used as whole participants in this request."""
+    if not aliases:
+        return {}
+    parts = [split_reaction_arrows(equation) for equation in separate_equations(expression) or [expression]]
+    try:
+        names = {name for equation in parts if len(equation) >= 3 for side in equation[::2]
+                 for _, name in components(side)}
+    except ValueError:
+        return {}
+    return {name: number for name, number in aliases.items() if name in names and type(number) is int and number > 0}
+
+
 def normalize_reaction_names(expression, missing, sync, record, *, resolve_intermediates=False,
-                             allow_snapshot_download=True, identifiers=None):
+                             allow_snapshot_download=True, identifiers=None, compound_aliases=None):
     equations = [split_reaction_arrows(equation) for equation in separate_equations(expression) or [expression]]
     if any(len(parts) < 3 for parts in equations):
         return expression
@@ -433,6 +464,10 @@ def normalize_reaction_names(expression, missing, sync, record, *, resolve_inter
 
     def lookup(name):
         candidates = set()
+        if name in unrecognized and (number := (compound_aliases or {}).get(name)):
+            accession = f"CHEBI:{number}"
+            return ({"chebi": accession, "name": name, "source": f"https://www.ebi.ac.uk/chebi/{accession}"},
+                    "user_confirmed"), {number}
         if identifiers is None:
             return resolve_compound_name(name, sync, microspecies=mapping), candidates
         standard = CONFIRMATION_ALIASES.get(name, name)

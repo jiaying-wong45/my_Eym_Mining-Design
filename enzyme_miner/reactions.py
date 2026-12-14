@@ -453,7 +453,7 @@ def sugar_parent(name):
 
 
 def suggest_reactions(text, *, catalog=None, source="rhea-reactions.tsv", direction_lookup=None,
-                      compound_options=None):
+                      compound_options=None, unresolved_name=None):
     """Find catalogued alternatives for a single equation without assuming a chemical form."""
     try:
         lhs, arrow, rhs = equation_parts(text)
@@ -461,18 +461,22 @@ def suggest_reactions(text, *, catalog=None, source="rhea-reactions.tsv", direct
         return []
     if separate_equations(text):
         return []
-    lhs, rhs = [[(count, name if name in (compound_options or {}) else CONFIRMATION_ALIASES.get(name, name))
-                 for count, name in side] for side in (lhs, rhs)]
+    if unresolved_name and (arrow == "=" or sum(name == unresolved_name for _, name in lhs + rhs) != 1):
+        return []
+    if not unresolved_name:
+        lhs, rhs = [[(count, name if name in (compound_options or {}) else CONFIRMATION_ALIASES.get(name, name))
+                     for count, name in side] for side in (lhs, rhs)]
     if any(all(name in COMMON_SEARCH_PARTICIPANTS for _, name in side) for side in (lhs, rhs)):
         return []
     try:
         return match_catalog(text, source, suggestion_query=(lhs, arrow, rhs), catalog=catalog,
-                             direction_lookup=direction_lookup, compound_options=compound_options)
+                             direction_lookup=direction_lookup, compound_options=compound_options,
+                             unresolved_name=unresolved_name)
     except ReactionCatalogUnavailable:
         return []
 
 
-def ontology_side_matches(query, slots, compound_options):
+def ontology_side_matches(query, slots, compound_options, *, unresolved_name=None):
     """Find one-to-one participant assignments with a common stoichiometric scale."""
     edges = []
     for count, name in query:
@@ -481,6 +485,12 @@ def ontology_side_matches(query, slots, compound_options):
         for index, (coefficient, names) in enumerate(slots):
             if name in names:
                 compatible.append((index, Fraction(count, coefficient), None))
+            elif name == unresolved_name:
+                identifiers = {int(token[6:]) for token in names if re.fullmatch(r"chebi:\d+", token)}
+                if len(identifiers) == 1:
+                    compatible.append((index, Fraction(count, coefficient), {
+                        "input": name, "chebi": next(iter(identifiers)), "relationship": "reaction_context",
+                    }))
             elif options:
                 identifiers = {int(token[6:]) for token in names if re.fullmatch(r"chebi:\d+", token)}
                 if matches := identifiers & options.keys():
@@ -501,7 +511,15 @@ def ontology_side_matches(query, slots, compound_options):
     yield from assign(0, set(), None, [])
 
 
-def suggestion_match(lhs, rhs, left, right, compound_options):
+def suggestion_match(lhs, rhs, left, right, compound_options, unresolved_name=None):
+    if unresolved_name:
+        if (len(lhs), len(rhs)) != (len(left), len(right)):
+            return None
+        for ratio, _, lhs_evidence in ontology_side_matches(lhs, left, {}, unresolved_name=unresolved_name):
+            for other_ratio, _, rhs_evidence in ontology_side_matches(rhs, right, {}, unresolved_name=unresolved_name):
+                if ratio == other_ratio and (evidence := lhs_evidence + rhs_evidence):
+                    return [], evidence, False
+        return None
     if compound_options:
         for ratio, left_missing, left_evidence in ontology_side_matches(lhs, left, compound_options):
             if any(not names & COMMON_SEARCH_PARTICIPANTS for names in left_missing):
@@ -526,7 +544,7 @@ def suggestion_match(lhs, rhs, left, right, compound_options):
 
 
 def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, catalog=None, direction_lookup=None,
-                  compound_options=None):
+                  compound_options=None, unresolved_name=None):
     if catalog is None:
         catalog = verified_catalog(filename)
     path = RAW / "rhea-directions.tsv"
@@ -587,7 +605,7 @@ def match_catalog(text, filename, *, reference_ids=(), suggestion_query=None, ca
         choices = []
         for master, (equation, _, left, right) in catalog.items():
             for direction, source_left, source_right in ((0, left, right), (1, right, left)):
-                found = suggestion_match(lhs, rhs, source_left, source_right, compound_options)
+                found = suggestion_match(lhs, rhs, source_left, source_right, compound_options, unresolved_name)
                 if found is None or not (group := group_for(master)):
                     continue
                 missing, evidence, uses_name_hint = found

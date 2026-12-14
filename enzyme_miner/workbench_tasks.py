@@ -16,7 +16,8 @@ from uuid import uuid4
 from tools.cci_job import lock
 
 from .checkpoints import Checkpoints, input_signature
-from .history import finish_search, load_search, recent_search_ids, save_search, update_search_options
+from .compound_names import matching_compound_aliases
+from .history import confirmed_compound_aliases, finish_search, load_search, recent_search_ids, save_search, update_search_options
 from .sources import QUERY_ONLY, ROOT, write_json
 
 
@@ -83,6 +84,11 @@ def task_inputs(run_id):
 def submit_task(username, options, *, history_id=None, materials=None, prediction=None, structures=None):
     TASKS.mkdir(parents=True, exist_ok=True)
     with lock(TASKS / f"user_{input_signature(username)}.lock"):
+        aliases = matching_compound_aliases(options["request"], {
+            **confirmed_compound_aliases(username), **options.get("compound_aliases", {}),
+        })
+        if aliases:
+            options = {**options, "compound_aliases": aliases}
         if history_id is None:
             for current in recent_search_ids(username):
                 status = task_status(current) or {}

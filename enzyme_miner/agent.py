@@ -6,7 +6,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 
-from .compound_names import identity_snapshot, normalize_reaction_names, reaction_form_options
+from .compound_names import CHINESE, identity_snapshot, matching_compound_aliases, normalize_reaction_names, reaction_form_options
 from .deepseek import summarize
 from .discovery import expand_analogy, publication_leads
 from .kegg import reaction_confirmation, recover_reactions
@@ -42,6 +42,8 @@ GOALS = {
     "solubility": ("solubility", "可溶性", "可溶表达"),
     "specificity": ("specificity", "特异性", "选择性"),
 }
+UNVERIFIED_COMPOUND_NAME = {"no_exact_name", "no_chebi_identifier", "not_cached", "source_unavailable",
+                            "unverified_chebi_identifier"}
 
 
 class ReactionChoicesRequired(ValueError):
@@ -64,9 +66,13 @@ def reaction_detail(step, equation, message, events):
     name_events = [event for event in events if event["tool"] in {"resolve_compound_name", "lookup_chebi_forms"}
                    and event.get("input_name") in names]
     uncertain = {event["input_name"] for event in name_events
-                 if event["status"] in {"ambiguous", "no_exact_name", "no_chebi_identifier", "not_cached",
-                                        "source_unavailable", "unverified_chebi_identifier", "too_broad"}}
+                 if event["status"] in UNVERIFIED_COMPOUND_NAME | {"ambiguous", "too_broad"}}
     name_states = {event["status"] for event in name_events}
+    alias_review_names = sorted({event["input_name"] for event in name_events
+                                 if event["status"] in UNVERIFIED_COMPOUND_NAME and CHINESE.search(event["input_name"])}
+                                - {event["input_name"] for event in name_events if event["status"] == "ambiguous"})
+    alias_suggestions = {event["input_name"]: event["options"] for event in events
+                         if event["tool"] == "suggest_compound_name" and event["input_name"] in alias_review_names}
     if "too_broad" in name_states:
         message += " 部分名称涵盖的化合物较多，请提供具体形态或 ChEBI 编号。"
     if "source_unavailable" in name_states or "unverified_chebi_identifier" in name_states:
@@ -78,6 +84,7 @@ def reaction_detail(step, equation, message, events):
         message += " Rhea 联网查询也没有找到能核实该反应式的记录。"
     return {"step": step, "label": equation, "equation": equation, "choices": [], "issue": message,
             "names_to_check": sorted(uncertain), "scope": "reaction",
+            "alias_review_names": alias_review_names, "alias_suggestions": alias_suggestions,
             "has_reaction_identifier_or_equation": bool(names or RHEA_ID.fullmatch(equation.strip()))}
 
 
@@ -660,10 +667,12 @@ def attach_seeds(key, steps, references, sync, record, *, protein_lookup_online=
             step["source_step"] = source["id"]
 
 
-def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, query_only=False):
+def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, query_only=False, compound_aliases=None):
     input_equations = separate_equations(reaction)
+    compound_aliases = matching_compound_aliases(reaction, compound_aliases)
     normalized = reaction
     ambiguous_aliases = set()
+    unknown_aliases = set()
     direction_checks = {}
     identifiers = {}
     compound_options = {}
@@ -681,8 +690,12 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
         return direction_checks[identifier]
 
     def record_name_lookup(tool, status, **fields):
-        if tool == "resolve_compound_name" and status == "ambiguous":
-            ambiguous_aliases.add(fields["input_name"])
+        if tool == "resolve_compound_name":
+            name = fields["input_name"]
+            if status == "ambiguous":
+                ambiguous_aliases.add(name)
+            elif status in UNVERIFIED_COMPOUND_NAME and CHINESE.search(name):
+                unknown_aliases.add(name)
         record(tool, status, **fields)
 
     def alias_note(equations):
@@ -695,6 +708,14 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
         return f" 别名「{'、'.join(sorted(names))}」对应多个化合物，请填写标准全称或 ChEBI 编号。" if names else ""
 
     def describe_unmatched(plan, error, equations):
+        if confirm_reaction and len(equations) == 1 and len(unknown_aliases) == 1 and not ambiguous_aliases:
+            name = next(iter(unknown_aliases))
+            options = suggest_reactions(equations[0], unresolved_name=name)
+            if 0 < len(options) <= 5:
+                record("suggest_compound_name", "needs_confirmation", input_name=name, options=[{
+                    "chebi": option["compound_matches"][0]["chebi"], "rhea_id": option["rhea_id"],
+                    "equation": option["record"]["equation"],
+                } for option in options])
         if error:
             if sugar_form_hints and isinstance(error, ReactionNotFound):
                 raise ReactionAmbiguous("请核对该糖在反应中使用的具体形态和方向。", sugar_form_hints)
@@ -747,7 +768,7 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
         if (plan[2] == "rhea_match" and snapshot and not step.get("rhea_direction_ids")
                 and not RHEA_ID.fullmatch(reaction.strip())):
             plan = match_catalog(reaction, snapshot, direction_lookup=public_direction)
-    if confirm_reaction and isinstance(error, ReactionNotFound):
+    if confirm_reaction and isinstance(error, ReactionNotFound) and not compound_aliases:
         if suggestions := local_suggestions(reaction):
             raise ReactionAmbiguous("请核对参与物、构型和方向后选择反应。", suggestions)
     if missing:
@@ -757,6 +778,7 @@ def resolve_with_refresh(reaction, sync, record, *, confirm_reaction=False, quer
             reaction, missing, QUERY_ONLY if sync and query_only else sync, record_name_lookup,
             resolve_intermediates=isinstance(error, ReactionChainMismatch),
             allow_snapshot_download=not query_only,
+            **({"compound_aliases": compound_aliases} if compound_aliases else {}),
             **({"identifiers": identifiers} if confirm_reaction else {}),
         )
         if normalized != reaction:
@@ -890,7 +912,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             require_literature=False, submitted_literature=None, skip_literature=False,
             require_prediction_review=False, workflow="auto", r7_reranker=None, confirmed_rhea=None,
             reaction_lookup_online=None, reaction_structure=None, allow_partial_structure=False,
-            protein_lookup_online=True, candidate_lookup_online=None, checkpoints=None):
+            protein_lookup_online=True, candidate_lookup_online=None, checkpoints=None, compound_aliases=None):
     if workflow not in {"auto", "multichannel", "analysis"}:
         raise ValueError("未知工作流。请选择 auto、multichannel 或 analysis。")
     if r7_reranker not in {None, "r7"} and (workflow == "analysis" or (workflow == "auto" and reaction_choices)):
@@ -902,6 +924,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     lookup_online = sync if reaction_lookup_online is None else reaction_lookup_online
     candidate_lookup_online = lookup_online if candidate_lookup_online is None else candidate_lookup_online
     reaction_mode = QUERY_ONLY if lookup_online and not sync else sync
+    alias_options = {"compound_aliases": compound_aliases} if compound_aliases else {}
     retrieval_trace = []
     attempted_resolutions = {}
     if workflow != "analysis" and (workflow == "multichannel" or not reaction_choices):
@@ -919,7 +942,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                 confirmation_required = require_reaction_choices and not confirmed_rhea
                 try:
                     return resolve_with_refresh(reaction, lookup_online, record_retrieval,
-                                                confirm_reaction=confirmation_required, query_only=True)
+                                                confirm_reaction=confirmation_required, query_only=True, **alias_options)
                 except ValueError as error:
                     if workflow == "auto" and confirmation_required and not sync:
                         attempted_resolutions[reaction] = error
@@ -1057,7 +1080,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                 trace.extend(retrieval_trace)
                 raise attempted_resolutions[reaction]
             plan = resolve_with_refresh(reaction, lookup_online, record, confirm_reaction=require_reaction_choices,
-                                        query_only=not sync)
+                                        query_only=not sync, **alias_options)
         except ValueError as error:
             if not isinstance(error, (ReactionNotFound, ReactionAmbiguous)):
                 if require_reaction_choices:
