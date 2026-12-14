@@ -394,7 +394,7 @@ def composition_risks(row, training):
     return risks
 
 
-def predict_composition(estimator, inputs, kind, *, batch_report=None):
+def predict_composition(estimator, inputs, kind, *, batch_report=None, checkpoints=None):
     """Run the original CPU estimator in bounded batches and retry smaller batches on memory failure."""
     def run(indexes):
         try:
@@ -420,16 +420,21 @@ def predict_composition(estimator, inputs, kind, *, batch_report=None):
     sizes = [(index, len(row["sequence"])) for index, row in enumerate(inputs)]
     for number, batch in enumerate(residue_batches(sizes, max_tokens=128_000), 1):
         started = perf_counter()
-        result = list(run(batch))
+        name = f"batch_{number}"
+        result = checkpoints.load(name) if checkpoints is not None else None
+        if result is None:
+            result = list(run(batch))
+            if checkpoints is not None and all(error is None for _, _, error in result):
+                checkpoints.save(name, [(index, numeric(value), error) for index, value, error in result])
         if batch_report:
             batch_report(kind=kind, batch=number, attempted=len(batch),
                          inference_errors=sum(error is not None for _, _, error in result),
                          wall_seconds=perf_counter() - started)
-        yield from result
+        yield from (tuple(row) for row in result)
 
 
 def predict_baselines(rows, weights, *, activity=None, expression_host=None, solubility_model=AUTO_SOLUBILITY_MODEL,
-                      missing_reasons=None, batch_report=None):
+                      missing_reasons=None, batch_report=None, checkpoints=None):
     reasons = missing_reasons if missing_reasons is not None else {}
     metrics = [kind for kind in weights if kind in {"kcat", "tm", "solubility"}]
     if not rows:
@@ -489,7 +494,14 @@ def predict_baselines(rows, weights, *, activity=None, expression_host=None, sol
                   for row in eligible] if kind == "kcat" else eligible
         spread = card.get("validation_absolute_residual_p90")
         available = 0
-        for index, estimate, error in predict_composition(estimator, inputs, kind, batch_report=batch_report):
+        batch_options = {}
+        if checkpoints is not None:
+            from .checkpoints import input_signature
+
+            signature = input_signature([kind, card["artifact_sha256"], activity if kind == "kcat" else None,
+                                         [row["sequence"] for row in inputs]])
+            batch_options["checkpoints"] = checkpoints.section(signature)
+        for index, estimate, error in predict_composition(estimator, inputs, kind, batch_report=batch_report, **batch_options):
             row = eligible[index]
             risks = composition_risks(row, training)
             row.setdefault("prediction_risks", {})[kind] = risks

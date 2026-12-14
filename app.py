@@ -3,24 +3,15 @@
 import json
 import sqlite3
 from collections import Counter
-from concurrent.futures import CancelledError
-from datetime import datetime
 from pathlib import Path
-from queue import Empty, SimpleQueue
-from threading import Event, Thread
-from time import monotonic
 from urllib.parse import urlencode
 
 import streamlit as st
 
 from combination_view import show_combination_results, show_design_plan
-from enzyme_miner.agent import (
-    LiteratureTextsRequired, PredictionMaterialsRequired, ReactionChoicesRequired, ReactionDetailsRequired, execute,
-    finish_prediction_review,
-)
 from enzyme_miner.discovery import DISCOVERY_LABELS
 from enzyme_miner.esmfold import ESMFOLD_STATUS_LABELS
-from enzyme_miner.history import INTERRUPTED, finish_search, list_searches, load_search, save_search, update_search_options
+from enzyme_miner.history import list_searches, load_search, search_status
 from enzyme_miner.literature_review import REVIEW_LABELS, SUBMISSION_LIMIT, pending_literature, validate_literature_text
 from enzyme_miner.models import host_key, solubility_model_hosts, solubility_prediction_model
 from enzyme_miner.prediction_materials import prediction_material_requests, structure_material
@@ -34,6 +25,7 @@ from enzyme_miner.review import (
     predicted_value, prediction_gaps, prediction_missing_reason,
 )
 from enzyme_miner.sources import QUERY_ONLY
+from enzyme_miner.workbench_tasks import ACTIVE, latest_task, start_task, submit_task, task_inputs, task_status
 from enzyme_miner.structures import PDBE_STATUS_LABELS
 from enzyme_miner.swiss import SWISS_STATUS_LABELS
 from enzyme_miner.template_model import TEMPLATE_STATUS_LABELS
@@ -939,7 +931,10 @@ def show_search_history(username, run_number):
             preview = " ".join(record["request"].split())
             if len(preview) > 68:
                 preview = preview[:68] + "…"
-            labels[record["id"]] = f"{date} · {status_labels[record['status']]} · {preview or '空反应式'}"
+            label = status_labels[record["status"]]
+            if record["status"] == "unsaved" and (status := task_status(record["id"])):
+                label = "后台运行中" if status["status"] in ACTIVE else "可从检查点继续" if status["status"] == "interrupted" else label
+            labels[record["id"]] = f"{date} · {label} · {preview or '空反应式'}"
         chosen = st.selectbox("检索记录", tuple(labels), index=None, format_func=labels.__getitem__, key="history_search")
         if chosen is None:
             return
@@ -970,11 +965,14 @@ def show_search_history(username, run_number):
                 items = options.pop(kind)
                 checkpoint = options.pop("prediction_checkpoint", None)
                 current = st.session_state.get("analysis_followup", {})
-                materials = current.get("materials") if current.get("history_id") == chosen else None
+                materials = current.get("materials") if current.get("history_id") == chosen else task_inputs(chosen).get("materials")
                 show_followup(username, options, kind, items, chosen, chosen, materials,
                               retry_literature=kind == "pending_literature", prediction_checkpoint=checkpoint)
         elif saved["error"]:
             st.error(saved["error"])
+        elif task_status(chosen):
+            if st.button("查看进度或继续", type="primary", key=f"watch_history_{chosen}"):
+                watch_task(username, chosen)
         else:
             st.info("这次检索的提交信息已保存，暂无分析结果。")
         return
@@ -1214,93 +1212,65 @@ def show_followup(username, options, kind, items, history_id, key, materials=Non
     st.rerun()
 
 
-def analyze_task(options, materials, *, prediction_checkpoint=None, prediction_structures=None):
-    mappings = []
-    updates = SimpleQueue()
-    cancelled = Event()
-    started = stage_started = monotonic()
-    current, percent = "准备本地检索", 0
-    running_channels, completed_channels = set(), set()
-    panel = st.empty()
-    status = panel.status("检索进度", expanded=True)
-    progress_bar = status.progress(percent, text=current)
-    status.caption(current)
+def watch_task(username, run_id):
+    followup = st.session_state.get("analysis_followup") or {}
+    if (followup.get("username"), followup.get("history_id")) != (username, run_id):
+        st.session_state.pop("analysis_followup", None)
+    st.session_state.watched_task = (username, run_id)
+    st.session_state.workbench_next_view = "task"
+    st.rerun()
 
-    def emit(event):
-        if cancelled.is_set():
-            raise CancelledError()
-        updates.put(("event", event))
 
-    def run():
-        try:
-            if prediction_checkpoint is not None:
-                completed = finish_prediction_review(prediction_checkpoint, structures=prediction_structures, emit=emit)
-            else:
-                local_options = {**options, "sync": False, "reaction_lookup_online": True,
-                                 "protein_lookup_online": True, "candidate_lookup_online": True}
-                completed = execute(**local_options, emit=emit, require_reaction_choices=True,
-                                    sync_literature=QUERY_ONLY, submitted_literature=materials)
-        except BaseException as error:
-            updates.put(("error", error))
-        else:
-            updates.put(("result", completed))
+def open_saved_task(saved, run_number):
+    st.session_state.mining_result = saved["result"]
+    st.session_state.mining_options = saved["options"]
+    st.session_state.combination_run = run_number + 1
+    st.session_state.workbench_next_view = "results"
+    st.rerun()
 
+
+@st.fragment(run_every=2)
+def show_task_progress(username, run_id, run_number):
     try:
-        Thread(target=run, name="enzyme-search", daemon=True).start()
-        while True:
-            try:
-                kind, event = updates.get(timeout=1)
-            except Empty:
-                now = monotonic()
-                progress_bar.progress(percent, text=f"{current} · 本步 {int(now - stage_started)} 秒 · 共 {int(now - started)} 秒")
-                continue
-            if kind == "result":
-                return event, None, mappings, None
-            if kind == "error":
-                raise event
-            tool, state = event["tool"], event["status"]
-            if tool == "run_progress":
-                current, percent = event["message"], max(percent, event["progress"])
-            elif tool in MINING_CHANNELS and state == "running":
-                running_channels.add(tool)
-                current = f"并行检索 · {len(running_channels)} 个通道运行中"
-                percent = max(percent, 10)
-            elif tool in MINING_CHANNELS and state == "monitor":
-                status.link_button("打开任务实时进度", event["url"])
-                continue
-            elif tool == "ezhit" and state in {"cpu_fallback", "cpu_running", "queued", "reconnecting", "publication_pending"}:
-                current = event["message"]
-                if state in {"cpu_fallback", "publication_pending"}:
-                    status.warning(current)
-            elif tool in MINING_CHANNELS:
-                if tool not in running_channels:
-                    continue
-                running_channels.remove(tool)
-                completed_channels.add(tool)
-                current = f"检索通道已结束 {len(completed_channels)}/{len(MINING_CHANNELS)}"
-                percent = max(percent, 10 + len(completed_channels) * 17)
-            elif tool in {"resolve_nucleotide_seed", "resolve_protein_version",
-                          "resolve_protein_completion", "resolve_seed_crossref"}:
-                mappings.append(event)
-                with status:
-                    show_reference_mappings((event,))
-                continue
-            else:
-                continue
-            stage_started = monotonic()
-            status.caption(current)
-            progress_bar.progress(percent, text=current)
-    except (ReactionChoicesRequired, ReactionDetailsRequired) as error:
-        return None, None, mappings, ("pending_reactions", error.steps, None)
-    except LiteratureTextsRequired as error:
-        return None, None, mappings, ("pending_literature", error.papers, None)
-    except PredictionMaterialsRequired as error:
-        return None, None, mappings, ("pending_prediction", error.requests, error.checkpoint)
-    except (ValueError, OSError) as error:
-        return None, str(error) or type(error).__name__, mappings, None
-    finally:
-        cancelled.set()
-        panel.empty()
+        state = task_status(run_id)
+        record = search_status(username, run_id)
+        if state is None or record is None:
+            return
+        watched = st.session_state.get("watched_task") == (username, run_id)
+        st.caption(f"本次任务 · {record['request']}")
+        if record["complete"]:
+            if watched or st.button("查看本次结果", key=f"task_result_{run_id}"):
+                st.session_state.pop("watched_task", None)
+                open_saved_task(load_search(username, run_id), run_number)
+            return
+        if record["error"]:
+            st.error(record["error"])
+            return
+        if state["status"] in (ACTIVE | {"interrupted"}):
+            st.progress(state["progress"], text=state["message"])
+        if state["status"] in ACTIVE:
+            st.session_state.watched_task = (username, run_id)
+            if url := state.get("monitor_url"):
+                st.link_button("打开任务实时进度", url)
+        if state.get("cci_task_id"):
+            st.caption(f"计算任务编号 · {state['cci_task_id']}")
+        if notice := state.get("notice"):
+            st.warning(notice)
+        if state["status"] == "interrupted":
+            if st.button("从检查点继续", type="primary", key=f"continue_task_{run_id}"):
+                start_task(username, run_id)
+                watch_task(username, run_id)
+        elif state["status"] == "waiting" and (st.session_state.get("analysis_followup") or {}).get("username") != username:
+            if watched or st.button("查看并继续", type="primary", key=f"continue_pending_{run_id}"):
+                options = load_search(username, run_id)["options"]
+                kinds = ("pending_reactions", "pending_literature", "pending_prediction")
+                if kind := next((key for key in kinds if key in options), None):
+                    items = options.pop(kind)
+                    prediction = options.pop("prediction_checkpoint", None)
+                    show_followup(username, options, kind, items, run_id, run_id, task_inputs(run_id).get("materials"),
+                                  prediction_checkpoint=prediction)
+    except (OSError, sqlite3.Error, ValueError) as error:
+        st.warning(f"读取或恢复分析任务时出错 · {error}")
 
 
 def set_view(view):
@@ -1314,8 +1284,6 @@ if next_view := st.session_state.pop("workbench_next_view", None):
 result = st.session_state.get("mining_result")
 result_options = st.session_state.get("mining_options", {})
 run_number = st.session_state.get("combination_run", 0)
-if warning := st.session_state.pop("history_warning", None):
-    st.warning(warning)
 
 with st.sidebar:
     with st.container(key="workbench_sidebar", gap="medium"):
@@ -1349,6 +1317,11 @@ with st.sidebar:
                 st.badge("等待分析", color="gray")
 
 if view == "task":
+    try:
+        watched_user, watched_id = st.session_state.get("watched_task", (None, None))
+        active_task = watched_id if watched_user == username else latest_task(username)
+    except (OSError, sqlite3.Error, ValueError):
+        active_task = None
     with st.container(key="workbench_hero"):
         introduction, artwork = st.columns((3, 1), vertical_alignment="center")
         with introduction:
@@ -1416,74 +1389,20 @@ if view == "task":
                     prediction_checkpoint = followup["prediction_checkpoint"]
             elif retry_options is not None:
                 options = retry_options
-            started = datetime.now().astimezone()
-            history_warning = None
-            history_id = followup["history_id"] if confirming else None
-            if history_id is None:
-                try:
-                    history_id = save_search(username, options, started=started)
-                except (OSError, sqlite3.Error, TypeError, ValueError):
-                    history_warning = "本次检索的提交信息未能写入历史记录。"
-            failure = None
-            completed = None
-            mappings = []
-            pending = None
             invalid_species = submitted and missing_species and not (confirming or retry_options)
-            try:
-                if invalid_species:
-                    failure = "请输入来源物种学名，或选择「不限物种」。"
+            if invalid_species:
+                st.warning("请输入来源物种学名，或选择「不限物种」。")
+            else:
+                try:
+                    history_id = submit_task(username, options, history_id=followup["history_id"] if confirming else None,
+                                             materials=materials, prediction=prediction_checkpoint, structures=prediction_structures)
+                except (OSError, sqlite3.Error, TypeError, ValueError) as error:
+                    st.error(f"分析任务无法启动 · {error}")
                 else:
-                    completed, failure, mappings, pending = analyze_task(
-                        options, materials, prediction_checkpoint=prediction_checkpoint,
-                        prediction_structures=prediction_structures,
-                    )
-            except Exception as error:
-                failure = f"分析遇到意外错误（{type(error).__name__}）。"
-                completed = None
-                raise
-            finally:
-                if history_id is not None:
-                    try:
-                        if pending:
-                            kind, items, checkpoint = pending
-                            saved = {**options, kind: items}
-                            if checkpoint is not None:
-                                saved["prediction_checkpoint"] = checkpoint
-                            update_search_options(history_id, saved)
-                        else:
-                            if completed is None:
-                                finish_search(history_id, error=failure or INTERRUPTED, options=options)
-                            else:
-                                finish_search(history_id, result=completed, options=options)
-                    except (TypeError, ValueError):
-                        history_warning = "分析已结束，结果无法写入历史记录。"
-                        try:
-                            finish_search(history_id, error=history_warning)
-                        except (OSError, sqlite3.Error):
-                            pass
-                    except (OSError, sqlite3.Error):
-                        history_warning = "本次检索结果未能写入本机历史记录。"
-            if pending:
-                kind, items, checkpoint = pending
-                st.session_state.history_warning = history_warning
-                show_followup(username, options, kind, items, history_id, history_id or started.isoformat(), materials,
-                              prediction_checkpoint=checkpoint)
-            st.session_state.pop("analysis_followup", None)
-            if completed is not None:
-                st.session_state.combination_run = run_number + 1
-                st.session_state.mining_result = completed
-                st.session_state.mining_options = options
-                st.session_state.workbench_next_view = "results"
-                st.session_state.history_warning = history_warning
-                st.rerun()
-            if history_warning:
-                st.warning(history_warning)
-            if failure is not None:
-                if invalid_species:
-                    st.warning(failure)
-                else:
-                    show_reference_mappings(mappings)
-                    st.error(failure)
+                    st.session_state.pop("analysis_followup", None)
+                    watch_task(username, history_id)
+        if followup is None and active_task is not None:
+            show_task_progress(username, active_task, run_number)
 elif view == "history":
     show_search_history(username, run_number)
 else:

@@ -104,7 +104,7 @@ def resolve_examples(entries, plan, library, annotations, cached_lookup, *, onli
             "matched_accessions": sorted({row["accession"] for row in examples if row["matches_reaction_annotation"]})}
 
 
-def prediction_rows(union, examples, reaction, expression_host, *, batch_report=None):
+def prediction_rows(union, examples, reaction, expression_host, *, batch_report=None, checkpoints=None):
     rows = {row["sequence_id"]: row for row in union}
     for example in examples:
         rows.setdefault(example["sequence_id"], example)
@@ -118,7 +118,8 @@ def prediction_rows(union, examples, reaction, expression_host, *, batch_report=
     expression_host = expression_host or ECOLI_EXPRESSION_HOST
     missing = {}
     models = predict_baselines(list(rows.values()), PROPERTIES, activity=activity, expression_host=expression_host,
-                               missing_reasons=missing, batch_report=batch_report)
+                               missing_reasons=missing, batch_report=batch_report,
+                               **({"checkpoints": checkpoints} if checkpoints is not None else {}))
     for example in examples:
         source = rows[example["sequence_id"]]
         for field in ("performance", "performance_evidence", "prediction_status", "prediction_missing_reasons", "prediction_risks"):
@@ -132,7 +133,7 @@ def prediction_rows(union, examples, reaction, expression_host, *, batch_report=
 
 
 def screen_candidates(union, examples, step, weights, *, submitted_literature=None, structure_lookup_online=False,
-                      literature_lookup_online=False, reference_basis="provided", literature=None):
+                      literature_lookup_online=False, reference_basis="provided", literature=None, checkpoints=None):
     """Reuse verified literature and US-align without starting structure-model jobs."""
     if not union:
         return [], {"status": "no_candidates", "literature_status": "no_candidates", "excluded": []}
@@ -160,6 +161,8 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
         assign_sequence_sites(candidate, examples, rules)
 
     search = StructureSearch(sync=QUERY_ONLY if structure_lookup_online else False)
+    if checkpoints is not None:
+        search.checkpoints = checkpoints
     structural = search.score(candidates, examples, cached_only=True)
     counts = Counter()
     retained, excluded = [], []

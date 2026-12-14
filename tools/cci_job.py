@@ -265,7 +265,10 @@ def serve_monitor(page, *, report_url=None, wait_for_final_view=False):
 
 def remote_update(host, where):
     observed = ssh(host, f"""cd {where} || exit 1
-printf '__STATE__\\n'; if test -s exit; then cat exit; else echo running; fi
+printf '__STATE__\\n'
+if test -s exit; then cat exit
+elif test -f resumable && flock -n worker.lock true; then echo interrupted
+else echo running; fi
 printf '__GPU__\\n'; nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total --format=csv,noheader
 printf '__PROGRESS__\\n'; if test -s progress.json; then head -c 16000 progress.json; printf '\\n'; fi
 printf '__LOG__\\n'; if test -s job.log; then tail -n 12 job.log | tail -c 9000; fi
@@ -274,20 +277,26 @@ printf '__LOG__\\n'; if test -s job.log; then tail -n 12 job.log | tail -c 9000;
     return {name.lower(): value.strip() for name, value in zip(sections[1::2], sections[2::2])}
 
 
-def launch_script(command, output):
+def launch_script(command, output, *, resume=False):
+    setup = '''scratch="$job/work"
+mkdir -p -- "$scratch"
+if ! test -f "$job/inputs_ready"; then
+    tar --no-same-owner --no-same-permissions -xf "$job/input.tar" -C "$scratch"
+    touch "$job/inputs_ready"
+fi''' if resume else '''scratch=$(mktemp -d /tmp/codex-cci.XXXXXXXX)
+tar --no-same-owner --no-same-permissions -xf "$job/input.tar" -C "$scratch"'''
     return f"""#!/usr/bin/env bash
 set -euo pipefail
 umask 077
 job=$(pwd)
-exec >"$job/job.log" 2>&1
+exec >>"$job/job.log" 2>&1
 finish() {{
     code=$?
     printf '%s\\n' "$code" >"$job/.exit.tmp"
     mv -- "$job/.exit.tmp" "$job/exit"
 }}
 trap finish EXIT
-scratch=$(mktemp -d /tmp/codex-cci.XXXXXXXX)
-tar --no-same-owner --no-same-permissions -xf "$job/input.tar" -C "$scratch"
+{setup}
 cd "$scratch"
 export CUDA_VISIBLE_DEVICES=0
 export CCI_PROGRESS_FILE="$job/progress.json"
@@ -299,7 +308,7 @@ mv -- "$job/.result.tar.gz.tmp" "$job/result.tar.gz"
 """
 
 
-def prepare(host, remote, folder, inputs, command, output):
+def prepare(host, remote, folder, inputs, command, output, *, resume=False):
     bundle = folder / "input.tar"
     with tarfile.open(bundle, "w") as archive:
         for relative, path, expected in inputs:
@@ -307,13 +316,15 @@ def prepare(host, remote, folder, inputs, command, output):
                 raise ValueError(f"Input changed while preparing the job: {relative}")
             archive.add(path, arcname=relative, recursive=False)
     script = folder / "worker.sh"
-    script.write_text(launch_script(command, output), encoding="utf-8", newline="\n")
+    script.write_text(launch_script(command, output, resume=resume), encoding="utf-8", newline="\n")
     ssh(host, f"umask 077; mkdir -p -- {shlex.quote(remote)}; test ! -e {shlex.quote(remote + '/started')}")
     scp(bundle, f"{host}:{remote}/input.tar")
     scp(script, f"{host}:{remote}/worker.sh")
     receipt = f"{digest(bundle)}  input.tar\n{digest(script)}  worker.sh\n"
     ssh(host, f"cd {shlex.quote(remote)} && printf %s {shlex.quote(receipt)} | sha256sum --quiet -c -",
         timeout=300)
+    if resume:
+        ssh(host, f"cd {shlex.quote(remote)} && flock -n worker.lock true && touch resumable")
 
 
 def extract_result(package, output, target):
@@ -341,7 +352,7 @@ def extract_result(package, output, target):
         staging.rename(target)
 
 
-def process_remote(host, remote, folder, output, target, page):
+def process_remote(host, remote, folder, output, target, page, *, resume=False):
     where = shlex.quote(remote)
     sent = False
     last = ""
@@ -349,9 +360,16 @@ def process_remote(host, remote, folder, output, target, page):
     while True:
         try:
             if not sent:
-                ssh(host, f"cd {where} && "
-                          "{ if mkdir started 2>/dev/null; then "
-                          "nohup bash worker.sh </dev/null >launch.log 2>&1 & fi; }")
+                if resume:
+                    # The worker inherits the open lock so another tracker cannot start a duplicate.
+                    ssh(host, f"cd {where} && {{ flock -n 9 || exit 0; "
+                              'if test -s exit && test "$(cat exit)" = 0; then exit 0; fi; '
+                              "mkdir -p started; if test -e exit; then mv -- exit last_exit; fi; "
+                              "nohup bash worker.sh </dev/null >>launch.log 2>&1 & } 9>worker.lock")
+                else:
+                    ssh(host, f"cd {where} && "
+                              "{ if mkdir started 2>/dev/null; then "
+                              "nohup bash worker.sh </dev/null >launch.log 2>&1 & fi; }")
                 sent = True
             update = remote_update(host, where)
             state = update.pop("state")
@@ -490,6 +508,8 @@ def main():
     inputs = [(name, path, digest(path)) for name, path in inputs]
     signature = [spec, args.host, [(name, checksum) for name, _, checksum in inputs]]
     task = sha256(json.dumps(signature, sort_keys=True).encode()).hexdigest()
+    print(f"CCI task id: {task}", flush=True)
+    remote_options = {"resume": True} if spec.get("resume_remote") else {}
     workspace = root / ".cci-jobs"
     folder = workspace / task
     folder.mkdir(parents=True, exist_ok=True)
@@ -516,7 +536,7 @@ def main():
             if not page.is_file():
                 render_monitor(page, "正在恢复 CCI 作业")
             with serve_monitor(page):
-                process_remote(args.host, remote, folder, output, target, page)
+                process_remote(args.host, remote, folder, output, target, page, **remote_options)
                 finish_publication(root, target, folder, task, spec, page)
             return
         if state.get("route") == "local":
@@ -543,12 +563,12 @@ def main():
         print(f"CCI monitor: {page}", flush=True)
         with serve_monitor(page):
             try:
-                prepare(args.host, remote, folder, inputs, spec["remote"], output)
+                prepare(args.host, remote, folder, inputs, spec["remote"], output, **remote_options)
             except (OSError, ValueError, subprocess.SubprocessError) as error:
                 render_monitor(page, "CCI 输入上传失败", detail=str(error), finished=True, gpu=gpu)
                 raise
             save_state(folder, route="cci", complete=False, monitor=str(page))
-            process_remote(args.host, remote, folder, output, target, page)
+            process_remote(args.host, remote, folder, output, target, page, **remote_options)
             finish_publication(root, target, folder, task, spec, page)
 
 

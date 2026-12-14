@@ -102,9 +102,9 @@ class CciConnectionTests(unittest.TestCase):
                                                         local_command=cpu)
             self.assertEqual(code, 0)
             self.assertEqual(result, bundle / "cci_result")
-            self.assertEqual([item[0] for item in events], ["launch", "cpu_fallback", "launch", "monitor"])
-            self.assertIn("Connection timed out", events[1][1]["message"])
-            self.assertEqual(events[2][1], [*events[0][1], "--local-after-notice"])
+            self.assertEqual([item[0] for item in events], ["task_identity", "launch", "cpu_fallback", "launch", "monitor"])
+            self.assertIn("Connection timed out", events[2][1]["message"])
+            self.assertEqual(events[3][1], [*events[1][1], "--local-after-notice"])
             spec = json.loads((bundle / "cci_job.json").read_text(encoding="utf-8"))
             self.assertEqual(spec["local"], cpu)
             self.assertIn("cuda:0", spec["remote"])
@@ -223,6 +223,7 @@ class CciConnectionTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             spec = self.write_spec(root, resume_local=True)
+            write_json(spec, {**json.loads(spec.read_text()), "resume_remote": True})
             self.write_route(root, spec, "cci")
             argv = ["cci_job", str(spec), "--project", str(root), "--local-after-notice"]
             with (patch.object(sys, "argv", argv), patch.object(cci_job, "require_ssh_alias"),
@@ -230,6 +231,7 @@ class CciConnectionTests(unittest.TestCase):
                   patch.object(cci_job, "serve_monitor"), patch.object(cci_job, "finish_publication")):
                 cci_job.main()
             remote.assert_called_once()
+            self.assertTrue(remote.call_args.kwargs["resume"])
             local.assert_not_called()
 
     def test_interactive_ezhit_cache_miss_runs_launcher_then_reads_verified_scores(self):

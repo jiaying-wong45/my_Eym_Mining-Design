@@ -1,0 +1,215 @@
+"""Run a workbench search independently of the browser and persist its state."""
+
+import argparse
+import errno
+import json
+import os
+import re
+import subprocess
+import sys
+import traceback
+from datetime import datetime
+from threading import Lock
+from time import time
+from uuid import uuid4
+
+from tools.cci_job import lock
+
+from .checkpoints import Checkpoints, input_signature
+from .history import finish_search, load_search, recent_search_ids, save_search, update_search_options
+from .sources import QUERY_ONLY, ROOT, write_json
+
+
+TASKS = ROOT / "results" / "workbench_tasks"
+CHANNELS = ("annotation", "reaction_similarity", "homology", "ezhit")
+ACTIVE = {"starting", "running"}
+
+
+def task_directory(run_id):
+    if type(run_id) is not int or run_id < 1:
+        raise ValueError("无效的分析任务编号。")
+    return TASKS / str(run_id)
+
+
+def read_task_file(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+
+
+def worker_is_running(folder):
+    path = folder / "worker.lock"
+    if not path.exists():
+        return False
+    try:
+        with lock(path):
+            return False
+    except OSError as error:
+        if error.errno not in {errno.EACCES, errno.EAGAIN, errno.EDEADLK} or getattr(error, "winerror", None) == 5:
+            raise
+        return True
+
+
+def task_status(run_id):
+    folder = task_directory(run_id)
+    state = read_task_file(folder / "status.json")
+    if state and state["status"] in ACTIVE and not worker_is_running(folder):
+        if state["status"] == "running" or time() - state["started"] > 30:
+            return {**state, "status": "interrupted", "notice": "后台进程已停止，可以从已保存的进度继续。"}
+    return state
+
+
+def latest_task(username):
+    latest = None
+    for run_id in recent_search_ids(username):
+        if state := task_status(run_id):
+            if state["status"] in ACTIVE:
+                return run_id
+            if latest is None:
+                latest = run_id
+    return latest
+
+
+def task_inputs(run_id):
+    folder = task_directory(run_id)
+    status = read_task_file(folder / "status.json") or {}
+    signature = status.get("signature", "")
+    if not re.fullmatch(r"[0-9a-f]{64}", signature):
+        return {}
+    return read_task_file(folder / "inputs" / f"{signature}.json") or {}
+
+
+def submit_task(username, options, *, history_id=None, materials=None, prediction=None, structures=None):
+    TASKS.mkdir(parents=True, exist_ok=True)
+    with lock(TASKS / f"user_{input_signature(username)}.lock"):
+        if history_id is None:
+            for current in recent_search_ids(username):
+                status = task_status(current) or {}
+                if status.get("status") not in (ACTIVE | {"interrupted"}) or task_inputs(current).get("options") != options:
+                    continue
+                if status["status"] == "interrupted":
+                    start_task(username, current)
+                return current
+            history_id = save_search(username, options, started=datetime.now().astimezone())
+        start_task(username, history_id, options=options, materials=materials, prediction=prediction, structures=structures)
+        return history_id
+
+
+def start_task(username, run_id, *, options=None, materials=None, prediction=None, structures=None):
+    """Create one worker for the saved search, or resume its original inputs."""
+    folder = task_directory(run_id)
+    folder.mkdir(parents=True, exist_ok=True)
+    with lock(folder / "submission.lock"):
+        saved = load_search(username, run_id)
+        if saved is None or saved["result"] is not None or saved["error"] is not None:
+            raise ValueError("此任务当前无法继续。")
+        status = task_status(run_id) or {}
+        if status.get("status") in ACTIVE or worker_is_running(folder):
+            return False
+        if options is None:
+            payload = task_inputs(run_id)
+            if not payload or status.get("status") != "interrupted":
+                raise ValueError("此任务没有可续跑的输入。")
+        else:
+            payload = {"options": options, "materials": materials or {}, "prediction": prediction, "structures": structures}
+        ticket = uuid4().hex
+        signature = input_signature([1, payload])
+        input_file = folder / "inputs" / f"{signature}.json"
+        if not input_file.is_file() or read_task_file(input_file) != payload:
+            write_json(input_file, payload)
+        state = {"status": "starting", "ticket": ticket, "signature": signature, "started": time(),
+                 "message": "准备接续已保存的分析", "progress": 0,
+                 "artifact_directory": str(folder / "stages" / signature)}
+        if status.get("signature") == signature:
+            for key in ("cci_task_id", "cci_manifest", "notice", "progress"):
+                if key in status:
+                    state[key] = status[key]
+        write_json(folder / "status.json", state)
+        flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+        try:
+            with (folder / "worker.log").open("ab") as log:
+                subprocess.Popen([sys.executable, "-u", "-m", "enzyme_miner.workbench_tasks", str(run_id), ticket],
+                                 cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                                 creationflags=flags, start_new_session=os.name != "nt")
+        except OSError as error:
+            write_json(folder / "status.json", {**state, "status": "interrupted", "notice": str(error)})
+            raise
+        return True
+
+
+def run_task(run_id, ticket):
+    folder = task_directory(run_id)
+    with lock(folder / "worker.lock"):
+        state = read_task_file(folder / "status.json")
+        if state is None or state["ticket"] != ticket:
+            return
+        payload = task_inputs(run_id)
+        if input_signature([1, payload]) != state["signature"]:
+            raise ValueError("任务输入与已保存的检查点不一致。")
+        checkpoint = Checkpoints(folder / "stages" / state["signature"])
+        state["status"] = "running"
+        write_json(folder / "status.json", state)
+        update_search_options(run_id, payload["options"])
+        run_analysis(run_id, payload, checkpoint, state, folder / "status.json")
+
+
+def run_analysis(run_id, payload, checkpoint, state, status_path):
+    from .agent import (LiteratureTextsRequired, PredictionMaterialsRequired, ReactionChoicesRequired,
+                        ReactionDetailsRequired, execute, finish_prediction_review)
+
+    updates = Lock()
+    completed_channels = set()
+
+    def update(**fields):
+        state.update(fields)
+        write_json(status_path, state)
+
+    def emit(event):
+        tool, status = event["tool"], event["status"]
+        with updates:
+            if tool == "run_progress":
+                update(message=event["message"], progress=max(state["progress"], event["progress"]))
+            elif tool == "ezhit" and status == "monitor" and re.fullmatch(r"http://127\.0\.0\.1:\d+/", event["url"]):
+                update(monitor_url=event["url"])
+            elif tool == "ezhit" and status == "task_identity":
+                update(**{name: event[name] for name in ("cci_task_id", "cci_manifest") if name in event})
+            elif tool == "ezhit" and status in {"cpu_fallback", "cpu_running", "queued", "reconnecting", "publication_pending"}:
+                update(message=event["message"], **({"notice": event["message"]} if status in {"cpu_fallback", "publication_pending"} else {}))
+            elif tool in CHANNELS and status != "running":
+                completed_channels.add(tool)
+                update(message=f"已保存 {len(completed_channels)}/{len(CHANNELS)} 个检索通道的状态",
+                       progress=max(state["progress"], 10 + len(completed_channels) * 17))
+
+    options = payload["options"]
+    pending = None
+    try:
+        if payload["prediction"] is not None:
+            result = finish_prediction_review(payload["prediction"], structures=payload["structures"], emit=emit)
+        else:
+            search = {**options, "sync": False, "reaction_lookup_online": True,
+                      "protein_lookup_online": True, "candidate_lookup_online": True}
+            result = execute(**search, emit=emit, require_reaction_choices=True, sync_literature=QUERY_ONLY,
+                             submitted_literature=payload["materials"], checkpoints=checkpoint)
+        finish_search(run_id, result=result, options=options)
+        update(status="completed", progress=100, message="分析完成，结果已保存")
+    except (ReactionChoicesRequired, ReactionDetailsRequired) as error:
+        pending = {"pending_reactions": error.steps}
+    except LiteratureTextsRequired as error:
+        pending = {"pending_literature": error.papers}
+    except PredictionMaterialsRequired as error:
+        pending = {"pending_prediction": error.requests, "prediction_checkpoint": error.checkpoint}
+    except Exception as error:
+        traceback.print_exc()
+        update(status="interrupted", notice=str(error) or type(error).__name__)
+    if pending is not None:
+        update_search_options(run_id, {**options, **pending})
+        update(status="waiting", message="等待核对输入后继续")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("run_id", type=int)
+    parser.add_argument("ticket")
+    args = parser.parse_args()
+    run_task(args.run_id, args.ticket)

@@ -890,7 +890,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             require_literature=False, submitted_literature=None, skip_literature=False,
             require_prediction_review=False, workflow="auto", r7_reranker=None, confirmed_rhea=None,
             reaction_lookup_online=None, reaction_structure=None, allow_partial_structure=False,
-            protein_lookup_online=True, candidate_lookup_online=None):
+            protein_lookup_online=True, candidate_lookup_online=None, checkpoints=None):
     if workflow not in {"auto", "multichannel", "analysis"}:
         raise ValueError("未知工作流。请选择 auto、multichannel 或 analysis。")
     if r7_reranker not in {None, "r7"} and (workflow == "analysis" or (workflow == "auto" and reaction_choices)):
@@ -962,7 +962,8 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                                           weights=weights, submitted_literature=submitted_literature,
                                           literature_lookup_online=sync_literature == QUERY_ONLY,
                                           reaction_lookup_online=lookup_online,
-                                          candidate_lookup_online=candidate_lookup_online)
+                                          candidate_lookup_online=candidate_lookup_online,
+                                          **({"checkpoints": checkpoints} if checkpoints is not None else {}))
         except ReactionAmbiguous as error:
             raise ReactionChoicesRequired.for_multichannel(request, error.choices) from error
         except ReactionDetailsRequired:
@@ -1043,130 +1044,138 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
         pause_for_literature([step])
         return screen
 
-    advance(5, "识别反应与反应方向")
-    ambiguity = None
-    try:
-        if reaction in attempted_resolutions:
-            trace.extend(retrieval_trace)
-            raise attempted_resolutions[reaction]
-        plan = resolve_with_refresh(reaction, lookup_online, record, confirm_reaction=require_reaction_choices,
-                                    query_only=not sync)
-    except ValueError as error:
-        if not isinstance(error, (ReactionNotFound, ReactionAmbiguous)):
-            if require_reaction_choices:
-                raise ReactionDetailsRequired(str(error), [reaction_detail("reaction", reaction, str(error), trace)]) from error
-            raise
-        if isinstance(error, ReactionAmbiguous):
-            ambiguity = error
-        if RHEA_ID.fullmatch(reaction.strip()) and not references:
-            if require_reaction_choices:
-                raise ReactionDetailsRequired(str(error), [reaction_detail("reaction", reaction, str(error), trace)]) from error
-            raise
-        if not RHEA_ID.fullmatch(reaction.strip()):
-            try:
-                equation_parts(reaction)
-            except ValueError as invalid:
+    saved_plan = checkpoints.load("analysis_plan") if checkpoints is not None else None
+    if saved_plan is not None:
+        plan = saved_plan["plan"]
+        key, steps, route = plan
+        trace.extend(saved_plan["trace"])
+    else:
+        advance(5, "识别反应与反应方向")
+        ambiguity = None
+        try:
+            if reaction in attempted_resolutions:
+                trace.extend(retrieval_trace)
+                raise attempted_resolutions[reaction]
+            plan = resolve_with_refresh(reaction, lookup_online, record, confirm_reaction=require_reaction_choices,
+                                        query_only=not sync)
+        except ValueError as error:
+            if not isinstance(error, (ReactionNotFound, ReactionAmbiguous)):
                 if require_reaction_choices:
-                    raise ReactionDetailsRequired(str(invalid), [reaction_detail("reaction", reaction, str(invalid), trace)]) from invalid
+                    raise ReactionDetailsRequired(str(error), [reaction_detail("reaction", reaction, str(error), trace)]) from error
                 raise
-        identifier = hashlib.sha256(reaction.encode()).hexdigest()[:12]
-        lookup_equation = next((event["equation"] for event in reversed(trace)
-                                if event["tool"] == "normalize_reaction_names"), reaction)
-        plan = f"seed_{identifier}", [unmatched_step(lookup_equation, error)], "open_reaction"
-        if lookup_equation != reaction:
-            plan[1][0]["input_equation"] = reaction
-    key, steps, route = plan
-    steps = [dict(step) for step in steps]
-    plan = key, steps, route
-    advance(8, "回查 Rhea 未匹配反应的 KEGG 记录")
-    recover_reactions(steps, reaction_mode, record)
-    if require_reaction_choices:
-        for step in steps:
-            if step.get("rhea_match") == "partial_equation" and not step.get("reaction_choices"):
-                selected = step["rhea_url"].rsplit("/", 1)[-1]
-                step["reaction_choices"] = [{"rhea_id": int(selected), "record": dict(step),
-                                             "requires_confirmation": True}]
-                step["resolution_error"] = "请核对完整反应中补充的参与物。"
-            if step.get("seed_recoverable") and step.get("resolution_error") and not step.get("reaction_choices"):
-                choices = suggest_reactions(step.get("input_equation", step["equation"]))
-                if not choices and step.get("input_equation"):
-                    choices = suggest_reactions(step["equation"])
-                if choices:
-                    step["reaction_choices"] = choices
-                    step["reaction_ambiguous"] = True
-        if (workflow == "auto" and not reaction_choices and len(steps) == 1
-                and (choices := steps[0].get("reaction_choices"))):
-            raise ReactionChoicesRequired.for_multichannel(request, choices)
-    advance(9, "核对各条反应的催化方向证据")
-    selections = review_reaction_choices(steps, reaction_choices or {}, reaction_mode, record)
-    apply_reaction_choices(steps, selections, record)
-    if (ambiguity and steps[0].get("reaction_choices")
-            and not (references or require_reaction_choices or reaction_choices)):
-        raise ambiguity
-    record("resolve_reaction", "ok", route=route, steps=[step["id"] for step in steps])
-    if require_reaction_choices:
-        undecided = [{"step": step["id"], "label": step["label"], "equation": step["equation"],
-                      "choices": step["reaction_choices"], "excluded": step.get("excluded_reaction_directions", ())}
-                     for step in steps if step.get("resolution_error") and step.get("reaction_choices")]
-        if undecided:
-            raise ReactionChoicesRequired(undecided)
-        unresolved = [reaction_detail(step["id"], step.get("input_equation", step["equation"]), step["resolution_error"], trace)
-                      for step in steps if step.get("resolution_error") and step["role"] != "chemical"]
-        if unresolved:
-            raise ReactionDetailsRequired(NO_REACTION_CONFIRMATION, unresolved)
-    advance(12, "核对参考酶和公开文献")
-    if sync:
-        with ThreadPoolExecutor(max_workers=3) as pool:
-            for row in pool.map(lambda job: fetch(*job), literature_sequence_jobs(steps)):
-                report_download(row)
-                record("fetch_ncbi", "error" if "errors" in row else "ok",
-                       file=row["file"], cache_hit=row.get("cache_hit", False))
-    if references:
-        attach_seeds(key, steps, references, sync, record, protein_lookup_online=protein_lookup_online)
-    advance(16, "核对各步的反应检索依据")
-    for step in steps:
-        if step["role"] == "chemical":
-            step["discovery_method"] = "chemical"
-            continue
-        if not RHEA_ID.fullmatch(step["equation"].strip()):
-            if step.get("seed_recoverable") or (step.get("experiments") and not step["rhea"]):
-                step["reaction_publications"] = publication_leads(
-                    step["equation"], sync_literature, input_equation=step.get("input_equation"),
-                )
-            if step.get("resolution_error"):
-                expand_analogy(step, sync_literature)
-        if "discovery_method" not in step:
-            if step.get("resolution_error"):
-                method = "unresolved"
-            elif step.get("rhea_url"):
-                method = "rhea_literature" if step.get("experiments") else "rhea"
-            else:
-                method = "literature_reference" if step.get("experiments") else "curated"
-            step["discovery_method"] = method
-        record("reaction_discovery", step["discovery_method"], step=step["id"],
-               rhea=step["rhea"], related_rhea=step.get("related_rhea", []), doi=step.get("doi"),
-               publications=(step.get("reaction_publications") or {}).get("status"))
-        if step.get("seed_records"):
-            collect_literature(step, step["seed_records"], "provided")
-        elif step.get("experiments") and (curated_seeds := literature_proteins(step)):
-            collect_literature(step, curated_seeds, "case")
-        elif accessions := step.get("site_reference_accessions"):
-            site_references = []
-            for accession in accessions:
+            if isinstance(error, ReactionAmbiguous):
+                ambiguity = error
+            if RHEA_ID.fullmatch(reaction.strip()) and not references:
+                if require_reaction_choices:
+                    raise ReactionDetailsRequired(str(error), [reaction_detail("reaction", reaction, str(error), trace)]) from error
+                raise
+            if not RHEA_ID.fullmatch(reaction.strip()):
                 try:
+                    equation_parts(reaction)
+                except ValueError as invalid:
+                    if require_reaction_choices:
+                        raise ReactionDetailsRequired(str(invalid), [reaction_detail("reaction", reaction, str(invalid), trace)]) from invalid
+                    raise
+            identifier = hashlib.sha256(reaction.encode()).hexdigest()[:12]
+            lookup_equation = next((event["equation"] for event in reversed(trace)
+                                    if event["tool"] == "normalize_reaction_names"), reaction)
+            plan = f"seed_{identifier}", [unmatched_step(lookup_equation, error)], "open_reaction"
+            if lookup_equation != reaction:
+                plan[1][0]["input_equation"] = reaction
+        key, steps, route = plan
+        steps = [dict(step) for step in steps]
+        plan = key, steps, route
+        advance(8, "回查 Rhea 未匹配反应的 KEGG 记录")
+        recover_reactions(steps, reaction_mode, record)
+        if require_reaction_choices:
+            for step in steps:
+                if step.get("rhea_match") == "partial_equation" and not step.get("reaction_choices"):
+                    selected = step["rhea_url"].rsplit("/", 1)[-1]
+                    step["reaction_choices"] = [{"rhea_id": int(selected), "record": dict(step),
+                                                 "requires_confirmation": True}]
+                    step["resolution_error"] = "请核对完整反应中补充的参与物。"
+                if step.get("seed_recoverable") and step.get("resolution_error") and not step.get("reaction_choices"):
+                    choices = suggest_reactions(step.get("input_equation", step["equation"]))
+                    if not choices and step.get("input_equation"):
+                        choices = suggest_reactions(step["equation"])
+                    if choices:
+                        step["reaction_choices"] = choices
+                        step["reaction_ambiguous"] = True
+            if (workflow == "auto" and not reaction_choices and len(steps) == 1
+                    and (choices := steps[0].get("reaction_choices"))):
+                raise ReactionChoicesRequired.for_multichannel(request, choices)
+        advance(9, "核对各条反应的催化方向证据")
+        selections = review_reaction_choices(steps, reaction_choices or {}, reaction_mode, record)
+        apply_reaction_choices(steps, selections, record)
+        if (ambiguity and steps[0].get("reaction_choices")
+                and not (references or require_reaction_choices or reaction_choices)):
+            raise ambiguity
+        record("resolve_reaction", "ok", route=route, steps=[step["id"] for step in steps])
+        if require_reaction_choices:
+            undecided = [{"step": step["id"], "label": step["label"], "equation": step["equation"],
+                          "choices": step["reaction_choices"], "excluded": step.get("excluded_reaction_directions", ())}
+                         for step in steps if step.get("resolution_error") and step.get("reaction_choices")]
+            if undecided:
+                raise ReactionChoicesRequired(undecided)
+            unresolved = [reaction_detail(step["id"], step.get("input_equation", step["equation"]), step["resolution_error"], trace)
+                          for step in steps if step.get("resolution_error") and step["role"] != "chemical"]
+            if unresolved:
+                raise ReactionDetailsRequired(NO_REACTION_CONFIRMATION, unresolved)
+        advance(12, "核对参考酶和公开文献")
+        if sync:
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                for row in pool.map(lambda job: fetch(*job), literature_sequence_jobs(steps)):
+                    report_download(row)
+                    record("fetch_ncbi", "error" if "errors" in row else "ok",
+                           file=row["file"], cache_hit=row.get("cache_hit", False))
+        if references:
+            attach_seeds(key, steps, references, sync, record, protein_lookup_online=protein_lookup_online)
+        advance(16, "核对各步的反应检索依据")
+        for step in steps:
+            if step["role"] == "chemical":
+                step["discovery_method"] = "chemical"
+                continue
+            if not RHEA_ID.fullmatch(step["equation"].strip()):
+                if step.get("seed_recoverable") or (step.get("experiments") and not step["rhea"]):
+                    step["reaction_publications"] = publication_leads(
+                        step["equation"], sync_literature, input_equation=step.get("input_equation"),
+                    )
+                if step.get("resolution_error"):
+                    expand_analogy(step, sync_literature)
+            if "discovery_method" not in step:
+                if step.get("resolution_error"):
+                    method = "unresolved"
+                elif step.get("rhea_url"):
+                    method = "rhea_literature" if step.get("experiments") else "rhea"
+                else:
+                    method = "literature_reference" if step.get("experiments") else "curated"
+                step["discovery_method"] = method
+            record("reaction_discovery", step["discovery_method"], step=step["id"],
+                   rhea=step["rhea"], related_rhea=step.get("related_rhea", []), doi=step.get("doi"),
+                   publications=(step.get("reaction_publications") or {}).get("status"))
+            if step.get("seed_records"):
+                collect_literature(step, step["seed_records"], "provided")
+            elif step.get("experiments") and (curated_seeds := literature_proteins(step)):
+                collect_literature(step, curated_seeds, "case")
+            elif accessions := step.get("site_reference_accessions"):
+                site_references = []
+                for accession in accessions:
                     try:
-                        reference = read_exact_seed(accession, {}, sync, record)
-                    except (OSError, ValueError):
-                        if sync or not protein_lookup_online or sync_literature != QUERY_ONLY:
-                            raise
-                        reference = lookup_submitted_accession(accession, record)
-                    site_references.append(reference)
-                except (OSError, ValueError) as error:
-                    record("resolve_literature_site_reference", "unavailable", step=step["id"],
-                           accession=accession, message=str(error))
-            if site_references:
-                collect_literature(step, site_references, "case")
-    pause_for_literature(steps)
+                        try:
+                            reference = read_exact_seed(accession, {}, sync, record)
+                        except (OSError, ValueError):
+                            if sync or not protein_lookup_online or sync_literature != QUERY_ONLY:
+                                raise
+                            reference = lookup_submitted_accession(accession, record)
+                        site_references.append(reference)
+                    except (OSError, ValueError) as error:
+                        record("resolve_literature_site_reference", "unavailable", step=step["id"],
+                               accession=accession, message=str(error))
+                if site_references:
+                    collect_literature(step, site_references, "case")
+        pause_for_literature(steps)
+        if checkpoints is not None:
+            checkpoints.save("analysis_plan", {"plan": plan, "trace": trace})
     for step in steps:
         if step["role"] == "chemical" or step.get("resolution_error"):
             continue
@@ -1206,6 +1215,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
         candidate_lookup_online=candidate_lookup_online and not sync,
         screening_goals=screening_goals,
         structure_literature=structure_literature,
+        **({"checkpoints": checkpoints.section("steps")} if checkpoints is not None else {}),
     )
     for step in result["steps"]:
         coverage = step["query_rows"]

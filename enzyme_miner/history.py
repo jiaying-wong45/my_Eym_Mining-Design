@@ -107,3 +107,20 @@ def load_search(username, run_id):
         return None
     return {"options": json.loads(row["options"]), "error": row["error"],
             "result": None if row["result"] is None else json.loads(row["result"])}
+
+
+def recent_search_ids(username, *, limit=50):
+    with history_connection() as connection:
+        return [row[0] for row in connection.execute("""
+            SELECT id FROM search_runs WHERE username = ? ORDER BY id DESC LIMIT ?
+        """, (username, limit))]
+
+
+def search_status(username, run_id):
+    with history_connection() as connection:
+        row = connection.execute("""
+            SELECT COALESCE(json_extract(options, '$.request'), request) AS request,
+                   result IS NOT NULL AS complete, error
+            FROM search_runs WHERE username = ? AND id = ?
+        """, (username, run_id)).fetchone()
+    return dict(row) if row is not None else None

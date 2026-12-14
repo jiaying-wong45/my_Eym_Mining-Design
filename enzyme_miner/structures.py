@@ -21,6 +21,7 @@ from xml.etree import ElementTree
 
 from .af3 import cached_prediction, predict_missing
 from . import esmfold, template_model
+from .checkpoints import input_signature
 from .seeds import global_alignment
 from .sources import QUERY_ONLY, RAW, ROOT, digest, fetch
 from .swiss import (
@@ -661,6 +662,7 @@ def reaction_references(candidates, site_references=()):
 class StructureSearch:
     def __init__(self, sync):
         self.sync = sync
+        self.checkpoints = None
         self.engine = aligner_path()
         self.models = {}
         self.sequences = {}
@@ -937,7 +939,35 @@ class StructureSearch:
                     write_chain(path, model)
                     files[accession] = path
             with ThreadPoolExecutor(max_workers=4) as pool:
-                list(pool.map(lambda row: self.align_candidate(row, references, files), candidates))
+                work = lambda row: self.align_candidate(row, references, files)
+                if self.checkpoints is None:
+                    list(pool.map(work, candidates))
+                    return
+
+                def inputs(row):
+                    accession = row["accession"]
+                    model = self.models.get(accession)
+                    return [accession, row["sequence"], row.get("pdb"), row.get("residue_screen"),
+                            digest(files[accession]) if accession in files else None,
+                            [model.source, model.positions, [atom[2] for atom in model.residues]] if model else None]
+
+                reference_inputs = [inputs(row) for row in references]
+                engine_hash = digest(Path(self.engine))
+                fields = ("structure_status", "structure_alignment", "residue_screen")
+                for offset in range(0, len(candidates), 16):
+                    batch = candidates[offset:offset + 16]
+                    signature = input_signature([engine_hash, reference_inputs, [inputs(row) for row in batch]])
+                    name = f"batch_{offset // 16 + 1}"
+                    if (saved := self.checkpoints.load(name, identity=signature)) is not None:
+                        for row, data in zip(batch, saved, strict=True):
+                            if mapping := data.get("residue_screen", {}).get("coordinate_mapping"):
+                                data["residue_screen"]["coordinate_mapping"] = {int(key): value for key, value in mapping.items()}
+                            row.update(data)
+                        continue
+                    list(pool.map(work, batch))
+                    if all(row["structure_status"] != "alignment_failed" for row in batch):
+                        self.checkpoints.save(name, [{key: row[key] for key in fields if key in row} for row in batch],
+                                              identity=signature)
 
     def align_candidate(self, row, references, files):
         accession = row["accession"]

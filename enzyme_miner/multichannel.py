@@ -19,6 +19,7 @@ from time import perf_counter, sleep
 from uuid import uuid4
 
 from .benchmarks import fingerprint
+from .checkpoints import input_signature
 from .compatibility.inputs import CHEBI_SDF, provenance, pull, read_json, restore_chebi
 from .mining_frozen import (
     COMPLETE_EC, CURRENT_LIBRARY, CURRENT_SHA256, annotation_index, annotation_links, in_library, library_context,
@@ -297,17 +298,22 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                          shortlist_limit=None, confirm_reaction=False, review_references=None,
                          structure_review_required=False, supplied_structure=None, confirmation=None,
                          evaluate_properties=False, expression_host=None, weights=None, submitted_literature=None,
-                         candidate_lookup_online=False, literature_lookup_online=False, reaction_lookup_online=False):
+                         candidate_lookup_online=False, literature_lookup_online=False, reaction_lookup_online=False,
+                         checkpoints=None):
     """Return the evidence and R7 shortlist from the retrieval path used by `mine all`."""
     if reranker not in RERANKERS:
         raise ValueError("未知 R7 重排策略。")
-    run_id = uuid4().hex
-    options = agent_options(AGENT_WORK / "runs" / run_id, online)
+    config = read_json(AGENT_CONFIG)
+    if checkpoints is not None:
+        checkpoints = checkpoints.section("mining_" + input_signature([config, CURRENT_SHA256])[:16])
+    run_id = input_signature(str(checkpoints.directory))[:32] if checkpoints is not None else uuid4().hex
+    output = checkpoints.directory if checkpoints is not None else AGENT_WORK / "runs" / run_id
+    options = agent_options(output, online)
+    options.resume_channels = checkpoints is not None
     options.candidate_lookup_online = candidate_lookup_online
     options.report = emit
     if emit:
         emit("run_progress", "working", progress=3, message="核对目标反应和本地结构索引")
-    config = read_json(AGENT_CONFIG)
     index_path = drfp_path(options)
     if not index_path.is_file() and not strict:
         return None
@@ -319,9 +325,12 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         issue = "请填写完整反应 SMILES，且在箭头两侧填写具体分子。"
         raise ReactionDetailsRequired(issue, [{"step": "reaction", "scope": "structure", "issue": issue}])
     try:
-        planned = plan_agent_target(request, species, index, inventory, config, resolver, strict=strict,
-                                    confirm_reaction=confirm_reaction, supplied_structure=supplied_structure,
-                                    reaction_lookup_online=reaction_lookup_online)
+        def resolve_input():
+            return {"target": plan_agent_target(request, species, index, inventory, config, resolver, strict=strict,
+                                                confirm_reaction=confirm_reaction, supplied_structure=supplied_structure,
+                                                reaction_lookup_online=reaction_lookup_online)}
+
+        planned = (checkpoints.reuse("resolved_reaction", resolve_input) if checkpoints is not None else resolve_input())["target"]
     except ValueError as error:
         if not supplied_structure:
             raise
@@ -362,69 +371,85 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                                                "channels": ["reaction_similarity", "ezhit"],
                                                "can_continue_partial": bool(target["annotation_plan"]),
                                                "equation": reaction["equation"], "rhea_direction": reaction["rhea_direction"]}])
-    references = None
-    if review_references or candidate_lookup_online and target.get("annotation_plan"):
-        try:
-            local, db = library_context(CURRENT_LIBRARY)
-            options.frozen_context = local, db
-            if review_references:
-                references = review_references(target["annotation_plan"], local, annotation_index(CURRENT_LIBRARY, db["sha256"]))
-        except CHANNEL_ERRORS as error:
-            references = {"status": "unavailable", "reason": str(error), "matched_accessions": []}
     from .mining_evaluation import PROPERTIES, integrated_rank, prediction_rows, screen_candidates
-    from .online_proteins import curated_reference_examples, reference_examples, verify_reference_entry
-    from .residues import prepare_sites, sites_by_reference
 
-    plan = target.get("annotation_plan")
-    annotation_step = plan[1][0] if plan else None
-    examples = list((references or {}).get("examples", ()))
-    reference_basis = "provided" if examples else "database"
-    if emit:
-        emit("run_progress", "working", progress=12, message="先查找示例酶并核验文献关键位点")
-    if not examples and annotation_step and candidate_lookup_online:
-        if target.get("reaction_record") and (context := getattr(options, "frozen_context", None)):
+    def select_examples():
+        references = None
+        if review_references or candidate_lookup_online and target.get("annotation_plan"):
             try:
-                seeds, _ = frozen_reference_seeds(target["reaction_record"], *context, CURRENT_LIBRARY)
-                examples = reference_examples(seeds.values())
-            except CHANNEL_ERRORS:
-                pass
-        if not examples and (lookup := getattr(options, "public_reaction_lookup", None)):
-            records, _ = lookup()
-            examples = reference_examples(records)
-            target["merge_public_candidates"] = True
-    if examples and candidate_lookup_online:
-        from concurrent.futures import ThreadPoolExecutor
+                local, db = library_context(CURRENT_LIBRARY)
+                options.frozen_context = local, db
+                if review_references:
+                    references = review_references(target["annotation_plan"], local, annotation_index(CURRENT_LIBRARY, db["sha256"]))
+            except CHANNEL_ERRORS as error:
+                references = {"status": "unavailable", "reason": str(error), "matched_accessions": []}
+        from .online_proteins import curated_reference_examples, reference_examples, verify_reference_entry
+        from .residues import prepare_sites, sites_by_reference
 
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            examples = list(pool.map(verify_reference_entry, examples))
-    literature = None
-    literature_mode = QUERY_ONLY if literature_lookup_online else False
-    if annotation_step and (examples or candidate_lookup_online):
-        try:
-            if examples:
-                literature = prepare_sites({**annotation_step, "seed_records": examples}, PROPERTIES,
-                                           literature_mode, reference_basis=reference_basis,
-                                           submitted_literature=submitted_literature)
-            if reference_basis == "database" and candidate_lookup_online and not sites_by_reference(literature):
-                if curated := curated_reference_examples(annotation_step, literature_mode, examples):
-                    families = {row["reference_families"] for row in curated}
-                    retained = [row for row in examples if row.get("reference_families") not in families]
-                    extra = prepare_sites({**annotation_step, "seed_records": curated}, PROPERTIES,
-                                          literature_mode, reference_basis=reference_basis,
-                                          submitted_literature=submitted_literature)
-                    examples = [*curated, *retained]
-                    retained_ids = {row["accession"] for row in retained}
-                    for field in ("references", "paper_review"):
-                        extra[field].extend(row for row in (literature or {}).get(field, ())
-                                            if row["accession"] in retained_ids)
-                    literature = extra
-        except CHANNEL_ERRORS as error:
-            literature = {}
-            if emit:
-                emit("literature_sites", "unavailable", reason=str(error))
+        plan = target.get("annotation_plan")
+        annotation_step = plan[1][0] if plan else None
+        examples = list((references or {}).get("examples", ()))
+        reference_basis = "provided" if examples else "database"
+        if emit:
+            emit("run_progress", "working", progress=12, message="先查找示例酶并核验文献关键位点")
+        if not examples and annotation_step and candidate_lookup_online:
+            if target.get("reaction_record") and (context := getattr(options, "frozen_context", None)):
+                try:
+                    seeds, _ = frozen_reference_seeds(target["reaction_record"], *context, CURRENT_LIBRARY)
+                    examples = reference_examples(seeds.values())
+                except CHANNEL_ERRORS:
+                    pass
+            if not examples and (lookup := getattr(options, "public_reaction_lookup", None)):
+                records, _ = lookup()
+                examples = reference_examples(records)
+                target["merge_public_candidates"] = True
+        if examples and candidate_lookup_online:
+            from concurrent.futures import ThreadPoolExecutor
+
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                examples = list(pool.map(verify_reference_entry, examples))
+        literature = None
+        literature_mode = QUERY_ONLY if literature_lookup_online else False
+        if annotation_step and (examples or candidate_lookup_online):
+            try:
+                if examples:
+                    literature = prepare_sites({**annotation_step, "seed_records": examples}, PROPERTIES,
+                                               literature_mode, reference_basis=reference_basis,
+                                               submitted_literature=submitted_literature)
+                if reference_basis == "database" and candidate_lookup_online and not sites_by_reference(literature):
+                    if curated := curated_reference_examples(annotation_step, literature_mode, examples):
+                        families = {row["reference_families"] for row in curated}
+                        retained = [row for row in examples if row.get("reference_families") not in families]
+                        extra = prepare_sites({**annotation_step, "seed_records": curated}, PROPERTIES,
+                                              literature_mode, reference_basis=reference_basis,
+                                              submitted_literature=submitted_literature)
+                        examples = [*curated, *retained]
+                        retained_ids = {row["accession"] for row in retained}
+                        for field in ("references", "paper_review"):
+                            extra[field].extend(row for row in (literature or {}).get(field, ())
+                                                if row["accession"] in retained_ids)
+                        literature = extra
+            except CHANNEL_ERRORS as error:
+                literature = {}
+                if emit:
+                    emit("literature_sites", "unavailable", reason=str(error))
+        return [references, annotation_step, examples, reference_basis, literature, bool(target.get("merge_public_candidates"))]
+
+    examples_and_sites = checkpoints.reuse("reference_evidence", select_examples) if checkpoints is not None else select_examples()
+    references, annotation_step, examples, reference_basis, literature, merge_public = examples_and_sites
+    if merge_public:
+        target["merge_public_candidates"] = True
     if examples:
         target["interactive_references"] = examples
     manifest = dispatch(options, config, {key: target}, options.output, emit=emit)
+    if checkpoints is not None:
+        for channel, summary in manifest["channels"].items():
+            receipt = summary["targets"][key]
+            details = read_json(options.output / receipt["status_file"]) if "status_file" in receipt else receipt
+            if details.get("publication_pending") or (not receipt["complete"] and details.get("prediction_attempted")):
+                raise OSError(details.get("error") or "EzHit 任务尚未完成，恢复时会继续使用原任务和已有分数。")
+            if receipt["status"] == "failed":
+                raise OSError(f"{channel} 检索中断，已保存其余通道。{receipt.get('error') or ''}")
     if emit:
         emit("run_progress", "working", progress=82, message="合并候选并执行 R7 排序")
     requested_species = species.casefold().strip()
@@ -466,9 +491,17 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         reaction["ec_retrieval"] = ec
         reaction["ec"] = ec["used_ec"]
     union = with_full_domains(candidate_union(results), options.sources, default_library(options, config, options.sources))
-    ranking = rank_mined_union(results, union, options.output / "ezhit" / key / "scores.json",
-                               reranker=reranker, limit=shortlist_limit)
-    structure = review_structure(target.get("reaction_smiles"), ranking)
+    score_file = options.output / "ezhit" / key / "scores.json"
+    evidence_signature = input_signature([{name: row.get("candidate_sha256") for name, row in results.items()},
+                                          digest(score_file) if score_file.is_file() else None]) if checkpoints is not None else None
+
+    def rank_candidates():
+        ranked = rank_mined_union(results, union, score_file, reranker=reranker, limit=shortlist_limit)
+        return {"ranking": ranked, "structure": review_structure(target.get("reaction_smiles"), ranked)}
+
+    ranked = checkpoints.reuse("candidate_ranking", rank_candidates, identity=evidence_signature) \
+        if checkpoints is not None else rank_candidates()
+    ranking, structure = ranked["ranking"], ranked["structure"]
     if emit:
         emit("structure_review", structure["action"], candidate_count=structure["scored_count"], reason=structure["reason"])
     mining = {"run_id": run_id, "artifact_directory": str(options.output.relative_to(ROOT)), "complete": manifest["complete"],
@@ -482,14 +515,32 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
               "channel_execution": manifest.get("execution", "sequential")}
     if emit:
         emit("run_progress", "working", progress=86, message="定位候选酶关键位点，再用三维结构比对复核")
-    try:
-        retained, screening = screen_candidates(union, examples, annotation_step, PROPERTIES,
-                                                submitted_literature=submitted_literature,
-                                                structure_lookup_online=candidate_lookup_online,
-                                                literature_lookup_online=literature_lookup_online,
-                                                reference_basis=reference_basis, literature=literature)
-    except CHANNEL_ERRORS as error:
-        retained, screening = union, {"status": "failed", "reason": str(error), "excluded": [], "retained_count": len(union)}
+    screened = checkpoints.load("candidate_screening", identity=evidence_signature) if checkpoints is not None else None
+    if screened is not None:
+        screening = screened["screening"]
+        selected = set(screened["retained"])
+        for row in union:
+            row.update(screened["rows"].get(row["sequence_id"], {}))
+        retained = [row for row in union if row["sequence_id"] in selected]
+    else:
+        try:
+            retained, screening = screen_candidates(union, examples, annotation_step, PROPERTIES,
+                                                    submitted_literature=submitted_literature,
+                                                    structure_lookup_online=candidate_lookup_online,
+                                                    literature_lookup_online=literature_lookup_online,
+                                                    reference_basis=reference_basis, literature=literature,
+                                                    **({"checkpoints": checkpoints.section("alignment_batches")}
+                                                       if checkpoints is not None else {}))
+        except CHANNEL_ERRORS as error:
+            if checkpoints is not None:
+                raise
+            retained, screening = union, {"status": "failed", "reason": str(error), "excluded": [], "retained_count": len(union)}
+        if checkpoints is not None and screening.get("status") != "failed":
+            fields = ("evidence", "screening_status", "structure_status", "structure_alignment", "coordinate_source",
+                      "residue_screen", "literature_site_status")
+            checkpoints.save("candidate_screening", {"screening": screening, "retained": [row["sequence_id"] for row in retained],
+                             "rows": {row["sequence_id"]: {field: row[field] for field in fields if field in row} for row in union}},
+                             identity=evidence_signature)
     mining["screening"] = screening
     write_json(options.output / "screening.json", screening)
     evaluation = None
@@ -497,8 +548,16 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         if emit:
             emit("run_progress", "working", progress=92, message="对筛选保留的候选预测活性、稳定性和可溶性")
         try:
-            evaluation = prediction_rows(retained, examples, reaction, expression_host)
+            prediction_options = {}
+            if checkpoints is not None:
+                prediction_options["checkpoints"] = checkpoints.section("property_batches")
+                if emit:
+                    prediction_options["batch_report"] = lambda **batch: emit(
+                        "run_progress", "working", progress=92, message=f"已保存 {batch['kind']} 第 {batch['batch']} 批预测进度")
+            evaluation = prediction_rows(retained, examples, reaction, expression_host, **prediction_options)
         except CHANNEL_ERRORS as error:
+            if checkpoints is not None:
+                raise
             evaluation = {"status": "failed", "reason": str(error), "candidate_count": len(retained)}
         mining["property_prediction"] = evaluation
         write_json(options.output / "property_prediction.json", evaluation)
@@ -1312,15 +1371,7 @@ def dispatch(args, config, cases, output, emit=None):
         except CHANNEL_ERRORS:
             pass
 
-    def invoke(channel):
-        child = copy(args)
-        child.channel = channel
-        before = perf_counter()
-        error = None
-        try:
-            run_channel(child, config, cases)
-        except CHANNEL_ERRORS as caught:
-            error = str(caught) or type(caught).__name__
+    def inspect(channel, before, error=None):
         targets, found = {}, {}
         for key in cases:
             folder = output / channel / key
@@ -1340,9 +1391,28 @@ def dispatch(args, config, cases, output, emit=None):
                 if database := receipt.get("database"):
                     found[channel, key] = {row["sequence_id"] for row in read_json(candidates)}
                     targets[key]["database"] = database
+                if receipt.get("publication_pending"):
+                    targets[key]["publication_pending"] = True
             except CHANNEL_ERRORS as caught:
                 targets[key] = {"status": "failed", "complete": False, "error": str(caught) or type(caught).__name__}
         return {"seconds": perf_counter() - before, "targets": targets}, found
+
+    def invoke(channel):
+        before = perf_counter()
+        if getattr(args, "resume_channels", False):
+            summary, found = inspect(channel, before)
+            if all(row["complete"] and not row.get("publication_pending") for row in summary["targets"].values()):
+                for row in summary["targets"].values():
+                    row["reused_checkpoint"] = True
+                return summary, found
+        child = copy(args)
+        child.channel = channel
+        error = None
+        try:
+            run_channel(child, config, cases)
+        except CHANNEL_ERRORS as caught:
+            error = str(caught) or type(caught).__name__
+        return inspect(channel, before, error)
 
     def snapshot():
         return {"started_at_utc": started, "execution": "parallel" if parallel else "sequential",

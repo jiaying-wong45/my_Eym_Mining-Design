@@ -60,7 +60,7 @@ def prepare_cci_manifest(profile, bundle, library, queries, *, reuse_full=None, 
             frozen.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, frozen)
             sources.append(relative(frozen))
-        spec = {"inputs": [*inputs, *sources], "output": destination, "remote": command,
+        spec = {"inputs": [*inputs, *sources], "output": destination, "remote": command, "resume_remote": True,
                 "local": local_command or ["python", "-c", "raise SystemExit('No CPU worker in this manifest')"],
                 "publish": {"directory": f"results/ezhit_agent_runs/{bundle.name}",
                             "files": ["status.json", "resume_validation.json", "scores.sqlite3", "batches.json",
@@ -105,6 +105,8 @@ def run_cci(profile, bundle, library, queries, log, report=None, *, reuse_full=N
                     url = match[1]
                     write_json(bundle / "live_monitor.json", {"url": url})
                     notify("monitor", url=url)
+                elif match := re.fullmatch(r"CCI task id: ([0-9a-f]{64})", line):
+                    notify("task_identity", cci_task_id=match[1], cci_manifest=str(manifest.relative_to(ROOT)))
                 elif line.startswith("CCI_UNREACHABLE:"):
                     state.update(status="unreachable", reason=line.partition(":")[2].strip())
                 elif line.startswith(("CCI_SSH_AUTHORIZATION_REQUIRED:", "CCI_GPU_CHECK_FAILED:", "CCI job exited",
@@ -127,6 +129,7 @@ def run_cci(profile, bundle, library, queries, log, report=None, *, reuse_full=N
         return returncode, state
 
     with log.open("a", encoding="utf-8", buffering=1) as stream:
+        notify("task_identity", cci_manifest=str(manifest.relative_to(ROOT)))
         (bundle / "live_monitor.json").unlink(missing_ok=True)
         returncode, state = invoke(stream, [])
         if returncode and state.get("status") == "unreachable" and spec.get("resume_local"):
