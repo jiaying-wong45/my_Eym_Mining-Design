@@ -808,7 +808,6 @@ def show_mining_candidate_details(mining, rows, examples):
             }.get(screening, comparisons.get(status, "本次未执行结构比对"))
         detail = {"名次": row.get("overall_rank", position), "蛋白编号": row["accession"],
                   "序列长度": row["length"], "综合性质分": row.get("performance_score"),
-                  "结构比对": comparisons.get(status, "待核对"),
                   "结构相似度": similarity_display,
                   "结构参考酶": structure.get("reference_accession"),
                   "文献关键位点": sites.get(row.get("literature_site_status"), "待核对")}
@@ -831,6 +830,8 @@ def show_mining_candidate_details(mining, rows, examples):
         with st.expander("查看候选结构比对与位点明细"):
             index = st.selectbox("候选蛋白", range(len(evidence)), format_func=lambda i: evidence[i]["accession"])
             row = evidence[index]
+            if status := comparisons.get(row.get("structure_status")):
+                st.caption(f"结构比对状态 · {status}")
             if row.get("structure_status") == "no_structure":
                 recheck = row.get("structure_lookup_recheck")
                 if recheck:
