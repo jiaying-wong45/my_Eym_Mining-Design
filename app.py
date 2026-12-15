@@ -1370,8 +1370,8 @@ def uploaded_literature_text(upload):
         from pypdf import PdfReader
 
         reader = PdfReader(upload)
-        if reader.is_encrypted or len(reader.pages) > 60:
-            raise ValueError("请上传未加密且不超过 60 页的 PDF，或粘贴摘要与正文段落。")
+        if len(reader.pages) > 60:
+            raise ValueError("请上传不超过 60 页的 PDF，或粘贴摘要与正文段落。")
         text = "\n".join(page.extract_text() or "" for page in reader.pages).strip()
     except ValueError:
         raise

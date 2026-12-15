@@ -560,18 +560,19 @@ def jstage_text(doi, record, sync):
     article.feed(page)
     if article.fields.get("citation_doi", "").strip().casefold() != doi:
         return "", ""
-    if "citation_fulltext_world_readable" in article.fields:
+    if article.fields.get("citation_pdf_url") or "citation_fulltext_world_readable" in article.fields:
         from .compatibility.inputs import pull
 
         for suffix in ("/_pdf/-char/en", "/_pdf"):
             try:
-                data, _ = pull(base + suffix, "application/pdf", timeout=12, retry_delays=(0,), max_bytes=10 * 1024 * 1024)
+                data, _ = pull(base + suffix, "application/pdf", timeout=16, retry_delays=(0,),
+                               max_bytes=10 * 1024 * 1024)
                 if not data.startswith(b"%PDF"):
                     continue
                 from pypdf import PdfReader
 
                 pdf = PdfReader(BytesIO(data))
-                if not pdf.is_encrypted and len(pdf.pages) <= 60:
+                if len(pdf.pages) <= 60:
                     body = "\n".join(page.extract_text() or "" for page in pdf.pages).strip()
                     if len(body) >= 200:
                         return body[:SUBMISSION_LIMIT], "公开全文"

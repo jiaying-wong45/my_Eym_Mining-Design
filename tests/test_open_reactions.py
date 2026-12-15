@@ -1473,6 +1473,23 @@ class OpenReactionTests(unittest.TestCase):
                 self.assertEqual((row["status"], row["provider"]),
                                  ("site_missing", "J-STAGE") if publisher_doi == doi else ("unavailable", ""))
 
+    def test_publisher_pdf_is_accepted_when_its_pages_can_be_read(self):
+        from types import SimpleNamespace
+        from enzyme_miner.literature_review import jstage_text
+        from enzyme_miner.sources import QUERY_ONLY
+
+        doi = "10.1234/fixture"
+        base = "https://www.jstage.jst.go.jp/article/fixture/1/2/3"
+        landing = f'<meta name="citation_doi" content="{doi}"><meta name="citation_pdf_url" content="{base}/_pdf">'
+        crossref = {"resource": {"primary": {"URL": base + "/_article"}}}
+        text = "Publicly readable publisher text. " * 12
+        pdf = SimpleNamespace(is_encrypted=True, pages=[SimpleNamespace(extract_text=lambda: text)])
+        with (patch("enzyme_miner.literature_review.read_snapshot", return_value=landing),
+              patch("enzyme_miner.compatibility.inputs.pull", return_value=(b"%PDF fixture", {})) as download,
+              patch("pypdf.PdfReader", return_value=pdf)):
+            self.assertEqual(jstage_text(doi, crossref, QUERY_ONLY), (text.strip(), "公开全文"))
+            self.assertEqual(download.call_args.args[0], base + "/_pdf/-char/en")
+
     def test_interactive_literature_filters_irrelevant_search_results_and_reports_variants(self):
         from enzyme_miner.literature_review import verify_papers
         from enzyme_miner.sources import QUERY_ONLY
