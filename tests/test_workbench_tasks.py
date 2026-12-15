@@ -72,6 +72,24 @@ class WorkbenchCheckpointTests(unittest.TestCase):
             self.assertEqual(checkpoint.load("batch_1"), [[0, 1.0, None]])
             self.assertEqual(sorted(path.name for path in deep.iterdir()), ["batch_1.json", "batch_1.sha256.json"])
 
+    def test_progress_can_be_saved_while_a_windows_reader_releases_the_file(self):
+        from enzyme_miner import sources
+
+        replace = sources.os.replace
+        sharing_violation = PermissionError("status is open in a reader")
+        sharing_violation.winerror = 32
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "status.json"
+            def retry(source, destination):
+                if atomic.call_count == 1:
+                    raise sharing_violation
+                replace(source, destination)
+
+            with patch.object(sources.os, "replace", side_effect=retry) as atomic:
+                sources.write_json(path, {"completed": 1})
+                self.assertEqual(atomic.call_count, 2)
+            self.assertEqual(workbench_tasks.read_task_file(path), {"completed": 1})
+
     def test_completion_estimate_uses_measured_progress_and_comparable_runs(self):
         count = {"total": 100, "completed": 0, "started": 100, "updated": 100}
         comparable = {"total": 100, "started": 5, "finished": 105, "remaining": 50}
@@ -155,7 +173,8 @@ with patch('enzyme_miner.agent.execute', execute):
                 before = workbench_tasks.task_status(run_id)
                 self.assertEqual(before["status"], "interrupted")
                 self.assertTrue(workbench_tasks.start_task("owner", run_id))
-                self.assertEqual(processes[-1].wait(timeout=25), 0)
+                log = workbench_tasks.task_directory(run_id) / "worker.log"
+                self.assertEqual(processes[-1].wait(timeout=25), 0, log.read_text(encoding="utf-8", errors="replace"))
                 after = workbench_tasks.task_status(run_id)
                 self.assertEqual(after["status"], "completed")
                 self.assertEqual(after["signature"], before["signature"])

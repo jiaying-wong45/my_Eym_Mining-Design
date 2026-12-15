@@ -8,8 +8,9 @@ import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPException
 from enzyme_miner.compatibility.batching import batched
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
@@ -78,7 +79,7 @@ def pull(url, accept="*/*", *, timeout=9, retry_delays=(0, 1, 3), max_bytes=None
                 if 400 <= error.code < 500 and not try_other_route:
                     raise
                 error.close()
-            except (TimeoutError, URLError, OSError):
+            except (OSError, HTTPException):
                 continue
     raise OSError(f"Request failed: {url.split('?')[0]}")
 

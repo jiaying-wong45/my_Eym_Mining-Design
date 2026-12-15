@@ -1,4 +1,5 @@
 import hashlib
+from http.client import IncompleteRead
 import unittest
 from unittest.mock import MagicMock, Mock, patch
 from urllib.error import HTTPError, URLError
@@ -16,7 +17,7 @@ class PublicFallbackTests(unittest.TestCase):
     def test_direct_retry_does_not_reuse_the_proxy_tunnel(self):
         url = "https://alphafold.ebi.ac.uk/api/prediction/P10249"
         proxy = "http://proxy.example:3128"
-        for error in (URLError("proxy timed out"), HTTPError(url, 403, "proxy error", {}, None)):
+        for error in (URLError("proxy timed out"), HTTPError(url, 403, "proxy error", {}, None), IncompleteRead(b"{}")):
             def failed_through_proxy(request, **kwargs):
                 request.set_proxy("proxy.example:3128", "http")
                 raise error

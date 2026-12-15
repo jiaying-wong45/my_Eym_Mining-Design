@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 from tempfile import mkstemp
-from time import monotonic
+from time import monotonic, sleep
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import ProxyHandler, Request, build_opener, getproxies
@@ -90,7 +90,16 @@ def write_json(path, value):
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             json.dump(value, handle, ensure_ascii=False, indent=2, allow_nan=False)
             handle.write("\n")
-        os.replace(temp, path)
+        for delay in (0.02, 0.05, 0.1, 0.2):
+            try:
+                os.replace(temp, path)
+                break
+            except PermissionError as error:
+                if getattr(error, "winerror", None) not in {5, 32, 33}:
+                    raise
+                sleep(delay)
+        else:
+            os.replace(temp, path)
     finally:
         temp.unlink(missing_ok=True)
 
