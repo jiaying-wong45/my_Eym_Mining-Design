@@ -14,6 +14,7 @@ import re
 import shlex
 import shutil
 import subprocess
+import sys
 import tarfile
 from threading import Event, Thread
 import time
@@ -381,12 +382,15 @@ def extract_result(package, output, target):
         raise
 
 
-def process_remote(host, remote, folder, output, target, page, *, resume=False):
+def process_remote(host, remote, folder, output, target, page, *, resume=False, on_poll=None, finalize=None,
+                   provider="CCI", released=None):
     where = shlex.quote(remote)
     sent = False
     last = ""
     view = {"gpu": "", "progress": "", "log": ""}
     while True:
+        if released and released():
+            return "retired", view
         try:
             if not sent:
                 if resume:
@@ -406,17 +410,23 @@ def process_remote(host, remote, folder, output, target, page, *, resume=False):
             if state != last:
                 print(f"CCI: {state}", flush=True)
             last = state
+            if on_poll:
+                on_poll(state, view)
             if state != "running":
                 break
-            render_monitor(page, "正在 CCI 运行", **view)
+            render_monitor(page, f"正在 {provider} 运行", **view)
         except (OSError, subprocess.SubprocessError):
             if last != "disconnected":
                 print("CCI connection interrupted. Tracking the same remote job on reconnect.", flush=True)
             last = "disconnected"
-            render_monitor(page, "CCI 连接中断", detail="等待重新连接同一远端任务", **view)
+            if on_poll:
+                on_poll(last, view)
+            render_monitor(page, f"{provider} 连接中断", detail="等待重新连接同一远端任务", **view)
         time.sleep(15)
 
     if state != "0":
+        if on_poll:
+            return state, view
         render_monitor(page, "CCI 任务失败", detail=f"退出码 {state}", finished=True, **view)
         raise SystemExit(f"CCI job exited with {state}.\n{view['log']}")
     render_monitor(page, "计算完成，正在回传", **view)
@@ -438,6 +448,9 @@ def process_remote(host, remote, folder, output, target, page, *, resume=False):
             render_monitor(page, "计算完成，等待重新下载", **view)
             time.sleep(15)
     extract_result(package, output, target)
+    if finalize:
+        finalize(target, expected, view)
+        return state, view
     save_state(folder, route="cci", complete=True, sha256=expected, monitor=str(page), monitor_view=view)
     render_monitor(page, "已回传并校验", detail=str(target), finished=True, **view)
     print(f"Downloaded and verified: {target}", flush=True)
@@ -445,7 +458,7 @@ def process_remote(host, remote, folder, output, target, page, *, resume=False):
 
 @contextmanager
 def monitor_local_command(command, *, cwd, page, progress, log, device="cpu", environment=None, report_url=None,
-                          memory_retry_output=None):
+                          memory_retry_output=None, on_update=None):
     page.parent.mkdir(parents=True, exist_ok=True)
     progress.unlink(missing_ok=True)
     environment = {**os.environ, **(environment or {}), "CCI_PROGRESS_FILE": str(progress)}
@@ -485,7 +498,10 @@ def monitor_local_command(command, *, cwd, page, progress, log, device="cpu", en
                                 code = worker.wait(timeout=2)
                                 break
                             except subprocess.TimeoutExpired:
-                                render_monitor(page, state, **view())
+                                current = view()
+                                if on_update:
+                                    on_update(current)
+                                render_monitor(page, state, **current)
                 if (not code or memory_retry_output is None or retry == 2
                         or (memory_retry_output / "request_stop").exists()
                         or not native_memory_failure(log, offset, code)):
@@ -539,6 +555,7 @@ def main():
     parser.add_argument("--local-after-notice", action="store_true",
                         help="Permit CPU only after notifying the user about this job's failed CCI connection")
     parser.add_argument("--wait-for-dispatch", action="store_true", help="Queue behind an active job")
+    parser.add_argument("--portable-ezhit", action="store_true", help="Enable checkpoint migration between EzHit workers")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.host):
         parser.error("Expected an SSH alias or IP address")
@@ -578,6 +595,15 @@ def main():
             if state.get("route") == "cci" and page.is_file():
                 print(f"CCI monitor: {page}", flush=True)
             finish_publication(root, target, folder, task, spec, page)
+            return
+        if args.portable_ezhit:
+            if not (spec.get("resume_local") and spec.get("resume_remote")):
+                parser.error("Portable EzHit requires resumable remote and local commands")
+            if __package__:
+                from .ezhit_dispatch import dispatch
+            else:
+                from ezhit_dispatch import dispatch
+            dispatch(sys.modules[__name__], args, root, spec, task, folder, target, inputs, page, state)
             return
         if state.get("route") == "local" and spec.get("resume_local"):
             process_local(root, target, folder, task, spec, page)

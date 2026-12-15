@@ -1,5 +1,6 @@
 """Submit a frozen EzHit request through the project CCI launcher."""
 
+import json
 import os
 from pathlib import Path
 import re
@@ -24,10 +25,10 @@ def prepare_cci_manifest(profile, bundle, library, queries, *, reuse_full=None, 
     manifest = bundle / "cci_job.json"
     if manifest.is_file() and reuse_full is None:
         return manifest
-    if profile is None:
+    if profile is None and not local_command:
         raise ValueError("没有配置 EzHit 所需的 CCI 模型环境。")
-    options = read_json(profile)
     required = ("python", "model", "weight_cache")
+    options = read_json(profile) if profile else {key: f"/unconfigured-ezhit/{key}" for key in required}
     for key in required:
         if not isinstance(options.get(key), str) or not options[key].startswith("/"):
             raise ValueError(f"Invalid absolute CCI path for EzHit {key}")
@@ -67,6 +68,8 @@ def prepare_cci_manifest(profile, bundle, library, queries, *, reuse_full=None, 
                                       "run_config.json", "fusion.tsv", "checkpoints.tsv", "per_protein.tsv", *reuse_artifacts]}}
         if local_command:
             spec["resume_local"] = True
+        if profile is None:
+            spec["cci_profile_missing"] = True
         write_json(manifest, spec)
     elif reuse_full is not None and command != read_json(manifest)["remote"]:
         raise ValueError("CCI resume must use the original scoring and reuse inputs")
@@ -84,7 +87,7 @@ def run_cci(profile, bundle, library, queries, log, report=None, *, reuse_full=N
     environment.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
     launch = [sys.executable, "-u", str(ROOT / "tools" / "cci_job.py"), str(manifest), "--monitor-page", str(monitor)]
     if local_command or spec.get("resume_local"):
-        launch.append("--wait-for-dispatch")
+        launch.extend(("--wait-for-dispatch", "--portable-ezhit"))
 
     def notify(state, **details):
         if report:
@@ -109,6 +112,23 @@ def run_cci(profile, bundle, library, queries, log, report=None, *, reuse_full=N
                     notify("task_identity", cci_task_id=match[1], cci_manifest=str(manifest.relative_to(ROOT)))
                 elif line.startswith("CCI_UNREACHABLE:"):
                     state.update(status="unreachable", reason=line.partition(":")[2].strip())
+                elif line.startswith("EZHIT_BACKEND:"):
+                    notify("backend", backend=line.partition(":")[2].strip())
+                elif line.startswith("EZHIT_BACKEND_UNAVAILABLE:"):
+                    notify("backend_unavailable", message=line.partition(":")[2].strip())
+                elif line.startswith("EZHIT_ROUTE:"):
+                    notify("backend_route", route=read_event(line))
+                elif line.startswith("EZHIT_PROGRESS:"):
+                    progress = read_event(line)
+                    if progress:
+                        notify("compute_progress", **progress)
+                elif line.startswith("EZHIT_CHECKPOINT:"):
+                    if (count := line.partition(":")[2].strip()).isdigit():
+                        notify("checkpoint_saved", completed=int(count))
+                elif line.startswith("EZHIT_COMPUTE_PENDING:"):
+                    reason = line.partition(":")[2].strip()
+                    state.update(status="compute_pending", reason=reason)
+                    notify("compute_pending", message=reason)
                 elif line.startswith(("CCI_SSH_AUTHORIZATION_REQUIRED:", "CCI_GPU_CHECK_FAILED:", "CCI job exited",
                                       "Local CPU task incomplete")):
                     state.update(status="failed", reason=line)
@@ -133,6 +153,15 @@ def run_cci(profile, bundle, library, queries, log, report=None, *, reuse_full=N
         (bundle / "live_monitor.json").unlink(missing_ok=True)
         returncode, state = invoke(stream, [])
         if returncode and state.get("status") == "unreachable" and spec.get("resume_local"):
-            notify("cpu_fallback", message=f"CCI 连接失败（{state['reason']}）。将重新检查连接；仍无法连接时，改用本机 CPU 计算 EzHit。")
+            notify("cpu_fallback", message=f"远端算力暂不可用（{state['reason']}）。重新核对后仍无可用 GPU 时，"
+                   "本机将用 CPU 小批接续，内存不足时等待释放。")
             returncode, _ = invoke(stream, ["--local-after-notice"])
     return returncode, result, monitor
+
+
+def read_event(line):
+    try:
+        fields = json.loads(line.partition(":")[2])
+    except ValueError:
+        return {}
+    return fields if isinstance(fields, dict) else {}

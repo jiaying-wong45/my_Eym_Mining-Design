@@ -29,6 +29,7 @@ from .sources import QUERY_ONLY, ROOT, write_json
 TASKS = ROOT / "results" / "workbench_tasks"
 CHANNELS = ("annotation", "reaction_similarity", "homology", "ezhit")
 ACTIVE = {"starting", "running"}
+RESUMABLE = {"interrupted", "compute_pending"}
 
 
 def task_directory(run_id):
@@ -95,10 +96,11 @@ def estimate_completion(count, now, samples):
     # Compare runs of a similar size and scale by the current amount of work.
     comparable = [row for row in samples if total / 2 <= row["total"] <= total * 2]
     elapsed = max(0, now - count["started"])
+    processed = completed - count.get("initial_completed", 0)
     if completed == total:
         phase_end = count["updated"]
-    elif completed >= min(3, total) and elapsed >= 2:
-        phase_end = now + elapsed * (total - completed) / completed
+    elif processed >= min(3, total) and elapsed >= 2:
+        phase_end = now + elapsed * (total - completed) / processed
     elif comparable:
         seconds_per_row = median((row["finished"] - row["started"]) / row["total"] for row in comparable)
         estimated_duration = seconds_per_row * total
@@ -133,9 +135,9 @@ def submit_task(username, options, *, history_id=None, materials=None, predictio
         if history_id is None:
             for current in recent_search_ids(username):
                 status = task_status(current) or {}
-                if status.get("status") not in (ACTIVE | {"interrupted"}) or task_inputs(current).get("options") != options:
+                if status.get("status") not in (ACTIVE | RESUMABLE) or task_inputs(current).get("options") != options:
                     continue
-                if status["status"] == "interrupted":
+                if status["status"] in RESUMABLE:
                     start_task(username, current)
                 return current
             history_id = save_search(username, options, started=datetime.now().astimezone())
@@ -156,7 +158,7 @@ def start_task(username, run_id, *, options=None, materials=None, prediction=Non
             return False
         if options is None:
             payload = task_inputs(run_id)
-            if not payload or status.get("status") != "interrupted":
+            if not payload or status.get("status") not in RESUMABLE:
                 raise ValueError("此任务没有可续跑的输入。")
         else:
             payload = {"options": options, "materials": materials or {}, "prediction": prediction, "structures": structures}
@@ -169,7 +171,7 @@ def start_task(username, run_id, *, options=None, materials=None, prediction=Non
                  "message": "准备接续已保存的分析", "progress": 0,
                  "artifact_directory": str(folder / "stages" / signature)}
         if status.get("signature") == signature:
-            for key in ("cci_task_id", "cci_manifest", "progress"):
+            for key in ("cci_task_id", "cci_manifest", "progress", "ezhit_checkpoint", "channel_progress"):
                 if key in status:
                     state[key] = status[key]
             state["progress"] = min(99, state["progress"])
@@ -294,6 +296,21 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
 
     def emit(event):
         tool, status = event["tool"], event["status"]
+        if tool == "ezhit" and status == "compute_progress":
+            completed, total = event.get("completed"), event.get("total")
+            message = event.get("message") or "EzHit 候选评分"
+            if event.get("phase") == "waiting_memory":
+                with updates:
+                    update(message=message, waiting_memory=True)
+                return
+            with updates:
+                state.pop("waiting_memory", None)
+                if event.get("message") and not total:
+                    update(message=message)
+            if type(total) is int and type(completed) is int and 0 <= completed <= total and total > 0:
+                emit({"tool": "run_progress", "status": "working", "progress": 60 + int(22 * completed / total),
+                      "message": "EzHit 候选评分", "completed": completed, "total": total})
+            return
         with updates:
             if tool == "run_progress":
                 if event.get("total", 0):
@@ -303,12 +320,14 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
                     completed, total = event["completed"], event["total"]
                     if previous.get("phase") == phase and previous["total"] == total:
                         started = previous["started"]
+                        initial_completed = previous.get("initial_completed", 0)
                         if now - previous["updated"] < 1 and completed < total:
                             return
                     else:
                         started = now
+                        initial_completed = completed
                     state["candidate_progress"] = {"phase": phase, "completed": completed, "total": total,
-                                                   "started": started, "updated": now}
+                                                   "started": started, "updated": now, "initial_completed": initial_completed}
                     if completed == total:
                         state.setdefault("candidate_timings", {})[phase] = {
                             "total": total, "started": started, "finished": now,
@@ -320,13 +339,33 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
                 update(monitor_url=event["url"])
             elif tool == "ezhit" and status == "task_identity":
                 update(**{name: event[name] for name in ("cci_task_id", "cci_manifest") if name in event})
+            elif tool == "ezhit" and status == "backend":
+                state.pop("waiting_memory", None)
+                if event["backend"] != "本机 CPU":
+                    state.pop("notice", None)
+                if state.get("candidate_progress", {}).get("phase") == "EzHit 候选评分":
+                    state.pop("candidate_progress", None)
+                update(ezhit_backend=event["backend"], message=f"EzHit · {event['backend']}")
+            elif tool == "ezhit" and status == "backend_route":
+                update(ezhit_route=event["route"])
+            elif tool == "ezhit" and status == "backend_unavailable":
+                update(notice=event["message"])
+            elif tool == "ezhit" and status == "checkpoint_saved":
+                update(ezhit_checkpoint=event["completed"])
+            elif tool == "ezhit" and status == "compute_pending":
+                update(compute_wait_reason=event["message"], message="EzHit 等待算力")
             elif tool == "ezhit" and status in {"cpu_fallback", "cpu_running", "queued", "reconnecting", "publication_pending"}:
                 update(message=event["message"], **({"notice": event["message"]} if status in {"cpu_fallback", "publication_pending"} else {}))
             elif tool in CHANNELS and "target" in event:
+                state.setdefault("channel_progress", {})[tool] = {
+                    "complete": event["complete"], "candidate_count": event.get("candidate_count", 0),
+                    "candidate_file": event.get("candidate_file"),
+                }
                 if event["complete"]:
                     completed_channels.add(tool)
                 if tool == "ezhit":
                     state.pop("monitor_url", None)
+                    state.pop("waiting_memory", None)
                 update(message=f"已完成 {len(completed_channels)}/{len(CHANNELS)} 个检索通道",
                        progress=max(state["progress"], 10 + len(completed_channels) * 17))
 
@@ -355,8 +394,11 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
     except PredictionMaterialsRequired as error:
         pending = {"pending_prediction": error.requests, "prediction_checkpoint": error.checkpoint}
     except Exception as error:
-        traceback.print_exc()
-        update(status="interrupted", notice=str(error) or type(error).__name__)
+        if reason := state.get("compute_wait_reason"):
+            update(status="compute_pending", message="EzHit 等待算力", notice=reason)
+        else:
+            traceback.print_exc()
+            update(status="interrupted", notice=str(error) or type(error).__name__)
     if pending is not None:
         update_search_options(run_id, {**options, **pending})
         update(status="waiting", message="等待核对输入后继续")

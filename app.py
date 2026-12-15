@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+import subprocess
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -10,6 +11,8 @@ from urllib.parse import urlencode
 
 import streamlit as st
 
+from tools.cci_job import project_path
+from tools.ezhit_gpu_config import DEFAULT_RUNTIME, public_key, save_profile
 from combination_view import show_combination_results, show_design_plan
 from enzyme_miner.checkpoints import input_signature
 from enzyme_miner.compound_names import review_compound_aliases
@@ -29,9 +32,9 @@ from enzyme_miner.review import (
     METRIC_LABELS, REACTION_EVIDENCE_LABELS, coverage_counts, participating_sites,
     predicted_value, prediction_gaps, prediction_missing_reason,
 )
-from enzyme_miner.sources import QUERY_ONLY
+from enzyme_miner.sources import QUERY_ONLY, ROOT, write_json
 from enzyme_miner.workbench_tasks import (
-    ACTIVE, estimate_completion, latest_task, past_completion_times, result_structure_pending,
+    ACTIVE, RESUMABLE, estimate_completion, latest_task, past_completion_times, result_structure_pending,
     start_structure_retry, start_task, submit_task, task_inputs, task_status,
 )
 from enzyme_miner.structures import MIN_COVERAGE, PDBE_STATUS_LABELS, full_length_structure_score
@@ -1145,7 +1148,9 @@ def show_search_history(username, run_number):
                 preview = preview[:68] + "…"
             label = status_labels[record["status"]]
             if record["status"] == "unsaved" and (status := task_status(record["id"])):
-                label = "后台运行中" if status["status"] in ACTIVE else "可从检查点继续" if status["status"] == "interrupted" else label
+                label = {"interrupted": "可从检查点继续", "compute_pending": "等待算力"}.get(status["status"], label)
+                if status["status"] in ACTIVE:
+                    label = "后台运行中"
             labels[record["id"]] = f"{date} · {label} · {preview or '空反应式'}"
         chosen = st.selectbox("检索记录", tuple(labels), index=None, format_func=labels.__getitem__, key="history_search")
         if chosen is None:
@@ -1505,6 +1510,9 @@ def show_candidate_progress(username, run_id, state):
     current_time = datetime.fromtimestamp(now, SHANGHAI).strftime("%H:%M:%S")
     minutes, seconds = divmod(max(0, int(now - state["started"])), 60)
     st.caption(f"后台正在运行 · 已用 {minutes} 分 {seconds:02d} 秒 · 页面更新于 {current_time}")
+    if state.get("waiting_memory"):
+        st.caption("等待内存释放，恢复评分后会重新估算完成时间。")
+        return
     count = state.get("candidate_progress")
     if not count:
         st.caption("当前阶段暂无逐条进度 · 预计完成时间待估")
@@ -1521,6 +1529,71 @@ def show_candidate_progress(username, run_id, state):
         st.caption(f"整项任务预计 {datetime.fromtimestamp(task_end, SHANGHAI):%m-%d %H:%M:%S} 完成 · 按相近任务估计")
     else:
         st.caption("整项任务预计完成时间待估，后续阶段暂缺可比的运行记录。")
+
+
+def show_gpu_settings(username, run_id, state):
+    manifest = state.get("cci_manifest")
+    if not manifest:
+        return
+    path = project_path(ROOT, Path(manifest).as_posix())
+    if path.name != "cci_job.json" or not path.is_file():
+        return
+    with st.expander("接入备用 AutoDL GPU", expanded=state.get("status") == "compute_pending"):
+        st.caption("填入已开机实例的 SSH 登录指令或本机 SSH 别名。若需要认证，请在 AutoDL 登记本机公钥。")
+        if st.button("查看或生成 SSH 公钥", key=f"ezhit_ssh_key_{run_id}"):
+            try:
+                st.session_state.ezhit_autodl_public_key = public_key(ROOT)
+            except (OSError, subprocess.SubprocessError) as error:
+                st.error(f"无法读取或生成 SSH 公钥 · {error}")
+        if key := st.session_state.get("ezhit_autodl_public_key"):
+            st.code(key, language="text")
+        with st.form(f"ezhit_gpu_{run_id}"):
+            login = st.text_input("SSH 登录指令或别名", placeholder="ssh -p 12345 root@connect.example.com")
+            runtime = st.text_input("远端 EzHit 环境目录", value=DEFAULT_RUNTIME,
+                                    help="使用含 runtime、model 和 fp32 的目录。可以放在共享存储中。")
+            initialize = st.checkbox("缺少环境时，在这台实例上准备 EzHit")
+            submitted = st.form_submit_button("保存备用 GPU 并接续")
+        if submitted:
+            try:
+                save_profile(ROOT, login, runtime, initialize=initialize)
+                if state.get("ezhit_backend") == "本机 CPU" and state["status"] in ACTIVE:
+                    (path.parent / "request_gpu").touch()
+                    st.success("已提交切换请求。本机会先保存当前批次。")
+                elif state["status"] in RESUMABLE:
+                    start_task(username, run_id)
+                    watch_task(username, run_id)
+                else:
+                    st.success("已登记备用 GPU。当前任务会继续跟踪已提交的实例。")
+            except (OSError, ValueError) as error:
+                st.error(str(error))
+        if (route := state.get("ezhit_route", {})).get("disconnected"):
+            lease_key = input_signature(route)[:10]
+            confirmed = st.checkbox("我已确认旧实例关机或释放", key=f"gpu_retired_{run_id}_{lease_key}")
+            if st.button("从最近同步的检查点换机", key=f"gpu_switch_{run_id}", disabled=not confirmed):
+                write_json(path.parent / "retired_gpu.json", {key: route[key] for key in ("host", "remote")})
+                st.success("已请求换机。任务会沿用最近同步的评分。")
+
+
+def show_available_channels(state, run_id):
+    complete = {channel: result for channel, result in state.get("channel_progress", {}).items()
+                if result["complete"]}
+    if not complete:
+        return
+    with st.expander("查看已完成的检索通道", key=f"completed_channels_{run_id}", on_change="rerun") as details:
+        if not details.open:
+            return
+        stage = Path(state["artifact_directory"]).resolve()
+        for channel, result in complete.items():
+            st.caption(f"{MINING_CHANNELS.get(channel, channel)} · {result['candidate_count']:,} 条候选")
+            if raw := result.get("candidate_file"):
+                path = project_path(ROOT, raw)
+                if path.is_relative_to(stage) and path.is_file():
+                    rows = json.loads(path.read_text(encoding="utf-8"))
+                    if rows:
+                        st.dataframe([{"蛋白编号": row["accession"], "序列长度": row.get("length")}
+                                      for row in rows[:50]], hide_index=True, alt="已完成通道的候选酶")
+                        if len(rows) > 50:
+                            st.caption("预览前 50 条候选。")
 
 
 @st.fragment(run_every=2)
@@ -1549,7 +1622,7 @@ def show_task_progress(username, run_id, run_number):
         if record["error"]:
             st.error(record["error"])
             return
-        if state["status"] in (ACTIVE | {"interrupted"}):
+        if state["status"] in (ACTIVE | RESUMABLE):
             st.progress(state["progress"], text=state["message"])
         if state["status"] in ACTIVE:
             st.session_state.watched_task = (username, run_id)
@@ -1558,9 +1631,16 @@ def show_task_progress(username, run_id, run_number):
                 st.link_button("打开任务实时进度", url)
         if state.get("cci_task_id"):
             st.caption(f"计算任务编号 · {state['cci_task_id']}")
+        if backend := state.get("ezhit_backend"):
+            st.caption(f"EzHit 算力 · {backend}")
+        if "ezhit_checkpoint" in state:
+            st.caption(f"本地检查点已保存 · {state['ezhit_checkpoint']:,} 条评分")
         if notice := state.get("notice"):
             st.warning(notice)
-        if state["status"] == "interrupted":
+        if state["status"] in (ACTIVE | RESUMABLE):
+            show_gpu_settings(username, run_id, state)
+            show_available_channels(state, run_id)
+        if state["status"] in RESUMABLE:
             if st.button("从检查点继续", type="primary", key=f"continue_task_{run_id}"):
                 start_task(username, run_id)
                 watch_task(username, run_id)
@@ -1614,9 +1694,9 @@ with st.sidebar:
                          "pending_prediction": "待确认预测缺项"}[followup["kind"]]
                 st.badge(label, color="orange")
                 st.caption(f"上次提交 · {followup['options']['request']}")
-            elif active_status and active_status["status"] in (ACTIVE | {"interrupted"}):
-                label = "分析中断，可继续" if active_status["status"] == "interrupted" else "后台分析中"
-                st.badge(label, color="orange" if active_status["status"] == "interrupted" else "blue")
+            elif active_status and active_status["status"] in (ACTIVE | RESUMABLE):
+                label = {"interrupted": "分析中断，可继续", "compute_pending": "等待算力"}.get(active_status["status"], "后台分析中")
+                st.badge(label, color="orange" if active_status["status"] in RESUMABLE else "blue")
             elif result:
                 if result.get("workflow") == "multichannel":
                     complete = result["multichannel"]["complete"]

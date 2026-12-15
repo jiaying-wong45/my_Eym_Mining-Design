@@ -101,6 +101,8 @@ class WorkbenchCheckpointTests(unittest.TestCase):
         self.assertEqual(workbench_tasks.estimate_completion(count, 125, []), (200, None))
         self.assertEqual(workbench_tasks.estimate_completion(count, 125, [comparable, unrelated]), (200, 250))
         self.assertEqual(workbench_tasks.estimate_completion(count, 150, [comparable]), (300, 350))
+        count["initial_completed"] = 20
+        self.assertEqual(workbench_tasks.estimate_completion(count, 125, []), (500, None))
 
     def test_candidate_lookup_reports_cached_and_newly_checked_rows(self):
         search = StructureSearch(False)

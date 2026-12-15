@@ -19,3 +19,4 @@ __pycache__/
 *.zip
 *.part
 *.headers
+/.cci-jobs/

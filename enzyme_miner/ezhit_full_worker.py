@@ -292,14 +292,12 @@ def seal_scores(output):
 def progress(completed=None, total=None, *, message=None, waiting=False):
     if destination := os.environ.get("CCI_PROGRESS_FILE"):
         path = Path(destination)
-        temporary = path.with_suffix(".tmp")
         state = {"completed": completed, "total": total}
         if message:
             state["message"] = message
         if waiting:
             state["phase"] = "waiting_memory"
-        write_json(temporary, state)
-        temporary.replace(path)
+        write_json(path, state)
 
 
 def score_batches(args, store, proteins, run_head, author, torch, psutil, library_complete):
@@ -414,6 +412,11 @@ def score_batches(args, store, proteins, run_head, author, torch, psutil, librar
 
     try:
         historical = {row[0] for row in store.db.execute("SELECT DISTINCT sequence FROM legacy")}
+        if device.type == "cuda":
+            first = min(remaining, key=lambda key: (proteins[key]["length"], key))
+            print("正在用一条候选验证 GPU 模型推理", flush=True)
+            if attempt([first], min(512, args.max_tokens)) == "scored":
+                remaining.remove(first)
         for index, (keys, budget) in enumerate(dynamic_batches(remaining, proteins, args.max_tokens, memory,
                                                                 previous_limit, priority=historical), 1):
             attempt(keys, budget)

@@ -743,12 +743,10 @@ def score_new_reaction(args, library, library_path, library_hash, query, output,
     with wait_for_ezhit_request(bundle, report):
         if (archive := complete_archive()) and not needs_publication(archive):
             return reuse(archive)
-        if managed and not profile and not manifest.is_file():
-            return {**unavailable("本机缺少 CCI 的 EzHit 模型配置，无法启动此反应的推理。"), "status": "incomplete"}
         query_path = bundle / "queries.json"
         if not query_path.is_file():
             write_json(query_path, [query])
-        use_launcher = bool(profile or manifest.is_file())
+        use_launcher = bool(managed or profile or manifest.is_file())
         result_dir = remote_result if use_launcher else bundle
         status_path = result_dir / "status.json"
         before = read_json(status_path)["full_length_scored"] if status_path.is_file() else 0
@@ -1454,7 +1452,9 @@ def dispatch(args, config, cases, output, emit=None):
             for key, detail in summary["targets"].items():
                 emit(channel, detail["status"], target=key, complete=detail["complete"],
                      candidate_count=detail.get("candidate_count", 0),
-                     elapsed_seconds=summary["seconds"], reason=detail.get("error"))
+                     elapsed_seconds=summary["seconds"], reason=detail.get("error"),
+                     candidate_file=(output / detail["candidate_file"]).relative_to(ROOT).as_posix()
+                     if detail.get("candidate_file") and output.is_relative_to(ROOT) else None)
 
     if parallel:
         with ThreadPoolExecutor(max_workers=len(CHANNELS)) as executor:
