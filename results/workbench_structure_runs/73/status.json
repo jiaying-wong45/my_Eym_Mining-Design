@@ -1,0 +1,36 @@
+{
+  "workbench_task": 73,
+  "reaction": "Sucrose + Phosphate -> Alpha-D-Glucose 1-phosphate + D-Fructose",
+  "reference": {
+    "accession": "P10249",
+    "name": "Sucrose phosphorylase",
+    "structure": {
+      "type": "AlphaFold DB 预测结构",
+      "id": "AF-P10249-F1",
+      "url": "https://alphafold.ebi.ac.uk/entry/P10249",
+      "file": "AF-P10249-F1-model_v6.pdb",
+      "sha256": "e99c2d6316427be544beb4fba23a41df1a6582568e6c0f2560274786e2029054",
+      "chain": "A",
+      "coordinate_coverage": 0.9916839916839917,
+      "mean_plddt": 96.14412997903564
+    },
+    "selection": "provided_or_curated"
+  },
+  "method": "US-align",
+  "structure_status": "ok",
+  "candidate_count": 703,
+  "scored_structure_comparisons": 486,
+  "statuses": {
+    "reference": 1,
+    "eligible": 22,
+    "below_threshold": 412,
+    "no_structure": 200,
+    "partial_alignment": 52,
+    "alignment_failed": 16
+  },
+  "below_fragment_alignment_minimum": 16,
+  "retrieval_channels_unchanged": true,
+  "predictions_unchanged": true,
+  "file": "structure_similarity.tsv",
+  "sha256": "9457e5ff3e255632892c05f5e9475dcf9a9a3b67658973705db2149bbafb7f0a"
+}
