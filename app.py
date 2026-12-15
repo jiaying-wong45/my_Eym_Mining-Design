@@ -31,7 +31,8 @@ from enzyme_miner.review import (
 )
 from enzyme_miner.sources import QUERY_ONLY
 from enzyme_miner.workbench_tasks import (
-    ACTIVE, estimate_completion, latest_task, past_completion_times, start_task, submit_task, task_inputs, task_status,
+    ACTIVE, estimate_completion, latest_task, past_completion_times, result_structure_pending,
+    start_structure_retry, start_task, submit_task, task_inputs, task_status,
 )
 from enzyme_miner.structures import MIN_COVERAGE, PDBE_STATUS_LABELS, full_length_structure_score
 from enzyme_miner.swiss import SWISS_STATUS_LABELS
@@ -781,6 +782,23 @@ def show_multichannel(mining, *, username, options):
         st.caption(priority + "综合性质分按已选性质权重计算。"
                    + " · ".join(f"{PREDICTION_LABELS[key]} {weight:.0%}" for key, weight in weights.items()))
     screening = mining.get("screening", {})
+    pending_structure = result_structure_pending({"multichannel": mining})
+    if pending_structure:
+        st.warning("结构比对待补。当前仍可查看已保存的候选和性质预测。")
+        for gap in screening.get("structure_gaps", ()):
+            if any(source["accession"] == gap["accession"] for source in screening.get("reference_sources", ())):
+                notes = structure_lookup_notes(gap.get("lookup", {}))
+                if notes:
+                    st.caption(f"示例酶 {gap['accession']} · {'；'.join(notes)}")
+        owner, saved_id = st.session_state.get("mining_task", (None, None))
+        if saved_id is not None and owner == username:
+            if st.button("仅重试结构比对", key=f"retry_structure_{saved_id}"):
+                try:
+                    start_structure_retry(username, saved_id)
+                except (OSError, sqlite3.Error, ValueError) as error:
+                    st.error(str(error))
+                else:
+                    watch_task(username, saved_id)
     structure_notes = {
         "no_reference": "提供示例酶后可进行结构和文献位点对照。",
         "no_reference_structure": "尚未取得与示例酶序列相符的结构，结构比对待补。",
@@ -1181,11 +1199,7 @@ def show_search_history(username, run_number):
             st.session_state.workbench_next_view = "task"
             st.rerun()
     if st.button("打开这次结果", key="open_history_result", type="primary", icon=":material/arrow_forward:"):
-        st.session_state.mining_result = previous
-        st.session_state.mining_options = options
-        st.session_state.combination_run = run_number + 1
-        st.session_state.workbench_next_view = "results"
-        st.rerun()
+        open_saved_task(saved, run_number, username, chosen)
 
 
 def show_compound_alias_review(request):
@@ -1472,9 +1486,10 @@ def watch_task(username, run_id):
     st.rerun()
 
 
-def open_saved_task(saved, run_number):
+def open_saved_task(saved, run_number, username, run_id):
     st.session_state.mining_result = saved["result"]
     st.session_state.mining_options = saved["options"]
+    st.session_state.mining_task = (username, run_id)
     st.session_state.combination_run = run_number + 1
     st.session_state.workbench_next_view = "results"
     st.rerun()
@@ -1517,10 +1532,19 @@ def show_task_progress(username, run_id, run_number):
             return
         watched = st.session_state.get("watched_task") == (username, run_id)
         st.caption(f"本次任务 · {record['request']}")
+        if state.get("structure_retry_user") and state["status"] in ACTIVE:
+            st.session_state.watched_task = (username, run_id)
+            st.progress(state["progress"], text=state["message"])
+            show_candidate_progress(username, run_id, state)
+            return
         if record["complete"]:
+            if state["status"] == "structure_pending":
+                st.caption(state["message"])
+            elif state.get("structure_retry_user") and state["status"] == "interrupted":
+                st.warning(state.get("notice") or "结构补跑中断。可从结果页重新补跑。")
             if watched or st.button("查看本次结果", key=f"task_result_{run_id}"):
                 st.session_state.pop("watched_task", None)
-                open_saved_task(load_search(username, run_id), run_number)
+                open_saved_task(load_search(username, run_id), run_number, username, run_id)
             return
         if record["error"]:
             st.error(record["error"])
@@ -1597,6 +1621,8 @@ with st.sidebar:
                 if result.get("workflow") == "multichannel":
                     complete = result["multichannel"]["complete"]
                     st.badge("四通道检索完成" if complete else "部分通道完成", color="green" if complete else "orange")
+                    if result_structure_pending(result):
+                        st.badge("结构比对待补", color="orange")
                 elif result["combination_ranking"]["count"]:
                     st.badge("分析完成", icon=":material/check_circle:", color="green")
                 else:

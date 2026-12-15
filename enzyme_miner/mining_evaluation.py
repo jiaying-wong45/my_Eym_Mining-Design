@@ -149,6 +149,22 @@ def prediction_rows(union, examples, reaction, expression_host, *, batch_report=
             "missing_reasons": missing, "requested_expression_host": expression_host, "activity_context": activity}
 
 
+def structure_pending(screening):
+    status = screening.get("status")
+    if status in {"no_reference_structure", "aligner_unavailable", "failed"}:
+        return True
+    if status != "no_eligible_alignment":
+        return False
+    counts = screening.get("statuses", {})
+    if any(counts.get(key) for key in ("below_threshold", "shared_template", "template_dependent")):
+        return False
+    return bool(counts.get("alignment_failed")) or any(
+        attempt.get("status") == "source_unavailable"
+        for gap in screening.get("structure_gaps", ())
+        for attempt in gap.get("lookup", {}).get("attempts", ())
+    )
+
+
 def screen_candidates(union, examples, step, weights, *, submitted_literature=None, structure_lookup_online=False,
                       literature_lookup_online=False, reference_basis="provided", literature=None, checkpoints=None,
                       progress=None):
@@ -186,6 +202,8 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
         for field in ("structure_alignment", "coordinate_source", "structure_lookup"):
             if field in candidate:
                 row[field] = candidate[field]
+            else:
+                row.pop(field, None)
         row["screening_status"] = "retained"
     return union, {**structural, "reference_basis": reference_basis,
                       "sequence_site_comparisons": 0,

@@ -88,6 +88,16 @@ def finish_search(run_id, *, result=None, error=None, options=None):
         """, (payload, error, completed_options, run_id))
 
 
+def update_saved_result(username, run_id, previous, result):
+    with history_connection() as connection:
+        updated = connection.execute("""
+            UPDATE search_runs SET result = ? WHERE username = ? AND id = ? AND result = ? AND error IS NULL
+        """, (json.dumps(result, ensure_ascii=False, allow_nan=False), username, run_id,
+              json.dumps(previous, ensure_ascii=False, allow_nan=False)))
+        if updated.rowcount != 1:
+            raise ValueError("已保存的任务结果发生变化，请重新打开结果后重试。")
+
+
 def list_searches(username):
     with history_connection() as connection:
         rows = connection.execute("""

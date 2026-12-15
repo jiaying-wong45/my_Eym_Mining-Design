@@ -10,7 +10,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from enzyme_miner.compatibility.batching import batched
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
 from ..sources import RAW, digest, https_proxy
@@ -22,6 +22,9 @@ UNIPROT_FIELDS = "accession,sequence,xref_pfam,xref_interpro,cc_similarity,ft_do
 CATPRED_REVISION = "931583821ff875e873002730fbbdf1047acfde77"
 AUTHORS = "https://api.github.com/repos/maranasgroup/CatPred-DB/git/blobs/"
 CHEBI_SDF = "chebi_lite_3_stars.sdf.gz"
+DIRECT_ROUTE_TTL = 300
+DIRECT_ROUTE_LIMIT = 64
+direct_routes = {}
 
 
 def read_json(path):
@@ -41,24 +44,40 @@ def rows(path, delimiter=","):
 
 
 def pull(url, accept="*/*", *, timeout=9, retry_delays=(0, 1, 3), max_bytes=None):
-    request = Request(url, headers={"User-Agent": "enzyme-miner-compatibility-data/1.0", "Accept": accept})
+    headers = {"User-Agent": "enzyme-miner-compatibility-data/1.0", "Accept": accept}
     proxy = https_proxy()
+    route_key = proxy, urlsplit(url).netloc
     for pause in retry_delays:
         if pause:
             time.sleep(pause)
-        routes = (ProxyHandler({"https": proxy}), ProxyHandler({})) if proxy else (ProxyHandler({}),)
-        for route in routes:
+        direct_first = direct_routes.get(route_key, 0) > time.monotonic()
+        routes = (None,) if not proxy else (None, proxy) if direct_first else (proxy, None)
+        for index, route_proxy in enumerate(routes):
+            route = ProxyHandler({"https": route_proxy} if route_proxy else {})
+            # ProxyHandler mutates the request's host and tunnel. Each attempt needs a new request.
+            request = Request(url, headers=headers)
             try:
                 with build_opener(route).open(request, timeout=timeout) as response:
                     body = response.read() if max_bytes is None else response.read(max_bytes + 1)
                     if max_bytes is not None and len(body) > max_bytes:
                         raise ValueError("Public response exceeds the permitted size for this lookup")
+                    if route_proxy:
+                        direct_routes.pop(route_key, None)
+                    elif proxy and not direct_first:
+                        if len(direct_routes) >= DIRECT_ROUTE_LIMIT:
+                            direct_routes.clear()
+                        direct_routes[route_key] = time.monotonic() + DIRECT_ROUTE_TTL
                     return body, response.headers
             except HTTPError as error:
                 if error.code == 429:
+                    error.close()
                     break
-                if 400 <= error.code < 500:
+                try_other_route = index == 0 and len(routes) > 1 and (
+                    error.code in {403, 407} or (route_proxy and error.code == 404)
+                )
+                if 400 <= error.code < 500 and not try_other_route:
                     raise
+                error.close()
             except (TimeoutError, URLError, OSError):
                 continue
     raise OSError(f"Request failed: {url.split('?')[0]}")

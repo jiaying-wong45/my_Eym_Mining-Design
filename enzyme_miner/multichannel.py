@@ -372,7 +372,9 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                                                "channels": ["reaction_similarity", "ezhit"],
                                                "can_continue_partial": bool(target["annotation_plan"]),
                                                "equation": reaction["equation"], "rhea_direction": reaction["rhea_direction"]}])
-    from .mining_evaluation import PROPERTIES, integrated_rank, prediction_rows, save_reference_predictions, screen_candidates
+    from .mining_evaluation import (
+        PROPERTIES, integrated_rank, prediction_rows, save_reference_predictions, screen_candidates, structure_pending,
+    )
 
     def select_examples():
         references = None
@@ -519,7 +521,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     screening_signature = (input_signature([evidence_signature, examples, literature, "manual_site_review"])
                            if checkpoints is not None else None)
     screened = checkpoints.load("candidate_screening", identity=screening_signature) if checkpoints is not None else None
-    if screened is not None:
+    if screened is not None and not structure_pending(screened["screening"]):
         screening = screened["screening"]
         selected = set(screened["retained"])
         for row in union:
@@ -540,7 +542,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
             if checkpoints is not None:
                 raise
             retained, screening = union, {"status": "failed", "reason": str(error), "excluded": [], "retained_count": len(union)}
-        if checkpoints is not None and screening.get("status") != "failed":
+        if checkpoints is not None and not structure_pending(screening):
             fields = ("evidence", "screening_status", "structure_status", "structure_alignment", "coordinate_source",
                       "structure_lookup")
             checkpoints.save("candidate_screening", {"screening": screening, "retained": [row["sequence_id"] for row in retained],

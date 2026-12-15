@@ -12,10 +12,57 @@ from enzyme_miner import history, workbench_tasks
 from enzyme_miner.checkpoints import Checkpoints
 from enzyme_miner.models import predict_composition
 from enzyme_miner.multichannel import CHANNELS, dispatch, store_channel
+from enzyme_miner.multichannel import REFERENCE_EVIDENCE_VERSION
 from enzyme_miner.structures import StructureSearch
 
 
 class WorkbenchCheckpointTests(unittest.TestCase):
+    def test_structure_retry_reuses_predictions_and_updates_the_same_saved_task(self):
+        options = {"request": "reaction fixture"}
+        candidate = {"sequence_id": "seq", "accession": "candidate", "performance": {"tm": 53.0}}
+        example = {"accession": "reference", "sequence": "ABC"}
+        ranking = {"ranking": [{"rank": 1, "sequence_id": "seq"}]}
+
+        def compare(rows, examples, step, weights, **kwargs):
+            self.assertEqual(examples, [example])
+            self.assertEqual(rows[0]["performance"], candidate["performance"])
+            self.assertTrue(kwargs["structure_lookup_online"])
+            rows[0]["structure_alignment"] = {"tm_score": 0.4}
+            return rows, {"status": "no_eligible_alignment", "statuses": {"below_threshold": 1}}
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with (patch.object(history, "HISTORY_DB", root / "history.sqlite3"),
+                  patch.object(workbench_tasks, "TASKS", root / "tasks"),
+                  patch.object(workbench_tasks, "ROOT", root),
+                  patch.object(workbench_tasks.subprocess, "Popen"),
+                  patch("enzyme_miner.agent.execute", side_effect=AssertionError("retrieval already complete")),
+                  patch("enzyme_miner.mining_evaluation.screen_candidates", side_effect=compare),
+                  patch("enzyme_miner.mining_evaluation.integrated_rank", return_value=ranking)):
+                run_id = history.save_search("owner", options, started=datetime.now(history.SHANGHAI))
+                workbench_tasks.start_task("owner", run_id, options=options)
+                state = workbench_tasks.task_status(run_id)
+                output = Path(state["artifact_directory"]) / "mining_fixture"
+                Checkpoints(output).save("reference_evidence", [None, None, [example], "database", {}, False],
+                                         identity=REFERENCE_EVIDENCE_VERSION)
+                result = {"workflow": "multichannel", "steps": [{"candidates": [candidate]}],
+                          "candidate_pool": {"reaction": [candidate]},
+                          "multichannel": {"artifact_directory": str(output.relative_to(root)), "union": [candidate],
+                                           "r7_ranking": ranking, "property_prediction": {"status": "complete"},
+                                           "screening": {"status": "no_reference_structure"}}}
+                history.finish_search(run_id, result=result)
+                state["status"] = "structure_pending"
+                workbench_tasks.write_json(workbench_tasks.task_directory(run_id) / "status.json", state)
+                self.assertTrue(workbench_tasks.start_structure_retry("owner", run_id))
+                self.assertFalse(workbench_tasks.start_structure_retry("owner", run_id))
+                workbench_tasks.run_task(run_id, workbench_tasks.task_status(run_id)["ticket"])
+                saved = history.load_search("owner", run_id)["result"]
+                self.assertEqual(saved["multichannel"]["property_prediction"], {"status": "complete"})
+                changed = saved["candidate_pool"]["reaction"][0]
+                self.assertEqual(changed["performance"], candidate["performance"])
+                self.assertEqual(changed["structure_alignment"], {"tm_score": 0.4})
+                self.assertEqual(workbench_tasks.task_status(run_id)["status"], "completed")
+
     def test_deep_prediction_batch_checkpoint_is_atomic_on_windows(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

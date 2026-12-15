@@ -1,6 +1,7 @@
 """Run a workbench search independently of the browser and persist its state."""
 
 import argparse
+from copy import deepcopy
 import errno
 import json
 import os
@@ -18,7 +19,10 @@ from tools.cci_job import lock
 
 from .checkpoints import Checkpoints, input_signature
 from .compound_names import matching_compound_aliases
-from .history import confirmed_compound_aliases, finish_search, load_search, recent_search_ids, save_search, update_search_options
+from .history import (
+    confirmed_compound_aliases, finish_search, load_search, recent_search_ids, save_search, update_saved_result,
+    update_search_options,
+)
 from .sources import QUERY_ONLY, ROOT, write_json
 
 
@@ -169,17 +173,95 @@ def start_task(username, run_id, *, options=None, materials=None, prediction=Non
                 if key in status:
                     state[key] = status[key]
             state["progress"] = min(99, state["progress"])
-        write_json(folder / "status.json", state)
-        flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
-        try:
-            with (folder / "worker.log").open("ab") as log:
-                subprocess.Popen([sys.executable, "-u", "-m", "enzyme_miner.workbench_tasks", str(run_id), ticket],
-                                 cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
-                                 creationflags=flags, start_new_session=os.name != "nt")
-        except OSError as error:
-            write_json(folder / "status.json", {**state, "status": "interrupted", "notice": str(error)})
-            raise
-        return True
+        return launch_worker(run_id, folder, state)
+
+
+def launch_worker(run_id, folder, state):
+    write_json(folder / "status.json", state)
+    flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+    try:
+        with (folder / "worker.log").open("ab") as log:
+            subprocess.Popen([sys.executable, "-u", "-m", "enzyme_miner.workbench_tasks", str(run_id), state["ticket"]],
+                             cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                             creationflags=flags, start_new_session=os.name != "nt")
+    except OSError as error:
+        write_json(folder / "status.json", {**state, "status": "interrupted", "notice": str(error)})
+        raise
+    return True
+
+
+def result_structure_pending(result):
+    from .mining_evaluation import structure_pending
+
+    return structure_pending((result.get("multichannel") or {}).get("screening", {}))
+
+
+def structure_checkpoint(run_id, state, mining):
+    from .multichannel import REFERENCE_EVIDENCE_VERSION
+
+    stage = (task_directory(run_id) / "stages" / state["signature"]).resolve()
+    output = (ROOT / mining["artifact_directory"]).resolve()
+    if output.parent != stage or not output.name.startswith("mining_"):
+        raise ValueError("已保存的结构工作目录与任务不一致。")
+    checkpoint = Checkpoints(output)
+    evidence = checkpoint.load("reference_evidence", identity=REFERENCE_EVIDENCE_VERSION)
+    if not evidence or not evidence[2]:
+        raise ValueError("这份历史结果缺少已核验的示例酶记录，无法单独补跑结构。")
+    return checkpoint, evidence
+
+
+def start_structure_retry(username, run_id):
+    folder = task_directory(run_id)
+    if not folder.is_dir():
+        raise ValueError("这份历史结果没有可用于补跑结构的检查点。")
+    with lock(folder / "submission.lock"):
+        state = task_status(run_id) or {}
+        if state.get("status") in ACTIVE or worker_is_running(folder):
+            return False
+        saved = load_search(username, run_id)
+        result = (saved or {}).get("result")
+        if not result or not result_structure_pending(result) or not task_inputs(run_id):
+            raise ValueError("此任务当前没有可补跑的结构步骤。")
+        structure_checkpoint(run_id, state, result["multichannel"])
+        next_state = {key: state[key] for key in ("signature", "artifact_directory", "cci_task_id") if key in state}
+        next_state.update(status="starting", ticket=uuid4().hex, started=time(), progress=0,
+                          structure_retry_user=username, message="准备补跑结构比对")
+        return launch_worker(run_id, folder, next_state)
+
+
+def retry_structure(run_id, username, state, emit):
+    from .mining_evaluation import PROPERTIES, integrated_rank, screen_candidates
+
+    saved = load_search(username, run_id)
+    previous = saved["result"]
+    result = deepcopy(previous)
+    mining = result["multichannel"]
+    checkpoint, (_, step, examples, basis, literature, _) = structure_checkpoint(run_id, state, mining)
+    old_screening = mining["screening"]
+    if "literature" in old_screening:
+        literature = old_screening["literature"]
+    union = mining["union"]
+    emit({"tool": "run_progress", "status": "working", "progress": 5, "message": "核查已保存示例酶的结构"})
+
+    def progress(phase, completed, total):
+        start, end = (5, 70) if phase == "候选结构查询" else (70, 97)
+        emit({"tool": "run_progress", "status": "working", "progress": start + int((end - start) * completed / total),
+              "message": phase, "completed": completed, "total": total})
+
+    retained, screening = screen_candidates(
+        union, examples, step, PROPERTIES, structure_lookup_online=True, reference_basis=basis, literature=literature,
+        checkpoints=checkpoint.section("alignment_batches"), progress=progress,
+    )
+    if "literature_recheck" in old_screening:
+        screening["literature_recheck"] = old_screening["literature_recheck"]
+    mining["screening"] = screening
+    mining["overall_ranking"] = integrated_rank(retained, mining["r7_ranking"], saved["options"].get("weights"),
+                                                mining.get("property_prediction"))
+    result["steps"][0]["candidates"] = result["candidate_pool"]["reaction"] = union
+    for name in ("screening", "overall_ranking", "union"):
+        write_json(checkpoint.directory / f"{name}.json", mining[name])
+    update_saved_result(username, run_id, previous, result)
+    return result
 
 
 def run_task(run_id, ticket):
@@ -194,7 +276,8 @@ def run_task(run_id, ticket):
         checkpoint = Checkpoints(folder / "stages" / state["signature"])
         state["status"] = "running"
         write_json(folder / "status.json", state)
-        update_search_options(run_id, payload["options"])
+        if "structure_retry_user" not in state:
+            update_search_options(run_id, payload["options"])
         run_analysis(run_id, payload, checkpoint, state, folder / "status.json")
 
 
@@ -250,15 +333,21 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
     options = payload["options"]
     pending = None
     try:
-        if payload["prediction"] is not None:
+        if "structure_retry_user" in state:
+            result = retry_structure(run_id, state["structure_retry_user"], state, emit)
+        elif payload["prediction"] is not None:
             result = finish_prediction_review(payload["prediction"], structures=payload["structures"], emit=emit)
         else:
             search = {**options, "sync": False, "reaction_lookup_online": True,
                       "protein_lookup_online": True, "candidate_lookup_online": True, "manual_site_review": True}
             result = execute(**search, emit=emit, require_reaction_choices=True, sync_literature=QUERY_ONLY,
                              submitted_literature=payload["materials"], checkpoints=checkpoint)
-        finish_search(run_id, result=result, options=options)
-        update(status="completed", progress=100, message="分析完成，结果已保存", finished=time())
+        if "structure_retry_user" not in state:
+            finish_search(run_id, result=result, options=options)
+        if result_structure_pending(result):
+            update(status="structure_pending", progress=100, message="结果已保存，结构比对待补", finished=time())
+        else:
+            update(status="completed", progress=100, message="分析完成，结果已保存", finished=time())
     except (ReactionChoicesRequired, ReactionDetailsRequired) as error:
         pending = {"pending_reactions": error.steps}
     except LiteratureTextsRequired as error:

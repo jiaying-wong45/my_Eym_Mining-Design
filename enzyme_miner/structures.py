@@ -797,7 +797,7 @@ class StructureSearch:
                 model = find_coordinates(protein, mode, reference_sources=discovery, attempts=attempts)
                 return model, discovery, {"online": bool(mode), "attempts": attempts}
 
-            with ThreadPoolExecutor(max_workers=4 if self.sync == QUERY_ONLY and not local_only else 8) as pool:
+            with ThreadPoolExecutor(max_workers=8) as pool:
                 futures = {key: pool.submit(lookup, row) for key, row in jobs.items()}
                 if report:
                     for completed, future in enumerate(as_completed(futures.values()), cached + 1):

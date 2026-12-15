@@ -1,8 +1,10 @@
 import hashlib
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, Mock, patch
+from urllib.error import HTTPError, URLError
 
 from enzyme_miner.activity import pubchem_reactant
+from enzyme_miner.compatibility.inputs import pull_interactive
 from enzyme_miner.multichannel import plan_agent_target, frozen_annotation_retrieval
 from enzyme_miner.online_proteins import merge_reaction_candidates
 from enzyme_miner.reactions import match_catalog
@@ -11,6 +13,26 @@ from enzyme_miner.structures import StructureSearch
 
 
 class PublicFallbackTests(unittest.TestCase):
+    def test_direct_retry_does_not_reuse_the_proxy_tunnel(self):
+        url = "https://alphafold.ebi.ac.uk/api/prediction/P10249"
+        proxy = "http://proxy.example:3128"
+        for error in (URLError("proxy timed out"), HTTPError(url, 403, "proxy error", {}, None)):
+            def failed_through_proxy(request, **kwargs):
+                request.set_proxy("proxy.example:3128", "http")
+                raise error
+
+            proxy_opener = Mock(open=Mock(side_effect=failed_through_proxy))
+            direct_opener = MagicMock()
+            direct_opener.open.return_value.__enter__.return_value.read.return_value = b"[]"
+            with (self.subTest(error=error),
+                  patch("enzyme_miner.compatibility.inputs.direct_routes", {}),
+                  patch("enzyme_miner.compatibility.inputs.https_proxy", return_value=proxy),
+                  patch("enzyme_miner.compatibility.inputs.build_opener", side_effect=[proxy_opener, direct_opener])):
+                self.assertEqual(pull_interactive(url, "application/json")[0], b"[]")
+                request = direct_opener.open.call_args.args[0]
+                self.assertEqual(request.host, "alphafold.ebi.ac.uk")
+                self.assertIsNone(request._tunnel_host)
+
     def test_a_new_rhea_direction_uses_the_provider_mapping_and_orients_participants(self):
         master, forward, reverse, both = (900001, 900004, 900008, 900010)
         catalogue = {master: ("acetate = acetyl phosphate", "EC:2.7.2.1",
