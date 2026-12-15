@@ -274,17 +274,12 @@ def show_prediction_summary(step, proteins):
 def show_literature_sites(screen, *, manual=False):
     verified = []
     pending = []
-    lookups = []
+    references = []
     for entry in sorted(screen["references"], key=lambda item: item.get("reference_basis") != "structure"):
         metric = SITE_GOALS[entry["metric"]]
-        search = entry["literature"]
-        status = search["status"]
         identity = {"文献参考酶": f"{entry['seed']}（{entry['accession']}）",
                     "参考来源": REFERENCE_BASIS_LABELS.get(entry.get("reference_basis"), "历史记录"), "目标": metric}
-        lookups.append({**identity, "文献检索": (
-            f"{search.get('provider', '公开数据库')}返回 {len(search['papers'])} 条线索"
-            if status == "ok" else LITERATURE_STATUS_LABELS.get(status, status)
-        ), "核验位点数": len(entry["sites"])})
+        references.append({**identity, "核验位点数": len(entry["sites"])})
         for site in entry["sites"]:
             verified.append({
                 **identity,
@@ -299,8 +294,8 @@ def show_literature_sites(screen, *, manual=False):
                             "论文变体残基": site.get("reported_residue") or site.get("adverse") or "未注明",
                             "实验依据": chinese_site_evidence(site), "待核对原因": REVIEW_LABELS[site["review_status"]],
                             "论文": paper_url(site)})
-    if lookups:
-        st.dataframe(lookups, hide_index=True, height=min(306, 36 * (len(lookups) + 1)))
+    if references:
+        st.dataframe(references, hide_index=True, height=min(306, 36 * (len(references) + 1)))
     if verified:
         st.markdown("**已核验的参考位点**")
         st.dataframe(verified, hide_index=True, column_config={"论文": st.column_config.LinkColumn()})
