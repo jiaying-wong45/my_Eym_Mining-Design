@@ -204,12 +204,44 @@ def structure_checkpoint(run_id, state, mining):
     stage = (task_directory(run_id) / "stages" / state["signature"]).resolve()
     output = (ROOT / mining["artifact_directory"]).resolve()
     if output.parent != stage or not output.name.startswith("mining_"):
-        raise ValueError("已保存的结构工作目录与任务不一致。")
+        raise ValueError("已保存的工作目录与任务不一致。")
     checkpoint = Checkpoints(output)
     evidence = checkpoint.load("reference_evidence", identity=REFERENCE_EVIDENCE_VERSION)
     if not evidence or not evidence[2]:
-        raise ValueError("这份历史结果缺少已核验的示例酶记录，无法单独补跑结构。")
+        raise ValueError("这份历史结果缺少已核验的示例酶记录。")
     return checkpoint, evidence
+
+
+def recheck_saved_literature(username, run_id, mining_id, paper_key, *, text=None):
+    from .literature_review import pending_literature, validate_literature_text
+    from .residues import recheck_literature
+
+    saved = load_search(username, run_id)
+    previous = (saved or {}).get("result")
+    mining = (previous or {}).get("multichannel", {})
+    if not mining or mining["run_id"] != mining_id:
+        raise ValueError("请从历史记录重新打开这次挖酶结果。")
+    screening = mining.get("screening", {})
+    screen = (screening.get("literature_recheck") or {}).get("literature") or screening.get("literature")
+    papers = pending_literature(
+        [{"label": previous["target_reaction"], "literature_site_screen": screen}], allow_resubmission=True,
+    )
+    outstanding = {paper["key"]: paper for paper in papers}
+    if paper_key not in outstanding:
+        raise ValueError("请重新选择仍需补充材料的论文。")
+    materials = {paper_key: validate_literature_text(outstanding[paper_key], text)} if text is not None else None
+    state = task_status(run_id)
+    if state is None or not state.get("signature"):
+        raise ValueError("这份历史结果缺少已保存的反应与参考酶记录。")
+    _, (_, step, examples, _, _, _) = structure_checkpoint(run_id, state, mining)
+    if not step:
+        raise ValueError("这份历史结果缺少可用于核对论文的反应记录。")
+    reviewed = recheck_literature(step, examples, screen, {paper_key}, submitted=materials)
+    result = {**previous, "multichannel": {**mining, "screening": {**screening, "literature_recheck": {
+        **(screening.get("literature_recheck") or {}), "literature": reviewed,
+    }}}}
+    update_saved_result(username, run_id, previous, result)
+    return result
 
 
 def start_structure_retry(username, run_id):

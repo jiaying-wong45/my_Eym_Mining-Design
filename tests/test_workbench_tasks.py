@@ -17,6 +17,43 @@ from enzyme_miner.structures import StructureSearch
 
 
 class WorkbenchCheckpointTests(unittest.TestCase):
+    def test_saved_literature_submission_updates_only_selected_evidence(self):
+        options = {"request": "maltodextrin → glucose-1-phosphate"}
+        reaction = {"equation": options["request"]}
+        example = {"accession": "TESTPROT", "sequence": "AKDT", "name": "Example phosphorylase"}
+        paper = {"doi": "10.1234/model", "title": "Catalysis by the example phosphorylase",
+                 "accession": "TESTPROT", "status": "unavailable", "source": ""}
+        unrelated = {**paper, "doi": "10.1234/other", "title": "A separate paper"}
+        literature = {"references": [], "paper_review": [paper, unrelated]}
+        supplied = (f"{paper['title']}\nTESTPROT converts maltodextrin to glucose-1-phosphate. "
+                    "The measurements were repeated to confirm the product identity.")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with (patch.object(history, "HISTORY_DB", root / "history.sqlite3"),
+                  patch.object(workbench_tasks, "TASKS", root / "tasks"),
+                  patch.object(workbench_tasks, "ROOT", root),
+                  patch.object(workbench_tasks.subprocess, "Popen"),
+                  patch("enzyme_miner.agent.execute", side_effect=AssertionError("Retrieval must not run again"))):
+                run_id = history.save_search("owner", options, started=datetime.now(history.SHANGHAI))
+                workbench_tasks.start_task("owner", run_id, options=options)
+                state = workbench_tasks.task_status(run_id)
+                output = Path(state["artifact_directory"]) / "mining_fixture"
+                Checkpoints(output).save("reference_evidence", [None, reaction, [example], "database", literature, False],
+                                         identity=REFERENCE_EVIDENCE_VERSION)
+                result = {"workflow": "multichannel", "target_reaction": options["request"],
+                          "multichannel": {"run_id": "mining", "artifact_directory": output.relative_to(root).as_posix(),
+                                           "screening": {"literature": literature, "statuses": {"eligible": 1}},
+                                           "overall_ranking": {"ranking": [{"rank": 1}]}}}
+                history.finish_search(run_id, result=result)
+                updated = workbench_tasks.recheck_saved_literature("owner", run_id, "mining", "doi:10.1234/model",
+                                                                  text=supplied)
+                self.assertEqual(history.load_search("owner", run_id)["result"], updated)
+                reviews = updated["multichannel"]["screening"].pop("literature_recheck")["literature"]["paper_review"]
+                self.assertEqual(reviews[0]["provider"], "用户提交")
+                self.assertEqual(reviews[0]["status"], "site_missing")
+                self.assertEqual(reviews[1], unrelated)
+                self.assertEqual(updated, result)
+
     def test_structure_retry_reuses_predictions_and_updates_the_same_saved_task(self):
         options = {"request": "reaction fixture"}
         candidate = {"sequence_id": "seq", "accession": "candidate", "performance": {"tm": 53.0}}

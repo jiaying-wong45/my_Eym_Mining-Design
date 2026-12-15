@@ -8,7 +8,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlencode
 
-from .literature_review import PATENT_URL, online_literature_text, paper_ids, read_snapshot, review_counts, verify_papers
+from .literature_review import (
+    PATENT_URL, literature_key, online_literature_text, paper_ids, read_snapshot, review_counts, verify_papers,
+)
 from .seeds import UNIPROT_ID, align_to_seeds, passes_homology
 from .sources import EPMC, QUERY_ONLY, RAW, digest, fetch
 from .structures import AMINO_ACIDS, EXPERIMENTAL_PDB
@@ -435,6 +437,61 @@ def prepare_sites(step, goals, sync, *, reference_basis=None, advisory_only=Fals
         for paper in entry["literature"]["papers"]:
             paper.pop("abstract", None)
     return {"references": entries, "counts": {}, "paper_review": paper_review, "online": sync}
+
+
+def recheck_literature(step, examples, screen, selected_keys, *, submitted=None):
+    """Recheck selected papers against the saved reference sequences and reaction."""
+    references = {seed["accession"]: seed for seed in examples}
+    entries = screen["references"]
+    checked = {}
+    selected_rows = [row for row in screen["paper_review"] if literature_key(row) in selected_keys]
+    for accession in dict.fromkeys(row["accession"] for row in selected_rows):
+        if accession not in references:
+            raise ValueError(f"未找到参考酶 {accession} 的已保存序列。")
+        seed = references[accession]
+        if profile := verified_site_profile(step, seed):
+            seed = {**seed, "literature_names": profile.get("search_names", ())}
+        papers = [row for row in selected_rows if row["accession"] == accession]
+        citations = [paper for entry in entries if entry["accession"] == accession
+                     for paper in entry["database_papers"]]
+        cited_ids = {identity for citation in citations for identity in paper_ids(citation)}
+        cited_keys = {literature_key(citation) for citation in citations}
+        cited = [paper for paper in papers
+                 if cited_ids.intersection(paper_ids(paper)) or literature_key(paper) in cited_keys]
+        selected = {"sites": [], "database_papers": cited, "literature": {"papers": papers}}
+        for row in verify_papers(step, seed, [selected], False if submitted else QUERY_ONLY,
+                                 submitted=submitted, explicitly_selected=True):
+            if submitted and row.get("provider") != "用户提交":
+                continue
+            identity = set(paper_ids(row))
+            matches = [paper for paper in papers if literature_key(paper) == literature_key(row)
+                       or identity.intersection(paper_ids(paper))]
+            if len(matches) == 1:
+                existing, = matches
+                if not submitted and existing.get("source") and (
+                    not row.get("source") or existing.get("provider") == "用户提交" and row["source"] != "公开全文"
+                ):
+                    row = existing
+                checked[(accession, literature_key(existing))] = {**row, "rechecked": True}
+    expected = {(row["accession"], literature_key(row)) for row in selected_rows}
+    if not expected or checked.keys() != expected:
+        raise ValueError("补充材料与当前文献记录不一致，请重新选择论文。")
+    reviews = [checked.get((row["accession"], literature_key(row)), row) for row in screen["paper_review"]]
+    updated_entries = []
+    for entry in entries:
+        accession = entry["accession"]
+        sites = [site for site in entry["sites"] if (accession, site.get("supplement_key")) not in checked]
+        occupied = {site["position"] for site in sites}
+        for (reference, paper_key), paper in checked.items():
+            if reference != accession:
+                continue
+            for site in paper.get("verified_sites", ()):
+                if site["metric"] == entry["metric"] and site["position"] not in occupied:
+                    sites.append({**site, "mode": "contextual", "pmid": paper.get("pmid"), "doi": paper.get("doi"),
+                                  "supplement_key": paper_key})
+                    occupied.add(site["position"])
+        updated_entries.append({**entry, "sites": sites})
+    return {**screen, "paper_review": reviews, "references": updated_entries}
 
 
 def sites_by_reference(screen):

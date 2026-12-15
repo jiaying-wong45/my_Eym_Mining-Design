@@ -35,7 +35,7 @@ from enzyme_miner.review import (
 from enzyme_miner.sources import QUERY_ONLY, ROOT, write_json
 from enzyme_miner.workbench_tasks import (
     ACTIVE, RESUMABLE, estimate_completion, latest_task, past_completion_times, result_structure_pending,
-    start_structure_retry, start_task, submit_task, task_inputs, task_status,
+    recheck_saved_literature, start_structure_retry, start_task, submit_task, task_inputs, task_status,
 )
 from enzyme_miner.structures import MIN_COVERAGE, PDBE_STATUS_LABELS, full_length_structure_score
 from enzyme_miner.swiss import SWISS_STATUS_LABELS
@@ -331,7 +331,8 @@ def show_literature_sites(screen, *, manual=False):
     reviews = screen.get("paper_review") or []
     if screen.get("online") == QUERY_ONLY:
         reviews = [row for row in reviews
-                   if row["status"] not in {"reference_missing", "reaction_missing", "organism_only_lead"}]
+                   if row.get("rechecked") or row.get("provider") in {"J-STAGE", "用户提交"}
+                   or row["status"] not in {"reference_missing", "reaction_missing", "organism_only_lead"}]
     if reviews:
         reported = [
             {"参考酶": row["accession"], "参考位点": f"{site['reference']}{site['position']}",
@@ -348,7 +349,7 @@ def show_literature_sites(screen, *, manual=False):
              "来源": row.get("provider"), "反应方向": row.get("direction_check", "—"),
              "核验结论": REVIEW_LABELS[row["status"]], "原文链接": paper_url(row)}
             for row in reviews
-        ], hide_index=True, height=285, alt="逐篇核验参考酶、反应方向和关键位点的结果",
+        ], hide_index=True, height=min(285, 37 * (len(reviews) + 1)), alt="逐篇核验参考酶、反应方向和关键位点的结果",
             column_config={"原文链接": st.column_config.LinkColumn()})
     elif screen.get("online") != QUERY_ONLY and (papers := list(literature_links(screen))):
         st.markdown("**可查阅的文献线索**")
@@ -819,6 +820,8 @@ def show_multichannel(mining, *, username, options):
     if screen := recheck.get("literature") or screening.get("literature"):
         with st.expander("查看文献依据与关键位点", expanded=True):
             show_literature_sites(screen, manual=True)
+            show_saved_literature_choices(mining, screen, username,
+                                          mining["reaction"].get("equation") or options.get("request", "目标反应"))
     rows = [candidates[item["sequence_id"]] for item in entries]
     examples = submitted.get("examples") or reference_selection.get("proteins", ())
     show_mining_candidate_details(mining, rows, examples, literature=screen,
@@ -1379,6 +1382,53 @@ def uploaded_literature_text(upload):
     if not text:
         raise ValueError("PDF 没有可提取的文字，请粘贴摘要或正文段落。")
     return text
+
+
+def show_saved_literature_choices(mining, screen, username, reaction):
+    mining_id = mining["run_id"]
+    if (notice := st.session_state.get("literature_review_notice")) and notice[0] == mining_id:
+        st.session_state.pop("literature_review_notice")
+        st.success(notice[1])
+    papers = pending_literature([{"label": reaction, "literature_site_screen": screen}], allow_resubmission=True)
+    if not papers:
+        return
+    st.markdown("**补充文献**")
+    st.caption("优先自动重新查找。仍缺材料时，可以上传 PDF、TXT 或粘贴摘要和相关正文。")
+    owner, run_id = st.session_state.get("mining_task", (None, None))
+    if owner != username or run_id is None:
+        st.caption("从历史记录打开这次结果，即可重新查找或补充。")
+        return
+    by_key = {paper["key"]: paper for paper in papers}
+    paper_key = st.selectbox("选择要复核的论文", list(by_key), format_func=lambda key: by_key[key]["title"],
+                             key=f"literature_paper_{mining_id}")
+    automatic = st.button("自动重新查找", type="primary", key=f"literature_auto_{mining_id}")
+    with st.form(f"literature_supplement_{mining_id}_{paper_key}"):
+        text = st.text_area("粘贴摘要或正文", max_chars=SUBMISSION_LIMIT,
+                            help="请在开头保留论文标题或 DOI。")
+        upload = st.file_uploader("上传 PDF 或 TXT", type=["pdf", "txt"], max_upload_size=10)
+        submitted = st.form_submit_button("提交材料并核验")
+    if not (automatic or submitted):
+        return
+    try:
+        material = None
+        if submitted:
+            material = text.strip() or (uploaded_literature_text(upload) if upload else "")
+            if not material:
+                st.warning("请上传文件或粘贴摘要、正文。")
+                return
+        with st.spinner("正在自动查找论文并核验" if automatic else "正在核对补充材料"):
+            result = recheck_saved_literature(username, run_id, mining_id, paper_key, text=material)
+    except (OSError, sqlite3.Error, ValueError) as error:
+        st.error(str(error))
+        return
+    updated = result["multichannel"]["screening"]["literature_recheck"]["literature"]
+    outstanding = pending_literature([{"label": reaction, "literature_site_screen": updated}])
+    message = ("自动查找已结束。仍缺可核验文本，可以补充手头材料。"
+               if automatic and any(paper["key"] == paper_key for paper in outstanding)
+               else "文献核验已保存，更新后的结论见上表。")
+    st.session_state.mining_result = result
+    st.session_state.literature_review_notice = (mining_id, message)
+    st.rerun()
 
 
 def show_literature_choices(request):

@@ -8,7 +8,7 @@ from functools import lru_cache
 from html import unescape
 from html.parser import HTMLParser
 from io import BytesIO
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlsplit
 from xml.etree import ElementTree
 from zipfile import BadZipFile, ZipFile
 
@@ -428,11 +428,13 @@ def literature_key(paper):
     return "title:" + hashlib.sha256(title_key(paper.get("title")).encode()).hexdigest()
 
 
-def pending_literature(steps):
+def pending_literature(steps, *, allow_resubmission=False):
     papers = {}
     for step in steps:
         for row in (step.get("literature_site_screen") or {}).get("paper_review", ()):
-            if row["status"] not in MISSING_TEXT:
+            incomplete_submission = (allow_resubmission and row["status"] != "verified" and
+                                     (row.get("provider") == "用户提交" or row.get("source") == "期刊摘要"))
+            if row["status"] not in MISSING_TEXT and not incomplete_submission:
                 continue
             key = literature_key(row)
             entry = papers.setdefault(key, {**row, "key": key, "steps": [], "references": []})
@@ -506,6 +508,77 @@ def crossref_by_doi(doi, sync):
         except (ValueError, KeyError, TypeError, AttributeError):
             pass
     return {}
+
+
+class JStageArticle(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.fields = {}
+        self.abstract = []
+        self.abstract_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "meta" and (name := attributes.get("name")):
+            self.fields[name.casefold()] = attributes.get("content") or ""
+        if tag == "div":
+            if attributes.get("id") == "article-overiew-abstract-wrap":
+                self.abstract_depth = 1
+            elif self.abstract_depth:
+                self.abstract_depth += 1
+
+    def handle_endtag(self, tag):
+        if tag == "div" and self.abstract_depth:
+            self.abstract_depth -= 1
+
+    def handle_data(self, data):
+        if self.abstract_depth and data.strip():
+            self.abstract.append(data.strip())
+
+
+def jstage_text(doi, record, sync):
+    """Retrieve the publisher copy only after the landing page confirms the requested DOI."""
+    if sync != QUERY_ONLY:
+        return "", ""
+    try:
+        locator = (record.get("resource") or {}).get("primary") or {}
+        location = urlsplit(locator.get("URL") or "")
+    except (AttributeError, TypeError, ValueError):
+        return "", ""
+    if location.scheme not in {"http", "https"} or location.netloc not in {"jstage.jst.go.jp", "www.jstage.jst.go.jp"}:
+        return "", ""
+    match = re.fullmatch(r"(/article/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+)/_article"
+                         r"(?:/-char/[a-z]{2})?/?", location.path)
+    if match is None:
+        return "", ""
+    base = "https://www.jstage.jst.go.jp" + match[1]
+    key = hashlib.sha256(doi.encode()).hexdigest()[:20]
+    page = read_snapshot(f"site_review_jstage_{key}.html", base + "/_article/-char/en", sync)
+    if not page:
+        return "", ""
+    article = JStageArticle()
+    article.feed(page)
+    if article.fields.get("citation_doi", "").strip().casefold() != doi:
+        return "", ""
+    if "citation_fulltext_world_readable" in article.fields:
+        from .compatibility.inputs import pull
+
+        for suffix in ("/_pdf/-char/en", "/_pdf"):
+            try:
+                data, _ = pull(base + suffix, "application/pdf", timeout=12, retry_delays=(0,), max_bytes=10 * 1024 * 1024)
+                if not data.startswith(b"%PDF"):
+                    continue
+                from pypdf import PdfReader
+
+                pdf = PdfReader(BytesIO(data))
+                if not pdf.is_encrypted and len(pdf.pages) <= 60:
+                    body = "\n".join(page.extract_text() or "" for page in pdf.pages).strip()
+                    if len(body) >= 200:
+                        return body[:SUBMISSION_LIMIT], "公开全文"
+            except Exception:
+                continue
+    abstract = " ".join(article.abstract) or article.fields.get("abstract", "").strip()
+    return (abstract, "期刊摘要") if len(abstract) >= 80 else ("", "")
 
 
 def crossref_by_title(title, sync):
@@ -812,7 +885,7 @@ def inspect_text(text, seed, sides, *, cited, allow_omitted_product=False):
     return "site_missing"
 
 
-def verify_papers(step, seed, entries, sync, *, submitted=None):
+def verify_papers(step, seed, entries, sync, *, submitted=None, explicitly_selected=False):
     candidates = {}
     cited = set()
     verified = set()
@@ -871,7 +944,8 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
             for paper in group:
                 identifiers = paper_ids(paper)
                 title = title_key(paper.get("title"))
-                if (sync == QUERY_ONLY and (group is entry["database_papers"] or group is literature["papers"])
+                if (sync == QUERY_ONLY and not explicitly_selected
+                        and (group is entry["database_papers"] or group is literature["papers"])
                         and not explicit_citations.intersection(identifiers)
                         and not (submitted and literature_key(paper) in submitted)
                         and not relevant_literature_lead(paper, seed, sides)):
@@ -961,11 +1035,17 @@ def verify_papers(step, seed, entries, sync, *, submitted=None):
                 patent = number
                 title, abstract = document
                 source, provider = "专利摘要", "Google Patents"
-        if not (has_verified_evidence or abstract or body):
+        supplied = (submitted or {}).get(literature_key(paper))
+        if not (has_verified_evidence or abstract or body or supplied):
             identifier_doi = dict(paper_ids({"doi": doi})).get("doi")
             if sync == QUERY_ONLY and identifier_doi:
-                if text := crossref_by_doi(identifier_doi, sync).get("abstract"):
+                crossref = crossref_by_doi(identifier_doi, sync)
+                if text := crossref.get("abstract"):
                     abstract, source, provider = text, "摘要", "Crossref"
+                else:
+                    body, source = jstage_text(identifier_doi, crossref, sync)
+                    if body:
+                        provider = "J-STAGE"
             elif text := openalex_text(identifier_doi, sync):
                 abstract, source, provider = text, "索引文本", "OpenAlex"
             elif identifier_doi and (text := crossref_by_doi(identifier_doi, sync).get("abstract")):

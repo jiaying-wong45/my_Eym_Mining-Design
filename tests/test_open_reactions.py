@@ -1447,6 +1447,32 @@ class OpenReactionTests(unittest.TestCase):
         self.assertEqual((row["status"], row["provider"]), ("site_missing", "Europe PMC"))
         by_title.assert_called_once_with([], True)
 
+    def test_interactive_literature_reads_verified_publisher_abstract_before_asking_for_text(self):
+        from enzyme_miner.literature_review import verify_papers
+        from enzyme_miner.sources import QUERY_ONLY
+
+        doi = "10.1234/fixture"
+        paper = {"doi": doi, "title": "Catalysis by an example phosphorylase"}
+        entry = {"sites": [], "database_papers": [], "literature": {"papers": [paper]}}
+        seed = {"accession": "TESTPROT", "sequence": "AKDT", "name": "Phosphorylase"}
+        step = {"equation": "maltodextrin → glucose-1-phosphate"}
+        article_url = "http://www.jstage.jst.go.jp/article/fixture/1/2/3/_article"
+        crossref = {"resource": {"primary": {"URL": article_url}}}
+        abstract = ("TESTPROT converts maltodextrin to glucose-1-phosphate. "
+                    "The measurements were repeated to verify the identity of the product.")
+        for publisher_doi in (doi, "10.1234/unrelated"):
+            page = (f'<meta name="citation_doi" content="{publisher_doi}">'
+                    f'<div id="article-overiew-abstract-wrap"><div>{abstract}</div></div>')
+            with (self.subTest(publisher_doi=publisher_doi),
+                  patch("enzyme_miner.literature_review.article_records", return_value={}),
+                  patch("enzyme_miner.literature_review.pmc_links", return_value={}),
+                  patch("enzyme_miner.literature_review.crossref_by_doi", return_value=crossref),
+                  patch("enzyme_miner.literature_review.read_snapshot", return_value=page) as fetch_page):
+                row, = verify_papers(step, seed, [entry], QUERY_ONLY, explicitly_selected=True)
+                self.assertEqual(fetch_page.call_args.args[1], article_url.replace("http:", "https:") + "/-char/en")
+                self.assertEqual((row["status"], row["provider"]),
+                                 ("site_missing", "J-STAGE") if publisher_doi == doi else ("unavailable", ""))
+
     def test_interactive_literature_filters_irrelevant_search_results_and_reports_variants(self):
         from enzyme_miner.literature_review import verify_papers
         from enzyme_miner.sources import QUERY_ONLY
