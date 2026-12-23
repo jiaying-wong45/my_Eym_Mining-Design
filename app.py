@@ -13,7 +13,7 @@ import streamlit as st
 
 from tools.cci_job import project_path
 from tools.ezhit_gpu_config import DEFAULT_RUNTIME, public_key, save_profile
-from combination_view import show_combination_results, show_design_plan
+from combination_view import show_combination_results
 from enzyme_miner.checkpoints import input_signature
 from enzyme_miner.compound_names import review_compound_aliases
 from enzyme_miner.discovery import DISCOVERY_LABELS
@@ -45,7 +45,7 @@ from page_scrollbars import show_page_scrollbars
 PAGE_TITLE = "Eym-Mining Agent"
 ASSETS = Path(__file__).parent / "assets"
 RESULTS = ASSETS.parent / "results"
-VIEWS = {"task": "挖酶任务", "results": "候选结果", "design": "突变设计", "evidence": "证据与日志", "history": "历史记录"}
+VIEWS = {"task": "挖酶任务", "results": "候选结果", "evidence": "证据与日志", "history": "历史记录"}
 MINING_CHANNELS = {"annotation": "精确注释（Rhea / UniProt / NCBI）", "reaction_similarity": "相似反应（DRFP）",
                    "homology": "序列与家族（MMseqs2 / HMMER）", "ezhit": "模型检索（EzHit）"}
 
@@ -1735,8 +1735,10 @@ def set_view(view):
 
 st.set_page_config(page_title=PAGE_TITLE, page_icon=":material/biotech:", layout="wide", initial_sidebar_state="expanded")
 st.html(ASSETS / "workbench.css")
-if next_view := st.session_state.pop("workbench_next_view", None):
+if (next_view := st.session_state.pop("workbench_next_view", None)) in VIEWS:
     set_view(next_view)
+elif st.session_state.get("workbench_view") not in VIEWS:
+    set_view("task")
 result = st.session_state.get("mining_result")
 result_options = st.session_state.get("mining_options", {})
 run_number = st.session_state.get("combination_run", 0)
@@ -1908,9 +1910,6 @@ else:
                         result["candidate_pool"].get(step["id"], ()), screen,
                         key=f"{username}_{run_number}_{step['id']}",
                     )
-        elif view == "design":
-            show_design_plan(result, run_number)
-            st.button("返回候选结果", on_click=set_view, args=("results",), icon=":material/arrow_back:")
         else:
             show_evidence(result, run_number)
 

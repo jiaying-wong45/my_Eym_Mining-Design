@@ -1,6 +1,5 @@
-"""Streamlit combination results and draft design selections."""
+"""Streamlit combination results and supporting evidence."""
 
-from collections import Counter
 from itertools import islice
 from statistics import median
 
@@ -15,102 +14,12 @@ from enzyme_miner.structures import MIN_COVERAGE, MIN_TM_SCORE
 
 
 PAGE_SIZE = 50
-CHECK = "勾选"
 PREDICTION_COLUMNS = {
     "kcat": ("活性预测 kcat（s⁻¹）", ".4g"),
     "solubility": ("可溶性预测（%）", ".1%"),
     "tm": ("热稳定性预测 Tm（°C）", ".2f"),
 }
 PREDICTION_UNITS = {"kcat": " s⁻¹", "solubility": "", "tm": " °C"}
-
-
-def selection_state(prefix):
-    return st.session_state.setdefault(
-        f"{prefix}_selection", {"all": (), "included": set(), "excluded": set(), "revision": 0},
-    )
-
-
-def in_selected_scope(state, pair):
-    return bool(state["all"]) and all(
-        accession in pool for accession, pool in zip(pair, state["all"], strict=True)
-    )
-
-
-def update_selection(state, pairs, editor_key):
-    for index, edit in st.session_state[editor_key]["edited_rows"].items():
-        if CHECK in edit:
-            pair = pairs[int(index)]
-            if in_selected_scope(state, pair):
-                change = state["excluded"].discard if edit[CHECK] else state["excluded"].add
-            else:
-                change = state["included"].add if edit[CHECK] else state["included"].discard
-            change(pair)
-    state["revision"] += 1
-
-
-def selected_proteins(state):
-    picked = {accession for pair in state["included"] for accession in pair}
-    pool_sizes = [len(pool) for pool in state["all"]]
-    total = combination_count(state["all"])
-    if total:
-        excluded_counts = Counter((group, accession) for pair in state["excluded"]
-                                  for group, accession in enumerate(pair))
-        for group, pool in enumerate(state["all"]):
-            combinations_per_protein = total // pool_sizes[group]
-            picked.update(accession for accession in pool
-                          if excluded_counts[group, accession] < combinations_per_protein)
-    return picked
-
-
-def show_design_entry(prefix, state, evidence):
-    selected = sorted(selected_proteins(state).intersection(evidence))
-
-    def continue_to_design():
-        if st.session_state.get(f"{prefix}_design_targets") != selected:
-            st.session_state[f"{prefix}_design_targets"] = selected
-            st.session_state[f"{prefix}_plan_targets"] = selected
-        st.session_state.workbench_next_view = "design"
-
-    with st.container(horizontal=True, vertical_alignment="center"):
-        st.button("需要进行下一步突变,请继续", disabled=not selected, key=f"{prefix}_design_button",
-                  on_click=continue_to_design, icon=":material/arrow_forward:")
-        st.caption(f"已勾选 {len(selected)} 个不同的蛋白" if selected else "勾选表格中的结果后可继续制定突变计划。")
-
-
-def show_design_plan(result, run_number):
-    prefix = f"combination_{run_number}"
-    evidence = {row["accession"]: row for rows in result["candidate_pool"].values() for row in rows}
-    targets = [accession for accession in st.session_state.get(f"{prefix}_design_targets", ())
-               if accession in evidence]
-    plan = result.get("mutation_design_plan")
-    order_text = {1: "单点突变", 2: "二点突变", 3: "三点突变"}
-    if targets:
-        target_key = f"{prefix}_plan_targets"
-        with st.form(f"{prefix}_plan"):
-            st.markdown("**突变设计计划**")
-            st.caption(f"已带入 {len(targets)} 个蛋白。设计模型待接入，当前可以记录设计目标和阶段。")
-            proteins = st.multiselect(
-                "选定要设计的蛋白", targets, key=target_key,
-                default=targets if target_key not in st.session_state else None,
-                format_func=lambda accession: f"{accession} · {evidence[accession]['name']}", persist_state="session",
-            )
-            goal = st.selectbox("突变设计的主要目标", ("三者综合", "活性", "可溶性", "热稳定性"),
-                                key=f"{prefix}_plan_goal", persist_state="session")
-            order = st.selectbox("计划执行到的阶段", tuple(order_text), format_func=order_text.__getitem__,
-                                 key=f"{prefix}_plan_order", persist_state="session")
-            if st.form_submit_button("记录设计计划", type="primary"):
-                if proteins:
-                    plan = result["mutation_design_plan"] = {
-                        "accessions": proteins, "goal": goal,
-                        "stages": [{"order": n, "status": "awaiting_model"} for n in range(1, order + 1)],
-                    }
-                else:
-                    st.warning("请至少选择一个蛋白。")
-    elif not plan:
-        st.info("在候选结果的表格里勾选，再点击「需要进行下一步突变,请继续」。")
-    if plan:
-        stages = " → ".join(order_text[item["order"]] for item in plan["stages"])
-        st.success(f"已记录 {len(plan['accessions'])} 个蛋白的设计计划。{plan['goal']} · {stages}。")
 
 
 def structure_coverage(protein):
@@ -185,7 +94,6 @@ def show_combination_results(result, run_number, show_details):
     ]
     baselines = [prediction_medians([rows[member["accession"]] for member in group["members"]])
                  for group, rows in zip(groups, per_group, strict=True)]
-    evidence = {accession: row for rows in per_group for accession, row in rows.items()}
     st.subheader("酶组合排序" if multiple_members else "候选酶排序")
     st.caption(f"本次检索并去冗余后共 {ranking['count']:,} 项。" +
                ("组合得分用于筛选，联合表现仍待实测。" if multiple_members else "综合分用于筛选候选酶。"))
@@ -267,26 +175,14 @@ def show_combination_results(result, run_number, show_details):
                       if (not chosen or row["accession"] in chosen)
                       and rows[row["accession"]]["evidence"] in grades
                       and (not require_structure or row["scores"]["structure"] is not None)])
-    state = selection_state(prefix)
     count = combination_count(pools)
     if not count:
         st.info("当前筛选条件下没有匹配结果。")
-        show_design_entry(prefix, state, evidence)
         return
 
     page_count = (count - 1) // PAGE_SIZE + 1
     page = min(st.session_state.get(page_key, 0), page_count - 1)
     with st.container(horizontal=True, vertical_alignment="center"):
-        if st.button("全选当前筛选结果", key=f"{prefix}_all"):
-            state["all"] = tuple(frozenset(row["accession"] for row in pool) for pool in pools)
-            state["included"].clear()
-            state["excluded"].clear()
-            state["revision"] += 1
-        if st.button("清空勾选", key=f"{prefix}_clear"):
-            state["all"] = ()
-            state["included"].clear()
-            state["excluded"].clear()
-            state["revision"] += 1
         if st.button("上一页", disabled=page == 0, key=f"{prefix}_prev"):
             page -= 1
         if st.button("下一页", disabled=page + 1 == page_count, key=f"{prefix}_next"):
@@ -315,7 +211,6 @@ def show_combination_results(result, run_number, show_details):
         if intermediates:
             summary = f"经{'、'.join(intermediates)}衔接。{summary}"
         table.append({
-            CHECK: (pair in state["included"] or (in_selected_scope(state, pair) and pair not in state["excluded"])),
             "排名": start + index,
             **{f"成员 {number}": accession for number, accession in enumerate(pair, 1)},
             "综合分": round(row["score"] * 100, 3),
@@ -328,12 +223,9 @@ def show_combination_results(result, run_number, show_details):
             "目标反应证据": " / ".join(grade_labels[protein["evidence"]] for protein in proteins),
             reason_label: summary + "。",
         })
-    editor_key = f"{prefix}_table_{state['revision']}"
-    st.data_editor(
+    st.dataframe(
         table, hide_index=True, height=420,
-        disabled=[column for column in table[0] if column != CHECK],
         column_config={
-            CHECK: st.column_config.CheckboxColumn("勾选", default=False, pinned=True),
             "排名": st.column_config.NumberColumn(pinned=True),
             "结构覆盖率": st.column_config.TextColumn(
                 help="每步用参与结构比对的候选酶残基数除以该候选酶的完整序列长度。"
@@ -345,10 +237,8 @@ def show_combination_results(result, run_number, show_details):
             "目标反应证据": st.column_config.TextColumn(width="large", help="按成员顺序显示实验与数据库证据。"),
             reason_label: st.column_config.TextColumn(width=570, help=f"打开「{evidence_label}」可按成员查看原始预测值的对比。"),
         },
-        key=editor_key, on_change=update_selection, args=(state, pairs, editor_key),
-        alt="按综合分排序并可勾选的候选酶组合" if multiple_members else "按综合分排序并可勾选的候选酶",
+        alt="按综合分排序的候选酶组合" if multiple_members else "按综合分排序的候选酶",
     )
-    show_design_entry(prefix, state, evidence)
     labels = {" + ".join(pair): pair for pair in pairs}
     if detail := st.selectbox(evidence_label, tuple(labels), index=None, key=f"{prefix}_details",
                               help="选择当前页的一条结果，查看性能对比和资料来源。"):
