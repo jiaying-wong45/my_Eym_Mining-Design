@@ -18,12 +18,17 @@ BRANCH = "refs/heads/main"
 ATTRIBUTES = b"* -text -filter !working-tree-encoding\n"
 
 
-def git(repo, *args, data=None, env=None):
-    result = subprocess.run(
-        ["git", "-c", f"safe.directory={repo.as_posix()}", "-c", "core.fsmonitor=false",
-         "-c", "core.longpaths=true", *args],
-        cwd=repo, input=data, capture_output=True, env=env, timeout=300,
-    )
+def git(repo, *args, data=None, env=None, proxy=None, allow_unset=False):
+    command = ["git", "-c", f"safe.directory={repo.as_posix()}", "-c", "core.fsmonitor=false",
+               "-c", "core.longpaths=true"]
+    if proxy is not None:
+        command.extend(("-c", f"http.proxy={proxy}"))
+    try:
+        result = subprocess.run([*command, *args], cwd=repo, input=data, capture_output=True, env=env, timeout=300)
+    except subprocess.TimeoutExpired:
+        raise OSError(f"git {args[0]} timed out") from None
+    if allow_unset and result.returncode == 1:
+        return None
     if result.returncode:
         raise OSError(f"git {args[0]}: {result.stderr.decode('utf-8', 'replace').strip()}")
     return result.stdout.decode("utf-8", "replace").strip()
@@ -65,6 +70,8 @@ def publish_results(root, target, folder, task, options, *, authorized_origins=A
     origin = git(source_repo, "remote", "get-url", "origin")
     if origin not in authorized_origins:
         raise ValueError("The publication checkout's origin does not match the authorized GitHub repository")
+    proxy = (git(source_repo, "config", "--get", "remote.origin.proxy", allow_unset=True)
+             if origin.startswith("https://") else None)
     destination = relative_path(options.get("directory", f"results/runs/{task}"))
     if len(destination.parts) < 2 or destination.parts[0] != "results":
         raise ValueError("The publication directory must be inside results/")
@@ -87,9 +94,18 @@ def publish_results(root, target, folder, task, options, *, authorized_origins=A
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
     with TemporaryDirectory(prefix="publish-", dir=folder.parent) as temp:
         clone = Path(temp) / "repo"
-        git(folder, "clone", "--quiet", "--no-checkout", "--single-branch", "--no-tags",
-            "--branch", "main", "--depth", "1", "--reference-if-able", str(source_repo),
-            "--", origin, str(clone), env=env)
+        clone_args = ("clone", "--quiet", "--no-checkout", "--single-branch", "--no-tags",
+                      "--branch", "main", "--depth", "1", "--reference-if-able", str(source_repo), "--", origin)
+        try:
+            git(folder, *clone_args, str(clone), env=env, proxy=proxy)
+        except OSError as error:
+            if not proxy or not any(reason in str(error).casefold() for reason in (
+                "connection", "timed out", "failed to connect", "could not resolve", "empty reply", "early eof",
+            )):
+                raise
+            clone = Path(temp) / "direct"
+            proxy = ""
+            git(folder, *clone_args, str(clone), env=env, proxy=proxy)
         base = git(clone, "rev-parse", "HEAD")
         tree_before = git(clone, "rev-parse", "HEAD^{tree}")
         git(clone, "read-tree", base)
@@ -107,8 +123,8 @@ def publish_results(root, target, folder, task, options, *, authorized_origins=A
             email = git(source_repo, "config", "--get", "user.email")
             commit = git(clone, "-c", f"user.name={name}", "-c", f"user.email={email}",
                          "commit-tree", tree, "-p", base, "-m", f"Publish verified project results {task[:12]}")
-            git(clone, "push", "origin", f"{commit}:{BRANCH}", env=env)
-        observed = git(clone, "ls-remote", "--exit-code", "origin", BRANCH, env=env).split()[0]
+            git(clone, "push", "origin", f"{commit}:{BRANCH}", env=env, proxy=proxy)
+        observed = git(clone, "ls-remote", "--exit-code", "origin", BRANCH, env=env, proxy=proxy).split()[0]
         if observed != commit:
             raise OSError("The GitHub branch moved during publication. Rerun to verify against the latest branch.")
     return {"commit": commit, "directory": destination.as_posix(),

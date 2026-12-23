@@ -14,10 +14,38 @@ from unittest.mock import MagicMock, patch
 
 from enzyme_miner import ezhit_remote, multichannel
 from enzyme_miner.sources import write_json
-from tools import cci_job
+from tools import cci_job, publish_job_results
 
 
 class CciConnectionTests(unittest.TestCase):
+    def test_publication_reuses_checkout_proxy_and_retries_a_reset_directly(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "output"
+            output.mkdir()
+            (output / "results.json").write_text("{}", encoding="utf-8")
+            job = root / "job"
+            job.mkdir()
+            network_calls = []
+
+            def git(repo, *args, proxy=None, **options):
+                command = "commit-tree" if "commit-tree" in args else args[0]
+                if command in {"clone", "push", "ls-remote"}:
+                    network_calls.append((command, proxy))
+                if command == "clone" and proxy:
+                    raise OSError("git clone: Recv failure: Connection was reset")
+                if command == "config" and args[-1] == "remote.origin.proxy":
+                    return "http://127.0.0.1:7897"
+                return {"remote": publish_job_results.ORIGIN, "rev-parse": "base", "hash-object": "object",
+                        "write-tree": "new-tree", "config": "author", "commit-tree": "new-commit",
+                        "ls-remote": "new-commit\trefs/heads/main"}.get(command, "")
+
+            with patch.object(publish_job_results, "git", side_effect=git):
+                result = publish_job_results.publish_results(root, output, job, "example", {})
+            self.assertEqual(result["commit"], "new-commit")
+            self.assertEqual(network_calls, [("clone", "http://127.0.0.1:7897"), ("clone", ""),
+                                             ("push", ""), ("ls-remote", "")])
+
     def test_ezhit_cci_resume_preserves_cross_library_score_inputs(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

@@ -34,6 +34,9 @@ class WorkbenchCheckpointTests(unittest.TestCase):
 
                     def execute(**options):
                         checkpoint.save("fixture", "saved stage")
+                        if not keep_progress:
+                            nested = checkpoint.section("batches").section("x" * 100).section("y" * 50)
+                            nested.save("fixture", "deep stage")
                         self.assertFalse(workbench_tasks.request_task_stop("other", run_id, ticket=ticket,
                                                                           keep_progress=keep_progress))
                         self.assertFalse(workbench_tasks.request_task_stop("owner", run_id, ticket="0" * 32,
@@ -179,11 +182,15 @@ class WorkbenchCheckpointTests(unittest.TestCase):
     def test_deep_prediction_batch_checkpoint_is_atomic_on_windows(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            deep = root / ("x" * (230 - len(str(root)) - 1))
+            deep = root / ("x" * (244 - len(str(root)) - 1))
             checkpoint = Checkpoints(deep)
-            checkpoint.save("batch_1", [[0, 1.0, None]])
-            self.assertEqual(checkpoint.load("batch_1"), [[0, 1.0, None]])
-            self.assertEqual(sorted(path.name for path in deep.iterdir()), ["batch_1.json", "batch_1.sha256.json"])
+            self.assertGreaterEqual(len(str(deep / "batch_1.sha256.json")), 260)
+            try:
+                checkpoint.save("batch_1", [[0, 1.0, None]])
+                self.assertEqual(checkpoint.load("batch_1"), [[0, 1.0, None]])
+                self.assertEqual(sorted(path.name for path in deep.iterdir()), ["batch_1.json", "batch_1.sha256.json"])
+            finally:
+                checkpoint._path("batch_1").with_suffix(".sha256.json").unlink(missing_ok=True)
 
     def test_progress_can_be_saved_while_a_windows_reader_releases_the_file(self):
         from enzyme_miner import sources

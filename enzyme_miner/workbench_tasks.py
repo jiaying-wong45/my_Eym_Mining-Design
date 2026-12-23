@@ -18,7 +18,7 @@ from uuid import uuid4
 
 from tools.cci_job import JobStopped, WORKBENCH_STOP_FILE, lock, project_path
 
-from .checkpoints import Checkpoints, input_signature
+from .checkpoints import Checkpoints, input_signature, windows_extended_path
 from .compound_names import matching_compound_aliases
 from .history import (
     confirmed_compound_aliases, finish_search, load_search, recent_search_ids, save_search, update_saved_result,
@@ -115,7 +115,7 @@ def finish_task_stop(folder, state, stop):
         if folder.resolve().parent != TASKS.resolve() or stages.resolve() != folder.resolve() / "stages":
             raise ValueError("任务检查点目录超出了当前任务范围。")
         if stages.is_dir():
-            shutil.rmtree(stages)
+            shutil.rmtree(windows_extended_path(stages))
         update_search_options(int(folder.name), task_inputs(int(folder.name))["options"])
         state = {key: state[key] for key in ("ticket", "signature", "started")}
         state.update(status="cancelled", progress=0, message="已停止，本次检查点已清除")

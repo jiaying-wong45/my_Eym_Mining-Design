@@ -1,13 +1,26 @@
 """Small, verified checkpoints within one analysis workspace."""
 
 import json
+import os
 from hashlib import sha256
+from pathlib import Path
 
 from .sources import digest, write_json
 
 
 def input_signature(value):
     return sha256(json.dumps(value, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
+def windows_extended_path(path):
+    if os.name != "nt":
+        return path
+    absolute = os.path.abspath(path)
+    if absolute.startswith(("\\\\?\\", "\\\\.\\")):
+        return Path(absolute)
+    if absolute.startswith("\\\\"):
+        return Path("\\\\?\\UNC\\" + absolute[2:])
+    return Path("\\\\?\\" + absolute)
 
 
 class Checkpoints:
@@ -17,8 +30,11 @@ class Checkpoints:
     def section(self, name):
         return Checkpoints(self.directory / name)
 
+    def _path(self, name):
+        return windows_extended_path(self.directory / f"{name}.json")
+
     def load(self, name, *, identity=None):
-        path = self.directory / f"{name}.json"
+        path = self._path(name)
         try:
             receipt = json.loads(path.with_suffix(".sha256.json").read_text(encoding="utf-8"))
             if receipt["identity"] == identity and digest(path) == receipt["sha256"]:
@@ -28,7 +44,7 @@ class Checkpoints:
         return None
 
     def save(self, name, value, *, identity=None):
-        path = self.directory / f"{name}.json"
+        path = self._path(name)
         write_json(path, value)
         write_json(path.with_suffix(".sha256.json"), {"identity": identity, "sha256": digest(path)})
         return value
