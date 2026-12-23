@@ -71,6 +71,8 @@ CPU 基线使用 Extra Trees 与轻量蛋白特征。可选的 ESM-2 模式需�
 
 在 Windows 资源管理器双击 `Start-Agent.cmd` 可打开使用 CCI 的工作台。启动脚本先核对本机 SSH 别名，即使 CCI 尚未开机也可以打开页面。提交任务时，工作台会重新检查 CCI 和 GPU。若当前会话缺少 SSH 配置或认证，任务保留进度，重新打开工作台后可以继续原任务。在 Codex 中打开支持 CCI 的工作台时，使用平台审批的执行入口启动同一脚本。
 
+在有权读取 CCI SSH 配置的 Windows 会话运行 `python tools/network_watch.py`，可在 [本机网络状态](http://127.0.0.1:8767/) 查看 CCI、工作台、GitHub、UniProt 和 Rhea 的连通性。常规检查间隔为 60 秒，发现服务不可用时每 15 秒复查。`--once` 可单次检查并生成 `logs/network-health.json`。
+
 在项目目录运行启动脚本。首次启动会创建独立的 `.venv-agent`，自动安装并核验默认依赖。之后复用该环境，依赖清单变化或运行库缺失时自动检查并补装。以下命令共用该运行环境。
 
     python run_agent.py

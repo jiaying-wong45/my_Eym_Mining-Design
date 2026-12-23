@@ -20,3 +20,4 @@ __pycache__/
 *.part
 *.headers
 /.cci-jobs/
+/logs/network-health.json
