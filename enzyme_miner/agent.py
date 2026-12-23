@@ -266,6 +266,75 @@ def interpret(request):
     return reaction, weights, int(top[1]) if top else None
 
 
+def is_cascade_request(request):
+    try:
+        reaction, _, _ = interpret(request)
+        return bool(chain_equations(reaction))
+    except ValueError:
+        return False
+
+
+def execute_cascade_plan(plan, request, weights, limit, options, references, record, trace, checkpoints):
+    from .cascade_analysis import run_cascade, step_checkpoint
+
+    case, steps, _ = plan
+    if references:
+        attach_seeds(case, steps, references, options["sync"], record,
+                     protein_lookup_online=options["protein_lookup_online"])
+    pending = []
+    for step in steps:
+        if step.get("resolution_error") and step["role"] != "chemical":
+            item = reaction_detail(step["id"], step.get("input_equation", step["equation"]), step["resolution_error"], trace)
+            item.update(label=step["label"], choices=step.get("reaction_choices", ()), cascade_step=True,
+                        excluded=step.get("excluded_reaction_directions", ()))
+            pending.append(item)
+
+    def analyze(step):
+        step_position = steps.index(step)
+        identifier = step.get("rhea_direction_id") or step.get("selected_reaction")
+        if not identifier and step.get("rhea_url"):
+            identifier = step["rhea_url"].rsplit("/", 1)[-1]
+        identifier = int(identifier) if str(identifier).isdigit() else None
+        child_checkpoint = step_checkpoint(checkpoints, step, options)
+        if child_checkpoint is not None:
+            if cached := child_checkpoint.load("step_result"):
+                return cached
+
+        def child_emit(event):
+            fields = {**event}
+            tool, status = fields.pop("tool"), fields.pop("status")
+            if tool == "run_progress":
+                span = 78 / len(steps)
+                fields["progress"] = round(12 + span * (step_position + fields["progress"] / 100))
+                fields["message"] = f"{step['label']} · {fields['message']}"
+            record(tool, status, **fields)
+
+        resolved = (step.get("source_case", case), [deepcopy(step)],
+                    "literature_match" if step.get("doi") else "rhea_match")
+        arguments = {**options, "emit": child_emit, "checkpoints": child_checkpoint,
+                     "_resolved_analysis": resolved}
+        report = None
+        if identifier:
+            try:
+                step_examples = ",".join(protein["accession"] for protein in step.get("seed_records", ()))
+                report = execute(step["equation"], workflow="auto", confirmed_rhea=identifier,
+                                 seed_examples=step_examples, **arguments)
+            except (ReactionNotFound, ReactionChoicesRequired):
+                record("cascade_step", "fallback", step=step["id"], label=step["label"])
+        if report is None:
+            # The single-reaction analysis consumes the same confirmed reaction and its literature evidence.
+            report = execute(step["equation"], workflow="analysis", **{**arguments, "r7_reranker": None})
+        mining = report.get("multichannel")
+        complete = (mining["complete"] and bool(mining["overall_ranking"]["ranking"]) if mining is not None
+                    else any(report["candidate_pool"].values()))
+        if child_checkpoint is not None and complete:
+            child_checkpoint.save("step_result", report)
+        return report
+
+    result = run_cascade(plan, request, weights, limit, pending, analyze, emit=record, checkpoints=checkpoints)
+    return {**result, "request": request, "tool_trace": trace}
+
+
 def resolve_nucleotide_seed(identifier, sync, record):
     accession = identifier.upper()
     path, job = nucleotide_feature_job(accession)
@@ -913,7 +982,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             require_prediction_review=False, workflow="auto", r7_reranker=None, confirmed_rhea=None,
             reaction_lookup_online=None, reaction_structure=None, allow_partial_structure=False,
             protein_lookup_online=True, candidate_lookup_online=None, checkpoints=None, compound_aliases=None,
-            manual_site_review=False):
+            manual_site_review=False, _resolved_analysis=None):
     if workflow not in {"auto", "multichannel", "analysis"}:
         raise ValueError("未知工作流。请选择 auto、multichannel 或 analysis。")
     if r7_reranker not in {None, "r7"} and (workflow == "analysis" or (workflow == "auto" and reaction_choices)):
@@ -928,7 +997,9 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
     alias_options = {"compound_aliases": compound_aliases} if compound_aliases else {}
     retrieval_trace = []
     attempted_resolutions = {}
-    if workflow != "analysis" and (workflow == "multichannel" or not reaction_choices):
+    cascade_requested = (workflow == "auto" and confirmed_rhea is None and measurements is None
+                         and not reaction_structure and is_cascade_request(request))
+    if not cascade_requested and workflow != "analysis" and (workflow == "multichannel" or not reaction_choices):
         from .mining_ranking import DEFAULT_R7_RERANKER
         from .multichannel import execute_multichannel
 
@@ -1074,7 +1145,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
         pause_for_literature([step])
         return screen
 
-    saved_plan = checkpoints.load("analysis_plan") if checkpoints is not None else None
+    saved_plan = checkpoints.load("analysis_plan") if checkpoints is not None and not cascade_requested else None
     if saved_plan is not None:
         plan = saved_plan["plan"]
         key, steps, route = plan
@@ -1086,8 +1157,9 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             if reaction in attempted_resolutions:
                 trace.extend(retrieval_trace)
                 raise attempted_resolutions[reaction]
-            plan = resolve_with_refresh(reaction, lookup_online, record, confirm_reaction=require_reaction_choices,
-                                        query_only=not sync, **alias_options)
+            plan = _resolved_analysis or resolve_with_refresh(
+                reaction, lookup_online, record, confirm_reaction=require_reaction_choices,
+                query_only=not sync, **alias_options)
         except ValueError as error:
             if not isinstance(error, (ReactionNotFound, ReactionAmbiguous)):
                 if require_reaction_choices:
@@ -1141,6 +1213,18 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                 and not (references or require_reaction_choices or reaction_choices)):
             raise ambiguity
         record("resolve_reaction", "ok", route=route, steps=[step["id"] for step in steps])
+        if cascade_requested and route == "explicit_chain":
+            top_k = limit if limit is not None else inferred_limit if inferred_limit is not None else 10
+            if not 1 <= top_k <= 30 or not 0.8 <= threshold <= 1:
+                raise ValueError("候选上限须为 1–30，序列相似性阈值须为 0.80–1.00。")
+            options = {"limit": limit, "threshold": threshold, "species": species, "weights": requested,
+                       "sync": sync,
+                       "exploratory_models": exploratory_models is not False, "expression_host": expression_host,
+                       "sync_literature": sync_literature, "submitted_literature": submitted_literature,
+                       "skip_literature": skip_literature, "r7_reranker": r7_reranker,
+                       "reaction_lookup_online": lookup_online, "candidate_lookup_online": candidate_lookup_online,
+                       "protein_lookup_online": protein_lookup_online, "manual_site_review": manual_site_review}
+            return execute_cascade_plan(plan, request, requested, top_k, options, references, record, trace, checkpoints)
         if require_reaction_choices:
             undecided = [{"step": step["id"], "label": step["label"], "equation": step["equation"],
                           "choices": step["reaction_choices"], "excluded": step.get("excluded_reaction_directions", ())}
@@ -1152,7 +1236,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             if unresolved:
                 raise ReactionDetailsRequired(NO_REACTION_CONFIRMATION, unresolved)
         advance(12, "核对参考酶和公开文献")
-        if sync:
+        if sync or (_resolved_analysis is not None and protein_lookup_online):
             with ThreadPoolExecutor(max_workers=3) as pool:
                 for row in pool.map(lambda job: fetch(*job), literature_sequence_jobs(steps)):
                     report_download(row)

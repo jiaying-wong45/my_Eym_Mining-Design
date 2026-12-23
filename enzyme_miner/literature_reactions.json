@@ -1,5 +1,24 @@
 [
   {
+    "key": "literature_cellobiose_hydrolysis",
+    "label": "纤维二糖水解生成 D-葡萄糖",
+    "equation": "D-cellobiose + H2O -> beta-D-glucose + D-glucose",
+    "aliases": [],
+    "lookup": ["3.2.1.21"],
+    "rhea_reference": 30680,
+    "doi": "10.1186/s13068-016-0509-y",
+    "experiments": [
+      {
+        "accession": "E4Q361",
+        "name": "CoGH1A",
+        "organism": "Caldicellulosiruptor owensensis",
+        "sequence_database": "uniprot",
+        "family_ec": "3.2.1.21",
+        "evidence_note": "Peng 等对 CoGH1A 以纤维二糖为底物进行检测，以 HPLC 测得释放的葡萄糖。实验方法与动力学表 3 可核对。"
+      }
+    ]
+  },
+  {
     "key": "literature_maltodextrin_phosphorolysis",
     "label": "麦芽糊精磷酸解生成 α-D-葡萄糖-1-磷酸",
     "equation": "[(1->4)-alpha-D-glucosyl](n) + phosphate -> [(1->4)-alpha-D-glucosyl](n-1) + alpha-D-glucose 1-phosphate",
@@ -260,6 +279,30 @@
         "organism": "Frankia alni ACN14a",
         "family_ec": null,
         "evidence_note": "Mattay 与 Hüttel 在体外验证 PiFa 对 L-哌啶酸的羟化。Zhang 等在图 6 核对了顺式-3-羟化注释及 GenBank 编号。"
+      }
+    ]
+  },
+  {
+    "key": "literature_r_danshensu_reduction",
+    "label": "3,4-二羟基苯丙酮酸还原为 (R)-丹参素",
+    "equation": "3-(3,4-dihydroxyphenyl)pyruvate + NADH + H(+) -> (R)-danshensu + NAD(+)",
+    "aliases": [
+      "3,4-dihydroxyphenylpyruvate + NADH + H(+) -> (R)-danshensu + NAD(+)",
+      "3,4-dihydroxyphenylpyruvate -> (R)-danshensu",
+      "3-(3,4-dihydroxyphenyl)pyruvate -> (R)-danshensu"
+    ],
+    "lookup": [],
+    "terms": ["D-isomer-specific 2-hydroxyacid dehydrogenase"],
+    "sequence_snapshot": "literature_r_danshensu_reference.fasta",
+    "sequence_accessions": ["KRL27985.1"],
+    "doi": "10.1021/acssynbio.2c00552",
+    "experiments": [
+      {
+        "accession": "KRL27985.1",
+        "name": "LfD2-HDH",
+        "organism": "Lactobacillus frumenti DSM 13145",
+        "family_ec": null,
+        "evidence_note": "Han 等的三酶级联研究及补充表 S1 报告了该来源酶对目标中间体的 NADH 依赖还原。"
       }
     ]
   },

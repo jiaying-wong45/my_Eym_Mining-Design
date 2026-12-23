@@ -69,6 +69,12 @@ def main():
                 protein_lookup_online=args.protein_lookup_online,
             )
             run_name = result["case"]
+            if result.get("workflow") == "cascade":
+                write_json(args.out / run_name / "result.json", result)
+                pending = len(result["cascade"]["pending_reactions"])
+                print(f"{run_name}: {len(result['steps'])} 步，{pending} 步待确认，"
+                      f"{len(result['combination_ranking']['top_combinations'])} 个 Top-K 组合", flush=True)
+                continue
             if result.get("workflow") == "multichannel":
                 mining = result["multichannel"]
                 run_name += f"_{mining['run_id'][:12]}"

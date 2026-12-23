@@ -85,6 +85,7 @@ def show_combination_results(result, run_number, show_details):
     steps = {step["id"]: step for step in result["steps"]}
     group_steps = [steps[group["step"]] for group in groups]
     multiple_members = len(groups) > 1
+    bottleneck = ranking.get("objective") == "bottleneck"
     reason_label = "组合理由" if multiple_members else "理由"
     evidence_label = "查看组合证据" if multiple_members else "查看候选证据"
     prefix = f"combination_{run_number}"
@@ -97,6 +98,9 @@ def show_combination_results(result, run_number, show_details):
     st.subheader("酶组合排序" if multiple_members else "候选酶排序")
     st.caption(f"本次检索并去冗余后共 {ranking['count']:,} 项。" +
                ("组合得分用于筛选，联合表现仍待实测。" if multiple_members else "综合分用于筛选候选酶。"))
+    if bottleneck:
+        st.caption(f"按各成员中最低的单步评分优先排前 {ranking['top_k']} 组。同分时比较综合分和证据覆盖率。"
+                   "共同反应条件仍需核对。")
     excluded = sum(len(rows) for rows in ranking.get("excluded_by_sites", {}).values())
     if excluded:
         st.caption(f"结构复核确认 {excluded} 条候选不符合该步必需位点条件。详见「证据与日志」。")
@@ -176,6 +180,8 @@ def show_combination_results(result, run_number, show_details):
                       and rows[row["accession"]]["evidence"] in grades
                       and (not require_structure or row["scores"]["structure"] is not None)])
     count = combination_count(pools)
+    if bottleneck:
+        count = min(count, ranking["top_k"])
     if not count:
         st.info("当前筛选条件下没有匹配结果。")
         return
@@ -190,7 +196,7 @@ def show_combination_results(result, run_number, show_details):
         st.caption(f"筛选后 {count:,} 项 · 第 {page + 1:,}/{page_count:,} 页")
     st.session_state[page_key] = page
     start = page * PAGE_SIZE
-    visible = list(islice(ranked_combinations(pools), start, start + PAGE_SIZE))
+    visible = list(islice(ranked_combinations(pools, bottleneck=bottleneck), start, min(count, start + PAGE_SIZE)))
     pairs = [row["accessions"] for row in visible]
     reasons = {}
     intermediates = list(dict.fromkeys(name for link in ranking["links"] for name in link["intermediates"]))
@@ -213,6 +219,9 @@ def show_combination_results(result, run_number, show_details):
         table.append({
             "排名": start + index,
             **{f"成员 {number}": accession for number, accession in enumerate(pair, 1)},
+            **({"瓶颈分": round(row["bottleneck_score"] * 100, 3),
+                "瓶颈步骤": " / ".join(groups[index]["label"] for index in row["bottleneck_members"])}
+               if bottleneck else {}),
             "综合分": round(row["score"] * 100, 3),
             "结构覆盖率": " / ".join(map(structure_coverage, proteins)),
             "实际比对参考酶": " / ".join(map(comparison_reference, proteins)),

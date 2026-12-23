@@ -15,6 +15,7 @@ import streamlit as st
 from tools.cci_job import project_path
 from tools.ezhit_gpu_config import DEFAULT_RUNTIME, public_key, save_profile
 from combination_view import show_combination_results
+from enzyme_miner.agent import is_cascade_request
 from enzyme_miner.checkpoints import input_signature
 from enzyme_miner.compound_names import review_compound_aliases
 from enzyme_miner.discovery import DISCOVERY_LABELS
@@ -36,7 +37,8 @@ from enzyme_miner.review import (
 from enzyme_miner.sources import QUERY_ONLY, ROOT, write_json
 from enzyme_miner.workbench_tasks import (
     ACTIVE, RESUMABLE, estimate_completion, latest_task, past_completion_times, result_structure_pending,
-    recheck_saved_literature, request_task_stop, start_structure_retry, start_task, submit_task, task_inputs, task_status,
+    recheck_saved_literature, request_task_stop, start_structure_retry, start_task, submit_task, task_cascade_result,
+    task_inputs, task_status,
 )
 from enzyme_miner.structures import MIN_COVERAGE, PDBE_STATUS_LABELS, full_length_structure_score
 from enzyme_miner.swiss import SWISS_STATUS_LABELS
@@ -1335,13 +1337,18 @@ def show_reaction_choices(request):
         return None, None
 
     st.subheader("核对反应路径")
+    cascade = is_cascade_request(request["options"]["request"])
+    if cascade:
+        if st.button("重新核对级联反应", key=f"retry_cascade_{request['key']}"):
+            return None, {}
     multichannel = any(step.get("resume_multichannel") for step in request["items"])
-    if any(step.get("choices") for step in items):
+    choice_items = [step for step in items if step.get("choices")]
+    if choice_items:
         st.caption("请核对底物、产物、构型和方向。" + ("确认后继续四通道检索。" if multichannel else ""))
     selected = {}
-    if all(step.get("choices") for step in items):
+    if choice_items and (cascade or len(choice_items) == len(items)):
         with st.form(f"reaction_choices_{request['key']}"):
-            for step in items:
+            for step in choice_items:
                 labels = {}
                 for option in step["choices"]:
                     rhea_id = option["rhea_id"]
@@ -1369,8 +1376,8 @@ def show_reaction_choices(request):
             if all(value is not None for value in selected.values()):
                 return selected, None
             st.warning("请为每个待确认的反应步骤选择一条路径。")
-    else:
-        for step in items:
+    if len(choice_items) != len(items):
+        for step in (item for item in items if not cascade or not item.get("choices")):
             st.warning(step.get("issue") or step["equation"])
             if names := step.get("names_to_check"):
                 st.caption("请核对这些名称 · " + "、".join(names))
@@ -1703,6 +1710,36 @@ def show_stop_controls(username, run_id, state):
             st.info("任务状态已变化，请查看最新进度。")
 
 
+def show_cascade_results(result):
+    st.subheader("级联反应与逐步候选")
+    states = {"ready": "已有候选", "partial": "已有候选，证据待补", "pending": "待确认反应",
+              "empty": "暂无候选", "chemical": "非酶步骤"}
+    st.dataframe([
+        {"步骤": step["label"], "角色": {"regeneration": "辅因子再生", "chemical": "非酶步骤"}.get(
+            step["cascade_role"], "主反应"), "状态": states[step["cascade_status"]], "候选数": len(step["candidates"])}
+        for step in result["steps"]
+    ], hide_index=True, alt="级联步骤、角色和检索状态")
+    for step in result["steps"]:
+        if step.get("doi"):
+            st.link_button(f"查看 {step['label']} 的反应文献", f"https://doi.org/{step['doi']}")
+        if step["candidates"]:
+            with st.expander(f"{step['label']} · {len(step['candidates']):,} 条候选"):
+                st.dataframe([{"酶编号": row["accession"], "名称": row.get("name"), "反应证据": row.get("evidence"),
+                               **{label: (row.get("performance") or {}).get(metric)
+                                  for metric, label in PREDICTION_LABELS.items()}}
+                              for row in step["candidates"]], hide_index=True, alt="该步骤的候选酶及可用预测")
+    if result["cascade"]["pending_reactions"]:
+        st.info("待核实步骤确认后即可生成完整组合。已取得的候选可先查看。")
+    elif not result["cascade"].get("main_route_connected"):
+        st.warning("目前的主反应步骤缺少可核对的中间体连接，请核对各步方程式。")
+    if result["cascade"]["recycling"]:
+        names = {step["id"]: step["label"] for step in result["steps"]}
+        with st.expander("辅因子与回用关系"):
+            st.dataframe([{"来源": names[link["from"]], "去向": names[link["to"]],
+                           "回用物": "、".join(link["compounds"])} for link in result["cascade"]["recycling"]],
+                         hide_index=True, alt="级联内部的辅因子与回用关系")
+
+
 @st.fragment(run_every=2)
 def show_task_progress(username, run_id, run_number):
     try:
@@ -1746,6 +1783,9 @@ def show_task_progress(username, run_id, run_number):
             if url := state.get("monitor_url"):
                 st.link_button("打开任务实时进度", url)
             show_stop_controls(username, run_id, state)
+            if candidates := [f"{item['label']} {item['candidate_count']:,} 条"
+                               for item in state.get("cascade_steps", {}).values() if item["candidate_count"]]:
+                st.caption("各步骤已取得候选 · " + "、".join(candidates))
         if state.get("cci_task_id"):
             st.caption(f"计算任务编号 · {state['cci_task_id']}")
         if backend := state.get("ezhit_backend"):
@@ -1761,8 +1801,12 @@ def show_task_progress(username, run_id, run_number):
             if st.button("从检查点继续", type="primary", key=f"continue_task_{run_id}"):
                 start_task(username, run_id)
                 watch_task(username, run_id)
-        elif state["status"] == "waiting" and (st.session_state.get("analysis_followup") or {}).get("username") != username:
-            if watched or st.button("查看并继续", type="primary", key=f"continue_pending_{run_id}"):
+        elif state["status"] == "waiting":
+            if partial := task_cascade_result(run_id):
+                show_cascade_results(partial)
+            followup = st.session_state.get("analysis_followup") or {}
+            if followup.get("history_id") != run_id and (watched or st.button(
+                    "查看并继续", type="primary", key=f"continue_pending_{run_id}")):
                 options = load_search(username, run_id)["options"]
                 kinds = ("pending_reactions", "pending_literature", "pending_prediction")
                 if kind := next((key for key in kinds if key in options), None):
@@ -1891,7 +1935,7 @@ if view == "task":
                     if any(step.get("resume_multichannel") for step in followup["items"]):
                         options["confirmed_rhea"] = selected["reaction"]
                     else:
-                        options["reaction_choices"] = {**options.get("reaction_choices", {}), **selected}
+                        options["reaction_choices"] = {**(options.get("reaction_choices") or {}), **selected}
                 elif supplied is not None:
                     attachments, skip = supplied
                     materials.update(attachments)
@@ -1912,7 +1956,7 @@ if view == "task":
                 else:
                     st.session_state.pop("analysis_followup", None)
                     watch_task(username, history_id)
-        if followup is None and active_task is not None:
+        if active_task is not None and (followup is None or (active_status or {}).get("cascade_steps")):
             show_task_progress(username, active_task, run_number)
 elif view == "history":
     show_search_history(username, run_number)
@@ -1923,7 +1967,13 @@ else:
         st.button("前往挖酶任务", on_click=set_view, args=("task",))
     else:
         st.caption(result["target_reaction"])
-        if result.get("workflow") == "multichannel":
+        if result.get("workflow") == "cascade":
+            show_cascade_results(result)
+            if view == "results" and result["cascade"].get("main_route_connected"):
+                show_combination_results(result, run_number, show_combination_member)
+            st.download_button("下载级联候选和 Top-K 组合", data=json.dumps(result, ensure_ascii=False),
+                               file_name="cascade_results.json", mime="application/json")
+        elif result.get("workflow") == "multichannel":
             if view in {"results", "evidence"}:
                 show_multichannel(result["multichannel"], username=username, options=result_options)
             else:

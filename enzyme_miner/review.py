@@ -28,6 +28,8 @@ SHARED_CARRIERS = {normalize(name) for name in CURRENCY} | {
 
 
 def reaction_links(result):
+    if result.get("workflow") == "cascade":
+        return result["cascade"]["connections"]
     steps = {step["id"]: step for step in result["steps"] if step["role"] != "auxiliary"}
     if result.get("compatibility"):
         links = {}
@@ -396,7 +398,7 @@ def explain_combination(ranking, combination, proteins, compatibility=None, *, r
             "contributions": contributions, "members": members}
 
 
-def ranked_combinations(pools):
+def ranked_combinations(pools, *, bottleneck=False):
     """Visit the product in descending score using a heap of neighboring positions."""
     if not combination_count(pools):
         return
@@ -404,24 +406,30 @@ def ranked_combinations(pools):
 
     def priority(positions):
         members = [pool[index] for pool, index in zip(pools, positions, strict=True)]
-        return (-sum(member["score"] for member in members),
+        weakest = min(member["score"] for member in members)
+        return (-weakest if bottleneck else 0, -sum(member["score"] for member in members),
                 -sum(member["coverage"] for member in members), positions)
 
     start = (0,) * size
     queue = [priority(start)]
     visited = {start}
     while queue:
-        score, coverage, positions = heapq.heappop(queue)
+        weakest, score, coverage, positions = heapq.heappop(queue)
         members = [pool[index] for pool, index in zip(pools, positions, strict=True)]
         scores = {}
         for metric in METRICS:
             values = [member["scores"][metric] for member in members]
             scores[metric] = sum(values) / size if all(value is not None for value in values) else None
-        yield {
+        result = {
             "accessions": tuple(member["accession"] for member in members),
             "members": members,
             "score": -score / size, "coverage": -coverage / size, "scores": scores,
         }
+        if bottleneck:
+            result["bottleneck_score"] = -weakest
+            result["bottleneck_members"] = [index for index, member in enumerate(members)
+                                            if member["score"] == -weakest]
+        yield result
         for axis, index in enumerate(positions):
             if index + 1 >= len(pools[axis]):
                 continue

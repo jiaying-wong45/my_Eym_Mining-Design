@@ -205,6 +205,15 @@ def task_inputs(run_id):
     return read_task_file(folder / "inputs" / f"{signature}.json") or {}
 
 
+def task_cascade_result(run_id):
+    folder = task_directory(run_id)
+    state = read_task_file(folder / "status.json") or {}
+    signature = state.get("signature", "")
+    if re.fullmatch(r"[0-9a-f]{64}", signature) and state.get("status") != "cancelled":
+        return Checkpoints(folder / "stages" / signature).load("cascade_result")
+    return None
+
+
 def submit_task(username, options, *, history_id=None, materials=None, prediction=None, structures=None):
     TASKS.mkdir(parents=True, exist_ok=True)
     with lock(TASKS / f"user_{input_signature(username)}.lock"):
@@ -483,6 +492,16 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
                 update(compute_wait_reason=event["message"], message="EzHit 等待算力")
             elif tool == "ezhit" and status in {"cpu_fallback", "cpu_running", "queued", "reconnecting", "publication_pending"}:
                 update(message=event["message"], **({"notice": event["message"]} if status in {"cpu_fallback", "publication_pending"} else {}))
+            elif tool == "cascade_step":
+                if status == "working":
+                    completed_channels.clear()
+                    for name in ("channel_progress", "cci_task_id", "cci_manifest", "monitor_url", "ezhit_backend",
+                                 "ezhit_checkpoint", "waiting_memory", "compute_wait_reason", "ezhit_route"):
+                        state.pop(name, None)
+                state.setdefault("cascade_steps", {})[event["step"]] = {
+                    "label": event["label"], "status": status, "candidate_count": event.get("candidate_count"),
+                }
+                update(message=event["label"])
             elif tool in CHANNELS and "target" in event:
                 state.setdefault("channel_progress", {})[tool] = {
                     "complete": event["complete"], "candidate_count": event.get("candidate_count", 0),
@@ -509,18 +528,21 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
                       "protein_lookup_online": True, "candidate_lookup_online": True, "manual_site_review": True}
             result = execute(**search, emit=emit, require_reaction_choices=True, sync_literature=QUERY_ONLY,
                              submitted_literature=payload["materials"], checkpoints=checkpoint)
-        with lock(status_path.parent / "submission.lock", wait=True):
-            check_stop()
-            if "structure_retry_user" in state:
-                for name in ("screening", "overall_ranking", "union"):
-                    write_json(result_directory / f"{name}.json", result["multichannel"][name])
-                update_saved_result(state["structure_retry_user"], run_id, previous, result)
-            else:
-                finish_search(run_id, result=result, options=options)
-            if result_structure_pending(result):
-                update(status="structure_pending", progress=100, message="结果已保存，结构比对待补", finished=time())
-            else:
-                update(status="completed", progress=100, message="分析完成，结果已保存", finished=time())
+        if reactions := result.get("cascade", {}).get("pending_reactions"):
+            pending = {"pending_reactions": reactions}
+        else:
+            with lock(status_path.parent / "submission.lock", wait=True):
+                check_stop()
+                if "structure_retry_user" in state:
+                    for name in ("screening", "overall_ranking", "union"):
+                        write_json(result_directory / f"{name}.json", result["multichannel"][name])
+                    update_saved_result(state["structure_retry_user"], run_id, previous, result)
+                else:
+                    finish_search(run_id, result=result, options=options)
+                if result_structure_pending(result):
+                    update(status="structure_pending", progress=100, message="结果已保存，结构比对待补", finished=time())
+                else:
+                    update(status="completed", progress=100, message="分析完成，结果已保存", finished=time())
     except JobStopped:
         return
     except (ReactionChoicesRequired, ReactionDetailsRequired) as error:
