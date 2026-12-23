@@ -146,7 +146,7 @@ def remote_command(spec, profile):
 def preflight(job, spec, profile, snapshot, page=None):
     host = profile["host"]
     with ssh_options(job, profile):
-        if reason := job.preflight_connection_failure(host, managed_fallback=True):
+        if reason := job.preflight_connection_failure(host):
             return None, reason
         try:
             gpu = job.available_gpu(host)
@@ -419,7 +419,12 @@ def dispatch(job, args, root, spec, task, folder, target, inputs, page, state):
             key = endpoint_key(profile)
             if key in excluded:
                 continue
-            gpu, reason = preflight(job, spec, profile, snapshot, page)
+            try:
+                gpu, reason = preflight(job, spec, profile, snapshot, page)
+            except job.LocalSSHError as error:
+                if label == "CCI":
+                    raise
+                gpu, reason = None, str(error)
             if reason:
                 failed.append(f"{label} · {reason}")
                 print(f"EZHIT_BACKEND_UNAVAILABLE: {label} · {reason}", flush=True)

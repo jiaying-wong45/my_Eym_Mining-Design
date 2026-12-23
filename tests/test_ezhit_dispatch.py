@@ -157,6 +157,22 @@ class PortableEzHitTests(unittest.TestCase):
             self.assertFalse((root / "retired_gpu.json").exists())
             self.assertEqual(ezhit_dispatch.check_snapshot(target / "scores.sqlite3"), 2)
 
+    def test_primary_ssh_authorization_failure_does_not_change_backend(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            spec, args, folder, target, page = self.fixture(root)
+            args.local_after_notice = True
+            ezhit_gpu_config.save_profile(root, "ssh -p 11752 root@connect.example.com")
+            error = cci_job.LocalSSHError("OpenSSH did not load the configured alias")
+            with (patch.object(cci_job, "require_ssh_alias", side_effect=error) as check,
+                  patch.object(cci_job, "ssh") as ssh, patch.object(ezhit_dispatch, "run_cpu") as cpu,
+                  self.assertRaisesRegex(cci_job.LocalSSHError, "did not load")):
+                ezhit_dispatch.dispatch(cci_job, args, root, spec, "same-task", folder, target, [], page, {})
+            check.assert_called_once_with(cci_job.HOST)
+            ssh.assert_not_called()
+            cpu.assert_not_called()
+            self.assertFalse((folder / "route.json").exists())
+
     def test_failed_cpu_waits_with_a_score_snapshot_and_never_publishes(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

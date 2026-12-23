@@ -129,8 +129,11 @@ def run_cci(profile, bundle, library, queries, log, report=None, *, reuse_full=N
                     reason = line.partition(":")[2].strip()
                     state.update(status="compute_pending", reason=reason)
                     notify("compute_pending", message=reason)
-                elif line.startswith(("CCI_SSH_AUTHORIZATION_REQUIRED:", "CCI_GPU_CHECK_FAILED:", "CCI job exited",
-                                      "Local CPU task incomplete")):
+                elif line.startswith("CCI_SSH_AUTHORIZATION_REQUIRED:"):
+                    reason = "工作台无法使用 CCI 的 SSH 配置或认证。请从 Windows 用户会话打开 Start-Agent.cmd，再继续原任务。"
+                    state.update(status="compute_pending", reason=reason)
+                    notify("compute_pending", message=reason)
+                elif line.startswith(("CCI_GPU_CHECK_FAILED:", "CCI job exited", "Local CPU task incomplete")):
                     state.update(status="failed", reason=line)
                 elif line.startswith("Results saved locally. GitHub publication pending:"):
                     state.update(status="publication_pending", reason=line.partition(":")[2].strip())

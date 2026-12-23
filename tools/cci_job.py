@@ -76,17 +76,12 @@ def connection_error(error):
     return reason
 
 
-def preflight_connection_failure(host, *, managed_fallback):
+def preflight_connection_failure(host):
+    require_ssh_alias(host)
     try:
-        require_ssh_alias(host)
-        try:
-            ssh(host, "true")
-        except (OSError, subprocess.SubprocessError) as error:
-            return connection_error(error)
-    except LocalSSHError as error:
-        if not managed_fallback:
-            raise
-        return f"当前进程无法使用 CCI 的 SSH 配置或认证（{error}）"
+        ssh(host, "true")
+    except (OSError, subprocess.SubprocessError) as error:
+        return connection_error(error)
     return None
 
 
@@ -551,7 +546,9 @@ def main():
     parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--host", default=HOST)
     parser.add_argument("--monitor-page", type=Path)
-    parser.add_argument("--check-connection", action="store_true", help="Verify effective SSH access and the visible GPU.")
+    checks = parser.add_mutually_exclusive_group()
+    checks.add_argument("--check-connection", action="store_true", help="Verify effective SSH access and the visible GPU.")
+    checks.add_argument("--check-ssh-config", action="store_true", help="Verify the local SSH alias without connecting.")
     parser.add_argument("--local-after-notice", action="store_true",
                         help="Permit CPU only after notifying the user about this job's failed CCI connection")
     parser.add_argument("--wait-for-dispatch", action="store_true", help="Queue behind an active job")
@@ -559,8 +556,11 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.host):
         parser.error("Expected an SSH alias or IP address")
-    if args.check_connection:
+    if args.check_ssh_config or args.check_connection:
         require_ssh_alias(args.host)
+        if args.check_ssh_config:
+            print(f"CCI SSH alias loaded: {args.host}", flush=True)
+            return
         try:
             print(f"Using CCI GPU: {available_gpu(args.host)}", flush=True)
         except (OSError, subprocess.SubprocessError) as error:
@@ -569,7 +569,7 @@ def main():
             parser.error(str(error))
         return
     if args.spec is None:
-        parser.error("A job specification is required unless checking the connection")
+        parser.error("A job specification is required unless running a check")
     root = args.project.resolve()
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
     output = spec["output"]
@@ -622,7 +622,7 @@ def main():
             return
         if state.get("route") == "local":
             parser.error("A local worker was already started for this job. Check it before retrying.")
-        if reason := preflight_connection_failure(args.host, managed_fallback=spec.get("resume_local")):
+        if reason := preflight_connection_failure(args.host):
             if not args.local_after_notice:
                 raise SystemExit(f"CCI_UNREACHABLE: {reason}\nNotify the user before rerunning with --local-after-notice.")
             print(f"CCI unreachable. Using the notified local CPU fallback: {reason}", flush=True)

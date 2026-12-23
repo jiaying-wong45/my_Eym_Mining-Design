@@ -57,7 +57,7 @@ class CciConnectionTests(unittest.TestCase):
             launch.assert_not_called()
             self.assertEqual(list((root / ".cci-jobs").glob("*/route.json")), [])
 
-    def test_managed_job_requires_notice_before_cpu_for_ssh_configuration_or_key_failure(self):
+    def test_managed_job_never_starts_cpu_for_ssh_configuration_or_key_failure(self):
         alias_error = cci_job.LocalSSHError("OpenSSH did not load the configured alias")
         key_error = subprocess.CalledProcessError(255, "ssh", stderr="Permission denied (publickey)")
         for config_failure, ssh_failure in ((alias_error, None), (None, key_error)):
@@ -68,13 +68,13 @@ class CciConnectionTests(unittest.TestCase):
                 with (patch.object(cci_job, "require_ssh_alias", side_effect=config_failure) as check,
                       patch.object(cci_job, "ssh", side_effect=ssh_failure),
                       patch.object(cci_job, "process_local") as cpu, patch.object(cci_job, "prepare") as upload):
-                    with patch.object(sys, "argv", argv), self.assertRaisesRegex(SystemExit, "CCI_UNREACHABLE:"):
+                    with patch.object(sys, "argv", argv), self.assertRaises(cci_job.LocalSSHError):
                         cci_job.main()
                     cpu.assert_not_called()
                     self.assertEqual(list((root / ".cci-jobs").glob("*/route.json")), [])
-                    with patch.object(sys, "argv", [*argv, "--local-after-notice"]):
+                    with patch.object(sys, "argv", [*argv, "--local-after-notice"]), self.assertRaises(cci_job.LocalSSHError):
                         cci_job.main()
-                    cpu.assert_called_once()
+                    cpu.assert_not_called()
                     upload.assert_not_called()
                     self.assertEqual(check.call_count, 2)
 
@@ -109,7 +109,7 @@ class CciConnectionTests(unittest.TestCase):
                                      "Verified GitHub result: https://example.test/result\n"]
                     worker.wait.return_value = 0
                 else:
-                    worker.stdout = ["CCI_UNREACHABLE: 当前进程无法使用 CCI 的 SSH 配置或认证（OpenSSH did not load the configured alias）\n"]
+                    worker.stdout = ["CCI_UNREACHABLE: Connection timed out\n"]
                     worker.wait.return_value = 1
                 worker.__enter__.return_value = worker
                 return worker
@@ -124,7 +124,7 @@ class CciConnectionTests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertEqual(result, bundle / "cci_result")
             self.assertEqual([item[0] for item in events], ["task_identity", "launch", "cpu_fallback", "launch", "monitor"])
-            self.assertIn("OpenSSH did not load", events[2][1]["message"])
+            self.assertIn("Connection timed out", events[2][1]["message"])
             self.assertEqual(events[3][1], [*events[1][1], "--local-after-notice"])
             spec = json.loads((bundle / "cci_job.json").read_text(encoding="utf-8"))
             self.assertEqual(spec["local"], cpu)
@@ -143,6 +143,9 @@ class CciConnectionTests(unittest.TestCase):
             self.assertEqual(code, 1)
             launch.assert_called_once()
             self.assertNotIn("--local-after-notice", launch.call_args.args[0])
+            receipt = json.loads((bundle / "launch_status.json").read_text(encoding="utf-8"))
+            self.assertEqual(receipt["status"], "compute_pending")
+            self.assertIn("Start-Agent.cmd", receipt["reason"])
 
     def test_managed_cpu_resume_uses_original_route_even_if_output_exists(self):
         with TemporaryDirectory() as directory:
