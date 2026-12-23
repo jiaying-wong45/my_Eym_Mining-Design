@@ -42,7 +42,7 @@ from enzyme_miner.swiss import SWISS_STATUS_LABELS
 from enzyme_miner.template_model import TEMPLATE_STATUS_LABELS
 from page_scrollbars import show_page_scrollbars
 
-PAGE_TITLE = "Eym-Mining&Design Agent"
+PAGE_TITLE = "Eym-Mining Agent"
 ASSETS = Path(__file__).parent / "assets"
 RESULTS = ASSETS.parent / "results"
 VIEWS = {"task": "挖酶任务", "results": "候选结果", "design": "突变设计", "evidence": "证据与日志", "history": "历史记录"}
@@ -1790,7 +1790,7 @@ if view == "task":
         with introduction:
             st.markdown("**酶工程研究工作台**")
             st.title(PAGE_TITLE)
-            st.write("从目标反应出发，筛选候选酶并制定突变设计计划。")
+            st.write("从目标反应出发，筛选最优候选酶。")
         with artwork:
             image = ASSETS / "scaldo-2vfr.webp"
             if image.is_file():
