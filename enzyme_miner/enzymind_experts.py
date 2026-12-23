@@ -81,12 +81,17 @@ def archived_experts(candidates, source):
     )
 
 
-def workbench_decision(mining, score_file, *, k=5, rounds=4):
-    """Use only registered exact scores that the normal mining workflow already collected."""
+def workbench_decision(mining, score_file, *, k=5, rounds=4, model_providers=None,
+                       score_cache=None, candidate_ids=None):
+    """Run the same decision policy for existing scores and trusted model workers."""
     from .enzymind_decision import decisions
     from .mining_ranking import load_ezhit_scores
 
-    ids = [row["sequence_id"] for row in mining["union"]]
+    selected = set(candidate_ids) if candidate_ids is not None else None
+    candidates = [row for row in mining["union"] if selected is None or row["sequence_id"] in selected]
+    ids = [row["sequence_id"] for row in candidates]
+    if selected is not None and selected != set(ids):
+        raise ValueError("The EnzyMind candidate shortlist is outside the workbench pool")
     if len(ids) < k:
         return {"status": "insufficient_candidates", "k": k, "rounds": rounds, "rankings": {}}
 
@@ -105,14 +110,63 @@ def workbench_decision(mining, score_file, *, k=5, rounds=4):
                 for row in mining["structure_review"].get("ranking", ())
                 if row["sequence_id"] in allowed}
 
-    providers = {"EzHit": request_ezhit, "EnzymeCAGE": request_cage}
-    fixed = ExpertScores(providers, source="existing_workbench_scores")
-    adaptive = ExpertScores(providers, source="existing_workbench_scores")
-    result = decisions(ids, k, fixed.fetch, adaptive.fetch, rounds=rounds)
+    cached_providers = {"EzHit": request_ezhit, "EnzymeCAGE": request_cage}
+    model_providers = model_providers or {}
+    fixed = ExpertScores(cached_providers, source="existing_workbench_scores")
+    adaptive = ExpertScores(cached_providers, source="existing_workbench_scores")
+    fixed_trace, adaptive_trace = [], []
+    runtime = None
+    if model_providers:
+        from .enzymind_runtime import RuntimeExperts
+
+        runtime = RuntimeExperts(mining["reaction"], candidates, model_providers, cache=score_cache)
+
+    @cache
+    def run_model(model, requested):
+        scores = runtime.fetch(model, requested)
+        return scores, runtime.trace[-1]
+
+    def fetch(legacy, trace, model, requested):
+        if model in model_providers:
+            used = len(runtime.trace)
+            scores, record = run_model(model, tuple(sorted(requested)))
+            if len(runtime.trace) == used:
+                record = {**record, "source": "same_run_reuse", "actual_predictions": 0,
+                          "actual_batches": 0, "actual_seconds": None, "provider_calls": 0,
+                          "provider_seconds": 0, "cache_hits": len(scores), "persistent_cache_hits": 0,
+                          "archive_predictions": 0, "replay_seconds": 0}
+        else:
+            scores = legacy.fetch(model, requested)
+            record = legacy.trace[-1]
+        trace.append(record)
+        return scores
+
+    result = decisions(ids, k, lambda model, keys: fetch(fixed, fixed_trace, model, keys),
+                       lambda model, keys: fetch(adaptive, adaptive_trace, model, keys), rounds=rounds)
+    evidence = {}
+    for model, (priority, endpoint, _) in EXPERTS.items():
+        if priority != "P0":
+            continue
+        row = next((item for item in fixed_trace if item["model"] == model), None)
+        if row:
+            evidence[model] = {**row, "candidate_count": len(ids)}
+            if model == "EzHit" and model not in model_providers:
+                channel = mining["channels"].get("ezhit", {})
+                evidence[model].update(
+                    retrieval_predictions_this_run=channel.get("predictions_computed_this_run", 0),
+                    retrieval_device=channel.get("device"),
+                    retrieval_reused=channel.get("prediction_reused"),
+                )
+        else:
+            evidence[model] = {"model": model, "endpoint": endpoint, "source": "not_requested",
+                               "candidate_count": len(ids), "successful_predictions": 0,
+                               "actual_predictions": 0, "reason": "not_requested"}
+    if runtime is not None:
+        result["model_predictions"] = runtime.outcomes
     result.update(
-        k=k, rounds=rounds,
+        k=k, rounds=rounds, candidate_count=len(ids), model_evidence=evidence,
         status="available_scores" if result["rankings"]["V6"] else "no_scores",
-        model_requests={"fixed": fixed.trace, "adaptive": adaptive.trace},
-        missing_models=[model for model in ("CatPred", "EZSpecificity") if model not in providers],
+        model_requests={"fixed": fixed_trace, "adaptive": adaptive_trace},
+        missing_models=[model for model, row in evidence.items() if not row["successful_predictions"]],
     )
     return result

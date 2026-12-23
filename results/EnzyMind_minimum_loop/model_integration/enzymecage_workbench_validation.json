@@ -1,0 +1,447 @@
+{
+  "dataset": "A00",
+  "query": "cellobiose_hydrolysis",
+  "split": "development",
+  "entry_point": "enzyme_miner.enzymind_experts.workbench_decision",
+  "request_id": "d60daa9104280512567a46e6134f0c450bc0c57542a68df1316c4de592bd850a",
+  "model": {
+    "name": "EnzymeCAGE",
+    "revision": "seed42-epoch19-a00-v1",
+    "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "endpoint": "reaction_match_structure",
+    "unit": "probability"
+  },
+  "native_response_sha256": "d9946a74fbb1e08ed6a032adfe84662857a99c113a79c1186ed9b5904b749044",
+  "native_receipt_sha256": "154b66832ec24cff9d2e751d861e4ae7ed9f1fe727f2d0710270093f82a3922a",
+  "launcher_exit_code": 0,
+  "evidence": {
+    "model": "EnzymeCAGE",
+    "endpoint": "reaction_match_structure",
+    "unit": "probability",
+    "revision": "seed42-epoch19-a00-v1",
+    "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "source": "live",
+    "logical_requests": 5,
+    "successful_predictions": 5,
+    "cache_hits": 0,
+    "persistent_cache_hits": 0,
+    "archive_predictions": 0,
+    "actual_predictions": 5,
+    "actual_batches": 1,
+    "actual_seconds": 48.64312109999992,
+    "provider_calls": 1,
+    "provider_seconds": 48.64312109999992,
+    "replay_seconds": 9.350000073027331e-05,
+    "failed_candidates": 0,
+    "failure_reasons": {},
+    "cache_error": null,
+    "reason": null,
+    "candidate_count": 5
+  },
+  "decision": {
+    "fixed": {
+      "fixed": [
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d"
+      ],
+      "robust": [
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d"
+      ],
+      "score": {
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68": 0.5,
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df": 0.75,
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d": 0.0,
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77": 0.25,
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c": 1.0
+      },
+      "votes": {
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c": 0,
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df": 0,
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68": 0,
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77": 0,
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d": 0
+      },
+      "runs": 0,
+      "changes": {},
+      "stable": false,
+      "unranked": [],
+      "trace": [
+        [
+          "EzHit",
+          0,
+          {},
+          false
+        ],
+        [
+          "CatPred",
+          0,
+          {},
+          false
+        ],
+        [
+          "EnzymeCAGE",
+          5,
+          {},
+          false
+        ],
+        [
+          "EZSpecificity",
+          0,
+          {},
+          false
+        ]
+      ],
+      "stop": "exhausted",
+      "requests": 20
+    },
+    "adaptive": {
+      "fixed": [
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d"
+      ],
+      "robust": [
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d"
+      ],
+      "score": {
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68": 0.5,
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df": 0.75,
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d": 0.0,
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77": 0.25,
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c": 1.0
+      },
+      "votes": {
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c": 0,
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df": 0,
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68": 0,
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77": 0,
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d": 0
+      },
+      "runs": 0,
+      "changes": {},
+      "stable": false,
+      "unranked": [],
+      "trace": [
+        [
+          "EzHit",
+          0,
+          {},
+          false
+        ],
+        [
+          "CatPred",
+          0,
+          {},
+          false
+        ],
+        [
+          "EnzymeCAGE",
+          5,
+          {},
+          false
+        ],
+        [
+          "EZSpecificity",
+          0,
+          {},
+          false
+        ]
+      ],
+      "stop": "exhausted",
+      "requests": 20
+    },
+    "rankings": {
+      "V3": [
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d"
+      ],
+      "V4": [
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d"
+      ],
+      "V5": [
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d"
+      ],
+      "V6": [
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d"
+      ]
+    },
+    "ranking_seconds": {
+      "V3": 8.800000250630546e-05,
+      "V4": 0.00010539999675529543,
+      "V5": 8.960000195656903e-05,
+      "V6": 0.00010569999540166464
+    },
+    "model_predictions": {
+      "EnzymeCAGE": {
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68": {
+          "sequence_id": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+          "status": "ok",
+          "score": 0.095391855,
+          "source": "live"
+        },
+        "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df": {
+          "sequence_id": "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+          "status": "ok",
+          "score": 0.16203505,
+          "source": "live"
+        },
+        "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d": {
+          "sequence_id": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+          "status": "ok",
+          "score": 0.014616474,
+          "source": "live"
+        },
+        "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77": {
+          "sequence_id": "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+          "status": "ok",
+          "score": 0.025550382,
+          "source": "live"
+        },
+        "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c": {
+          "sequence_id": "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+          "status": "ok",
+          "score": 0.3541004,
+          "source": "live"
+        }
+      }
+    },
+    "k": 2,
+    "rounds": 4,
+    "candidate_count": 5,
+    "model_evidence": {
+      "EzHit": {
+        "model": "EzHit",
+        "endpoint": "reaction_match",
+        "source": "existing_workbench_scores",
+        "logical_requests": 5,
+        "successful_predictions": 0,
+        "cache_hits": 0,
+        "actual_predictions": 0,
+        "actual_batches": 0,
+        "actual_seconds": null,
+        "replay_seconds": 1.5100000382517464e-05,
+        "reason": "no_scores_for_requested_candidates",
+        "candidate_count": 5,
+        "retrieval_predictions_this_run": 0,
+        "retrieval_device": null,
+        "retrieval_reused": null
+      },
+      "CatPred": {
+        "model": "CatPred",
+        "endpoint": "kcat",
+        "source": "existing_workbench_scores",
+        "logical_requests": 5,
+        "successful_predictions": 0,
+        "cache_hits": 0,
+        "actual_predictions": 0,
+        "actual_batches": 0,
+        "actual_seconds": null,
+        "replay_seconds": 5.699999746866524e-06,
+        "reason": "no_exact_model_cache",
+        "candidate_count": 5
+      },
+      "EnzymeCAGE": {
+        "model": "EnzymeCAGE",
+        "endpoint": "reaction_match_structure",
+        "unit": "probability",
+        "revision": "seed42-epoch19-a00-v1",
+        "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+        "source": "live",
+        "logical_requests": 5,
+        "successful_predictions": 5,
+        "cache_hits": 0,
+        "persistent_cache_hits": 0,
+        "archive_predictions": 0,
+        "actual_predictions": 5,
+        "actual_batches": 1,
+        "actual_seconds": 48.64312109999992,
+        "provider_calls": 1,
+        "provider_seconds": 48.64312109999992,
+        "replay_seconds": 9.350000073027331e-05,
+        "failed_candidates": 0,
+        "failure_reasons": {},
+        "cache_error": null,
+        "reason": null,
+        "candidate_count": 5
+      },
+      "EZSpecificity": {
+        "model": "EZSpecificity",
+        "endpoint": "substrate_match",
+        "source": "existing_workbench_scores",
+        "logical_requests": 5,
+        "successful_predictions": 0,
+        "cache_hits": 0,
+        "actual_predictions": 0,
+        "actual_batches": 0,
+        "actual_seconds": null,
+        "replay_seconds": 1.0199999451288022e-05,
+        "reason": "no_exact_model_cache",
+        "candidate_count": 5
+      }
+    },
+    "status": "available_scores",
+    "model_requests": {
+      "fixed": [
+        {
+          "model": "EzHit",
+          "endpoint": "reaction_match",
+          "source": "existing_workbench_scores",
+          "logical_requests": 5,
+          "successful_predictions": 0,
+          "cache_hits": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "replay_seconds": 1.5100000382517464e-05,
+          "reason": "no_scores_for_requested_candidates"
+        },
+        {
+          "model": "CatPred",
+          "endpoint": "kcat",
+          "source": "existing_workbench_scores",
+          "logical_requests": 5,
+          "successful_predictions": 0,
+          "cache_hits": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "replay_seconds": 5.699999746866524e-06,
+          "reason": "no_exact_model_cache"
+        },
+        {
+          "model": "EnzymeCAGE",
+          "endpoint": "reaction_match_structure",
+          "unit": "probability",
+          "revision": "seed42-epoch19-a00-v1",
+          "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+          "source": "live",
+          "logical_requests": 5,
+          "successful_predictions": 5,
+          "cache_hits": 0,
+          "persistent_cache_hits": 0,
+          "archive_predictions": 0,
+          "actual_predictions": 5,
+          "actual_batches": 1,
+          "actual_seconds": 48.64312109999992,
+          "provider_calls": 1,
+          "provider_seconds": 48.64312109999992,
+          "replay_seconds": 9.350000073027331e-05,
+          "failed_candidates": 0,
+          "failure_reasons": {},
+          "cache_error": null,
+          "reason": null
+        },
+        {
+          "model": "EZSpecificity",
+          "endpoint": "substrate_match",
+          "source": "existing_workbench_scores",
+          "logical_requests": 5,
+          "successful_predictions": 0,
+          "cache_hits": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "replay_seconds": 1.0199999451288022e-05,
+          "reason": "no_exact_model_cache"
+        }
+      ],
+      "adaptive": [
+        {
+          "model": "EzHit",
+          "endpoint": "reaction_match",
+          "source": "existing_workbench_scores",
+          "logical_requests": 5,
+          "successful_predictions": 0,
+          "cache_hits": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "replay_seconds": 7.699998604948632e-06,
+          "reason": "no_scores_for_requested_candidates"
+        },
+        {
+          "model": "CatPred",
+          "endpoint": "kcat",
+          "source": "existing_workbench_scores",
+          "logical_requests": 5,
+          "successful_predictions": 0,
+          "cache_hits": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "replay_seconds": 4.19999923906289e-06,
+          "reason": "no_exact_model_cache"
+        },
+        {
+          "model": "EnzymeCAGE",
+          "endpoint": "reaction_match_structure",
+          "unit": "probability",
+          "revision": "seed42-epoch19-a00-v1",
+          "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+          "source": "same_run_reuse",
+          "logical_requests": 5,
+          "successful_predictions": 5,
+          "cache_hits": 5,
+          "persistent_cache_hits": 0,
+          "archive_predictions": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "provider_calls": 0,
+          "provider_seconds": 0,
+          "replay_seconds": 0,
+          "failed_candidates": 0,
+          "failure_reasons": {},
+          "cache_error": null,
+          "reason": null
+        },
+        {
+          "model": "EZSpecificity",
+          "endpoint": "substrate_match",
+          "source": "existing_workbench_scores",
+          "logical_requests": 5,
+          "successful_predictions": 0,
+          "cache_hits": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "replay_seconds": 4.799998350790702e-06,
+          "reason": "no_exact_model_cache"
+        }
+      ]
+    },
+    "missing_models": [
+      "EzHit",
+      "CatPred",
+      "EZSpecificity"
+    ]
+  }
+}

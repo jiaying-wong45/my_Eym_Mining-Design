@@ -1,0 +1,184 @@
+{
+  "documented_recipes": {
+    "enzymind_wrapper": "Author CLI capped at 1022 residues. FP32 on CPU, BF16 on recent CUDA, FP16 on older CUDA.",
+    "native": "Full-sequence FP32 ProtT5, author DRFP/Morgan and ensemble, CPU classifier heads",
+    "pending": "Original A03 directed inputs, actual resource/feature hash manifest and operative runtime"
+  },
+  "identical_packaged_assets_sha256": {
+    "binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+    "binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+    "binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+    "binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+    "binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+    "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+    "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013"
+  },
+  "inputs": {
+    "a03_wide_sha256": "fec7abf5f8fb8262c6c45a34d57466f9321293339d52945c878bf219f0589833",
+    "model_archive": "EnzLoop-56ed3e9-03-01_EzHit.tar.gz.part0001",
+    "native_checkpoints_tsv_sha256": "98ae94635210450bf38ae4cda27a0debc3c4d5292f8e77f9c032e963fc164e73",
+    "native_fusion_sha256": "74b2e01ef9d45d5503979da7bb2f950b5be929655201f68acc33bb43f03424ca",
+    "native_run_config_sha256": "a5f3b7ac35dd311163f4d8efd0b81cda39f4f6836d444b8ff35326f7d3159ac5",
+    "original_observation_sha256": "e7067caf617de6f74905618f2569bad3d277925a6690de50a8ce7968a526b6ff",
+    "release_archive": "EnzLoop-56ed3e9-01-release.tar.gz.part0001",
+    "release_wrapper_sha256": "bcd18ce524838c16e7a9c09aa6d794d214fe92ccb51efc629b36834ef3420921"
+  },
+  "native_mean_sigmoid_max_residual": 8.009374136142e-09,
+  "queries": {
+    "l_alanine_transamination": {
+      "enzymind_vs_native": {
+        "mae": 0.44143453948894373,
+        "max_abs_difference": 0.9577485160756151,
+        "spearman": 0.12538461538461537
+      },
+      "enzymind_vs_native_complement": {
+        "mae": 0.5563728964969438,
+        "max_abs_difference": 0.9931898010322088,
+        "spearman": -0.12538461538461537
+      },
+      "enzymind_vs_native_sigmoid_mean_logit": {
+        "mae": 0.4421560320326867,
+        "max_abs_difference": 0.9578682225904571,
+        "spearman": 0.19615384615384615
+      },
+      "enzymind_vs_other_native_queries": {
+        "l_aspartate_transamination": {
+          "mae": 0.4255355844659402,
+          "max_abs_difference": 0.9578824632356809,
+          "spearman": -0.6307692307692307
+        },
+        "l_valine_transamination": {
+          "mae": 0.4332696293320566,
+          "max_abs_difference": 0.9579244333795355,
+          "spearman": -0.7369230769230769
+        }
+      },
+      "matched": 25,
+      "r4_vs_enzymind": {
+        "mae": 0.43296055466573075,
+        "max_abs_difference": 0.9305105208680725,
+        "spearman": 0.7438461538461538
+      },
+      "r4_vs_native": {
+        "mae": 0.008473984823212958,
+        "max_abs_difference": 0.02826737705618143,
+        "spearman": 0.6123076923076923
+      },
+      "score_medians_enzymind_native": [
+        0.5625483,
+        0.00020708588999696076
+      ],
+      "top5_hits_enzymind_native": [
+        5,
+        2
+      ],
+      "top5_overlap": 0
+    },
+    "l_aspartate_transamination": {
+      "enzymind_vs_native": {
+        "mae": 0.4554285898499402,
+        "max_abs_difference": 0.9905595671332106,
+        "spearman": -0.43923076923076926
+      },
+      "enzymind_vs_native_complement": {
+        "mae": 0.5105809360899402,
+        "max_abs_difference": 0.9909776024250594,
+        "spearman": 0.43923076923076926
+      },
+      "enzymind_vs_native_sigmoid_mean_logit": {
+        "mae": 0.46019222394016196,
+        "max_abs_difference": 0.9907103017206116,
+        "spearman": -0.3376923076923077
+      },
+      "enzymind_vs_other_native_queries": {
+        "l_alanine_transamination": {
+          "mae": 0.4713275448729437,
+          "max_abs_difference": 0.9912993431096095,
+          "spearman": 0.13692307692307693
+        },
+        "l_valine_transamination": {
+          "mae": 0.4631626347160566,
+          "max_abs_difference": 0.9914346562045251,
+          "spearman": -0.6507692307692308
+        }
+      },
+      "matched": 25,
+      "r4_vs_enzymind": {
+        "mae": 0.4685956051534559,
+        "max_abs_difference": 0.9906501618276946,
+        "spearman": -0.18153846153846154
+      },
+      "r4_vs_native": {
+        "mae": 0.013167015303515654,
+        "max_abs_difference": 0.08305424079298973,
+        "spearman": 0.9107692307692308
+      },
+      "score_medians_enzymind_native": [
+        0.3508035,
+        0.0010314176324754953
+      ],
+      "top5_hits_enzymind_native": [
+        3,
+        0
+      ],
+      "top5_overlap": 1
+    },
+    "l_valine_transamination": {
+      "enzymind_vs_native": {
+        "mae": 0.4827729050920566,
+        "max_abs_difference": 0.9919615140633367,
+        "spearman": 0.8115384615384615
+      },
+      "enzymind_vs_native_complement": {
+        "mae": 0.5029247278547734,
+        "max_abs_difference": 0.993391688308877,
+        "spearman": -0.8115384615384615
+      },
+      "enzymind_vs_native_sigmoid_mean_logit": {
+        "mae": 0.486892537920111,
+        "max_abs_difference": 0.9956713853444509,
+        "spearman": 0.75
+      },
+      "enzymind_vs_other_native_queries": {
+        "l_alanine_transamination": {
+          "mae": 0.4909378152489437,
+          "max_abs_difference": 0.9981005442965291,
+          "spearman": -0.002307692307692308
+        },
+        "l_aspartate_transamination": {
+          "mae": 0.4750388602259402,
+          "max_abs_difference": 0.9947265040314853,
+          "spearman": 0.6630769230769231
+        }
+      },
+      "matched": 25,
+      "r4_vs_enzymind": {
+        "mae": 0.4586972090120564,
+        "max_abs_difference": 0.9829800764929653,
+        "spearman": 0.7815384615384615
+      },
+      "r4_vs_native": {
+        "mae": 0.02407569608000017,
+        "max_abs_difference": 0.10730472765862942,
+        "spearman": 0.9176923076923077
+      },
+      "score_medians_enzymind_native": [
+        0.34934267,
+        0.00019393637194298208
+      ],
+      "top5_hits_enzymind_native": [
+        4,
+        4
+      ],
+      "top5_overlap": 0
+    }
+  },
+  "table2_r4_receipt": {
+    "device": "cpu",
+    "input_contract_sha256": "3e0efd2fbb40431d422fae5260cf3be73615765050c6ab7c7806b9fa80fc1868",
+    "same_directed_reactions": true,
+    "scores_sha256": "2804f73d5cb28e6697dabbb95ce8cfc34854f29c46b1c8b002ad5d3699d5ceb3",
+    "sequence_length_max": 476,
+    "sequence_length_min": 302
+  }
+}

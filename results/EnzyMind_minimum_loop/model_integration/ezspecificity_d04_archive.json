@@ -1,0 +1,25 @@
+{
+  "schema": "enzymind.ezspecificity.archive.v1",
+  "dataset": "D04",
+  "source": "archive",
+  "publisher_release": 17981381,
+  "checkpoint_sha256": "58fa7296882a6e32d571aad6c0549c2651edc279b36f68a8b3a87e9ac3d57937",
+  "score": "author_batch_context_logit",
+  "substrate_smiles": "N#Cc1ccccc1",
+  "substrate_index": 15,
+  "provenance": {
+    "native_context_receipt_sha256": "d24a2eaee6169bb1f047a83080f76c22461eaa432996d83a509d523d614b29e4",
+    "native_context_scores_sha256": "965ece7b683e38e2ad6a4114e8bac8f044a14aa6fc31524f389c8ded229b0958",
+    "author_test_rows_sha256": "139bd84d95cae6bac1d8a1891945c64675dbf03e66617a1bc31ae3a44b50dd99",
+    "author_sequence_catalogue_sha256": "608f0820e5132e41d55045ce0bf07e13d8b6e875299ea28790e6fa0be7b6ae07",
+    "author_substrate_catalogue_sha256": "abfc696b42ed0e54b63af7e2f95f697d50c9b87faec285895d026d3829ba4ee0",
+    "maximum_absolute_difference_from_author": 0.00004011392593383789,
+    "includes_entire_benchmark": false
+  },
+  "predictions": [
+    {"sequence_id": "49a41496e622335982d5fed54b4b3fa52d2ff6828d02a51ad542414e50f17589", "score": -2.847217082977295, "enzyme_index": 17, "csv_row": 65, "dock_index": 179},
+    {"sequence_id": "569f053e24c352dd5221fb16a85c08eeace8505c31c601f277f775eb47eb565d", "score": -0.6421681642532349, "enzyme_index": 11, "csv_row": 101, "dock_index": 173},
+    {"sequence_id": "73c440650cc649701fff786f1a5544e46a77f4e62616dbebf72a36812952c232", "score": -3.707703113555908, "enzyme_index": 2, "csv_row": 92, "dock_index": 164},
+    {"sequence_id": "91adb45f926df3e97015e3ee70cf3d0300f0d048c2415e121e46dad02cc4e46a", "score": -13.335850715637207, "enzyme_index": 13, "csv_row": 19, "dock_index": 175}
+  ]
+}

@@ -22,6 +22,8 @@ from .benchmarks import fingerprint
 from .checkpoints import input_signature
 from .compatibility.inputs import CHEBI_SDF, provenance, pull, read_json, restore_chebi
 from .enzymind_experts import workbench_decision
+from .enzymind_ezspecificity import prepared_ezspecificity_models
+from .enzymind_prepared import prepared_workbench_models
 from .mining_frozen import (
     COMPLETE_EC, CURRENT_LIBRARY, CURRENT_SHA256, annotation_index, annotation_links, in_library, library_context,
 )
@@ -576,7 +578,8 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     mining["overall_ranking"] = overall
     write_json(options.output / "overall_ranking.json", overall)
     try:
-        decision = workbench_decision(mining, score_file)
+        p0_models = {**prepared_workbench_models(mining), **prepared_ezspecificity_models(mining)}
+        decision = workbench_decision(mining, score_file, model_providers=p0_models)
     except (OSError, ValueError) as error:
         decision = {"status": "unavailable", "reason": str(error)}
     mining["decision_ranking"] = decision

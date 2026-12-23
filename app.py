@@ -773,6 +773,20 @@ def show_decision_preview(decision, candidates, *, key):
         if decision.get("status") == "insufficient_candidates":
             st.caption(f"当前只有 {len(candidates)} 条候选，少于 Top {decision['k']} 所需数量。")
             return
+        if evidence := decision.get("model_evidence"):
+            sources = {"live": "实际推理", "archive": "归档或缓存",
+                       "existing_workbench_scores": "读取工作台已有分数",
+                       "unavailable": "无可用分数", "not_requested": "未调用"}
+            st.dataframe([
+                {"模型": model,
+                 "分数来源": sources.get(row["source"], row["source"]) if row["successful_predictions"]
+                 else "未调用" if row["source"] == "not_requested" else "无可用分数",
+                 "已评分": f"{row['successful_predictions']:,} / {row['candidate_count']:,}",
+                 "本次联合决策实际推理": row["actual_predictions"]}
+                for model, row in evidence.items()
+            ], hide_index=True, alt="四个 P0 模型的分数来源和覆盖率")
+            if computed := evidence.get("EzHit", {}).get("retrieval_predictions_this_run"):
+                st.caption(f"EzHit 在前面的检索阶段实际推理 {computed:,} 条。")
         rankings = decision.get("rankings", {})
         methods = [method for method in DECISION_METHODS if rankings.get(method)]
         if not methods:
@@ -784,7 +798,7 @@ def show_decision_preview(decision, candidates, *, key):
         method = st.selectbox("决策方法", methods, index=len(methods) - 1, format_func=DECISION_METHODS.__getitem__,
                               key=f"{key}_decision_method")
         top = rankings[method][:decision["k"]]
-        st.caption(f"可评分候选 {len(rankings[method]):,} / {len(candidates):,} 条")
+        st.caption(f"可评分候选 {len(rankings[method]):,} / {decision.get('candidate_count', len(candidates)):,} 条")
         if len(top) < decision["k"]:
             st.caption(f"候选名单少于 Top {decision['k']} 条。")
         st.dataframe([{"名次": rank, "酶编号": candidates.get(candidate, {}).get("accession") or candidate}

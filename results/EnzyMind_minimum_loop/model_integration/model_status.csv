@@ -1,8 +1,8 @@
 ﻿model,priority,endpoint,interface,cache_read,live_inference_verified,covered,total,reason
-EzHit,P0,reaction_match,ready_for_archived_batches,verified,,100,100,本轮使用冻结预测。实际模型推理待独立验收。
-CatPred,P0,kcat,ready_for_archived_batches,verified,,97,100,本轮使用冻结预测。实际模型推理待独立验收。
-EnzymeCAGE,P0,reaction_match_structure,ready_for_archived_batches,verified,,82,100,本轮使用冻结预测。实际模型推理待独立验收。
-EZSpecificity,P0,substrate_match,ready_for_archived_batches,verified,,82,100,本轮使用冻结预测。实际模型推理待独立验收。
+EzHit,P0,reaction_match,workbench_search_and_decision,verified,verified_in_workbench,100,100,既有主工程 CCI 验收对 RHEA:10441 完成 18050/18050 条实际全长推理。联合决策读取检索分数。
+CatPred,P0,kcat,ready_for_archived_batches,verified,,97,100,归档覆盖 97 条。主工程实际推理尚待验证。
+EnzymeCAGE,P0,reaction_match_structure,prepared_a00_workbench_decision,verified,verified_in_workbench,82,100,CCI H100 对 A00 纤维二糖水解 5/5 条实际推理。新样本需要匹配的结构和反应特征。
+EZSpecificity,P0,substrate_match,prepared_d04_archive,verified,verified_native_d04_only,82,100,原版 CPU 在 D04 作者示例上完成 4/4 条推理。工作台复用已核验的 D04 分数。A00/A03 仍需匹配复合物特征。
 TmProt,P1,tm,ready_for_archived_batches,verified,,100,100,本轮使用冻结预测。实际模型推理待独立验收。
 NetSolP,P1,soluble_expression_E_coli,ready_for_archived_batches,verified,,100,100,本轮使用冻结预测。实际模型推理待独立验收。
 DLKcat,P2,kcat,ready_for_archived_batches,verified,,100,100,本轮使用冻结预测。实际模型推理待独立验收。
