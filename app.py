@@ -5,6 +5,7 @@ import sqlite3
 import subprocess
 from collections import Counter
 from datetime import datetime
+from math import isfinite
 from pathlib import Path
 from time import time
 from urllib.parse import urlencode
@@ -831,6 +832,56 @@ def show_multichannel(mining, *, username, options):
                        file_name="candidate_overall_ranking.json", mime="application/json")
 
 
+def show_mining_candidate_table(records, property_columns, *, key):
+    metric_key = f"{key}_candidate_sort_metric"
+    order_key = f"{key}_candidate_sort_order"
+    revision_key = f"{key}_candidate_table_revision"
+    metrics = ("综合性质分", "结构相似度", "结构参考酶", *property_columns, "序列长度")
+
+    def refresh_table():
+        st.session_state[revision_key] = st.session_state.get(revision_key, 0) + 1
+
+    def restore_best_order():
+        st.session_state[metric_key] = None
+        st.session_state[order_key] = "降序"
+        refresh_table()
+
+    if (stored_metric := st.session_state.get(metric_key)) is not None and stored_metric not in metrics:
+        restore_best_order()
+
+    with st.container(horizontal=True, vertical_alignment="bottom", gap="small"):
+        metric = st.selectbox("排序指标", metrics, index=None, placeholder="选择排序指标", key=metric_key,
+                              on_change=refresh_table, width=245)
+        order = st.radio("排序方向", ("降序", "升序"), key=order_key, horizontal=True,
+                         disabled=metric is None, on_change=refresh_table, width="content")
+        st.button("最优候选酶排序", key=f"{key}_restore_candidate_order", icon=":material/restart_alt:",
+                  on_click=restore_best_order, help="恢复分析完成时的原始排名。")
+
+    if metric is None:
+        table = [detail for _, detail in records]
+    else:
+        sortable, missing = [], []
+        for similarity, detail in records:
+            value = similarity if metric == "结构相似度" else detail.get(metric)
+            if metric == "结构参考酶":
+                value = (value.strip().casefold() or None) if isinstance(value, str) else None
+            elif not isinstance(value, (int, float)) or isinstance(value, bool) or not isfinite(value):
+                value = None
+            if value is None:
+                missing.append(detail)
+            else:
+                sortable.append((value, detail))
+        sortable.sort(key=lambda entry: entry[0], reverse=order == "降序")
+        table = [detail for _, detail in sortable] + missing
+
+    # Remount the grid so sorting applied through its column headers is cleared too.
+    with st.container(key=f"{revision_key}_{st.session_state.get(revision_key, 0)}"):
+        st.dataframe(table, hide_index=True, column_config={
+            "名次": st.column_config.NumberColumn(help="分析完成时的原始名次。"),
+            "结构相似度": st.column_config.TextColumn(width="medium"),
+        }, alt="候选综合排名、结构相似度和性质预测")
+
+
 def show_mining_candidate_details(mining, rows, examples, *, literature, comparison_key):
     predictions = mining.get("property_prediction")
     properties = {"kcat": "预测 kcat (s⁻¹)", "tm": "预测 Tm (°C)", "solubility": "预测可溶性 (%)"}
@@ -923,11 +974,7 @@ def show_mining_candidate_details(mining, rows, examples, *, literature, compari
     st.caption("**结构相似度为 0–1，越接近 1，全长结构越像示例酶。** "
                "两侧分别计算 TM-score ×（送入比对的残基坐标数 ÷ 完整序列长度），取较低值。"
                "无法评分时，同一格显示原因。")
-    if any(similarity is not None for similarity, _ in records) and st.checkbox("按结构相似度排序"):
-        records.sort(key=lambda item: (item[0] is None, -(item[0] or 0)))
-    st.dataframe([detail for _, detail in records], hide_index=True, column_config={
-        "结构相似度": st.column_config.TextColumn(width="medium"),
-    }, alt="候选综合排名、结构相似度和性质预测")
+    show_mining_candidate_table(records, tuple(properties.values()) if predictions else (), key=comparison_key)
     if literature:
         show_manual_site_review(mining, rows, literature, key=comparison_key)
     evidence = [row for row in rows if row.get("structure_alignment") or row.get("structure_status") == "no_structure"]
