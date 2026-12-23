@@ -836,7 +836,7 @@ def show_mining_candidate_table(records, property_columns, *, key):
     metric_key = f"{key}_candidate_sort_metric"
     order_key = f"{key}_candidate_sort_order"
     revision_key = f"{key}_candidate_table_revision"
-    metrics = ("综合性质分", "结构相似度", "结构参考酶", *property_columns, "序列长度")
+    metrics = ("综合性质分", "结构相似度", *property_columns)
 
     def refresh_table():
         st.session_state[revision_key] = st.session_state.get(revision_key, 0) + 1
@@ -863,9 +863,7 @@ def show_mining_candidate_table(records, property_columns, *, key):
         sortable, missing = [], []
         for similarity, detail in records:
             value = similarity if metric == "结构相似度" else detail.get(metric)
-            if metric == "结构参考酶":
-                value = (value.strip().casefold() or None) if isinstance(value, str) else None
-            elif not isinstance(value, (int, float)) or isinstance(value, bool) or not isfinite(value):
+            if not isinstance(value, (int, float)) or isinstance(value, bool) or not isfinite(value):
                 value = None
             if value is None:
                 missing.append(detail)
