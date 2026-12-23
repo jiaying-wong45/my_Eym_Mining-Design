@@ -1,0 +1,881 @@
+﻿dataset,query_id,split,k,rounds,method,n,logical_calls,logical_requests,successful_predictions,cache_hits,actual_predictions,actual_batches,actual_seconds,replay_seconds,reason,paradigm,status,returned,unscored,known_positives,hits,p_at_k,mrr,recall_at_k,auroc,ap,scc
+A00,cellobiose_hydrolysis,development,1,2,V3,5,2,10,10,10,0,0,,0.00011639999866019934,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,1,2,V4,5,2,10,10,10,0,0,,0.0003397999971639365,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,1,2,V5,5,2,10,10,10,0,0,,0.00022319999879982788,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,1,2,V6,5,2,10,10,10,0,0,,0.00034329999834881164,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,1,2,EzHit,5,1,5,5,5,0,0,,1.5999999959603883e-05,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,cellobiose_hydrolysis,development,1,2,CatPred,5,1,5,5,5,0,0,,7.3999999585794285e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,cellobiose_hydrolysis,development,1,2,EnzymeCAGE,5,1,5,5,5,0,0,,4.799998350790702e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,1,2,EZSpecificity,5,1,5,5,5,0,0,,3.99999953515362e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,cellobiose_hydrolysis,development,1,2,TmProt,5,1,5,5,5,0,0,,1.5400000847876072e-05,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,1,2,NetSolP,5,1,5,5,5,0,0,,6.000000212225132e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,1,2,DLKcat,5,1,5,5,5,0,0,,5.300000339047983e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,1,2,UniKP,5,1,5,5,5,0,0,,5.100000635138713e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,cellobiose_hydrolysis,development,1,2,DEKP,5,1,5,5,5,0,0,,5.500001861946657e-06,,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.6666666666666667,0.5833333333333333,
+A00,cellobiose_hydrolysis,development,1,2,All Models,5,9,45,45,45,0,0,,3.460000152699649e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,1,2,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,1,2,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,1,2,fixed_equal_calls,5,2,10,10,10,0,0,,0.00016460000006190967,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,1,3,V3,5,3,15,15,15,0,0,,0.0001678000007814262,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,1.0,1.0,
+A00,cellobiose_hydrolysis,development,1,3,V4,5,2,10,10,10,0,0,,0.000201599996216828,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,1,3,V5,5,3,15,15,15,0,0,,0.00039930000093590934,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,1.0,1.0,
+A00,cellobiose_hydrolysis,development,1,3,V6,5,2,10,10,10,0,0,,0.0002043999957095366,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,1,3,EzHit,5,1,5,5,5,0,0,,1.5999999959603883e-05,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,cellobiose_hydrolysis,development,1,3,CatPred,5,1,5,5,5,0,0,,7.3999999585794285e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,cellobiose_hydrolysis,development,1,3,EnzymeCAGE,5,1,5,5,5,0,0,,4.799998350790702e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,1,3,EZSpecificity,5,1,5,5,5,0,0,,3.99999953515362e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,cellobiose_hydrolysis,development,1,3,TmProt,5,1,5,5,5,0,0,,1.5400000847876072e-05,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,1,3,NetSolP,5,1,5,5,5,0,0,,6.000000212225132e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,1,3,DLKcat,5,1,5,5,5,0,0,,5.300000339047983e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,1,3,UniKP,5,1,5,5,5,0,0,,5.100000635138713e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,cellobiose_hydrolysis,development,1,3,DEKP,5,1,5,5,5,0,0,,5.500001861946657e-06,,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.6666666666666667,0.5833333333333333,
+A00,cellobiose_hydrolysis,development,1,3,All Models,5,9,45,45,45,0,0,,3.460000152699649e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,1,3,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,1,3,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,1,3,fixed_equal_calls,5,2,10,10,10,0,0,,0.00020140000015089754,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,1,4,V3,5,4,20,20,20,0,0,,0.00011649999396468047,,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.5,0.5,
+A00,cellobiose_hydrolysis,development,1,4,V4,5,2,10,10,10,0,0,,0.00019290000273031183,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,1,4,V5,5,4,20,20,20,0,0,,0.00028839999322372023,,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.5,0.5,
+A00,cellobiose_hydrolysis,development,1,4,V6,5,2,10,10,10,0,0,,0.00019550000251911115,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,1,4,EzHit,5,1,5,5,5,0,0,,1.5999999959603883e-05,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,cellobiose_hydrolysis,development,1,4,CatPred,5,1,5,5,5,0,0,,7.3999999585794285e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,cellobiose_hydrolysis,development,1,4,EnzymeCAGE,5,1,5,5,5,0,0,,4.799998350790702e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,1,4,EZSpecificity,5,1,5,5,5,0,0,,3.99999953515362e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,cellobiose_hydrolysis,development,1,4,TmProt,5,1,5,5,5,0,0,,1.5400000847876072e-05,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,1,4,NetSolP,5,1,5,5,5,0,0,,6.000000212225132e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,1,4,DLKcat,5,1,5,5,5,0,0,,5.300000339047983e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,1,4,UniKP,5,1,5,5,5,0,0,,5.100000635138713e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,cellobiose_hydrolysis,development,1,4,DEKP,5,1,5,5,5,0,0,,5.500001861946657e-06,,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.6666666666666667,0.5833333333333333,
+A00,cellobiose_hydrolysis,development,1,4,All Models,5,9,45,45,45,0,0,,3.460000152699649e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,1,4,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,1,4,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,1,4,fixed_equal_calls,5,2,10,10,10,0,0,,0.00015970000094966963,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,1,4,Fixed Evidence Control,5,4,20,20,20,0,0,,0.00028839999322372023,,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.5,0.5,
+A00,cellobiose_hydrolysis,development,1,4,w/o Reaction Specificity,5,4,20,20,20,0,0,,0.00020769999900949188,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.33333333333333337,0.45,
+A00,cellobiose_hydrolysis,development,1,4,w/o Substrate Specificity,5,4,20,20,20,0,0,,0.00028339999880699906,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,1.0,1.0,
+A00,cellobiose_hydrolysis,development,1,4,w/o Kinetics,5,4,20,20,20,0,0,,0.0004473999997571809,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.25,0.3666666666666667,
+A00,cellobiose_hydrolysis,development,2,2,V3,5,2,10,10,10,0,0,,0.00014000000192027073,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,2,2,V4,5,2,10,10,10,0,0,,0.0003634999993664678,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,2,2,V5,5,2,10,10,10,0,0,,0.0002860000022337772,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,cellobiose_hydrolysis,development,2,2,V6,5,2,10,10,10,0,0,,0.0003668999979709042,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,cellobiose_hydrolysis,development,2,2,EzHit,5,1,5,5,5,0,0,,1.4199998986441642e-05,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,cellobiose_hydrolysis,development,2,2,CatPred,5,1,5,5,5,0,0,,7.79999936639797e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,cellobiose_hydrolysis,development,2,2,EnzymeCAGE,5,1,5,5,5,0,0,,7.200000254670158e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,2,2,EZSpecificity,5,1,5,5,5,0,0,,6.399999620043673e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,cellobiose_hydrolysis,development,2,2,TmProt,5,1,5,5,5,0,0,,6.299998858594336e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,2,2,NetSolP,5,1,5,5,5,0,0,,6.599999323952943e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,2,2,DLKcat,5,1,5,5,5,0,0,,6.399999620043673e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,2,2,UniKP,5,1,5,5,5,0,0,,6.399999620043673e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,cellobiose_hydrolysis,development,2,2,DEKP,5,1,5,5,5,0,0,,6.70000008540228e-06,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.6666666666666667,0.5833333333333333,
+A00,cellobiose_hydrolysis,development,2,2,All Models,5,9,45,45,45,0,0,,4.089999674761202e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,2,2,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,2,2,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,2,2,fixed_equal_calls,5,2,10,10,10,0,0,,0.00019880000036209822,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.75,0.75,
+A00,cellobiose_hydrolysis,development,2,3,V3,5,3,15,15,15,0,0,,0.0001260999979422195,,cache_replay,ok,5,0,2,2,1.0,1.0,1.0,1.0,1.0,
+A00,cellobiose_hydrolysis,development,2,3,V4,5,3,15,15,15,0,0,,0.000565100001040264,,cache_replay,ok,5,0,2,2,1.0,1.0,1.0,1.0,1.0,
+A00,cellobiose_hydrolysis,development,2,3,V5,5,3,15,15,15,0,0,,0.0003226999979233369,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,cellobiose_hydrolysis,development,2,3,V6,5,3,15,15,15,0,0,,0.0005679000005329726,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,cellobiose_hydrolysis,development,2,3,EzHit,5,1,5,5,5,0,0,,1.4199998986441642e-05,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,cellobiose_hydrolysis,development,2,3,CatPred,5,1,5,5,5,0,0,,7.79999936639797e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,cellobiose_hydrolysis,development,2,3,EnzymeCAGE,5,1,5,5,5,0,0,,7.200000254670158e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,2,3,EZSpecificity,5,1,5,5,5,0,0,,6.399999620043673e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,cellobiose_hydrolysis,development,2,3,TmProt,5,1,5,5,5,0,0,,6.299998858594336e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,2,3,NetSolP,5,1,5,5,5,0,0,,6.599999323952943e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,2,3,DLKcat,5,1,5,5,5,0,0,,6.399999620043673e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,2,3,UniKP,5,1,5,5,5,0,0,,6.399999620043673e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,cellobiose_hydrolysis,development,2,3,DEKP,5,1,5,5,5,0,0,,6.70000008540228e-06,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.6666666666666667,0.5833333333333333,
+A00,cellobiose_hydrolysis,development,2,3,All Models,5,9,45,45,45,0,0,,4.089999674761202e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,2,3,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,2,3,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,2,3,fixed_equal_calls,5,3,15,15,15,0,0,,0.0004332999978942098,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,2,1.0,1.0,1.0,1.0,1.0,
+A00,cellobiose_hydrolysis,development,2,4,V3,5,4,20,20,20,0,0,,0.00011529999937920365,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.5,0.5,
+A00,cellobiose_hydrolysis,development,2,4,V4,5,4,20,20,20,0,0,,0.0008987000037450343,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.5,0.5,
+A00,cellobiose_hydrolysis,development,2,4,V5,5,4,20,20,20,0,0,,0.00036139999792794697,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.33333333333333337,0.41666666666666663,
+A00,cellobiose_hydrolysis,development,2,4,V6,5,4,20,20,20,0,0,,0.0009016000039991923,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.33333333333333337,0.41666666666666663,
+A00,cellobiose_hydrolysis,development,2,4,EzHit,5,1,5,5,5,0,0,,1.4199998986441642e-05,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,cellobiose_hydrolysis,development,2,4,CatPred,5,1,5,5,5,0,0,,7.79999936639797e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,cellobiose_hydrolysis,development,2,4,EnzymeCAGE,5,1,5,5,5,0,0,,7.200000254670158e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,2,4,EZSpecificity,5,1,5,5,5,0,0,,6.399999620043673e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,cellobiose_hydrolysis,development,2,4,TmProt,5,1,5,5,5,0,0,,6.299998858594336e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,2,4,NetSolP,5,1,5,5,5,0,0,,6.599999323952943e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,2,4,DLKcat,5,1,5,5,5,0,0,,6.399999620043673e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,cellobiose_hydrolysis,development,2,4,UniKP,5,1,5,5,5,0,0,,6.399999620043673e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,cellobiose_hydrolysis,development,2,4,DEKP,5,1,5,5,5,0,0,,6.70000008540228e-06,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.6666666666666667,0.5833333333333333,
+A00,cellobiose_hydrolysis,development,2,4,All Models,5,9,45,45,45,0,0,,4.089999674761202e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,2,4,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,2,4,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,cellobiose_hydrolysis,development,2,4,fixed_equal_calls,5,4,20,20,20,0,0,,0.00036329999966255855,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.5,0.5,
+A00,cellobiose_hydrolysis,development,2,4,Fixed Evidence Control,5,4,20,20,20,0,0,,0.00036139999792794697,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.33333333333333337,0.41666666666666663,
+A00,cellobiose_hydrolysis,development,2,4,w/o Reaction Specificity,5,4,20,20,20,0,0,,0.00020849999964411836,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.33333333333333337,0.45,
+A00,cellobiose_hydrolysis,development,2,4,w/o Substrate Specificity,5,4,20,20,20,0,0,,0.00035030000071856193,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,cellobiose_hydrolysis,development,2,4,w/o Kinetics,5,4,20,20,20,0,0,,0.00023739999960525893,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.08333333333333334,0.325,
+A00,laminaribiose_hydrolysis,development,1,2,V3,5,2,10,10,10,0,0,,6.639999992330559e-05,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,2,V4,5,2,10,10,10,0,0,,0.0002463000018906314,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,2,V5,5,2,10,10,10,0,0,,0.00013169999874662608,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,2,V6,5,2,10,10,10,0,0,,0.00024910000138334,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,2,EzHit,5,1,5,5,5,0,0,,7.800001185387373e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,2,CatPred,5,1,5,5,5,0,0,,4.300000000512227e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,2,EnzymeCAGE,5,1,5,5,5,0,0,,3.499999365885742e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,2,EZSpecificity,5,1,5,5,5,0,0,,4.300000000512227e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,laminaribiose_hydrolysis,development,1,2,TmProt,5,1,5,5,5,0,0,,5.500000042957254e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,1,2,NetSolP,5,1,5,5,5,0,0,,5.29999852005858e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,1,2,DLKcat,5,1,5,5,5,0,0,,5.100000635138713e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,1,2,UniKP,5,1,5,5,5,0,0,,4.399998942972161e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,laminaribiose_hydrolysis,development,1,2,DEKP,5,1,5,5,5,0,0,,5.099998816149309e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,1,2,All Models,5,9,45,45,45,0,0,,2.6199997591902502e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,1,2,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,1,2,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,1,2,fixed_equal_calls,5,2,10,10,10,0,0,,0.00015299999904527795,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,3,V3,5,3,15,15,15,0,0,,0.0001024999983201269,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,1,3,V4,5,2,10,10,10,0,0,,0.0003162000011798227,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,3,V5,5,3,15,15,15,0,0,,0.00025039999673026614,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,1,3,V6,5,2,10,10,10,0,0,,0.000318899999911082,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,3,EzHit,5,1,5,5,5,0,0,,7.800001185387373e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,3,CatPred,5,1,5,5,5,0,0,,4.300000000512227e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,3,EnzymeCAGE,5,1,5,5,5,0,0,,3.499999365885742e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,3,EZSpecificity,5,1,5,5,5,0,0,,4.300000000512227e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,laminaribiose_hydrolysis,development,1,3,TmProt,5,1,5,5,5,0,0,,5.500000042957254e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,1,3,NetSolP,5,1,5,5,5,0,0,,5.29999852005858e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,1,3,DLKcat,5,1,5,5,5,0,0,,5.100000635138713e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,1,3,UniKP,5,1,5,5,5,0,0,,4.399998942972161e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,laminaribiose_hydrolysis,development,1,3,DEKP,5,1,5,5,5,0,0,,5.099998816149309e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,1,3,All Models,5,9,45,45,45,0,0,,2.6199997591902502e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,1,3,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,1,3,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,1,3,fixed_equal_calls,5,2,10,10,10,0,0,,0.0001432999997632578,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,4,V3,5,4,20,20,20,0,0,,0.0001252999991265824,,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.41666666666666663,0.45,
+A00,laminaribiose_hydrolysis,development,1,4,V4,5,2,10,10,10,0,0,,0.00029570000151579734,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,4,V5,5,4,20,20,20,0,0,,0.0003281999997852836,,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.41666666666666663,0.45,
+A00,laminaribiose_hydrolysis,development,1,4,V6,5,2,10,10,10,0,0,,0.0002979000000777887,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,4,EzHit,5,1,5,5,5,0,0,,7.800001185387373e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,4,CatPred,5,1,5,5,5,0,0,,4.300000000512227e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,4,EnzymeCAGE,5,1,5,5,5,0,0,,3.499999365885742e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,4,EZSpecificity,5,1,5,5,5,0,0,,4.300000000512227e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,laminaribiose_hydrolysis,development,1,4,TmProt,5,1,5,5,5,0,0,,5.500000042957254e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,1,4,NetSolP,5,1,5,5,5,0,0,,5.29999852005858e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,1,4,DLKcat,5,1,5,5,5,0,0,,5.100000635138713e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,1,4,UniKP,5,1,5,5,5,0,0,,4.399998942972161e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,laminaribiose_hydrolysis,development,1,4,DEKP,5,1,5,5,5,0,0,,5.099998816149309e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,1,4,All Models,5,9,45,45,45,0,0,,2.6199997591902502e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,1,4,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,1,4,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,1,4,fixed_equal_calls,5,2,10,10,10,0,0,,0.0002350999984628288,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,1,4,Fixed Evidence Control,5,4,20,20,20,0,0,,0.0003281999997852836,,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.41666666666666663,0.45,
+A00,laminaribiose_hydrolysis,development,1,4,w/o Reaction Specificity,5,4,20,20,20,0,0,,0.0002102999987982912,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.33333333333333337,0.45,
+A00,laminaribiose_hydrolysis,development,1,4,w/o Substrate Specificity,5,4,20,20,20,0,0,,0.000265499998931773,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,1,4,w/o Kinetics,5,4,20,20,20,0,0,,0.0002747999988059746,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.33333333333333337,0.3666666666666667,
+A00,laminaribiose_hydrolysis,development,2,2,V3,5,2,10,10,10,0,0,,7.610000102431513e-05,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,2,V4,5,2,10,10,10,0,0,,0.0001747999976942083,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,2,V5,5,2,10,10,10,0,0,,0.00014120000196271576,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,2,V6,5,2,10,10,10,0,0,,0.0001764999960869318,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,2,EzHit,5,1,5,5,5,0,0,,1.0100000508828089e-05,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,2,CatPred,5,1,5,5,5,0,0,,5.300000339047983e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,2,EnzymeCAGE,5,1,5,5,5,0,0,,4.999998054699972e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,2,EZSpecificity,5,1,5,5,5,0,0,,4.600000465870835e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,laminaribiose_hydrolysis,development,2,2,TmProt,5,1,5,5,5,0,0,,4.700001227320172e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,2,2,NetSolP,5,1,5,5,5,0,0,,5.000001692678779e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,2,2,DLKcat,5,1,5,5,5,0,0,,4.699999408330768e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,2,2,UniKP,5,1,5,5,5,0,0,,4.800001988769509e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,laminaribiose_hydrolysis,development,2,2,DEKP,5,1,5,5,5,0,0,,5.099998816149309e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,2,2,All Models,5,9,45,45,45,0,0,,2.7700001737684943e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,2,2,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,2,2,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,2,2,fixed_equal_calls,5,2,10,10,10,0,0,,0.0002127999996446306,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,3,V3,5,3,15,15,15,0,0,,9.869999848888256e-05,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,2,3,V4,5,3,15,15,15,0,0,,0.0006149000000732485,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,2,3,V5,5,3,15,15,15,0,0,,0.0002119999990100041,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,2,3,V6,5,3,15,15,15,0,0,,0.0006176999995659571,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,2,3,EzHit,5,1,5,5,5,0,0,,1.0100000508828089e-05,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,3,CatPred,5,1,5,5,5,0,0,,5.300000339047983e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,3,EnzymeCAGE,5,1,5,5,5,0,0,,4.999998054699972e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,3,EZSpecificity,5,1,5,5,5,0,0,,4.600000465870835e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,laminaribiose_hydrolysis,development,2,3,TmProt,5,1,5,5,5,0,0,,4.700001227320172e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,2,3,NetSolP,5,1,5,5,5,0,0,,5.000001692678779e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,2,3,DLKcat,5,1,5,5,5,0,0,,4.699999408330768e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,2,3,UniKP,5,1,5,5,5,0,0,,4.800001988769509e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,laminaribiose_hydrolysis,development,2,3,DEKP,5,1,5,5,5,0,0,,5.099998816149309e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,2,3,All Models,5,9,45,45,45,0,0,,2.7700001737684943e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,2,3,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,2,3,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,2,3,fixed_equal_calls,5,3,15,15,15,0,0,,0.00034779999987222254,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,2,4,V3,5,4,20,20,20,0,0,,0.0001160000010713702,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.41666666666666663,0.45,
+A00,laminaribiose_hydrolysis,development,2,4,V4,5,4,20,20,20,0,0,,0.000787799999670824,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.41666666666666663,0.45,
+A00,laminaribiose_hydrolysis,development,2,4,V5,5,4,20,20,20,0,0,,0.0003466000016487669,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.33333333333333337,0.45,
+A00,laminaribiose_hydrolysis,development,2,4,V6,5,4,20,20,20,0,0,,0.0007899999982328154,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.33333333333333337,0.45,
+A00,laminaribiose_hydrolysis,development,2,4,EzHit,5,1,5,5,5,0,0,,1.0100000508828089e-05,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,4,CatPred,5,1,5,5,5,0,0,,5.300000339047983e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,4,EnzymeCAGE,5,1,5,5,5,0,0,,4.999998054699972e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,laminaribiose_hydrolysis,development,2,4,EZSpecificity,5,1,5,5,5,0,0,,4.600000465870835e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,laminaribiose_hydrolysis,development,2,4,TmProt,5,1,5,5,5,0,0,,4.700001227320172e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,2,4,NetSolP,5,1,5,5,5,0,0,,5.000001692678779e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,2,4,DLKcat,5,1,5,5,5,0,0,,4.699999408330768e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,laminaribiose_hydrolysis,development,2,4,UniKP,5,1,5,5,5,0,0,,4.800001988769509e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,laminaribiose_hydrolysis,development,2,4,DEKP,5,1,5,5,5,0,0,,5.099998816149309e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,2,4,All Models,5,9,45,45,45,0,0,,2.7700001737684943e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,2,4,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,2,4,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,laminaribiose_hydrolysis,development,2,4,fixed_equal_calls,5,4,20,20,20,0,0,,0.00028810000185330864,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.41666666666666663,0.45,
+A00,laminaribiose_hydrolysis,development,2,4,Fixed Evidence Control,5,4,20,20,20,0,0,,0.0003466000016487669,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.33333333333333337,0.45,
+A00,laminaribiose_hydrolysis,development,2,4,w/o Reaction Specificity,5,4,20,20,20,0,0,,0.00014200000077835284,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.33333333333333337,0.45,
+A00,laminaribiose_hydrolysis,development,2,4,w/o Substrate Specificity,5,4,20,20,20,0,0,,0.00023970000074768905,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,laminaribiose_hydrolysis,development,2,4,w/o Kinetics,5,4,20,20,20,0,0,,0.00032190000092668924,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.33333333333333337,0.3666666666666667,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,V3,5,2,10,10,10,0,0,,6.160000157251488e-05,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,V4,5,2,10,10,10,0,0,,0.00015299999904527795,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,V5,5,2,10,10,10,0,0,,0.00012700000115728471,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,V6,5,2,10,10,10,0,0,,0.0001545999984955415,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,EzHit,5,1,5,5,5,0,0,,7.399998139590025e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.25,0.8041666666666667,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,CatPred,5,1,5,5,5,0,0,,4.400000761961564e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,EnzymeCAGE,5,1,5,5,5,0,0,,3.299997842987068e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,EZSpecificity,5,1,5,5,5,0,0,,2.9000002541579306e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,TmProt,5,1,5,5,5,0,0,,2.6999987312592566e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,NetSolP,5,1,5,5,5,0,0,,2.800001311697997e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,DLKcat,5,1,5,5,5,0,0,,2.7999994927085936e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,UniKP,5,1,5,5,5,0,0,,2.4000019038794562e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,DEKP,5,1,5,5,5,0,0,,2.6999987312592566e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,All Models,5,9,45,45,45,0,0,,1.9600000086938962e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,1,2,fixed_equal_calls,5,2,10,10,10,0,0,,0.00012199999946460593,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,V3,5,3,15,15,15,0,0,,7.879999975557439e-05,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,V4,5,2,10,10,10,0,0,,0.0001818999971874291,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,V5,5,3,15,15,15,0,0,,0.0002175999998144107,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,V6,5,2,10,10,10,0,0,,0.0001843999980337685,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,EzHit,5,1,5,5,5,0,0,,7.399998139590025e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.25,0.8041666666666667,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,CatPred,5,1,5,5,5,0,0,,4.400000761961564e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,EnzymeCAGE,5,1,5,5,5,0,0,,3.299997842987068e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,EZSpecificity,5,1,5,5,5,0,0,,2.9000002541579306e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,TmProt,5,1,5,5,5,0,0,,2.6999987312592566e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,NetSolP,5,1,5,5,5,0,0,,2.800001311697997e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,DLKcat,5,1,5,5,5,0,0,,2.7999994927085936e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,UniKP,5,1,5,5,5,0,0,,2.4000019038794562e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,DEKP,5,1,5,5,5,0,0,,2.6999987312592566e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,All Models,5,9,45,45,45,0,0,,1.9600000086938962e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,1,3,fixed_equal_calls,5,2,10,10,10,0,0,,0.00021980000201438088,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,V3,5,4,20,20,20,0,0,,0.00020020000374643132,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,V4,5,2,10,10,10,0,0,,0.00016250000044237822,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,V5,5,4,20,20,20,0,0,,0.0005202000047574984,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,V6,5,2,10,10,10,0,0,,0.0001640999998926418,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,EzHit,5,1,5,5,5,0,0,,7.399998139590025e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.25,0.8041666666666667,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,CatPred,5,1,5,5,5,0,0,,4.400000761961564e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,EnzymeCAGE,5,1,5,5,5,0,0,,3.299997842987068e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,EZSpecificity,5,1,5,5,5,0,0,,2.9000002541579306e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,TmProt,5,1,5,5,5,0,0,,2.6999987312592566e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,NetSolP,5,1,5,5,5,0,0,,2.800001311697997e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,DLKcat,5,1,5,5,5,0,0,,2.7999994927085936e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,UniKP,5,1,5,5,5,0,0,,2.4000019038794562e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,DEKP,5,1,5,5,5,0,0,,2.6999987312592566e-06,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,All Models,5,9,45,45,45,0,0,,1.9600000086938962e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,fixed_equal_calls,5,2,10,10,10,0,0,,0.0002675000032468233,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,Fixed Evidence Control,5,4,20,20,20,0,0,,0.0005202000047574984,,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,w/o Reaction Specificity,5,4,20,20,20,0,0,,0.00027430000227468554,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.875,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,w/o Substrate Specificity,5,4,20,20,20,0,0,,0.00035900000330002513,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,1,4,w/o Kinetics,5,4,20,20,20,0,0,,0.00039370000376948155,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,4,1,1.0,1.0,0.25,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,V3,5,2,10,10,10,0,0,,9.159999717667233e-05,,cache_replay,ok,5,0,4,1,0.5,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,V4,5,2,10,10,10,0,0,,0.0002465999987180112,,cache_replay,ok,5,0,4,1,0.5,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,V5,5,2,10,10,10,0,0,,0.00022599999647354707,,cache_replay,ok,5,0,4,1,0.5,1.0,0.25,0.375,0.8041666666666667,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,V6,5,2,10,10,10,0,0,,0.0002485999975760933,,cache_replay,ok,5,0,4,1,0.5,1.0,0.25,0.375,0.8041666666666667,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,EzHit,5,1,5,5,5,0,0,,8.600000001024455e-06,,cache_replay,ok,5,0,4,1,0.5,1.0,0.25,0.25,0.8041666666666667,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,CatPred,5,1,5,5,5,0,0,,4.399998942972161e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,EnzymeCAGE,5,1,5,5,5,0,0,,3.300001480965875e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,EZSpecificity,5,1,5,5,5,0,0,,3.099999958067201e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,TmProt,5,1,5,5,5,0,0,,2.800001311697997e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,NetSolP,5,1,5,5,5,0,0,,3.499999365885742e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,DLKcat,5,1,5,5,5,0,0,,3.1999989005271345e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,UniKP,5,1,5,5,5,0,0,,2.9000002541579306e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,DEKP,5,1,5,5,5,0,0,,2.599999788799323e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,All Models,5,9,45,45,45,0,0,,2.1300000298651867e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,2,2,fixed_equal_calls,5,2,10,10,10,0,0,,0.00030619999961345457,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,4,1,0.5,1.0,0.25,0.5,0.825,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,V3,5,3,15,15,15,0,0,,0.00013410000246949494,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,V4,5,3,15,15,15,0,0,,0.0006883000041852938,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,V5,5,3,15,15,15,0,0,,0.00033850000363599975,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,V6,5,3,15,15,15,0,0,,0.0006917000027897302,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,EzHit,5,1,5,5,5,0,0,,8.600000001024455e-06,,cache_replay,ok,5,0,4,1,0.5,1.0,0.25,0.25,0.8041666666666667,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,CatPred,5,1,5,5,5,0,0,,4.399998942972161e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,EnzymeCAGE,5,1,5,5,5,0,0,,3.300001480965875e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,EZSpecificity,5,1,5,5,5,0,0,,3.099999958067201e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,TmProt,5,1,5,5,5,0,0,,2.800001311697997e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,NetSolP,5,1,5,5,5,0,0,,3.499999365885742e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,DLKcat,5,1,5,5,5,0,0,,3.1999989005271345e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,UniKP,5,1,5,5,5,0,0,,2.9000002541579306e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,DEKP,5,1,5,5,5,0,0,,2.599999788799323e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,All Models,5,9,45,45,45,0,0,,2.1300000298651867e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,2,3,fixed_equal_calls,5,3,15,15,15,0,0,,0.0003581000019039493,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,V3,5,4,20,20,20,0,0,,0.00017639999896346126,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,V4,5,4,20,20,20,0,0,,0.0012790999990102137,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,V5,5,4,20,20,20,0,0,,0.0004787999987456715,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,V6,5,4,20,20,20,0,0,,0.001283300000068266,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,EzHit,5,1,5,5,5,0,0,,8.600000001024455e-06,,cache_replay,ok,5,0,4,1,0.5,1.0,0.25,0.25,0.8041666666666667,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,CatPred,5,1,5,5,5,0,0,,4.399998942972161e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,EnzymeCAGE,5,1,5,5,5,0,0,,3.300001480965875e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,EZSpecificity,5,1,5,5,5,0,0,,3.099999958067201e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,TmProt,5,1,5,5,5,0,0,,2.800001311697997e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,NetSolP,5,1,5,5,5,0,0,,3.499999365885742e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,DLKcat,5,1,5,5,5,0,0,,3.1999989005271345e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,UniKP,5,1,5,5,5,0,0,,2.9000002541579306e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,DEKP,5,1,5,5,5,0,0,,2.599999788799323e-06,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,All Models,5,9,45,45,45,0,0,,2.1300000298651867e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,4,,,,,,,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,fixed_equal_calls,5,4,20,20,20,0,0,,0.0004194999983155867,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,Fixed Evidence Control,5,4,20,20,20,0,0,,0.0004787999987456715,,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,1.0,1.0,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,w/o Reaction Specificity,5,4,20,20,20,0,0,,0.00017889999980980065,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.875,0.95,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,w/o Substrate Specificity,5,4,20,20,20,0,0,,0.00024289999964821618,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.5,0.8875,
+A00,pnp_beta_glucoside_hydrolysis,development,2,4,w/o Kinetics,5,4,20,20,20,0,0,,0.00031879999914963264,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,4,2,1.0,1.0,0.5,0.75,0.95,
+A00,sophorose_hydrolysis,development,1,2,V3,5,2,10,10,10,0,0,,7.710000136285089e-05,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,2,V4,5,2,10,10,10,0,0,,0.00026259999685862567,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,2,V5,5,2,10,10,10,0,0,,0.0001633000010770047,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,2,V6,5,2,10,10,10,0,0,,0.0002645999975356972,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,2,EzHit,5,1,5,5,5,0,0,,1.179999890155159e-05,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,2,CatPred,5,1,5,5,5,0,0,,6.899997970322147e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,2,EnzymeCAGE,5,1,5,5,5,0,0,,3.7999998312443495e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,sophorose_hydrolysis,development,1,2,EZSpecificity,5,1,5,5,5,0,0,,5.000001692678779e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,sophorose_hydrolysis,development,1,2,TmProt,5,1,5,5,5,0,0,,5.29999852005858e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,1,2,NetSolP,5,1,5,5,5,0,0,,6.399997801054269e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,1,2,DLKcat,5,1,5,5,5,0,0,,3.5000011848751456e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,1,2,UniKP,5,1,5,5,5,0,0,,2.7999994927085936e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,sophorose_hydrolysis,development,1,2,DEKP,5,1,5,5,5,0,0,,3.99999953515362e-06,,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.6666666666666667,0.5833333333333333,
+A00,sophorose_hydrolysis,development,1,2,All Models,5,9,45,45,45,0,0,,2.8700000257231295e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,1,2,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,1,2,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,1,2,fixed_equal_calls,5,2,10,10,10,0,0,,0.00021349999951780774,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,3,V3,5,3,15,15,15,0,0,,8.800000068731606e-05,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,3,V4,5,2,10,10,10,0,0,,0.0002991999990626937,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,3,V5,5,3,15,15,15,0,0,,0.000387399999453919,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,3,V6,5,2,10,10,10,0,0,,0.0003020999993168516,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,3,EzHit,5,1,5,5,5,0,0,,1.179999890155159e-05,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,3,CatPred,5,1,5,5,5,0,0,,6.899997970322147e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,3,EnzymeCAGE,5,1,5,5,5,0,0,,3.7999998312443495e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,sophorose_hydrolysis,development,1,3,EZSpecificity,5,1,5,5,5,0,0,,5.000001692678779e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,sophorose_hydrolysis,development,1,3,TmProt,5,1,5,5,5,0,0,,5.29999852005858e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,1,3,NetSolP,5,1,5,5,5,0,0,,6.399997801054269e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,1,3,DLKcat,5,1,5,5,5,0,0,,3.5000011848751456e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,1,3,UniKP,5,1,5,5,5,0,0,,2.7999994927085936e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,sophorose_hydrolysis,development,1,3,DEKP,5,1,5,5,5,0,0,,3.99999953515362e-06,,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.6666666666666667,0.5833333333333333,
+A00,sophorose_hydrolysis,development,1,3,All Models,5,9,45,45,45,0,0,,2.8700000257231295e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,1,3,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,1,3,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,1,3,fixed_equal_calls,5,2,10,10,10,0,0,,0.0002554000002419343,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,4,V3,5,4,20,20,20,0,0,,0.00015440000061062165,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,1,4,V4,5,2,10,10,10,0,0,,0.00019360000078449957,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,4,V5,5,4,20,20,20,0,0,,0.00036419999923964497,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,1,4,V6,5,2,10,10,10,0,0,,0.0001954000017576618,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,4,EzHit,5,1,5,5,5,0,0,,1.179999890155159e-05,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,4,CatPred,5,1,5,5,5,0,0,,6.899997970322147e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,4,EnzymeCAGE,5,1,5,5,5,0,0,,3.7999998312443495e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,sophorose_hydrolysis,development,1,4,EZSpecificity,5,1,5,5,5,0,0,,5.000001692678779e-06,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,sophorose_hydrolysis,development,1,4,TmProt,5,1,5,5,5,0,0,,5.29999852005858e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,1,4,NetSolP,5,1,5,5,5,0,0,,6.399997801054269e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,1,4,DLKcat,5,1,5,5,5,0,0,,3.5000011848751456e-06,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,1,4,UniKP,5,1,5,5,5,0,0,,2.7999994927085936e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,sophorose_hydrolysis,development,1,4,DEKP,5,1,5,5,5,0,0,,3.99999953515362e-06,,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.6666666666666667,0.5833333333333333,
+A00,sophorose_hydrolysis,development,1,4,All Models,5,9,45,45,45,0,0,,2.8700000257231295e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,1,4,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,1,4,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,1,4,fixed_equal_calls,5,2,10,10,10,0,0,,0.000218999999560765,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,4,Fixed Evidence Control,5,4,20,20,20,0,0,,0.00036419999923964497,,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,1,4,w/o Reaction Specificity,5,4,20,20,20,0,0,,0.00018970000019180588,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,0,0.0,0.5,0.0,0.33333333333333337,0.45,
+A00,sophorose_hydrolysis,development,1,4,w/o Substrate Specificity,5,4,20,20,20,0,0,,0.0002882000007957686,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,1,4,w/o Kinetics,5,4,20,20,20,0,0,,0.00037119999979040585,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,1,1.0,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,2,V3,5,2,10,10,10,0,0,,0.00010320000001229346,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,2,V4,5,2,10,10,10,0,0,,0.00023580000015499536,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,2,V5,5,2,10,10,10,0,0,,0.0001933999992616009,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,2,V6,5,2,10,10,10,0,0,,0.00023770000007061753,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,2,EzHit,5,1,5,5,5,0,0,,9.800000043469481e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,2,CatPred,5,1,5,5,5,0,0,,6.800000846851617e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,2,EnzymeCAGE,5,1,5,5,5,0,0,,4.900000931229442e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,sophorose_hydrolysis,development,2,2,EZSpecificity,5,1,5,5,5,0,0,,1.3199998647905886e-05,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,sophorose_hydrolysis,development,2,2,TmProt,5,1,5,5,5,0,0,,5.300000339047983e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,2,NetSolP,5,1,5,5,5,0,0,,3.499999365885742e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,2,DLKcat,5,1,5,5,5,0,0,,3.2999996619764715e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,2,UniKP,5,1,5,5,5,0,0,,2.999999196617864e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,sophorose_hydrolysis,development,2,2,DEKP,5,1,5,5,5,0,0,,2.7999994927085936e-06,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.6666666666666667,0.5833333333333333,
+A00,sophorose_hydrolysis,development,2,2,All Models,5,9,45,45,45,0,0,,3.479999759292696e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,2,2,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,2,2,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,2,2,fixed_equal_calls,5,2,10,10,10,0,0,,0.00023240000155055895,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,3,V3,5,3,15,15,15,0,0,,9.900000077323057e-05,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,3,V4,5,3,15,15,15,0,0,,0.0005462999997689622,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,3,V5,5,3,15,15,15,0,0,,0.00024670000129844993,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,3,V6,5,3,15,15,15,0,0,,0.0005486999998538522,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,3,EzHit,5,1,5,5,5,0,0,,9.800000043469481e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,3,CatPred,5,1,5,5,5,0,0,,6.800000846851617e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,3,EnzymeCAGE,5,1,5,5,5,0,0,,4.900000931229442e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,sophorose_hydrolysis,development,2,3,EZSpecificity,5,1,5,5,5,0,0,,1.3199998647905886e-05,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,sophorose_hydrolysis,development,2,3,TmProt,5,1,5,5,5,0,0,,5.300000339047983e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,3,NetSolP,5,1,5,5,5,0,0,,3.499999365885742e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,3,DLKcat,5,1,5,5,5,0,0,,3.2999996619764715e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,3,UniKP,5,1,5,5,5,0,0,,2.999999196617864e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,sophorose_hydrolysis,development,2,3,DEKP,5,1,5,5,5,0,0,,2.7999994927085936e-06,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.6666666666666667,0.5833333333333333,
+A00,sophorose_hydrolysis,development,2,3,All Models,5,9,45,45,45,0,0,,3.479999759292696e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,2,3,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,2,3,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,2,3,fixed_equal_calls,5,3,15,15,15,0,0,,0.0002555999981268542,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,4,V3,5,4,20,20,20,0,0,,0.00015180000082182232,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,4,V4,5,4,20,20,20,0,0,,0.000650699992547743,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,4,V5,5,4,20,20,20,0,0,,0.00035430000207270496,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,4,V6,5,4,20,20,20,0,0,,0.0006533999930979917,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,4,EzHit,5,1,5,5,5,0,0,,9.800000043469481e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,4,CatPred,5,1,5,5,5,0,0,,6.800000846851617e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,4,EnzymeCAGE,5,1,5,5,5,0,0,,4.900000931229442e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.8333333333333334,0.8333333333333333,
+A00,sophorose_hydrolysis,development,2,4,EZSpecificity,5,1,5,5,5,0,0,,1.3199998647905886e-05,,cache_replay,ok,5,0,2,0,0.0,0.25,0.0,0.0,0.325,
+A00,sophorose_hydrolysis,development,2,4,TmProt,5,1,5,5,5,0,0,,5.300000339047983e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,4,NetSolP,5,1,5,5,5,0,0,,3.499999365885742e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,4,DLKcat,5,1,5,5,5,0,0,,3.2999996619764715e-06,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,4,UniKP,5,1,5,5,5,0,0,,2.999999196617864e-06,,cache_replay,ok,5,0,2,0,0.0,0.3333333333333333,0.0,0.16666666666666669,0.3666666666666667,
+A00,sophorose_hydrolysis,development,2,4,DEKP,5,1,5,5,5,0,0,,2.7999994927085936e-06,,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.6666666666666667,0.5833333333333333,
+A00,sophorose_hydrolysis,development,2,4,All Models,5,9,45,45,45,0,0,,3.479999759292696e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,2,4,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,2,4,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,2,,,,,,,
+A00,sophorose_hydrolysis,development,2,4,fixed_equal_calls,5,4,20,20,20,0,0,,0.00043790000017907005,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,4,Fixed Evidence Control,5,4,20,20,20,0,0,,0.00035430000207270496,,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,sophorose_hydrolysis,development,2,4,w/o Reaction Specificity,5,4,20,20,20,0,0,,0.00026190000062342733,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,1,0.5,0.5,0.5,0.33333333333333337,0.45,
+A00,sophorose_hydrolysis,development,2,4,w/o Substrate Specificity,5,4,20,20,20,0,0,,0.0002184999993914971,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.6666666666666667,0.75,
+A00,sophorose_hydrolysis,development,2,4,w/o Kinetics,5,4,20,20,20,0,0,,0.00036609999915526714,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,2,1,0.5,1.0,0.5,0.5,0.7,
+A00,xylobiose_hydrolysis,development,1,2,V3,5,2,10,10,10,0,0,,9.619999946153257e-05,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,2,V4,5,2,10,10,10,0,0,,0.00022979999812378082,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,2,V5,5,2,10,10,10,0,0,,0.0001655000014579855,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,2,V6,5,2,10,10,10,0,0,,0.000231699998039403,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,2,EzHit,5,1,5,5,5,0,0,,7.699998604948632e-06,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,2,CatPred,5,1,5,5,5,0,0,,4.099998477613553e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,1,2,EnzymeCAGE,5,1,5,5,5,0,0,,3.200000719516538e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,1,2,EZSpecificity,5,1,5,5,5,0,0,,3.099999958067201e-06,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,2,TmProt,5,1,5,5,5,0,0,,3.2999996619764715e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,1,2,NetSolP,5,1,5,5,5,0,0,,3.0000010156072676e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,1,2,DLKcat,5,1,5,5,5,0,0,,2.7999994927085936e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,1,2,UniKP,5,1,5,5,5,0,0,,2.599999788799323e-06,,cache_replay,ok,5,0,1,0,0.0,0.5,0.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,1,2,DEKP,5,1,5,5,5,0,0,,3.0000010156072676e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,1,2,All Models,5,9,45,45,45,0,0,,2.0400000721565448e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,1,2,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,1,2,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,1,2,fixed_equal_calls,5,2,10,10,10,0,0,,0.00027349999982106965,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,3,V3,5,3,15,15,15,0,0,,0.0001500000034866389,,cache_replay,ok,5,0,1,0,0.0,0.5,0.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,1,3,V4,5,3,15,15,15,0,0,,0.000854200001413119,,cache_replay,ok,5,0,1,0,0.0,0.5,0.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,1,3,V5,5,3,15,15,15,0,0,,0.00038360000326065347,,cache_replay,ok,5,0,1,0,0.0,0.5,0.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,1,3,V6,5,3,15,15,15,0,0,,0.0008566000014980091,,cache_replay,ok,5,0,1,0,0.0,0.5,0.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,1,3,EzHit,5,1,5,5,5,0,0,,7.699998604948632e-06,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,3,CatPred,5,1,5,5,5,0,0,,4.099998477613553e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,1,3,EnzymeCAGE,5,1,5,5,5,0,0,,3.200000719516538e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,1,3,EZSpecificity,5,1,5,5,5,0,0,,3.099999958067201e-06,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,3,TmProt,5,1,5,5,5,0,0,,3.2999996619764715e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,1,3,NetSolP,5,1,5,5,5,0,0,,3.0000010156072676e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,1,3,DLKcat,5,1,5,5,5,0,0,,2.7999994927085936e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,1,3,UniKP,5,1,5,5,5,0,0,,2.599999788799323e-06,,cache_replay,ok,5,0,1,0,0.0,0.5,0.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,1,3,DEKP,5,1,5,5,5,0,0,,3.0000010156072676e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,1,3,All Models,5,9,45,45,45,0,0,,2.0400000721565448e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,1,3,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,1,3,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,1,3,fixed_equal_calls,5,3,15,15,15,0,0,,0.00024029999985941686,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,1,0,0.0,0.5,0.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,1,4,V3,5,4,20,20,20,0,0,,0.00012289999904169235,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,4,V4,5,4,20,20,20,0,0,,0.0009519999985059258,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,4,V5,5,4,20,20,20,0,0,,0.00040919999810284935,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,4,V6,5,4,20,20,20,0,0,,0.0009544999975332757,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,4,EzHit,5,1,5,5,5,0,0,,7.699998604948632e-06,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,4,CatPred,5,1,5,5,5,0,0,,4.099998477613553e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,1,4,EnzymeCAGE,5,1,5,5,5,0,0,,3.200000719516538e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,1,4,EZSpecificity,5,1,5,5,5,0,0,,3.099999958067201e-06,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,4,TmProt,5,1,5,5,5,0,0,,3.2999996619764715e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,1,4,NetSolP,5,1,5,5,5,0,0,,3.0000010156072676e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,1,4,DLKcat,5,1,5,5,5,0,0,,2.7999994927085936e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,1,4,UniKP,5,1,5,5,5,0,0,,2.599999788799323e-06,,cache_replay,ok,5,0,1,0,0.0,0.5,0.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,1,4,DEKP,5,1,5,5,5,0,0,,3.0000010156072676e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,1,4,All Models,5,9,45,45,45,0,0,,2.0400000721565448e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,1,4,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,1,4,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,1,4,fixed_equal_calls,5,4,20,20,20,0,0,,0.000273900002866867,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,4,Fixed Evidence Control,5,4,20,20,20,0,0,,0.00040919999810284935,,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,1,4,w/o Reaction Specificity,5,4,20,20,20,0,0,,0.00035370000114198774,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,0.875,0.5,
+A00,xylobiose_hydrolysis,development,1,4,w/o Substrate Specificity,5,4,20,20,20,0,0,,0.0003941000013583107,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,1,0,0.0,0.5,0.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,1,4,w/o Kinetics,5,4,20,20,20,0,0,,0.00033400000211258885,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,1,1,1.0,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,2,V3,5,2,10,10,10,0,0,,0.00019240000074205454,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,2,V4,5,2,10,10,10,0,0,,0.00028790000033040997,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,2,V5,5,2,10,10,10,0,0,,0.0003111000023636734,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,2,V6,5,2,10,10,10,0,0,,0.00029090000134601723,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,2,EzHit,5,1,5,5,5,0,0,,9.800000043469481e-06,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,2,CatPred,5,1,5,5,5,0,0,,4.300000000512227e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,2,2,EnzymeCAGE,5,1,5,5,5,0,0,,3.600000127335079e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,2,2,EZSpecificity,5,1,5,5,5,0,0,,3.2999996619764715e-06,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,2,TmProt,5,1,5,5,5,0,0,,3.2999996619764715e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,2,2,NetSolP,5,1,5,5,5,0,0,,2.899998435168527e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,2,2,DLKcat,5,1,5,5,5,0,0,,2.999999196617864e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,2,2,UniKP,5,1,5,5,5,0,0,,3.1999989005271345e-06,,cache_replay,ok,5,0,1,1,0.5,0.5,1.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,2,2,DEKP,5,1,5,5,5,0,0,,2.9000002541579306e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,2,2,All Models,5,9,45,45,45,0,0,,2.2700000045006163e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,2,2,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,2,2,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,2,2,fixed_equal_calls,5,2,10,10,10,0,0,,0.00015840000014577527,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,3,V3,5,3,15,15,15,0,0,,0.00010350000047765207,,cache_replay,ok,5,0,1,1,0.5,0.5,1.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,2,3,V4,5,3,15,15,15,0,0,,0.0009554999978718115,,cache_replay,ok,5,0,1,1,0.5,0.5,1.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,2,3,V5,5,3,15,15,15,0,0,,0.00035680000110005494,,cache_replay,ok,5,0,1,1,0.5,0.5,1.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,2,3,V6,5,3,15,15,15,0,0,,0.0009595999963494251,,cache_replay,ok,5,0,1,1,0.5,0.5,1.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,2,3,EzHit,5,1,5,5,5,0,0,,9.800000043469481e-06,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,3,CatPred,5,1,5,5,5,0,0,,4.300000000512227e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,2,3,EnzymeCAGE,5,1,5,5,5,0,0,,3.600000127335079e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,2,3,EZSpecificity,5,1,5,5,5,0,0,,3.2999996619764715e-06,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,3,TmProt,5,1,5,5,5,0,0,,3.2999996619764715e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,2,3,NetSolP,5,1,5,5,5,0,0,,2.899998435168527e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,2,3,DLKcat,5,1,5,5,5,0,0,,2.999999196617864e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,2,3,UniKP,5,1,5,5,5,0,0,,3.1999989005271345e-06,,cache_replay,ok,5,0,1,1,0.5,0.5,1.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,2,3,DEKP,5,1,5,5,5,0,0,,2.9000002541579306e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,2,3,All Models,5,9,45,45,45,0,0,,2.2700000045006163e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,2,3,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,2,3,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,2,3,fixed_equal_calls,5,3,15,15,15,0,0,,0.0003327000013086945,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,1,1,0.5,0.5,1.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,2,4,V3,5,4,20,20,20,0,0,,0.00017290000323555432,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,4,V4,5,4,20,20,20,0,0,,0.0011144999953103252,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,4,V5,5,4,20,20,20,0,0,,0.0005455000027723145,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,4,V6,5,4,20,20,20,0,0,,0.0011169999943376752,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,4,EzHit,5,1,5,5,5,0,0,,9.800000043469481e-06,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,4,CatPred,5,1,5,5,5,0,0,,4.300000000512227e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,2,4,EnzymeCAGE,5,1,5,5,5,0,0,,3.600000127335079e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,2,4,EZSpecificity,5,1,5,5,5,0,0,,3.2999996619764715e-06,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,4,TmProt,5,1,5,5,5,0,0,,3.2999996619764715e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,2,4,NetSolP,5,1,5,5,5,0,0,,2.899998435168527e-06,,cache_replay,ok,5,0,1,0,0.0,0.3333333333333333,0.0,0.5,0.3333333333333333,
+A00,xylobiose_hydrolysis,development,2,4,DLKcat,5,1,5,5,5,0,0,,2.999999196617864e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,2,4,UniKP,5,1,5,5,5,0,0,,3.1999989005271345e-06,,cache_replay,ok,5,0,1,1,0.5,0.5,1.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,2,4,DEKP,5,1,5,5,5,0,0,,2.9000002541579306e-06,,cache_replay,ok,5,0,1,0,0.0,0.25,0.0,0.25,0.25,
+A00,xylobiose_hydrolysis,development,2,4,All Models,5,9,45,45,45,0,0,,2.2700000045006163e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,2,4,V0,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,2,4,V1,5,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,5,1,,,,,,,
+A00,xylobiose_hydrolysis,development,2,4,fixed_equal_calls,5,4,20,20,20,0,0,,0.0002761000014288584,diagnostic_uses_adaptive_call_count,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,4,Fixed Evidence Control,5,4,20,20,20,0,0,,0.0005455000027723145,,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A00,xylobiose_hydrolysis,development,2,4,w/o Reaction Specificity,5,4,20,20,20,0,0,,0.00013580000268120784,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,0.875,0.5,
+A00,xylobiose_hydrolysis,development,2,4,w/o Substrate Specificity,5,4,20,20,20,0,0,,0.00018430000091029797,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,1,1,0.5,0.5,1.0,0.75,0.5,
+A00,xylobiose_hydrolysis,development,2,4,w/o Kinetics,5,4,20,20,20,0,0,,0.00017420000222045928,ablation_after_four_columns_were_requested,cache_replay,ok,5,0,1,1,0.5,1.0,1.0,1.0,1.0,
+A03,l_alanine_transamination,development,5,2,V3,25,2,50,49,49,0,0,,0.0007582000034744851,,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.6929824561403509,0.8968252939554064,0.597304768756157
+A03,l_alanine_transamination,development,5,2,V4,25,2,50,49,49,0,0,,0.0014983000000938773,,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.6929824561403509,0.8968252939554064,0.597304768756157
+A03,l_alanine_transamination,development,5,2,V5,25,2,50,49,49,0,0,,0.0014243000041460618,,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.7017543859649122,0.9020884518501433,0.5976923773017483
+A03,l_alanine_transamination,development,5,2,V6,25,2,50,49,49,0,0,,0.0015068000011524418,,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.7017543859649122,0.9020884518501433,0.5976923773017483
+A03,l_alanine_transamination,development,5,2,EzHit,25,1,25,25,25,0,0,,2.029999996011611e-05,,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.6228070175438597,0.8795245515187102,0.41900483778416986
+A03,l_alanine_transamination,development,5,2,CatPred,25,1,25,24,24,0,0,,1.9299999621580355e-05,,cache_replay,ok,24,1,19,5,1.0,1.0,0.2631578947368421,0.6851851851851851,0.8842009640922684,0.4946464544472319
+A03,l_alanine_transamination,development,5,2,EnzymeCAGE,25,1,25,19,19,0,0,,1.449999945180025e-05,,cache_replay,ok,19,6,19,5,1.0,1.0,0.2631578947368421,0.7,0.9223330811488706,0.5026525385075511
+A03,l_alanine_transamination,development,5,2,EZSpecificity,25,1,25,19,19,0,0,,1.3900000340072438e-05,,cache_replay,ok,19,6,19,4,0.8,0.5,0.21052631578947367,0.33333333333333337,0.7382314257236858,-0.39418541177697425
+A03,l_alanine_transamination,development,5,2,TmProt,25,1,25,25,25,0,0,,1.2699998478638008e-05,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.4473684210526315,0.7926021827933434,-0.16705928314984014
+A03,l_alanine_transamination,development,5,2,NetSolP,25,1,25,25,25,0,0,,1.4700000974698924e-05,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.5263157894736843,0.8033187653345144,-0.34148312866591457
+A03,l_alanine_transamination,development,5,2,DLKcat,25,1,25,25,25,0,0,,1.0900001143454574e-05,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.4385964912280702,0.7795612033049955,-0.06976953820642977
+A03,l_alanine_transamination,development,5,2,UniKP,25,1,25,25,25,0,0,,1.0999998266925104e-05,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.48245614035087725,0.7640955168525643,-0.04341215710622296
+A03,l_alanine_transamination,development,5,2,DEKP,25,1,25,19,19,0,0,,1.2499998774728738e-05,,cache_replay,ok,19,6,19,5,1.0,1.0,0.2631578947368421,0.6666666666666666,0.9044687828511357,0.4709060623912847
+A03,l_alanine_transamination,development,5,2,All Models,25,9,225,206,206,0,0,,9.369999861519318e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,5,2,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,5,2,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,5,2,fixed_equal_calls,25,2,50,49,49,0,0,,0.0006135000021458836,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.6929824561403509,0.8968252939554064,0.597304768756157
+A03,l_alanine_transamination,development,5,3,V3,25,3,75,68,68,0,0,,0.0003873000023304485,,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.6754385964912282,0.8954983245711614,0.5515669603763863
+A03,l_alanine_transamination,development,5,3,V4,25,3,75,68,68,0,0,,0.0033774999992601806,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.6140350877192982,0.8419191361521561,0.32675400393344606
+A03,l_alanine_transamination,development,5,3,V5,25,3,75,68,68,0,0,,0.0012390000010782387,,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.6754385964912282,0.8954983245711614,0.5554430458322991
+A03,l_alanine_transamination,development,5,3,V6,25,3,75,68,68,0,0,,0.003385300000445568,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.6140350877192982,0.8419191361521561,0.3306300893893588
+A03,l_alanine_transamination,development,5,3,EzHit,25,1,25,25,25,0,0,,2.029999996011611e-05,,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.6228070175438597,0.8795245515187102,0.41900483778416986
+A03,l_alanine_transamination,development,5,3,CatPred,25,1,25,24,24,0,0,,1.9299999621580355e-05,,cache_replay,ok,24,1,19,5,1.0,1.0,0.2631578947368421,0.6851851851851851,0.8842009640922684,0.4946464544472319
+A03,l_alanine_transamination,development,5,3,EnzymeCAGE,25,1,25,19,19,0,0,,1.449999945180025e-05,,cache_replay,ok,19,6,19,5,1.0,1.0,0.2631578947368421,0.7,0.9223330811488706,0.5026525385075511
+A03,l_alanine_transamination,development,5,3,EZSpecificity,25,1,25,19,19,0,0,,1.3900000340072438e-05,,cache_replay,ok,19,6,19,4,0.8,0.5,0.21052631578947367,0.33333333333333337,0.7382314257236858,-0.39418541177697425
+A03,l_alanine_transamination,development,5,3,TmProt,25,1,25,25,25,0,0,,1.2699998478638008e-05,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.4473684210526315,0.7926021827933434,-0.16705928314984014
+A03,l_alanine_transamination,development,5,3,NetSolP,25,1,25,25,25,0,0,,1.4700000974698924e-05,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.5263157894736843,0.8033187653345144,-0.34148312866591457
+A03,l_alanine_transamination,development,5,3,DLKcat,25,1,25,25,25,0,0,,1.0900001143454574e-05,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.4385964912280702,0.7795612033049955,-0.06976953820642977
+A03,l_alanine_transamination,development,5,3,UniKP,25,1,25,25,25,0,0,,1.0999998266925104e-05,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.48245614035087725,0.7640955168525643,-0.04341215710622296
+A03,l_alanine_transamination,development,5,3,DEKP,25,1,25,19,19,0,0,,1.2499998774728738e-05,,cache_replay,ok,19,6,19,5,1.0,1.0,0.2631578947368421,0.6666666666666666,0.9044687828511357,0.4709060623912847
+A03,l_alanine_transamination,development,5,3,All Models,25,9,225,206,206,0,0,,9.369999861519318e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,5,3,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,5,3,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,5,3,fixed_equal_calls,25,3,75,68,68,0,0,,0.0011942000000999542,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.6754385964912282,0.8954983245711614,0.5515669603763863
+A03,l_alanine_transamination,development,5,4,V3,25,4,100,87,87,0,0,,0.0006775000038032886,,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.631578947368421,0.8714633081599841,0.4143535352370745
+A03,l_alanine_transamination,development,5,4,V4,25,4,100,87,87,0,0,,0.004206499996143975,,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.631578947368421,0.8714633081599841,0.4143535352370745
+A03,l_alanine_transamination,development,5,4,V5,25,4,100,87,87,0,0,,0.0022354000047926093,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.6228070175438596,0.8626913783354226,0.3976863677766496
+A03,l_alanine_transamination,development,5,4,V6,25,4,100,87,87,0,0,,0.004211499996017665,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.6228070175438596,0.8626913783354226,0.3976863677766496
+A03,l_alanine_transamination,development,5,4,EzHit,25,1,25,25,25,0,0,,2.029999996011611e-05,,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.6228070175438597,0.8795245515187102,0.41900483778416986
+A03,l_alanine_transamination,development,5,4,CatPred,25,1,25,24,24,0,0,,1.9299999621580355e-05,,cache_replay,ok,24,1,19,5,1.0,1.0,0.2631578947368421,0.6851851851851851,0.8842009640922684,0.4946464544472319
+A03,l_alanine_transamination,development,5,4,EnzymeCAGE,25,1,25,19,19,0,0,,1.449999945180025e-05,,cache_replay,ok,19,6,19,5,1.0,1.0,0.2631578947368421,0.7,0.9223330811488706,0.5026525385075511
+A03,l_alanine_transamination,development,5,4,EZSpecificity,25,1,25,19,19,0,0,,1.3900000340072438e-05,,cache_replay,ok,19,6,19,4,0.8,0.5,0.21052631578947367,0.33333333333333337,0.7382314257236858,-0.39418541177697425
+A03,l_alanine_transamination,development,5,4,TmProt,25,1,25,25,25,0,0,,1.2699998478638008e-05,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.4473684210526315,0.7926021827933434,-0.16705928314984014
+A03,l_alanine_transamination,development,5,4,NetSolP,25,1,25,25,25,0,0,,1.4700000974698924e-05,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.5263157894736843,0.8033187653345144,-0.34148312866591457
+A03,l_alanine_transamination,development,5,4,DLKcat,25,1,25,25,25,0,0,,1.0900001143454574e-05,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.4385964912280702,0.7795612033049955,-0.06976953820642977
+A03,l_alanine_transamination,development,5,4,UniKP,25,1,25,25,25,0,0,,1.0999998266925104e-05,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.48245614035087725,0.7640955168525643,-0.04341215710622296
+A03,l_alanine_transamination,development,5,4,DEKP,25,1,25,19,19,0,0,,1.2499998774728738e-05,,cache_replay,ok,19,6,19,5,1.0,1.0,0.2631578947368421,0.6666666666666666,0.9044687828511357,0.4709060623912847
+A03,l_alanine_transamination,development,5,4,All Models,25,9,225,206,206,0,0,,9.369999861519318e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,5,4,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,5,4,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,5,4,fixed_equal_calls,25,4,100,87,87,0,0,,0.0028668000013567507,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.631578947368421,0.8714633081599841,0.4143535352370745
+A03,l_alanine_transamination,development,5,4,Fixed Evidence Control,25,4,100,87,87,0,0,,0.0022354000047926093,,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.6228070175438596,0.8626913783354226,0.3976863677766496
+A03,l_alanine_transamination,development,5,4,w/o Reaction Specificity,25,4,100,87,87,0,0,,0.0007809000035194913,ablation_after_four_columns_were_requested,cache_replay,ok,24,1,19,4,0.8,1.0,0.21052631578947367,0.6018518518518519,0.8133672406519246,0.19426274762422316
+A03,l_alanine_transamination,development,5,4,w/o Substrate Specificity,25,4,100,87,87,0,0,,0.0009057000024768058,ablation_after_four_columns_were_requested,cache_replay,ok,25,0,19,5,1.0,1.0,0.2631578947368421,0.6754385964912282,0.8954983245711614,0.5554430458322991
+A03,l_alanine_transamination,development,5,4,w/o Kinetics,25,4,100,87,87,0,0,,0.000873800001500058,ablation_after_four_columns_were_requested,cache_replay,ok,25,0,19,4,0.8,1.0,0.21052631578947367,0.5789473684210527,0.8320073026856719,0.2328037058766296
+A03,l_alanine_transamination,development,10,2,V3,25,2,50,49,49,0,0,,0.00027770000087912194,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6929824561403509,0.8968252939554064,0.597304768756157
+A03,l_alanine_transamination,development,10,2,V4,25,2,50,49,49,0,0,,0.0013318000019353349,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6929824561403509,0.8968252939554064,0.597304768756157
+A03,l_alanine_transamination,development,10,2,V5,25,2,50,49,49,0,0,,0.0005777000005764421,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6842105263157895,0.8830681446719413,0.5883897722075576
+A03,l_alanine_transamination,development,10,2,V6,25,2,50,49,49,0,0,,0.0013449000016407808,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6842105263157895,0.8830681446719413,0.5883897722075576
+A03,l_alanine_transamination,development,10,2,EzHit,25,1,25,25,25,0,0,,1.5200001143966801e-05,,cache_replay,ok,25,0,19,8,0.8,1.0,0.42105263157894735,0.6228070175438597,0.8795245515187102,0.41900483778416986
+A03,l_alanine_transamination,development,10,2,CatPred,25,1,25,24,24,0,0,,1.4199998986441642e-05,,cache_replay,ok,24,1,19,9,0.9,1.0,0.47368421052631576,0.6851851851851851,0.8842009640922684,0.4946464544472319
+A03,l_alanine_transamination,development,10,2,EnzymeCAGE,25,1,25,19,19,0,0,,1.2999998943996616e-05,,cache_replay,ok,19,6,19,9,0.9,1.0,0.47368421052631576,0.7,0.9223330811488706,0.5026525385075511
+A03,l_alanine_transamination,development,10,2,EZSpecificity,25,1,25,19,19,0,0,,1.1600001016631722e-05,,cache_replay,ok,19,6,19,7,0.7,0.5,0.3684210526315789,0.33333333333333337,0.7382314257236858,-0.39418541177697425
+A03,l_alanine_transamination,development,10,2,TmProt,25,1,25,25,25,0,0,,1.1000000085914508e-05,,cache_replay,ok,25,0,19,8,0.8,1.0,0.42105263157894735,0.4473684210526315,0.7926021827933434,-0.16705928314984014
+A03,l_alanine_transamination,development,10,2,NetSolP,25,1,25,25,25,0,0,,1.049999991664663e-05,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.5263157894736843,0.8033187653345144,-0.34148312866591457
+A03,l_alanine_transamination,development,10,2,DLKcat,25,1,25,25,25,0,0,,1.0299998393747956e-05,,cache_replay,ok,25,0,19,7,0.7,1.0,0.3684210526315789,0.4385964912280702,0.7795612033049955,-0.06976953820642977
+A03,l_alanine_transamination,development,10,2,UniKP,25,1,25,25,25,0,0,,9.799998224480078e-06,,cache_replay,ok,25,0,19,7,0.7,1.0,0.3684210526315789,0.48245614035087725,0.7640955168525643,-0.04341215710622296
+A03,l_alanine_transamination,development,10,2,DEKP,25,1,25,19,19,0,0,,1.6900001355679706e-05,,cache_replay,ok,19,6,19,8,0.8,1.0,0.42105263157894735,0.6666666666666666,0.9044687828511357,0.4709060623912847
+A03,l_alanine_transamination,development,10,2,All Models,25,9,225,206,206,0,0,,7.840000034775585e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,10,2,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,10,2,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,10,2,fixed_equal_calls,25,2,50,49,49,0,0,,0.0005764000015915371,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6929824561403509,0.8968252939554064,0.597304768756157
+A03,l_alanine_transamination,development,10,3,V3,25,3,75,68,68,0,0,,0.00034469999809516594,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6754385964912282,0.8954983245711614,0.5515669603763863
+A03,l_alanine_transamination,development,10,3,V4,25,3,75,68,68,0,0,,0.0023265999989234842,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6754385964912282,0.8954983245711614,0.5515669603763863
+A03,l_alanine_transamination,development,10,3,V5,25,3,75,68,68,0,0,,0.0009089999966818141,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6842105263157896,0.8986793540679803,0.5639704338353073
+A03,l_alanine_transamination,development,10,3,V6,25,3,75,68,68,0,0,,0.002331799998501083,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6842105263157896,0.8986793540679803,0.5639704338353073
+A03,l_alanine_transamination,development,10,3,EzHit,25,1,25,25,25,0,0,,1.5200001143966801e-05,,cache_replay,ok,25,0,19,8,0.8,1.0,0.42105263157894735,0.6228070175438597,0.8795245515187102,0.41900483778416986
+A03,l_alanine_transamination,development,10,3,CatPred,25,1,25,24,24,0,0,,1.4199998986441642e-05,,cache_replay,ok,24,1,19,9,0.9,1.0,0.47368421052631576,0.6851851851851851,0.8842009640922684,0.4946464544472319
+A03,l_alanine_transamination,development,10,3,EnzymeCAGE,25,1,25,19,19,0,0,,1.2999998943996616e-05,,cache_replay,ok,19,6,19,9,0.9,1.0,0.47368421052631576,0.7,0.9223330811488706,0.5026525385075511
+A03,l_alanine_transamination,development,10,3,EZSpecificity,25,1,25,19,19,0,0,,1.1600001016631722e-05,,cache_replay,ok,19,6,19,7,0.7,0.5,0.3684210526315789,0.33333333333333337,0.7382314257236858,-0.39418541177697425
+A03,l_alanine_transamination,development,10,3,TmProt,25,1,25,25,25,0,0,,1.1000000085914508e-05,,cache_replay,ok,25,0,19,8,0.8,1.0,0.42105263157894735,0.4473684210526315,0.7926021827933434,-0.16705928314984014
+A03,l_alanine_transamination,development,10,3,NetSolP,25,1,25,25,25,0,0,,1.049999991664663e-05,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.5263157894736843,0.8033187653345144,-0.34148312866591457
+A03,l_alanine_transamination,development,10,3,DLKcat,25,1,25,25,25,0,0,,1.0299998393747956e-05,,cache_replay,ok,25,0,19,7,0.7,1.0,0.3684210526315789,0.4385964912280702,0.7795612033049955,-0.06976953820642977
+A03,l_alanine_transamination,development,10,3,UniKP,25,1,25,25,25,0,0,,9.799998224480078e-06,,cache_replay,ok,25,0,19,7,0.7,1.0,0.3684210526315789,0.48245614035087725,0.7640955168525643,-0.04341215710622296
+A03,l_alanine_transamination,development,10,3,DEKP,25,1,25,19,19,0,0,,1.6900001355679706e-05,,cache_replay,ok,19,6,19,8,0.8,1.0,0.42105263157894735,0.6666666666666666,0.9044687828511357,0.4709060623912847
+A03,l_alanine_transamination,development,10,3,All Models,25,9,225,206,206,0,0,,7.840000034775585e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,10,3,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,10,3,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,10,3,fixed_equal_calls,25,3,75,68,68,0,0,,0.0009120999984588707,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6754385964912282,0.8954983245711614,0.5515669603763863
+A03,l_alanine_transamination,development,10,4,V3,25,4,100,87,87,0,0,,0.00043729999924835283,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.631578947368421,0.8714633081599841,0.4143535352370745
+A03,l_alanine_transamination,development,10,4,V4,25,4,100,87,87,0,0,,0.0038015999998606276,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.631578947368421,0.8714633081599841,0.4143535352370745
+A03,l_alanine_transamination,development,10,4,V5,25,4,100,87,87,0,0,,0.0013638999971590238,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6403508771929824,0.8679502362645592,0.45776569234329745
+A03,l_alanine_transamination,development,10,4,V6,25,4,100,87,87,0,0,,0.0038069999991421355,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6403508771929824,0.8679502362645592,0.45776569234329745
+A03,l_alanine_transamination,development,10,4,EzHit,25,1,25,25,25,0,0,,1.5200001143966801e-05,,cache_replay,ok,25,0,19,8,0.8,1.0,0.42105263157894735,0.6228070175438597,0.8795245515187102,0.41900483778416986
+A03,l_alanine_transamination,development,10,4,CatPred,25,1,25,24,24,0,0,,1.4199998986441642e-05,,cache_replay,ok,24,1,19,9,0.9,1.0,0.47368421052631576,0.6851851851851851,0.8842009640922684,0.4946464544472319
+A03,l_alanine_transamination,development,10,4,EnzymeCAGE,25,1,25,19,19,0,0,,1.2999998943996616e-05,,cache_replay,ok,19,6,19,9,0.9,1.0,0.47368421052631576,0.7,0.9223330811488706,0.5026525385075511
+A03,l_alanine_transamination,development,10,4,EZSpecificity,25,1,25,19,19,0,0,,1.1600001016631722e-05,,cache_replay,ok,19,6,19,7,0.7,0.5,0.3684210526315789,0.33333333333333337,0.7382314257236858,-0.39418541177697425
+A03,l_alanine_transamination,development,10,4,TmProt,25,1,25,25,25,0,0,,1.1000000085914508e-05,,cache_replay,ok,25,0,19,8,0.8,1.0,0.42105263157894735,0.4473684210526315,0.7926021827933434,-0.16705928314984014
+A03,l_alanine_transamination,development,10,4,NetSolP,25,1,25,25,25,0,0,,1.049999991664663e-05,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.5263157894736843,0.8033187653345144,-0.34148312866591457
+A03,l_alanine_transamination,development,10,4,DLKcat,25,1,25,25,25,0,0,,1.0299998393747956e-05,,cache_replay,ok,25,0,19,7,0.7,1.0,0.3684210526315789,0.4385964912280702,0.7795612033049955,-0.06976953820642977
+A03,l_alanine_transamination,development,10,4,UniKP,25,1,25,25,25,0,0,,9.799998224480078e-06,,cache_replay,ok,25,0,19,7,0.7,1.0,0.3684210526315789,0.48245614035087725,0.7640955168525643,-0.04341215710622296
+A03,l_alanine_transamination,development,10,4,DEKP,25,1,25,19,19,0,0,,1.6900001355679706e-05,,cache_replay,ok,19,6,19,8,0.8,1.0,0.42105263157894735,0.6666666666666666,0.9044687828511357,0.4709060623912847
+A03,l_alanine_transamination,development,10,4,All Models,25,9,225,206,206,0,0,,7.840000034775585e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,10,4,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,10,4,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,19,,,,,,,
+A03,l_alanine_transamination,development,10,4,fixed_equal_calls,25,4,100,87,87,0,0,,0.001436100001228624,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.631578947368421,0.8714633081599841,0.4143535352370745
+A03,l_alanine_transamination,development,10,4,Fixed Evidence Control,25,4,100,87,87,0,0,,0.0013638999971590238,,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6403508771929824,0.8679502362645592,0.45776569234329745
+A03,l_alanine_transamination,development,10,4,w/o Reaction Specificity,25,4,100,87,87,0,0,,0.0006165000013425015,ablation_after_four_columns_were_requested,cache_replay,ok,24,1,19,7,0.7,1.0,0.3684210526315789,0.5648148148148149,0.796055231673249,0.1705828641666429
+A03,l_alanine_transamination,development,10,4,w/o Substrate Specificity,25,4,100,87,87,0,0,,0.0014057000025786692,ablation_after_four_columns_were_requested,cache_replay,ok,25,0,19,9,0.9,1.0,0.47368421052631576,0.6842105263157896,0.8986793540679803,0.5639704338353073
+A03,l_alanine_transamination,development,10,4,w/o Kinetics,25,4,100,87,87,0,0,,0.0010027000007539755,ablation_after_four_columns_were_requested,cache_replay,ok,25,0,19,8,0.8,1.0,0.42105263157894735,0.5921052631578947,0.8578806982959093,0.3466553944065081
+A03,l_aspartate_transamination,development,5,2,V3,25,2,50,49,49,0,0,,0.0002990000029967632,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.838235294117647,0.7709145021645021,0.6074987636465522
+A03,l_aspartate_transamination,development,5,2,V4,25,2,50,49,49,0,0,,0.0007812000003468711,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.838235294117647,0.7709145021645021,0.6074987636465522
+A03,l_aspartate_transamination,development,5,2,V5,25,2,50,49,49,0,0,,0.0006243000043468783,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.8161764705882353,0.6875811688311688,0.5726651189420481
+A03,l_aspartate_transamination,development,5,2,V6,25,2,50,49,49,0,0,,0.0007862000002205605,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.8161764705882353,0.6875811688311688,0.5726651189420481
+A03,l_aspartate_transamination,development,5,2,EzHit,25,1,25,25,25,0,0,,2.970000059576705e-05,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.801470588235294,0.7363365800865801,0.5708073245578078
+A03,l_aspartate_transamination,development,5,2,CatPred,25,1,25,24,24,0,0,,1.9699999029398896e-05,,cache_replay,ok,24,1,8,3,0.6,1.0,0.375,0.8125,0.6693213649096003,0.5596756510081928
+A03,l_aspartate_transamination,development,5,2,EnzymeCAGE,25,1,25,19,19,0,0,,1.5300000086426735e-05,,cache_replay,ok,19,6,8,3,0.6,1.0,0.375,0.5568181818181819,0.6456326659451659,0.2706260431370622
+A03,l_aspartate_transamination,development,5,2,EZSpecificity,25,1,25,19,19,0,0,,1.340000017080456e-05,,cache_replay,ok,19,6,8,3,0.6,0.5,0.375,0.5,0.4984474052779006,0.021493765158900245
+A03,l_aspartate_transamination,development,5,2,TmProt,25,1,25,25,25,0,0,,1.3099999705445953e-05,,cache_replay,ok,25,0,8,1,0.2,0.5,0.125,0.34558823529411764,0.3047299861973775,-0.2814558492123934
+A03,l_aspartate_transamination,development,5,2,NetSolP,25,1,25,25,25,0,0,,1.1899999663000926e-05,,cache_replay,ok,25,0,8,1,0.2,0.25,0.125,0.4338235294117647,0.30737616851747285,-0.11750549480319396
+A03,l_aspartate_transamination,development,5,2,DLKcat,25,1,25,25,25,0,0,,1.2200001947348937e-05,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.6470588235294117,0.5399628879892038,0.25823341940939065
+A03,l_aspartate_transamination,development,5,2,UniKP,25,1,25,25,25,0,0,,1.4200000805431046e-05,,cache_replay,ok,25,0,8,2,0.4,1.0,0.25,0.6176470588235294,0.5519459706959706,0.29399596130601496
+A03,l_aspartate_transamination,development,5,2,DEKP,25,1,25,19,19,0,0,,1.309999788645655e-05,,cache_replay,ok,19,6,8,2,0.4,0.5,0.25,0.5227272727272727,0.48107211416034945,0.11821570837395136
+A03,l_aspartate_transamination,development,5,2,All Models,25,9,225,206,206,0,0,,0.00010239999755867757,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,5,2,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,5,2,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,5,2,fixed_equal_calls,25,2,50,49,49,0,0,,0.0005747000013798242,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.838235294117647,0.7709145021645021,0.6074987636465522
+A03,l_aspartate_transamination,development,5,3,V3,25,3,75,68,68,0,0,,0.0003684999992401572,,cache_replay,ok,25,0,8,4,0.8,1.0,0.5,0.7647058823529411,0.728125,0.5243624649518023
+A03,l_aspartate_transamination,development,5,3,V4,25,3,75,68,68,0,0,,0.0016225999952439452,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.8014705882352942,0.7016121031746032,0.5447982031784447
+A03,l_aspartate_transamination,development,5,3,V5,25,3,75,68,68,0,0,,0.0009759999975358369,,cache_replay,ok,25,0,8,4,0.8,1.0,0.5,0.7573529411764706,0.7194444444444446,0.512751250050301
+A03,l_aspartate_transamination,development,5,3,V6,25,3,75,68,68,0,0,,0.0016273999954137253,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.7352941176470588,0.6214804292929292,0.4365816802964519
+A03,l_aspartate_transamination,development,5,3,EzHit,25,1,25,25,25,0,0,,2.970000059576705e-05,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.801470588235294,0.7363365800865801,0.5708073245578078
+A03,l_aspartate_transamination,development,5,3,CatPred,25,1,25,24,24,0,0,,1.9699999029398896e-05,,cache_replay,ok,24,1,8,3,0.6,1.0,0.375,0.8125,0.6693213649096003,0.5596756510081928
+A03,l_aspartate_transamination,development,5,3,EnzymeCAGE,25,1,25,19,19,0,0,,1.5300000086426735e-05,,cache_replay,ok,19,6,8,3,0.6,1.0,0.375,0.5568181818181819,0.6456326659451659,0.2706260431370622
+A03,l_aspartate_transamination,development,5,3,EZSpecificity,25,1,25,19,19,0,0,,1.340000017080456e-05,,cache_replay,ok,19,6,8,3,0.6,0.5,0.375,0.5,0.4984474052779006,0.021493765158900245
+A03,l_aspartate_transamination,development,5,3,TmProt,25,1,25,25,25,0,0,,1.3099999705445953e-05,,cache_replay,ok,25,0,8,1,0.2,0.5,0.125,0.34558823529411764,0.3047299861973775,-0.2814558492123934
+A03,l_aspartate_transamination,development,5,3,NetSolP,25,1,25,25,25,0,0,,1.1899999663000926e-05,,cache_replay,ok,25,0,8,1,0.2,0.25,0.125,0.4338235294117647,0.30737616851747285,-0.11750549480319396
+A03,l_aspartate_transamination,development,5,3,DLKcat,25,1,25,25,25,0,0,,1.2200001947348937e-05,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.6470588235294117,0.5399628879892038,0.25823341940939065
+A03,l_aspartate_transamination,development,5,3,UniKP,25,1,25,25,25,0,0,,1.4200000805431046e-05,,cache_replay,ok,25,0,8,2,0.4,1.0,0.25,0.6176470588235294,0.5519459706959706,0.29399596130601496
+A03,l_aspartate_transamination,development,5,3,DEKP,25,1,25,19,19,0,0,,1.309999788645655e-05,,cache_replay,ok,19,6,8,2,0.4,0.5,0.25,0.5227272727272727,0.48107211416034945,0.11821570837395136
+A03,l_aspartate_transamination,development,5,3,All Models,25,9,225,206,206,0,0,,0.00010239999755867757,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,5,3,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,5,3,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,5,3,fixed_equal_calls,25,3,75,68,68,0,0,,0.0010019000019383384,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,8,4,0.8,1.0,0.5,0.7647058823529411,0.728125,0.5243624649518023
+A03,l_aspartate_transamination,development,5,4,V3,25,4,100,87,87,0,0,,0.00043879999793716706,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.75,0.694570707070707,0.479310951133977
+A03,l_aspartate_transamination,development,5,4,V4,25,4,100,87,87,0,0,,0.0030124999975669198,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.75,0.694570707070707,0.479310951133977
+A03,l_aspartate_transamination,development,5,4,V5,25,4,100,87,87,0,0,,0.0013208999971539015,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.7426470588235294,0.6826659451659451,0.47466646517337635
+A03,l_aspartate_transamination,development,5,4,V6,25,4,100,87,87,0,0,,0.0030178999968484277,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.7426470588235294,0.6826659451659451,0.47466646517337635
+A03,l_aspartate_transamination,development,5,4,EzHit,25,1,25,25,25,0,0,,2.970000059576705e-05,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.801470588235294,0.7363365800865801,0.5708073245578078
+A03,l_aspartate_transamination,development,5,4,CatPred,25,1,25,24,24,0,0,,1.9699999029398896e-05,,cache_replay,ok,24,1,8,3,0.6,1.0,0.375,0.8125,0.6693213649096003,0.5596756510081928
+A03,l_aspartate_transamination,development,5,4,EnzymeCAGE,25,1,25,19,19,0,0,,1.5300000086426735e-05,,cache_replay,ok,19,6,8,3,0.6,1.0,0.375,0.5568181818181819,0.6456326659451659,0.2706260431370622
+A03,l_aspartate_transamination,development,5,4,EZSpecificity,25,1,25,19,19,0,0,,1.340000017080456e-05,,cache_replay,ok,19,6,8,3,0.6,0.5,0.375,0.5,0.4984474052779006,0.021493765158900245
+A03,l_aspartate_transamination,development,5,4,TmProt,25,1,25,25,25,0,0,,1.3099999705445953e-05,,cache_replay,ok,25,0,8,1,0.2,0.5,0.125,0.34558823529411764,0.3047299861973775,-0.2814558492123934
+A03,l_aspartate_transamination,development,5,4,NetSolP,25,1,25,25,25,0,0,,1.1899999663000926e-05,,cache_replay,ok,25,0,8,1,0.2,0.25,0.125,0.4338235294117647,0.30737616851747285,-0.11750549480319396
+A03,l_aspartate_transamination,development,5,4,DLKcat,25,1,25,25,25,0,0,,1.2200001947348937e-05,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.6470588235294117,0.5399628879892038,0.25823341940939065
+A03,l_aspartate_transamination,development,5,4,UniKP,25,1,25,25,25,0,0,,1.4200000805431046e-05,,cache_replay,ok,25,0,8,2,0.4,1.0,0.25,0.6176470588235294,0.5519459706959706,0.29399596130601496
+A03,l_aspartate_transamination,development,5,4,DEKP,25,1,25,19,19,0,0,,1.309999788645655e-05,,cache_replay,ok,19,6,8,2,0.4,0.5,0.25,0.5227272727272727,0.48107211416034945,0.11821570837395136
+A03,l_aspartate_transamination,development,5,4,All Models,25,9,225,206,206,0,0,,0.00010239999755867757,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,5,4,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,5,4,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,5,4,fixed_equal_calls,25,4,100,87,87,0,0,,0.001251800000318326,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.75,0.694570707070707,0.479310951133977
+A03,l_aspartate_transamination,development,5,4,Fixed Evidence Control,25,4,100,87,87,0,0,,0.0013208999971539015,,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.7426470588235294,0.6826659451659451,0.47466646517337635
+A03,l_aspartate_transamination,development,5,4,w/o Reaction Specificity,25,4,100,87,87,0,0,,0.000518299999384908,ablation_after_four_columns_were_requested,cache_replay,ok,24,1,8,2,0.4,1.0,0.25,0.7734375,0.6238591269841269,0.45810488471411337
+A03,l_aspartate_transamination,development,5,4,w/o Substrate Specificity,25,4,100,87,87,0,0,,0.0008408000012423145,ablation_after_four_columns_were_requested,cache_replay,ok,25,0,8,4,0.8,1.0,0.5,0.7573529411764706,0.7194444444444446,0.512751250050301
+A03,l_aspartate_transamination,development,5,4,w/o Kinetics,25,4,100,87,87,0,0,,0.000809000001027016,ablation_after_four_columns_were_requested,cache_replay,ok,25,0,8,3,0.6,1.0,0.375,0.625,0.5776475362872422,0.28981592394147443
+A03,l_aspartate_transamination,development,10,2,V3,25,2,50,49,49,0,0,,0.00026450000223121606,,cache_replay,ok,25,0,8,6,0.6,1.0,0.75,0.838235294117647,0.7709145021645021,0.6074987636465522
+A03,l_aspartate_transamination,development,10,2,V4,25,2,50,49,49,0,0,,0.00068460000147752,,cache_replay,ok,25,0,8,6,0.6,1.0,0.75,0.838235294117647,0.7709145021645021,0.6074987636465522
+A03,l_aspartate_transamination,development,10,2,V5,25,2,50,49,49,0,0,,0.0005600000022241147,,cache_replay,ok,25,0,8,6,0.6,1.0,0.75,0.8161764705882353,0.7538690476190476,0.5768451563065886
+A03,l_aspartate_transamination,development,10,2,V6,25,2,50,49,49,0,0,,0.0006887000017741229,,cache_replay,ok,25,0,8,6,0.6,1.0,0.75,0.8161764705882353,0.7538690476190476,0.5768451563065886
+A03,l_aspartate_transamination,development,10,2,EzHit,25,1,25,25,25,0,0,,1.5600000551785342e-05,,cache_replay,ok,25,0,8,5,0.5,1.0,0.625,0.801470588235294,0.7363365800865801,0.5708073245578078
+A03,l_aspartate_transamination,development,10,2,CatPred,25,1,25,24,24,0,0,,1.3299999409355223e-05,,cache_replay,ok,24,1,8,6,0.6,1.0,0.75,0.8125,0.6693213649096003,0.5596756510081928
+A03,l_aspartate_transamination,development,10,2,EnzymeCAGE,25,1,25,19,19,0,0,,1.5300000086426735e-05,,cache_replay,ok,19,6,8,4,0.4,1.0,0.5,0.5568181818181819,0.6456326659451659,0.2706260431370622
+A03,l_aspartate_transamination,development,10,2,EZSpecificity,25,1,25,19,19,0,0,,1.1500000255182385e-05,,cache_replay,ok,19,6,8,4,0.4,0.5,0.5,0.5,0.4984474052779006,0.021493765158900245
+A03,l_aspartate_transamination,development,10,2,TmProt,25,1,25,25,25,0,0,,1.080000220099464e-05,,cache_replay,ok,25,0,8,2,0.2,0.5,0.25,0.34558823529411764,0.3047299861973775,-0.2814558492123934
+A03,l_aspartate_transamination,development,10,2,NetSolP,25,1,25,25,25,0,0,,1.0099998689838685e-05,,cache_replay,ok,25,0,8,3,0.3,0.25,0.375,0.4338235294117647,0.30737616851747285,-0.11750549480319396
+A03,l_aspartate_transamination,development,10,2,DLKcat,25,1,25,25,25,0,0,,1.0299998393747956e-05,,cache_replay,ok,25,0,8,4,0.4,1.0,0.5,0.6470588235294117,0.5399628879892038,0.25823341940939065
+A03,l_aspartate_transamination,development,10,2,UniKP,25,1,25,25,25,0,0,,9.299999874201603e-06,,cache_replay,ok,25,0,8,4,0.4,1.0,0.5,0.6176470588235294,0.5519459706959706,0.29399596130601496
+A03,l_aspartate_transamination,development,10,2,DEKP,25,1,25,19,19,0,0,,1.1800000720540993e-05,,cache_replay,ok,19,6,8,4,0.4,0.5,0.5,0.5227272727272727,0.48107211416034945,0.11821570837395136
+A03,l_aspartate_transamination,development,10,2,All Models,25,9,225,206,206,0,0,,7.470000127796084e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,10,2,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,10,2,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,10,2,fixed_equal_calls,25,2,50,49,49,0,0,,0.00054430000091088,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,8,6,0.6,1.0,0.75,0.838235294117647,0.7709145021645021,0.6074987636465522
+A03,l_aspartate_transamination,development,10,3,V3,25,3,75,68,68,0,0,,0.00033150000126624946,,cache_replay,ok,25,0,8,6,0.6,1.0,0.75,0.7647058823529411,0.728125,0.5243624649518023
+A03,l_aspartate_transamination,development,10,3,V4,25,3,75,68,68,0,0,,0.0014787000000069384,,cache_replay,ok,25,0,8,6,0.6,1.0,0.75,0.7647058823529411,0.728125,0.5243624649518023
+A03,l_aspartate_transamination,development,10,3,V5,25,3,75,68,68,0,0,,0.0008797000009508338,,cache_replay,ok,25,0,8,6,0.6,1.0,0.75,0.7647058823529411,0.728125,0.5243624649518023
+A03,l_aspartate_transamination,development,10,3,V6,25,3,75,68,68,0,0,,0.0014828000003035413,,cache_replay,ok,25,0,8,6,0.6,1.0,0.75,0.7647058823529411,0.728125,0.5243624649518023
+A03,l_aspartate_transamination,development,10,3,EzHit,25,1,25,25,25,0,0,,1.5600000551785342e-05,,cache_replay,ok,25,0,8,5,0.5,1.0,0.625,0.801470588235294,0.7363365800865801,0.5708073245578078
+A03,l_aspartate_transamination,development,10,3,CatPred,25,1,25,24,24,0,0,,1.3299999409355223e-05,,cache_replay,ok,24,1,8,6,0.6,1.0,0.75,0.8125,0.6693213649096003,0.5596756510081928
+A03,l_aspartate_transamination,development,10,3,EnzymeCAGE,25,1,25,19,19,0,0,,1.5300000086426735e-05,,cache_replay,ok,19,6,8,4,0.4,1.0,0.5,0.5568181818181819,0.6456326659451659,0.2706260431370622
+A03,l_aspartate_transamination,development,10,3,EZSpecificity,25,1,25,19,19,0,0,,1.1500000255182385e-05,,cache_replay,ok,19,6,8,4,0.4,0.5,0.5,0.5,0.4984474052779006,0.021493765158900245
+A03,l_aspartate_transamination,development,10,3,TmProt,25,1,25,25,25,0,0,,1.080000220099464e-05,,cache_replay,ok,25,0,8,2,0.2,0.5,0.25,0.34558823529411764,0.3047299861973775,-0.2814558492123934
+A03,l_aspartate_transamination,development,10,3,NetSolP,25,1,25,25,25,0,0,,1.0099998689838685e-05,,cache_replay,ok,25,0,8,3,0.3,0.25,0.375,0.4338235294117647,0.30737616851747285,-0.11750549480319396
+A03,l_aspartate_transamination,development,10,3,DLKcat,25,1,25,25,25,0,0,,1.0299998393747956e-05,,cache_replay,ok,25,0,8,4,0.4,1.0,0.5,0.6470588235294117,0.5399628879892038,0.25823341940939065
+A03,l_aspartate_transamination,development,10,3,UniKP,25,1,25,25,25,0,0,,9.299999874201603e-06,,cache_replay,ok,25,0,8,4,0.4,1.0,0.5,0.6176470588235294,0.5519459706959706,0.29399596130601496
+A03,l_aspartate_transamination,development,10,3,DEKP,25,1,25,19,19,0,0,,1.1800000720540993e-05,,cache_replay,ok,19,6,8,4,0.4,0.5,0.5,0.5227272727272727,0.48107211416034945,0.11821570837395136
+A03,l_aspartate_transamination,development,10,3,All Models,25,9,225,206,206,0,0,,7.470000127796084e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,10,3,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,10,3,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,10,3,fixed_equal_calls,25,3,75,68,68,0,0,,0.000823300000774907,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,8,6,0.6,1.0,0.75,0.7647058823529411,0.728125,0.5243624649518023
+A03,l_aspartate_transamination,development,10,4,V3,25,4,100,87,87,0,0,,0.0005425999988801777,,cache_replay,ok,25,0,8,5,0.5,1.0,0.625,0.75,0.694570707070707,0.479310951133977
+A03,l_aspartate_transamination,development,10,4,V4,25,4,100,87,87,0,0,,0.002617400003146031,,cache_replay,ok,25,0,8,5,0.5,1.0,0.625,0.75,0.694570707070707,0.479310951133977
+A03,l_aspartate_transamination,development,10,4,V5,25,4,100,87,87,0,0,,0.0015154999982769368,,cache_replay,ok,25,0,8,5,0.5,1.0,0.625,0.75,0.694570707070707,0.479310951133977
+A03,l_aspartate_transamination,development,10,4,V6,25,4,100,87,87,0,0,,0.0026214000026811846,,cache_replay,ok,25,0,8,5,0.5,1.0,0.625,0.75,0.694570707070707,0.479310951133977
+A03,l_aspartate_transamination,development,10,4,EzHit,25,1,25,25,25,0,0,,1.5600000551785342e-05,,cache_replay,ok,25,0,8,5,0.5,1.0,0.625,0.801470588235294,0.7363365800865801,0.5708073245578078
+A03,l_aspartate_transamination,development,10,4,CatPred,25,1,25,24,24,0,0,,1.3299999409355223e-05,,cache_replay,ok,24,1,8,6,0.6,1.0,0.75,0.8125,0.6693213649096003,0.5596756510081928
+A03,l_aspartate_transamination,development,10,4,EnzymeCAGE,25,1,25,19,19,0,0,,1.5300000086426735e-05,,cache_replay,ok,19,6,8,4,0.4,1.0,0.5,0.5568181818181819,0.6456326659451659,0.2706260431370622
+A03,l_aspartate_transamination,development,10,4,EZSpecificity,25,1,25,19,19,0,0,,1.1500000255182385e-05,,cache_replay,ok,19,6,8,4,0.4,0.5,0.5,0.5,0.4984474052779006,0.021493765158900245
+A03,l_aspartate_transamination,development,10,4,TmProt,25,1,25,25,25,0,0,,1.080000220099464e-05,,cache_replay,ok,25,0,8,2,0.2,0.5,0.25,0.34558823529411764,0.3047299861973775,-0.2814558492123934
+A03,l_aspartate_transamination,development,10,4,NetSolP,25,1,25,25,25,0,0,,1.0099998689838685e-05,,cache_replay,ok,25,0,8,3,0.3,0.25,0.375,0.4338235294117647,0.30737616851747285,-0.11750549480319396
+A03,l_aspartate_transamination,development,10,4,DLKcat,25,1,25,25,25,0,0,,1.0299998393747956e-05,,cache_replay,ok,25,0,8,4,0.4,1.0,0.5,0.6470588235294117,0.5399628879892038,0.25823341940939065
+A03,l_aspartate_transamination,development,10,4,UniKP,25,1,25,25,25,0,0,,9.299999874201603e-06,,cache_replay,ok,25,0,8,4,0.4,1.0,0.5,0.6176470588235294,0.5519459706959706,0.29399596130601496
+A03,l_aspartate_transamination,development,10,4,DEKP,25,1,25,19,19,0,0,,1.1800000720540993e-05,,cache_replay,ok,19,6,8,4,0.4,0.5,0.5,0.5227272727272727,0.48107211416034945,0.11821570837395136
+A03,l_aspartate_transamination,development,10,4,All Models,25,9,225,206,206,0,0,,7.470000127796084e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,10,4,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,10,4,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,8,,,,,,,
+A03,l_aspartate_transamination,development,10,4,fixed_equal_calls,25,4,100,87,87,0,0,,0.002060900000287802,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,8,5,0.5,1.0,0.625,0.75,0.694570707070707,0.479310951133977
+A03,l_aspartate_transamination,development,10,4,Fixed Evidence Control,25,4,100,87,87,0,0,,0.0015154999982769368,,cache_replay,ok,25,0,8,5,0.5,1.0,0.625,0.75,0.694570707070707,0.479310951133977
+A03,l_aspartate_transamination,development,10,4,w/o Reaction Specificity,25,4,100,87,87,0,0,,0.0005327000017132377,ablation_after_four_columns_were_requested,cache_replay,ok,24,1,8,6,0.6,1.0,0.75,0.7734375,0.6412048112706007,0.4695056850124285
+A03,l_aspartate_transamination,development,10,4,w/o Substrate Specificity,25,4,100,87,87,0,0,,0.0008336999999301042,ablation_after_four_columns_were_requested,cache_replay,ok,25,0,8,6,0.6,1.0,0.75,0.7647058823529411,0.728125,0.5243624649518023
+A03,l_aspartate_transamination,development,10,4,w/o Kinetics,25,4,100,87,87,0,0,,0.0007968000008986564,ablation_after_four_columns_were_requested,cache_replay,ok,25,0,8,4,0.4,1.0,0.5,0.6470588235294117,0.6168770567667626,0.3255784658380987
+A03,l_valine_transamination,development,5,2,V3,25,2,50,49,49,0,0,,0.00026500000240048394,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.6794871794871794,0.7304436790656336,0.4587040275500111
+A03,l_valine_transamination,development,5,2,V4,25,2,50,49,49,0,0,,0.0006816999975853832,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.6794871794871794,0.7304436790656336,0.4587040275500111
+A03,l_valine_transamination,development,5,2,V5,25,2,50,49,49,0,0,,0.0005511000017577317,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.6089743589743589,0.6811277172496718,0.35253022008816404
+A03,l_valine_transamination,development,5,2,V6,25,2,50,49,49,0,0,,0.0006858999968244461,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.6089743589743589,0.6811277172496718,0.35253022008816404
+A03,l_valine_transamination,development,5,2,EzHit,25,1,25,25,25,0,0,,1.6900001355679706e-05,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.8461538461538461,0.8052744708994709,0.7249680290754245
+A03,l_valine_transamination,development,5,2,CatPred,25,1,25,24,24,0,0,,1.5200001143966801e-05,,cache_replay,ok,24,1,12,0,0.0,0.16666666666666666,0.0,0.3541666666666667,0.4237674204543904,-0.18724550248383304
+A03,l_valine_transamination,development,5,2,EnzymeCAGE,25,1,25,19,19,0,0,,1.2499998774728738e-05,,cache_replay,ok,19,6,12,4,0.8,0.5,0.3333333333333333,0.8222222222222222,0.7283389450056117,0.6212788459367155
+A03,l_valine_transamination,development,5,2,EZSpecificity,25,1,25,19,19,0,0,,1.0999998266925104e-05,,cache_replay,ok,19,6,12,2,0.4,1.0,0.16666666666666666,0.38888888888888884,0.502363894275659,-0.23712933051019672
+A03,l_valine_transamination,development,5,2,TmProt,25,1,25,25,25,0,0,,1.0800000382005237e-05,,cache_replay,ok,25,0,12,2,0.4,0.5,0.16666666666666666,0.42307692307692313,0.45913962807345154,-0.20820020056971572
+A03,l_valine_transamination,development,5,2,NetSolP,25,1,25,25,25,0,0,,9.40000063565094e-06,,cache_replay,ok,25,0,12,5,1.0,1.0,0.4166666666666667,0.9166666666666666,0.9398864809081527,0.6561209507993829
+A03,l_valine_transamination,development,5,2,DLKcat,25,1,25,25,25,0,0,,9.49999775912147e-06,,cache_replay,ok,25,0,12,3,0.6,1.0,0.25,0.6346153846153846,0.6235273985273985,0.0630406981804717
+A03,l_valine_transamination,development,5,2,UniKP,25,1,25,25,25,0,0,,8.600001820013858e-06,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.717948717948718,0.7314837810967842,0.4429438530048932
+A03,l_valine_transamination,development,5,2,DEKP,25,1,25,19,19,0,0,,1.1099999028374441e-05,,cache_replay,ok,19,6,12,1,0.2,0.25,0.08333333333333333,0.3,0.386871516283281,-0.2485115383746862
+A03,l_valine_transamination,development,5,2,All Models,25,9,225,206,206,0,0,,7.29000003047986e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,5,2,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,5,2,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,5,2,fixed_equal_calls,25,2,50,49,49,0,0,,0.0005207000012887875,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.6794871794871794,0.7304436790656336,0.4587040275500111
+A03,l_valine_transamination,development,5,3,V3,25,3,75,68,68,0,0,,0.0003217999965272611,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.8333333333333334,0.8053705825764649,0.6760285396984792
+A03,l_valine_transamination,development,5,3,V4,25,3,75,68,68,0,0,,0.0017026000023179222,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.8333333333333334,0.8053705825764649,0.6760285396984792
+A03,l_valine_transamination,development,5,3,V5,25,3,75,68,68,0,0,,0.000869499997861567,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.8397435897435898,0.8262039159097984,0.6843233684064361
+A03,l_valine_transamination,development,5,3,V6,25,3,75,68,68,0,0,,0.001707200002783793,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.8397435897435898,0.8262039159097984,0.6843233684064361
+A03,l_valine_transamination,development,5,3,EzHit,25,1,25,25,25,0,0,,1.6900001355679706e-05,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.8461538461538461,0.8052744708994709,0.7249680290754245
+A03,l_valine_transamination,development,5,3,CatPred,25,1,25,24,24,0,0,,1.5200001143966801e-05,,cache_replay,ok,24,1,12,0,0.0,0.16666666666666666,0.0,0.3541666666666667,0.4237674204543904,-0.18724550248383304
+A03,l_valine_transamination,development,5,3,EnzymeCAGE,25,1,25,19,19,0,0,,1.2499998774728738e-05,,cache_replay,ok,19,6,12,4,0.8,0.5,0.3333333333333333,0.8222222222222222,0.7283389450056117,0.6212788459367155
+A03,l_valine_transamination,development,5,3,EZSpecificity,25,1,25,19,19,0,0,,1.0999998266925104e-05,,cache_replay,ok,19,6,12,2,0.4,1.0,0.16666666666666666,0.38888888888888884,0.502363894275659,-0.23712933051019672
+A03,l_valine_transamination,development,5,3,TmProt,25,1,25,25,25,0,0,,1.0800000382005237e-05,,cache_replay,ok,25,0,12,2,0.4,0.5,0.16666666666666666,0.42307692307692313,0.45913962807345154,-0.20820020056971572
+A03,l_valine_transamination,development,5,3,NetSolP,25,1,25,25,25,0,0,,9.40000063565094e-06,,cache_replay,ok,25,0,12,5,1.0,1.0,0.4166666666666667,0.9166666666666666,0.9398864809081527,0.6561209507993829
+A03,l_valine_transamination,development,5,3,DLKcat,25,1,25,25,25,0,0,,9.49999775912147e-06,,cache_replay,ok,25,0,12,3,0.6,1.0,0.25,0.6346153846153846,0.6235273985273985,0.0630406981804717
+A03,l_valine_transamination,development,5,3,UniKP,25,1,25,25,25,0,0,,8.600001820013858e-06,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.717948717948718,0.7314837810967842,0.4429438530048932
+A03,l_valine_transamination,development,5,3,DEKP,25,1,25,19,19,0,0,,1.1099999028374441e-05,,cache_replay,ok,19,6,12,1,0.2,0.25,0.08333333333333333,0.3,0.386871516283281,-0.2485115383746862
+A03,l_valine_transamination,development,5,3,All Models,25,9,225,206,206,0,0,,7.29000003047986e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,5,3,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,5,3,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,5,3,fixed_equal_calls,25,3,75,68,68,0,0,,0.000843299998450675,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.8333333333333334,0.8053705825764649,0.6760285396984792
+A03,l_valine_transamination,development,5,4,V3,25,4,100,87,87,0,0,,0.0003864999998768326,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.7115384615384616,0.7256417193917194,0.47861161644910744
+A03,l_valine_transamination,development,5,4,V4,25,4,100,87,87,0,0,,0.0031870999991951976,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.7115384615384616,0.7256417193917194,0.47861161644910744
+A03,l_valine_transamination,development,5,4,V5,25,4,100,87,87,0,0,,0.0012328000011621043,,cache_replay,ok,25,0,12,3,0.6,1.0,0.25,0.6987179487179487,0.7050805675805677,0.4628514419039896
+A03,l_valine_transamination,development,5,4,V6,25,4,100,87,87,0,0,,0.0031917999986035284,,cache_replay,ok,25,0,12,3,0.6,1.0,0.25,0.6987179487179487,0.7050805675805677,0.4628514419039896
+A03,l_valine_transamination,development,5,4,EzHit,25,1,25,25,25,0,0,,1.6900001355679706e-05,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.8461538461538461,0.8052744708994709,0.7249680290754245
+A03,l_valine_transamination,development,5,4,CatPred,25,1,25,24,24,0,0,,1.5200001143966801e-05,,cache_replay,ok,24,1,12,0,0.0,0.16666666666666666,0.0,0.3541666666666667,0.4237674204543904,-0.18724550248383304
+A03,l_valine_transamination,development,5,4,EnzymeCAGE,25,1,25,19,19,0,0,,1.2499998774728738e-05,,cache_replay,ok,19,6,12,4,0.8,0.5,0.3333333333333333,0.8222222222222222,0.7283389450056117,0.6212788459367155
+A03,l_valine_transamination,development,5,4,EZSpecificity,25,1,25,19,19,0,0,,1.0999998266925104e-05,,cache_replay,ok,19,6,12,2,0.4,1.0,0.16666666666666666,0.38888888888888884,0.502363894275659,-0.23712933051019672
+A03,l_valine_transamination,development,5,4,TmProt,25,1,25,25,25,0,0,,1.0800000382005237e-05,,cache_replay,ok,25,0,12,2,0.4,0.5,0.16666666666666666,0.42307692307692313,0.45913962807345154,-0.20820020056971572
+A03,l_valine_transamination,development,5,4,NetSolP,25,1,25,25,25,0,0,,9.40000063565094e-06,,cache_replay,ok,25,0,12,5,1.0,1.0,0.4166666666666667,0.9166666666666666,0.9398864809081527,0.6561209507993829
+A03,l_valine_transamination,development,5,4,DLKcat,25,1,25,25,25,0,0,,9.49999775912147e-06,,cache_replay,ok,25,0,12,3,0.6,1.0,0.25,0.6346153846153846,0.6235273985273985,0.0630406981804717
+A03,l_valine_transamination,development,5,4,UniKP,25,1,25,25,25,0,0,,8.600001820013858e-06,,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.717948717948718,0.7314837810967842,0.4429438530048932
+A03,l_valine_transamination,development,5,4,DEKP,25,1,25,19,19,0,0,,1.1099999028374441e-05,,cache_replay,ok,19,6,12,1,0.2,0.25,0.08333333333333333,0.3,0.386871516283281,-0.2485115383746862
+A03,l_valine_transamination,development,5,4,All Models,25,9,225,206,206,0,0,,7.29000003047986e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,5,4,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,5,4,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,5,4,fixed_equal_calls,25,4,100,87,87,0,0,,0.0011773999995057238,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.7115384615384616,0.7256417193917194,0.47861161644910744
+A03,l_valine_transamination,development,5,4,Fixed Evidence Control,25,4,100,87,87,0,0,,0.0012328000011621043,,cache_replay,ok,25,0,12,3,0.6,1.0,0.25,0.6987179487179487,0.7050805675805677,0.4628514419039896
+A03,l_valine_transamination,development,5,4,w/o Reaction Specificity,25,4,100,87,87,0,0,,0.00047279999853344634,ablation_after_four_columns_were_requested,cache_replay,ok,24,1,12,1,0.2,0.25,0.08333333333333333,0.4305555555555555,0.4533715127465127,-0.10965245306745557
+A03,l_valine_transamination,development,5,4,w/o Substrate Specificity,25,4,100,87,87,0,0,,0.0007948999991640449,ablation_after_four_columns_were_requested,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.8397435897435898,0.8262039159097984,0.6843233684064361
+A03,l_valine_transamination,development,5,4,w/o Kinetics,25,4,100,87,87,0,0,,0.0007621999993716599,ablation_after_four_columns_were_requested,cache_replay,ok,25,0,12,4,0.8,1.0,0.3333333333333333,0.8012820512820512,0.8075710108604847,0.6240111693066712
+A03,l_valine_transamination,development,10,2,V3,25,2,50,49,49,0,0,,0.0002563999987614807,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.6794871794871794,0.7304436790656336,0.4587040275500111
+A03,l_valine_transamination,development,10,2,V4,25,2,50,49,49,0,0,,0.0006612000015593367,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.6794871794871794,0.7304436790656336,0.4587040275500111
+A03,l_valine_transamination,development,10,2,V5,25,2,50,49,49,0,0,,0.0005337999973562546,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.6923076923076923,0.735924343553651,0.47944109931990314
+A03,l_valine_transamination,development,10,2,V6,25,2,50,49,49,0,0,,0.0006650000032095704,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.6923076923076923,0.735924343553651,0.47944109931990314
+A03,l_valine_transamination,development,10,2,EzHit,25,1,25,25,25,0,0,,1.2900000001536682e-05,,cache_replay,ok,25,0,12,9,0.9,1.0,0.75,0.8461538461538461,0.8052744708994709,0.7249680290754245
+A03,l_valine_transamination,development,10,2,CatPred,25,1,25,24,24,0,0,,1.1599999197642319e-05,,cache_replay,ok,24,1,12,4,0.4,0.16666666666666666,0.3333333333333333,0.3541666666666667,0.4237674204543904,-0.18724550248383304
+A03,l_valine_transamination,development,10,2,EnzymeCAGE,25,1,25,19,19,0,0,,1.1599999197642319e-05,,cache_replay,ok,19,6,12,7,0.7,0.5,0.5833333333333334,0.8222222222222222,0.7283389450056117,0.6212788459367155
+A03,l_valine_transamination,development,10,2,EZSpecificity,25,1,25,19,19,0,0,,1.0600000678095967e-05,,cache_replay,ok,19,6,12,4,0.4,1.0,0.3333333333333333,0.38888888888888884,0.502363894275659,-0.23712933051019672
+A03,l_valine_transamination,development,10,2,TmProt,25,1,25,25,25,0,0,,9.300001693191007e-06,,cache_replay,ok,25,0,12,4,0.4,0.5,0.3333333333333333,0.42307692307692313,0.45913962807345154,-0.20820020056971572
+A03,l_valine_transamination,development,10,2,NetSolP,25,1,25,25,25,0,0,,8.700000762473792e-06,,cache_replay,ok,25,0,12,10,1.0,1.0,0.8333333333333334,0.9166666666666666,0.9398864809081527,0.6561209507993829
+A03,l_valine_transamination,development,10,2,DLKcat,25,1,25,25,25,0,0,,8.499999239575118e-06,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.6346153846153846,0.6235273985273985,0.0630406981804717
+A03,l_valine_transamination,development,10,2,UniKP,25,1,25,25,25,0,0,,8.799999704933725e-06,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.717948717948718,0.7314837810967842,0.4429438530048932
+A03,l_valine_transamination,development,10,2,DEKP,25,1,25,19,19,0,0,,1.1199997970834374e-05,,cache_replay,ok,19,6,12,3,0.3,0.25,0.25,0.3,0.386871516283281,-0.2485115383746862
+A03,l_valine_transamination,development,10,2,All Models,25,9,225,206,206,0,0,,6.299999949987978e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,10,2,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,10,2,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,10,2,fixed_equal_calls,25,2,50,49,49,0,0,,0.0006292000016401289,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.6794871794871794,0.7304436790656336,0.4587040275500111
+A03,l_valine_transamination,development,10,3,V3,25,3,75,68,68,0,0,,0.0003426000021136133,,cache_replay,ok,25,0,12,8,0.8,1.0,0.6666666666666666,0.8333333333333334,0.8053705825764649,0.6760285396984792
+A03,l_valine_transamination,development,10,3,V4,25,3,75,68,68,0,0,,0.0015607000004820293,,cache_replay,ok,25,0,12,5,0.5,1.0,0.4166666666666667,0.6025641025641025,0.6346414889813228,0.29529590200326217
+A03,l_valine_transamination,development,10,3,V5,25,3,75,68,68,0,0,,0.0008672000039950944,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.7884615384615384,0.7680171952230775,0.6138173243888033
+A03,l_valine_transamination,development,10,3,V6,25,3,75,68,68,0,0,,0.0015650999994250014,,cache_replay,ok,25,0,12,5,0.5,1.0,0.4166666666666667,0.608974358974359,0.6425779969178307,0.3077381450651973
+A03,l_valine_transamination,development,10,3,EzHit,25,1,25,25,25,0,0,,1.2900000001536682e-05,,cache_replay,ok,25,0,12,9,0.9,1.0,0.75,0.8461538461538461,0.8052744708994709,0.7249680290754245
+A03,l_valine_transamination,development,10,3,CatPred,25,1,25,24,24,0,0,,1.1599999197642319e-05,,cache_replay,ok,24,1,12,4,0.4,0.16666666666666666,0.3333333333333333,0.3541666666666667,0.4237674204543904,-0.18724550248383304
+A03,l_valine_transamination,development,10,3,EnzymeCAGE,25,1,25,19,19,0,0,,1.1599999197642319e-05,,cache_replay,ok,19,6,12,7,0.7,0.5,0.5833333333333334,0.8222222222222222,0.7283389450056117,0.6212788459367155
+A03,l_valine_transamination,development,10,3,EZSpecificity,25,1,25,19,19,0,0,,1.0600000678095967e-05,,cache_replay,ok,19,6,12,4,0.4,1.0,0.3333333333333333,0.38888888888888884,0.502363894275659,-0.23712933051019672
+A03,l_valine_transamination,development,10,3,TmProt,25,1,25,25,25,0,0,,9.300001693191007e-06,,cache_replay,ok,25,0,12,4,0.4,0.5,0.3333333333333333,0.42307692307692313,0.45913962807345154,-0.20820020056971572
+A03,l_valine_transamination,development,10,3,NetSolP,25,1,25,25,25,0,0,,8.700000762473792e-06,,cache_replay,ok,25,0,12,10,1.0,1.0,0.8333333333333334,0.9166666666666666,0.9398864809081527,0.6561209507993829
+A03,l_valine_transamination,development,10,3,DLKcat,25,1,25,25,25,0,0,,8.499999239575118e-06,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.6346153846153846,0.6235273985273985,0.0630406981804717
+A03,l_valine_transamination,development,10,3,UniKP,25,1,25,25,25,0,0,,8.799999704933725e-06,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.717948717948718,0.7314837810967842,0.4429438530048932
+A03,l_valine_transamination,development,10,3,DEKP,25,1,25,19,19,0,0,,1.1199997970834374e-05,,cache_replay,ok,19,6,12,3,0.3,0.25,0.25,0.3,0.386871516283281,-0.2485115383746862
+A03,l_valine_transamination,development,10,3,All Models,25,9,225,206,206,0,0,,6.299999949987978e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,10,3,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,10,3,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,10,3,fixed_equal_calls,25,3,75,68,68,0,0,,0.0013020000005781185,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,12,8,0.8,1.0,0.6666666666666666,0.8333333333333334,0.8053705825764649,0.6760285396984792
+A03,l_valine_transamination,development,10,4,V3,25,4,100,87,87,0,0,,0.0006178999992698664,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.7115384615384616,0.7256417193917194,0.47861161644910744
+A03,l_valine_transamination,development,10,4,V4,25,4,100,87,87,0,0,,0.003156000002491055,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.7115384615384616,0.7256417193917194,0.47861161644910744
+A03,l_valine_transamination,development,10,4,V5,25,4,100,87,87,0,0,,0.0014528999981848756,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.7051282051282051,0.7078296703296704,0.45704506180841975
+A03,l_valine_transamination,development,10,4,V6,25,4,100,87,87,0,0,,0.0031605000021954766,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.7051282051282051,0.7078296703296704,0.45704506180841975
+A03,l_valine_transamination,development,10,4,EzHit,25,1,25,25,25,0,0,,1.2900000001536682e-05,,cache_replay,ok,25,0,12,9,0.9,1.0,0.75,0.8461538461538461,0.8052744708994709,0.7249680290754245
+A03,l_valine_transamination,development,10,4,CatPred,25,1,25,24,24,0,0,,1.1599999197642319e-05,,cache_replay,ok,24,1,12,4,0.4,0.16666666666666666,0.3333333333333333,0.3541666666666667,0.4237674204543904,-0.18724550248383304
+A03,l_valine_transamination,development,10,4,EnzymeCAGE,25,1,25,19,19,0,0,,1.1599999197642319e-05,,cache_replay,ok,19,6,12,7,0.7,0.5,0.5833333333333334,0.8222222222222222,0.7283389450056117,0.6212788459367155
+A03,l_valine_transamination,development,10,4,EZSpecificity,25,1,25,19,19,0,0,,1.0600000678095967e-05,,cache_replay,ok,19,6,12,4,0.4,1.0,0.3333333333333333,0.38888888888888884,0.502363894275659,-0.23712933051019672
+A03,l_valine_transamination,development,10,4,TmProt,25,1,25,25,25,0,0,,9.300001693191007e-06,,cache_replay,ok,25,0,12,4,0.4,0.5,0.3333333333333333,0.42307692307692313,0.45913962807345154,-0.20820020056971572
+A03,l_valine_transamination,development,10,4,NetSolP,25,1,25,25,25,0,0,,8.700000762473792e-06,,cache_replay,ok,25,0,12,10,1.0,1.0,0.8333333333333334,0.9166666666666666,0.9398864809081527,0.6561209507993829
+A03,l_valine_transamination,development,10,4,DLKcat,25,1,25,25,25,0,0,,8.499999239575118e-06,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.6346153846153846,0.6235273985273985,0.0630406981804717
+A03,l_valine_transamination,development,10,4,UniKP,25,1,25,25,25,0,0,,8.799999704933725e-06,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.717948717948718,0.7314837810967842,0.4429438530048932
+A03,l_valine_transamination,development,10,4,DEKP,25,1,25,19,19,0,0,,1.1199997970834374e-05,,cache_replay,ok,19,6,12,3,0.3,0.25,0.25,0.3,0.386871516283281,-0.2485115383746862
+A03,l_valine_transamination,development,10,4,All Models,25,9,225,206,206,0,0,,6.299999949987978e-05,nine_model_cost_reference,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,10,4,V0,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,10,4,V1,25,,,,,,,,,no_verified_exact_panel_ranking,cache_replay,insufficient_top_k,0,25,12,,,,,,,
+A03,l_valine_transamination,development,10,4,fixed_equal_calls,25,4,100,87,87,0,0,,0.0012026999993395293,diagnostic_uses_adaptive_call_count,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.7115384615384616,0.7256417193917194,0.47861161644910744
+A03,l_valine_transamination,development,10,4,Fixed Evidence Control,25,4,100,87,87,0,0,,0.0014528999981848756,,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.7051282051282051,0.7078296703296704,0.45704506180841975
+A03,l_valine_transamination,development,10,4,w/o Reaction Specificity,25,4,100,87,87,0,0,,0.0005861999998160172,ablation_after_four_columns_were_requested,cache_replay,ok,24,1,12,4,0.4,0.25,0.3333333333333333,0.4513888888888889,0.46580283142783147,-0.07387601710900608
+A03,l_valine_transamination,development,10,4,w/o Substrate Specificity,25,4,100,87,87,0,0,,0.0011510999993333826,ablation_after_four_columns_were_requested,cache_replay,ok,25,0,12,6,0.6,1.0,0.5,0.7884615384615384,0.7680171952230775,0.6138173243888033
+A03,l_valine_transamination,development,10,4,w/o Kinetics,25,4,100,87,87,0,0,,0.0009250000002793968,ablation_after_four_columns_were_requested,cache_replay,ok,25,0,12,8,0.8,1.0,0.6666666666666666,0.8076923076923077,0.7766609487004225,0.5657073178826538

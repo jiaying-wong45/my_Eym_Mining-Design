@@ -267,6 +267,8 @@ def interpret(request):
 
 
 def is_cascade_request(request):
+    if not any(separator in request for separator in "，。；;\r\n,"):
+        return False
     try:
         reaction, _, _ = interpret(request)
         return bool(chain_equations(reaction))

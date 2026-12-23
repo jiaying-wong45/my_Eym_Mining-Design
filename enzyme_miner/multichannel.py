@@ -21,6 +21,7 @@ from uuid import uuid4
 from .benchmarks import fingerprint
 from .checkpoints import input_signature
 from .compatibility.inputs import CHEBI_SDF, provenance, pull, read_json, restore_chebi
+from .enzymind_experts import workbench_decision
 from .mining_frozen import (
     COMPLETE_EC, CURRENT_LIBRARY, CURRENT_SHA256, annotation_index, annotation_links, in_library, library_context,
 )
@@ -574,6 +575,12 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     overall = integrated_rank(retained, ranking, weights, evaluation)
     mining["overall_ranking"] = overall
     write_json(options.output / "overall_ranking.json", overall)
+    try:
+        decision = workbench_decision(mining, score_file)
+    except (OSError, ValueError) as error:
+        decision = {"status": "unavailable", "reason": str(error)}
+    mining["decision_ranking"] = decision
+    write_json(options.output / "decision_ranking.json", decision)
     if references is not None:
         mining["submitted_reference_review"] = references
     save_reference_predictions(mining, examples)

@@ -48,6 +48,11 @@ from page_scrollbars import show_page_scrollbars
 PAGE_TITLE = "Eym-Mining Agent"
 ASSETS = Path(__file__).parent / "assets"
 RESULTS = ASSETS.parent / "results"
+HISTORICAL_REPLAY = RESULTS / "EnzyMind_minimum_loop" / "per_query_results" / "web_panels.json"
+DECISION_METHODS = {
+    "V3": "V3 固定融合", "V4": "V4 自适应调用",
+    "V5": "V5 自适应排序", "V6": "V6 联合决策",
+}
 VIEWS = {"task": "挖酶任务", "results": "候选结果", "evidence": "证据与日志", "history": "历史记录"}
 MINING_CHANNELS = {"annotation": "精确注释（Rhea / UniProt / NCBI）", "reaction_similarity": "相似反应（DRFP）",
                    "homology": "序列与家族（MMseqs2 / HMMER）", "ezhit": "模型检索（EzHit）"}
@@ -722,6 +727,71 @@ def show_manual_site_review(mining, rows, screen, *, key):
                        "它描述的是位置关系，催化表现仍要结合实验判断。")
 
 
+def show_historical_replay():
+    if not HISTORICAL_REPLAY.is_file():
+        return
+    st.subheader("历史实验回放")
+    try:
+        rows = json.loads(HISTORICAL_REPLAY.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        st.warning(f"历史回放记录读取失败 · {error}")
+        return
+    panels = {}
+    for row in rows:
+        key = row["dataset"], row["query_id"], row["k"], row["rounds"]
+        panels.setdefault(key, {})[row["method"]] = row
+    if not panels:
+        st.caption("当前没有可查阅的历史回放记录。")
+        return
+    st.caption("A00 与 A03 开发集 · 归档分数回放 · 阳性命中按已保存的历史实测标签核对")
+    panel = st.selectbox(
+        "历史查询", sorted(panels), key="enzymind_replay_panel",
+        format_func=lambda key: f"{key[0]} · {key[1]} · Top {key[2]} · {key[3]} 轮",
+    )
+    method = st.selectbox("回放方法", tuple(panels[panel]), format_func=DECISION_METHODS.__getitem__,
+                          key="enzymind_replay_method")
+    row = panels[panel][method]
+    if row.get("reaction"):
+        st.caption(row["reaction"])
+    counts = [f"候选 {row['n']} 条"]
+    if row.get("logical_calls") is not None:
+        counts.append(f"逻辑模型请求 {row['logical_calls']} 次")
+    if row.get("hits") is not None:
+        counts.append(f"历史阳性命中 {row['hits']} / {row['k']}")
+    if row.get("p_at_k") is not None:
+        counts.append(f"P@{row['k']} {row['p_at_k']:.1%}")
+    st.caption(" · ".join(counts))
+    if row.get("top"):
+        st.dataframe([{"名次": rank, "候选标识": candidate} for rank, candidate in enumerate(row["top"], 1)],
+                     hide_index=True, alt="归档候选的历史回放顺序")
+    else:
+        st.caption("本次回放无可排序的候选。")
+
+
+def show_decision_preview(decision, candidates, *, key):
+    with st.expander("联合决策排名"):
+        if decision.get("status") == "insufficient_candidates":
+            st.caption(f"当前只有 {len(candidates)} 条候选，少于 Top {decision['k']} 所需数量。")
+            return
+        rankings = decision.get("rankings", {})
+        methods = [method for method in DECISION_METHODS if rankings.get(method)]
+        if not methods:
+            st.caption(decision.get("reason") or "当前没有可用于联合决策的专家分数。")
+            return
+        st.caption("使用当前结果中可核对的模型分数。综合排名仍在上方单独展示。")
+        if missing := decision.get("missing_models"):
+            st.caption(f"当前缺少模型分数 · {'、'.join(missing)}")
+        method = st.selectbox("决策方法", methods, index=len(methods) - 1, format_func=DECISION_METHODS.__getitem__,
+                              key=f"{key}_decision_method")
+        top = rankings[method][:decision["k"]]
+        st.caption(f"可评分候选 {len(rankings[method]):,} / {len(candidates):,} 条")
+        if len(top) < decision["k"]:
+            st.caption(f"候选名单少于 Top {decision['k']} 条。")
+        st.dataframe([{"名次": rank, "酶编号": candidates.get(candidate, {}).get("accession") or candidate}
+                      for rank, candidate in enumerate(top, 1)],
+                     hide_index=True, alt="当前结果的联合决策候选顺序")
+
+
 def show_multichannel(mining, *, username, options):
     reaction = mining["reaction"]
     if reaction.get("equation"):
@@ -832,6 +902,8 @@ def show_multichannel(mining, *, username, options):
     st.download_button("下载综合排名及证据", data=json.dumps({"ranking": exported_ranking, "candidates": rows,
                        "reference_selection": reference_selection, "screening": screening}, ensure_ascii=False),
                        file_name="candidate_overall_ranking.json", mime="application/json")
+    if decision := mining.get("decision_ranking"):
+        show_decision_preview(decision, candidates, key=f"{username}_{mining['run_id']}")
 
 
 def show_mining_candidate_table(records, property_columns, *, key):
@@ -1962,6 +2034,8 @@ elif view == "history":
     show_search_history(username, run_number)
 else:
     st.title(VIEWS[view])
+    if view == "evidence":
+        show_historical_replay()
     if not result:
         st.info("运行一次挖酶分析后，这里会显示本次任务的数据。")
         st.button("前往挖酶任务", on_click=set_view, args=("task",))

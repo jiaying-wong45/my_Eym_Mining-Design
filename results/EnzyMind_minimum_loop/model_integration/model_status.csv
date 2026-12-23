@@ -1,0 +1,10 @@
+﻿model,priority,endpoint,interface,cache_read,live_inference_verified,covered,total,reason
+EzHit,P0,reaction_match,ready_for_archived_batches,verified,,100,100,本轮使用冻结预测。实际模型推理待独立验收。
+CatPred,P0,kcat,ready_for_archived_batches,verified,,97,100,本轮使用冻结预测。实际模型推理待独立验收。
+EnzymeCAGE,P0,reaction_match_structure,ready_for_archived_batches,verified,,82,100,本轮使用冻结预测。实际模型推理待独立验收。
+EZSpecificity,P0,substrate_match,ready_for_archived_batches,verified,,82,100,本轮使用冻结预测。实际模型推理待独立验收。
+TmProt,P1,tm,ready_for_archived_batches,verified,,100,100,本轮使用冻结预测。实际模型推理待独立验收。
+NetSolP,P1,soluble_expression_E_coli,ready_for_archived_batches,verified,,100,100,本轮使用冻结预测。实际模型推理待独立验收。
+DLKcat,P2,kcat,ready_for_archived_batches,verified,,100,100,本轮使用冻结预测。实际模型推理待独立验收。
+UniKP,P2,kcat,ready_for_archived_batches,verified,,100,100,本轮使用冻结预测。实际模型推理待独立验收。
+DEKP,P2,kcat,ready_for_archived_batches,verified,,82,100,本轮使用冻结预测。实际模型推理待独立验收。
