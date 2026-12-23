@@ -37,6 +37,18 @@ class LocalSSHError(RuntimeError):
     """The launcher needs a working local SSH configuration or authorization."""
 
 
+class JobStopped(RuntimeError):
+    """A workbench task was stopped by its owner."""
+
+
+WORKBENCH_STOP_FILE = "ENZYME_MINER_WORKBENCH_STOP_FILE"
+
+
+def workbench_stop_requested():
+    path = os.environ.get(WORKBENCH_STOP_FILE)
+    return bool(path and Path(path).is_file())
+
+
 def run(arguments, *, cwd=None, timeout=None):
     return subprocess.run(arguments, cwd=cwd, check=True, timeout=timeout)
 
@@ -109,7 +121,7 @@ def project_path(root, raw):
 
 
 @contextmanager
-def lock(path, *, wait=False):
+def lock(path, *, wait=False, stop=None):
     with path.open("a+b") as handle:
         if handle.tell() == 0:
             handle.write(b"\0")
@@ -130,6 +142,8 @@ def lock(path, *, wait=False):
             except OSError as error:
                 if not wait or error.errno not in {errno.EACCES, errno.EAGAIN, errno.EDEADLK}:
                     raise
+                if stop and stop():
+                    raise JobStopped from error
                 if not notified:
                     print("CCI dispatch queue: waiting for the current job", flush=True)
                     notified = True
@@ -378,7 +392,7 @@ def extract_result(package, output, target):
 
 
 def process_remote(host, remote, folder, output, target, page, *, resume=False, on_poll=None, finalize=None,
-                   provider="CCI", released=None):
+                   provider="CCI", released=None, stop_requested=None):
     where = shlex.quote(remote)
     sent = False
     last = ""
@@ -387,7 +401,7 @@ def process_remote(host, remote, folder, output, target, page, *, resume=False, 
         if released and released():
             return "retired", view
         try:
-            if not sent:
+            if not sent and not (stop_requested and stop_requested()):
                 if resume:
                     # The worker inherits the open lock so another tracker cannot start a duplicate.
                     ssh(host, f"cd {where} && {{ flock -n 9 || exit 0; "
@@ -409,7 +423,8 @@ def process_remote(host, remote, folder, output, target, page, *, resume=False, 
                 on_poll(state, view)
             if state != "running":
                 break
-            render_monitor(page, f"正在 {provider} 运行", **view)
+            message = f"正在停止 {provider} 作业" if stop_requested and stop_requested() else f"正在 {provider} 运行"
+            render_monitor(page, message, **view)
         except (OSError, subprocess.SubprocessError):
             if last != "disconnected":
                 print("CCI connection interrupted. Tracking the same remote job on reconnect.", flush=True)
@@ -586,7 +601,8 @@ def main():
     folder = workspace / task
     folder.mkdir(parents=True, exist_ok=True)
     remote = f"{REMOTE_ROOT}/{task}"
-    with lock(workspace / "dispatch.lock", wait=args.wait_for_dispatch):
+    with lock(workspace / "dispatch.lock", wait=args.wait_for_dispatch,
+              stop=workbench_stop_requested if args.portable_ezhit else None):
         receipt = folder / "route.json"
         state = json.loads(receipt.read_text()) if receipt.exists() else {}
         page = (args.monitor_page or Path(state.get("monitor", folder / "monitor.html"))).resolve()
@@ -654,3 +670,5 @@ if __name__ == "__main__":
         main()
     except LocalSSHError as error:
         raise SystemExit(f"CCI_SSH_AUTHORIZATION_REQUIRED: {error}") from error
+    except JobStopped:
+        raise SystemExit("EZHIT_STOPPED: 工作台已停止本次评分。") from None

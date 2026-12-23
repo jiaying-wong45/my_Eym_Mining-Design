@@ -244,7 +244,16 @@ def run_remote(job, root, spec, task, folder, target, page, state, snapshot, ret
     label, host = profile["provider"], profile["host"]
     returned = folder / "returned"
 
+    def stopped():
+        job.save_state(folder, route="ready", complete=False, monitor=str(page))
+        job.render_monitor(page, "已停止", gpu=label, finished=True)
+        raise job.JobStopped
+
     def finalize(path, checksum, view):
+        if job.workbench_stop_requested():
+            snapshot_local(path / SCORES, snapshot)
+            path.rename(folder / f"stopped-{uuid4().hex}")
+            stopped()
         try:
             checked_result(job, path, snapshot)
         except IncompleteRun:
@@ -263,6 +272,7 @@ def run_remote(job, root, spec, task, folder, target, page, state, snapshot, ret
         return None
     next_snapshot = 0
     reported_disconnect = False
+    stop_sent = False
 
     def released():
         try:
@@ -275,7 +285,7 @@ def run_remote(job, root, spec, task, folder, target, page, state, snapshot, ret
         return True
 
     def poll(status, view):
-        nonlocal next_snapshot, reported_disconnect
+        nonlocal next_snapshot, reported_disconnect, stop_sent
         if status == "disconnected":
             if not reported_disconnect:
                 reported_disconnect = True
@@ -284,6 +294,16 @@ def run_remote(job, root, spec, task, folder, target, page, state, snapshot, ret
         if reported_disconnect:
             reported_disconnect = False
             print(f"EZHIT_ROUTE: {json.dumps({'host': host, 'remote': remote, 'disconnected': False})}", flush=True)
+        if job.workbench_stop_requested():
+            if status == "running":
+                if not stop_sent:
+                    output = shlex.quote(f"work/{spec['output']}")
+                    marker = shlex.quote(f"work/{spec['output']}/request_stop")
+                    job.ssh(host, f"cd {shlex.quote(remote)} && mkdir -p -- {output} && touch -- {marker}")
+                    stop_sent = True
+                return
+            snapshot_remote(job, host, remote, spec["output"], snapshot)
+            stopped()
         emit_progress(view)
         if status == "0" or (status == "running" and monotonic() < next_snapshot):
             return
@@ -306,7 +326,8 @@ def run_remote(job, root, spec, task, folder, target, page, state, snapshot, ret
             job.save_state(folder, **state)
         try:
             code, view = job.process_remote(host, remote, folder, spec["output"], returned, page, resume=True,
-                                            on_poll=poll, finalize=finalize, provider=label, released=released)
+                                            on_poll=poll, finalize=finalize, provider=label, released=released,
+                                            stop_requested=job.workbench_stop_requested)
         except IncompleteRun as error:
             return str(error)
     if code == "0":
@@ -321,6 +342,8 @@ def run_remote(job, root, spec, task, folder, target, page, state, snapshot, ret
 
 
 def run_cpu(job, root, spec, task, folder, target, page, snapshot, request_gpu):
+    if job.workbench_stop_requested():
+        raise job.JobStopped
     target.mkdir(parents=True, exist_ok=True)
     if snapshot.is_file():
         existing = target / SCORES
@@ -348,12 +371,17 @@ def run_cpu(job, root, spec, task, folder, target, page, snapshot, request_gpu):
                 completed = None
             if type(completed) is int:
                 print(f"EZHIT_CHECKPOINT: {completed}", flush=True)
-        if request_gpu.is_file():
+        if request_gpu.is_file() or job.workbench_stop_requested():
             stop.touch()
 
     with job.monitor_local_command(spec["local"], cwd=root, page=page, progress=folder / "progress.json",
                                    log=folder / "local.log", memory_retry_output=target,
                                    on_update=on_update) as (code, view):
+        if job.workbench_stop_requested():
+            snapshot_local(target / SCORES, snapshot)
+            stop.unlink(missing_ok=True)
+            job.render_monitor(page, "已停止", finished=True, **view)
+            raise job.JobStopped
         if not code and (target / "status.json").is_file() and read_json(target / "status.json")["complete"]:
             checked_result(job, target, snapshot)
             job.save_state(folder, route="local", complete=True, monitor=str(page), monitor_view=view)
@@ -401,6 +429,8 @@ def dispatch(job, args, root, spec, task, folder, target, inputs, page, state):
         snapshot_local(target / SCORES, snapshot, allow_older=True)
 
     while True:
+        if job.workbench_stop_requested():
+            raise job.JobStopped
         failed = []
         try:
             standby = read_profile(root)
@@ -429,6 +459,8 @@ def dispatch(job, args, root, spec, task, folder, target, inputs, page, state):
                 failed.append(f"{label} · {reason}")
                 print(f"EZHIT_BACKEND_UNAVAILABLE: {label} · {reason}", flush=True)
                 continue
+            if job.workbench_stop_requested():
+                raise job.JobStopped
             remote = f"{profile['remote_root']}/{task}"
             if excluded or state.get("route") == "ready":
                 remote += f"-{uuid4().hex[:8]}"
@@ -446,6 +478,8 @@ def dispatch(job, args, root, spec, task, folder, target, inputs, page, state):
             state = {"route": "ready", "complete": False, "monitor": str(page), "stopped_endpoints": list(excluded)}
             job.save_state(folder, **state)
 
+        if job.workbench_stop_requested():
+            raise job.JobStopped
         if not args.local_after_notice:
             summary = "；".join(failed) or "当前没有已核验的可用 GPU。"
             print(f"CCI_UNREACHABLE: {summary}", flush=True)

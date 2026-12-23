@@ -661,11 +661,14 @@ def independently_cited_seeds(record, source, *, refresh, online=True):
 
 @contextmanager
 def wait_for_ezhit_request(bundle, report):
+    from tools.cci_job import JobStopped, workbench_stop_requested
     from .ezhit_full_worker import exclusive
 
     notified, monitor_url = False, None
     with ExitStack() as acquired:
         while True:
+            if workbench_stop_requested():
+                raise JobStopped
             try:
                 acquired.enter_context(exclusive(bundle / "request.lock"))
                 break

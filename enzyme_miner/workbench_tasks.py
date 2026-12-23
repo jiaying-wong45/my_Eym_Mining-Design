@@ -6,6 +6,7 @@ import errno
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import traceback
@@ -15,7 +16,7 @@ from threading import Lock
 from time import time
 from uuid import uuid4
 
-from tools.cci_job import lock
+from tools.cci_job import JobStopped, WORKBENCH_STOP_FILE, lock, project_path
 
 from .checkpoints import Checkpoints, input_signature
 from .compound_names import matching_compound_aliases
@@ -28,8 +29,8 @@ from .sources import QUERY_ONLY, ROOT, write_json
 
 TASKS = ROOT / "results" / "workbench_tasks"
 CHANNELS = ("annotation", "reaction_similarity", "homology", "ezhit")
-ACTIVE = {"starting", "running"}
-RESUMABLE = {"interrupted", "compute_pending"}
+ACTIVE = {"starting", "running", "stopping"}
+RESUMABLE = {"interrupted", "compute_pending", "paused"}
 
 
 def task_directory(run_id):
@@ -58,9 +59,89 @@ def worker_is_running(folder):
         return True
 
 
+def stop_file(folder, ticket):
+    if not re.fullmatch(r"[0-9a-f]{32}", ticket):
+        raise ValueError("无效的后台任务标识。")
+    return folder / f"stop-{ticket}.json"
+
+
+def legacy_cpu_stop_marker(state):
+    task = state.get("cci_task_id", "")
+    manifest_name = state.get("cci_manifest")
+    if not manifest_name or not re.fullmatch(r"[0-9a-f]{64}", task):
+        return None
+    manifest = project_path(ROOT, manifest_name.replace("\\", "/"))
+    bundle = manifest.parent
+    if manifest.name != "cci_job.json" or bundle.parent != ROOT / "data" / "agent_multichannel" / "ezhit_checkpoints":
+        return None
+    route = read_task_file(ROOT / ".cci-jobs" / task / "route.json") or {}
+    live = read_task_file(bundle / "live_monitor.json") or {}
+    if (route.get("route") != "local" or route.get("complete") or not live.get("url")
+            or live["url"] != state.get("monitor_url")):
+        return None
+    spec = read_task_file(manifest) or {}
+    if not spec.get("output") or project_path(ROOT, spec["output"]) != bundle / "cci_result":
+        return None
+    return bundle / "cci_result" / "request_stop"
+
+
+def request_task_stop(username, run_id, *, ticket, keep_progress):
+    folder = task_directory(run_id)
+    with lock(folder / "submission.lock", wait=True):
+        saved = load_search(username, run_id)
+        state = read_task_file(folder / "status.json") or {}
+        if saved is None or state.get("status") not in {"starting", "running"} or state.get("ticket") != ticket:
+            return False
+        if saved["result"] is not None and not keep_progress:
+            raise ValueError("结构补跑只能停止并保留已保存的结果。")
+        request = stop_file(folder, ticket)
+        if request.is_file():
+            return False
+        stop = {"keep_progress": keep_progress}
+        if not state.get("stop_control"):
+            marker = legacy_cpu_stop_marker(state)
+            if marker is None:
+                raise ValueError("这项任务由旧版工作台启动，无法从页面确认其停止状态。")
+            marker.touch(exist_ok=True)
+            stop["legacy_cpu_marker"] = marker.relative_to(ROOT).as_posix()
+        write_json(request, stop)
+        return True
+
+
+def finish_task_stop(folder, state, stop):
+    # Only the stopped task's own stage directory is disposable. Score caches are shared.
+    if not stop["keep_progress"]:
+        stages = folder / "stages"
+        if folder.resolve().parent != TASKS.resolve() or stages.resolve() != folder.resolve() / "stages":
+            raise ValueError("任务检查点目录超出了当前任务范围。")
+        if stages.is_dir():
+            shutil.rmtree(stages)
+        update_search_options(int(folder.name), task_inputs(int(folder.name))["options"])
+        state = {key: state[key] for key in ("ticket", "signature", "started")}
+        state.update(status="cancelled", progress=0, message="已停止，本次检查点已清除")
+    else:
+        state = {**state, "status": "paused", "message": "已停止，已保留检查点"}
+    for name in ("monitor_url", "notice", "waiting_memory", "compute_wait_reason", "candidate_progress"):
+        state.pop(name, None)
+    if marker := stop.get("legacy_cpu_marker"):
+        project_path(ROOT, marker).unlink(missing_ok=True)
+    state.update(finished=time())
+    write_json(folder / "status.json", state)
+    return state
+
+
 def task_status(run_id):
     folder = task_directory(run_id)
     state = read_task_file(folder / "status.json")
+    if state and state["status"] in (ACTIVE | {"compute_pending", "interrupted", "waiting"}):
+        if stop := read_task_file(stop_file(folder, state["ticket"])):
+            if worker_is_running(folder) or (state["status"] == "starting" and time() - state["started"] <= 30):
+                return {**state, "status": "stopping", "message": "正在停止，等待后台任务退出"}
+            with lock(folder / "worker.lock"):
+                current = read_task_file(folder / "status.json")
+                if current == state:
+                    return finish_task_stop(folder, state, stop)
+                return current
     if state and state["status"] in ACTIVE and not worker_is_running(folder):
         if state["status"] == "running" or time() - state["started"] > 30:
             return {**state, "status": "interrupted", "notice": "后台进程已停止，可以从已保存的进度继续。"}
@@ -156,6 +237,8 @@ def start_task(username, run_id, *, options=None, materials=None, prediction=Non
         status = task_status(run_id) or {}
         if status.get("status") in ACTIVE or worker_is_running(folder):
             return False
+        if status.get("status") == "cancelled":
+            raise ValueError("已放弃本次分析进度，请提交一项新分析。")
         if options is None:
             payload = task_inputs(run_id)
             if not payload or status.get("status") not in RESUMABLE:
@@ -179,13 +262,15 @@ def start_task(username, run_id, *, options=None, materials=None, prediction=Non
 
 
 def launch_worker(run_id, folder, state):
+    state["stop_control"] = True
     write_json(folder / "status.json", state)
     flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
     try:
         with (folder / "worker.log").open("ab") as log:
             subprocess.Popen([sys.executable, "-u", "-m", "enzyme_miner.workbench_tasks", str(run_id), state["ticket"]],
                              cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
-                             creationflags=flags, start_new_session=os.name != "nt")
+                             creationflags=flags, start_new_session=os.name != "nt",
+                             env={**os.environ, WORKBENCH_STOP_FILE: str(stop_file(folder, state["ticket"]))})
     except OSError as error:
         write_json(folder / "status.json", {**state, "status": "interrupted", "notice": str(error)})
         raise
@@ -292,17 +377,14 @@ def retry_structure(run_id, username, state, emit):
     mining["overall_ranking"] = integrated_rank(retained, mining["r7_ranking"], saved["options"].get("weights"),
                                                 mining.get("property_prediction"))
     result["steps"][0]["candidates"] = result["candidate_pool"]["reaction"] = union
-    for name in ("screening", "overall_ranking", "union"):
-        write_json(checkpoint.directory / f"{name}.json", mining[name])
-    update_saved_result(username, run_id, previous, result)
-    return result
+    return result, previous, checkpoint.directory
 
 
 def run_task(run_id, ticket):
     folder = task_directory(run_id)
     with lock(folder / "worker.lock"):
         state = read_task_file(folder / "status.json")
-        if state is None or state["ticket"] != ticket:
+        if state is None or state["ticket"] != ticket or state["status"] not in {"starting", "running"}:
             return
         payload = task_inputs(run_id)
         if input_signature([1, payload]) != state["signature"]:
@@ -312,7 +394,13 @@ def run_task(run_id, ticket):
         write_json(folder / "status.json", state)
         if "structure_retry_user" not in state:
             update_search_options(run_id, payload["options"])
-        run_analysis(run_id, payload, checkpoint, state, folder / "status.json")
+        try:
+            run_analysis(run_id, payload, checkpoint, state, folder / "status.json")
+        finally:
+            with lock(folder / "submission.lock", wait=True):
+                if state["status"] not in {"completed", "structure_pending"}:
+                    if stop := read_task_file(stop_file(folder, ticket)):
+                        finish_task_stop(folder, state, stop)
 
 
 def run_analysis(run_id, payload, checkpoint, state, status_path):
@@ -321,13 +409,20 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
 
     updates = Lock()
     completed_channels = set()
+    stop = stop_file(status_path.parent, state["ticket"])
+
+    def check_stop():
+        if stop.is_file():
+            raise JobStopped
 
     def update(**fields):
         state.update(fields)
         write_json(status_path, state)
 
-    def emit(event):
+    def emit(event, *, check=True):
         tool, status = event["tool"], event["status"]
+        if check and tool != "ezhit":
+            check_stop()
         if tool == "ezhit" and status == "compute_progress":
             completed, total = event.get("completed"), event.get("total")
             message = event.get("message") or "EzHit 候选评分"
@@ -341,7 +436,7 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
                     update(message=message)
             if type(total) is int and type(completed) is int and 0 <= completed <= total and total > 0:
                 emit({"tool": "run_progress", "status": "working", "progress": 60 + int(22 * completed / total),
-                      "message": "EzHit 候选评分", "completed": completed, "total": total})
+                      "message": "EzHit 候选评分", "completed": completed, "total": total}, check=False)
             return
         with updates:
             if tool == "run_progress":
@@ -404,8 +499,9 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
     options = payload["options"]
     pending = None
     try:
+        check_stop()
         if "structure_retry_user" in state:
-            result = retry_structure(run_id, state["structure_retry_user"], state, emit)
+            result, previous, result_directory = retry_structure(run_id, state["structure_retry_user"], state, emit)
         elif payload["prediction"] is not None:
             result = finish_prediction_review(payload["prediction"], structures=payload["structures"], emit=emit)
         else:
@@ -413,12 +509,20 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
                       "protein_lookup_online": True, "candidate_lookup_online": True, "manual_site_review": True}
             result = execute(**search, emit=emit, require_reaction_choices=True, sync_literature=QUERY_ONLY,
                              submitted_literature=payload["materials"], checkpoints=checkpoint)
-        if "structure_retry_user" not in state:
-            finish_search(run_id, result=result, options=options)
-        if result_structure_pending(result):
-            update(status="structure_pending", progress=100, message="结果已保存，结构比对待补", finished=time())
-        else:
-            update(status="completed", progress=100, message="分析完成，结果已保存", finished=time())
+        with lock(status_path.parent / "submission.lock", wait=True):
+            check_stop()
+            if "structure_retry_user" in state:
+                for name in ("screening", "overall_ranking", "union"):
+                    write_json(result_directory / f"{name}.json", result["multichannel"][name])
+                update_saved_result(state["structure_retry_user"], run_id, previous, result)
+            else:
+                finish_search(run_id, result=result, options=options)
+            if result_structure_pending(result):
+                update(status="structure_pending", progress=100, message="结果已保存，结构比对待补", finished=time())
+            else:
+                update(status="completed", progress=100, message="分析完成，结果已保存", finished=time())
+    except JobStopped:
+        return
     except (ReactionChoicesRequired, ReactionDetailsRequired) as error:
         pending = {"pending_reactions": error.steps}
     except LiteratureTextsRequired as error:
@@ -426,14 +530,18 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
     except PredictionMaterialsRequired as error:
         pending = {"pending_prediction": error.requests, "prediction_checkpoint": error.checkpoint}
     except Exception as error:
+        if stop.is_file():
+            return
         if reason := state.get("compute_wait_reason"):
             update(status="compute_pending", message="EzHit 等待算力", notice=reason)
         else:
             traceback.print_exc()
             update(status="interrupted", notice=str(error) or type(error).__name__)
     if pending is not None:
-        update_search_options(run_id, {**options, **pending})
-        update(status="waiting", message="等待核对输入后继续")
+        with lock(status_path.parent / "submission.lock", wait=True):
+            if not stop.is_file():
+                update_search_options(run_id, {**options, **pending})
+                update(status="waiting", message="等待核对输入后继续")
 
 
 if __name__ == "__main__":

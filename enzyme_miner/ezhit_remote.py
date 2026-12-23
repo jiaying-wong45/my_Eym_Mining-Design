@@ -129,6 +129,8 @@ def run_cci(profile, bundle, library, queries, log, report=None, *, reuse_full=N
                     reason = line.partition(":")[2].strip()
                     state.update(status="compute_pending", reason=reason)
                     notify("compute_pending", message=reason)
+                elif line.startswith("EZHIT_STOPPED:"):
+                    state.update(status="stopped", reason=line.partition(":")[2].strip())
                 elif line.startswith("CCI_SSH_AUTHORIZATION_REQUIRED:"):
                     reason = "工作台无法使用 CCI 的 SSH 配置或认证。请从 Windows 用户会话打开 Start-Agent.cmd，再继续原任务。"
                     state.update(status="compute_pending", reason=reason)

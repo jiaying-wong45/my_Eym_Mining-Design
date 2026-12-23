@@ -35,7 +35,7 @@ from enzyme_miner.review import (
 from enzyme_miner.sources import QUERY_ONLY, ROOT, write_json
 from enzyme_miner.workbench_tasks import (
     ACTIVE, RESUMABLE, estimate_completion, latest_task, past_completion_times, result_structure_pending,
-    recheck_saved_literature, start_structure_retry, start_task, submit_task, task_inputs, task_status,
+    recheck_saved_literature, request_task_stop, start_structure_retry, start_task, submit_task, task_inputs, task_status,
 )
 from enzyme_miner.structures import MIN_COVERAGE, PDBE_STATUS_LABELS, full_length_structure_score
 from enzyme_miner.swiss import SWISS_STATUS_LABELS
@@ -1146,8 +1146,9 @@ def show_search_history(username, run_number):
                 preview = preview[:68] + "…"
             label = status_labels[record["status"]]
             if record["status"] == "unsaved" and (status := task_status(record["id"])):
-                label = {"interrupted": "可从检查点继续", "compute_pending": "等待算力"}.get(status["status"], label)
-                if status["status"] in ACTIVE:
+                label = {"interrupted": "可从检查点继续", "compute_pending": "等待算力", "paused": "已停止，可继续",
+                         "cancelled": "已停止，检查点已清除", "stopping": "正在停止"}.get(status["status"], label)
+                if status["status"] in ACTIVE - {"stopping"}:
                     label = "后台运行中"
             labels[record["id"]] = f"{date} · {label} · {preview or '空反应式'}"
         chosen = st.selectbox("检索记录", tuple(labels), index=None, format_func=labels.__getitem__, key="history_search")
@@ -1641,6 +1642,22 @@ def show_available_channels(state, run_id):
                             st.caption("预览前 50 条候选。")
 
 
+def show_stop_controls(username, run_id, state):
+    with st.popover("停止分析", icon=":material/stop_circle:"):
+        keep_progress = True
+        if state.get("structure_retry_user"):
+            st.caption("停止结构补跑并保留已保存的结果。")
+        else:
+            choice = st.radio("已有进度", ("保留检查点", "放弃本次进度"), key=f"stop_mode_{run_id}_{state['ticket']}")
+            keep_progress = choice == "保留检查点"
+            if not keep_progress:
+                st.warning("停止后会清除本次分析的阶段检查点。")
+        if st.button("确认停止", key=f"confirm_stop_{run_id}_{state['ticket']}"):
+            if request_task_stop(username, run_id, ticket=state["ticket"], keep_progress=keep_progress):
+                st.rerun()
+            st.info("任务状态已变化，请查看最新进度。")
+
+
 @st.fragment(run_every=2)
 def show_task_progress(username, run_id, run_number):
     try:
@@ -1650,10 +1667,19 @@ def show_task_progress(username, run_id, run_number):
             return
         watched = st.session_state.get("watched_task") == (username, run_id)
         st.caption(f"本次任务 · {record['request']}")
+        if state["status"] == "cancelled":
+            st.info(state["message"])
+            return
+        if state["status"] == "stopping":
+            st.progress(state["progress"], text=state["message"])
+            if url := state.get("monitor_url"):
+                st.link_button("打开任务实时进度", url)
+            return
         if state.get("structure_retry_user") and state["status"] in ACTIVE:
             st.session_state.watched_task = (username, run_id)
             st.progress(state["progress"], text=state["message"])
             show_candidate_progress(username, run_id, state)
+            show_stop_controls(username, run_id, state)
             return
         if record["complete"]:
             if state["status"] == "structure_pending":
@@ -1674,6 +1700,7 @@ def show_task_progress(username, run_id, run_number):
             show_candidate_progress(username, run_id, state)
             if url := state.get("monitor_url"):
                 st.link_button("打开任务实时进度", url)
+            show_stop_controls(username, run_id, state)
         if state.get("cci_task_id"):
             st.caption(f"计算任务编号 · {state['cci_task_id']}")
         if backend := state.get("ezhit_backend"):
@@ -1739,8 +1766,9 @@ with st.sidebar:
                          "pending_prediction": "待确认预测缺项"}[followup["kind"]]
                 st.badge(label, color="orange")
                 st.caption(f"上次提交 · {followup['options']['request']}")
-            elif active_status and active_status["status"] in (ACTIVE | RESUMABLE):
-                label = {"interrupted": "分析中断，可继续", "compute_pending": "等待算力"}.get(active_status["status"], "后台分析中")
+            elif active_status and active_status["status"] in (ACTIVE | RESUMABLE | {"cancelled"}):
+                label = {"interrupted": "分析中断，可继续", "compute_pending": "等待算力", "paused": "已停止，可继续",
+                         "stopping": "正在停止", "cancelled": "已停止"}.get(active_status["status"], "后台分析中")
                 st.badge(label, color="orange" if active_status["status"] in RESUMABLE else "blue")
             elif result:
                 if result.get("workflow") == "multichannel":

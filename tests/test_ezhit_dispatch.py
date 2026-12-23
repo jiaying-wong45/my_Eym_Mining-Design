@@ -157,6 +157,37 @@ class PortableEzHitTests(unittest.TestCase):
             self.assertFalse((root / "retired_gpu.json").exists())
             self.assertEqual(ezhit_dispatch.check_snapshot(target / "scores.sqlite3"), 2)
 
+    def test_remote_stop_tracks_the_same_worker_and_saves_its_last_snapshot(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            spec, args, folder, target, page = self.fixture(root)
+            state = {"route": "cci", "endpoint": {"provider": "CCI", "host": cci_job.HOST},
+                     "remote": "/private/jobs/same-task"}
+            snapshots = []
+
+            def remote(host, path, job_folder, output, returned, monitor, **options):
+                self.assertEqual(path, state["remote"])
+                self.assertTrue(options["stop_requested"]())
+                poll = options["on_poll"]
+                poll("disconnected", {})
+                ssh.assert_not_called()
+                poll("running", {})
+                poll("running", {})
+                poll("0", {})
+
+            with (patch.object(cci_job, "workbench_stop_requested", return_value=True),
+                  patch.object(cci_job, "ssh") as ssh,
+                  patch.object(cci_job, "serve_monitor", return_value=nullcontext()),
+                  patch.object(cci_job, "process_remote", side_effect=remote),
+                  patch.object(ezhit_dispatch, "snapshot_remote", side_effect=lambda *args: snapshots.append(args)),
+                  patch.object(ezhit_dispatch, "run_cpu") as cpu, self.assertRaises(cci_job.JobStopped)):
+                ezhit_dispatch.dispatch(cci_job, args, root, spec, "same-task", folder, target, [], page, state)
+            ssh.assert_called_once()
+            self.assertIn("work/result/request_stop", ssh.call_args.args[1])
+            self.assertEqual(len(snapshots), 1)
+            self.assertEqual(json.loads((folder / "route.json").read_text())["route"], "ready")
+            cpu.assert_not_called()
+
     def test_primary_ssh_authorization_failure_does_not_change_backend(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

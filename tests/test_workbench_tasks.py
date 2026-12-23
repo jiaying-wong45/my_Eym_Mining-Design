@@ -14,9 +14,85 @@ from enzyme_miner.models import predict_composition
 from enzyme_miner.multichannel import CHANNELS, dispatch, store_channel
 from enzyme_miner.multichannel import REFERENCE_EVIDENCE_VERSION
 from enzyme_miner.structures import StructureSearch
+from enzyme_miner.sources import write_json
 
 
 class WorkbenchCheckpointTests(unittest.TestCase):
+    def test_stop_preserves_or_discards_only_the_selected_tasks_checkpoints(self):
+        for keep_progress in (True, False):
+            with self.subTest(keep_progress=keep_progress), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                with (patch.object(history, "HISTORY_DB", root / "history.sqlite3"),
+                      patch.object(workbench_tasks, "TASKS", root / "tasks"),
+                      patch.object(workbench_tasks.subprocess, "Popen")):
+                    run_id = workbench_tasks.submit_task("owner", {"request": "fixture"})
+                    state = workbench_tasks.task_status(run_id)
+                    ticket = state["ticket"]
+                    checkpoint = Checkpoints(Path(state["artifact_directory"]))
+                    other = Checkpoints(workbench_tasks.TASKS / "shared")
+                    other.save("fixture", "shared reference")
+
+                    def execute(**options):
+                        checkpoint.save("fixture", "saved stage")
+                        self.assertFalse(workbench_tasks.request_task_stop("other", run_id, ticket=ticket,
+                                                                          keep_progress=keep_progress))
+                        self.assertFalse(workbench_tasks.request_task_stop("owner", run_id, ticket="0" * 32,
+                                                                          keep_progress=keep_progress))
+                        self.assertTrue(workbench_tasks.request_task_stop("owner", run_id, ticket=ticket,
+                                                                         keep_progress=keep_progress))
+                        self.assertEqual(workbench_tasks.task_status(run_id)["status"], "stopping")
+                        options["emit"]({"tool": "run_progress", "status": "working", "progress": 10,
+                                         "message": "fixture"})
+                        self.fail("A stopped search continued running")
+
+                    with patch("enzyme_miner.agent.execute", side_effect=execute):
+                        workbench_tasks.run_task(run_id, ticket)
+
+                    self.assertEqual(workbench_tasks.task_status(run_id)["status"],
+                                     "paused" if keep_progress else "cancelled")
+                    self.assertEqual(checkpoint.load("fixture"), "saved stage" if keep_progress else None)
+                    self.assertEqual(other.load("fixture"), "shared reference")
+                    self.assertIsNone(history.load_search("owner", run_id)["result"])
+                    if keep_progress:
+                        self.assertTrue(workbench_tasks.start_task("owner", run_id))
+                        self.assertNotEqual(workbench_tasks.task_status(run_id)["ticket"], ticket)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "已放弃"):
+                            workbench_tasks.start_task("owner", run_id)
+
+    def test_legacy_windows_cpu_stop_only_targets_the_matching_monitor(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with (patch.object(history, "HISTORY_DB", root / "history.sqlite3"),
+                  patch.object(workbench_tasks, "ROOT", root),
+                  patch.object(workbench_tasks, "TASKS", root / "tasks"),
+                  patch.object(workbench_tasks.subprocess, "Popen")):
+                run_id = workbench_tasks.submit_task("owner", {"request": "fixture"})
+                state = workbench_tasks.task_status(run_id)
+                job_id = "f" * 64
+                bundle = root / "data" / "agent_multichannel" / "ezhit_checkpoints" / ("a" * 64)
+                output = bundle / "cci_result"
+                output.mkdir(parents=True)
+                manifest = bundle / "cci_job.json"
+                write_json(manifest, {"output": output.relative_to(root).as_posix()})
+                write_json(root / ".cci-jobs" / job_id / "route.json", {"route": "local", "complete": False})
+                live = bundle / "live_monitor.json"
+                write_json(live, {"url": "http://127.0.0.1:60002/"})
+                state.update(status="running", stop_control=False, cci_task_id=job_id,
+                             monitor_url="http://127.0.0.1:60001/",
+                             cci_manifest=manifest.relative_to(root).as_posix().replace("/", "\\"))
+                write_json(workbench_tasks.task_directory(run_id) / "status.json", state)
+                with self.assertRaisesRegex(ValueError, "旧版工作台"):
+                    workbench_tasks.request_task_stop("owner", run_id, ticket=state["ticket"], keep_progress=True)
+                marker = output / "request_stop"
+                self.assertFalse(marker.exists())
+                write_json(live, {"url": state["monitor_url"]})
+                self.assertTrue(workbench_tasks.request_task_stop("owner", run_id, ticket=state["ticket"],
+                                                                  keep_progress=True))
+                self.assertTrue(marker.is_file())
+                self.assertEqual(workbench_tasks.task_status(run_id)["status"], "paused")
+                self.assertFalse(marker.exists())
+
     def test_saved_literature_submission_updates_only_selected_evidence(self):
         options = {"request": "maltodextrin → glucose-1-phosphate"}
         reaction = {"equation": options["request"]}
