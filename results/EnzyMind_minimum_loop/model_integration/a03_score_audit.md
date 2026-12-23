@@ -13,9 +13,19 @@
 - EnzyMind 随附 predict.py、kan.py 与五个实际检查点文件的 SHA-256 均和主工程运行配置一致。两套封存配方均开启反应标准化、去电荷和带电单原子过滤，采用作者默认的 DRFP 方向选项。
 - 主工程使用全长 FP32 ProtT5 和 CPU 分类头。EnzyMind 包装脚本保留作者 CLI 默认值，上限 1,022 残基，精度按设备选择。A03 序列 302–476 残基，未触及默认长度限制。
 - 主工程融合值与五个已保存 sigmoid 概率的均值最大偏差为 8.01e-09。平均 logit 后再取 sigmoid、对原概率取补数或互换查询，仍无法对齐 EnzyMind。表 2 R4 与主工程拥有相同候选、定向反应、检查点及 ProtT5 权重。
+- EnzyMind v4 的原始输出和归一字段与冻结宽表 75/75 分数逐项精确相等。该次运行清单中的作者源码、五个检查点和 ProtT5 权重及分词配置均与主工程的记录校验和一致。
+- EnzyMind 的三个定向反应用中性 SMILES，主工程使用对应的带电或两性离子 SMILES。作者代码仅对 DRFP 执行去电荷，Morgan 直接读取原反应物字符串。用相同的本机 RDKit 2026.09.2 和 DRFP 0.3.7 对两套输入重算，仅生成特征。
+
+| 查询 | 去电荷后 DRFP 输入相同 | DRFP 差异位数 | 反应物 Morgan 差异位数 | Morgan Tanimoto |
+| --- | --- | ---: | ---: | ---: |
+| 丙氨酸 | 是 | 0 | 24 | 0.2941 |
+| 天冬氨酸 | 是 | 0 | 30 | 0.2308 |
+| 缬氨酸 | 是 | 0 | 28 | 0.2821 |
+
+原 v4 清单记录 RDKit 2024.3.5、DRFP 0.3.6、PyTorch 1.12.1+cu113、Transformers 4.46.3。主工程运行记录使用 RDKit 2026.9.2、DRFP 0.3.7、PyTorch 2.15.0+cu132、Transformers 4.57.6。
 
 ## 定位边界
 
-冻结宽表缺少与这些记录逐项绑定的原始定向 SMILES、运行凭据和特征摘要。原 EnzyMind 运行使用的 ProtT5 实际文件、设备与精度仍需核对。首轮回放沿用 EnzyMind 冻结分数，主工程分数单列。
+原 v4 清单只记录可见 CUDA 设备，实际显卡、编码精度和逐项蛋白嵌入仍缺直接记录。反应物 Morgan 的差异已验证，其对分数差异的贡献以及依赖和精度的影响还需固定其他条件逐项比较。首轮回放沿用 EnzyMind 冻结分数，主工程分数单列。
 
-完整哈希和逐查询统计见 a03_score_audit.json。运行 python tools/enzymind_a03_score_audit.py <01-release 分卷> <03-01_EzHit 分卷> 可重算本表。
+完整哈希、逐查询原始反应和统计见 a03_score_audit.json。将 02-benchmark_v4 的 EzHit 目录解包后，运行 `python tools/enzymind_a03_score_audit.py <01-release 分卷> <03-01_EzHit 分卷> --benchmark-v4 <EzHit 目录>` 可重算。

@@ -2,7 +2,106 @@
   "documented_recipes": {
     "enzymind_wrapper": "Author CLI capped at 1022 residues. FP32 on CPU, BF16 on recent CUDA, FP16 on older CUDA.",
     "native": "Full-sequence FP32 ProtT5, author DRFP/Morgan and ensemble, CPU classifier heads",
-    "pending": "Original A03 directed inputs, actual resource/feature hash manifest and operative runtime"
+    "pending": "Actual v4 encoder device and dtype, archived per-item protein embedding hashes, and isolated score contributions"
+  },
+  "enzymind_v4_provenance": {
+    "flags": [
+      "--standardize_smiles",
+      "--uncharge",
+      "--filter_charged_single_atom",
+      "--drfp_failure_mode",
+      "strict"
+    ],
+    "manifest_sha256": "e0b2a863c47f38611cd40fb0f1ca22d94fe278edb4d51a49991095bb3561ddcc",
+    "matched_resources_sha256": {
+      "checkpoints/binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",
+      "checkpoints/binarycls_best_val_seed41.pt": "d6f81ea11b1d73acb6bf0cf0473785737958b49bc0b9f002d06c16af58eb1dad",
+      "checkpoints/binarycls_best_val_seed42.pt": "0a2d6ceafe3ed5726e9a26749b30cca495be9aae983828c6526fbf5086b22c86",
+      "checkpoints/binarycls_best_val_seed43.pt": "097cbf7d66b1ad9624726e47fbe0b410e28b943a1c7eb7a4041d635eeec01b60",
+      "checkpoints/binarycls_best_val_seed44.pt": "76db6b5eb71837e39913fb1c11bd37a0a9cf6d5a8a9e45d4881eda35d58be4eb",
+      "kan.py": "3ce0cce6b0fb52b855b908e2ddc10da739f026ae2ffcd7daa448d92d15f99cf2",
+      "predict.py": "a809b35425fbcf0b35f6c8a691a3ba5b46dc07ffb53ca7e67d2784fb9d086013",
+      "prott5/config.json": "c93cc8c31433fb062cad1825a9c16cde962a2015c8a3b10cfdc5f76a85128db3",
+      "prott5/pytorch_model.bin": "7f51ba885541c7dc569d46b796af57cc7a2ba7945107dced4f19d1b5ec091157",
+      "prott5/special_tokens_map.json": "a4b8dfd3d9a75b0f6f9ddbcb52b147c7377f08aa9310e182829cda2a55684334",
+      "prott5/spiece.model": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324",
+      "prott5/tokenizer_config.json": "d3adf2fb21d1242b5c0b72602f02ce5b0c43f767c0f957e3b57a67b2f93bf4f2"
+    },
+    "member_directory": "EnzLoop/benchmark_v4/server_predictions/EzHit",
+    "normalized_score_sha256": "36797de4aadf8b50a25ecfd63eba23ede31deb118b98e12c6f6669af1815c6a4",
+    "official_score_sha256": "032525e0898b32ecaf93de7ce08fa87843d66a2dcec6dbab6e3a634b556bc1c1",
+    "protocol": "corrected_v3_ezhit_general",
+    "queries": {
+      "l_alanine_transamination": {
+        "exact_score_matches": 25,
+        "feature_comparison": {
+          "drfp_different_bits": 0,
+          "local_versions": {
+            "drfp": "0.3.7",
+            "rdkit": "2026.09.2"
+          },
+          "reactant_morgan_different_bits": 24,
+          "reactant_morgan_tanimoto": 0.29411764705882354,
+          "standardized_drfp_inputs_equal": true
+        },
+        "native_reaction_smiles": "C[C@H]([NH3+])C(=O)[O-].O=C([O-])CCC(=O)C(=O)[O-]>>CC(=O)C(=O)[O-].[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]",
+        "original_reaction_smiles": "C[C@@H](C(=O)O)N.O=C(O)CCC(=O)C(=O)O>>CC(=O)C(=O)O.N[C@@H](CCC(=O)O)C(=O)O"
+      },
+      "l_aspartate_transamination": {
+        "exact_score_matches": 25,
+        "feature_comparison": {
+          "drfp_different_bits": 0,
+          "local_versions": {
+            "drfp": "0.3.7",
+            "rdkit": "2026.09.2"
+          },
+          "reactant_morgan_different_bits": 30,
+          "reactant_morgan_tanimoto": 0.23076923076923078,
+          "standardized_drfp_inputs_equal": true
+        },
+        "native_reaction_smiles": "O=C([O-])CCC(=O)C(=O)[O-].[NH3+][C@@H](CC(=O)[O-])C(=O)[O-]>>O=C([O-])CC(=O)C(=O)[O-].[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]",
+        "original_reaction_smiles": "C([C@@H](C(=O)O)N)C(=O)O.O=C(O)CCC(=O)C(=O)O>>O=C(O)CC(=O)C(=O)O.N[C@@H](CCC(=O)O)C(=O)O"
+      },
+      "l_valine_transamination": {
+        "exact_score_matches": 25,
+        "feature_comparison": {
+          "drfp_different_bits": 0,
+          "local_versions": {
+            "drfp": "0.3.7",
+            "rdkit": "2026.09.2"
+          },
+          "reactant_morgan_different_bits": 28,
+          "reactant_morgan_tanimoto": 0.28205128205128205,
+          "standardized_drfp_inputs_equal": true
+        },
+        "native_reaction_smiles": "CC(C)[C@H]([NH3+])C(=O)[O-].O=C([O-])CCC(=O)C(=O)[O-]>>CC(C)C(=O)C(=O)[O-].[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]",
+        "original_reaction_smiles": "CC(C)[C@@H](C(=O)O)N.O=C(O)CCC(=O)C(=O)O>>CC(C)C(=O)C(=O)O.N[C@@H](CCC(=O)O)C(=O)O"
+      }
+    },
+    "v4_cuda_visible_devices": "0",
+    "v4_historical_identity_verified_flag": false,
+    "v4_wrapper_sha256": "c93a8c6449317d85db20247e446a12d2e64233825b3bbc9b7dd13c2532e45559",
+    "versions": {
+      "enzymind_v4": {
+        "drfp": "0.3.6",
+        "huggingface-hub": "0.36.2",
+        "numpy": "1.24.4",
+        "pandas": "1.5.3",
+        "rdkit": "2024.3.5",
+        "rdkit-pypi": "2022.9.5",
+        "scikit-learn": "1.3.2",
+        "sentencepiece": "0.2.0",
+        "torch": "1.12.1+cu113",
+        "transformers": "4.46.3"
+      },
+      "native": {
+        "drfp": "0.3.7",
+        "rdkit": "2026.9.2",
+        "recipe": "native_full_fp32_author_reaction_v1",
+        "torch": "2.15.0+cu132",
+        "transformers": "4.57.6"
+      }
+    }
   },
   "identical_packaged_assets_sha256": {
     "binarycls_best_val_seed40.pt": "ff3a145bccfd4f7066475cfdc4f3b9f3342d0ffa7e46f83c9bb9f56cac0aecf7",

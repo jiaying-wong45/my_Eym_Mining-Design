@@ -1,10 +1,12 @@
 """Audit recorded A03 EzHit scores without loading a model."""
 
 import argparse
+import ast
 import csv
 from collections import defaultdict
 import gzip
 from hashlib import sha256
+from importlib.metadata import version
 import io
 import json
 from itertools import groupby
@@ -23,6 +25,8 @@ PREP = ROOT / "benchmark/table2/runs/gpu_preparation/R4/A03"
 R4 = ROOT / "benchmark/table2/runs/gpu_formal/R4/A03"
 OUT = ROOT / "results/EnzyMind_minimum_loop/model_integration"
 QUERIES = {1: "l_alanine_transamination", 2: "l_valine_transamination", 14: "l_aspartate_transamination"}
+V4_PREFIX = "reaction_compatibility_v4_valid"
+V4_QUERY_IDS = {1: "C[C@@H](C(=O)O)N", 2: "CC(C)[C@@H](C(=O)O)N", 14: "C([C@@H](C(=O)O)N)C(=O)O"}
 
 
 def checked(condition, description):
@@ -122,7 +126,90 @@ def table2(config):
     }
 
 
-def audit(release, model_archive):
+def reaction_features(original, native, source):
+    from rdkit import Chem
+    from rdkit.Chem import rdMolDescriptors
+    from rdkit.Chem.MolStandardize import rdMolStandardize
+    from drfp import DrfpEncoder
+    from typing import Optional
+
+    # Execute only the pinned, model-independent reaction functions.
+    module = ast.parse(source)
+    names = {"standardize_reaction_smiles", "get_reactant_morgan_fp"}
+    functions = ast.Module(body=[node for node in module.body if isinstance(node, ast.FunctionDef)
+                                 and node.name in names], type_ignores=[])
+    namespace = {"Chem": Chem, "rdMolDescriptors": rdMolDescriptors, "rdMolStandardize": rdMolStandardize,
+                 "Optional": Optional, "np": np}
+    exec(compile(functions, "author_predict.py", "exec"), namespace)
+    standardize = namespace["standardize_reaction_smiles"]
+    morgan = namespace["get_reactant_morgan_fp"]
+    inputs = [standardize(s, uncharge=True, filter_charged_single_atom=True) for s in (original, native)]
+    drfp = DrfpEncoder.encode(inputs, n_folded_length=2048)
+    left, right = (morgan(s).astype(bool) for s in (original, native))
+    return {
+        "local_versions": {"rdkit": Chem.rdBase.rdkitVersion, "drfp": version("drfp")},
+        "standardized_drfp_inputs_equal": inputs[0] == inputs[1],
+        "drfp_different_bits": int(np.count_nonzero(drfp[0] != drfp[1])),
+        "reactant_morgan_different_bits": int(np.count_nonzero(left != right)),
+        "reactant_morgan_tanimoto": float(np.count_nonzero(left & right) / np.count_nonzero(left | right)),
+    }
+
+
+def v4_provenance(directory, enzymind, config):
+    manifest_data = (directory / f"{V4_PREFIX}.manifest.json").read_bytes()
+    manifest = json.loads(manifest_data)
+    official = (directory / f"{V4_PREFIX}_official.csv").read_bytes()
+    normalized = (directory / f"{V4_PREFIX}.csv").read_bytes()
+    checked(digest(official) == manifest["raw_prediction_sha256"]
+            and digest(normalized) == manifest["prediction_sha256"], "v4 score archive differs")
+    assets = manifest["resource_sha256"]
+    candidate_assets = {name: value for name, value in assets["source"].items() if name in config["assets"]}
+    candidate_assets.update({f"{group}/{name}": value for group in ("checkpoints", "prott5")
+                             for name, value in assets[group].items()})
+    checked(candidate_assets == config["assets"], "v4 resource manifest differs from native")
+    original_source = (ROOT / "data/tools/ezhit/predict.py").read_bytes()
+    checked(digest(original_source) == candidate_assets["predict.py"], "Local author source hash differs")
+    archive_rows = defaultdict(dict)
+    for row in csv_rows(official):
+        if row["dataset_id"] == "A03" and row["query_id"] in V4_QUERY_IDS.values():
+            records = archive_rows[row["query_id"]]
+            sequence_hash = digest(row["sequence"].encode("ascii"))
+            checked(sequence_hash not in records, "Duplicate original A03 score")
+            records[sequence_hash] = row
+    keys = {row["prediction_key"] for group in archive_rows.values() for row in group.values()}
+    normalized_scores = {row["prediction_key"]: float(row["y_pred_score"])
+                         for row in csv_rows(normalized) if row["prediction_key"] in keys}
+    native_smiles = {row["id"]: row["reaction_smiles"] for row in config["queries"]}
+    results = {}
+    for group, query in QUERIES.items():
+        rows = archive_rows[V4_QUERY_IDS[group]]
+        checked(rows.keys() == enzymind[query].keys(), f"v4 sequence identity differs for {query}")
+        reactions = {row["reaction_smiles"] for row in rows.values()}
+        checked(len(reactions) == 1, f"Expected one v4 reaction for {query}")
+        original = reactions.pop()
+        for key, row in rows.items():
+            checked(float(row["EZHit_probability"]) == normalized_scores[row["prediction_key"]]
+                    == enzymind[query][key][0], f"v4 archives and release scores differ for {query}")
+        results[query] = {
+            "exact_score_matches": len(rows), "original_reaction_smiles": original,
+            "native_reaction_smiles": native_smiles[query],
+            "feature_comparison": reaction_features(original, native_smiles[query], original_source),
+        }
+    return {
+        "member_directory": "EnzLoop/benchmark_v4/server_predictions/EzHit",
+        "manifest_sha256": digest(manifest_data), "official_score_sha256": digest(official),
+        "normalized_score_sha256": digest(normalized), "matched_resources_sha256": candidate_assets,
+        "protocol": manifest["protocol"], "flags": manifest["flags"], "v4_wrapper_sha256": manifest["wrapper_sha256"],
+        "versions": {"enzymind_v4": manifest["dependency_versions"], "native": {
+            **config["feature_versions"], "torch": config["torch_runtime"], "transformers": config["transformers"],
+        }},
+        "v4_cuda_visible_devices": manifest["cuda_visible_devices"],
+        "v4_historical_identity_verified_flag": manifest["historical_identity_verified"],
+        "queries": results,
+    }
+
+
+def audit(release, model_archive, benchmark_v4=None):
     with tarfile.open(release, "r:gz") as stream:
         wide = stream.extractfile("EnzLoop/release/official/results/benchmark1/A03.csv.gz").read()
         wrapper = stream.extractfile("EnzLoop/release/official/models/ab/ezhit.py").read()
@@ -170,7 +257,7 @@ def audit(release, model_archive):
                 for other in enzymind if other != query
             },
         }
-    return {
+    receipt = {
         "inputs": {
             "release_archive": release.name, "model_archive": model_archive.name,
             "a03_wide_sha256": digest(wide), "original_observation_sha256": digest(observations),
@@ -186,9 +273,12 @@ def audit(release, model_archive):
         "documented_recipes": {
             "native": "Full-sequence FP32 ProtT5, author DRFP/Morgan and ensemble, CPU classifier heads",
             "enzymind_wrapper": "Author CLI capped at 1022 residues. FP32 on CPU, BF16 on recent CUDA, FP16 on older CUDA.",
-            "pending": "Original A03 directed inputs, actual resource/feature hash manifest and operative runtime",
+            "pending": "Actual v4 encoder device and dtype, archived per-item protein embedding hashes, and isolated score contributions",
         },
     }
+    if benchmark_v4 is not None:
+        receipt["enzymind_v4_provenance"] = v4_provenance(benchmark_v4, enzymind, config_values)
+    return receipt
 
 
 def write_reports(receipt, output):
@@ -219,13 +309,39 @@ def write_reports(receipt, output):
         f"- 主工程融合值与五个已保存 sigmoid 概率的均值最大偏差为 {receipt['native_mean_sigmoid_max_residual']:.2e}。"
         "平均 logit 后再取 sigmoid、对原概率取补数或互换查询，仍无法对齐 EnzyMind。"
         "表 2 R4 与主工程拥有相同候选、定向反应、检查点及 ProtT5 权重。",
-        "", "## 定位边界", "",
-        "冻结宽表缺少与这些记录逐项绑定的原始定向 SMILES、运行凭据和特征摘要。"
-        "原 EnzyMind 运行使用的 ProtT5 实际文件、设备与精度仍需核对。"
-        "首轮回放沿用 EnzyMind 冻结分数，主工程分数单列。", "",
-        "完整哈希和逐查询统计见 a03_score_audit.json。运行 python tools/enzymind_a03_score_audit.py "
-        "<01-release 分卷> <03-01_EzHit 分卷> 可重算本表。",
     ])
+    v4 = receipt.get("enzymind_v4_provenance")
+    if v4 is not None:
+        changes = [row["feature_comparison"] for row in v4["queries"].values()]
+        libraries = changes[0]["local_versions"]
+        lines.extend([
+            "- EnzyMind v4 的原始输出和归一字段与冻结宽表 75/75 分数逐项精确相等。"
+            "该次运行清单中的作者源码、五个检查点和 ProtT5 权重及分词配置均与主工程的记录校验和一致。",
+            "- EnzyMind 的三个定向反应用中性 SMILES，主工程使用对应的带电或两性离子 SMILES。"
+            "作者代码仅对 DRFP 执行去电荷，Morgan 直接读取原反应物字符串。"
+            f"用相同的本机 RDKit {libraries['rdkit']} 和 DRFP {libraries['drfp']} 对两套输入重算，仅生成特征。", "",
+            "| 查询 | 去电荷后 DRFP 输入相同 | DRFP 差异位数 | 反应物 Morgan 差异位数 | Morgan Tanimoto |",
+            "| --- | --- | ---: | ---: | ---: |",
+        ])
+        for query, row in sorted(v4["queries"].items()):
+            features = row["feature_comparison"]
+            same = "是" if features["standardized_drfp_inputs_equal"] else "否"
+            lines.append(f"| {names[query]} | {same} | {features['drfp_different_bits']} | "
+                         f"{features['reactant_morgan_different_bits']} | {features['reactant_morgan_tanimoto']:.4f} |")
+        original, native = (v4["versions"][name] for name in ("enzymind_v4", "native"))
+        lines.extend([
+            "", f"原 v4 清单记录 RDKit {original['rdkit']}、DRFP {original['drfp']}、PyTorch {original['torch']}、"
+            f"Transformers {original['transformers']}。主工程运行记录使用 RDKit {native['rdkit']}、DRFP {native['drfp']}、"
+            f"PyTorch {native['torch']}、Transformers {native['transformers']}。", "",
+            "## 定位边界", "",
+            "原 v4 清单只记录可见 CUDA 设备，实际显卡、编码精度和逐项蛋白嵌入仍缺直接记录。"
+            "反应物 Morgan 的差异已验证，其对分数差异的贡献以及依赖和精度的影响还需固定其他条件逐项比较。"
+            "首轮回放沿用 EnzyMind 冻结分数，主工程分数单列。", "",
+            "完整哈希、逐查询原始反应和统计见 a03_score_audit.json。将 02-benchmark_v4 的 EzHit 目录解包后，"
+            "运行 `python tools/enzymind_a03_score_audit.py <01-release 分卷> <03-01_EzHit 分卷> --benchmark-v4 <EzHit 目录>` 可重算。",
+        ])
+    else:
+        lines.extend(["", "传入 02-benchmark_v4 中的 EzHit 解包目录，可核验本次实际运行的源数据和反应特征。"])
     (output / "a03_score_audit.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -233,9 +349,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("release", type=Path)
     parser.add_argument("model_archive", type=Path)
+    parser.add_argument("--benchmark-v4", type=Path, help="Unpacked benchmark_v4/server_predictions/EzHit directory")
     parser.add_argument("--output", type=Path, default=OUT)
     args = parser.parse_args()
-    write_reports(audit(args.release, args.model_archive), args.output)
+    write_reports(audit(args.release, args.model_archive, args.benchmark_v4), args.output)
     print(args.output / "a03_score_audit.json")
 
 

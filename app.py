@@ -777,12 +777,16 @@ def show_decision_preview(decision, candidates, *, key):
             sources = {"live": "实际推理", "archive": "归档或缓存",
                        "existing_workbench_scores": "读取工作台已有分数",
                        "unavailable": "无可用分数", "not_requested": "未调用"}
+            reasons = {"no_exact_model_cache": "缺少匹配分数", "no_scores_for_requested_candidates": "候选暂无匹配分数",
+                       "prepared_features_unavailable": "缺少已核验的输入特征", "worker_failed": "模型运行失败",
+                       "invalid_worker_response": "预测结果未通过校验", "not_requested": "未调用"}
             st.dataframe([
                 {"模型": model,
                  "分数来源": sources.get(row["source"], row["source"]) if row["successful_predictions"]
                  else "未调用" if row["source"] == "not_requested" else "无可用分数",
                  "已评分": f"{row['successful_predictions']:,} / {row['candidate_count']:,}",
-                 "本次联合决策实际推理": row["actual_predictions"]}
+                 "本次联合决策实际推理": row["actual_predictions"],
+                 "状态": reasons.get(row.get("reason"), "")}
                 for model, row in evidence.items()
             ], hide_index=True, alt="四个 P0 模型的分数来源和覆盖率")
             if computed := evidence.get("EzHit", {}).get("retrieval_predictions_this_run"):

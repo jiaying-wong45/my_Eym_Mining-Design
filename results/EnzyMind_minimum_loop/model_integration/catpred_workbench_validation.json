@@ -1,0 +1,355 @@
+{
+  "dataset": "A00",
+  "query": "cellobiose_hydrolysis",
+  "split": "development",
+  "entry_point": "workbench_decision",
+  "request_id": "d33cdb1d738102a0e8a55bbb03eaf6ece26c86dd07fb2adeffc88ff2be470df1",
+  "model": {
+    "name": "CatPred",
+    "revision": "1.0.1-seed0-model0-a00-v1",
+    "artifact_sha256": "cd77579e4446a2dafbdf846fa9563fc71ea1a733be1dba7e4d0276095682d5b2",
+    "endpoint": "kcat",
+    "unit": "log10_s^-1"
+  },
+  "native_receipt_sha256": "7183457df7714b027ae50ac3a3b5dfa67901d10a8de4f6a2076b832e8e4193fd",
+  "launcher_exit_code": null,
+  "evidence": {
+    "model": "CatPred",
+    "endpoint": "kcat",
+    "unit": "log10_s^-1",
+    "revision": "1.0.1-seed0-model0-a00-v1",
+    "artifact_sha256": "cd77579e4446a2dafbdf846fa9563fc71ea1a733be1dba7e4d0276095682d5b2",
+    "source": "archive",
+    "logical_requests": 1,
+    "successful_predictions": 1,
+    "cache_hits": 1,
+    "persistent_cache_hits": 0,
+    "archive_predictions": 1,
+    "actual_predictions": 0,
+    "actual_batches": 0,
+    "actual_seconds": null,
+    "provider_calls": 1,
+    "provider_seconds": 0.001644500000111293,
+    "replay_seconds": 0.0017596999987290474,
+    "failed_candidates": 0,
+    "failure_reasons": {},
+    "cache_error": null,
+    "reason": null,
+    "candidate_count": 1
+  },
+  "ranking_scope": "One score verifies ingestion. The policy needs at least two distinct scores per model to rank.",
+  "decision": {
+    "fixed": {
+      "fixed": [],
+      "robust": [],
+      "score": {},
+      "votes": {},
+      "runs": 0,
+      "changes": {},
+      "stable": false,
+      "unranked": [
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68"
+      ],
+      "trace": [
+        [
+          "EzHit",
+          0,
+          {},
+          false
+        ],
+        [
+          "CatPred",
+          0,
+          {},
+          false
+        ],
+        [
+          "EnzymeCAGE",
+          0,
+          {},
+          false
+        ],
+        [
+          "EZSpecificity",
+          0,
+          {},
+          false
+        ]
+      ],
+      "stop": "exhausted",
+      "requests": 4
+    },
+    "adaptive": {
+      "fixed": [],
+      "robust": [],
+      "score": {},
+      "votes": {},
+      "runs": 0,
+      "changes": {},
+      "stable": false,
+      "unranked": [
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68"
+      ],
+      "trace": [
+        [
+          "EzHit",
+          0,
+          {},
+          false
+        ],
+        [
+          "CatPred",
+          0,
+          {},
+          false
+        ],
+        [
+          "EnzymeCAGE",
+          0,
+          {},
+          false
+        ],
+        [
+          "EZSpecificity",
+          0,
+          {},
+          false
+        ]
+      ],
+      "stop": "exhausted",
+      "requests": 4
+    },
+    "rankings": {
+      "V3": [],
+      "V4": [],
+      "V5": [],
+      "V6": []
+    },
+    "ranking_seconds": {
+      "V3": 1.300000076298602e-05,
+      "V4": 1.2999997125007212e-05,
+      "V5": 1.3600001693703234e-05,
+      "V6": 1.309999788645655e-05
+    },
+    "model_predictions": {
+      "CatPred": {
+        "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68": {
+          "sequence_id": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+          "status": "ok",
+          "score": 1.0042546657912392,
+          "source": "archive"
+        }
+      }
+    },
+    "k": 1,
+    "rounds": 4,
+    "candidate_count": 1,
+    "model_evidence": {
+      "EzHit": {
+        "model": "EzHit",
+        "endpoint": "reaction_match",
+        "source": "existing_workbench_scores",
+        "logical_requests": 1,
+        "successful_predictions": 0,
+        "cache_hits": 0,
+        "actual_predictions": 0,
+        "actual_batches": 0,
+        "actual_seconds": null,
+        "replay_seconds": 1.3700000636163168e-05,
+        "reason": "no_scores_for_requested_candidates",
+        "candidate_count": 1,
+        "retrieval_predictions_this_run": 0,
+        "retrieval_device": null,
+        "retrieval_reused": null
+      },
+      "CatPred": {
+        "model": "CatPred",
+        "endpoint": "kcat",
+        "unit": "log10_s^-1",
+        "revision": "1.0.1-seed0-model0-a00-v1",
+        "artifact_sha256": "cd77579e4446a2dafbdf846fa9563fc71ea1a733be1dba7e4d0276095682d5b2",
+        "source": "archive",
+        "logical_requests": 1,
+        "successful_predictions": 1,
+        "cache_hits": 1,
+        "persistent_cache_hits": 0,
+        "archive_predictions": 1,
+        "actual_predictions": 0,
+        "actual_batches": 0,
+        "actual_seconds": null,
+        "provider_calls": 1,
+        "provider_seconds": 0.001644500000111293,
+        "replay_seconds": 0.0017596999987290474,
+        "failed_candidates": 0,
+        "failure_reasons": {},
+        "cache_error": null,
+        "reason": null,
+        "candidate_count": 1
+      },
+      "EnzymeCAGE": {
+        "model": "EnzymeCAGE",
+        "endpoint": "reaction_match_structure",
+        "source": "existing_workbench_scores",
+        "logical_requests": 1,
+        "successful_predictions": 0,
+        "cache_hits": 0,
+        "actual_predictions": 0,
+        "actual_batches": 0,
+        "actual_seconds": null,
+        "replay_seconds": 1.1000000085914508e-05,
+        "reason": "no_scores_for_requested_candidates",
+        "candidate_count": 1
+      },
+      "EZSpecificity": {
+        "model": "EZSpecificity",
+        "endpoint": "substrate_match",
+        "source": "existing_workbench_scores",
+        "logical_requests": 1,
+        "successful_predictions": 0,
+        "cache_hits": 0,
+        "actual_predictions": 0,
+        "actual_batches": 0,
+        "actual_seconds": null,
+        "replay_seconds": 2.9000002541579306e-06,
+        "reason": "no_exact_model_cache",
+        "candidate_count": 1
+      }
+    },
+    "status": "no_scores",
+    "model_requests": {
+      "fixed": [
+        {
+          "model": "EzHit",
+          "endpoint": "reaction_match",
+          "source": "existing_workbench_scores",
+          "logical_requests": 1,
+          "successful_predictions": 0,
+          "cache_hits": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "replay_seconds": 1.3700000636163168e-05,
+          "reason": "no_scores_for_requested_candidates"
+        },
+        {
+          "model": "CatPred",
+          "endpoint": "kcat",
+          "unit": "log10_s^-1",
+          "revision": "1.0.1-seed0-model0-a00-v1",
+          "artifact_sha256": "cd77579e4446a2dafbdf846fa9563fc71ea1a733be1dba7e4d0276095682d5b2",
+          "source": "archive",
+          "logical_requests": 1,
+          "successful_predictions": 1,
+          "cache_hits": 1,
+          "persistent_cache_hits": 0,
+          "archive_predictions": 1,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "provider_calls": 1,
+          "provider_seconds": 0.001644500000111293,
+          "replay_seconds": 0.0017596999987290474,
+          "failed_candidates": 0,
+          "failure_reasons": {},
+          "cache_error": null,
+          "reason": null
+        },
+        {
+          "model": "EnzymeCAGE",
+          "endpoint": "reaction_match_structure",
+          "source": "existing_workbench_scores",
+          "logical_requests": 1,
+          "successful_predictions": 0,
+          "cache_hits": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "replay_seconds": 1.1000000085914508e-05,
+          "reason": "no_scores_for_requested_candidates"
+        },
+        {
+          "model": "EZSpecificity",
+          "endpoint": "substrate_match",
+          "source": "existing_workbench_scores",
+          "logical_requests": 1,
+          "successful_predictions": 0,
+          "cache_hits": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "replay_seconds": 2.9000002541579306e-06,
+          "reason": "no_exact_model_cache"
+        }
+      ],
+      "adaptive": [
+        {
+          "model": "EzHit",
+          "endpoint": "reaction_match",
+          "source": "existing_workbench_scores",
+          "logical_requests": 1,
+          "successful_predictions": 0,
+          "cache_hits": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "replay_seconds": 4.100000296602957e-06,
+          "reason": "no_scores_for_requested_candidates"
+        },
+        {
+          "model": "CatPred",
+          "endpoint": "kcat",
+          "unit": "log10_s^-1",
+          "revision": "1.0.1-seed0-model0-a00-v1",
+          "artifact_sha256": "cd77579e4446a2dafbdf846fa9563fc71ea1a733be1dba7e4d0276095682d5b2",
+          "source": "same_run_reuse",
+          "logical_requests": 1,
+          "successful_predictions": 1,
+          "cache_hits": 1,
+          "persistent_cache_hits": 0,
+          "archive_predictions": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "provider_calls": 0,
+          "provider_seconds": 0,
+          "replay_seconds": 0,
+          "failed_candidates": 0,
+          "failure_reasons": {},
+          "cache_error": null,
+          "reason": null
+        },
+        {
+          "model": "EnzymeCAGE",
+          "endpoint": "reaction_match_structure",
+          "source": "existing_workbench_scores",
+          "logical_requests": 1,
+          "successful_predictions": 0,
+          "cache_hits": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "replay_seconds": 3.1999989005271345e-06,
+          "reason": "no_scores_for_requested_candidates"
+        },
+        {
+          "model": "EZSpecificity",
+          "endpoint": "substrate_match",
+          "source": "existing_workbench_scores",
+          "logical_requests": 1,
+          "successful_predictions": 0,
+          "cache_hits": 0,
+          "actual_predictions": 0,
+          "actual_batches": 0,
+          "actual_seconds": null,
+          "replay_seconds": 2.2999993234407157e-06,
+          "reason": "no_exact_model_cache"
+        }
+      ]
+    },
+    "missing_models": [
+      "EzHit",
+      "EnzymeCAGE",
+      "EZSpecificity"
+    ]
+  }
+}
