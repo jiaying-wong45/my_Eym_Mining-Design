@@ -1,0 +1,53 @@
+{
+  "schema": "enzymind.catpred.receipt.v1",
+  "request_id": "d33cdb1d738102a0e8a55bbb03eaf6ece26c86dd07fb2adeffc88ff2be470df1",
+  "source": "live",
+  "status": "complete",
+  "dataset": "A00",
+  "query_index": 0,
+  "scope": "one frozen cellobiose assay candidate, one native checkpoint",
+  "sample_id": "A00:cellobiose_hydrolysis:F4H6T9",
+  "sequence_sha256": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+  "model": {
+    "name": "CatPred",
+    "revision": "1.0.1-seed0-model0-a00-v1",
+    "artifact_sha256": "cd77579e4446a2dafbdf846fa9563fc71ea1a733be1dba7e4d0276095682d5b2",
+    "endpoint": "kcat",
+    "unit": "log10_s^-1"
+  },
+  "endpoint": "kcat",
+  "unit": "log10_s^-1",
+  "raw_score": 1.0042546657912392,
+  "native_inference_executed": true,
+  "archive_score_parity_claim": false,
+  "requested": 1,
+  "input_unavailable": 0,
+  "actual_model_calls": 1,
+  "actual_batches": 1,
+  "actual_predictions": 1,
+  "prediction_cache_hits": 0,
+  "response_sha256": "bd076f0dabfebb02d305fdeb0f40ae40e05b7e3ef9e51a0127a11d21e9c0a598",
+  "checkpoint": "CatPred-1.0.1/reproduce_checkpoints/kcat/seed0/fold_0/model_0",
+  "checkpoint_sha256": "cd77579e4446a2dafbdf846fa9563fc71ea1a733be1dba7e4d0276095682d5b2",
+  "native_source_sha256": "5b8751dc832bb4c540197a4a320cf95c6206aa020630092f31f22ffd4dddf57e",
+  "device": "cuda",
+  "runtime": {
+    "python": "3.10.20",
+    "torch": "2.3.1+cu121",
+    "cuda_available": true,
+    "missing_or_broken_imports": {}
+  },
+  "feature_source": {
+    "mode": "release_feature_cache",
+    "archive_member": "cache/catpred/external_v4/072891b96d69bc4272f01b818d9a09f0477f718e9c4561301b1a0bf5c084a388/esm/proteins/seqhash_2d2403df9237366815d0.pdb.pt",
+    "bytes": 3902809,
+    "sha256": "86f0e1a07a37b9c6b2474b82340c503f11704e1cb70052d81009ef4e32c1c938",
+    "verified_parts": [
+      {
+        "name": "EnzLoop-56ed3e9-04-external_v4.tar.gz.part0001",
+        "sha256": "681971829062433159b25551409316188de610d27455b980514c6482212f3aaa"
+      }
+    ]
+  },
+  "wall_seconds": 21.172
+}

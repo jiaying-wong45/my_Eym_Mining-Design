@@ -1,0 +1,23 @@
+{
+  "schema": "enzymind.expert.v1",
+  "model": {
+    "name": "CatPred",
+    "revision": "1.0.1-seed0-model0-a00-v1",
+    "artifact_sha256": "cd77579e4446a2dafbdf846fa9563fc71ea1a733be1dba7e4d0276095682d5b2",
+    "endpoint": "kcat",
+    "unit": "log10_s^-1"
+  },
+  "reaction": {
+    "rhea_direction": null,
+    "smiles": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+  },
+  "request_id": "d33cdb1d738102a0e8a55bbb03eaf6ece26c86dd07fb2adeffc88ff2be470df1",
+  "source": "live",
+  "predictions": [
+    {
+      "sequence_id": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+      "status": "ok",
+      "score": 1.0042546657912392
+    }
+  ]
+}
