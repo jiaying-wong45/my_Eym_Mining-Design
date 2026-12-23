@@ -1,0 +1,41 @@
+{
+  "schema": "enzymind.cage.receipt.v1",
+  "request_id": "d60daa9104280512567a46e6134f0c450bc0c57542a68df1316c4de592bd850a",
+  "dataset": "A00",
+  "query_index": 0,
+  "source": "live",
+  "status": "complete",
+  "device": "cuda",
+  "model": {
+    "name": "EnzymeCAGE",
+    "revision": "seed42-epoch19-a00-v1",
+    "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "endpoint": "reaction_match_structure",
+    "unit": "probability"
+  },
+  "requested": 5,
+  "input_unavailable": 0,
+  "actual_model_calls": 1,
+  "actual_batches": 1,
+  "actual_predictions": 5,
+  "prediction_cache_hits": 0,
+  "wall_seconds": 2.0223389249294996,
+  "verified_inputs": {
+    "runs/gpu_formal/R5/A00/candidates.csv": "d16b2640e5953e94abd5374f5ee158705aa23ca7f437c7e520d1a1a86685dfcc",
+    "models/EnzymeCAGE/checkpoints/pretrain/seed_42/epoch_19.pth": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "runs/gpu_formal/R5/A00/pocket_graphs.pt": "594c188497f024d0022d0ecc3c2aba09b81e0ebb0b2fe149c30e4c406e1bfc36",
+    "runs/gpu_formal/R5/A00/pocket_esmc.pt": "ac89180e1f72379db62844776a3c69a5afbd816378fb75eefc9aaea5e3325dc3",
+    "runs/gpu_formal/R5/A00/sequence_esmc.pkl": "b5c1ccae51b8bc88c629c98cb6cda4668f012212118f46095e117fd54debda9b",
+    "runs/gpu_preparation/R5/structure_overlap/A00/reactions/rxn2fp.pkl": "46483f61d59263604a8c331a0b7b89cd7fdaaefe2d18392cee40415d6720f925",
+    "runs/gpu_preparation/R5/structure_overlap/A00/reactions/reacting_center.pkl": "a36881f201d364baa295318b94b3bfea4095c9f1652975d43a0296ae812f149d",
+    "runs/gpu_preparation/R5/structure_overlap/A00/reactions/molecule_conformation/mol_graph_dict.pt": "6271d9949c37ec018ebabe9bfda3a3f75a5664d4dcdaaa9f42c6c7671597d95e",
+    "runs/gpu_preparation/R5/structure_overlap/A00/reactions/molecule_conformation/mol2id.csv": "5ce5e08b5be21a6d260af8b21d56c9cd140b9d12e10978051147310c2121bed8"
+  },
+  "implementation": {
+    "torch": "2.3.1+cu121",
+    "infer_py_sha256": "0770693b94e9b18f4ab88ccedaac086003307fce3dfe4dfae62d80283684d2a9",
+    "model_py_sha256": "e7a765b79353ad01fbd19bfa798acafd8558806f3f666df6f4e2fa1ae1e305bd"
+  },
+  "response_sha256": "d9946a74fbb1e08ed6a032adfe84662857a99c113a79c1186ed9b5904b749044",
+  "scores_sha256": "8394eaa0c8a34e481afd080f68751fb9efdaeb470050310186ef21da434b13a1"
+}
