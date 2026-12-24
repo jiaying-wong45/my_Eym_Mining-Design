@@ -1,0 +1,15 @@
+{
+  "request_id": "72060ffd7624933a7342061426f09be21944c55d7f9607bcecc9a6c8e5d0aa7e",
+  "device": "cuda",
+  "requested": 5,
+  "scored": 5,
+  "inputs": [
+    {
+      "prepared_inputs_sha256": "2e73111e687ec8afc869a3990a66d2b66ce3d964ba12aabfecf98a0f590e45dd",
+      "pairs": 5,
+      "main_testing_sha256": "e25ed80fade627b8d2cac44c20009adbb59411092c1ab04463fcaf9a99d09210",
+      "native_config_sha256": "975f65e0c53a0bad37ec578a865558ae55b210a815eeba25995564d97dd77e15"
+    }
+  ],
+  "response_sha256": "d2fe4944e188cb92784f8c6920f1cee21110ad0a29bae596956e6e32bb94c381"
+}
