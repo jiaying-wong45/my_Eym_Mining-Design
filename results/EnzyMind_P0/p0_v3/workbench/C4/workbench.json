@@ -1,0 +1,10 @@
+{
+  "request": "请找能催化L-丙氨酸与α-酮戊二酸反应生成丙酮酸和L-谷氨酸的酶，以L-丙氨酸为目标底物。",
+  "actions": [
+    "submitted_original_text_in_app"
+  ],
+  "task_id": 5,
+  "state": "structure_pending",
+  "issue": null,
+  "pending": []
+}

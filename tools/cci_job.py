@@ -309,7 +309,7 @@ printf '__LOG__\\n'; if test -s job.log; then tail -n 12 job.log | tail -c 9000;
     return {name.lower(): value.strip() for name, value in zip(sections[1::2], sections[2::2])}
 
 
-def launch_script(command, output, *, resume=False):
+def launch_script(command, output, *, resume=False, native_stop=False):
     setup = '''scratch="$job/work"
 mkdir -p -- "$scratch"
 if ! test -f "$job/inputs_ready"; then
@@ -317,6 +317,25 @@ if ! test -f "$job/inputs_ready"; then
     touch "$job/inputs_ready"
 fi''' if resume else '''scratch=$(mktemp -d /tmp/codex-cci.XXXXXXXX)
 tar --no-same-owner --no-same-permissions -xf "$job/input.tar" -C "$scratch"'''
+    execution = shlex.join(command)
+    if native_stop:
+        execution = f"""setsid {execution} &
+native_pid=$!
+while kill -0 "$native_pid" 2>/dev/null; do
+    if test -f "$job/stop_native"; then
+        kill -TERM -- "-$native_pid" 2>/dev/null || true
+        for _ in 1 2 3; do
+            kill -0 -- "-$native_pid" 2>/dev/null || break
+            sleep 1
+        done
+        kill -KILL -- "-$native_pid" 2>/dev/null || true
+        wait "$native_pid" || true
+        exit 75
+    fi
+    sleep 1
+done
+wait "$native_pid"
+"""
     return f"""#!/usr/bin/env bash
 set -euo pipefail
 umask 077
@@ -332,7 +351,7 @@ trap finish EXIT
 cd "$scratch"
 export CUDA_VISIBLE_DEVICES=0
 export CCI_PROGRESS_FILE="$job/progress.json"
-{shlex.join(command)}
+{execution}
 test -d {shlex.quote(output)}
 tar -czf "$job/.result.tar.gz.tmp" -- {shlex.quote(output)}
 mv -- "$job/.result.tar.gz.tmp" "$job/result.tar.gz"
@@ -340,7 +359,7 @@ mv -- "$job/.result.tar.gz.tmp" "$job/result.tar.gz"
 """
 
 
-def prepare(host, remote, folder, inputs, command, output, *, resume=False):
+def prepare(host, remote, folder, inputs, command, output, *, resume=False, native_stop=False):
     bundle = folder / "input.tar"
     with tarfile.open(bundle, "w") as archive:
         for relative, path, expected in inputs:
@@ -348,7 +367,7 @@ def prepare(host, remote, folder, inputs, command, output, *, resume=False):
                 raise ValueError(f"Input changed while preparing the job: {relative}")
             archive.add(path, arcname=relative, recursive=False)
     script = folder / "worker.sh"
-    script.write_text(launch_script(command, output, resume=resume), encoding="utf-8", newline="\n")
+    script.write_text(launch_script(command, output, resume=resume, native_stop=native_stop), encoding="utf-8", newline="\n")
     ssh(host, f"umask 077; mkdir -p -- {shlex.quote(remote)}; test ! -e {shlex.quote(remote + '/started')}")
     scp(bundle, f"{host}:{remote}/input.tar")
     scp(script, f"{host}:{remote}/worker.sh")
@@ -392,7 +411,7 @@ def extract_result(package, output, target):
 
 
 def process_remote(host, remote, folder, output, target, page, *, resume=False, on_poll=None, finalize=None,
-                   provider="CCI", released=None, stop_requested=None):
+                   provider="CCI", released=None, stop_requested=None, native_stop=False):
     where = shlex.quote(remote)
     sent = False
     last = ""
@@ -401,12 +420,18 @@ def process_remote(host, remote, folder, output, target, page, *, resume=False, 
         if released and released():
             return "retired", view
         try:
+            stopping = native_stop and workbench_stop_requested()
+            if stopping:
+                ssh(host, f"cd {where} && touch stop_native")
+                if not sent:
+                    raise JobStopped()
             if not sent and not (stop_requested and stop_requested()):
                 if resume:
                     # The worker inherits the open lock so another tracker cannot start a duplicate.
                     ssh(host, f"cd {where} && {{ flock -n 9 || exit 0; "
                               'if test -s exit && test "$(cat exit)" = 0; then exit 0; fi; '
                               "mkdir -p started; if test -e exit; then mv -- exit last_exit; fi; "
+                              + ("if test -e stop_native; then rm -- stop_native; fi; " if native_stop else "") +
                               "nohup bash worker.sh </dev/null >>launch.log 2>&1 & } 9>worker.lock")
                 else:
                     ssh(host, f"cd {where} && "
@@ -423,7 +448,7 @@ def process_remote(host, remote, folder, output, target, page, *, resume=False, 
                 on_poll(state, view)
             if state != "running":
                 break
-            message = f"正在停止 {provider} 作业" if stop_requested and stop_requested() else f"正在 {provider} 运行"
+            message = f"正在停止 {provider} 作业" if stopping or (stop_requested and stop_requested()) else f"正在 {provider} 运行"
             render_monitor(page, message, **view)
         except (OSError, subprocess.SubprocessError):
             if last != "disconnected":
@@ -435,6 +460,8 @@ def process_remote(host, remote, folder, output, target, page, *, resume=False, 
         time.sleep(15)
 
     if state != "0":
+        if native_stop and state == "75" and workbench_stop_requested():
+            raise JobStopped()
         if on_poll:
             return state, view
         render_monitor(page, "CCI 任务失败", detail=f"退出码 {state}", finished=True, **view)
@@ -597,12 +624,14 @@ def main():
     task = sha256(json.dumps(signature, sort_keys=True).encode()).hexdigest()
     print(f"CCI task id: {task}", flush=True)
     remote_options = {"resume": True} if spec.get("resume_remote") else {}
+    if spec.get("native_stop"):
+        remote_options["native_stop"] = True
     workspace = root / ".cci-jobs"
     folder = workspace / task
     folder.mkdir(parents=True, exist_ok=True)
     remote = f"{REMOTE_ROOT}/{task}"
     with lock(workspace / "dispatch.lock", wait=args.wait_for_dispatch,
-              stop=workbench_stop_requested if args.portable_ezhit else None):
+              stop=workbench_stop_requested if args.portable_ezhit or spec.get("native_stop") else None):
         receipt = folder / "route.json"
         state = json.loads(receipt.read_text()) if receipt.exists() else {}
         page = (args.monitor_page or Path(state.get("monitor", folder / "monitor.html"))).resolve()

@@ -1,0 +1,154 @@
+{
+  "V6": {
+    "families": {
+      "U": {
+        "sequences": 147,
+        "confirmed_sequences": 145,
+        "family_count": 2,
+        "families": {
+          "GH1": 141,
+          "GH3": 4
+        },
+        "unknown": 2,
+        "ambiguous": 0
+      },
+      "D": {
+        "sequences": 9,
+        "confirmed_sequences": 9,
+        "family_count": 2,
+        "families": {
+          "GH1": 5,
+          "GH3": 4
+        },
+        "unknown": 0,
+        "ambiguous": 0
+      },
+      "T": {
+        "sequences": 5,
+        "confirmed_sequences": 5,
+        "family_count": 2,
+        "families": {
+          "GH1": 3,
+          "GH3": 2
+        },
+        "unknown": 0,
+        "ambiguous": 0
+      }
+    },
+    "historical": {
+      "U": {
+        "measured": 2,
+        "detected": 2,
+        "families": [
+          "GH1",
+          "GH3"
+        ]
+      },
+      "D": {
+        "measured": 2,
+        "detected": 2,
+        "families": [
+          "GH1",
+          "GH3"
+        ]
+      },
+      "T": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      }
+    },
+    "positive_paths": {
+      "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d": {
+        "family": "GH1",
+        "outcome": "已排名但未进入 Top-K",
+        "accession": "F4H7E6",
+        "rank": 6,
+        "exclusion": null
+      },
+      "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c": {
+        "family": "GH3",
+        "outcome": "已排名但未进入 Top-K",
+        "accession": "F4H4T8",
+        "rank": 7,
+        "exclusion": null
+      }
+    }
+  },
+  "V3": {
+    "families": {
+      "U": {
+        "sequences": 147,
+        "confirmed_sequences": 145,
+        "family_count": 2,
+        "families": {
+          "GH1": 141,
+          "GH3": 4
+        },
+        "unknown": 2,
+        "ambiguous": 0
+      },
+      "D": {
+        "sequences": 9,
+        "confirmed_sequences": 9,
+        "family_count": 2,
+        "families": {
+          "GH1": 5,
+          "GH3": 4
+        },
+        "unknown": 0,
+        "ambiguous": 0
+      },
+      "T": {
+        "sequences": 5,
+        "confirmed_sequences": 5,
+        "family_count": 2,
+        "families": {
+          "GH1": 3,
+          "GH3": 2
+        },
+        "unknown": 0,
+        "ambiguous": 0
+      }
+    },
+    "historical": {
+      "U": {
+        "measured": 2,
+        "detected": 2,
+        "families": [
+          "GH1",
+          "GH3"
+        ]
+      },
+      "D": {
+        "measured": 2,
+        "detected": 2,
+        "families": [
+          "GH1",
+          "GH3"
+        ]
+      },
+      "T": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      }
+    },
+    "positive_paths": {
+      "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d": {
+        "family": "GH1",
+        "outcome": "已排名但未进入 Top-K",
+        "accession": "F4H7E6",
+        "rank": 6,
+        "exclusion": null
+      },
+      "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c": {
+        "family": "GH3",
+        "outcome": "已排名但未进入 Top-K",
+        "accession": "F4H4T8",
+        "rank": 7,
+        "exclusion": null
+      }
+    }
+  }
+}

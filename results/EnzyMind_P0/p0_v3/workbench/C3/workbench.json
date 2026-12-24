@@ -1,0 +1,10 @@
+{
+  "request": "请找能催化乙酸乙酯水解生成乙酸和乙醇的酶。",
+  "actions": [
+    "submitted_original_text_in_app"
+  ],
+  "task_id": 3,
+  "state": "structure_pending",
+  "issue": null,
+  "pending": []
+}

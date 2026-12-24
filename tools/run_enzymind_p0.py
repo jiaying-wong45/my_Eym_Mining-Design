@@ -1,6 +1,7 @@
 """Run EnzyMind P0 fixed-panel and workbench acceptance in an isolated directory."""
 
 import argparse
+from datetime import datetime
 import json
 from pathlib import Path
 
@@ -49,13 +50,29 @@ def prepare_panel_ezhit(output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", choices=("prepare-ezhit", "prepare-native", "smoke"), default="smoke")
+    parser.add_argument("--suite", choices=("prepare-ezhit", "prepare-native", "smoke", "open-v3"), default="smoke")
     parser.add_argument("--output-root", type=Path, default=Path("results/EnzyMind_P0"))
     parser.add_argument("--run-id", default="p0_v2")
+    parser.add_argument("--resume", action="store_true", help="Resume exactly the named open-v3 run")
+    parser.add_argument("--retry-case", choices=("C1", "C2", "C3", "C4"), help="Verify one new workbench task, retaining its first attempt")
     options = parser.parse_args()
+    if options.retry_case and (options.suite != "open-v3" or not options.resume):
+        parser.error("--retry-case requires --suite open-v3 and --resume")
     if Path(options.run_id).name != options.run_id or options.run_id in {"", ".", ".."}:
         parser.error("The run ID must be a single directory name")
     output = (options.output_root / options.run_id).resolve()
+    if options.suite == "open-v3":
+        if options.run_id == "p0_v2":
+            parser.error("open-v3 requires an explicit new --run-id")
+        if options.resume and not (output / "run.json").is_file():
+            parser.error("The named open-v3 run does not exist")
+        if output.exists() and not options.resume:
+            output = output.with_name(f"{output.name}_{datetime.now():%Y%m%d_%H%M%S_%f}")
+        print(f"Open P0 result directory: {output}", flush=True)
+        from tools.enzymind_p0_open import run_open
+
+        run_open(output, retry_case=options.retry_case)
+        return
     if options.suite == "prepare-ezhit":
         for path in prepare_panel_ezhit(output):
             print(path, flush=True)

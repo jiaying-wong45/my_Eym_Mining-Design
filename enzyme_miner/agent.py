@@ -1086,6 +1086,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                                  if choice["rhea_id"] == confirmed_rhea), None)
         try:
             report = execute_multichannel(target, species, sync, resolve_target, record_retrieval,
+                                          original_request=request,
                                           strict=workflow == "multichannel" or confirmed_rhea is not None or bool(reaction_structure),
                                           reranker=DEFAULT_R7_RERANKER if r7_reranker is None else r7_reranker,
                                           shortlist_limit=limit,

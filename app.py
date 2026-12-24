@@ -824,7 +824,8 @@ def show_decision_preview(decision, candidates, *, key, mining=None):
 
 def show_live_decision_preview(decision, candidates, *, key, mining):
     from enzyme_miner.enzymind_p0 import workbench_p0_decision
-    from enzyme_miner.enzymind_p0_report import MODELS, TRACK, decision_rows, decision_sets, family_counts, rows_csv
+    from enzyme_miner.enzymind_p0_report import (MODELS, TRACK, decision_coverage, decision_rows, decision_sets,
+                                                 family_counts, reason_label, reference_family_groups, rows_csv)
     from enzyme_miner.compatibility.inputs import read_json
     from enzyme_miner.sources import ROOT, write_json
     from tools.cci_job import lock
@@ -859,24 +860,30 @@ def show_live_decision_preview(decision, candidates, *, key, mining):
         for name, ids in sets.items():
             summary = family_counts(candidates, ids)
             family_rows.append({"集合": {"U": "检索池 U", "D": "决策池 D", "T": "推荐名单 T"}[name],
-                                "序列数": summary["sequences"], "确认家族数": summary["family_count"],
+                                "序列数": summary["sequences"], "已确认序列": summary["confirmed_sequences"],
+                                "确认家族数": str(summary["family_count"]) if summary["family_count"] is not None else "按体系分别统计",
                                 "家族分布": "、".join(f"{family} {count}" for family, count in summary["families"].items()),
                                 "未知": summary["unknown"], "待确定": summary["ambiguous"]})
         st.dataframe(family_rows, hide_index=True, alt="检索、决策与推荐名单的家族分布")
         if method not in decision.get("rankings", {}):
             return
+        coverage = decision_coverage(candidates, decision, method)
+        st.caption(f"决策池四模型共同覆盖 {coverage['common']}/{len(sets['D'])} · 推荐名单仅 EzHit "
+                   f"{coverage['only_ezhit']}/{coverage['top']} · 至少两个模型 {coverage['two_or_more']}/{coverage['top']}"
+                   f" · 四模型均参与 {coverage['all_four']}/{coverage['top']}")
         request_rows = {row["model"]: row for row in decision.get("model_requests", {}).get(TRACK[method], ())}
         participating = decision.get("participating_models", {}).get(method, ())
         st.dataframe([{"模型": name, "本次实推": row.get("actual_predictions", 0),
                        "缓存或检索复用": row.get("cache_hits", 0), "有效评分": row.get("successful_predictions", 0),
                        "参与排序": name in participating,
                        "状态": ("未调用" if not row else "分数无区分度" if row.get("successful_predictions") and name not in participating
-                              else ", ".join(f"{reason} {count}" for reason, count in row.get("failure_reasons", {}).items()))}
+                              else "、".join(f"{reason_label(reason)} {count}" for reason, count in row.get("failure_reasons", {}).items()))}
                       for name in MODELS for row in (request_rows.get(name, {}),)], hide_index=True,
                      alt="当前决策轨迹的模型覆盖和评分来源")
         if len(participating) == 1:
             st.caption(f"单模型可用 · {participating[0]}")
-        rows = decision_rows(candidates, decision, method)
+        references = reference_family_groups(candidates, mining.get("reference_selection", {}))
+        rows = decision_rows(candidates, decision, method, reference_groups=references)
         if not rows:
             st.caption("当前没有可用于该方法的模型分数。")
             return
@@ -885,7 +892,11 @@ def show_live_decision_preview(decision, candidates, *, key, mining):
         st.dataframe(rows, hide_index=True, alt="当前结果的联合决策候选顺序",
                      column_config={"rank": "名次", "accession": "蛋白编号", "organism": "物种", "family_id": "家族",
                                     "family_source": "家族依据", "channels": "检索来源", "CatPred": "CatPred log10(kcat / s⁻¹)",
-                                    "rank_score": "排序分", "votes": "投票数"})
+                                    "reference_family_relation": "与已确认参考家族比较" if references else None,
+                                    "ranking_basis": "本候选排序依据", "participating_count": "本候选参与模型数",
+                                    "participating_models": "本候选参与模型", "rank_score": "排序分", "votes": "投票数",
+                                    **{f"{name}_status_label": f"{name} 状态" for name in MODELS},
+                                    **{f"{name}_reason": None for name in MODELS}})
         st.download_button("下载当前联合排名 CSV", rows_csv(rows), file_name=f"decision_ranking_{method}.csv",
                            mime="text/csv", key=f"{key}_decision_download")
 
@@ -907,6 +918,8 @@ def show_multichannel(mining, *, username, options):
                 st.caption("结构由用户提交。")
             elif reaction.get("structure_source") == "rhea_chebi_query":
                 st.caption("反应结构按有向 Rhea 记录及 ChEBI 参与物补齐。")
+            elif reaction.get("structure_source") == "mcsa_verified_hydrolysis" and reaction.get("source"):
+                st.link_button("查看 M‑CSA 反应与参与物", reaction["source"])
             st.code(reaction["smiles"], language=None)
     if reaction.get("structure_issue"):
         st.warning(reaction["structure_issue"])

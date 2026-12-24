@@ -73,12 +73,19 @@ class ModelProvider:
             raise ValueError("A registered model and worker source are required")
         if self.run is not None and not callable(self.run):
             raise ValueError("The worker must be a trusted callable")
-        if self.lookup is not None and not callable(self.lookup) or self.lookup_source not in {"archive", "retrieval"}:
+        if self.lookup is not None and not callable(self.lookup) or self.lookup_source not in {"archive", "retrieval", "receipt"}:
             raise ValueError("A trusted score lookup and source are required")
         if type(self.batch_size) is not int or self.batch_size < 1:
             raise ValueError("Invalid model batch size")
         if self.source == "live" and self.identity.unit == "archived_monotone_kcat_score":
             raise ValueError("A live kinetic worker must report an explicit kcat unit")
+
+
+@dataclass(frozen=True)
+class ModelBatch:
+    response: dict
+    fresh_ids: frozenset
+    attempted: int
 
 
 def reaction_identity(reaction):
@@ -303,6 +310,7 @@ class RuntimeExperts:
         live_predictions = live_batches = archived_predictions = provider_calls = 0
         actual_requested = 0
         retrieval_hits = 0
+        receipt_hits = 0
         provider_seconds = live_seconds = 0.0
         cache_error = None
 
@@ -331,6 +339,7 @@ class RuntimeExperts:
                 except (OSError, sqlite3.Error):
                     cache_error = "cache_read_failed"
             archived_predictions = lookup("archive")
+            receipt_hits = lookup("receipt")
         missing = [key for key in ids if key not in outcomes]
         if provider is None or provider.run is None:
             reason = "model_not_registered" if provider is None else "no_matching_cache"
@@ -352,23 +361,38 @@ class RuntimeExperts:
                     outcomes.update((key, unavailable(key, "worker_failed")) for key in keys)
                     continue
                 elapsed = perf_counter() - invocation
+                fresh = set(keys)
+                if isinstance(response, ModelBatch):
+                    fresh = response.fresh_ids
+                    if not fresh <= set(keys) or not 0 <= response.attempted <= len(keys):
+                        outcomes.update((key, unavailable(key, "invalid_worker_response")) for key in keys)
+                        continue
+                    actual_requested += response.attempted - len(keys)
+                    response = response.response
                 provider_seconds += elapsed
                 try:
                     rows = validate_response(request, response, source=provider.source)
                 except ValueError:
                     outcomes.update((key, unavailable(key, "invalid_worker_response")) for key in keys)
                     continue
+                if provider.source == "live":
+                    for key, row in rows.items():
+                        if row["status"] == "ok" and key not in fresh:
+                            rows[key] = {**row, "source": "receipt"}
+                            receipt_hits += 1
                 outcomes.update(rows)
                 successful = [row for row in rows.values() if row["status"] == "ok"]
-                if provider.source == "live" and successful:
+                newly_scored = sum(rows[key]["status"] == "ok" for key in fresh)
+                if provider.source == "live" and newly_scored:
                     live_batches += 1
-                    live_predictions += len(successful)
+                    live_predictions += newly_scored
                     live_seconds += elapsed
                 if provider.source == "archive":
                     archived_predictions += len(successful)
                 if self.cache is not None and successful:
                     try:
-                        self.cache.save(scope, successful)
+                        self.cache.save(scope, [{**row, "source": "archive" if row["source"] == "receipt" else row["source"]}
+                                                for row in successful])
                     except (OSError, sqlite3.Error):
                         cache_error = "cache_write_failed"
 
@@ -387,7 +411,8 @@ class RuntimeExperts:
             "artifact_sha256": provider.identity.artifact_sha256 if provider else None,
             "source": next(iter(score_sources)) if len(score_sources) == 1 else "mixed" if scores else "unavailable",
             "logical_requests": len(ids), "successful_predictions": len(scores),
-            "cache_hits": cached + archived_predictions + retrieval_hits + same_run, "persistent_cache_hits": cached,
+            "cache_hits": cached + archived_predictions + retrieval_hits + receipt_hits + same_run, "persistent_cache_hits": cached,
+            "receipt_cache_hits": receipt_hits,
             "retrieval_cache_hits": retrieval_hits, "same_run_cache_hits": same_run,
             "archive_predictions": archived_predictions, "actual_predictions": live_predictions,
             "actual_requested": actual_requested,

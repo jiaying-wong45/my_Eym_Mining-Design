@@ -1,0 +1,11 @@
+{
+  "version": "p0-v3-1",
+  "families": [
+    {"scheme":"CAZy GH","level":"family","id":"GH1","name":"Glycoside hydrolase family 1","profiles":["PF00232","IPR001360"],"source":"https://www.cazy.org/GH1.html"},
+    {"scheme":"CAZy GH","level":"family","id":"GH3","name":"Glycoside hydrolase family 3","profiles":["PF00933","IPR002772"],"source":"https://www.cazy.org/GH3.html"},
+    {"scheme":"CAZy GH","level":"family","id":"GH43","name":"Glycoside hydrolase family 43","profiles":["PF04616"],"source":"https://www.ebi.ac.uk/interpro/entry/pfam/PF04616/"},
+    {"scheme":"Pfam catalytic family","level":"family","id":"PF00135","name":"Carboxylesterase family","profiles":["PF00135","IPR002018"],"source":"https://www.ebi.ac.uk/interpro/entry/pfam/PF00135/"},
+    {"scheme":"Pfam catalytic family","level":"family","id":"PF00657","name":"GDSL-like lipase/acylhydrolase family","profiles":["PF00657","IPR001087"],"source":"https://www.ebi.ac.uk/interpro/entry/pfam/PF00657/"},
+    {"scheme":"Pfam catalytic family","level":"family","id":"PF00155","name":"Aminotransferase class I/II family","profiles":["PF00155","IPR004839"],"source":"https://www.ebi.ac.uk/interpro/entry/pfam/PF00155/"}
+  ]
+}

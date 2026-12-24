@@ -1,0 +1,15 @@
+{
+  "request": "我想找能把纤维二糖水解成葡萄糖的酶，请给出候选排名。",
+  "actions": [
+    "submitted_original_text_in_app",
+    "confirmed_reaction"
+  ],
+  "task_id": 6,
+  "state": "completed",
+  "issue": null,
+  "pending": [],
+  "confirmed_reaction": {
+    "rhea_id": 30680,
+    "reason": null
+  }
+}

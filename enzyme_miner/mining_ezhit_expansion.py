@@ -30,6 +30,26 @@ def locate_archive(name, local=None):
     return readable_archive(paths, SCORE_FILES)
 
 
+def exact_reaction_archives(query, library_hash):
+    """Find sealed full-library scores independent of the archive's query alias."""
+    from .mining_structure_review import directed_reaction
+
+    target = directed_reaction(query["reaction_smiles"])
+    if not target:
+        return
+    for root in (ROOT, PUBLISHED):
+        for status_path in sorted((root / "results/ezhit_agent_runs").glob("*/status.json")):
+            try:
+                status = read_json(status_path)
+                if not status.get("complete") or status["config"]["library_sha256"] != library_hash:
+                    continue
+                matches = [row for row in status["queries"] if directed_reaction(row["reaction_smiles"]) == target]
+                if len(matches) == 1 and readable_archive([status_path.parent], SCORE_FILES):
+                    yield status_path.parent, matches[0]
+            except (OSError, ValueError, KeyError):
+                continue
+
+
 def historical_archive(identifier):
     if identifier == "14202":
         return locate_archive(LYXOSE_ARCHIVE, ROOT / "data/agent_multichannel/ezhit_checkpoints" / LYXOSE_ARCHIVE / "cci_result")

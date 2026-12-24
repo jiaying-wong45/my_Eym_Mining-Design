@@ -1,0 +1,11 @@
+{
+  "request": "有哪些酶可以把木二糖水解成木糖？",
+  "actions": [
+    "submitted_original_text_in_app",
+    "supplied_verified_reaction_structure"
+  ],
+  "task_id": 2,
+  "state": "completed",
+  "issue": null,
+  "pending": []
+}

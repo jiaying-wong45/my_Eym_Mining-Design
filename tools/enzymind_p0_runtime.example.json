@@ -2,6 +2,9 @@
   "CatPred": {
     "remote_python": "/path/to/existing/catpred/python",
     "features": "results/EnzyMind_P0/resources/embeddings/manifest.json",
+    "feature_revision": "author-esm2-full-v1",
+    "esm_cache": {"remote": "/path/to/verified/esm2-torch-cache"},
+    "generated_features": {"remote": "/path/to/independent/p0/esm2-features"},
     "inputs": [
       "results/EnzyMind_P0/resources/CatPred/source",
       "results/EnzyMind_P0/resources/CatPred/kcat-seed0-model0.pt"
@@ -13,12 +16,17 @@
   },
   "EnzymeCAGE": {
     "remote_python": "/path/to/existing/enzymecage/python",
-    "remote_args": ["--table2-root", "/path/to/existing/benchmark/table2"]
+    "feature_revision": "native-pocket-esmc-v1",
+    "prepare_missing": true,
+    "remote_args": ["--table2-root", "/path/to/existing/benchmark/table2", "--cage-java", "/path/to/existing/java17", "--cage-public-structures"]
   },
   "EZSpecificity": {
     "remote_python": "/path/to/existing/ezspecificity/python",
     "artifact_sha256": "58fa7296882a6e32d571aad6c0549c2651edc279b36f68a8b3a87e9ac3d57937",
+    "prepared_roots": ["results/EnzyMind_P0/resources/EZSpecificity"],
     "prepared_bundles": ["results/EnzyMind_P0/resources/EZSpecificity/A00", "results/EnzyMind_P0/resources/EZSpecificity/A03"],
+    "complex_manifest": "",
+    "complex_adapter": "",
     "inputs": [
       "results/EnzyMind_P0/resources/EZSpecificity/source/src",
       "results/EnzyMind_P0/resources/EZSpecificity/source/saved_model/model/run_0/models/best-checkpoint.ckpt",

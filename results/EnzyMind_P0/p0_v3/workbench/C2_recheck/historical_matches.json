@@ -1,0 +1,110 @@
+{
+  "V6": {
+    "families": {
+      "U": {
+        "sequences": 48,
+        "confirmed_sequences": 0,
+        "family_count": 0,
+        "families": {},
+        "unknown": 48,
+        "ambiguous": 0
+      },
+      "D": {
+        "sequences": 10,
+        "confirmed_sequences": 0,
+        "family_count": 0,
+        "families": {},
+        "unknown": 10,
+        "ambiguous": 0
+      },
+      "T": {
+        "sequences": 5,
+        "confirmed_sequences": 0,
+        "family_count": 0,
+        "families": {},
+        "unknown": 5,
+        "ambiguous": 0
+      }
+    },
+    "historical": {
+      "U": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      },
+      "D": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      },
+      "T": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      }
+    },
+    "positive_paths": {
+      "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68": {
+        "family": "GH3",
+        "outcome": "未检索到",
+        "accession": "F4H6T9",
+        "rank": null,
+        "exclusion": null
+      }
+    }
+  },
+  "V3": {
+    "families": {
+      "U": {
+        "sequences": 48,
+        "confirmed_sequences": 0,
+        "family_count": 0,
+        "families": {},
+        "unknown": 48,
+        "ambiguous": 0
+      },
+      "D": {
+        "sequences": 10,
+        "confirmed_sequences": 0,
+        "family_count": 0,
+        "families": {},
+        "unknown": 10,
+        "ambiguous": 0
+      },
+      "T": {
+        "sequences": 5,
+        "confirmed_sequences": 0,
+        "family_count": 0,
+        "families": {},
+        "unknown": 5,
+        "ambiguous": 0
+      }
+    },
+    "historical": {
+      "U": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      },
+      "D": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      },
+      "T": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      }
+    },
+    "positive_paths": {
+      "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68": {
+        "family": "GH3",
+        "outcome": "未检索到",
+        "accession": "F4H6T9",
+        "rank": null,
+        "exclusion": null
+      }
+    }
+  }
+}

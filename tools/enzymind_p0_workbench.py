@@ -10,7 +10,9 @@ from enzyme_miner.sources import ROOT, write_json
 
 
 REQUESTS = {"C1": "我想找能把纤维二糖水解成葡萄糖的酶，请给出候选排名。",
-            "C2": "有哪些酶可以把木二糖水解成木糖？"}
+            "C2": "有哪些酶可以把木二糖水解成木糖？",
+            "C3": "请找能催化乙酸乙酯水解生成乙酸和乙醇的酶。",
+            "C4": "请找能催化L-丙氨酸与α-酮戊二酸反应生成丙酮酸和L-谷氨酸的酶，以L-丙氨酸为目标底物。"}
 
 
 def xylobiose_supplement():
@@ -28,6 +30,7 @@ def configure(output):
     os.environ["ENZYME_MINER_HISTORY_DB"] = str(output / "history.sqlite3")
     os.environ["ENZYME_MINER_WORKBENCH_TASKS"] = str(output / "tasks")
     os.environ["ENZYME_MINER_P0_WORKBENCH"] = str(output / "models")
+    os.environ["ENZYME_MINER_EZHIT_WRITE_ROOT"] = str(output / "ezhit_retrieval")
 
 
 def button(at, label):
@@ -43,16 +46,22 @@ def refresh(at):
 def wait_for_change(at, username, run_id, directory):
     from enzyme_miner.history import load_search
     from enzyme_miner.workbench_tasks import task_status
+    from tools.cci_job import render_monitor
 
     deadline = time.monotonic() + int(os.environ.get("ENZYME_MINER_P0_WORKBENCH_TIMEOUT", "7200"))
     shown = None
     while time.monotonic() < deadline:
         saved = load_search(username, run_id)
         status = task_status(run_id) or {}
-        description = (status.get("status"), status.get("message"), status.get("completed"), status.get("total"))
+        progress = status.get("candidate_progress") or {}
+        monitor = status.get("p0_monitor") or status.get("monitor_url")
+        description = (status.get("status"), status.get("message"), progress.get("completed"), progress.get("total"), monitor)
         if description != shown:
             print(username, run_id, *description, status.get("notice", ""), flush=True)
             write_json(directory / "progress.json", {"task_id": run_id, **status})
+            render_monitor(directory / "monitor.html", status.get("message", "等待工作台更新"),
+                           detail=monitor or status.get("notice", ""), progress=json.dumps(progress, ensure_ascii=False),
+                           finished=bool(saved["result"] or saved["error"]))
             shown = description
         if saved["result"] or saved["error"] or status.get("status") in {"waiting", "interrupted", "compute_pending", "paused"}:
             refresh(at)
@@ -61,13 +70,14 @@ def wait_for_change(at, username, run_id, directory):
     return load_search(username, run_id), {"status": "timeout", "notice": "Workbench observation timed out; the saved task can resume."}
 
 
-def run_workbench(output, scenario, *, supplement=None):
+def run_workbench(output, scenario, *, supplement=None, attempt=None):
     from streamlit.testing.v1 import AppTest
     from enzyme_miner.history import recent_search_ids
 
     request = REQUESTS[scenario]
-    username = f"EnzyMind P0 {scenario}"
-    directory = output / scenario
+    name = attempt or scenario
+    username = f"EnzyMind P0 {name}"
+    directory = output / name
     record_path = directory / "workbench.json"
     record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.is_file() else {"request": request, "actions": []}
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=1800)
@@ -101,6 +111,8 @@ def run_workbench(output, scenario, *, supplement=None):
                 widgets[0].set_value(choice["rhea_id"])
                 confirmation.click()
                 action = "confirmed_reaction"
+                record["confirmed_reaction"] = {"rhea_id": choice["rhea_id"],
+                                                "reason": next(item.get("issue") for item in record["pending"] if item.get("choices"))}
         if supplement and (structure := button(at, "提交结构并继续分析")):
             widget, = (item for item in at.text_area if (item.key or "").startswith("supplement_structure_"))
             widget.set_value(supplement)

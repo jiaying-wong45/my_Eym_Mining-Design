@@ -1,0 +1,248 @@
+{
+  "V6": {
+    "families": {
+      "U": {
+        "sequences": 2890,
+        "confirmed_sequences": 14,
+        "family_count": null,
+        "families": {
+          "CAZy GH GH43": 1,
+          "Pfam catalytic family PF00135": 5,
+          "Pfam catalytic family PF00657": 8
+        },
+        "unknown": 2876,
+        "ambiguous": 0,
+        "families_by_scheme": {
+          "Pfam catalytic family / family": {
+            "PF00657": 8,
+            "PF00135": 5
+          },
+          "CAZy GH / family": {
+            "GH43": 1
+          }
+        }
+      },
+      "D": {
+        "sequences": 10,
+        "confirmed_sequences": 0,
+        "family_count": 0,
+        "families": {},
+        "unknown": 10,
+        "ambiguous": 0
+      },
+      "T": {
+        "sequences": 5,
+        "confirmed_sequences": 0,
+        "family_count": 0,
+        "families": {},
+        "unknown": 5,
+        "ambiguous": 0
+      }
+    },
+    "historical": {
+      "U": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      },
+      "D": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      },
+      "T": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      }
+    },
+    "positive_paths": {
+      "2f877e5ba8262c314d76d6e26b2117753f77eef925ccd86d281300361f9ec6e2": {
+        "family": "Yeast class",
+        "outcome": "未检索到",
+        "accession": "4K6G_A",
+        "rank": null,
+        "exclusion": null
+      },
+      "1bcdb21e347e673c6b3ac2a833c91cf8a72b9856c00714069884c2f733f5cf9f": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KR107250",
+        "rank": null,
+        "exclusion": null
+      },
+      "11894d3f850d66de481338bf74e4178a05d66a549ccab0bde169856506bb31b5": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KR107271",
+        "rank": null,
+        "exclusion": null
+      },
+      "f5defee146920dc750219900f4e629e19bd09ede722c0408d475aca2262b8f97": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KP347751",
+        "rank": null,
+        "exclusion": null
+      },
+      "66beb1cd96028fd9e489eec1872ac38ecf055fb8311e5555061ff4e013fc1875": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KP347719",
+        "rank": null,
+        "exclusion": null
+      },
+      "0b816ae6cb7cad054ec17ade2e48d185ff880ead05e84548932ba02aaa9d1f0f": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KR107263",
+        "rank": null,
+        "exclusion": null
+      },
+      "a1ab549d414cdc40fd643bdfd00919128b11ad1fc13592bb761621710b3658a3": {
+        "family": "FVII",
+        "outcome": "未检索到",
+        "accession": "KY010298",
+        "rank": null,
+        "exclusion": null
+      },
+      "9bb6e4edd2f3061a6ce77462c51a0026bf2fb48cc85f36d26caacf193ef2f770": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KF831419",
+        "rank": null,
+        "exclusion": null
+      },
+      "e74d37b8500a3c976f1459eaf46c8ad6513a90d39f0cedc5b149418cab33a1a6": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KY019260",
+        "rank": null,
+        "exclusion": null
+      }
+    }
+  },
+  "V3": {
+    "families": {
+      "U": {
+        "sequences": 2890,
+        "confirmed_sequences": 14,
+        "family_count": null,
+        "families": {
+          "CAZy GH GH43": 1,
+          "Pfam catalytic family PF00135": 5,
+          "Pfam catalytic family PF00657": 8
+        },
+        "unknown": 2876,
+        "ambiguous": 0,
+        "families_by_scheme": {
+          "Pfam catalytic family / family": {
+            "PF00657": 8,
+            "PF00135": 5
+          },
+          "CAZy GH / family": {
+            "GH43": 1
+          }
+        }
+      },
+      "D": {
+        "sequences": 10,
+        "confirmed_sequences": 0,
+        "family_count": 0,
+        "families": {},
+        "unknown": 10,
+        "ambiguous": 0
+      },
+      "T": {
+        "sequences": 5,
+        "confirmed_sequences": 0,
+        "family_count": 0,
+        "families": {},
+        "unknown": 5,
+        "ambiguous": 0
+      }
+    },
+    "historical": {
+      "U": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      },
+      "D": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      },
+      "T": {
+        "measured": 0,
+        "detected": 0,
+        "families": []
+      }
+    },
+    "positive_paths": {
+      "2f877e5ba8262c314d76d6e26b2117753f77eef925ccd86d281300361f9ec6e2": {
+        "family": "Yeast class",
+        "outcome": "未检索到",
+        "accession": "4K6G_A",
+        "rank": null,
+        "exclusion": null
+      },
+      "1bcdb21e347e673c6b3ac2a833c91cf8a72b9856c00714069884c2f733f5cf9f": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KR107250",
+        "rank": null,
+        "exclusion": null
+      },
+      "11894d3f850d66de481338bf74e4178a05d66a549ccab0bde169856506bb31b5": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KR107271",
+        "rank": null,
+        "exclusion": null
+      },
+      "f5defee146920dc750219900f4e629e19bd09ede722c0408d475aca2262b8f97": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KP347751",
+        "rank": null,
+        "exclusion": null
+      },
+      "66beb1cd96028fd9e489eec1872ac38ecf055fb8311e5555061ff4e013fc1875": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KP347719",
+        "rank": null,
+        "exclusion": null
+      },
+      "0b816ae6cb7cad054ec17ade2e48d185ff880ead05e84548932ba02aaa9d1f0f": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KR107263",
+        "rank": null,
+        "exclusion": null
+      },
+      "a1ab549d414cdc40fd643bdfd00919128b11ad1fc13592bb761621710b3658a3": {
+        "family": "FVII",
+        "outcome": "未检索到",
+        "accession": "KY010298",
+        "rank": null,
+        "exclusion": null
+      },
+      "9bb6e4edd2f3061a6ce77462c51a0026bf2fb48cc85f36d26caacf193ef2f770": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KF831419",
+        "rank": null,
+        "exclusion": null
+      },
+      "e74d37b8500a3c976f1459eaf46c8ad6513a90d39f0cedc5b149418cab33a1a6": {
+        "family": "FIV",
+        "outcome": "未检索到",
+        "accession": "KY019260",
+        "rank": null,
+        "exclusion": null
+      }
+    }
+  }
+}

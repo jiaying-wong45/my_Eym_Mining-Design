@@ -64,14 +64,16 @@ def run_catpred(args, request, rows, work):
     embeddings.mkdir(parents=True)
     manifest = json.loads(args.features.read_bytes()) if args.features and args.features.is_file() else {}
     esm_cache = args.esm_cache.resolve() if args.esm_cache else None
-    if esm_cache:
-        catpred.stage_esm_cache(esm_cache)
+    generated_cache = args.catpred_feature_cache
+    encoder = None
+    encoder_error = None
     ready, missing, provenance = {}, {}, []
     for key, sequence in rows.items():
         name = f"seqhash_{key[:20]}.pdb"
         if set(sequence) - set("ACDEFGHIKLMNPQRSTVWY"):
             missing[key] = "unsupported_sequence"
             continue
+        staged = embeddings / (name + ".pt")
         if item := manifest.get(key):
             feature = args.features.parent / Path(item["path"]).name
             try:
@@ -81,17 +83,63 @@ def run_catpred(args, request, rows, work):
                 tensor = torch.load(feature, map_location="cpu", weights_only=True)
                 if not isinstance(tensor, torch.Tensor) or tensor.shape != (len(sequence), 1280) or not torch.isfinite(tensor).all():
                     raise ValueError("Invalid paired protein features")
-                shutil.copyfile(feature, embeddings / (name + ".pt"))
+                shutil.copyfile(feature, staged)
                 provenance.append({"sequence_id": key, "sha256": item["sha256"], "mode": "exact_esm2_features"})
             except (OSError, RuntimeError, ValueError, KeyError):
-                if not esm_cache:
-                    missing[key] = "invalid_sequence_features"
-                    continue
-        elif not esm_cache:
-            missing[key] = "missing_sequence_features"
-            continue
-        else:
-            provenance.append({"sequence_id": key, "mode": "native_esm2"})
+                pass
+        if not staged.is_file() and generated_cache:
+            stored = generated_cache / (key + ".pt")
+            marker = stored.with_suffix(".json")
+            try:
+                receipt = json.loads(marker.read_bytes())
+                if receipt["sequence_id"] != key or receipt["assets"] != catpred.ESM_ASSETS:
+                    raise ValueError("Wrong feature cache identity")
+                catpred.verify_file(stored, receipt["sha256"])
+                tensor = torch.load(stored, map_location="cpu", weights_only=True)
+                if tensor.shape != (len(sequence), 1280) or not torch.isfinite(tensor).all():
+                    raise ValueError("Invalid cached full-length tensor")
+                shutil.copyfile(stored, staged)
+                provenance.append({"sequence_id": key, "sha256": receipt["sha256"], "mode": "generated_esm2_reuse"})
+            except (OSError, RuntimeError, ValueError, KeyError, AttributeError):
+                pass
+        if not staged.is_file():
+            if not esm_cache:
+                missing[key] = "catpred_esm2_not_configured"
+                continue
+            if encoder is None and encoder_error is None:
+                try:
+                    catpred.stage_esm_cache(esm_cache)
+                    os.environ["TORCH_HOME"] = str(esm_cache)
+                    os.environ["CATPRED_CACHE_PATH"] = str(cache)
+                    os.environ["PROTEIN_EMBED_USE_CPU"] = "1" if args.device == "cpu" else "0"
+                    sys.path.insert(0, str(args.native_source.resolve()))
+                    from catpred.data import esm_utils as encoder
+                except (OSError, ImportError, RuntimeError, ValueError):
+                    encoder_error = "catpred_esm2_runtime_unavailable"
+            if encoder_error:
+                missing[key] = encoder_error
+                continue
+            if len(sequence) + 2 > encoder.ESM_MAX_LENGTH:
+                missing[key] = "unsupported_sequence_length"
+                continue
+            try:
+                tensor = encoder.get_single_esm_repr(sequence).detach().cpu()
+                if tensor.shape != (len(sequence), 1280) or not torch.isfinite(tensor).all():
+                    raise ValueError("ESM2 did not return a full-length tensor")
+                torch.save(tensor, staged)
+                proof = {"sequence_id": key, "sha256": cage.file_sha256(staged), "assets": catpred.ESM_ASSETS}
+                if generated_cache:
+                    generated_cache.mkdir(parents=True, exist_ok=True)
+                    with TemporaryDirectory(dir=generated_cache) as temporary:
+                        tmp = Path(temporary) / "feature.pt"
+                        shutil.copyfile(staged, tmp)
+                        tmp.replace(generated_cache / (key + ".pt"))
+                    cage.write_json(generated_cache / (key + ".json"), proof)
+                provenance.append({**proof, "mode": "native_esm2_generated"})
+            except (OSError, RuntimeError, ValueError):
+                staged.unlink(missing_ok=True)
+                missing[key] = "catpred_sequence_feature_generation_failed"
+                continue
         ready[name] = {"SMILES": substrate, "sequence": sequence, "pdbpath": name}
     if not ready:
         return {}, missing, provenance
@@ -154,12 +202,60 @@ def cage_bundles(table2):
             yield path, files
 
 
+def infer_cage(args, table2, checkpoint, candidates, features, folder):
+    if args.device == "cpu":
+        os.environ["CUDA_VISIBLE_DEVICES"] = ""
+    os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+    sys.path.insert(0, str(table2 / "models/EnzymeCAGE/code"))
+    import torch
+    from infer import inference
+    from utils import seed_everything
+
+    if args.device == "cuda" and torch.cuda.device_count() != 1:
+        raise ValueError("EnzymeCAGE requires exactly one visible CUDA device")
+    torch.set_num_threads(3)
+    seed_everything(42)
+    folder.mkdir()
+    source = folder / "candidates.csv"
+    cage.write_csv(source, ("UniprotID", "sequence", "CANO_RXN_SMILES"), candidates.values())
+    # The native loader may update its molecule index. Work on a private copy.
+    molecules = folder / "molecules"
+    original = features["mol_conformation"]
+    if (original / "mol_graph_dict.pt").is_file():
+        molecules.mkdir()
+        for name in ("mol_graph_dict.pt", "mol2id.csv"):
+            shutil.copyfile(original / name, molecules / name)
+    else:
+        shutil.copytree(original, molecules)
+    config = SimpleNamespace(model="EnzymeCAGE", interaction_method="geo-enhanced-interaction",
+        rxn_inner_interaction=True, pocket_inner_interaction=True, use_prods_info=False, use_structure=True,
+        use_drfp=True, use_esm=True, esm_model="ESM-C_600M", model_list=[checkpoint.name], batch_size=32,
+        data_path=str(source), result_dir=str(folder), ckpt_dir=str(checkpoint.parent),
+        **{key: str(molecules if key == "mol_conformation" else value) for key, value in features.items()})
+    inference(config)
+    native = folder / f"candidates_{checkpoint.stem}.csv"
+    scores = {}
+    if native.is_file():
+        for row in csv_rows(native):
+            key = cage.sha256(row["sequence"].encode("ascii"))
+            if key not in candidates or key in scores or any(row[name] != val for name, val in candidates[key].items()):
+                raise ValueError("Mismatched or duplicate native EnzymeCAGE output")
+            score = float(row["pred"])
+            if isfinite(score) and 0 <= score <= 1:
+                scores[key] = score
+    return scores
+
+
 def run_cage(args, request, rows, work):
     table2 = args.table2_root.resolve()
     checkpoint = cage.verified_path(table2, cage.CHECKPOINT)
     target = canonical_reaction(request["reaction"]["smiles"])
     matched, missing, scores, provenance = set(), {}, {}, []
-    for path, features in cage_bundles(table2):
+    resources = list(cage_bundles(table2))
+    protein_assets = []
+    reaction_features = None
+    reaction_name = target
+    for path, features in resources:
         candidates = {}
         protein_matches = {}
         for row in csv_rows(path):
@@ -178,53 +274,70 @@ def run_cage(args, request, rows, work):
             centers = pickle.load(stream)
         mapped = next((rxn for rxn in reactions if rxn in centers and canonical_reaction(rxn) == target), None)
         if mapped:
+            reaction_name = mapped
+            reaction_features = {field: features[field] for field in ("rxn_fp", "reaction_center", "mol_conformation")}
             for key, row in protein_matches.items():
                 candidates.setdefault(key, {"UniprotID": row["UniprotID"], "sequence": row["sequence"], "CANO_RXN_SMILES": mapped})
         candidates = {key: row for key, row in candidates.items()
                       if row["CANO_RXN_SMILES"] in reactions and row["CANO_RXN_SMILES"] in centers}
+        if protein_matches:
+            protein_assets.append((path, features, protein_matches))
         if not candidates:
             continue
-        if args.device == "cpu":
-            os.environ["CUDA_VISIBLE_DEVICES"] = ""
-        os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
-        sys.path.insert(0, str(table2 / "models/EnzymeCAGE/code"))
-        import torch
-        from infer import inference
-        from utils import seed_everything
-
-        if args.device == "cuda" and torch.cuda.device_count() != 1:
-            raise ValueError("EnzymeCAGE requires exactly one visible CUDA device")
-        torch.set_num_threads(3)
-        seed_everything(42)
-        folder = work / str(len(provenance))
-        folder.mkdir()
-        source = folder / "candidates.csv"
-        cage.write_csv(source, ("UniprotID", "sequence", "CANO_RXN_SMILES"), candidates.values())
-        # The native loader may update its molecule index. Give it an independent copy.
-        molecules = folder / "molecules"
-        molecules.mkdir()
-        for name in ("mol_graph_dict.pt", "mol2id.csv"):
-            shutil.copyfile(features["mol_conformation"] / name, molecules / name)
-        config = SimpleNamespace(model="EnzymeCAGE", interaction_method="geo-enhanced-interaction",
-            rxn_inner_interaction=True, pocket_inner_interaction=True, use_prods_info=False, use_structure=True,
-            use_drfp=True, use_esm=True, esm_model="ESM-C_600M", model_list=[checkpoint.name], batch_size=32,
-            data_path=str(source), result_dir=str(folder), ckpt_dir=str(checkpoint.parent),
-            **{key: str(molecules if key == "mol_conformation" else value) for key, value in features.items()})
-        inference(config)
-        native = folder / f"candidates_{checkpoint.stem}.csv"
-        if not native.exists():
-            continue
-        for row in csv_rows(native):
-            key = cage.sha256(row["sequence"].encode("ascii"))
-            if key not in candidates or key in scores or any(row[name] != val for name, val in candidates[key].items()):
-                raise ValueError("Mismatched or duplicate native EnzymeCAGE output")
-            score = float(row["pred"])
-            if isfinite(score) and 0 <= score <= 1:
-                scores[key] = score
+        try:
+            scores.update(infer_cage(args, table2, checkpoint, candidates, features, work / str(len(provenance))))
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+            print(f"EnzymeCAGE cached bundle could not score the batch: {error}", flush=True)
+            missing.update(dict.fromkeys(candidates, "cage_cached_bundle_failed"))
         provenance.append({"candidate_source": str(path), "candidate_sha256": cage.file_sha256(path),
                            "feature_source": str(features["rxn_fp"]), "reaction": target})
+    if args.cage_candidates and (remaining := rows.keys() - scores.keys()):
+        from tools.enzymind_cage_open import native_modules, protein_inputs, reaction_inputs
+
+        native_modules(table2)
+        if reaction_features is None:
+            for _, features in resources:
+                with features["rxn_fp"].open("rb") as stream:
+                    reactions = pickle.load(stream)
+                with features["reaction_center"].open("rb") as stream:
+                    centers = pickle.load(stream)
+                chosen = next((name for name in reactions if name in centers and canonical_reaction(name) == target), None)
+                if chosen:
+                    reaction_name = chosen
+                    reaction_features = {field: features[field] for field in ("rxn_fp", "reaction_center", "mol_conformation")}
+                    break
+        if reaction_features is None:
+            try:
+                reaction_features = reaction_inputs(table2, target, work / "directed_reaction")
+            except (ImportError, OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+                print(f"EnzymeCAGE reaction preparation failed: {error}", flush=True)
+                missing.update(dict.fromkeys(remaining, "cage_reaction_feature_preparation_failed"))
+        if reaction_features:
+            for _, features, existing in protein_assets:
+                candidates = {key: {"UniprotID": row["UniprotID"], "sequence": rows[key], "CANO_RXN_SMILES": reaction_name}
+                              for key, row in existing.items() if key not in scores}
+                if candidates:
+                    try:
+                        scores.update(infer_cage(args, table2, checkpoint, candidates, {**features, **reaction_features},
+                                                 work / f"separated-{len(provenance)}"))
+                        provenance.append({"mode": "independently_matched_protein_and_reaction", "reaction": target})
+                    except (OSError, RuntimeError, ValueError) as error:
+                        print(f"EnzymeCAGE cached protein pair failed: {error}", flush=True)
+                        provenance.append({"mode": "cached_protein_pair_failed", "reaction": target})
+            pending = {key: rows[key] for key in rows.keys() - scores.keys()}
+            if pending:
+                try:
+                    candidates, features, reasons, sources = protein_inputs(args, pending, reaction_name, work / "new_proteins")
+                    missing.update(reasons)
+                    provenance.extend(sources)
+                    if candidates:
+                        scores.update(infer_cage(args, table2, checkpoint, candidates, {**features, **reaction_features}, work / "new_pairs"))
+                except (ImportError, OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+                    print(f"EnzymeCAGE new protein preparation failed: {error}", flush=True)
+                    missing.update(dict.fromkeys(pending, "cage_protein_feature_preparation_failed"))
     for key in rows.keys() - scores.keys():
-        missing[key] = "missing_reaction_features" if key in matched else "missing_structure_or_protein_features"
+        missing.setdefault(key, "missing_reaction_features" if key in matched else "missing_structure_or_protein_features")
+    missing = {key: reason for key, reason in missing.items() if key not in scores}
     return scores, missing, provenance
 
 
@@ -242,12 +355,14 @@ def run_ezspecificity(args, request, rows, work):
         molecule = Chem.MolFromSmiles(smiles)
         return Chem.MolToSmiles(molecule) if molecule is not None else None
 
+    prepared, prepared_missing, prepared_sources = {}, {}, []
     if args.ezspecificity_bundle:
         from tools.enzymind_ezspec_worker import prepared_predictions
 
-        return prepared_predictions(args, request, rows, work, canonical)
+        prepared, prepared_missing, prepared_sources = prepared_predictions(args, request, rows, work, canonical)
+        rows = {key: sequence for key, sequence in rows.items() if key not in prepared}
     if not args.complexes or not args.complexes.is_file():
-        return {}, dict.fromkeys(rows, "missing_exact_enzyme_substrate_complex"), []
+        return prepared, {**dict.fromkeys(rows, "missing_exact_enzyme_substrate_complex"), **prepared_missing}, prepared_sources
 
     selected = {}
     for row in csv_rows(args.complexes):
@@ -259,9 +374,10 @@ def run_ezspecificity(args, request, rows, work):
             selected[key] = {**row, "complex_pdb": str(path), "structure_smiles": substrate}
     missing = dict.fromkeys(rows.keys() - selected.keys(), "missing_exact_enzyme_substrate_complex")
     if len(selected) < 2:
-        return {}, {**missing, **dict.fromkeys(selected, "native_minimum_two_complexes")}, []
-    if not args.native_source or not args.native_source.is_file():
-        return {}, {**missing, **dict.fromkeys(selected, "missing_native_ezspecificity_environment")}, []
+        return prepared, {**missing, **dict.fromkeys(selected, "native_minimum_two_complexes")}, prepared_sources
+    adapter = args.ezspecificity_adapter or args.native_source
+    if not adapter or not adapter.is_file():
+        return prepared, {**missing, **dict.fromkeys(selected, "missing_native_ezspecificity_environment")}, prepared_sources
     pairs, complexes, output = (work / name for name in ("pairs.csv", "complexes.csv", "predictions.csv"))
     # The release CLI expects an A-series transport identifier even for inference-only pairs.
     pair_fields = ("prediction_key", "source_datasets", "Protein sequence", "Substrate_SMILES", "ezspec_eligible", "Dock Index")
@@ -273,8 +389,11 @@ def run_ezspecificity(args, request, rows, work):
                                      for key, row in selected.items()))
     command = ["--input", str(pairs), "--complex-manifest", str(complexes), "--work", str(work / "native"),
                "--datasets", "A00", "--output", str(output), "--confirm-complexes", "--checkpoint", args.checkpoint_name]
-    for phase in ("prepare", "features", "predict"):
-        subprocess.run([sys.executable, str(args.native_source), phase, *command], check=True, timeout=1800)
+    try:
+        for phase in ("prepare", "features", "predict"):
+            subprocess.run([sys.executable, str(adapter), phase, *command], check=True, timeout=1800)
+    except (OSError, subprocess.SubprocessError):
+        return prepared, {**missing, **dict.fromkeys(selected, "native_ezspecificity_feature_or_model_failed")}, prepared_sources
     scores = {}
     for row in csv_rows(output):
         key = row["prediction_key"]
@@ -286,16 +405,19 @@ def run_ezspecificity(args, request, rows, work):
         score = float(row["y_pred_raw"])
         if isfinite(score):
             scores[key] = score
-    return scores, missing, [{"complex_manifest_sha256": cage.file_sha256(args.complexes)}]
+    return {**prepared, **scores}, missing, [*prepared_sources, {"complex_manifest_sha256": cage.file_sha256(args.complexes)}]
 
 
 def main():
+    sys.dont_write_bytecode = True
+    os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("request", "out", "native-source", "native-config", "checkpoint", "features", "esm-cache", "table2-root", "complexes", "dependency-overlay"):
+    for name in ("request", "out", "native-source", "native-config", "checkpoint", "features", "esm-cache", "catpred-feature-cache", "table2-root", "cage-candidates", "cage-p2rank", "cage-java", "complexes", "ezspecificity-adapter", "dependency-overlay"):
         parser.add_argument("--" + name, type=Path, required=name in {"request", "out"})
     parser.add_argument("--device", choices=("cuda", "cpu"), required=True)
     parser.add_argument("--checkpoint-name", choices=("base", "v2"), default="base")
     parser.add_argument("--ezspecificity-bundle", type=Path, action="append", default=[])
+    parser.add_argument("--cage-public-structures", action="store_true")
     args = parser.parse_args()
     if args.dependency_overlay:
         overlay = str(args.dependency_overlay.resolve(strict=True))

@@ -109,19 +109,31 @@ def catalogue_name(index, text):
 
 def hydrolysis_expression(text):
     """Read a substrate/product pair from a Chinese hydrolysis request."""
-    matches = list(re.finditer(
-        r"(?:把|将)\s*(?P<substrate>[^，。！？；\n]{1,65}?)\s*水解(?:生成|得到|成|为)\s*"
-        r"(?P<product>[^，。！？；\n]{1,65}?)(?=\s*(?:的酶|[，。！？；\n]|$))", text))
-    if len(matches) != 1:
+    value = re.sub(r"^.*?(?:把|将|催化)\s*", "", text.strip())
+    match = re.fullmatch(r"([^，。！？；,!?\n]{1,75}?)\s*水解(?:生成|产生|得到|转化成|转化为|成|为)\s*"
+                         r"([^，。！？；,!?\n]{1,75}?)(?:的酶|的候选酶)?(?:[，。！？；,!?].*)?", value)
+    if not match:
         return None
-    substrate, product = (matches[0][key].strip() for key in ("substrate", "product"))
-    if not substrate or not product:
-        return None
-    return f"{substrate} + H2O -> {product}"
+    left, right = (re.sub(r"\s*(?:和|及|与|、|＋)\s*", " + ", side.strip()) for side in match.groups())
+    return f"{left} + H2O -> {right}"
+
+
+def reaction_expression(text):
+    if hydrolysis := hydrolysis_expression(text):
+        return hydrolysis
+    value = re.sub(r"^(?:请(?:帮我)?找(?:出)?|我想找|寻找)(?:一种|能|可以)?(?:催化)?\s*", "", text.strip())
+    value = re.sub(r"[，,]\s*以[^，。！？；,!?]+?为目标底物[。！？!?]?$", "", value)
+    value = re.sub(r"(?:的(?:候选)?酶)?(?:[。！？!?]|[，,]\s*请.*)?$", "", value).strip()
+    if not re.search(r"(?:->|→|＝|=|转化(?:为|成)|反应(?:生成|得到)|生成|变成|转为|到)", value):
+        return text
+    if any(mark in value for mark in ("；", ";", "\n")) or value.count("→") + value.count("->") > 1:
+        return text
+    parts = re.split(r"\s*(?:->|→|＝|=|转化(?:为|成)|反应(?:生成|得到)|生成|变成|转为|到)\s*", value, maxsplit=1)
+    return " -> ".join(re.sub(r"\s*(?:和|及|与|、|＋)\s*", " + ", side) for side in parts)
 
 
 def plan_agent_target(request, species, index, inventory, config, resolver, *, strict, confirm_reaction=False,
-                      supplied_structure=None, reaction_lookup_online=False):
+                      supplied_structure=None, reaction_lookup_online=False, original_request=None):
     """Prepare an exact reaction identity independently of fingerprint and model availability."""
     from .drfp_catalogue import resolve_catalogued_query
     from .drfp_index import resolve_query
@@ -133,13 +145,14 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
         raise ValueError("请输入反应名称、底物与产物或完整反应 SMILES。")
     is_smiles = bool(re.fullmatch(r"[^\s>]*>[^\s>]*>[^\s>]*", text))
     hydrolysis = hydrolysis_expression(text) if not is_smiles else None
+    expression = reaction_expression(text) if not is_smiles else text
     alias = catalogue_name(index, text) if not is_smiles else None
     rhea = re.fullmatch(r"(?:RHEA:)?(\d+)", alias or text, re.I)
     annotation_plan, chemistry, structure_issue, annotation_issue = None, None, None, None
     identifier = rhea[1] if rhea else None
     if not is_smiles and not identifier:
         try:
-            plan = resolver(hydrolysis or text)
+            plan = resolver(expression)
         except (ReactionNotFound, ReactionCatalogUnavailable, ValueError) as error:
             if confirm_reaction and isinstance(error, ReactionAmbiguous) and error.choices:
                 raise
@@ -156,11 +169,18 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
             else:
                 annotation_issue = "请输入一条具有唯一 Rhea 映射的反应。"
         if confirm_reaction and not identifier and not supplied_structure and hydrolysis:
+            from .mcsa_reactions import resolve_verified_hydrolysis
+
+            try:
+                chemistry = resolve_verified_hydrolysis(hydrolysis)
+            except (OSError, ValueError, RuntimeError, KeyError, TypeError):
+                chemistry = None
+        if confirm_reaction and not identifier and not supplied_structure and hydrolysis and not chemistry:
             issue = f"{NO_REACTION_CONFIRMATION} {annotation_issue}"
             raise ReactionDetailsRequired(issue, [{"step": "reaction", "scope": "structure", "issue": issue,
                                                    "preserve_request": True, "equation": hydrolysis,
                                                    "channels": ["reaction_similarity", "ezhit"]}])
-        if confirm_reaction and not identifier and strict and not supplied_structure:
+        if confirm_reaction and not identifier and strict and not supplied_structure and not chemistry:
             raise ReactionNotFound(f"{NO_REACTION_CONFIRMATION} {annotation_issue}")
     if supplied_structure:
         chemistry = resolve_catalogued_query(supplied_structure)
@@ -249,6 +269,26 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
         reactants, products = chemistry["source_reaction_smiles"].split(">>", 1)
         structures = {"substrates": [structure_evidence(component) for component in reactants.split(".")],
                       "products": [structure_evidence(component) for component in products.split(".")]}
+    target_substrate = None
+    if chemistry and annotation_plan and (declared_name := re.search(r"以([^，。！？；,!?]+?)为目标底物", original_request or text)):
+        from .activity import chemical_record
+        from .chemistry import canonical_molecule
+        from .reactions import normalize
+        from .sources import QUERY_ONLY
+
+        requested_name = normalize(declared_name[1])
+        sides = step.get("rhea_participants") or [()]
+        matching = [part for part in sides[0] if part.get("chebi") and
+                    any(normalize(str(part.get(field, ""))) == requested_name for field in ("name", "label"))]
+        if len(matching) == 1:
+            try:
+                compound = chemical_record(matching[0]["chebi"], QUERY_ONLY if reaction_lookup_online else False)
+            except (OSError, ValueError, KeyError):
+                compound = None
+            if compound and (parsed := canonical_molecule(compound.get("smiles"))):
+                reactant_blocks = [canonical_molecule(part) for part in chemistry["source_reaction_smiles"].split(">>")[0].split(".")]
+                if parsed in reactant_blocks:
+                    target_substrate = parsed[0]
     return key, {**declared, "dynamic": not declared,
                  "requested_input": text, "reaction_record": row, "annotation_plan": annotation_plan,
                  "supplied_structure": bool(supplied_structure),
@@ -257,12 +297,13 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
                  "index_query": supplied_structure or (text if is_smiles else
                      chemistry["reaction_smiles"] if chemistry and chemistry.get("structure_source") else f"RHEA:{identifier}"),
                  "reaction_smiles": (chemistry or {}).get("source_reaction_smiles"),
-                 "reaction": {"input": text, "equation": step.get("equation") or hydrolysis, "rhea_direction": identifier,
+                 "reaction": {"input": text, "equation": step.get("equation") or (chemistry or {}).get("equation") or (expression if expression != text else None), "rhea_direction": identifier,
                               "rhea_masters": step.get("rhea", []), "ec": step.get("ec", []),
                               "smiles": (chemistry or {}).get("source_reaction_smiles"),
+                              **({"substrate_smiles": target_substrate} if target_substrate else {}),
                               "normalized_smiles": (chemistry or {}).get("reaction_smiles"),
-                              "direction": row.get("direction") if row else None, "structures": structures,
-                              "structure_issue": structure_issue, "source": step.get("rhea_url"),
+                              "direction": row.get("direction") if row else (chemistry or {}).get("direction"), "structures": structures,
+                              "structure_issue": structure_issue, "source": step.get("rhea_url") or (chemistry or {}).get("source"),
                               "structure_source": ("user_supplied" if supplied_structure or is_smiles else
                                                    chemistry.get("structure_source", "rhea") if chemistry else None),
                               "structure_sources": chemistry.get("sources", []) if chemistry else []}}
@@ -321,7 +362,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                          structure_review_required=False, supplied_structure=None, confirmation=None,
                          evaluate_properties=False, expression_host=None, weights=None, submitted_literature=None,
                          candidate_lookup_online=False, literature_lookup_online=False, reaction_lookup_online=False,
-                         checkpoints=None, step_references=()):
+                         checkpoints=None, step_references=(), original_request=None):
     """Return the evidence and R7 shortlist from the retrieval path used by `mine all`."""
     if reranker not in RERANKERS:
         raise ValueError("未知 R7 重排策略。")
@@ -350,7 +391,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         def resolve_input():
             return {"target": plan_agent_target(request, species, index, inventory, config, resolver, strict=strict,
                                                 confirm_reaction=confirm_reaction, supplied_structure=supplied_structure,
-                                                reaction_lookup_online=reaction_lookup_online)}
+                                                reaction_lookup_online=reaction_lookup_online, original_request=original_request)}
 
         planned = (checkpoints.reuse("resolved_reaction", resolve_input) if checkpoints is not None else resolve_input())["target"]
     except ValueError as error:
@@ -743,13 +784,14 @@ def score_new_reaction(args, library, library_path, library_hash, query, output,
     """Use the full-length scorer only for a new input with no verified run."""
     from .ezhit_remote import configured_profile, run_cci
     from .mining_ezhit_cache import reuse_full_scores
-    from .mining_ezhit_expansion import SCORE_FILES, locate_archive
+    from .mining_ezhit_expansion import SCORE_FILES, exact_reaction_archives, locate_archive
     from .sources import readable_archive
     from .screening_assets import ASSETS, REVISIONS
 
     signature = fingerprint(json.dumps([library_hash, query, REVISIONS, {asset.name: asset.sha256 for asset in ASSETS},
                                         "native_full_fp32_author_reaction_v1"], sort_keys=True))
-    bundle = getattr(args, "score_cache", AGENT_WORK / "ezhit_checkpoints") / signature
+    base = getattr(args, "score_cache", AGENT_WORK / "ezhit_checkpoints")
+    bundle = Path(os.environ.get("ENZYME_MINER_EZHIT_WRITE_ROOT", base)) / signature
     remote_result = bundle / "cci_result"
     marker = "resume_validation.json"
     manifest = bundle / "cci_job.json"
@@ -761,7 +803,8 @@ def score_new_reaction(args, library, library_path, library_hash, query, output,
                   or getattr(args, "search_only", False) and not managed)
 
     def complete_archive():
-        path = locate_archive(signature, remote_result)
+        previous = base / signature / "cci_result"
+        path = readable_archive([remote_result, previous], SCORE_FILES) or locate_archive(signature)
         if path and read_json(path / "status.json")["complete"]:
             return path
         if path == remote_result:
@@ -787,6 +830,15 @@ def score_new_reaction(args, library, library_path, library_hash, query, output,
 
     if (archive := complete_archive()) and (cache_only or not needs_publication(archive)):
         return reuse(archive)
+    if not (manifest.is_file() or (bundle / "status.json").is_file() or remote_result.is_dir()):
+        for path, archived_query in exact_reaction_archives(query, library_hash):
+            try:
+                result = reuse_full_scores(library, archived_query, output, path, {}, minimum,
+                                           expected_library_hash=library_hash, require_feature_versions=True)
+            except (OSError, ValueError, KeyError):
+                continue
+            return {**result, "reaction_input": query, "archived_reaction_input": archived_query,
+                    "device": read_json(path / "status.json")["config"]["device"]}
     if cache_only:
         return unavailable("缓存验收模式下未找到该反应与蛋白库的完整 EzHit 评分。")
     bundle.mkdir(parents=True, exist_ok=True)

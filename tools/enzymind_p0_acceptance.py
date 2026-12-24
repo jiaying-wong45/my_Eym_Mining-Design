@@ -9,7 +9,7 @@ from enzyme_miner.enzymind_experts import workbench_decision
 from enzyme_miner.enzymind_p0 import (build_p0_providers, ezhit_fusion, ezspecificity_inputs, launch_job, native_profile,
                                      read_config, with_substrate)
 from enzyme_miner.enzymind_p0_panels import a03_ezspec_panel, fixed_panels
-from enzyme_miner.enzymind_p0_report import (METHODS, MODELS, TRACK, candidate_family, candidate_scores, decision_rows,
+from enzyme_miner.enzymind_p0_report import (METHODS, MODELS, TRACK, candidate_family, decision_rows,
                                              decision_sets, display_values, family_counts, rows_csv)
 from enzyme_miner.enzymind_runtime import ExactScoreCache, RuntimeExperts
 from enzyme_miner.mining_ezhit_cache import reuse_full_scores
@@ -131,16 +131,17 @@ def historical_check(labels, sets, ranking):
     measured = {key for key, row in labels.items() if row["historic_status"] in {"detected", "not_detected"}}
     positives = {key: row["historic_family"] for key, row in labels.items() if row["historic_status"] == "detected"}
     counts = {name: {"measured": len(set(ids) & measured), "detected": len(set(ids) & positives.keys()),
-                     "families": sorted({positives[key] for key in set(ids) & positives.keys()})} for name, ids in sets.items()}
+                     "families": sorted({positives[key] for key in set(ids) & positives.keys() if positives[key]})} for name, ids in sets.items()}
     paths = {key: {"family": family, "outcome": "未检索到" if key not in sets["U"] else
                    "筛选后未进入决策池" if key not in sets["D"] else "分数不足未排名" if key not in ranking else
                    "已排名但未进入 Top-K" if key not in sets["T"] else "进入 Top-K"} for key, family in positives.items()}
     return counts, paths
 
 
-def verify_ui(at, mining, method):
+def verify_ui(at, mining, method, *, exports=None, refill_missing=True):
     import pandas as pd
     import streamlit as st
+    from enzyme_miner.enzymind_p0_report import reference_family_groups
 
     key = next((item.key for item in at.selectbox if (item.key or "").endswith("_decision_method")), None)
     if not key:
@@ -155,7 +156,7 @@ def verify_ui(at, mining, method):
     previous = read_json(artifact)
     if calculate := button(at, "计算当前方法"):
         calculate.click()
-    elif method == "V3" and (refill := button(at, "补算当前方法缺项")):
+    elif refill_missing and method == "V3" and (refill := button(at, "补算当前方法缺项")):
         config = read_config()
         profile = native_profile(config, "EZSpecificity")
         old = next((row for row in previous["model_requests"]["fixed"] if row["model"] == "EZSpecificity"), {})
@@ -179,8 +180,19 @@ def verify_ui(at, mining, method):
     decision = read_json(artifact)
     if method == "V3" and previous["rankings"].get("V6") != decision["rankings"].get("V6"):
         raise ValueError("Switching to V3 changed the saved V6 trajectory")
+    if method == "V3" and not refill_missing:
+        if any(previous[field] != decision[field] for field in ("candidate_ids", "k")):
+            raise ValueError("Switching to V3 changed the decision pool or Top-K")
+        adaptive = decision.get("trajectory_predictions", {}).get("adaptive", {})
+        fixed = decision.get("trajectory_predictions", {}).get("fixed", {})
+        for model in adaptive.keys() & fixed.keys():
+            for sequence_id in adaptive[model].keys() & fixed[model].keys():
+                first, second = adaptive[model][sequence_id], fixed[model][sequence_id]
+                if first.get("status") == second.get("status") == "ok" and first["score"] != second["score"]:
+                    raise ValueError(f"V6 and V3 received different native {model} scores for the same candidate")
     candidates = {row["sequence_id"]: row for row in mining["union"]}
-    expected = decision_rows(candidates, decision, method)
+    references = reference_family_groups(candidates, mining.get("reference_selection", {}))
+    expected = decision_rows(candidates, decision, method, reference_groups=references)
     tables = [frame.value for frame in at.dataframe if {"rank", "sequence_id", "rank_score"} <= set(frame.value.columns)]
     fname = f"decision_ranking_{method}.csv"
     old_download = "candidate_overall_ranking.json" in downloads
@@ -189,6 +201,11 @@ def verify_ui(at, mining, method):
     checks = len(tables) == 1 and downloads.get(fname) == rows_csv(expected) and old_download
     if checks:
         checks = bool(pd.DataFrame(expected).equals(tables[0]))
+    if exports and fname in downloads:
+        exports.mkdir(parents=True, exist_ok=True)
+        (exports / fname).write_text(downloads[fname], encoding="utf-8", newline="")
+        if old_download:
+            (exports / "candidate_overall_ranking.json").write_text(downloads["candidate_overall_ranking.json"], encoding="utf-8")
     return {"download": bool(checks), "original_download": old_download, "rows": len(expected),
             "reason": None if checks else "页面表格、候选名次或 CSV 与保存的排名不一致"}, decision
 
@@ -220,16 +237,20 @@ def open_cases(output):
     return cases
 
 
-def report_candidates(scenario, task, candidates, decision, labels, excluded=None):
+def report_candidates(scenario, task, candidates, decision, labels, excluded=None, *, reference_groups=None):
+    from enzyme_miner.enzymind_p0_report import model_details, reference_family_relation
+
     selected = set(decision.get("candidate_ids", ()))
     ranks = {method: {key: rank for rank, key in enumerate(order, 1)} for method, order in decision.get("rankings", {}).items()}
     for key, candidate in candidates.items():
+        family = candidate_family(candidate)
         row = {"scenario": scenario, "task_id": task, "sequence_id": key, **display_values(candidate),
-               **candidate_family(candidate), "decision_pool": key in selected, "exclusion": (excluded or {}).get(key, ""),
+               **family, "reference_family_relation": reference_family_relation(family, reference_groups),
+               "decision_pool": key in selected, "exclusion": (excluded or {}).get(key, ""),
                **{f"{method}_rank": ranks.get(method, {}).get(key) for method in METHODS},
                **labels.get(key, {"historic_family": "", "historic_status": ""})}
         for track, method in (("fixed", "V3"), ("adaptive", "V6")):
-            for name, data in candidate_scores(decision, method, key).items():
+            for name, data in model_details(decision, method, key, eligible=key in selected):
                 for field in ("score", "unit", "source", "reason"):
                     row[f"{track}_{name}_{field}"] = data.get(field)
         yield row
@@ -254,11 +275,9 @@ def panel_summary(decision):
 
 
 def failure_summary(row):
-    reasons = {"missing_exact_enzyme_substrate_complex": "缺少匹配序列与底物的复合物",
-               "missing_sequence_features": "缺少序列特征", "missing_structure_or_protein_features": "缺少结构或蛋白特征",
-               "missing_reaction_features": "缺少该有向反应的特征", "unsupported_sequence": "原版模型不支持该序列",
-               "native_job_pending_or_failed": "CCI 原版任务未生成结果", "native_minimum_two_complexes": "原版入口至少需两个复合物"}
-    return "、".join(f"{reasons.get(reason, reason)} {number} 条" for reason, number in row.get("failure_reasons", {}).items())
+    from enzyme_miner.enzymind_p0_report import reason_label
+
+    return "、".join(f"{reason_label(reason)} {number} 条" for reason, number in row.get("failure_reasons", {}).items())
 
 
 def format_family(summary):

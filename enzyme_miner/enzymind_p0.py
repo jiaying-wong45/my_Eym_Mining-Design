@@ -5,12 +5,14 @@ from functools import cache, partial
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
 from .checkpoints import input_signature
 from .chemistry import canonical_molecule
-from .enzymind_runtime import ExactScoreCache, ModelIdentity, ModelProvider, make_response, reaction_identity
+from .enzymind_runtime import (ExactScoreCache, ModelBatch, ModelIdentity, ModelProvider, make_request, make_response,
+                               reaction_identity, validate_response)
 from .ezhit_full_worker import ASSETS
 from .ezhit_remote import configured_profile, prepare_cci_manifest
 from .mining_ranking import load_ezhit_scores
@@ -31,8 +33,16 @@ IDENTITIES = {
 
 
 def read_config():
-    path = Path(os.environ.get("ENZYME_MINER_P0_CONFIG", P0_ROOT / "resources/runtime.json"))
-    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    if configured := os.environ.get("ENZYME_MINER_P0_CONFIG"):
+        path = Path(configured)
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    path = P0_ROOT / "resources/runtime.json"
+    config = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    overlay = P0_ROOT / "open_resources/runtime.json"
+    if overlay.is_file():
+        for model, options in json.loads(overlay.read_text(encoding="utf-8")).items():
+            config[model] = {**config.get(model, {}), **options}
+    return config
 
 
 def score_cache(default=None):
@@ -66,7 +76,14 @@ def failure(request, reason):
 
 def native_profile(config, model):
     try:
-        return config[model] if config[model].get("remote_python") or config[model].get("local_python") else None
+        profile = config[model]
+        if not (profile.get("remote_python") or profile.get("local_python")):
+            return None
+        if model == "EZSpecificity" and profile.get("prepared_roots"):
+            discovered = [(marker.parent.resolve().relative_to(ROOT).as_posix())
+                          for root in profile["prepared_roots"] for marker in sorted((ROOT / root).glob("*/prepared_inputs.json"))]
+            profile = {**profile, "prepared_bundles": list(dict.fromkeys([*profile.get("prepared_bundles", ()), *discovered]))}
+        return profile
     except KeyError:
         return None
 
@@ -76,18 +93,21 @@ def ezspecificity_inputs(request, profile):
     sequences = {row["sequence"] for row in request["candidates"]}
     for name in profile.get("prepared_bundles", ()):
         bundle = ROOT / name
-        with (bundle / "Enzymes.csv").open(newline="", encoding="utf-8-sig") as stream:
-            enzymes = [row["Protein sequence"] for row in csv.DictReader(stream)]
-        with (bundle / "Substrates.csv").open(newline="", encoding="utf-8-sig") as stream:
-            substrates = [canonical_molecule(row["Substrate_SMILES"]) for row in csv.DictReader(stream)]
-        with (bundle / "testing_datas.csv").open(newline="", encoding="utf-8-sig") as stream:
-            docks = {int(row["Dock Index"]) for row in csv.DictReader(stream)
-                     if (substrate := substrates[int(row["Substrate Index"])]) and substrate[0] == target
-                     and enzymes[int(row["Enzyme Index"])] in sequences}
+        marker = bundle / "prepared_inputs.json"
+        try:
+            names = json.loads(marker.read_text(encoding="utf-8"))["files"]
+            with (bundle / "Enzymes.csv").open(newline="", encoding="utf-8-sig") as stream:
+                enzymes = [row["Protein sequence"] for row in csv.DictReader(stream)]
+            with (bundle / "Substrates.csv").open(newline="", encoding="utf-8-sig") as stream:
+                substrates = [canonical_molecule(row["Substrate_SMILES"]) for row in csv.DictReader(stream)]
+            with (bundle / "testing_datas.csv").open(newline="", encoding="utf-8-sig") as stream:
+                docks = {int(row["Dock Index"]) for row in csv.DictReader(stream)
+                         if (substrate := substrates[int(row["Substrate Index"])]) and substrate[0] == target
+                         and enzymes[int(row["Enzyme Index"])] in sequences}
+        except (OSError, ValueError, KeyError, IndexError):
+            continue
         if not docks:
             continue
-        marker = bundle / "prepared_inputs.json"
-        names = json.loads(marker.read_text(encoding="utf-8"))["files"]
         paths = [marker, *(bundle / entry for entry in names)]
         for dock in sorted(docks):
             paths.extend((bundle / "Structure" / folder / f"{dock}.{suffix}") for folder, suffix in
@@ -95,7 +115,28 @@ def ezspecificity_inputs(request, profile):
         yield bundle, [path for path in paths if path.is_file()]
 
 
-def prepare_native_job(request, profile, folder):
+def exact_complexes(request, profile):
+    substrate = request["reaction"].get("substrate_smiles")
+    if not substrate or not profile.get("complex_manifest"):
+        return []
+    candidates = {row["sequence"] for row in request["candidates"]}
+    manifest = ROOT / profile["complex_manifest"]
+    if not manifest.is_file():
+        return []
+    pairs = []
+    with manifest.open(newline="", encoding="utf-8-sig") as stream:
+        for row in csv.DictReader(stream):
+            if row["structure_sequence"] not in candidates:
+                continue
+            canonical = canonical_molecule(row["structure_smiles"])
+            path = (manifest.parent / row["complex_pdb"]).resolve()
+            if (canonical and canonical[0] == substrate and path.is_relative_to(ROOT) and path.is_file()
+                    and digest(path) == row["complex_sha256"]):
+                pairs.append((row, path))
+    return pairs
+
+
+def prepare_native_job(request, profile, folder, *, context=None):
     """Freeze code, request and feature files for the project's two device routes."""
     manifest = folder / "cci_job.json"
     if manifest.is_file():
@@ -107,7 +148,7 @@ def prepare_native_job(request, profile, folder):
     write_json(request_path, request)
     frozen_path = folder / "worker_source"
     sources = [ROOT / "tools" / name for name in ("enzymind_p0_worker.py", "enzymind_catpred_worker.py", "enzymind_cage_worker.py",
-                                                 "enzymind_ezspec_worker.py")]
+                                                 "enzymind_ezspec_worker.py", "enzymind_cage_open.py")]
     inputs = [relative(request_path)]
     for path in sources:
         copy = frozen_path / "tools" / path.name
@@ -141,15 +182,57 @@ def prepare_native_job(request, profile, folder):
         for bundle, files in ezspecificity_inputs(request, profile):
             features.extend(("--ezspecificity-bundle", relative(bundle)))
             inputs.extend(relative(path) for path in files)
+        if pairs := exact_complexes(request, profile):
+            staged = folder / "complex_inputs.csv"
+            fields = ("complex_pdb", "complex_sha256", "structure_sequence", "structure_smiles")
+            with staged.open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=fields)
+                writer.writeheader()
+                for row, path in pairs:
+                    writer.writerow({**{name: row[name] for name in fields if name != "complex_pdb"},
+                                     "complex_pdb": Path(os.path.relpath(path, folder)).as_posix()})
+                    inputs.append(relative(path))
+            inputs.append(relative(staged))
+            features.extend(("--complexes", relative(staged)))
+            if profile.get("complex_adapter"):
+                adapter = ROOT / profile["complex_adapter"]
+                inputs.append(relative(adapter))
+                features.extend(("--ezspecificity-adapter", relative(adapter)))
+    if request["model"]["name"] == "EnzymeCAGE" and profile.get("prepare_missing"):
+        context = context or {}
+        selections = {}
+        for candidate in request["candidates"]:
+            key = candidate["sequence_id"]
+            values = context.get(key, {})
+            aliases = [name.removeprefix("UniRef90_").removeprefix("UniRef50_") for name in
+                       [values.get("accession") or "", *values.get("accessions", ())]]
+            aliases = list(dict.fromkeys(name for name in aliases if re.fullmatch(r"[A-Z][0-9][A-Z0-9]{3}[0-9](?:[A-Z0-9]{4})?", name)))
+            coordinates = []
+            for name in aliases:
+                coordinates.extend(sorted((ROOT / "data/raw").glob(f"AF-{name}-*-model_v*.pdb"), reverse=True)[:1])
+            selections[key] = {"accessions": aliases, "structures": [relative(path) for path in coordinates]}
+            inputs.extend(relative(path) for path in coordinates)
+        manifest_path = folder / "cage_candidates.json"
+        write_json(manifest_path, selections)
+        inputs.append(relative(manifest_path))
+        features.extend(("--cage-candidates", relative(manifest_path)))
     base = ["-u", "-m", "tools.enzymind_p0_worker", "--request", relative(request_path), "--out", relative(output), *features]
-    spec = {"inputs": inputs, "output": relative(output),
+    def device_args(device):
+        arguments = list(profile.get(device + "_args", ()))
+        if request["model"]["name"] == "CatPred":
+            for setting, flag in (("esm_cache", "--esm-cache"), ("generated_features", "--catpred-feature-cache")):
+                if value := profile.get(setting, {}).get(device):
+                    arguments.extend((flag, value))
+        return arguments
+
+    spec = {"inputs": list(dict.fromkeys(inputs)), "output": relative(output), "p0_resource_signature": resource_signature(profile),
             "remote": ["env", f"PYTHONPATH={relative(frozen_path)}", profile.get("remote_python", "python"), *base,
-                       "--device", "cuda", *profile.get("common_args", []), *profile.get("remote_args", [])],
+                       "--device", "cuda", *profile.get("common_args", []), *device_args("remote")],
             "local": [profile.get("local_python", sys.executable), *base, "--device", "cpu",
-                      *profile.get("common_args", []), *profile.get("local_args", [])],
+                      *profile.get("common_args", []), *device_args("local")],
             "publish": {"directory": relative(folder) + "/published", "files": ["receipt.json", "response.json"]}}
-    if request["model"]["name"] == "EZSpecificity":
-        spec["resume_remote"] = True
+    spec["resume_remote"] = True
+    spec["native_stop"] = True
     write_json(manifest, spec)
     return manifest
 
@@ -180,24 +263,81 @@ def launch_job(manifest, *, emit=None, cpu_after_notice=False):
     return child.returncode
 
 
-def launch_native(request, profile, workspace, emit=None):
+def resource_signature(profile):
+    files = [ROOT / path / "prepared_inputs.json" for path in profile.get("prepared_bundles", ())]
+    if features := profile.get("features"):
+        files.append(ROOT / features)
+    if complex_file := profile.get("complex_manifest"):
+        files.append(ROOT / complex_file)
+    return input_signature([profile, {path.as_posix(): digest(path) for path in files if path.is_file()}])
+
+
+def native_outputs(request, workspace):
+    root = workspace / request["model"]["name"]
+    for response in sorted(root.glob("*/result/response.json")):
+        folder = response.parent.parent
+        try:
+            original = json.loads((folder / "request.json").read_text(encoding="utf-8"))
+            if original["model"] != request["model"] or original["reaction"] != request["reaction"]:
+                continue
+            receipt = json.loads((response.parent / "receipt.json").read_text(encoding="utf-8"))
+            if receipt["request_id"] != original["request_id"] or receipt["response_sha256"] != digest(response):
+                continue
+            results = validate_response(original, json.loads(response.read_text(encoding="utf-8")), source="live")
+            spec = json.loads((folder / "cci_job.json").read_text(encoding="utf-8"))
+        except (OSError, KeyError, ValueError, TypeError):
+            continue
+        yield results, spec.get("p0_resource_signature")
+
+
+def launch_native(request, profile, workspace, emit=None, retry_missing=False, context=None):
     if profile is None:
         reason = ("missing_exact_enzyme_substrate_complex" if request["model"]["name"] == "EZSpecificity"
                   else "native_runtime_not_configured")
         return failure(request, reason)
-    if request["model"]["name"] == "EZSpecificity" and profile.get("prepared_bundles") and not tuple(ezspecificity_inputs(request, profile)):
+    if (request["model"]["name"] == "EZSpecificity" and profile.get("prepared_bundles")
+            and not tuple(ezspecificity_inputs(request, profile)) and not exact_complexes(request, profile)):
         return failure(request, "missing_exact_enzyme_substrate_complex")
-    folder = workspace / request["model"]["name"] / request["request_id"][:24]
+    signature = resource_signature(profile)
+    ids = {row["sequence_id"] for row in request["candidates"]}
+    found, absent = {}, {}
+    for outcomes, available_assets in native_outputs(request, workspace):
+        for key in ids & outcomes.keys():
+            item = outcomes[key]
+            if item["status"] == "ok":
+                found[key] = item["score"]
+            elif signature == available_assets and not retry_missing:
+                absent[key] = item["reason"]
+    missing = ids - found.keys() - absent.keys()
+    if not missing:
+        return ModelBatch(make_response(request, found, source="live", failures={key: absent[key] for key in ids - found.keys()}), frozenset(), 0)
+    exact = make_request(ModelIdentity(**request["model"]), request["reaction"],
+                         [row for row in request["candidates"] if row["sequence_id"] in missing])
+    root = workspace / request["model"]["name"]
+    folder = root / exact["request_id"][:24]
+    if (folder / "cci_job.json").is_file() and (folder / "result/response.json").is_file():
+        # Preserve the prior receipt. A changed resource set gets a job for the unresolved subset only.
+        attempts = sorted(root.glob(exact["request_id"][:24] + "-*"))
+        suffix = f"{signature[:8]}-{len(attempts) + 1}" if retry_missing else signature[:8]
+        folder = root / (exact["request_id"][:24] + "-" + suffix)
     response = folder / "result/response.json"
-    if not response.is_file():
-        manifest = prepare_native_job(request, profile, folder)
+    existing = response.is_file()
+    if not existing:
+        manifest = prepare_native_job(exact, profile, folder, context=context)
         launch_job(manifest, emit=emit)
-    if not response.is_file():
-        return failure(request, "native_job_pending_or_failed")
-    receipt = json.loads((response.parent / "receipt.json").read_text(encoding="utf-8"))
-    if receipt["request_id"] != request["request_id"] or receipt["response_sha256"] != digest(response):
-        raise ValueError("Native scoring receipt differs from the requested batch")
-    return json.loads(response.read_text(encoding="utf-8"))
+    fresh = frozenset()
+    if response.is_file():
+        receipt = json.loads((response.parent / "receipt.json").read_text(encoding="utf-8"))
+        if receipt["request_id"] != exact["request_id"] or receipt["response_sha256"] != digest(response):
+            raise ValueError("Native scoring receipt differs from the requested batch")
+        outcomes = validate_response(exact, json.loads(response.read_text(encoding="utf-8")), source="live")
+        new = {key: item["score"] for key, item in outcomes.items() if item["status"] == "ok"}
+        found.update(new)
+        absent.update({key: item["reason"] for key, item in outcomes.items() if item["status"] != "ok"})
+        if not existing:
+            fresh = frozenset(new)
+    failures = {key: absent.get(key, "native_job_pending_or_failed") for key in ids - found.keys()}
+    return ModelBatch(make_response(request, found, source="live", failures=failures), fresh, 0 if existing else len(missing))
 
 
 def ezhit_fusion(bundle, smiles):
@@ -246,7 +386,7 @@ def launch_ezhit(request, workspace, prepared=(), emit=None):
     return make_response(request, found, source="live", failures=dict.fromkeys(ids - found.keys(), "ezhit_live_score_unavailable"))
 
 
-def build_p0_providers(mining, score_file, workspace, *, config=None, prepared_ezhit=(), allow_archive=True, emit=None):
+def build_p0_providers(mining, score_file, workspace, *, config=None, prepared_ezhit=(), allow_archive=True, emit=None, retry_missing=False):
     """Register the same native workers for fixed panels and production candidates."""
     config = read_config() if config is None else config
     channel = mining.get("channels", {}).get("ezhit", {})
@@ -278,12 +418,15 @@ def build_p0_providers(mining, score_file, workspace, *, config=None, prepared_e
     for model in ("CatPred", "EnzymeCAGE", "EZSpecificity"):
         profile = native_profile(config, model)
         identity = IDENTITIES.get(model)
+        if identity and (recipe := (profile or {}).get("feature_revision")):
+            identity = ModelIdentity(model, f"{identity.revision}-{recipe}", identity.artifact_sha256, identity.endpoint, identity.unit)
         if identity is None:
             from .enzymind_ezspecificity import IDENTITY as base_identity
 
             artifact = (profile or {}).get("artifact_sha256", base_identity.artifact_sha256)
             prepared = (profile or {}).get("prepared_bundles", ())
-            receipt_sha = input_signature([digest(ROOT / name / "prepared_inputs.json") for name in prepared])[:16] if prepared else "native"
+            receipts = [digest(marker) for name in prepared if (marker := ROOT / name / "prepared_inputs.json").is_file()]
+            receipt_sha = input_signature(receipts)[:16] if receipts else "native"
             identity = ModelIdentity(model, "official-logit-complex-v1-" + receipt_sha, artifact, "substrate_match", "model_score")
         old = archive.get(model)
         lookup = None
@@ -295,7 +438,9 @@ def build_p0_providers(mining, score_file, workspace, *, config=None, prepared_e
                 original = make_request(previous.identity, request["reaction"], request["candidates"])
                 rows = validate_response(original, previous.run(original), source="archive")
                 return make_response(request, {key: row["score"] for key, row in rows.items() if row["status"] == "ok"}, source="archive")
-        providers[model] = ModelProvider(identity, partial(launch_native, profile=profile, workspace=workspace, emit=emit),
+        providers[model] = ModelProvider(identity, partial(launch_native, profile=profile, workspace=workspace, emit=emit,
+                                                          retry_missing=retry_missing,
+                                                          context={row["sequence_id"]: row for row in mining.get("union", ())} if model == "EnzymeCAGE" else None),
                                         batch_size=int((profile or {}).get("batch_size", 32)), lookup=lookup)
     return providers
 
@@ -314,6 +459,6 @@ def workbench_p0_decision(mining, method, *, emit=None, previous=None, refill_mi
         track = TRACK[method]
         previous = {key: value for key, value in previous.items() if key != track}
         previous["rankings"] = {name: ranking for name, ranking in previous["rankings"].items() if TRACK[name] != track}
-    providers = build_p0_providers(prepared, score_file, run_root / "native", emit=emit)
+    providers = build_p0_providers(prepared, score_file, run_root / "native", emit=emit, retry_missing=refill_missing)
     return workbench_decision(prepared, score_file, model_providers=providers, score_cache=score_cache(run_root / "scores.sqlite3"),
                               candidate_ids=specification["candidate_ids"], method=method, previous=previous)

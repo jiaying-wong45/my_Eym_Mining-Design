@@ -1,0 +1,22 @@
+{
+  "request": "有哪些酶可以把木二糖水解成木糖？",
+  "actions": [
+    "submitted_original_text_in_app"
+  ],
+  "task_id": 2,
+  "state": "waiting",
+  "issue": null,
+  "pending": [
+    {
+      "step": "reaction",
+      "scope": "structure",
+      "issue": "没有匹配到可确认的反应。请核对化合物全称、立体构型，并补齐辅酶等参与物，也可填写有向 Rhea 编号或完整反应 SMILES。 Rhea 快照未匹配到该反应。请核对底物、产物及立体构型，也可使用 ChEBI 编号。 别名「d-xylose」对应多个化合物，请填写标准全称或 ChEBI 编号。",
+      "preserve_request": true,
+      "equation": "木二糖 + H2O -> 木糖",
+      "channels": [
+        "reaction_similarity",
+        "ezhit"
+      ]
+    }
+  ]
+}
