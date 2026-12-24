@@ -2,6 +2,7 @@
 
 from collections import Counter
 from itertools import islice
+from math import isfinite
 
 from .benchmarks import fingerprint
 from .checkpoints import Checkpoints, input_signature
@@ -94,22 +95,41 @@ def literature_sequence_ids(step, species):
 
 
 def complete_cascade_structures(detail, rows, examples, *, online=False, work=None, progress=None):
-    """Fill the gaps introduced by a new step, new candidates, or a missing reference."""
-    from .mining_evaluation import compare_candidate_structures
-    from .structures import STRUCTURE_POLICY_VERSION, full_length_structure_score
+    """Recheck all unresolved structures in saved steps, preserving completed alignments."""
+    from .mining_evaluation import STRUCTURE_FIELDS, compare_candidate_structures
+    from .structures import STRUCTURE_POLICY_VERSION, independent_structure_score
+
+    def completed_alignment(row):
+        alignment = row.get("structure_alignment") or {}
+        if not alignment.get("reference_accession"):
+            return False
+        metrics = (alignment.get(key) for key in ("tm_score", "reference_coverage", "candidate_coverage"))
+        return all(isinstance(value, (int, float)) and isfinite(value) and 0 <= value <= 1 for value in metrics)
 
     previous = detail.get("structure_search") or {}
     without_reference = previous.get("status") in {None, "no_reference", "no_reference_structure", "aligner_unavailable", "failed"}
-    retry_missing = without_reference and (previous.get("policy_version") != STRUCTURE_POLICY_VERSION
-                                           or "cascade_reused_from" in detail)
-    targets = [dict(row) for row in rows if row.get("sequence") and (
-        not row.get("structure_status") or row["structure_status"] == "not_aligned"
-        or retry_missing and not row.get("structure_alignment"))]
+    reused_step = "cascade_reused_from" in detail or "cascade_refreshed_from" in detail
+    retry_missing = reused_step or (without_reference and previous.get("policy_version") != STRUCTURE_POLICY_VERSION)
+    targets = [dict(row) for row in rows if row.get("sequence") and not completed_alignment(row)
+               and not (row.get("structure_status") == "reference" and row.get("coordinate_source"))
+               and (retry_missing or row.get("structure_alignment") or row.get("structure_status") in {None, "not_aligned"})]
     if not targets:
         return detail, rows
 
     try:
-        evidence = compare_candidate_structures(targets, examples, online=online, checkpoints=work, progress=progress)
+        identity = input_signature([STRUCTURE_POLICY_VERSION, online, examples, targets]) if work is not None else None
+        saved = work.load("structure_pass", identity=identity) if work is not None else None
+        if saved is None:
+            evidence = compare_candidate_structures(targets, examples, online=online, checkpoints=work, progress=progress)
+            if work is not None:
+                values = [{key: row[key] for key in STRUCTURE_FIELDS if key in row} for row in targets]
+                work.save("structure_pass", {"evidence": evidence, "rows": values}, identity=identity)
+        else:
+            evidence = saved["evidence"]
+            for row, fields in zip(targets, saved["rows"], strict=True):
+                for key in STRUCTURE_FIELDS:
+                    row.pop(key, None)
+                row.update(fields)
     except (OSError, ValueError, TypeError, KeyError) as error:
         evidence = {"status": "failed", "reason": str(error)}
         for row in targets:
@@ -117,11 +137,12 @@ def complete_cascade_structures(detail, rows, examples, *, online=False, work=No
     updated = {fingerprint(row["sequence"]): row for row in targets}
     rows = [updated.get(fingerprint(row["sequence"]), row) if row.get("sequence") else row for row in rows]
     status = Counter(row.get("structure_status") or "not_aligned" for row in rows)
-    had_alignments = any(row.get("structure_alignment") for row in rows)
+    had_alignments = any(completed_alignment(row) for row in rows)
     evidence.update(statuses=dict(status), candidates=len(rows), candidates_with_coordinates=sum(
         bool(row.get("coordinate_source") or row.get("structure_alignment")) for row in rows),
-        compared_count=sum(bool(row.get("structure_alignment")) for row in rows),
-        independent_alignments=sum(full_length_structure_score(row.get("structure_alignment")) is not None for row in rows))
+        compared_count=sum(completed_alignment(row) for row in rows),
+        independent_alignments=sum(completed_alignment(row) and independent_structure_score(row["structure_alignment"]) is not None
+                                   for row in rows))
     if previous.get("references"):
         known = {item["accession"]: item for item in previous["references"]}
         known.update((item["accession"], item) for item in evidence.get("references", ()))
@@ -135,7 +156,10 @@ def complete_cascade_structures(detail, rows, examples, *, online=False, work=No
     attempt_status = evidence["status"]
     if not without_reference and had_alignments and attempt_status != "ok":
         evidence["status"] = previous["status"]
-    evidence["latest_attempt"] = {"candidates": len(targets), "status": attempt_status, "lookup_online": online}
+    evidence["latest_attempt"] = {"candidates": len(targets), "completed": len(targets) if attempt_status != "failed" else 0,
+                                 "compared": sum(completed_alignment(row) for row in targets),
+                                 "outcomes": dict(Counter(row.get("structure_status") for row in targets)),
+                                 "status": attempt_status, "lookup_online": online}
     return {**detail, "structure_search": {**previous, **evidence}}, rows
 
 

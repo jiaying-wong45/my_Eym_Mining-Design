@@ -119,14 +119,17 @@ class CascadeAnalysisTests(unittest.TestCase):
 
     def test_structure_refresh_checks_new_candidates_and_keeps_saved_alignments(self):
         existing = {"accession": "old", "sequence": "ACDE", "structure_status": "eligible",
-                    "structure_alignment": {"tm_score": 0.9}, "performance": {"kcat": 5}}
+                    "structure_alignment": {"tm_score": 0.9, "reference_accession": "old-reference",
+                                            "reference_coverage": 0.9, "candidate_coverage": 0.8},
+                    "performance": {"kcat": 5}}
         added = {"accession": "new", "sequence": "FGHI", "structure_status": "not_aligned", "performance": {"kcat": 8}}
         detail = {"structure_search": {"status": "ok", "references": [{"accession": "old-reference"}]}}
 
         def compare(rows, *_args, **_options):
             row, = rows
             self.assertEqual(row["accession"], "new")
-            row.update(structure_status="eligible", structure_alignment={"tm_score": 0.85})
+            row.update(structure_status="eligible", structure_alignment={"tm_score": 0.85,
+                        "reference_accession": "new-reference", "reference_coverage": 0.85, "candidate_coverage": 0.8})
             return {"status": "ok", "references": [{"accession": "new-reference"}]}
 
         with patch("enzyme_miner.mining_evaluation.compare_candidate_structures", side_effect=compare):
@@ -143,6 +146,31 @@ class CascadeAnalysisTests(unittest.TestCase):
         self.assertEqual(result["structure_search"]["latest_attempt"]["status"], "failed")
         self.assertEqual(rows[0], existing)
         self.assertEqual(rows[1]["performance"], added["performance"])
+
+    def test_reused_step_rechecks_missing_coordinates_and_failed_alignments(self):
+        rows = [{"accession": accession, "sequence": sequence, "structure_status": status}
+                for accession, sequence, status in (("missing", "ACDE", "no_structure"),
+                                                     ("failed", "FGHI", "alignment_failed"),
+                                                     ("reference", "KLMN", "reference"))]
+        rows[2]["coordinate_source"] = {"id": "known-reference"}
+        rows.append({"accession": "completed", "sequence": "PQRS", "structure_status": "eligible",
+                     "structure_alignment": {"tm_score": 0.9, "reference_accession": "reference",
+                                             "reference_coverage": 0.8, "candidate_coverage": 0.85}})
+        rows.append({"accession": "incomplete", "sequence": "TVWY", "structure_status": "eligible",
+                     "structure_alignment": {"tm_score": 0.7}})
+        detail = {"cascade_reused_from": 83, "structure_search": {"status": "ok", "policy_version": 2}}
+        with (TemporaryDirectory() as directory,
+              patch("enzyme_miner.mining_evaluation.compare_candidate_structures", return_value={"status": "ok"}) as compare):
+            work = Checkpoints(Path(directory))
+            refreshed, after = complete_cascade_structures(detail, rows, [], online=True, work=work)
+            resumed, resumed_rows = complete_cascade_structures(detail, rows, [], online=True, work=work)
+            compare.assert_called_once()
+        self.assertEqual((refreshed, after), (resumed, resumed_rows))
+        self.assertEqual([row["accession"] for row in compare.call_args.args[0]], ["missing", "failed", "incomplete"])
+        self.assertEqual(refreshed["structure_search"]["latest_attempt"]["completed"], 3)
+        self.assertEqual(refreshed["structure_search"]["latest_attempt"]["outcomes"],
+                         {"no_structure": 1, "alignment_failed": 1, "eligible": 1})
+        self.assertEqual(after[2:4], rows[2:4])
 
     def test_confirmed_steps_run_and_are_reused_while_another_step_waits(self):
         equations = ("alpha -> beta", "beta + NADH -> gamma + NAD(+)", "beta + NAD(+) -> alpha + NADH")

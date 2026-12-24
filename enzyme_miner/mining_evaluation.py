@@ -12,7 +12,9 @@ from .pipeline import performance_order, score, weights_valid
 from .residues import prepare_sites, sites_by_reference
 from .seeds import submitted_sequence
 from .sources import QUERY_ONLY
-from .structures import STRUCTURE_POLICY_VERSION, StructureSearch, full_length_structure_score, structure_priority
+from .structures import (
+    STRUCTURE_POLICY_VERSION, StructureSearch, full_length_structure_score, independent_structure_score, structure_priority,
+)
 
 PROPERTIES = ("kcat", "tm", "solubility")
 STRUCTURE_FIELDS = ("structure_status", "structure_alignment", "coordinate_source", "structure_lookup", "modeling_status")
@@ -181,6 +183,7 @@ def compare_candidate_structures(rows, examples, *, online=False, checkpoints=No
         candidates.append({"accession": row["accession"], "name": row.get("name") or row["accession"],
                            "sequence": row["sequence"], "evidence": row["evidence"], "reviewed": reviewed,
                            "exact_reaction_annotation": exact, "opposite_direction_only": opposite,
+                           "prior_coordinate_source": row.get("coordinate_source"),
                            "source": source, "taxonomy_id": next(iter(values(row.get("taxonomy_id"))), None),
                            "pdb": list(dict.fromkeys(ref for record in (row, *records) for ref in values(record.get("pdb")))),
                            "alphafold": list(dict.fromkeys(accessions))})
@@ -203,7 +206,7 @@ def compare_candidate_structures(rows, examples, *, online=False, checkpoints=No
                 row.pop(field, None)
     summary = {**structural, "policy_version": STRUCTURE_POLICY_VERSION}
     summary["compared_count"] = sum(bool(row.get("structure_alignment")) for row in rows)
-    summary["independent_alignments"] = sum(full_length_structure_score(row.get("structure_alignment")) is not None
+    summary["independent_alignments"] = sum(independent_structure_score(row.get("structure_alignment")) is not None
                                             for row in rows)
     return summary
 

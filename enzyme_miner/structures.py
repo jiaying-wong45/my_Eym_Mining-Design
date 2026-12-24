@@ -702,6 +702,12 @@ def full_length_structure_score(alignment):
     return min(score * fraction for score, fraction in zip(scores, fractions, strict=True))
 
 
+def independent_structure_score(alignment):
+    if alignment and not (alignment.get("shared_template") or alignment.get("template_dependent")):
+        return full_length_structure_score(alignment)
+    return None
+
+
 def parse_detailed_alignment(output, ref_length, candidate_length):
     scores = re.findall(r"^TM-score=\s*([\d.]+)", output, re.MULTILINE)
     fit = re.search(r"^Aligned length=\s*(\d+), RMSD=\s*([\d.]+)", output, re.MULTILINE)
@@ -880,13 +886,19 @@ class StructureSearch:
                 discovery = {} if references else None
                 mode = False if local_only else self.sync
                 attempts = []
+                sequence = protein["sequence"]
+                prior = protein.get("prior_coordinate_source")
+                archived = structure_cache.load_model(sequence, prior) if prior else None
+                if archived and not archived.source.get("partial") and not archived.source.get("template_dependent"):
+                    attempts.append({"source": "已核验坐标缓存", "id": prior.get("id"), "status": "matched"})
+                    return archived, discovery, {"online": bool(mode), "attempts": attempts}
                 try:
                     model = find_coordinates(protein, mode, reference_sources=discovery, attempts=attempts,
                                              **({"search_sequence": True} if search_sequence else {}))
                 except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
                     model = None
                     attempts.append({"source": "structure_lookup", "status": "source_unavailable", "reason": str(error)})
-                return model, discovery, {"online": bool(mode), "attempts": attempts}
+                return model or archived, discovery, {"online": bool(mode), "attempts": attempts}
 
             with ThreadPoolExecutor(max_workers=8) as pool:
                 futures = {key: pool.submit(lookup, row) for key, row in jobs.items()}
