@@ -1,0 +1,82 @@
+{
+  "request_id": "c24033fb12d1cce16617e646e83a022ccd68db4d31dcd7996bbf10d3d7d5c4d3",
+  "device": "cuda",
+  "requested": 9,
+  "scored": 9,
+  "inputs": [
+    {
+      "sequence_id": "34b0bb9af03740636ba36144c830bf7b9020e609f670d4f3c6e486755162b2e4",
+      "sha256": "9acb50ec7bce9648c23a2e907bd8e7f705d15652e17cf1127d4d558c473a3855",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "3ea0206b9a1d55325b272951695e6e3505f83ff6bc9baa896b19b0a6fd7e4f3b",
+      "sha256": "d535a680a8984c9c3164dbd0d31f0a0d53bd31bec9dc112980c01eac79746402",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "445f57dd725245695833eeb95e471e4f76750f8af40685fd5c23b4baf0ac94e2",
+      "sha256": "0c8522d336931e14e8b9a92b1e704bfc99d2947ac71b556122f57899cb98a5bd",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "4ad084d846c6050314e72c50b29d6db0284015ea1b77f2cdd5eb697901fe3cd8",
+      "sha256": "d11d02ff672de2ebe382be76e02dfc0a6bc6ed43f8bdbf50d24ce6da8c0626d8",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "95abe1f189e0e15eba7a96cd04acfaa8cb33710bf2d37c0c1f1c85cd1d44ff90",
+      "sha256": "dc3440896a3eb4f1471842e78ea51196240dd969774068556f92e9cba9a149cd",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+      "sha256": "80ddbe94dac19b9f5adb433302d3fa1d855dd871776b76d6be5ed2ed334ee2c4",
+      "mode": "exact_esm2_features"
+    },
+    {
+      "sequence_id": "b45bf3ea9a5906ef0758265159bc7dccc4a825b6f929d0c49ebe59047fcb02eb",
+      "sha256": "5225d6adaa5d938c6b092a6984775064e530e798210816bbbe8e55c9db026075",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+      "sha256": "023bb0f669538be32f8c3a0c32d8c2b783776dba6ec875f84a32f9d906b99a41",
+      "mode": "exact_esm2_features"
+    },
+    {
+      "sequence_id": "ff1558b6285c5a6b5afb5cec74205f61494162e0693ec4ebd44a183bf502b143",
+      "sha256": "fc0e0a5883d9c58946a747b2f11f12013ff47397aefdb7f33758169e12a3a45b",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    }
+  ],
+  "response_sha256": "1b72649029102fa22087ed90e98fe4e13395051a9cb9021bb86e3c3740e83ec3"
+}
