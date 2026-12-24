@@ -1,0 +1,53 @@
+{
+  "request_id": "081accb7cce91dfa53f17d2c820a7bad892a8e25eaf3aece9bf279605a654a57",
+  "device": "cuda",
+  "requested": 9,
+  "scored": 8,
+  "inputs": [
+    {
+      "mode": "independently_matched_protein_and_reaction",
+      "reaction": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O"
+    },
+    {
+      "sequence_id": "34b0bb9af03740636ba36144c830bf7b9020e609f670d4f3c6e486755162b2e4",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P40740-F1-model_v6.pdb",
+      "sha256": "0de055935de9180b7dbfb8bc3a9050c175fc15d7b95e91039797843dc1661ec8"
+    },
+    {
+      "sequence_id": "445f57dd725245695833eeb95e471e4f76750f8af40685fd5c23b4baf0ac94e2",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P42973-F1-model_v6.pdb",
+      "sha256": "3375c7249feb666722339a9f74f6ddd22de81d4588b6ed6ac612962e6a1b4add"
+    },
+    {
+      "sequence_id": "ff1558b6285c5a6b5afb5cec74205f61494162e0693ec4ebd44a183bf502b143",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-F4H2G4-F1-model_v6.pdb",
+      "sha256": "e29ebca259079c0e6425602171c9b9edaa6e3ab90cf2e16df3a99f9753a094a2"
+    },
+    {
+      "sequence_id": "3ea0206b9a1d55325b272951695e6e3505f83ff6bc9baa896b19b0a6fd7e4f3b",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-Q8NTJ0-F1-model_v6.pdb",
+      "sha256": "ebdbda86bcdfbfda3b8cf6fee418a4d5bee19b7f4b95ea19f1aca1c26f440a69"
+    },
+    {
+      "sequence_id": "4ad084d846c6050314e72c50b29d6db0284015ea1b77f2cdd5eb697901fe3cd8",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P42403-F1-model_v6.pdb",
+      "sha256": "30d3694d2a2d3ce51992417644ab0df170c32d6fb96a1b89033693f449e4083e"
+    },
+    {
+      "sequence_id": "b45bf3ea9a5906ef0758265159bc7dccc4a825b6f929d0c49ebe59047fcb02eb",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-O05508-F1-model_v6.pdb",
+      "sha256": "a7e99c0c3235fe35722876ea120de80238db24f000c9f3534f1203c40d6c92d2"
+    },
+    {
+      "encoder_sha256": "8ef856e1a237ee3f995442df997a962e70057faadecf38fc0c8561bd3c2f4324",
+      "native_protein_features": 6
+    }
+  ],
+  "response_sha256": "9a6002f4980900aba7b6351abf3304149c88f818109aa05ce0766ae590de4367"
+}
