@@ -1,0 +1,69 @@
+{
+  "schema": "enzymind.expert.v1",
+  "model": {
+    "name": "EnzymeCAGE",
+    "revision": "seed42-epoch19-esmc-v1-native-pocket-esmc-v1",
+    "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "endpoint": "reaction_match_structure",
+    "unit": "probability"
+  },
+  "reaction": {
+    "rhea_direction": 19454,
+    "smiles": "C[C@H]([NH3+])C(=O)[O-].O=C([O-])CCC(=O)C(=O)[O-]>>CC(=O)C(=O)[O-].[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]",
+    "substrate_smiles": "C[C@H]([NH3+])C(=O)[O-]"
+  },
+  "request_id": "ec7e37e0438876b42f17ecf283fa26439a131cb7dced855b27985916b64e06e5",
+  "source": "live",
+  "predictions": [
+    {
+      "sequence_id": "26d6b75ab31b6d54aaeeeddba6a2913a96d68d93cca5169a2bc4940270132ebf",
+      "status": "ok",
+      "score": 0.00016531874
+    },
+    {
+      "sequence_id": "59eb1f5308f1aaa0ca562cd524e875fac164b319e715aea65c7471458d49c6da",
+      "status": "ok",
+      "score": 0.0023411792
+    },
+    {
+      "sequence_id": "768b022dae88c0dcac3812e8655d037665b70c73a9edb405a3440cc17e122888",
+      "status": "ok",
+      "score": 4.6820824e-06
+    },
+    {
+      "sequence_id": "7f75039b192ec6b2c222222bbd2a4f362556cc0ae208500950a448ee5af48b2c",
+      "status": "ok",
+      "score": 0.00013991863
+    },
+    {
+      "sequence_id": "8089a99624bc3b1613f9fc0b0211285737505c35da7e6641578d746bb175caba",
+      "status": "ok",
+      "score": 0.00034832404
+    },
+    {
+      "sequence_id": "a607bb24956036e8944f97fd8eec92854a2530c602bd3782f31823730cbef388",
+      "status": "ok",
+      "score": 0.0001178485
+    },
+    {
+      "sequence_id": "c3e6acd081e15eca83379ae5b0dc19f2be288b1711346f443f12b89b49c19ac1",
+      "status": "ok",
+      "score": 1.4397588e-06
+    },
+    {
+      "sequence_id": "d0312c623eb1862bfb162826601f1c7f29c6cb81887bce63e4a79bf4fb2dd9ce",
+      "status": "ok",
+      "score": 4.1639843e-05
+    },
+    {
+      "sequence_id": "d37ba791a085a2085d15a64b8f1410ddf364447de9472db2e074fd32dcf2d4fb",
+      "status": "ok",
+      "score": 2.8209908e-05
+    },
+    {
+      "sequence_id": "f3b0cda10d9f51087b0d49626948bb3a4d1a4ee558809a22fd8a201d7b88f079",
+      "status": "ok",
+      "score": 1.93765e-08
+    }
+  ]
+}
