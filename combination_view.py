@@ -5,6 +5,7 @@ from statistics import median
 
 import streamlit as st
 
+from enzyme_miner.combination_paging import bottleneck_page
 from enzyme_miner.residues import site_ranking_signals
 from enzyme_miner.review import (
     METRICS, METRIC_LABELS, REACTION_EVIDENCE_LABELS, combination_count, predicted_value,
@@ -79,6 +80,7 @@ def prediction_comparisons(step, protein, medians):
     return comparisons
 
 
+@st.fragment
 def show_combination_results(result, run_number, show_details):
     ranking = result["combination_ranking"]
     groups = ranking["groups"]
@@ -86,6 +88,9 @@ def show_combination_results(result, run_number, show_details):
     group_steps = [steps[group["step"]] for group in groups]
     multiple_members = len(groups) > 1
     bottleneck = ranking.get("objective") == "bottleneck"
+    cascade = result.get("workflow") == "cascade"
+    member_columns = [f"第 {step.get('stage') or index} 步" if cascade else f"成员 {index}"
+                      for index, step in enumerate(group_steps, 1)]
     reason_label = "组合理由" if multiple_members else "理由"
     evidence_label = "查看组合证据" if multiple_members else "查看候选证据"
     prefix = f"combination_{run_number}"
@@ -99,13 +104,16 @@ def show_combination_results(result, run_number, show_details):
     st.caption(f"本次检索并去冗余后共 {ranking['count']:,} 项。" +
                ("组合得分用于筛选，联合表现仍待实测。" if multiple_members else "综合分用于筛选候选酶。"))
     if bottleneck:
-        st.caption(f"按各成员中最低的单步评分优先排前 {ranking['top_k']} 组。同分时比较综合分和证据覆盖率。"
+        st.caption("完整排名按各成员中最低的单步评分从高到低排列。同分时比较综合分和证据覆盖率。"
                    "共同反应条件仍需核对。")
     excluded = sum(len(rows) for rows in ranking.get("excluded_by_sites", {}).values())
     if excluded:
         st.caption(f"结构复核确认 {excluded} 条候选不符合该步必需位点条件。详见「证据与日志」。")
     if multiple_members:
-        st.caption("。".join(f"成员 {index} 对应 {group['label']}" for index, group in enumerate(groups, 1)) + "。")
+        if cascade:
+            st.caption("每行是一组完整级联，酶编号按反应步骤从左到右排列。")
+        else:
+            st.caption("。".join(f"成员 {index} 对应 {group['label']}" for index, group in enumerate(groups, 1)) + "。")
     if ranking["same_reaction"]:
         st.caption("这是同一反应的两个参考酶组配对，适用于比较候选。")
     if links := ranking["links"]:
@@ -155,9 +163,19 @@ def show_combination_results(result, run_number, show_details):
                    "综合分以全部成员为分母，缺项不贡献分数。评分覆盖率显示已计入的权重。")
 
     page_key = f"{prefix}_page"
+    jump_key = f"{prefix}_jump_page"
+
+    def set_page(page_index):
+        st.session_state[page_key] = page_index
+        if bottleneck:
+            st.session_state[jump_key] = page_index + 1
 
     def reset_page():
-        st.session_state[page_key] = 0
+        set_page(0)
+
+    def jump_to_page():
+        value = st.session_state[jump_key]
+        set_page(value - 1 if value is not None else st.session_state[page_key])
 
     with st.expander("筛选组合" if multiple_members else "筛选候选", icon=":material/filter_list:"):
         grades = st.multiselect("每个成员的目标反应证据等级", tuple(grade_labels), default=tuple(grade_labels),
@@ -180,23 +198,27 @@ def show_combination_results(result, run_number, show_details):
                       and rows[row["accession"]]["evidence"] in grades
                       and (not require_structure or row["scores"]["structure"] is not None)])
     count = combination_count(pools)
-    if bottleneck:
-        count = min(count, ranking["top_k"])
     if not count:
         st.info("当前筛选条件下没有匹配结果。")
         return
 
     page_count = (count - 1) // PAGE_SIZE + 1
-    page = min(st.session_state.get(page_key, 0), page_count - 1)
-    with st.container(horizontal=True, vertical_alignment="center"):
-        if st.button("上一页", disabled=page == 0, key=f"{prefix}_prev"):
-            page -= 1
-        if st.button("下一页", disabled=page + 1 == page_count, key=f"{prefix}_next"):
-            page += 1
-        st.caption(f"筛选后 {count:,} 项 · 第 {page + 1:,}/{page_count:,} 页")
-    st.session_state[page_key] = page
+    page = max(0, min(st.session_state.get(page_key, 0), page_count - 1))
+    if st.session_state.get(page_key) != page or (bottleneck and st.session_state.get(jump_key) != page + 1):
+        set_page(page)
     start = page * PAGE_SIZE
-    visible = list(islice(ranked_combinations(pools, bottleneck=bottleneck), start, min(count, start + PAGE_SIZE)))
+    with st.container(horizontal=True, vertical_alignment="center"):
+        st.button("上一页", disabled=page == 0, key=f"{prefix}_prev", on_click=set_page, args=(page - 1,))
+        st.button("下一页", disabled=page + 1 == page_count, key=f"{prefix}_next", on_click=set_page, args=(page + 1,))
+        if bottleneck and page_count > 1:
+            st.number_input("跳转页码", min_value=1, max_value=page_count, value=None, step=1, format="%d",
+                            key=jump_key, on_change=jump_to_page, width=150)
+        st.caption(f"第 {start + 1:,}–{min(count, start + PAGE_SIZE):,} 项，共 {count:,} 项 · 第 {page + 1:,}/{page_count:,} 页")
+    if bottleneck:
+        with st.spinner("正在读取本页组合"):
+            visible = bottleneck_page(pools, start, PAGE_SIZE)
+    else:
+        visible = list(islice(ranked_combinations(pools), start, min(count, start + PAGE_SIZE)))
     pairs = [row["accessions"] for row in visible]
     reasons = {}
     intermediates = list(dict.fromkeys(name for link in ranking["links"] for name in link["intermediates"]))
@@ -218,7 +240,7 @@ def show_combination_results(result, run_number, show_details):
             summary = f"经{'、'.join(intermediates)}衔接。{summary}"
         table.append({
             "排名": start + index,
-            **{f"成员 {number}": accession for number, accession in enumerate(pair, 1)},
+            **dict(zip(member_columns, pair, strict=True)),
             **({"瓶颈分": round(row["bottleneck_score"] * 100, 3),
                 "瓶颈步骤": " / ".join(groups[index]["label"] for index in row["bottleneck_members"])}
                if bottleneck else {}),

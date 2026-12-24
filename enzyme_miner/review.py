@@ -398,6 +398,21 @@ def explain_combination(ranking, combination, proteins, compatibility=None, *, r
             "contributions": contributions, "members": members}
 
 
+def combination_row(members, score, coverage, *, weakest=None):
+    """Build a result row from scores summed in stage order."""
+    size = len(members)
+    scores = {}
+    for metric in METRICS:
+        values = [member["scores"][metric] for member in members]
+        scores[metric] = sum(values) / size if all(value is not None for value in values) else None
+    result = {"accessions": tuple(member["accession"] for member in members), "members": members,
+              "score": score / size, "coverage": coverage / size, "scores": scores}
+    if weakest is not None:
+        result["bottleneck_score"] = weakest
+        result["bottleneck_members"] = [index for index, member in enumerate(members) if member["score"] == weakest]
+    return result
+
+
 def ranked_combinations(pools, *, bottleneck=False):
     """Visit the product in descending score using a heap of neighboring positions."""
     if not combination_count(pools):
@@ -416,20 +431,7 @@ def ranked_combinations(pools, *, bottleneck=False):
     while queue:
         weakest, score, coverage, positions = heapq.heappop(queue)
         members = [pool[index] for pool, index in zip(pools, positions, strict=True)]
-        scores = {}
-        for metric in METRICS:
-            values = [member["scores"][metric] for member in members]
-            scores[metric] = sum(values) / size if all(value is not None for value in values) else None
-        result = {
-            "accessions": tuple(member["accession"] for member in members),
-            "members": members,
-            "score": -score / size, "coverage": -coverage / size, "scores": scores,
-        }
-        if bottleneck:
-            result["bottleneck_score"] = -weakest
-            result["bottleneck_members"] = [index for index, member in enumerate(members)
-                                            if member["score"] == -weakest]
-        yield result
+        yield combination_row(members, -score, -coverage, weakest=-weakest if bottleneck else None)
         for axis, index in enumerate(positions):
             if index + 1 >= len(pools[axis]):
                 continue
