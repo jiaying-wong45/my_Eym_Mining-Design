@@ -1,0 +1,44 @@
+{
+  "schema": "enzymind.expert.v1",
+  "model": {
+    "name": "EnzymeCAGE",
+    "revision": "seed42-epoch19-esmc-v1",
+    "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "endpoint": "reaction_match_structure",
+    "unit": "probability"
+  },
+  "reaction": {
+    "rhea_direction": null,
+    "smiles": "O.OC1OC[C@@H](O[C@@H]2OC[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>OC1OC[C@@H](O)[C@H](O)[C@H]1O.OC1OC[C@@H](O)[C@H](O)[C@H]1O",
+    "substrate_smiles": "OC1OC[C@@H](O[C@@H]2OC[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O"
+  },
+  "request_id": "57b1a37d9a12967076ae6d7e744ca06839409552ec9edca18f3f7a41f36f86c4",
+  "source": "live",
+  "predictions": [
+    {
+      "sequence_id": "2d2403df9237366815d0f6368a95f98346c3d2129e6ecaa109e5ead550f0cf68",
+      "status": "ok",
+      "score": 0.06504413
+    },
+    {
+      "sequence_id": "425f874b1a9a27abaf801200fa40238843b05c0eafbf6a78be303621ceb797df",
+      "status": "ok",
+      "score": 0.013225447
+    },
+    {
+      "sequence_id": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+      "status": "ok",
+      "score": 0.06555228
+    },
+    {
+      "sequence_id": "bcbfdb142114ebea7adec0ef9f82991075ef74c2ecab83186b622e88075f3f77",
+      "status": "ok",
+      "score": 0.03678651
+    },
+    {
+      "sequence_id": "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+      "status": "ok",
+      "score": 0.0064735967
+    }
+  ]
+}

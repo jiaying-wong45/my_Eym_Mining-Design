@@ -1,0 +1,15 @@
+{
+  "request_id": "57b1a37d9a12967076ae6d7e744ca06839409552ec9edca18f3f7a41f36f86c4",
+  "device": "cuda",
+  "requested": 5,
+  "scored": 5,
+  "inputs": [
+    {
+      "candidate_source": "/data/L202500764/EnzLoop/benchmark/table2/runs/gpu_formal/R5/A00/candidates.csv",
+      "candidate_sha256": "d16b2640e5953e94abd5374f5ee158705aa23ca7f437c7e520d1a1a86685dfcc",
+      "feature_source": "/data/L202500764/EnzLoop/benchmark/table2/runs/gpu_preparation/R5/structure_overlap/A00/reactions/rxn2fp.pkl",
+      "reaction": "O.OC1OC[C@@H](O[C@@H]2OC[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>OC1OC[C@@H](O)[C@H](O)[C@H]1O.OC1OC[C@@H](O)[C@H](O)[C@H]1O"
+    }
+  ],
+  "response_sha256": "835398e6ac02559371b6bd8a32ba1fee7ccab9b726379bfbcc071ecffdee604c"
+}
