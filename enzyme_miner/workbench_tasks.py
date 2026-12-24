@@ -21,7 +21,7 @@ from tools.cci_job import JobStopped, WORKBENCH_STOP_FILE, lock, project_path
 from .checkpoints import Checkpoints, input_signature, windows_extended_path
 from .compound_names import matching_compound_aliases
 from .history import (
-    confirmed_compound_aliases, finish_search, load_search, recent_search_ids, save_search, update_saved_result,
+    confirmed_compound_aliases, finish_search, load_search, recent_search_ids, save_search, search_status, update_saved_result,
     update_search_options,
 )
 from .sources import QUERY_ONLY, ROOT, write_json
@@ -235,7 +235,27 @@ def submit_task(username, options, *, history_id=None, materials=None, predictio
         return history_id
 
 
-def start_task(username, run_id, *, options=None, materials=None, prediction=None, structures=None):
+def rerun_saved_cascade(username, source_id):
+    """Open a new history entry with the saved cascade inputs and reusable steps."""
+    saved = search_status(username, source_id)
+    source = task_cascade_result(source_id) if saved and saved["complete"] and not saved["error"] else None
+    payload = task_inputs(source_id) if source and source.get("workflow") == "cascade" else None
+    if not payload or not payload.get("options") or payload.get("prediction") is not None:
+        raise ValueError("找不到可重新分析的已保存级联任务。")
+    with lock(TASKS / f"user_{input_signature(username)}.lock"):
+        for existing in recent_search_ids(username):
+            state = task_status(existing) or {}
+            if state.get("cascade_rerun_of") == source_id and state.get("status") in (ACTIVE | RESUMABLE):
+                if state["status"] in RESUMABLE:
+                    start_task(username, existing)
+                return existing
+        run_id = save_search(username, payload["options"], started=datetime.now().astimezone())
+        start_task(username, run_id, options=payload["options"], materials=payload.get("materials"),
+                   structures=payload.get("structures"), cascade_rerun_of=source_id)
+    return run_id
+
+
+def start_task(username, run_id, *, options=None, materials=None, prediction=None, structures=None, cascade_rerun_of=None):
     """Create one worker for the saved search, or resume its original inputs."""
     folder = task_directory(run_id)
     folder.mkdir(parents=True, exist_ok=True)
@@ -254,6 +274,12 @@ def start_task(username, run_id, *, options=None, materials=None, prediction=Non
                 raise ValueError("此任务没有可续跑的输入。")
         else:
             payload = {"options": options, "materials": materials or {}, "prediction": prediction, "structures": structures}
+            if cascade_rerun_of is not None:
+                prior = search_status(username, cascade_rerun_of)
+                original = task_inputs(cascade_rerun_of) if prior and prior["complete"] and not prior["error"] else {}
+                if not original or any(payload[key] != original.get(key) for key in payload):
+                    raise ValueError("重跑输入与原级联任务不一致。")
+                payload["cascade_rerun_of"] = cascade_rerun_of
         ticket = uuid4().hex
         signature = input_signature([1, payload])
         input_file = folder / "inputs" / f"{signature}.json"
@@ -262,6 +288,8 @@ def start_task(username, run_id, *, options=None, materials=None, prediction=Non
         state = {"status": "starting", "ticket": ticket, "signature": signature, "started": time(),
                  "message": "准备接续已保存的分析", "progress": 0,
                  "artifact_directory": str(folder / "stages" / signature)}
+        if "cascade_rerun_of" in payload:
+            state["cascade_rerun_of"] = payload["cascade_rerun_of"]
         if status.get("signature") == signature:
             for key in ("cci_task_id", "cci_manifest", "progress", "ezhit_checkpoint", "channel_progress"):
                 if key in status:
@@ -500,6 +528,8 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
                         state.pop(name, None)
                 state.setdefault("cascade_steps", {})[event["step"]] = {
                     "label": event["label"], "status": status, "candidate_count": event.get("candidate_count"),
+                    **{key: event[key] for key in ("cascade_reference_count", "cascade_new_candidate_count",
+                                                   "cascade_discovery_status", "cascade_reused_from") if key in event},
                 }
                 update(message=event["label"])
             elif tool in CHANNELS and "target" in event:
@@ -526,6 +556,11 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
         else:
             search = {**options, "sync": False, "reaction_lookup_online": True,
                       "protein_lookup_online": True, "candidate_lookup_online": True, "manual_site_review": True}
+            if source_id := payload.get("cascade_rerun_of"):
+                original = task_cascade_result(source_id)
+                if not original or original.get("workflow") != "cascade" or original.get("target_reaction") != options["request"]:
+                    raise ValueError("原级联结果未通过核验。")
+                search["_cascade_prior"] = {"run_id": source_id, "result": original}
             result = execute(**search, emit=emit, require_reaction_choices=True, sync_literature=QUERY_ONLY,
                              submitted_literature=payload["materials"], checkpoints=checkpoint)
         if reactions := result.get("cascade", {}).get("pending_reactions"):

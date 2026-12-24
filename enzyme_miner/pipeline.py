@@ -1052,7 +1052,7 @@ def order_screening_candidates(ordered, prediction, structure, site_screen):
 def run(reaction, limit=30, threshold=0.95, species="", weights=None, measurements=None, assay=None,
         exploratory_models=False, *, resolved=None, structural_search=None, sync_model_inputs=False,
         expression_host=None, progress=None, structure_literature=None, screening_goals=(),
-        candidate_lookup_online=False, checkpoints=None, manual_site_review=False):
+        candidate_lookup_online=False, checkpoints=None, manual_site_review=False, cascade_seed_search=False):
     if not 1 <= limit <= 30 or not 0.8 <= threshold <= 1:
         raise ValueError("候选上限须为 1–30，序列相似性阈值须为 0.80–1.00。")
     key, steps, route_source = resolved or resolve(reaction)
@@ -1093,6 +1093,8 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
             if structural_search is not None:
                 structural_search.checkpoints = step_checkpoint.section("alignment_batches")
         screening_mode = "manual_site_review" if manual_site_review else None
+        if cascade_seed_search:
+            screening_mode = f"cascade_seed_search_v1:{screening_mode or 'standard'}"
         if step_checkpoint is not None and (saved := step_checkpoint.load("ranked", identity=screening_mode)) is not None:
             stepped, ordered, used, raw, enriched_step = saved
             retrieved = step_checkpoint.load("retrieved") if raw else None
@@ -1170,6 +1172,22 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
 
                 found = step_checkpoint.reuse("retrieved", retrieve_step) if step_checkpoint is not None else retrieve_step()
                 rows, coverage = found["rows"], found["coverage"]
+                if cascade_seed_search:
+                    from .cascade_discovery import search_seed_candidates
+                    from .online_proteins import merge_reaction_candidates
+
+                    advance(0.18, "使用参考序列检索同源候选")
+
+                    def search_homologs():
+                        homologs, receipt = search_seed_candidates(seeds, species, step_checkpoint)
+                        return {"rows": homologs, "receipt": receipt}
+
+                    existing = step_checkpoint.load("cascade_homologs") if step_checkpoint is not None else None
+                    hits = existing or search_homologs()
+                    if step_checkpoint is not None and existing is None and hits["receipt"]["status"] == "complete":
+                        step_checkpoint.save("cascade_homologs", hits)
+                    rows = merge_reaction_candidates(rows, hits["rows"])
+                    step["cascade_seed_retrieval"] = hits["receipt"]
                 if mining:
                     raw_pools[step["id"]] = rows
                     alternatives = literature_proteins(step, species, alternatives=True) if step.get("alternatives") else []
@@ -1242,7 +1260,15 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
                     if compare_prepared_sites:
                         site_screen["excluded_verified_required_site"] = excluded_sites
                     rows = retained
-            if step_checkpoint is not None:
+            if cascade_seed_search and step["role"] != "chemical" and not step.get("resolution_error"):
+                from .cascade_analysis import keep_literature_references
+
+                for row in rows:
+                    if any(hit.get("type") == "MMseqs2" and hit.get("association_scope") == "sequence_only"
+                           for hit in row.get("retrieval_evidence", ())):
+                        row["cascade_candidate_source"] = "homolog"
+                rows = keep_literature_references(rows, step, species)
+            if step_checkpoint is not None and step.get("cascade_seed_retrieval", {}).get("status", "complete") == "complete":
                 step_checkpoint.save("screened", {
                     "rows": rows, "coverage": coverage, "structure": structure, "seeds": seeds,
                     "mining_expected": mining_expected, "hit_count": hit_count, "mining_audit": mining_audit,
@@ -1295,7 +1321,7 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
             "query_rows": coverage, "unique_clusters": len(rows),
             "evidence_counts": dict(Counter(row["evidence"] for row in top)), "candidates": top,
         })
-        if step_checkpoint is not None:
+        if step_checkpoint is not None and step.get("cascade_seed_retrieval", {}).get("status", "complete") == "complete":
             step_checkpoint.save("ranked", [step_results[-1], ordered, used, step["id"] in raw_pools, step],
                                  identity=screening_mode)
     return {

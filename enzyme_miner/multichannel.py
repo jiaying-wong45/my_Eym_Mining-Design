@@ -448,6 +448,8 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         target["merge_public_candidates"] = True
     if examples:
         target["interactive_references"] = examples
+        if target.get("reaction_smiles"):
+            target["blocked_channels"].pop("homology", None)
     manifest = dispatch(options, config, {key: target}, options.output, emit=emit)
     if checkpoints is not None:
         for channel, summary in manifest["channels"].items():

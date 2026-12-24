@@ -282,29 +282,41 @@ def chain_equations(text):
 
 
 def find_literature(text):
-    try:
-        lhs, arrow, rhs = equation_parts(text)
-    except ValueError:
-        return None
-    if arrow in BOTH or arrow == "=":
-        return None
-    wanted = (sorted(lhs), sorted(rhs))
+    identifier = RHEA_ID.fullmatch(text.strip())
+    if identifier:
+        wanted = int(identifier[1])
+    else:
+        try:
+            lhs, arrow, rhs = equation_parts(text)
+        except ValueError:
+            return None
+        if arrow in BOTH or arrow == "=":
+            return None
+        wanted = (sorted(lhs), sorted(rhs))
     for item in LITERATURE:
         for expression in (item["equation"], *item["aliases"]):
-            left, _, right = equation_parts(expression)
-            if wanted == (sorted(left), sorted(right)):
-                step = {key: value for key, value in item.items() if key not in {"key", "aliases"}}
-                step.update(id="reaction", role="core", stage=1, ec=[], rhea=[])
-                reference = step.pop("rhea_reference", None)
-                try:
-                    _, [exact], _ = find_reaction(f"RHEA:{reference}" if reference else step["equation"])
-                except ValueError:
-                    exact = None  # A missing or ambiguous Rhea record leaves the verified literature route available.
-                if exact and (reference or exact["rhea_match"] == "equation"):
+            if alias := RHEA_ID.fullmatch(expression):
+                match = int(alias[1])
+            else:
+                left, _, right = equation_parts(expression)
+                match = (sorted(left), sorted(right))
+            if match != wanted:
+                continue
+            step = {key: value for key, value in item.items() if key not in {"key", "aliases"}}
+            step.update(id="reaction", role="core", stage=1, ec=[], rhea=[])
+            reference = step.pop("rhea_reference", None)
+            try:
+                _, [exact], _ = find_reaction(f"RHEA:{reference}" if reference else step["equation"])
+            except ValueError:
+                exact = None  # A missing or ambiguous Rhea record leaves the named literature route available.
+            if identifier and (wanted != reference or not exact or reference not in exact["rhea_direction_ids"][:2]):
+                return None
+            if exact and (reference or exact["rhea_match"] == "equation"):
+                if not identifier:
                     complete_left, _, complete_right = equation_parts(exact["equation"])
                     exact["unprovided_participants"] = max(0, len(complete_left) + len(complete_right) - len(lhs) - len(rhs))
-                    step = {**step, **exact, "label": step["label"], "lookup": step["lookup"]}
-                return item["key"], [step], "literature_match"
+                step = {**step, **exact, "label": step["label"], "lookup": step["lookup"]}
+            return item["key"], [step], "literature_match"
     return None
 
 

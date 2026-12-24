@@ -65,6 +65,12 @@ class OpenReactionTests(unittest.TestCase):
             ))
             writer.writerow(GLUTAMINE_CATALOG_ROW)
             writer.writerow((
+                "RHEA:57408",
+                "(2R)-3-(3,4-dihydroxyphenyl)lactate + NAD(+) = 3-(3,4-dihydroxyphenyl)pyruvate + NADH + H(+)",
+                "EC:1.1.1.237", "CHEBI:71492;CHEBI:57540;CHEBI:29055;CHEBI:57945;CHEBI:15378",
+                "(2R)-3-(3,4-dihydroxyphenyl)lactate;NAD(1-);3,4-dihydroxyphenylpyruvate;NADH(2-);hydron",
+            ))
+            writer.writerow((
                 "RHEA:42360", "D-allulose = keto-D-fructose", "EC:5.1.3.30;EC:5.1.3.31",
                 "CHEBI:27605;CHEBI:48095", "D-psicose;keto-D-fructose",
             ))
@@ -89,7 +95,8 @@ class OpenReactionTests(unittest.TestCase):
         (folder / "rhea-directions.tsv").write_text(
             "RHEA_ID_MASTER\tRHEA_ID_LR\tRHEA_ID_RL\tRHEA_ID_BI\n"
             "17825\t17826\t17827\t17828\n16601\t16602\t16603\t16604\n16169\t16170\t16171\t16172\n"
-            "42360\t42361\t42362\t42363\n16505\t16506\t16507\t16508\n38315\t38316\t38317\t38318\n",
+            "42360\t42361\t42362\t42363\n16505\t16506\t16507\t16508\n38315\t38316\t38317\t38318\n"
+            "57408\t57409\t57410\t57411\n",
             encoding="utf-8",
         )
         override = patch("enzyme_miner.reactions.RAW", folder)
@@ -985,6 +992,24 @@ class OpenReactionTests(unittest.TestCase):
         self.assertEqual(step["experiments"][0]["accession"], "CBL93717.1")
         self.assertEqual(step["alternatives"][0]["accession"], "CAJ61202.1")
         self.assertIsNone(find_literature(reaction.replace("(2S,3R)", "(2S,3S)")))
+
+    def test_danshensu_literature_preserves_nadh_reduction_direction_and_reference(self):
+        reaction = "3-(3,4-Dihydroxyphenyl)pyruvate + NADH + H⁺ → (R)-Danshensu + NAD⁺"
+        key, (step,), route = resolve(reaction)
+        self.assertEqual((key, route), ("literature_r_danshensu_reduction", "literature_match"))
+        self.assertEqual(step["rhea"], [57408])
+        self.assertEqual(step["rhea_direction_id"], 57410)
+        self.assertEqual(step["opposite_rhea_id"], 57409)
+        self.assertEqual([[part["chebi"] for part in side] for side in step["rhea_participants"]],
+                         [[29055, 57945, 15378], [71492, 57540]])
+        self.assertEqual(step["sequence_accessions"], ["KRL27985.1"])
+        self.assertEqual(step["doi"], "10.1021/acssynbio.2c00552")
+        self.assertEqual(resolve("RHEA:57410"), (key, [step], route))
+        for other in (57408, 57409, 57411):
+            with self.subTest(rhea_id=other):
+                self.assertIsNone(find_literature(f"RHEA:{other}"))
+        self.assertIsNone(find_literature(reaction.replace("NADH", "NADPH").replace("NAD⁺", "NADP⁺")))
+        self.assertIsNone(find_literature(reaction.replace("(R)-Danshensu", "(S)-Danshensu")))
 
     def test_ncbi_reference_annotation_can_supply_family_terms_without_uniprot(self):
         with tempfile.TemporaryDirectory() as directory:

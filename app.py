@@ -1800,24 +1800,41 @@ def show_stop_controls(username, run_id, state):
             st.info("任务状态已变化，请查看最新进度。")
 
 
+CASCADE_DISCOVERY_LABELS = {"not_run": "未运行", "complete": "已完成", "partial": "部分完成"}
+CASCADE_CANDIDATE_SOURCES = {"literature_reference": "文献验证参考酶", "homolog": "新增同源候选"}
+
+
 def show_cascade_results(result):
     st.subheader("级联反应与逐步候选")
+    if original := result.get("cascade", {}).get("rerun_of"):
+        st.caption(f"任务 {original} 的重跑结果")
     states = {"ready": "已有候选", "partial": "已有候选，证据待补", "pending": "待确认反应",
               "empty": "暂无候选", "chemical": "非酶步骤"}
-    st.dataframe([
-        {"步骤": step["label"], "角色": {"regeneration": "辅因子再生", "chemical": "非酶步骤"}.get(
+    summary = []
+    for step in result["steps"]:
+        row = {"步骤": step["label"], "角色": {"regeneration": "辅因子再生", "chemical": "非酶步骤"}.get(
             step["cascade_role"], "主反应"), "状态": states[step["cascade_status"]], "候选数": len(step["candidates"])}
-        for step in result["steps"]
-    ], hide_index=True, alt="级联步骤、角色和检索状态")
+        if step.get("cascade_discovery_status") is not None:
+            row.update({"文献验证参考酶": step.get("cascade_reference_count"),
+                        "新增同源候选": step.get("cascade_new_candidate_count"),
+                        "同源检索状态": CASCADE_DISCOVERY_LABELS.get(step["cascade_discovery_status"])})
+        summary.append(row)
+    st.dataframe(summary, hide_index=True, alt="级联步骤、候选数量和同源检索状态")
     for step in result["steps"]:
         if step.get("doi"):
             st.link_button(f"查看 {step['label']} 的反应文献", f"https://doi.org/{step['doi']}")
         if step["candidates"]:
             with st.expander(f"{step['label']} · {len(step['candidates']):,} 条候选"):
-                st.dataframe([{"酶编号": row["accession"], "名称": row.get("name"), "反应证据": row.get("evidence"),
-                               **{label: (row.get("performance") or {}).get(metric)
-                                  for metric, label in PREDICTION_LABELS.items()}}
-                              for row in step["candidates"]], hide_index=True, alt="该步骤的候选酶及可用预测")
+                candidates = []
+                for candidate in step["candidates"]:
+                    row = {"酶编号": candidate["accession"], "名称": candidate.get("name"),
+                           "反应证据": candidate.get("evidence")}
+                    if source := CASCADE_CANDIDATE_SOURCES.get(candidate.get("cascade_candidate_source")):
+                        row["候选来源"] = source
+                    row.update({label: (candidate.get("performance") or {}).get(metric)
+                                for metric, label in PREDICTION_LABELS.items()})
+                    candidates.append(row)
+                st.dataframe(candidates, hide_index=True, alt="该步骤的候选酶、来源和可用预测")
     if result["cascade"]["pending_reactions"]:
         st.info("待核实步骤确认后即可生成完整组合。已取得的候选可先查看。")
     elif not result["cascade"].get("main_route_connected"):
@@ -1873,9 +1890,17 @@ def show_task_progress(username, run_id, run_number):
             if url := state.get("monitor_url"):
                 st.link_button("打开任务实时进度", url)
             show_stop_controls(username, run_id, state)
-            if candidates := [f"{item['label']} {item['candidate_count']:,} 条"
-                               for item in state.get("cascade_steps", {}).values() if item["candidate_count"]]:
-                st.caption("各步骤已取得候选 · " + "、".join(candidates))
+            cascade_progress = []
+            for item in state.get("cascade_steps", {}).values():
+                if discovery := CASCADE_DISCOVERY_LABELS.get(item.get("cascade_discovery_status")):
+                    counts = [f"{label} {item[key]:,} 条" for key, label in (
+                        ("cascade_reference_count", "文献验证参考酶"), ("cascade_new_candidate_count", "新增同源候选")
+                    ) if item.get(key) is not None]
+                    cascade_progress.append(" · ".join([item["label"], *counts, f"同源检索{discovery}"]))
+                elif item["candidate_count"]:
+                    cascade_progress.append(f"{item['label']} {item['candidate_count']:,} 条候选")
+            for step_progress in cascade_progress:
+                st.caption(step_progress)
         if state.get("cci_task_id"):
             st.caption(f"计算任务编号 · {state['cci_task_id']}")
         if backend := state.get("ezhit_backend"):

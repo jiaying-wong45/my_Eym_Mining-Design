@@ -1,15 +1,73 @@
 import unittest
 from itertools import product
 from pathlib import Path
+from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from enzyme_miner.agent import execute
+from enzyme_miner.cascade_analysis import run_cascade
 from enzyme_miner.checkpoints import Checkpoints
+from enzyme_miner.mining_homology import search_sequences
 from enzyme_miner.review import METRICS, ranked_combinations
 
 
 class CascadeAnalysisTests(unittest.TestCase):
+    def test_index_mapping_failure_retries_the_same_homology_search_without_index(self):
+        def call(command, *, cwd, stdout, **kwargs):
+            self.assertEqual(command[1], "easy-search")
+            if command[command.index("--prefilter-mode") + 1] == "0":
+                stdout.write(b"Failed to mmap memory dataSize=954990592\n")
+                return CompletedProcess(command, 1)
+            self.assertEqual(command[command.index("--min-seq-id") + 1], "0.35")
+            (cwd / "matches.tsv").write_text("seed\thit\t52\t0.89\t0.88\t1e-10\t100\t90\t1\t90\t1\t90\n",
+                                            encoding="ascii")
+            return CompletedProcess(command, 0)
+
+        with (TemporaryDirectory() as directory,
+              patch("enzyme_miner.mining_homology.subprocess.check_output", return_value="fixture"),
+              patch("enzyme_miner.mining_homology.subprocess.run", side_effect=call),
+              patch("enzyme_miner.mining_homology.sequence_database", return_value=(Path("target"), {})) as db):
+            folder = Path(directory)
+            executable = folder / "mmseqs"
+            executable.write_bytes(b"fixture")
+            matches, receipt = search_sequences({"seed": {"sequence": "AAAA"}},
+                                                {"proteins": {"hit": {"sequence": "AAAT"}}}, executable,
+                                                folder, identity=0.35, coverage=0.75, evalue=1e-5,
+                                                threads=1, indexed=True)
+            self.assertEqual([entry.kwargs["indexed"] for entry in db.call_args_list], [True, False])
+            self.assertEqual(matches["hit"][0]["identity"], 0.52)
+            self.assertEqual(receipt["index_retry"]["reason"], "memory_map_failed")
+
+    def test_rerun_reuses_a_matching_step_and_keeps_the_experimental_reference(self):
+        first = {"id": "step_1", "label": "First", "role": "core", "equation": "alpha -> beta",
+                 "rhea_direction_id": 101, "rhea_url": "https://www.rhea-db.org/rhea/101"}
+        second = {"id": "step_2", "label": "Second", "role": "core", "equation": "beta -> gamma"}
+        old_row = {"accession": "existing", "evidence": "A", "performance": {"kcat": 2.0}}
+        read_only = {"run_id": 79, "result": {"steps": [
+            {**first, "cascade_engine": "multichannel", "cascade_status": "partial", "candidates": [old_row]},
+        ]}}
+        reference = {"accession": "reference", "sequence": "AAGG", "evidence": "A",
+                     "reason": "verified for this reaction", "literature_source": "https://doi.org/10.1/test",
+                     "performance": {}}
+        second_report = {"steps": [{**second, "cascade_seed_retrieval": {"status": "complete"}}],
+                         "candidate_pool": {"step_2": []}}
+        calls = []
+
+        def analyze(step):
+            calls.append(step["id"])
+            return second_report
+
+        with patch("enzyme_miner.cascade_analysis.literature_proteins", return_value=[reference]):
+            result = run_cascade(("fixture", [first, second], "explicit_chain"), "fixture", None, 5, [],
+                                 analyze, prior=read_only)
+        self.assertEqual(calls, ["step_2"])
+        self.assertEqual(result["cascade"]["rerun_of"], 79)
+        self.assertEqual(result["steps"][0]["cascade_reused_from"], 79)
+        self.assertEqual(result["steps"][1]["cascade_reference_count"], 1)
+        self.assertEqual(result["steps"][1]["cascade_new_candidate_count"], 0)
+        self.assertEqual(result["combination_ranking"]["top_combinations"][0]["accessions"], ("existing", "reference"))
+
     def test_confirmed_steps_run_and_are_reused_while_another_step_waits(self):
         equations = ("alpha -> beta", "beta + NADH -> gamma + NAD(+)", "beta + NAD(+) -> alpha + NADH")
         request = "；".join(equations)

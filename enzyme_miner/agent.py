@@ -276,7 +276,7 @@ def is_cascade_request(request):
         return False
 
 
-def execute_cascade_plan(plan, request, weights, limit, options, references, record, trace, checkpoints):
+def execute_cascade_plan(plan, request, weights, limit, options, references, record, trace, checkpoints, *, prior=None):
     from .cascade_analysis import run_cascade, step_checkpoint
 
     case, steps, _ = plan
@@ -297,7 +297,9 @@ def execute_cascade_plan(plan, request, weights, limit, options, references, rec
         if not identifier and step.get("rhea_url"):
             identifier = step["rhea_url"].rsplit("/", 1)[-1]
         identifier = int(identifier) if str(identifier).isdigit() else None
-        child_checkpoint = step_checkpoint(checkpoints, step, options)
+        structure = step.get("reaction_smiles")
+        fallback_scope = {"cascade_seed_search": 1} if not identifier else {}
+        child_checkpoint = step_checkpoint(checkpoints, step, {**options, **fallback_scope})
         if child_checkpoint is not None:
             if cached := child_checkpoint.load("step_result"):
                 return cached
@@ -316,24 +318,28 @@ def execute_cascade_plan(plan, request, weights, limit, options, references, rec
         arguments = {**options, "emit": child_emit, "checkpoints": child_checkpoint,
                      "_resolved_analysis": resolved}
         report = None
-        if identifier:
+        if identifier or structure:
             try:
                 step_examples = ",".join(protein["accession"] for protein in step.get("seed_records", ()))
-                report = execute(step["equation"], workflow="auto", confirmed_rhea=identifier,
+                report = execute(step["equation"] if identifier else structure, workflow="auto", confirmed_rhea=identifier,
                                  seed_examples=step_examples, **arguments)
             except (ReactionNotFound, ReactionChoicesRequired):
                 record("cascade_step", "fallback", step=step["id"], label=step["label"])
         if report is None:
             # The single-reaction analysis consumes the same confirmed reaction and its literature evidence.
-            report = execute(step["equation"], workflow="analysis", **{**arguments, "r7_reranker": None})
+            report = execute(step["equation"], workflow="analysis", _cascade_seed_search=True,
+                             **{**arguments, "r7_reranker": None})
         mining = report.get("multichannel")
         complete = (mining["complete"] and bool(mining["overall_ranking"]["ranking"]) if mining is not None
-                    else any(report["candidate_pool"].values()))
+                    else any(report["candidate_pool"].values()) and all(
+                        row.get("cascade_seed_retrieval", {}).get("status", "complete") == "complete"
+                        for row in report["steps"]))
         if child_checkpoint is not None and complete:
             child_checkpoint.save("step_result", report)
         return report
 
-    result = run_cascade(plan, request, weights, limit, pending, analyze, emit=record, checkpoints=checkpoints)
+    result = run_cascade(plan, request, weights, limit, pending, analyze, emit=record, checkpoints=checkpoints,
+                         species=options["species"], prior=prior)
     return {**result, "request": request, "tool_trace": trace}
 
 
@@ -984,7 +990,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
             require_prediction_review=False, workflow="auto", r7_reranker=None, confirmed_rhea=None,
             reaction_lookup_online=None, reaction_structure=None, allow_partial_structure=False,
             protein_lookup_online=True, candidate_lookup_online=None, checkpoints=None, compound_aliases=None,
-            manual_site_review=False, _resolved_analysis=None):
+            manual_site_review=False, _resolved_analysis=None, _cascade_seed_search=False, _cascade_prior=None):
     if workflow not in {"auto", "multichannel", "analysis"}:
         raise ValueError("未知工作流。请选择 auto、multichannel 或 analysis。")
     if r7_reranker not in {None, "r7"} and (workflow == "analysis" or (workflow == "auto" and reaction_choices)):
@@ -1226,7 +1232,8 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                        "skip_literature": skip_literature, "r7_reranker": r7_reranker,
                        "reaction_lookup_online": lookup_online, "candidate_lookup_online": candidate_lookup_online,
                        "protein_lookup_online": protein_lookup_online, "manual_site_review": manual_site_review}
-            return execute_cascade_plan(plan, request, requested, top_k, options, references, record, trace, checkpoints)
+            return execute_cascade_plan(plan, request, requested, top_k, options, references, record, trace, checkpoints,
+                                        prior=_cascade_prior)
         if require_reaction_choices:
             undecided = [{"step": step["id"], "label": step["label"], "equation": step["equation"],
                           "choices": step["reaction_choices"], "excluded": step.get("excluded_reaction_directions", ())}
@@ -1331,6 +1338,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
         candidate_lookup_online=candidate_lookup_online and not sync,
         screening_goals=screening_goals,
         structure_literature=structure_literature,
+        **({"cascade_seed_search": True} if _cascade_seed_search else {}),
         **({"manual_site_review": True} if manual_site_review else {}),
         **({"checkpoints": checkpoints.section("steps")} if checkpoints is not None else {}),
     )

@@ -289,9 +289,11 @@
     "aliases": [
       "3,4-dihydroxyphenylpyruvate + NADH + H(+) -> (R)-danshensu + NAD(+)",
       "3,4-dihydroxyphenylpyruvate -> (R)-danshensu",
-      "3-(3,4-dihydroxyphenyl)pyruvate -> (R)-danshensu"
+      "3-(3,4-dihydroxyphenyl)pyruvate -> (R)-danshensu",
+      "RHEA:57410"
     ],
     "lookup": [],
+    "rhea_reference": 57410,
     "terms": ["D-isomer-specific 2-hydroxyacid dehydrogenase"],
     "sequence_snapshot": "literature_r_danshensu_reference.fasta",
     "sequence_accessions": ["KRL27985.1"],

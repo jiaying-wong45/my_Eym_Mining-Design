@@ -4,6 +4,7 @@ from collections import defaultdict
 import csv
 from importlib.metadata import version
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -123,6 +124,14 @@ def search_sequences(seeds, library, executable, work, *, identity, coverage, ev
             process = subprocess.run([executable, "easy-search", query.name, str(target), "matches.tsv", "tmp",
                                       *options], cwd=base, stdout=handle, stderr=subprocess.STDOUT, check=False)
         if process.returncode:
+            diagnostic = log.read_text(encoding="utf-8", errors="replace").casefold()
+            if indexed and "failed to mmap" in diagnostic:
+                indexed_log = work / "mmseqs_indexed.log"
+                shutil.copyfile(log, indexed_log)
+                hits, receipt = search_sequences(seeds, library, executable, work, identity=identity, coverage=coverage,
+                                                 evalue=evalue, threads=threads, indexed=False,
+                                                 database_folder=database_folder)
+                return hits, {**receipt, "index_retry": {"reason": "memory_map_failed", "log_sha256": digest(indexed_log)}}
             raise ValueError(f"MMseqs2 exited with {process.returncode}. See {log}")
         (base / "matches.tsv").replace(output)
     with output.open(encoding="utf-8", newline="") as handle:
