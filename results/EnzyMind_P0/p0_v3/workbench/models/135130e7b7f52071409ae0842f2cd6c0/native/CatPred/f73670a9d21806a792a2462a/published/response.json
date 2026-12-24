@@ -1,0 +1,69 @@
+{
+  "schema": "enzymind.expert.v1",
+  "model": {
+    "name": "CatPred",
+    "revision": "1.0.1-seed0-model0-esm2-v1-author-esm2-full-v1",
+    "artifact_sha256": "cd77579e4446a2dafbdf846fa9563fc71ea1a733be1dba7e4d0276095682d5b2",
+    "endpoint": "kcat",
+    "unit": "log10_s^-1"
+  },
+  "reaction": {
+    "rhea_direction": 58149,
+    "smiles": "CCOC(C)=O.O>>CC(=O)[O-].CCO.[H+]",
+    "substrate_smiles": "CCOC(C)=O"
+  },
+  "request_id": "f73670a9d21806a792a2462aee373be72521dd5c25daaf5343aa8682446b4220",
+  "source": "live",
+  "predictions": [
+    {
+      "sequence_id": "2f1e1bbc6223dbd669596cafda23868e398390710e26afe877c8cb1a01606b60",
+      "status": "ok",
+      "score": -0.2907002999293977
+    },
+    {
+      "sequence_id": "4a5bb708ee2a7a3868ef32cbc42d4f891a1992c6afd62e74a15a42a76f2c730a",
+      "status": "ok",
+      "score": 1.1468998797096817
+    },
+    {
+      "sequence_id": "67e0e884414321853fa6db593c7c2e6b68ee5f982fe6835a4759b8c61c8dc983",
+      "status": "ok",
+      "score": 0.13781384222299642
+    },
+    {
+      "sequence_id": "aa5c318418495c160c573935026aa0617e89a1e90e790bd2746c797d8cca1ff6",
+      "status": "ok",
+      "score": 0.3095379308932499
+    },
+    {
+      "sequence_id": "b897b2dc444fccc2ffda3d1d49d0bebd83e0d0fdb3f4549e13240394a868b39b",
+      "status": "ok",
+      "score": 0.2574979563664117
+    },
+    {
+      "sequence_id": "c98defafac892c6ec10a83c2be4b0a1f75e7c6cc75e365826860ba2974cb2301",
+      "status": "ok",
+      "score": 1.261358769107831
+    },
+    {
+      "sequence_id": "ca2be11a36f8ae8e008fd7ed701b78262a1060238c12ce333dd55379c427d4be",
+      "status": "ok",
+      "score": 0.9727952509754729
+    },
+    {
+      "sequence_id": "d8bcca13d8fb23eff21131574717f55e378d43ae064ceb28c223ddc3993e596f",
+      "status": "ok",
+      "score": 1.1389544674759602
+    },
+    {
+      "sequence_id": "f066db3e9bb1adf043058e0baf36994efe2f30cdba5b9dc5ddee01eb3a15d1e4",
+      "status": "ok",
+      "score": -0.7328012545682032
+    },
+    {
+      "sequence_id": "fd0b9c77f7f6203d884790ff08fe0347dc9001efafc3f767b6cbf1fb3dd9d47c",
+      "status": "ok",
+      "score": 1.440724334343284
+    }
+  ]
+}
