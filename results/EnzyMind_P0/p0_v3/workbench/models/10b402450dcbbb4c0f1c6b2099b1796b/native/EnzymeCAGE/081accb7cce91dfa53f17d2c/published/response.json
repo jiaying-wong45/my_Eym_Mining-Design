@@ -1,0 +1,64 @@
+{
+  "schema": "enzymind.expert.v1",
+  "model": {
+    "name": "EnzymeCAGE",
+    "revision": "seed42-epoch19-esmc-v1-native-pocket-esmc-v1",
+    "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "endpoint": "reaction_match_structure",
+    "unit": "probability"
+  },
+  "reaction": {
+    "rhea_direction": 30680,
+    "smiles": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+    "substrate_smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O"
+  },
+  "request_id": "081accb7cce91dfa53f17d2c820a7bad892a8e25eaf3aece9bf279605a654a57",
+  "source": "live",
+  "predictions": [
+    {
+      "sequence_id": "34b0bb9af03740636ba36144c830bf7b9020e609f670d4f3c6e486755162b2e4",
+      "status": "unavailable",
+      "reason": "cage_pocket_preparation_failed"
+    },
+    {
+      "sequence_id": "3ea0206b9a1d55325b272951695e6e3505f83ff6bc9baa896b19b0a6fd7e4f3b",
+      "status": "unavailable",
+      "reason": "cage_pocket_preparation_failed"
+    },
+    {
+      "sequence_id": "445f57dd725245695833eeb95e471e4f76750f8af40685fd5c23b4baf0ac94e2",
+      "status": "unavailable",
+      "reason": "cage_pocket_preparation_failed"
+    },
+    {
+      "sequence_id": "4ad084d846c6050314e72c50b29d6db0284015ea1b77f2cdd5eb697901fe3cd8",
+      "status": "unavailable",
+      "reason": "cage_pocket_preparation_failed"
+    },
+    {
+      "sequence_id": "95abe1f189e0e15eba7a96cd04acfaa8cb33710bf2d37c0c1f1c85cd1d44ff90",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+      "status": "ok",
+      "score": 0.00032443306
+    },
+    {
+      "sequence_id": "b45bf3ea9a5906ef0758265159bc7dccc4a825b6f929d0c49ebe59047fcb02eb",
+      "status": "unavailable",
+      "reason": "cage_pocket_preparation_failed"
+    },
+    {
+      "sequence_id": "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+      "status": "ok",
+      "score": 0.029807426
+    },
+    {
+      "sequence_id": "ff1558b6285c5a6b5afb5cec74205f61494162e0693ec4ebd44a183bf502b143",
+      "status": "unavailable",
+      "reason": "cage_pocket_preparation_failed"
+    }
+  ]
+}
