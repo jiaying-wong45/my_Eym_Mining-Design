@@ -1,0 +1,69 @@
+{
+  "schema": "enzymind.expert.v1",
+  "model": {
+    "name": "EnzymeCAGE",
+    "revision": "seed42-epoch19-esmc-v1-native-pocket-esmc-v1",
+    "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "endpoint": "reaction_match_structure",
+    "unit": "probability"
+  },
+  "reaction": {
+    "rhea_direction": 58149,
+    "smiles": "CCOC(C)=O.O>>CC(=O)[O-].CCO.[H+]",
+    "substrate_smiles": "CCOC(C)=O"
+  },
+  "request_id": "64db24122a779ba0c854f2673587d84f4fd0a1ce7add492e802a86fdb0f05b19",
+  "source": "live",
+  "predictions": [
+    {
+      "sequence_id": "2f1e1bbc6223dbd669596cafda23868e398390710e26afe877c8cb1a01606b60",
+      "status": "ok",
+      "score": 0.3315022
+    },
+    {
+      "sequence_id": "4a5bb708ee2a7a3868ef32cbc42d4f891a1992c6afd62e74a15a42a76f2c730a",
+      "status": "ok",
+      "score": 0.14568241
+    },
+    {
+      "sequence_id": "67e0e884414321853fa6db593c7c2e6b68ee5f982fe6835a4759b8c61c8dc983",
+      "status": "ok",
+      "score": 0.025304284
+    },
+    {
+      "sequence_id": "aa5c318418495c160c573935026aa0617e89a1e90e790bd2746c797d8cca1ff6",
+      "status": "ok",
+      "score": 0.021114739
+    },
+    {
+      "sequence_id": "b897b2dc444fccc2ffda3d1d49d0bebd83e0d0fdb3f4549e13240394a868b39b",
+      "status": "ok",
+      "score": 0.6040629
+    },
+    {
+      "sequence_id": "c98defafac892c6ec10a83c2be4b0a1f75e7c6cc75e365826860ba2974cb2301",
+      "status": "ok",
+      "score": 0.06711636
+    },
+    {
+      "sequence_id": "ca2be11a36f8ae8e008fd7ed701b78262a1060238c12ce333dd55379c427d4be",
+      "status": "ok",
+      "score": 0.008922808
+    },
+    {
+      "sequence_id": "d8bcca13d8fb23eff21131574717f55e378d43ae064ceb28c223ddc3993e596f",
+      "status": "ok",
+      "score": 0.2813777
+    },
+    {
+      "sequence_id": "f066db3e9bb1adf043058e0baf36994efe2f30cdba5b9dc5ddee01eb3a15d1e4",
+      "status": "ok",
+      "score": 0.0018896376
+    },
+    {
+      "sequence_id": "fd0b9c77f7f6203d884790ff08fe0347dc9001efafc3f767b6cbf1fb3dd9d47c",
+      "status": "ok",
+      "score": 0.7332706
+    }
+  ]
+}
