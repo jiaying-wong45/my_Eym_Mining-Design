@@ -65,12 +65,16 @@ class ModelProvider:
     run: Callable[[dict], dict] | None = None
     source: str = "live"
     batch_size: int = 256
+    lookup: Callable[[dict], dict] | None = None
+    lookup_source: str = "archive"
 
     def __post_init__(self):
         if not isinstance(self.identity, ModelIdentity) or not isinstance(self.source, str) or self.source not in SOURCES:
             raise ValueError("A registered model and worker source are required")
         if self.run is not None and not callable(self.run):
             raise ValueError("The worker must be a trusted callable")
+        if self.lookup is not None and not callable(self.lookup) or self.lookup_source not in {"archive", "retrieval"}:
+            raise ValueError("A trusted score lookup and source are required")
         if type(self.batch_size) is not int or self.batch_size < 1:
             raise ValueError("Invalid model batch size")
         if self.source == "live" and self.identity.unit == "archived_monotone_kcat_score":
@@ -94,7 +98,13 @@ def reaction_identity(reaction):
     canonical = directed_reaction(smiles) if isinstance(smiles, str) else None
     if canonical is None:
         raise ValueError("An exact directed reaction is required for expert scoring")
-    return {"rhea_direction": direction, "smiles": canonical}
+    identity = {"rhea_direction": direction, "smiles": canonical}
+    if "substrate_smiles" in reaction:
+        substrate = reaction["substrate_smiles"]
+        if not isinstance(substrate, str) or not substrate.strip() or ">" in substrate:
+            raise ValueError("A valid substrate identity is required")
+        identity["substrate_smiles"] = substrate
+    return identity
 
 
 def _candidate_rows(candidates):
@@ -267,11 +277,12 @@ class RuntimeExperts:
         self.providers = dict(providers)
         self.cache = cache
         self.trace, self.observed, self.outcomes = [], {}, {}
+        self.latest = {}
 
     def available(self, model):
         """Check whether the model has a trusted runtime or a registered cache identity."""
         provider = self.providers.get(model)
-        return provider is not None and (provider.run is not None or self.cache is not None)
+        return provider is not None and (provider.run is not None or provider.lookup is not None or self.cache is not None)
 
     def fetch(self, model, ids):
         if model not in EXPERTS:
@@ -284,19 +295,42 @@ class RuntimeExperts:
             return {"sequence_id": key, "status": "unavailable", "source": "unavailable", "reason": reason}
 
         started = perf_counter()
-        outcomes = {}
+        previous = self.outcomes.get(model, {})
+        outcomes = {key: {**previous[key], "source": "same_run_reuse"} for key in ids
+                    if previous.get(key, {}).get("status") == "ok"}
+        same_run = len(outcomes)
         provider = self.providers.get(model)
         live_predictions = live_batches = archived_predictions = provider_calls = 0
+        actual_requested = 0
+        retrieval_hits = 0
         provider_seconds = live_seconds = 0.0
         cache_error = None
+
+        def lookup(source):
+            keys = [key for key in ids if key not in outcomes]
+            if not keys or provider.lookup is None or provider.lookup_source != source:
+                return 0
+            request = _request(provider.identity, self.reaction, [self.candidates[key] for key in keys])
+            try:
+                rows = validate_response(request, provider.lookup(deepcopy(request)), source="archive")
+            except (OSError, RuntimeError, ValueError, KeyError, SubprocessError):
+                return 0
+            hits = {key: {**row, "source": source} for key, row in rows.items() if row["status"] == "ok"}
+            outcomes.update(hits)
+            return len(hits)
+
+        cached = 0
         if provider is not None:
+            retrieval_hits = lookup("retrieval")
             scope = input_signature([SCHEMA, asdict(provider.identity), self.reaction])
             if self.cache is not None:
                 try:
-                    outcomes.update(self.cache.load(scope, ids, provider.identity.unit))
+                    persisted = self.cache.load(scope, [key for key in ids if key not in outcomes], provider.identity.unit)
+                    outcomes.update(persisted)
+                    cached = len(persisted)
                 except (OSError, sqlite3.Error):
                     cache_error = "cache_read_failed"
-        cached = len(outcomes)
+            archived_predictions = lookup("archive")
         missing = [key for key in ids if key not in outcomes]
         if provider is None or provider.run is None:
             reason = "model_not_registered" if provider is None else "no_matching_cache"
@@ -306,6 +340,8 @@ class RuntimeExperts:
                 keys = missing[start:start + provider.batch_size]
                 request = _request(provider.identity, self.reaction, [self.candidates[key] for key in keys])
                 provider_calls += 1
+                if provider.source == "live":
+                    actual_requested += len(keys)
                 invocation = perf_counter()
                 try:
                     response = provider.run(deepcopy(request))
@@ -341,15 +377,20 @@ class RuntimeExperts:
         failures = Counter(row["reason"] for row in outcomes.values() if row["status"] == "unavailable")
         reason = next(iter(failures)) if len(failures) == 1 else "no_scores_for_requested_candidates"
         self.observed[model] = scores
-        self.outcomes[model] = outcomes
+        self.latest = outcomes
+        self.outcomes[model] = {**previous, **{key: (previous[key] if row["source"] == "same_run_reuse" else row)
+                                              for key, row in outcomes.items()}}
+        score_sources = {row["source"] for row in outcomes.values() if row["status"] == "ok"}
         self.trace.append({
             "model": model, "endpoint": EXPERTS[model][1], "unit": provider.identity.unit if provider else None,
             "revision": provider.identity.revision if provider else None,
             "artifact_sha256": provider.identity.artifact_sha256 if provider else None,
-            "source": "live" if live_predictions else "archive" if scores else "unavailable",
+            "source": next(iter(score_sources)) if len(score_sources) == 1 else "mixed" if scores else "unavailable",
             "logical_requests": len(ids), "successful_predictions": len(scores),
-            "cache_hits": cached + archived_predictions, "persistent_cache_hits": cached,
+            "cache_hits": cached + archived_predictions + retrieval_hits + same_run, "persistent_cache_hits": cached,
+            "retrieval_cache_hits": retrieval_hits, "same_run_cache_hits": same_run,
             "archive_predictions": archived_predictions, "actual_predictions": live_predictions,
+            "actual_requested": actual_requested,
             "actual_batches": live_batches, "actual_seconds": live_seconds if live_batches else None,
             "provider_calls": provider_calls, "provider_seconds": provider_seconds,
             "replay_seconds": elapsed - live_seconds, "failed_candidates": len(ids) - len(scores),

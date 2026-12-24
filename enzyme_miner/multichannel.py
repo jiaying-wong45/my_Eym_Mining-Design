@@ -21,9 +21,7 @@ from uuid import uuid4
 from .benchmarks import fingerprint
 from .checkpoints import input_signature
 from .compatibility.inputs import CHEBI_SDF, provenance, pull, read_json, restore_chebi
-from .enzymind_experts import workbench_decision
-from .enzymind_ezspecificity import prepared_ezspecificity_models
-from .enzymind_prepared import prepared_workbench_models
+from .enzymind_p0 import workbench_p0_decision
 from .mining_frozen import (
     COMPLETE_EC, CURRENT_LIBRARY, CURRENT_SHA256, annotation_index, annotation_links, in_library, library_context,
 )
@@ -109,24 +107,39 @@ def catalogue_name(index, text):
     return next(iter(matches), None)
 
 
+def hydrolysis_expression(text):
+    """Read a substrate/product pair from a Chinese hydrolysis request."""
+    matches = list(re.finditer(
+        r"(?:把|将)\s*(?P<substrate>[^，。！？；\n]{1,65}?)\s*水解(?:生成|得到|成|为)\s*"
+        r"(?P<product>[^，。！？；\n]{1,65}?)(?=\s*(?:的酶|[，。！？；\n]|$))", text))
+    if len(matches) != 1:
+        return None
+    substrate, product = (matches[0][key].strip() for key in ("substrate", "product"))
+    if not substrate or not product:
+        return None
+    return f"{substrate} + H2O -> {product}"
+
+
 def plan_agent_target(request, species, index, inventory, config, resolver, *, strict, confirm_reaction=False,
                       supplied_structure=None, reaction_lookup_online=False):
     """Prepare an exact reaction identity independently of fingerprint and model availability."""
     from .drfp_catalogue import resolve_catalogued_query
     from .drfp_index import resolve_query
-    from .reactions import NO_REACTION_CONFIRMATION, ReactionAmbiguous, ReactionCatalogUnavailable, ReactionNotFound
+    from .reactions import (NO_REACTION_CONFIRMATION, ReactionAmbiguous, ReactionCatalogUnavailable,
+                            ReactionDetailsRequired, ReactionNotFound)
 
     text = request.strip()
     if not text:
         raise ValueError("请输入反应名称、底物与产物或完整反应 SMILES。")
     is_smiles = bool(re.fullmatch(r"[^\s>]*>[^\s>]*>[^\s>]*", text))
+    hydrolysis = hydrolysis_expression(text) if not is_smiles else None
     alias = catalogue_name(index, text) if not is_smiles else None
     rhea = re.fullmatch(r"(?:RHEA:)?(\d+)", alias or text, re.I)
     annotation_plan, chemistry, structure_issue, annotation_issue = None, None, None, None
     identifier = rhea[1] if rhea else None
     if not is_smiles and not identifier:
         try:
-            plan = resolver(text)
+            plan = resolver(hydrolysis or text)
         except (ReactionNotFound, ReactionCatalogUnavailable, ValueError) as error:
             if confirm_reaction and isinstance(error, ReactionAmbiguous) and error.choices:
                 raise
@@ -142,9 +155,14 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
                 annotation_plan = plan
             else:
                 annotation_issue = "请输入一条具有唯一 Rhea 映射的反应。"
-        if confirm_reaction and not identifier and strict:
+        if confirm_reaction and not identifier and not supplied_structure and hydrolysis:
+            issue = f"{NO_REACTION_CONFIRMATION} {annotation_issue}"
+            raise ReactionDetailsRequired(issue, [{"step": "reaction", "scope": "structure", "issue": issue,
+                                                   "preserve_request": True, "equation": hydrolysis,
+                                                   "channels": ["reaction_similarity", "ezhit"]}])
+        if confirm_reaction and not identifier and strict and not supplied_structure:
             raise ReactionNotFound(f"{NO_REACTION_CONFIRMATION} {annotation_issue}")
-    if supplied_structure and identifier:
+    if supplied_structure:
         chemistry = resolve_catalogued_query(supplied_structure)
         if chemistry is None:
             raise ReactionNotFound("请提交完整的反应 SMILES，格式为 底物>>产物。")
@@ -239,7 +257,7 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
                  "index_query": supplied_structure or (text if is_smiles else
                      chemistry["reaction_smiles"] if chemistry and chemistry.get("structure_source") else f"RHEA:{identifier}"),
                  "reaction_smiles": (chemistry or {}).get("source_reaction_smiles"),
-                 "reaction": {"input": text, "equation": step.get("equation"), "rhea_direction": identifier,
+                 "reaction": {"input": text, "equation": step.get("equation") or hydrolysis, "rhea_direction": identifier,
                               "rhea_masters": step.get("rhea", []), "ec": step.get("ec", []),
                               "smiles": (chemistry or {}).get("source_reaction_smiles"),
                               "normalized_smiles": (chemistry or {}).get("reaction_smiles"),
@@ -591,8 +609,15 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     mining["overall_ranking"] = overall
     write_json(options.output / "overall_ranking.json", overall)
     try:
-        p0_models = {**prepared_workbench_models(mining), **prepared_ezspecificity_models(mining)}
-        decision = workbench_decision(mining, score_file, model_providers=p0_models)
+        retained_ids = {row["sequence_id"] for row in retained}
+        shortlist_ids = {row["sequence_id"] for row in ranking["shortlist"]}
+        mining["p0_decision_input"] = {
+            "candidate_ids": [row["sequence_id"] for row in union if row["sequence_id"] in retained_ids & shortlist_ids],
+            "score_file": score_file.relative_to(ROOT).as_posix(),
+            "excluded": {row["sequence_id"]: "filtered" if row["sequence_id"] not in retained_ids else "outside_r7_shortlist"
+                         for row in union if row["sequence_id"] not in retained_ids & shortlist_ids},
+        }
+        decision = workbench_p0_decision(mining, "V6", emit=emit)
     except (OSError, ValueError) as error:
         decision = {"status": "unavailable", "reason": str(error)}
     mining["decision_ranking"] = decision

@@ -1,13 +1,15 @@
 """Persist local workbench searches and their results by username."""
 
 import json
+import os
+from pathlib import Path
 import sqlite3
 from contextlib import closing, contextmanager
 from datetime import timedelta, timezone
 
 from .sources import ROOT
 
-HISTORY_DB = ROOT / "results" / "search_history.sqlite3"
+HISTORY_DB = Path(os.environ.get("ENZYME_MINER_HISTORY_DB", ROOT / "results" / "search_history.sqlite3"))
 SHANGHAI = timezone(timedelta(hours=8))
 INTERRUPTED = "运行中断，未保存分析结果。"
 

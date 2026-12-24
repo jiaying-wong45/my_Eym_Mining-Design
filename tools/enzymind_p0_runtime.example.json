@@ -1,0 +1,33 @@
+{
+  "CatPred": {
+    "remote_python": "/path/to/existing/catpred/python",
+    "features": "results/EnzyMind_P0/resources/embeddings/manifest.json",
+    "inputs": [
+      "results/EnzyMind_P0/resources/CatPred/source",
+      "results/EnzyMind_P0/resources/CatPred/kcat-seed0-model0.pt"
+    ],
+    "common_args": [
+      "--native-source", "results/EnzyMind_P0/resources/CatPred/source",
+      "--checkpoint", "results/EnzyMind_P0/resources/CatPred/kcat-seed0-model0.pt"
+    ]
+  },
+  "EnzymeCAGE": {
+    "remote_python": "/path/to/existing/enzymecage/python",
+    "remote_args": ["--table2-root", "/path/to/existing/benchmark/table2"]
+  },
+  "EZSpecificity": {
+    "remote_python": "/path/to/existing/ezspecificity/python",
+    "artifact_sha256": "58fa7296882a6e32d571aad6c0549c2651edc279b36f68a8b3a87e9ac3d57937",
+    "prepared_bundles": ["results/EnzyMind_P0/resources/EZSpecificity/A00", "results/EnzyMind_P0/resources/EZSpecificity/A03"],
+    "inputs": [
+      "results/EnzyMind_P0/resources/EZSpecificity/source/src",
+      "results/EnzyMind_P0/resources/EZSpecificity/source/saved_model/model/run_0/models/best-checkpoint.ckpt",
+      "results/EnzyMind_P0/resources/EZSpecificity/source/saved_model/model/run_0/complete-full-random-all-0-complex.yml"
+    ],
+    "common_args": [
+      "--native-source", "results/EnzyMind_P0/resources/EZSpecificity/source/src",
+      "--checkpoint", "results/EnzyMind_P0/resources/EZSpecificity/source/saved_model/model/run_0/models/best-checkpoint.ckpt",
+      "--native-config", "results/EnzyMind_P0/resources/EZSpecificity/source/saved_model/model/run_0/complete-full-random-all-0-complex.yml"
+    ]
+  }
+}

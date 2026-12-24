@@ -777,7 +777,10 @@ def show_historical_replay():
         st.caption("本次回放无可排序的候选。")
 
 
-def show_decision_preview(decision, candidates, *, key):
+def show_decision_preview(decision, candidates, *, key, mining=None):
+    if mining and mining.get("p0_decision_input") and "candidate_ids" in decision:
+        show_live_decision_preview(decision, candidates, key=key, mining=mining)
+        return
     with st.expander("联合决策排名"):
         if decision.get("status") == "insufficient_candidates":
             st.caption(f"当前只有 {len(candidates)} 条候选，少于 Top {decision['k']} 所需数量。")
@@ -817,6 +820,74 @@ def show_decision_preview(decision, candidates, *, key):
         st.dataframe([{"名次": rank, "酶编号": candidates.get(candidate, {}).get("accession") or candidate}
                       for rank, candidate in enumerate(top, 1)],
                      hide_index=True, alt="当前结果的联合决策候选顺序")
+
+
+def show_live_decision_preview(decision, candidates, *, key, mining):
+    from enzyme_miner.enzymind_p0 import workbench_p0_decision
+    from enzyme_miner.enzymind_p0_report import MODELS, TRACK, decision_rows, decision_sets, family_counts, rows_csv
+    from enzyme_miner.compatibility.inputs import read_json
+    from enzyme_miner.sources import ROOT, write_json
+    from tools.cci_job import lock
+
+    artifact = ROOT / mining["artifact_directory"] / "decision_ranking.json"
+    with st.expander("联合决策排名"):
+        if artifact.is_file():
+            saved = read_json(artifact)
+            if saved.get("candidate_ids") == decision.get("candidate_ids") and saved.get("k") == decision.get("k"):
+                decision = saved
+        reaction = mining["reaction"]
+        st.text(reaction.get("original_input", reaction["input"]))
+        st.caption(" · ".join(str(item) for item in (reaction.get("equation"), reaction.get("direction"),
+                   f"已确认 RHEA:{reaction['confirmed_rhea']}" if reaction.get("confirmed_rhea") else
+                   "已提交反应结构" if reaction.get("structure_source") == "user_supplied" else None) if item))
+        method = st.selectbox("决策方法", tuple(DECISION_METHODS), index=list(DECISION_METHODS).index("V6"),
+                              format_func=DECISION_METHODS.__getitem__, key=f"{key}_decision_method")
+        if decision.get("status") == "insufficient_candidates":
+            st.caption(f"决策池只有 {decision['candidate_count']} 条候选，少于 Top {decision['k']} 所需数量。")
+        else:
+            evaluated = method in decision.get("rankings", {})
+            has_gaps = any(item.get("failed_candidates") for item in decision.get("model_requests", {}).get(TRACK[method], ()))
+            label = "补算当前方法缺项" if evaluated else "计算当前方法"
+            if (has_gaps or not evaluated) and st.button(label, key=f"{key}_calculate_{method}"):
+                with st.spinner("计算当前轨迹所需的模型分数"):
+                    with lock(artifact.with_suffix(".lock"), wait=True):
+                        previous = read_json(artifact) if artifact.is_file() else decision
+                        decision = workbench_p0_decision(mining, method, previous=previous, refill_missing=evaluated)
+                        write_json(artifact, decision)
+        sets = decision_sets(candidates, decision, method)
+        family_rows = []
+        for name, ids in sets.items():
+            summary = family_counts(candidates, ids)
+            family_rows.append({"集合": {"U": "检索池 U", "D": "决策池 D", "T": "推荐名单 T"}[name],
+                                "序列数": summary["sequences"], "确认家族数": summary["family_count"],
+                                "家族分布": "、".join(f"{family} {count}" for family, count in summary["families"].items()),
+                                "未知": summary["unknown"], "待确定": summary["ambiguous"]})
+        st.dataframe(family_rows, hide_index=True, alt="检索、决策与推荐名单的家族分布")
+        if method not in decision.get("rankings", {}):
+            return
+        request_rows = {row["model"]: row for row in decision.get("model_requests", {}).get(TRACK[method], ())}
+        participating = decision.get("participating_models", {}).get(method, ())
+        st.dataframe([{"模型": name, "本次实推": row.get("actual_predictions", 0),
+                       "缓存或检索复用": row.get("cache_hits", 0), "有效评分": row.get("successful_predictions", 0),
+                       "参与排序": name in participating,
+                       "状态": ("未调用" if not row else "分数无区分度" if row.get("successful_predictions") and name not in participating
+                              else ", ".join(f"{reason} {count}" for reason, count in row.get("failure_reasons", {}).items()))}
+                      for name in MODELS for row in (request_rows.get(name, {}),)], hide_index=True,
+                     alt="当前决策轨迹的模型覆盖和评分来源")
+        if len(participating) == 1:
+            st.caption(f"单模型可用 · {participating[0]}")
+        rows = decision_rows(candidates, decision, method)
+        if not rows:
+            st.caption("当前没有可用于该方法的模型分数。")
+            return
+        if len(rows) < decision["k"]:
+            st.caption(f"{len(rows)} 条候选有可用于该方法的分数，少于 Top {decision['k']}。")
+        st.dataframe(rows, hide_index=True, alt="当前结果的联合决策候选顺序",
+                     column_config={"rank": "名次", "accession": "蛋白编号", "organism": "物种", "family_id": "家族",
+                                    "family_source": "家族依据", "channels": "检索来源", "CatPred": "CatPred log10(kcat / s⁻¹)",
+                                    "rank_score": "排序分", "votes": "投票数"})
+        st.download_button("下载当前联合排名 CSV", rows_csv(rows), file_name=f"decision_ranking_{method}.csv",
+                           mime="text/csv", key=f"{key}_decision_download")
 
 
 def show_multichannel(mining, *, username, options):
@@ -930,7 +1001,9 @@ def show_multichannel(mining, *, username, options):
                        "reference_selection": reference_selection, "screening": screening}, ensure_ascii=False),
                        file_name="candidate_overall_ranking.json", mime="application/json")
     if decision := mining.get("decision_ranking"):
-        show_decision_preview(decision, candidates, key=f"{username}_{mining['run_id']}")
+        current = {**mining, "reaction": {"original_input": options.get("request", reaction["input"]),
+                                         "confirmed_rhea": options.get("confirmed_rhea"), **reaction}}
+        show_decision_preview(decision, candidates, key=f"{username}_{mining['run_id']}", mining=current)
 
 
 def show_mining_candidate_table(records, property_columns, *, key):
@@ -1425,7 +1498,7 @@ def show_reaction_choices(request):
             partial = step.get("can_continue_partial") and st.form_submit_button("先用可用通道检索")
         if submit:
             if smiles.strip():
-                has_identity = step.get("rhea_direction") or any(
+                has_identity = step.get("preserve_request") or step.get("rhea_direction") or any(
                     request["options"].get(key) for key in ("confirmed_rhea", "reaction_structure")
                 )
                 field = "reaction_structure" if has_identity else "request"

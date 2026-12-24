@@ -5,6 +5,7 @@ from copy import deepcopy
 import errno
 import json
 import os
+from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -27,7 +28,7 @@ from .history import (
 from .sources import QUERY_ONLY, ROOT, digest, write_json
 
 
-TASKS = ROOT / "results" / "workbench_tasks"
+TASKS = Path(os.environ.get("ENZYME_MINER_WORKBENCH_TASKS", ROOT / "results" / "workbench_tasks"))
 CHANNELS = ("annotation", "reaction_similarity", "homology", "ezhit")
 ACTIVE = {"starting", "running", "stopping"}
 RESUMABLE = {"interrupted", "compute_pending", "paused"}
@@ -545,6 +546,8 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
                 update(ezhit_backend=event["backend"], message=f"EzHit · {event['backend']}")
             elif tool == "ezhit" and status == "backend_route":
                 update(ezhit_route=event["route"])
+            elif tool == "p0_model" and status in {"queued", "monitor"}:
+                update(message="运行联合决策模型", p0_monitor=event.get("url") or event.get("monitor_page"))
             elif tool == "ezhit" and status == "backend_unavailable":
                 update(notice=event["message"])
             elif tool == "ezhit" and status == "checkpoint_saved":

@@ -1111,6 +1111,7 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                 raise
             raise ReactionDetailsRequired(str(error), [reaction_detail("reaction", request, str(error), retrieval_trace)]) from error
         if report is not None:
+            report["multichannel"]["reaction"].update(original_input=request, confirmed_rhea=confirmed_rhea)
             record_retrieval("run_progress", "working", progress=100, message="候选结果、示例酶比较及可用性质预测已汇总")
             return {**report, "target_reaction": request, "trace": retrieval_trace}
         if r7_reranker not in {None, "r7"}:
