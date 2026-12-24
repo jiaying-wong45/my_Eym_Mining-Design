@@ -1,0 +1,701 @@
+{
+  "original_task": 79,
+  "rerun_task": 80,
+  "original_history_result_sha256": "79b90187ba4811ed51ef91cdb9385dbfad7857cdaf126614472539f56a2844a0",
+  "rerun_history_result_sha256": "4b54fdad843353e1adaa26b3c04685e1f26496bdd387053876c717fe408089c4",
+  "status": "completed",
+  "steps": [
+    {
+      "step": "step_1",
+      "reaction": "第 1 步 · RHEA:15274",
+      "rhea_direction": 15274,
+      "role": "core",
+      "status": "partial",
+      "candidate_count": 3,
+      "cascade_reused_from": 79
+    },
+    {
+      "step": "step_2",
+      "reaction": "第 2 步 · 3,4-二羟基苯丙酮酸还原为 (R)-丹参素",
+      "rhea_direction": 57410,
+      "role": "core",
+      "status": "ready",
+      "candidate_count": 1050,
+      "cascade_discovery_status": "complete",
+      "cascade_reference_count": 1,
+      "cascade_new_candidate_count": 5
+    },
+    {
+      "step": "step_3",
+      "reaction": "第 3 步 · RHEA:15134",
+      "rhea_direction": 15134,
+      "role": "regeneration",
+      "status": "ready",
+      "candidate_count": 3755,
+      "cascade_reused_from": 79
+    }
+  ],
+  "reference": {
+    "accession": "KRL27985.1",
+    "evidence": "A",
+    "literature_source": "https://doi.org/10.1021/acssynbio.2c00552",
+    "literature_reference_accession": "KRL27985.1"
+  },
+  "step_two_retrieval": {
+    "ezhit": {
+      "evaluated": 18050,
+      "worker_terminal_failures": 0,
+      "candidate_count": 1044,
+      "device": "cuda:0",
+      "publication_url": "https://github.com/jiaying-wong45/my_Eym_Mining-Design/tree/72a1969ad98910a26518e3196e77b540191f39d6/results/ezhit_agent_runs/7f675177673aee336a6cd555a1fa33fa8e35986f5d34c75567e6a7f9fc4d5ed4"
+    },
+    "homology": 5,
+    "annotation": 0,
+    "reaction_similarity": 0,
+    "mmseqs_index_retry_on_successful_attempt": null
+  },
+  "step_two_structure": {
+    "status": "ok",
+    "candidates": 1049,
+    "candidates_with_coordinates": 747,
+    "statuses": {
+      "below_threshold": 676,
+      "eligible": 3,
+      "no_structure": 302,
+      "partial_alignment": 49,
+      "alignment_failed": 19
+    }
+  },
+  "step_two_predictions": {
+    "status": "complete",
+    "candidate_count": 1049,
+    "model_coverage": {
+      "kcat": {
+        "predicted": 1049
+      },
+      "tm": {
+        "predicted": 1049
+      },
+      "solubility": {
+        "predicted": 1049
+      }
+    },
+    "complete_scores": 1049
+  },
+  "combination_count": 11828250,
+  "top_k": 10,
+  "objective": "bottleneck",
+  "common_conditions": "unverified",
+  "top_combinations": [
+    {
+      "accessions": [
+        "F4H833",
+        "F4H4T3",
+        "WP_157665531.1"
+      ],
+      "members": [
+        {
+          "accession": "F4H833",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.0,
+            "tm": 1.0,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5555555555555556,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "F4H4T3",
+          "scores": {
+            "kcat": 0.7353134737457429,
+            "solubility": 0.8271173271173274,
+            "tm": 0.6234751285892081,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5424254560885591,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "WP_157665531.1",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.6569026999490575,
+            "tm": 0.4535494367255332,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5739642450013206,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        }
+      ],
+      "score": 0.5573150855484784,
+      "coverage": 0.8333333333333334,
+      "scores": {
+        "kcat": 0.9117711579152475,
+        "solubility": 0.4946733423554616,
+        "tm": 0.6923415217715805,
+        "source": 0.3333333333333333,
+        "structure": null
+      },
+      "bottleneck_score": 0.5424254560885591,
+      "bottleneck_members": [
+        1
+      ]
+    },
+    {
+      "accessions": [
+        "F4H833",
+        "WP_003856746.1",
+        "WP_157665531.1"
+      ],
+      "members": [
+        {
+          "accession": "F4H833",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.0,
+            "tm": 1.0,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5555555555555556,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "WP_003856746.1",
+          "scores": {
+            "kcat": 0.9318887429883916,
+            "solubility": 0.7082362082362081,
+            "tm": 0.3274531987673201,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5388000377189408,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "WP_157665531.1",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.6569026999490575,
+            "tm": 0.4535494367255332,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5739642450013206,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        }
+      ],
+      "score": 0.5561066127586057,
+      "coverage": 0.8333333333333334,
+      "scores": {
+        "kcat": 0.9772962476627972,
+        "solubility": 0.4550463027284219,
+        "tm": 0.5936675451642844,
+        "source": 0.3333333333333333,
+        "structure": null
+      },
+      "bottleneck_score": 0.5388000377189408,
+      "bottleneck_members": [
+        1
+      ]
+    },
+    {
+      "accessions": [
+        "F4H833",
+        "P81451",
+        "WP_157665531.1"
+      ],
+      "members": [
+        {
+          "accession": "F4H833",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.0,
+            "tm": 1.0,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5555555555555556,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "P81451",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.5567210567210568,
+            "tm": 0.3002051196210385,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5317099182792381,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "WP_157665531.1",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.6569026999490575,
+            "tm": 0.4535494367255332,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5739642450013206,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        }
+      ],
+      "score": 0.5537432396120381,
+      "coverage": 0.8333333333333334,
+      "scores": {
+        "kcat": 1.0,
+        "solubility": 0.4045412522233714,
+        "tm": 0.5845848521155239,
+        "source": 0.3333333333333333,
+        "structure": null
+      },
+      "bottleneck_score": 0.5317099182792381,
+      "bottleneck_members": [
+        1
+      ]
+    },
+    {
+      "accessions": [
+        "F4H833",
+        "Q04432",
+        "WP_157665531.1"
+      ],
+      "members": [
+        {
+          "accession": "F4H833",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.0,
+            "tm": 1.0,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5555555555555556,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "Q04432",
+          "scores": {
+            "kcat": 0.8804387280218732,
+            "solubility": 0.7964257964257965,
+            "tm": 0.2745741989815324,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5275351307974013,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "WP_157665531.1",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.6569026999490575,
+            "tm": 0.4535494367255332,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5739642450013206,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        }
+      ],
+      "score": 0.5523516437847592,
+      "coverage": 0.8333333333333334,
+      "scores": {
+        "kcat": 0.9601462426739578,
+        "solubility": 0.4844428321249514,
+        "tm": 0.5760412119023552,
+        "source": 0.3333333333333333,
+        "structure": null
+      },
+      "bottleneck_score": 0.5275351307974013,
+      "bottleneck_members": [
+        1
+      ]
+    },
+    {
+      "accessions": [
+        "F4H833",
+        "P00447",
+        "WP_157665531.1"
+      ],
+      "members": [
+        {
+          "accession": "F4H833",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.0,
+            "tm": 1.0,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5555555555555556,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "P00447",
+          "scores": {
+            "kcat": 0.9947033958592587,
+            "solubility": 0.5073815073815076,
+            "tm": 0.2856313938754706,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5192921710514715,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "WP_157665531.1",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.6569026999490575,
+            "tm": 0.4535494367255332,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5739642450013206,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        }
+      ],
+      "score": 0.549603990536116,
+      "coverage": 0.8333333333333334,
+      "scores": {
+        "kcat": 0.9982344652864196,
+        "solubility": 0.388094735776855,
+        "tm": 0.5797269435336679,
+        "source": 0.3333333333333333,
+        "structure": null
+      },
+      "bottleneck_score": 0.5192921710514715,
+      "bottleneck_members": [
+        1
+      ]
+    },
+    {
+      "accessions": [
+        "F4H833",
+        "F4H4T3",
+        "F4H467"
+      ],
+      "members": [
+        {
+          "accession": "F4H833",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.0,
+            "tm": 1.0,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5555555555555556,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "F4H4T3",
+          "scores": {
+            "kcat": 0.7353134737457429,
+            "solubility": 0.8271173271173274,
+            "tm": 0.6234751285892081,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5424254560885591,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "F4H467",
+          "scores": {
+            "kcat": 0.167045489775427,
+            "solubility": 0.6092715231788077,
+            "tm": 0.589199280921053,
+            "source": 0.6666666666666666,
+            "structure": 0.8274
+          },
+          "score": 0.5044380750528968,
+          "site_adjustment": 0.0,
+          "coverage": 1.0
+        }
+      ],
+      "score": 0.5341396955656705,
+      "coverage": 0.8888888888888888,
+      "scores": {
+        "kcat": 0.6341196545070567,
+        "solubility": 0.4787962834320451,
+        "tm": 0.7375581365034204,
+        "source": 0.4444444444444444,
+        "structure": null
+      },
+      "bottleneck_score": 0.5044380750528968,
+      "bottleneck_members": [
+        2
+      ]
+    },
+    {
+      "accessions": [
+        "F4H833",
+        "WP_003856746.1",
+        "F4H467"
+      ],
+      "members": [
+        {
+          "accession": "F4H833",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.0,
+            "tm": 1.0,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5555555555555556,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "WP_003856746.1",
+          "scores": {
+            "kcat": 0.9318887429883916,
+            "solubility": 0.7082362082362081,
+            "tm": 0.3274531987673201,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5388000377189408,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "F4H467",
+          "scores": {
+            "kcat": 0.167045489775427,
+            "solubility": 0.6092715231788077,
+            "tm": 0.589199280921053,
+            "source": 0.6666666666666666,
+            "structure": 0.8274
+          },
+          "score": 0.5044380750528968,
+          "site_adjustment": 0.0,
+          "coverage": 1.0
+        }
+      ],
+      "score": 0.5329312227757977,
+      "coverage": 0.8888888888888888,
+      "scores": {
+        "kcat": 0.6996447442546062,
+        "solubility": 0.43916924380500527,
+        "tm": 0.6388841598961243,
+        "source": 0.4444444444444444,
+        "structure": null
+      },
+      "bottleneck_score": 0.5044380750528968,
+      "bottleneck_members": [
+        2
+      ]
+    },
+    {
+      "accessions": [
+        "F4H833",
+        "P81451",
+        "F4H467"
+      ],
+      "members": [
+        {
+          "accession": "F4H833",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.0,
+            "tm": 1.0,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5555555555555556,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "P81451",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.5567210567210568,
+            "tm": 0.3002051196210385,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5317099182792381,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "F4H467",
+          "scores": {
+            "kcat": 0.167045489775427,
+            "solubility": 0.6092715231788077,
+            "tm": 0.589199280921053,
+            "source": 0.6666666666666666,
+            "structure": 0.8274
+          },
+          "score": 0.5044380750528968,
+          "site_adjustment": 0.0,
+          "coverage": 1.0
+        }
+      ],
+      "score": 0.5305678496292302,
+      "coverage": 0.8888888888888888,
+      "scores": {
+        "kcat": 0.7223484965918091,
+        "solubility": 0.38866419329995483,
+        "tm": 0.6298014668473638,
+        "source": 0.4444444444444444,
+        "structure": null
+      },
+      "bottleneck_score": 0.5044380750528968,
+      "bottleneck_members": [
+        2
+      ]
+    },
+    {
+      "accessions": [
+        "F4H833",
+        "Q04432",
+        "F4H467"
+      ],
+      "members": [
+        {
+          "accession": "F4H833",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.0,
+            "tm": 1.0,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5555555555555556,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "Q04432",
+          "scores": {
+            "kcat": 0.8804387280218732,
+            "solubility": 0.7964257964257965,
+            "tm": 0.2745741989815324,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5275351307974013,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "F4H467",
+          "scores": {
+            "kcat": 0.167045489775427,
+            "solubility": 0.6092715231788077,
+            "tm": 0.589199280921053,
+            "source": 0.6666666666666666,
+            "structure": 0.8274
+          },
+          "score": 0.5044380750528968,
+          "site_adjustment": 0.0,
+          "coverage": 1.0
+        }
+      ],
+      "score": 0.5291762538019512,
+      "coverage": 0.8888888888888888,
+      "scores": {
+        "kcat": 0.6824947392657666,
+        "solubility": 0.4685657732015347,
+        "tm": 0.6212578266341952,
+        "source": 0.4444444444444444,
+        "structure": null
+      },
+      "bottleneck_score": 0.5044380750528968,
+      "bottleneck_members": [
+        2
+      ]
+    },
+    {
+      "accessions": [
+        "F4H833",
+        "P00447",
+        "F4H467"
+      ],
+      "members": [
+        {
+          "accession": "F4H833",
+          "scores": {
+            "kcat": 1.0,
+            "solubility": 0.0,
+            "tm": 1.0,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5555555555555556,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "P00447",
+          "scores": {
+            "kcat": 0.9947033958592587,
+            "solubility": 0.5073815073815076,
+            "tm": 0.2856313938754706,
+            "source": 0.3333333333333333,
+            "structure": null
+          },
+          "score": 0.5192921710514715,
+          "site_adjustment": 0.0,
+          "coverage": 0.8333333333333333
+        },
+        {
+          "accession": "F4H467",
+          "scores": {
+            "kcat": 0.167045489775427,
+            "solubility": 0.6092715231788077,
+            "tm": 0.589199280921053,
+            "source": 0.6666666666666666,
+            "structure": 0.8274
+          },
+          "score": 0.5044380750528968,
+          "site_adjustment": 0.0,
+          "coverage": 1.0
+        }
+      ],
+      "score": 0.526428600553308,
+      "coverage": 0.8888888888888888,
+      "scores": {
+        "kcat": 0.7205829618782286,
+        "solubility": 0.37221767685343843,
+        "tm": 0.6249435582655078,
+        "source": 0.4444444444444444,
+        "structure": null
+      },
+      "bottleneck_score": 0.5044380750528968,
+      "bottleneck_members": [
+        2
+      ]
+    }
+  ]
+}
