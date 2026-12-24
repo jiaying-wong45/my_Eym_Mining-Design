@@ -6,9 +6,12 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from enzyme_miner.agent import execute
+from enzyme_miner.benchmarks import fingerprint
 from enzyme_miner.cascade_analysis import run_cascade
 from enzyme_miner.checkpoints import Checkpoints
 from enzyme_miner.mining_homology import search_sequences
+from enzyme_miner.multichannel import execute_multichannel
+from enzyme_miner.pipeline import resolve
 from enzyme_miner.review import METRICS, ranked_combinations
 
 
@@ -67,6 +70,52 @@ class CascadeAnalysisTests(unittest.TestCase):
         self.assertEqual(result["steps"][1]["cascade_reference_count"], 1)
         self.assertEqual(result["steps"][1]["cascade_new_candidate_count"], 0)
         self.assertEqual(result["combination_ranking"]["top_combinations"][0]["accessions"], ("existing", "reference"))
+
+    def test_matching_saved_step_refreshes_new_or_unfinished_literature_search(self):
+        step = {"id": "step_1", "label": "First", "role": "core", "equation": "alpha -> beta",
+                "rhea_direction_id": 101, "rhea_url": "https://www.rhea-db.org/rhea/101"}
+        reference = {"accession": "reference", "sequence": "ACDE", "sequence_id": fingerprint("ACDE"),
+                     "evidence": "A", "literature_source": "https://doi.org/10.1/test",
+                     "cascade_candidate_source": "literature_reference", "performance": {"kcat": 2.0}}
+        for previous_reference, receipt in ((False, {}), (True, {"status": "partial"})):
+            with (self.subTest(previous_reference=previous_reference),
+                  patch("enzyme_miner.cascade_analysis.literature_proteins", return_value=[reference]),
+                  patch("enzyme_miner.cascade_analysis.extract_step") as full_analysis):
+                existing = reference if previous_reference else {**reference, "cascade_candidate_source": "homolog"}
+                saved = {**step, "cascade_engine": "multichannel", "cascade_status": "partial",
+                         "cascade_reference_refresh": receipt, "candidates": [existing]}
+                prior = {"run_id": 80, "result": {"steps": [saved]}}
+
+                def refresh(previous, confirmed):
+                    self.assertIs(previous, saved)
+                    self.assertIs(confirmed, step)
+                    return {**confirmed, "cascade_discovery_status": "complete"}, [reference]
+
+                result = run_cascade(("fixture", [step], "explicit_chain"), "fixture", None, 1, [], None,
+                                     prior=prior, refresh_reference=refresh)
+                full_analysis.assert_not_called()
+                self.assertEqual(result["steps"][0]["cascade_refreshed_from"], 80)
+                self.assertEqual(result["steps"][0]["cascade_reference_count"], 1)
+
+    def test_confirmed_step_passes_verified_literature_to_fresh_homology_dispatch(self):
+        reference = {"accession": "reference", "sequence": "ACDE", "evidence": "A",
+                     "literature_source": "https://doi.org/10.1/test"}
+        tentative = {**reference, "accession": "tentative", "sequence": "AAAA", "evidence": "C"}
+
+        class DispatchReached(Exception):
+            pass
+
+        def dispatch(options, config, cases, output, emit=None):
+            target, = cases.values()
+            seed, = target["interactive_references"]
+            self.assertEqual(seed["accession"], "reference")
+            self.assertEqual(seed["sequence_id"], fingerprint("ACDE"))
+            raise DispatchReached
+
+        with (patch("enzyme_miner.multichannel.dispatch", side_effect=dispatch),
+              patch("enzyme_miner.residues.prepare_sites"), self.assertRaises(DispatchReached)):
+            execute_multichannel("RHEA:15274", "", False, resolve, None, strict=True,
+                                 step_references=[reference, tentative])
 
     def test_confirmed_steps_run_and_are_reused_while_another_step_waits(self):
         equations = ("alpha -> beta", "beta + NADH -> gamma + NAD(+)", "beta + NAD(+) -> alpha + NADH")

@@ -1,0 +1,10 @@
+{
+  "file": "literature_danshensu_ec_tyrb.fasta",
+  "requested_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=ACT45717.1&rettype=fasta&retmode=text&tool=enzyme_miner",
+  "retrieved_at": "2026-12-24T11:10:12+08:00",
+  "bytes": 508,
+  "sha256": "0dc77093c0f086dcfd8c327a8291b34b0a40910f259e5c5a99661b5dc2307e48",
+  "license": "NCBI Protein, literature accessions",
+  "release": null,
+  "total_hits": null
+}

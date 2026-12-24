@@ -283,6 +283,27 @@
     ]
   },
   {
+    "key": "literature_danshensu_l_dopa_transamination",
+    "label": "L-DOPA 转氨为 3,4-二羟基苯丙酮酸",
+    "equation": "L-DOPA + 2-oxoglutarate -> 3-(3,4-dihydroxyphenyl)pyruvate + L-glutamate",
+    "aliases": ["RHEA:15274"],
+    "lookup": [],
+    "rhea_reference": 15274,
+    "terms": ["aromatic amino acid aminotransferase", "EcTyrB"],
+    "sequence_snapshot": "literature_danshensu_ec_tyrb.fasta",
+    "sequence_accessions": ["ACT45717.1"],
+    "doi": "10.1021/acssynbio.2c00552",
+    "experiments": [
+      {
+        "accession": "ACT45717.1",
+        "name": "EcTyrB",
+        "organism": "Escherichia coli BL21",
+        "family_ec": "2.6.1.57",
+        "evidence_note": "Han 等图 1 的第一步用 EcTyrB 催化 L-DOPA 和 2-氧戊二酸的转氨。表 1 给出 GenBank 编号 ACT45717 和纯化酶活性。"
+      }
+    ]
+  },
+  {
     "key": "literature_r_danshensu_reduction",
     "label": "3,4-二羟基苯丙酮酸还原为 (R)-丹参素",
     "equation": "3-(3,4-dihydroxyphenyl)pyruvate + NADH + H(+) -> (R)-danshensu + NAD(+)",
@@ -305,6 +326,27 @@
         "organism": "Lactobacillus frumenti DSM 13145",
         "family_ec": null,
         "evidence_note": "Han 等的三酶级联研究及补充表 S1 报告了该来源酶对目标中间体的 NADH 依赖还原。"
+      }
+    ]
+  },
+  {
+    "key": "literature_danshensu_nadh_regeneration",
+    "label": "L-谷氨酸氧化与 NADH 再生",
+    "equation": "L-glutamate + NAD(+) + H2O -> 2-oxoglutarate + NH4(+) + NADH + H(+)",
+    "aliases": ["RHEA:15134"],
+    "lookup": [],
+    "rhea_reference": 15134,
+    "terms": ["NAD-specific glutamate dehydrogenase", "CdGluD"],
+    "sequence_snapshot": "literature_danshensu_cd_glud.fasta",
+    "sequence_accessions": ["AAA62756.1"],
+    "doi": "10.1021/acssynbio.2c00552",
+    "experiments": [
+      {
+        "accession": "AAA62756.1",
+        "name": "CdGluD",
+        "organism": "Clostridioides difficile",
+        "family_ec": "1.4.1.2",
+        "evidence_note": "Han 等图 1 的第三步用 CdGluD 氧化 L-谷氨酸并再生 NADH 和 2-氧戊二酸。表 1 给出 GenBank 编号 AAA62756.1 和纯化酶活性。"
       }
     ]
   },

@@ -3,3 +3,5 @@
 /output/ismb2027_manuscript/comparison_tables.tex -text whitespace=cr-at-eol
 /output/ismb2027_manuscript/replay_manifest.json -text whitespace=cr-at-eol
 /output/ismb2027_closure/*.tsv -text whitespace=-blank-at-eol
+/data/raw/literature_danshensu_cd_glud.fasta -text whitespace=-blank-at-eof
+/data/raw/literature_danshensu_ec_tyrb.fasta -text whitespace=-blank-at-eof

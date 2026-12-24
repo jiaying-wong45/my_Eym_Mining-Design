@@ -303,7 +303,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                          structure_review_required=False, supplied_structure=None, confirmation=None,
                          evaluate_properties=False, expression_host=None, weights=None, submitted_literature=None,
                          candidate_lookup_online=False, literature_lookup_online=False, reaction_lookup_online=False,
-                         checkpoints=None):
+                         checkpoints=None, step_references=()):
     """Return the evidence and R7 shortlist from the retrieval path used by `mine all`."""
     if reranker not in RERANKERS:
         raise ValueError("未知 R7 重排策略。")
@@ -396,6 +396,16 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         annotation_step = plan[1][0] if plan else None
         examples = list((references or {}).get("examples", ()))
         reference_basis = "provided" if examples else "database"
+        verified = {fingerprint(row["sequence"]): row for row in step_references
+                    if row.get("evidence") == "A" and row.get("literature_source")}
+        if verified:
+            by_sequence = {row["sequence_id"]: row for row in examples}
+            for sequence_id, row in verified.items():
+                by_sequence[sequence_id] = {**by_sequence.get(sequence_id, {}), **row,
+                                            "sequence_id": sequence_id, "sequence_sha256": sequence_id}
+            examples = list(by_sequence.values())
+            if reference_basis == "database":
+                reference_basis = "case"
         if emit:
             emit("run_progress", "working", progress=12, message="先查找示例酶并核验文献关键位点")
         if not examples and annotation_step and candidate_lookup_online:
@@ -441,7 +451,9 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                     emit("literature_sites", "unavailable", reason=str(error))
         return [references, annotation_step, examples, reference_basis, literature, bool(target.get("merge_public_candidates"))]
 
-    examples_and_sites = (checkpoints.reuse("reference_evidence", select_examples, identity=REFERENCE_EVIDENCE_VERSION)
+    reference_identity = (input_signature([REFERENCE_EVIDENCE_VERSION, step_references])
+                          if step_references else REFERENCE_EVIDENCE_VERSION)
+    examples_and_sites = (checkpoints.reuse("reference_evidence", select_examples, identity=reference_identity)
                           if checkpoints is not None else select_examples())
     references, annotation_step, examples, reference_basis, literature, merge_public = examples_and_sites
     if merge_public:

@@ -87,6 +87,78 @@ def keep_literature_references(rows, step, species="", predictions=()):
     return kept
 
 
+def literature_sequence_ids(step, species):
+    return {fingerprint(row["sequence"]) for row in literature_proteins(step, species)
+            if row["evidence"] == "A" and row.get("literature_source")}
+
+
+def refresh_cascade_references(previous, step, species, *, work=None, evaluate_properties=True, emit=None):
+    """Run seed retrieval for new literature evidence while reusing exact reaction scores."""
+    from .cascade_discovery import search_seed_candidates
+    from .mining_evaluation import PROPERTIES
+    from .models import predict_baselines
+
+    def sequence_id(row):
+        return fingerprint(row["sequence"])
+
+    rows = {sequence_id(row): row for row in previous["candidates"] if row.get("sequence")}
+    if len(rows) != len(previous["candidates"]):
+        raise ValueError("The saved cascade step must have unique full candidate sequences")
+    refs = [row for row in literature_proteins(step, species) if row["evidence"] == "A" and row.get("literature_source")]
+
+    def search():
+        candidates, receipt = search_seed_candidates(refs, species, work, directed=True)
+        return {"candidates": candidates, "receipt": receipt}
+
+    if emit:
+        emit("run_progress", "working", progress=25, message="用已核验的文献参考酶重新检索同源候选")
+    identity = input_signature([species, sorted(sequence_id(ref) for ref in refs)])
+    found = work.load("literature_homology", identity=identity) if work is not None else None
+    if found is None:
+        found = search()
+        if work is not None and found["receipt"]["status"] == "complete":
+            work.save("literature_homology", found, identity=identity)
+    receipt = found["receipt"]
+    existing_accessions = {row["accession"] for row in rows.values()}
+    for candidate in found["candidates"]:
+        key = sequence_id(candidate)
+        if key in rows:
+            row = rows[key]
+            channels = list(dict.fromkeys([*row.get("channels", ()), "homology"]))
+            evidence = row.get("channel_evidence", {})
+            rows[key] = {**row, "channels": channels, "cascade_candidate_source": "homolog",
+                         "channel_evidence": {**evidence, "homology": [*evidence.get("homology", ()),
+                                                                        *candidate["retrieval_evidence"]]}}
+        else:
+            if candidate["accession"] in existing_accessions:
+                accession = candidate["accession"]
+                candidate = {**candidate, "original_accession": accession, "accession": f"{accession}.{key[:16]}"}
+            existing_accessions.add(candidate["accession"])
+            rows[key] = {**candidate, "channels": ["homology"], "structure_status": "not_aligned",
+                         "cascade_candidate_source": "homolog"}
+    merged = keep_literature_references(list(rows.values()), step, species)
+    old_ids = {sequence_id(row) for row in previous["candidates"]}
+    added = [row for row in merged if sequence_id(row) not in old_ids]
+    prediction = previous.get("performance_prediction") or {}
+    additional_models = {}
+    missing = {}
+    if added and evaluate_properties:
+        if emit:
+            emit("run_progress", "working", progress=68, message="为新增参考和同源候选预测性质")
+        additional_models = predict_baselines(added, PROPERTIES, activity=prediction.get("activity_context"),
+                                             expression_host=prediction.get("requested_expression_host"),
+                                             missing_reasons=missing,
+                                             **({"checkpoints": work.section("property_batches")} if work else {}))
+    previously_partial = previous.get("cascade_reference_refresh_prior_provisional",
+                                      previous.get("cascade_status") == "partial")
+    return {**previous, **step, "cascade_discovery_status": receipt["status"],
+            "cascade_reference_refresh": receipt,
+            "cascade_reference_refresh_prior_provisional": previously_partial,
+            "cascade_reference_refresh_predictions": {"added_candidates": len(added), "models": list(additional_models),
+                                                       "missing_reasons": missing},
+            "cascade_provisional": receipt["status"] != "complete" or previously_partial}, merged
+
+
 def extract_step(report, step, species=""):
     if mining := report.get("multichannel"):
         ranking = mining.get("overall_ranking") or mining.get("r7_ranking") or {}
@@ -100,11 +172,16 @@ def extract_step(report, step, species=""):
                          "reason": candidate.get("reason") or "四通道检索，具体依据见候选证据。"})
         homo = mining.get("channels", {}).get("homology")
         discovery = "not_run" if homo is None else "complete" if homo.get("complete") else "partial"
+        if homo and homo.get("status") == "no_cited_reference":
+            discovery = "no_reference"
         predictions = mining.get("reference_selection", {}).get("proteins", ())
         rows = keep_literature_references(rows, step, species, predictions)
         return {**step, "performance_prediction": mining.get("property_prediction"),
                 "structure_search": mining.get("screening", {}), "cascade_engine": "multichannel",
                 "cascade_discovery_status": discovery,
+                "cascade_homology": ({"status": homo.get("status"), "complete": homo.get("complete"),
+                                      "seeds": [seed.get("accession") for seed in homo.get("seeds", {}).values()]}
+                                     if homo is not None else None),
                 "cascade_provisional": not mining.get("complete")}, rows
     (analyzed,) = report["steps"]
     rows = keep_literature_references(report["candidate_pool"][analyzed["id"]], step, species)
@@ -114,7 +191,8 @@ def extract_step(report, step, species=""):
     return detail, rows
 
 
-def run_cascade(plan, request, weights, limit, pending, analyze, *, emit=None, checkpoints=None, species="", prior=None):
+def run_cascade(plan, request, weights, limit, pending, analyze, *, emit=None, checkpoints=None, species="", prior=None,
+                refresh_reference=None):
     case, parsed_steps, route = plan
     links, recycling, roles = reaction_graph(parsed_steps)
     pending = list(pending)
@@ -135,9 +213,19 @@ def run_cascade(plan, request, weights, limit, pending, analyze, *, emit=None, c
                 identity = ("equation", "input_equation", "role", "rhea_direction_id", "rhea_url")
                 if (previous.get("cascade_engine") == "multichannel" and previous.get("candidates")
                         and step.get("rhea_direction_id") and all(previous.get(key) == step.get(key) for key in identity)):
-                    rows = previous["candidates"]
-                    detail = {**previous, **step, "cascade_reused_from": prior["run_id"],
-                              "cascade_provisional": previous.get("cascade_status") == "partial"}
+                    existing = {row.get("sequence_id") for row in previous["candidates"]
+                                if row.get("cascade_candidate_source") == "literature_reference"}
+                    current = literature_sequence_ids(step, species) if refresh_reference else existing
+                    pending_refresh = previous.get("cascade_reference_refresh", {}).get("status") in {"not_run", "partial"}
+                    if refresh_reference and (current > existing or (current and current == existing and pending_refresh)):
+                        detail, rows = refresh_reference(previous, step)
+                        detail["cascade_refreshed_from"] = prior["run_id"]
+                    elif current != existing:
+                        detail, rows = extract_step(analyze(step), step, species)
+                    else:
+                        rows = previous["candidates"]
+                        detail = {**previous, **step, "cascade_reused_from": prior["run_id"],
+                                  "cascade_provisional": previous.get("cascade_status") == "partial"}
                 else:
                     detail, rows = extract_step(analyze(step), step, species)
                 status = ("partial" if detail.get("cascade_provisional") else "ready") if rows else "empty"
@@ -151,14 +239,18 @@ def run_cascade(plan, request, weights, limit, pending, analyze, *, emit=None, c
                 detail, rows, status = step, [], "pending"
         detail = {**detail, "cascade_role": roles[step_id], "cascade_status": status, "candidates": rows}
         if detail.get("cascade_discovery_status"):
-            sources = [row.get("cascade_candidate_source") for row in rows]
-            detail.update(cascade_reference_count=sources.count("literature_reference"),
-                          cascade_new_candidate_count=sources.count("homolog"))
+            detail.update(cascade_reference_count=sum(row.get("cascade_candidate_source") == "literature_reference"
+                                                      for row in rows),
+                          cascade_new_candidate_count=sum(
+                              row.get("cascade_candidate_source") == "homolog" or
+                              (not row.get("cascade_candidate_source") and "homology" in row.get("channels", ()))
+                              for row in rows))
         steps.append(detail)
         pool[step_id] = rows
         if emit:
             fields = {key: detail[key] for key in ("cascade_reference_count", "cascade_new_candidate_count",
-                                                   "cascade_discovery_status", "cascade_reused_from") if key in detail}
+                                                   "cascade_discovery_status", "cascade_reused_from",
+                                                   "cascade_refreshed_from") if key in detail}
             emit("cascade_step", status, step=step_id, label=step["label"], candidate_count=len(rows), **fields)
 
     connected = connected_main_route(links, roles)

@@ -1,4 +1,4 @@
-"""Find sequence-supported candidates for a cascade step without a directed Rhea match."""
+"""Find sequence-supported candidates for a cascade step with verified reference enzymes."""
 
 from collections import defaultdict
 from collections.abc import Mapping
@@ -69,7 +69,7 @@ def _candidate(key, protein, records, evidence):
     }
 
 
-def search_seed_candidates(seeds, species, work=None):
+def search_seed_candidates(seeds, species, work=None, *, directed=False):
     """Search the pinned frozen library using already vetted references for this step."""
     from .multichannel import AGENT_CONFIG, agent_options, matching_taxon
 
@@ -90,7 +90,9 @@ def search_seed_candidates(seeds, species, work=None):
         if metadata["sha256"] != CURRENT_SHA256 or not library["proteins"]:
             raise ValueError("Frozen protein library checksum or contents differ")
         thresholds = read_json(AGENT_CONFIG)["sequence_thresholds"]
-        options = {**thresholds, "identity": max(0.35, thresholds["identity"]), "coverage": max(0.75, thresholds["coverage"])}
+        options = (thresholds if directed else
+                   {**thresholds, "identity": max(0.35, thresholds["identity"]),
+                    "coverage": max(0.75, thresholds["coverage"])})
     except (OSError, TypeError, ValueError, KeyError) as error:
         return [], {**receipt, "reason": "unverified_frozen_library_or_settings", "detail": str(error)}
     receipt.update(database=metadata, library_size=len(library["proteins"]), thresholds=options)

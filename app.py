@@ -37,7 +37,7 @@ from enzyme_miner.review import (
 from enzyme_miner.sources import QUERY_ONLY, ROOT, write_json
 from enzyme_miner.workbench_tasks import (
     ACTIVE, RESUMABLE, estimate_completion, latest_task, past_completion_times, result_structure_pending,
-    recheck_saved_literature, request_task_stop, start_structure_retry, start_task, submit_task, task_cascade_result,
+    recheck_saved_literature, request_task_stop, saved_cascade_homology, start_structure_retry, start_task, submit_task, task_cascade_result,
     task_inputs, task_status,
 )
 from enzyme_miner.structures import MIN_COVERAGE, PDBE_STATUS_LABELS, full_length_structure_score
@@ -189,9 +189,15 @@ def show_structure_alignment(alignment):
 
 
 def show_combination_member(label, row, step):
-    st.markdown(f"**{label} · {row['name']}（{row['accession']}）**")
+    name = row.get("name") or next((record.get("protein_name") or record.get("name")
+                                    for group in row.get("source_records", {}).values() for record in group
+                                    if record.get("protein_name") or record.get("name")), row["accession"])
+    organism = row.get("organism", "")
+    if isinstance(organism, list):
+        organism = "、".join(organism)
+    st.markdown(f"**{label} · {name}（{row['accession']}）**")
     grade = row["evidence"]
-    st.write(f"{row['organism']}。{grade} 级 · {REACTION_EVIDENCE_LABELS[grade]}。{row['reason']}")
+    st.write(f"{organism}。{grade} 级 · {REACTION_EVIDENCE_LABELS[grade]}。{row['reason']}")
     missing_structure = row.get("structure_status") == "no_structure"
     if missing_structure:
         gap = next((item for item in step.get("structure_search", {}).get("structure_gaps", ())
@@ -1800,24 +1806,43 @@ def show_stop_controls(username, run_id, state):
             st.info("任务状态已变化，请查看最新进度。")
 
 
-CASCADE_DISCOVERY_LABELS = {"not_run": "未运行", "complete": "已完成", "partial": "部分完成"}
-CASCADE_CANDIDATE_SOURCES = {"literature_reference": "文献验证参考酶", "homolog": "新增同源候选"}
+CASCADE_DISCOVERY_LABELS = {"not_run": "未运行", "complete": "已完成", "partial": "部分完成",
+                            "no_reference": "缺少参考酶，未运行", "unrecorded": "旧记录未保存状态"}
+CASCADE_CANDIDATE_SOURCES = {"literature_reference": "文献验证参考酶", "homolog": "同源候选"}
 
 
-def show_cascade_results(result):
+@st.cache_data(ttl=30, max_entries=32, show_spinner=False)
+def legacy_cascade_step_evidence(run_id, step_id, rhea, source_id, saved_homologs):
+    return saved_cascade_homology(run_id, {"id": step_id, "rhea_direction_id": rhea,
+                                           "cascade_reused_from": source_id, "cascade_engine": "multichannel",
+                                           "candidates": [{"sequence_id": key, "channels": ["homology"]}
+                                                          for key in saved_homologs]})
+
+
+def show_cascade_results(result, *, run_id=None):
     st.subheader("级联反应与逐步候选")
     if original := result.get("cascade", {}).get("rerun_of"):
         st.caption(f"任务 {original} 的重跑结果")
     states = {"ready": "已有候选", "partial": "已有候选，证据待补", "pending": "待确认反应",
               "empty": "暂无候选", "chemical": "非酶步骤"}
     summary = []
+    evidence_by_step = {}
     for step in result["steps"]:
         row = {"步骤": step["label"], "角色": {"regeneration": "辅因子再生", "chemical": "非酶步骤"}.get(
             step["cascade_role"], "主反应"), "状态": states[step["cascade_status"]], "候选数": len(step["candidates"])}
-        if step.get("cascade_discovery_status") is not None:
-            row.update({"文献验证参考酶": step.get("cascade_reference_count"),
-                        "新增同源候选": step.get("cascade_new_candidate_count"),
-                        "同源检索状态": CASCADE_DISCOVERY_LABELS.get(step["cascade_discovery_status"])})
+        evidence = step
+        if (run_id is not None and step.get("cascade_engine") == "multichannel"
+                and step.get("cascade_discovery_status") is None):
+            homologs = tuple(sorted(row["sequence_id"] for row in step["candidates"]
+                                    if row.get("sequence_id") and "homology" in row.get("channels", ())))
+            evidence = legacy_cascade_step_evidence(run_id, step["id"], step.get("rhea_direction_id"),
+                                                    step.get("cascade_reused_from"), homologs)
+        evidence_by_step[step["id"]] = evidence
+        if status := evidence.get("cascade_discovery_status"):
+            row.update({"文献验证参考酶": sum(candidate.get("cascade_candidate_source") == "literature_reference"
+                                           for candidate in step["candidates"]),
+                        "同源候选": evidence.get("cascade_new_candidate_count"),
+                        "同源检索状态": CASCADE_DISCOVERY_LABELS.get(status)})
         summary.append(row)
     st.dataframe(summary, hide_index=True, alt="级联步骤、候选数量和同源检索状态")
     for step in result["steps"]:
@@ -1825,11 +1850,23 @@ def show_cascade_results(result):
             st.link_button(f"查看 {step['label']} 的反应文献", f"https://doi.org/{step['doi']}")
         if step["candidates"]:
             with st.expander(f"{step['label']} · {len(step['candidates']):,} 条候选"):
+                evidence = evidence_by_step[step["id"]]
+                refresh = evidence.get("cascade_reference_refresh", {})
+                seeds = (evidence.get("reference_seeds") or
+                         list(refresh.get("seeds", {})) or
+                         (evidence.get("cascade_homology") or {}).get("seeds", []))
+                if seeds:
+                    st.caption(f"同源检索参考酶 {'、'.join(seeds)}")
+                if refresh.get("status") == "complete":
+                    st.caption(f"本次文献参考酶检索命中 {refresh['candidate_count']:,} 条同源序列。")
                 candidates = []
                 for candidate in step["candidates"]:
                     row = {"酶编号": candidate["accession"], "名称": candidate.get("name"),
                            "反应证据": candidate.get("evidence")}
-                    if source := CASCADE_CANDIDATE_SOURCES.get(candidate.get("cascade_candidate_source")):
+                    kind = candidate.get("cascade_candidate_source")
+                    if not kind and "homology" in candidate.get("channels", ()):
+                        kind = "homolog"
+                    if source := CASCADE_CANDIDATE_SOURCES.get(kind):
                         row["候选来源"] = source
                     row.update({label: (candidate.get("performance") or {}).get(metric)
                                 for metric, label in PREDICTION_LABELS.items()})
@@ -1894,7 +1931,7 @@ def show_task_progress(username, run_id, run_number):
             for item in state.get("cascade_steps", {}).values():
                 if discovery := CASCADE_DISCOVERY_LABELS.get(item.get("cascade_discovery_status")):
                     counts = [f"{label} {item[key]:,} 条" for key, label in (
-                        ("cascade_reference_count", "文献验证参考酶"), ("cascade_new_candidate_count", "新增同源候选")
+                        ("cascade_reference_count", "文献验证参考酶"), ("cascade_new_candidate_count", "同源候选")
                     ) if item.get(key) is not None]
                     cascade_progress.append(" · ".join([item["label"], *counts, f"同源检索{discovery}"]))
                 elif item["candidate_count"]:
@@ -1918,7 +1955,7 @@ def show_task_progress(username, run_id, run_number):
                 watch_task(username, run_id)
         elif state["status"] == "waiting":
             if partial := task_cascade_result(run_id):
-                show_cascade_results(partial)
+                show_cascade_results(partial, run_id=run_id)
             followup = st.session_state.get("analysis_followup") or {}
             if followup.get("history_id") != run_id and (watched or st.button(
                     "查看并继续", type="primary", key=f"continue_pending_{run_id}")):
@@ -2085,7 +2122,8 @@ else:
     else:
         st.caption(result["target_reaction"])
         if result.get("workflow") == "cascade":
-            show_cascade_results(result)
+            history_user, history_id = st.session_state.get("mining_task", (None, None))
+            show_cascade_results(result, run_id=history_id if history_user == username else None)
             if view == "results" and result["cascade"].get("main_route_connected"):
                 show_combination_results(result, run_number, show_combination_member)
             st.download_button("下载级联候选和 Top-K 组合", data=json.dumps(result, ensure_ascii=False),

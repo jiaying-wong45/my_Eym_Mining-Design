@@ -24,7 +24,7 @@ from .history import (
     confirmed_compound_aliases, finish_search, load_search, recent_search_ids, save_search, search_status, update_saved_result,
     update_search_options,
 )
-from .sources import QUERY_ONLY, ROOT, write_json
+from .sources import QUERY_ONLY, ROOT, digest, write_json
 
 
 TASKS = ROOT / "results" / "workbench_tasks"
@@ -212,6 +212,38 @@ def task_cascade_result(run_id):
     if re.fullmatch(r"[0-9a-f]{64}", signature) and state.get("status") != "cancelled":
         return Checkpoints(folder / "stages" / signature).load("cascade_result")
     return None
+
+
+def saved_cascade_homology(run_id, step):
+    """Recover a legacy step's status from its verified channel receipt and saved candidates."""
+    rhea = step.get("rhea_direction_id")
+    if type(rhea) is not int or rhea < 1 or step.get("cascade_engine") != "multichannel":
+        return {}
+    found = {row["sequence_id"] for row in step.get("candidates", ())
+             if row.get("sequence_id") and "homology" in row.get("channels", ())}
+    source = step.get("cascade_reused_from") or run_id
+    scopes = task_directory(source) / "stages" / "cascade_steps"
+    matches = []
+    for status_path in scopes.glob(f"*/mining_*/homology/{rhea}/status.json"):
+        claim = read_task_file(status_path) or {}
+        candidate_file = status_path.with_name("candidates.json")
+        try:
+            if claim.get("candidate_sha256") != digest(candidate_file):
+                continue
+            candidates = read_task_file(candidate_file)
+            if not isinstance(candidates, list) or not found <= {row.get("sequence_id") for row in candidates}:
+                continue
+        except (OSError, AttributeError, TypeError):
+            continue
+        state = ("no_reference" if claim.get("status") == "no_cited_reference" else
+                 "complete" if claim.get("complete") else "partial")
+        seeds = sorted(seed["accession"] for seed in claim.get("seeds", {}).values() if seed.get("accession"))
+        matches.append((state, seeds))
+    state, seeds = matches[0] if matches and all(match == matches[0] for match in matches) else ("unrecorded", [])
+    return {"cascade_reference_count": sum(row.get("cascade_candidate_source") == "literature_reference"
+                                          for row in step.get("candidates", ())),
+            "cascade_new_candidate_count": len(found), "cascade_discovery_status": state,
+            "reference_seeds": seeds}
 
 
 def submit_task(username, options, *, history_id=None, materials=None, prediction=None, structures=None):
@@ -529,7 +561,8 @@ def run_analysis(run_id, payload, checkpoint, state, status_path):
                 state.setdefault("cascade_steps", {})[event["step"]] = {
                     "label": event["label"], "status": status, "candidate_count": event.get("candidate_count"),
                     **{key: event[key] for key in ("cascade_reference_count", "cascade_new_candidate_count",
-                                                   "cascade_discovery_status", "cascade_reused_from") if key in event},
+                                                   "cascade_discovery_status", "cascade_reused_from",
+                                                   "cascade_refreshed_from") if key in event},
                 }
                 update(message=event["label"])
             elif tool in CHANNELS and "target" in event:

@@ -1,0 +1,10 @@
+{
+  "file": "literature_danshensu_cd_glud.fasta",
+  "requested_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=AAA62756.1&rettype=fasta&retmode=text&tool=enzyme_miner",
+  "retrieved_at": "2026-12-24T11:10:12+08:00",
+  "bytes": 492,
+  "sha256": "6ec96d3657e0e03364f1b8025a7d1ed28d72ab00cbbe8e78cb9784c8dd58439f",
+  "license": "NCBI Protein, literature accessions",
+  "release": null,
+  "total_hits": null
+}

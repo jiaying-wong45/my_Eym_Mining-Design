@@ -277,9 +277,20 @@ def is_cascade_request(request):
 
 
 def execute_cascade_plan(plan, request, weights, limit, options, references, record, trace, checkpoints, *, prior=None):
-    from .cascade_analysis import run_cascade, step_checkpoint
+    from .cascade_analysis import refresh_cascade_references, run_cascade, step_checkpoint
+    from .reactions import find_literature
 
     case, steps, _ = plan
+    for step in steps:
+        identifier = step.get("rhea_direction_id")
+        if not identifier or step.get("resolution_error") or step.get("experiments"):
+            continue
+        literature = find_literature(f"RHEA:{identifier}")
+        if literature:
+            (_, (curated,), _) = literature
+            for field in ("doi", "experiments", "sequence_snapshot", "sequence_accessions"):
+                if field in curated:
+                    step[field] = curated[field]
     if references:
         attach_seeds(case, steps, references, options["sync"], record,
                      protein_lookup_online=options["protein_lookup_online"])
@@ -338,8 +349,13 @@ def execute_cascade_plan(plan, request, weights, limit, options, references, rec
             child_checkpoint.save("step_result", report)
         return report
 
+    def refresh_reference(previous, step):
+        child = step_checkpoint(checkpoints, step, {**options, "literature_reference_refresh": 1})
+        return refresh_cascade_references(previous, step, options["species"], work=child,
+                                          evaluate_properties=options["exploratory_models"], emit=record)
+
     result = run_cascade(plan, request, weights, limit, pending, analyze, emit=record, checkpoints=checkpoints,
-                         species=options["species"], prior=prior)
+                         species=options["species"], prior=prior, refresh_reference=refresh_reference)
     return {**result, "request": request, "tool_trace": trace}
 
 
@@ -1066,6 +1082,8 @@ def execute(request, limit=None, threshold=0.95, species="", weights=None, sync=
                                           literature_lookup_online=sync_literature == QUERY_ONLY,
                                           reaction_lookup_online=lookup_online,
                                           candidate_lookup_online=candidate_lookup_online,
+                                          **({"step_references": literature_proteins(_resolved_analysis[1][0], species)}
+                                             if _resolved_analysis is not None else {}),
                                           **({"checkpoints": checkpoints} if checkpoints is not None else {}))
         except ReactionAmbiguous as error:
             raise ReactionChoicesRequired.for_multichannel(request, error.choices) from error

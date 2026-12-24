@@ -1,0 +1,687 @@
+{
+  "source_task": 80,
+  "history_task": 81,
+  "status": "completed",
+  "history_result_sha256": {
+    "79": "79b90187ba4811ed51ef91cdb9385dbfad7857cdaf126614472539f56a2844a0",
+    "80": "4b54fdad843353e1adaa26b3c04685e1f26496bdd387053876c717fe408089c4",
+    "81": "e104223ba27e195aa61ae16d69e3a99b2a924ec3867656b0ccb6980a282ba33b"
+  },
+  "publication": "https://doi.org/10.1021/acssynbio.2c00552",
+  "steps": [
+    {
+      "step": "step_1",
+      "rhea_direction": 15274,
+      "step_status": "partial",
+      "previous_candidates": 3,
+      "candidates": 7,
+      "verified_literature_references": [
+        "ACT45717.1"
+      ],
+      "previous_homology_status": "no_reference",
+      "previous_homolog_candidates": 0,
+      "homology_status": "complete",
+      "homolog_candidates": 3,
+      "hits_from_new_reference": 3,
+      "newly_added_homologs": 3,
+      "new_candidates_with_property_predictions": 4,
+      "previous_structure_status": "no_reference",
+      "literature_homology_refreshed_from": 80
+    },
+    {
+      "step": "step_2",
+      "rhea_direction": 57410,
+      "step_status": "ready",
+      "previous_candidates": 1050,
+      "candidates": 1050,
+      "verified_literature_references": [
+        "KRL27985.1"
+      ],
+      "previous_homology_status": "complete",
+      "previous_homolog_candidates": 5,
+      "homology_status": "complete",
+      "homolog_candidates": 5,
+      "hits_from_new_reference": null,
+      "newly_added_homologs": 0,
+      "new_candidates_with_property_predictions": 0,
+      "previous_structure_status": "ok",
+      "literature_homology_refreshed_from": null
+    },
+    {
+      "step": "step_3",
+      "rhea_direction": 15134,
+      "step_status": "ready",
+      "previous_candidates": 3755,
+      "candidates": 3756,
+      "verified_literature_references": [
+        "AAA62756.1"
+      ],
+      "previous_homology_status": "complete",
+      "previous_homolog_candidates": 10,
+      "homology_status": "complete",
+      "homolog_candidates": 10,
+      "hits_from_new_reference": 7,
+      "newly_added_homologs": 0,
+      "new_candidates_with_property_predictions": 1,
+      "previous_structure_status": "ok",
+      "literature_homology_refreshed_from": 80
+    }
+  ],
+  "combination_ranking": {
+    "count": 27606600,
+    "objective": "bottleneck",
+    "top_k": 10,
+    "top_combinations": [
+      {
+        "accessions": [
+          "ACT45717.1",
+          "F4H4T3",
+          "WP_157665531.1"
+        ],
+        "members": [
+          {
+            "accession": "ACT45717.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.31639928698752157,
+              "tm": 0.05046048882744335,
+              "source": 1.0,
+              "structure": null
+            },
+            "score": 0.5611432959691608,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "F4H4T3",
+            "scores": {
+              "kcat": 0.7353134737457429,
+              "solubility": 0.8271173271173274,
+              "tm": 0.6234751285892081,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5424254560885591,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "WP_157665531.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.6569026999490575,
+              "tm": 0.4535494367255332,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5739642450013206,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          }
+        ],
+        "score": 0.5591776656863469,
+        "coverage": 0.8333333333333334,
+        "scores": {
+          "kcat": 0.9117711579152475,
+          "solubility": 0.6001397713513021,
+          "tm": 0.3758283513807282,
+          "source": 0.5555555555555555,
+          "structure": null
+        },
+        "bottleneck_score": 0.5424254560885591,
+        "bottleneck_members": [
+          1
+        ]
+      },
+      {
+        "accessions": [
+          "ACT45717.1",
+          "WP_003856746.1",
+          "WP_157665531.1"
+        ],
+        "members": [
+          {
+            "accession": "ACT45717.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.31639928698752157,
+              "tm": 0.05046048882744335,
+              "source": 1.0,
+              "structure": null
+            },
+            "score": 0.5611432959691608,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "WP_003856746.1",
+            "scores": {
+              "kcat": 0.9318887429883916,
+              "solubility": 0.7082362082362081,
+              "tm": 0.3274531987673201,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5388000377189408,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "WP_157665531.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.6569026999490575,
+              "tm": 0.4535494367255332,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5739642450013206,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          }
+        ],
+        "score": 0.5579691928964741,
+        "coverage": 0.8333333333333334,
+        "scores": {
+          "kcat": 0.9772962476627972,
+          "solubility": 0.5605127317242624,
+          "tm": 0.27715437477343224,
+          "source": 0.5555555555555555,
+          "structure": null
+        },
+        "bottleneck_score": 0.5388000377189408,
+        "bottleneck_members": [
+          1
+        ]
+      },
+      {
+        "accessions": [
+          "ACT45717.1",
+          "P81451",
+          "WP_157665531.1"
+        ],
+        "members": [
+          {
+            "accession": "ACT45717.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.31639928698752157,
+              "tm": 0.05046048882744335,
+              "source": 1.0,
+              "structure": null
+            },
+            "score": 0.5611432959691608,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "P81451",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.5567210567210568,
+              "tm": 0.3002051196210385,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5317099182792381,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "WP_157665531.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.6569026999490575,
+              "tm": 0.4535494367255332,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5739642450013206,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          }
+        ],
+        "score": 0.5556058197499065,
+        "coverage": 0.8333333333333334,
+        "scores": {
+          "kcat": 1.0,
+          "solubility": 0.5100076812192119,
+          "tm": 0.2680716817246717,
+          "source": 0.5555555555555555,
+          "structure": null
+        },
+        "bottleneck_score": 0.5317099182792381,
+        "bottleneck_members": [
+          1
+        ]
+      },
+      {
+        "accessions": [
+          "ACT45717.1",
+          "Q04432",
+          "WP_157665531.1"
+        ],
+        "members": [
+          {
+            "accession": "ACT45717.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.31639928698752157,
+              "tm": 0.05046048882744335,
+              "source": 1.0,
+              "structure": null
+            },
+            "score": 0.5611432959691608,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "Q04432",
+            "scores": {
+              "kcat": 0.8804387280218732,
+              "solubility": 0.7964257964257965,
+              "tm": 0.2745741989815324,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5275351307974013,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "WP_157665531.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.6569026999490575,
+              "tm": 0.4535494367255332,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5739642450013206,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          }
+        ],
+        "score": 0.5542142239226275,
+        "coverage": 0.8333333333333334,
+        "scores": {
+          "kcat": 0.9601462426739578,
+          "solubility": 0.5899092611207918,
+          "tm": 0.259528041511503,
+          "source": 0.5555555555555555,
+          "structure": null
+        },
+        "bottleneck_score": 0.5275351307974013,
+        "bottleneck_members": [
+          1
+        ]
+      },
+      {
+        "accessions": [
+          "ACT45717.1",
+          "P00447",
+          "WP_157665531.1"
+        ],
+        "members": [
+          {
+            "accession": "ACT45717.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.31639928698752157,
+              "tm": 0.05046048882744335,
+              "source": 1.0,
+              "structure": null
+            },
+            "score": 0.5611432959691608,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "P00447",
+            "scores": {
+              "kcat": 0.9947033958592587,
+              "solubility": 0.5073815073815076,
+              "tm": 0.2856313938754706,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5192921710514715,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "WP_157665531.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.6569026999490575,
+              "tm": 0.4535494367255332,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5739642450013206,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          }
+        ],
+        "score": 0.5514665706739843,
+        "coverage": 0.8333333333333334,
+        "scores": {
+          "kcat": 0.9982344652864196,
+          "solubility": 0.49356116477269557,
+          "tm": 0.26321377314281574,
+          "source": 0.5555555555555555,
+          "structure": null
+        },
+        "bottleneck_score": 0.5192921710514715,
+        "bottleneck_members": [
+          1
+        ]
+      },
+      {
+        "accessions": [
+          "ACT45717.1",
+          "F4H4T3",
+          "F4H467"
+        ],
+        "members": [
+          {
+            "accession": "ACT45717.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.31639928698752157,
+              "tm": 0.05046048882744335,
+              "source": 1.0,
+              "structure": null
+            },
+            "score": 0.5611432959691608,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "F4H4T3",
+            "scores": {
+              "kcat": 0.7353134737457429,
+              "solubility": 0.8271173271173274,
+              "tm": 0.6234751285892081,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5424254560885591,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "F4H467",
+            "scores": {
+              "kcat": 0.167045489775427,
+              "solubility": 0.6092715231788077,
+              "tm": 0.589199280921053,
+              "source": 0.6666666666666666,
+              "structure": 0.8274
+            },
+            "score": 0.5044380750528968,
+            "site_adjustment": 0.0,
+            "coverage": 1.0
+          }
+        ],
+        "score": 0.5360022757035389,
+        "coverage": 0.8888888888888888,
+        "scores": {
+          "kcat": 0.6341196545070567,
+          "solubility": 0.5842627124278855,
+          "tm": 0.42104496611256814,
+          "source": 0.6666666666666666,
+          "structure": null
+        },
+        "bottleneck_score": 0.5044380750528968,
+        "bottleneck_members": [
+          2
+        ]
+      },
+      {
+        "accessions": [
+          "ACT45717.1",
+          "WP_003856746.1",
+          "F4H467"
+        ],
+        "members": [
+          {
+            "accession": "ACT45717.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.31639928698752157,
+              "tm": 0.05046048882744335,
+              "source": 1.0,
+              "structure": null
+            },
+            "score": 0.5611432959691608,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "WP_003856746.1",
+            "scores": {
+              "kcat": 0.9318887429883916,
+              "solubility": 0.7082362082362081,
+              "tm": 0.3274531987673201,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5388000377189408,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "F4H467",
+            "scores": {
+              "kcat": 0.167045489775427,
+              "solubility": 0.6092715231788077,
+              "tm": 0.589199280921053,
+              "source": 0.6666666666666666,
+              "structure": 0.8274
+            },
+            "score": 0.5044380750528968,
+            "site_adjustment": 0.0,
+            "coverage": 1.0
+          }
+        ],
+        "score": 0.5347938029136662,
+        "coverage": 0.8888888888888888,
+        "scores": {
+          "kcat": 0.6996447442546062,
+          "solubility": 0.5446356728008458,
+          "tm": 0.32237098950527215,
+          "source": 0.6666666666666666,
+          "structure": null
+        },
+        "bottleneck_score": 0.5044380750528968,
+        "bottleneck_members": [
+          2
+        ]
+      },
+      {
+        "accessions": [
+          "ACT45717.1",
+          "P81451",
+          "F4H467"
+        ],
+        "members": [
+          {
+            "accession": "ACT45717.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.31639928698752157,
+              "tm": 0.05046048882744335,
+              "source": 1.0,
+              "structure": null
+            },
+            "score": 0.5611432959691608,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "P81451",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.5567210567210568,
+              "tm": 0.3002051196210385,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5317099182792381,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "F4H467",
+            "scores": {
+              "kcat": 0.167045489775427,
+              "solubility": 0.6092715231788077,
+              "tm": 0.589199280921053,
+              "source": 0.6666666666666666,
+              "structure": 0.8274
+            },
+            "score": 0.5044380750528968,
+            "site_adjustment": 0.0,
+            "coverage": 1.0
+          }
+        ],
+        "score": 0.5324304297670985,
+        "coverage": 0.8888888888888888,
+        "scores": {
+          "kcat": 0.7223484965918091,
+          "solubility": 0.49413062229579535,
+          "tm": 0.31328829645651163,
+          "source": 0.6666666666666666,
+          "structure": null
+        },
+        "bottleneck_score": 0.5044380750528968,
+        "bottleneck_members": [
+          2
+        ]
+      },
+      {
+        "accessions": [
+          "ACT45717.1",
+          "Q04432",
+          "F4H467"
+        ],
+        "members": [
+          {
+            "accession": "ACT45717.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.31639928698752157,
+              "tm": 0.05046048882744335,
+              "source": 1.0,
+              "structure": null
+            },
+            "score": 0.5611432959691608,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "Q04432",
+            "scores": {
+              "kcat": 0.8804387280218732,
+              "solubility": 0.7964257964257965,
+              "tm": 0.2745741989815324,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5275351307974013,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "F4H467",
+            "scores": {
+              "kcat": 0.167045489775427,
+              "solubility": 0.6092715231788077,
+              "tm": 0.589199280921053,
+              "source": 0.6666666666666666,
+              "structure": 0.8274
+            },
+            "score": 0.5044380750528968,
+            "site_adjustment": 0.0,
+            "coverage": 1.0
+          }
+        ],
+        "score": 0.5310388339398197,
+        "coverage": 0.8888888888888888,
+        "scores": {
+          "kcat": 0.6824947392657666,
+          "solubility": 0.5740322021973753,
+          "tm": 0.3047446562433429,
+          "source": 0.6666666666666666,
+          "structure": null
+        },
+        "bottleneck_score": 0.5044380750528968,
+        "bottleneck_members": [
+          2
+        ]
+      },
+      {
+        "accessions": [
+          "ACT45717.1",
+          "P00447",
+          "F4H467"
+        ],
+        "members": [
+          {
+            "accession": "ACT45717.1",
+            "scores": {
+              "kcat": 1.0,
+              "solubility": 0.31639928698752157,
+              "tm": 0.05046048882744335,
+              "source": 1.0,
+              "structure": null
+            },
+            "score": 0.5611432959691608,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "P00447",
+            "scores": {
+              "kcat": 0.9947033958592587,
+              "solubility": 0.5073815073815076,
+              "tm": 0.2856313938754706,
+              "source": 0.3333333333333333,
+              "structure": null
+            },
+            "score": 0.5192921710514715,
+            "site_adjustment": 0.0,
+            "coverage": 0.8333333333333333
+          },
+          {
+            "accession": "F4H467",
+            "scores": {
+              "kcat": 0.167045489775427,
+              "solubility": 0.6092715231788077,
+              "tm": 0.589199280921053,
+              "source": 0.6666666666666666,
+              "structure": 0.8274
+            },
+            "score": 0.5044380750528968,
+            "site_adjustment": 0.0,
+            "coverage": 1.0
+          }
+        ],
+        "score": 0.5282911806911764,
+        "coverage": 0.8888888888888888,
+        "scores": {
+          "kcat": 0.7205829618782286,
+          "solubility": 0.47768410584927895,
+          "tm": 0.30843038787465565,
+          "source": 0.6666666666666666,
+          "structure": null
+        },
+        "bottleneck_score": 0.5044380750528968,
+        "bottleneck_members": [
+          2
+        ]
+      }
+    ]
+  }
+}
