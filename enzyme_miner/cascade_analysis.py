@@ -1,5 +1,6 @@
 """Orchestrate confirmed single-reaction analyses and rank cascade assemblies."""
 
+from collections import Counter
 from itertools import islice
 
 from .benchmarks import fingerprint
@@ -90,6 +91,52 @@ def keep_literature_references(rows, step, species="", predictions=()):
 def literature_sequence_ids(step, species):
     return {fingerprint(row["sequence"]) for row in literature_proteins(step, species)
             if row["evidence"] == "A" and row.get("literature_source")}
+
+
+def complete_cascade_structures(detail, rows, examples, *, online=False, work=None, progress=None):
+    """Fill the gaps introduced by a new step, new candidates, or a missing reference."""
+    from .mining_evaluation import compare_candidate_structures
+    from .structures import STRUCTURE_POLICY_VERSION, full_length_structure_score
+
+    previous = detail.get("structure_search") or {}
+    without_reference = previous.get("status") in {None, "no_reference", "no_reference_structure", "aligner_unavailable", "failed"}
+    retry_missing = without_reference and (previous.get("policy_version") != STRUCTURE_POLICY_VERSION
+                                           or "cascade_reused_from" in detail)
+    targets = [dict(row) for row in rows if row.get("sequence") and (
+        not row.get("structure_status") or row["structure_status"] == "not_aligned"
+        or retry_missing and not row.get("structure_alignment"))]
+    if not targets:
+        return detail, rows
+
+    try:
+        evidence = compare_candidate_structures(targets, examples, online=online, checkpoints=work, progress=progress)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        evidence = {"status": "failed", "reason": str(error)}
+        for row in targets:
+            row.setdefault("structure_status", "structure_lookup_failed")
+    updated = {fingerprint(row["sequence"]): row for row in targets}
+    rows = [updated.get(fingerprint(row["sequence"]), row) if row.get("sequence") else row for row in rows]
+    status = Counter(row.get("structure_status") or "not_aligned" for row in rows)
+    had_alignments = any(row.get("structure_alignment") for row in rows)
+    evidence.update(statuses=dict(status), candidates=len(rows), candidates_with_coordinates=sum(
+        bool(row.get("coordinate_source") or row.get("structure_alignment")) for row in rows),
+        compared_count=sum(bool(row.get("structure_alignment")) for row in rows),
+        independent_alignments=sum(full_length_structure_score(row.get("structure_alignment")) is not None for row in rows))
+    if previous.get("references"):
+        known = {item["accession"]: item for item in previous["references"]}
+        known.update((item["accession"], item) for item in evidence.get("references", ()))
+        evidence["references"] = list(known.values())
+    if previous.get("structure_gaps"):
+        checked_accessions = {alias for row in targets for alias in (
+            row["accession"], f"{row['accession']}.{fingerprint(row['sequence'])[:12]}",
+            f"{row['accession']}.{fingerprint(row['sequence'])[:16]}")}
+        unchanged = [item for item in previous["structure_gaps"] if item["accession"] not in checked_accessions]
+        evidence["structure_gaps"] = [*unchanged, *evidence.get("structure_gaps", ())]
+    attempt_status = evidence["status"]
+    if not without_reference and had_alignments and attempt_status != "ok":
+        evidence["status"] = previous["status"]
+    evidence["latest_attempt"] = {"candidates": len(targets), "status": attempt_status, "lookup_online": online}
+    return {**detail, "structure_search": {**previous, **evidence}}, rows
 
 
 def refresh_cascade_references(previous, step, species, *, work=None, evaluate_properties=True, emit=None):
@@ -192,7 +239,7 @@ def extract_step(report, step, species=""):
 
 
 def run_cascade(plan, request, weights, limit, pending, analyze, *, emit=None, checkpoints=None, species="", prior=None,
-                refresh_reference=None):
+                refresh_reference=None, refresh_structure=None):
     case, parsed_steps, route = plan
     links, recycling, roles = reaction_graph(parsed_steps)
     pending = list(pending)
@@ -228,6 +275,8 @@ def run_cascade(plan, request, weights, limit, pending, analyze, *, emit=None, c
                                   "cascade_provisional": previous.get("cascade_status") == "partial"}
                 else:
                     detail, rows = extract_step(analyze(step), step, species)
+                if rows and refresh_structure:
+                    detail, rows = refresh_structure(detail, rows, step)
                 status = ("partial" if detail.get("cascade_provisional") else "ready") if rows else "empty"
             except ReactionDetailsRequired as error:
                 pending.extend({**item, "step": step_id, "cascade_step": True} for item in error.steps)

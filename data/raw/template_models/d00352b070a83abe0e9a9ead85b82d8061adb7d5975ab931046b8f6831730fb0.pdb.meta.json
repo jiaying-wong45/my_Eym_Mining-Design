@@ -1,0 +1,15 @@
+{
+  "type": "PDBFixer/OpenMM 主链同源模型",
+  "id": "local-d00352b070a8",
+  "file": "template_models/d00352b070a83abe0e9a9ead85b82d8061adb7d5975ab931046b8f6831730fb0.pdb",
+  "sha256": "2aaaaef979956aec632f6ca3d650018ff96eb9da3451ecc154f2344b659154b4",
+  "sequence_sha256": "69092d3cb586df1a98b445304e86721105f48bbf0c5370386b11868366920a4f",
+  "template": "3TAT",
+  "template_type": "PDB 实验结构",
+  "template_url": "https://www.rcsb.org/structure/3TAT",
+  "template_sequence_identity": 0.9974811083123426,
+  "template_backbone_coverage": 1.0,
+  "template_dependent": true,
+  "backbone_only": true,
+  "method_version": "pdbfixer-openmm-backbone-2"
+}

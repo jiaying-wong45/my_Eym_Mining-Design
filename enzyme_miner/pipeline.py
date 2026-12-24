@@ -895,7 +895,8 @@ def mine_with_seeds(rows, literature, seeds, threshold, structural_search=None, 
         alignment.pop("mapped_positions", None)
         pool.append(row)
     structure = (structural_search.score(pool, seeds, prepare_sites=prepare_sites,
-                                        **({"cached_only": True} if getattr(structural_search, "sync", None) == QUERY_ONLY
+                                        **({"cached_only": True, "fill_missing": True}
+                                           if getattr(structural_search, "sync", None) == QUERY_ONLY
                                            else {})) if structural_search else None)
     accepted = []
     site_counts = Counter()
@@ -1241,7 +1242,7 @@ def run(reaction, limit=30, threshold=0.95, species="", weights=None, measuremen
                     rows, reference_candidates if compare_prepared_sites else [],
                     prepare_sites=identify_sites if structure_literature and not compare_prepared_sites else None,
                     site_references=site_references, reference_candidates=reference_candidates,
-                    **({"cached_only": True} if candidate_lookup_online else {}),
+                    **({"cached_only": True, "fill_missing": True} if candidate_lookup_online else {}),
                 )
                 if not manual_site_review and (site_screen := step.get("literature_site_screen")):
                     site_counts = Counter()

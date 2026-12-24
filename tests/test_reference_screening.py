@@ -135,8 +135,9 @@ class ReferenceScreeningTests(unittest.TestCase):
                        "source_records": {"annotation": [{"evidence": evidence, "exact_reaction_annotation": True}]}}
                       for i, evidence in enumerate(("B", "A"))]
 
-        def structure_check(rows, refs, *, cached_only):
+        def structure_check(rows, refs, *, cached_only, fill_missing):
             self.assertTrue(cached_only)
+            self.assertTrue(fill_missing)
             self.assertEqual(refs[0]["accession"], "P01234")
             for row in rows:
                 self.assertNotIn("residue_screen", row)

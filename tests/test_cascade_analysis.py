@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from enzyme_miner.agent import execute
 from enzyme_miner.benchmarks import fingerprint
-from enzyme_miner.cascade_analysis import run_cascade
+from enzyme_miner.cascade_analysis import complete_cascade_structures, run_cascade
 from enzyme_miner.checkpoints import Checkpoints
 from enzyme_miner.mining_homology import search_sequences
 from enzyme_miner.multichannel import execute_multichannel
@@ -116,6 +116,33 @@ class CascadeAnalysisTests(unittest.TestCase):
               patch("enzyme_miner.residues.prepare_sites"), self.assertRaises(DispatchReached)):
             execute_multichannel("RHEA:15274", "", False, resolve, None, strict=True,
                                  step_references=[reference, tentative])
+
+    def test_structure_refresh_checks_new_candidates_and_keeps_saved_alignments(self):
+        existing = {"accession": "old", "sequence": "ACDE", "structure_status": "eligible",
+                    "structure_alignment": {"tm_score": 0.9}, "performance": {"kcat": 5}}
+        added = {"accession": "new", "sequence": "FGHI", "structure_status": "not_aligned", "performance": {"kcat": 8}}
+        detail = {"structure_search": {"status": "ok", "references": [{"accession": "old-reference"}]}}
+
+        def compare(rows, *_args, **_options):
+            row, = rows
+            self.assertEqual(row["accession"], "new")
+            row.update(structure_status="eligible", structure_alignment={"tm_score": 0.85})
+            return {"status": "ok", "references": [{"accession": "new-reference"}]}
+
+        with patch("enzyme_miner.mining_evaluation.compare_candidate_structures", side_effect=compare):
+            result, rows = complete_cascade_structures(detail, [existing, added], [])
+        self.assertEqual(rows[0], existing)
+        self.assertEqual(rows[1]["performance"], added["performance"])
+        self.assertEqual(rows[1]["structure_alignment"]["tm_score"], 0.85)
+        self.assertEqual(result["structure_search"]["compared_count"], 2)
+        self.assertEqual([row["accession"] for row in result["structure_search"]["references"]],
+                         ["old-reference", "new-reference"])
+
+        with patch("enzyme_miner.mining_evaluation.compare_candidate_structures", side_effect=OSError("unavailable")):
+            result, rows = complete_cascade_structures(detail, [existing, added], [])
+        self.assertEqual(result["structure_search"]["latest_attempt"]["status"], "failed")
+        self.assertEqual(rows[0], existing)
+        self.assertEqual(rows[1]["performance"], added["performance"])
 
     def test_confirmed_steps_run_and_are_reused_while_another_step_waits(self):
         equations = ("alpha -> beta", "beta + NADH -> gamma + NAD(+)", "beta + NAD(+) -> alpha + NADH")

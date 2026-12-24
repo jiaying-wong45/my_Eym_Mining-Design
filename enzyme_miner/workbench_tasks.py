@@ -432,7 +432,8 @@ def retry_structure(run_id, username, state, emit):
     emit({"tool": "run_progress", "status": "working", "progress": 5, "message": "核查已保存示例酶的结构"})
 
     def progress(phase, completed, total):
-        start, end = (5, 70) if phase == "候选结构查询" else (70, 97)
+        start, end = {"参考酶结构查询": (5, 20), "候选结构查询": (20, 65),
+                      "补查与生成缺失结构": (65, 70)}.get(phase, (70, 97))
         emit({"tool": "run_progress", "status": "working", "progress": start + int((end - start) * completed / total),
               "message": phase, "completed": completed, "total": total})
 

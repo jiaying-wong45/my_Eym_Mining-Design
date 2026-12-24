@@ -376,7 +376,8 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                                                "can_continue_partial": bool(target["annotation_plan"]),
                                                "equation": reaction["equation"], "rhea_direction": reaction["rhea_direction"]}])
     from .mining_evaluation import (
-        PROPERTIES, integrated_rank, prediction_rows, save_reference_predictions, screen_candidates, structure_pending,
+        PROPERTIES, STRUCTURE_FIELDS, STRUCTURE_POLICY_VERSION, integrated_rank, prediction_rows,
+        save_reference_predictions, screen_candidates, structure_pending,
     )
 
     def select_examples():
@@ -535,7 +536,8 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
 
     if emit:
         emit("run_progress", "working", progress=86, message="核查候选酶结构并与示例酶整体比对")
-    screening_signature = (input_signature([evidence_signature, examples, literature, "manual_site_review"])
+    screening_signature = (input_signature([evidence_signature, examples, literature, STRUCTURE_POLICY_VERSION,
+                                            candidate_lookup_online])
                            if checkpoints is not None else None)
     screened = checkpoints.load("candidate_screening", identity=screening_signature) if checkpoints is not None else None
     if screened is not None and not structure_pending(screened["screening"]):
@@ -556,12 +558,9 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
                                                     **({"checkpoints": checkpoints.section("alignment_batches")}
                                                        if checkpoints is not None else {}))
         except CHANNEL_ERRORS as error:
-            if checkpoints is not None:
-                raise
             retained, screening = union, {"status": "failed", "reason": str(error), "excluded": [], "retained_count": len(union)}
         if checkpoints is not None and not structure_pending(screening):
-            fields = ("evidence", "screening_status", "structure_status", "structure_alignment", "coordinate_source",
-                      "structure_lookup")
+            fields = ("evidence", "screening_status", *STRUCTURE_FIELDS)
             checkpoints.save("candidate_screening", {"screening": screening, "retained": [row["sequence_id"] for row in retained],
                              "rows": {row["sequence_id"]: {field: row[field] for field in fields if field in row} for row in union}},
                              identity=screening_signature)

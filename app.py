@@ -100,6 +100,7 @@ STRUCTURE_STATUS = {
     "partial_alignment": "已比较对应结构片段，供参考",
     "no_structure": "缺少可用结构",
     "alignment_failed": "结构比对未完成",
+    "structure_lookup_failed": "结构查询中断",
     "reference": "本步结构参考",
     "not_aligned": "已取得结构，待比对",
 }
@@ -116,6 +117,8 @@ def structure_lookup_notes(lookup, *, compact=False):
         "invalid_response": "返回格式无效",
         "invalid_snapshot": "映射记录无法核验",
         "no_coordinates": "结构文件中没有可读的 Cα 坐标",
+        "hits": "已找到序列命中，坐标仍需核验",
+        "unsupported_sequence": "序列长度不支持该查询",
         "sequence_mismatch": "坐标链与候选序列不匹配",
         "below_threshold": f"有结构映射，覆盖率低于 {MIN_COVERAGE:.0%}",
     }
@@ -1830,6 +1833,10 @@ def show_cascade_results(result, *, run_id=None):
     for step in result["steps"]:
         row = {"步骤": step["label"], "角色": {"regeneration": "辅因子再生", "chemical": "非酶步骤"}.get(
             step["cascade_role"], "主反应"), "状态": states[step["cascade_status"]], "候选数": len(step["candidates"])}
+        if step["candidates"]:
+            aligned = sum(bool(candidate.get("structure_alignment")) for candidate in step["candidates"])
+            without_reference = (step.get("structure_search") or {}).get("status") in {"no_reference", "no_reference_structure"}
+            row["结构比对"] = f"{aligned:,} 条已比对" if aligned else "缺少可用参考结构" if without_reference else "暂无比对结果"
         evidence = step
         if (run_id is not None and step.get("cascade_engine") == "multichannel"
                 and step.get("cascade_discovery_status") is None):
@@ -1861,6 +1868,7 @@ def show_cascade_results(result, *, run_id=None):
                     st.caption(f"本次文献参考酶检索命中 {refresh['candidate_count']:,} 条同源序列。")
                 candidates = []
                 for candidate in step["candidates"]:
+                    alignment = candidate.get("structure_alignment") or {}
                     row = {"酶编号": candidate["accession"], "名称": candidate.get("name"),
                            "反应证据": candidate.get("evidence")}
                     kind = candidate.get("cascade_candidate_source")
@@ -1870,8 +1878,17 @@ def show_cascade_results(result, *, run_id=None):
                         row["候选来源"] = source
                     row.update({label: (candidate.get("performance") or {}).get(metric)
                                 for metric, label in PREDICTION_LABELS.items()})
+                    row.update({"结构相似度（TM-score）": alignment.get("tm_score"),
+                                "结构覆盖率": alignment.get("candidate_coverage"),
+                                "实际比对参考酶": alignment.get("reference_accession"),
+                                "结构状态": STRUCTURE_STATUS.get(candidate.get("structure_status"), "暂无比对结果")})
+                    if not alignment and candidate.get("structure_status") != "reference":
+                        reasons = structure_lookup_notes(candidate.get("structure_lookup", {}), compact=True)
+                        row["结构缺失原因"] = "、".join(reasons[:2]) or None
                     candidates.append(row)
-                st.dataframe(candidates, hide_index=True, alt="该步骤的候选酶、来源和可用预测")
+                st.dataframe(candidates, hide_index=True, alt="该步骤的候选酶、预测和结构比对证据",
+                             column_config={"结构相似度（TM-score）": st.column_config.NumberColumn(format="%.4f"),
+                                            "结构覆盖率": st.column_config.NumberColumn(format="percent")})
     if result["cascade"]["pending_reactions"]:
         st.info("待核实步骤确认后即可生成完整组合。已取得的候选可先查看。")
     elif not result["cascade"].get("main_route_connected"):

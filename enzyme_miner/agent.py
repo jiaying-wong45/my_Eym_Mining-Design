@@ -277,7 +277,7 @@ def is_cascade_request(request):
 
 
 def execute_cascade_plan(plan, request, weights, limit, options, references, record, trace, checkpoints, *, prior=None):
-    from .cascade_analysis import refresh_cascade_references, run_cascade, step_checkpoint
+    from .cascade_analysis import complete_cascade_structures, refresh_cascade_references, run_cascade, step_checkpoint
     from .reactions import find_literature
 
     case, steps, _ = plan
@@ -354,8 +354,25 @@ def execute_cascade_plan(plan, request, weights, limit, options, references, rec
         return refresh_cascade_references(previous, step, options["species"], work=child,
                                           evaluate_properties=options["exploratory_models"], emit=record)
 
+    def refresh_structure(detail, rows, step):
+        child = step_checkpoint(checkpoints, step, {**options, "cascade_structure_completion": 1})
+        references = {row["sequence"]: row for row in step.get("seed_records", ()) if row.get("sequence")}
+        for row in literature_proteins(step, options["species"]):
+            if row["evidence"] == "A" and row.get("literature_source"):
+                references[row["sequence"]] = row
+
+        def progress(phase, completed, total):
+            span = 78 / len(steps)
+            position = steps.index(step)
+            record("run_progress", "working", progress=round(12 + span * (position + 0.9)),
+                   message=f"{step['label']} · {phase}", completed=completed, total=total)
+
+        return complete_cascade_structures(detail, rows, list(references.values()), work=child, progress=progress,
+                                           online=options["candidate_lookup_online"])
+
     result = run_cascade(plan, request, weights, limit, pending, analyze, emit=record, checkpoints=checkpoints,
-                         species=options["species"], prior=prior, refresh_reference=refresh_reference)
+                         species=options["species"], prior=prior, refresh_reference=refresh_reference,
+                         refresh_structure=refresh_structure)
     return {**result, "request": request, "tool_trace": trace}
 
 

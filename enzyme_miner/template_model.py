@@ -73,6 +73,10 @@ def read_template(sequence, source, positions):
         lines = path.read_text(encoding="ascii", errors="replace").splitlines()
     except OSError:
         return None
+    return template_from_pdb(sequence, source, positions, lines)
+
+
+def template_from_pdb(sequence, source, positions, lines):
     chain = source["chain"] if source["chain"] != "空白链" else " "
     residues = {}
     for line in lines:
@@ -202,6 +206,34 @@ def reconstruct_region(sequence, templates, python, minimum_residues):
     return None, status
 
 
+def cached_model(sequence):
+    key = hashlib.sha256(sequence.encode("ascii")).hexdigest()
+    folder = RAW / "template_models"
+    try:
+        index = json.loads((folder / "by_sequence" / f"{key}.json").read_text(encoding="utf-8"))
+        name = index["file"]
+        if not isinstance(name, str) or Path(name).name != name or not name.endswith(".pdb"):
+            return None
+        path = folder / name
+        metadata = json.loads(path.with_suffix(".pdb.meta.json").read_text(encoding="utf-8"))
+        if (metadata["sequence_sha256"] == key and metadata["template_dependent"] is True
+                and metadata["method_version"] in {METHOD_VERSION, BACKBONE_METHOD_VERSION}
+                and metadata["sha256"] == digest(path)):
+            return path, metadata
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return None
+
+
+def remember_model(sequence, path, metadata):
+    def quality(row):
+        return row["template_sequence_identity"] * row["template_backbone_coverage"], not row["backbone_only"]
+
+    prior = cached_model(sequence)
+    if prior is None or quality(metadata) > quality(prior[1]):
+        write_json(path.parent / "by_sequence" / f"{metadata['sequence_sha256']}.json", {"file": path.name})
+
+
 def reconstruct_with_template(sequence, template, mapping, identity, coverage, python, *, backbone_only=False,
                               regional=False):
     target_key = hashlib.sha256(sequence.encode("ascii")).hexdigest()
@@ -219,6 +251,8 @@ def reconstruct_with_template(sequence, template, mapping, identity, coverage, p
     try:
         metadata = json.loads(receipt.read_text(encoding="utf-8"))
         if metadata["sequence_sha256"] == target_key and metadata["sha256"] == digest(path):
+            if not regional:
+                remember_model(sequence, path, metadata)
             return (path, metadata), "available"
     except (OSError, ValueError, KeyError, TypeError):
         pass
@@ -259,6 +293,8 @@ def reconstruct_with_template(sequence, template, mapping, identity, coverage, p
             shutil.copyfile(output, staged)
             os.replace(staged, path)
             write_json(receipt, metadata)
+            if not regional:
+                remember_model(sequence, path, metadata)
             return (path, metadata), "available"
     except (OSError, subprocess.SubprocessError):
         return None, "prediction_failed"

@@ -12,9 +12,10 @@ from .pipeline import performance_order, score, weights_valid
 from .residues import prepare_sites, sites_by_reference
 from .seeds import submitted_sequence
 from .sources import QUERY_ONLY
-from .structures import StructureSearch, full_length_structure_score, structure_priority
+from .structures import STRUCTURE_POLICY_VERSION, StructureSearch, full_length_structure_score, structure_priority
 
 PROPERTIES = ("kcat", "tm", "solubility")
+STRUCTURE_FIELDS = ("structure_status", "structure_alignment", "coordinate_source", "structure_lookup", "modeling_status")
 PREDICTION_FIELDS = ("performance", "performance_evidence", "prediction_status", "prediction_missing_reasons",
                      "prediction_risks")
 
@@ -153,16 +154,58 @@ def structure_pending(screening):
     status = screening.get("status")
     if status in {"no_reference_structure", "aligner_unavailable", "failed"}:
         return True
+    if any(attempt.get("status") == "source_unavailable"
+           for gap in screening.get("structure_gaps", ()) for attempt in gap.get("lookup", {}).get("attempts", ())):
+        return True
     if status != "no_eligible_alignment":
         return False
     counts = screening.get("statuses", {})
     if any(counts.get(key) for key in ("below_threshold", "shared_template", "template_dependent")):
         return False
-    return bool(counts.get("alignment_failed")) or any(
-        attempt.get("status") == "source_unavailable"
-        for gap in screening.get("structure_gaps", ())
-        for attempt in gap.get("lookup", {}).get("attempts", ())
-    )
+    return bool(counts.get("alignment_failed"))
+
+
+def compare_candidate_structures(rows, examples, *, online=False, checkpoints=None, progress=None):
+    """Enrich candidate records using coordinate sources scoped to their exact sequences."""
+    candidates = []
+    for row in rows:
+        records = [record for group in row.get("source_records", {}).values() for record in group]
+        records.extend(row.get("exact_sequence_records", ()))
+        channels = values(row.get("channel_evidence", {}).get("annotation"))
+        opposite = row.get("opposite_direction_only") or any(item.get("opposite_direction_only") for item in channels)
+        exact = row.get("exact_reaction_annotation") or any(record.get("exact_reaction_annotation") for record in records)
+        reviewed = any(values(row.get("reviewed"))) or any(record.get("reviewed") for record in records)
+        accessions = [*row.get("identifiers", {}).get("UniProtKB", ()), *values(row.get("alphafold")),
+                      *values(row.get("exact_sequence_accessions"))]
+        source = row.get("source") or next((record["source"] for record in records if record.get("source")), None)
+        candidates.append({"accession": row["accession"], "name": row.get("name") or row["accession"],
+                           "sequence": row["sequence"], "evidence": row["evidence"], "reviewed": reviewed,
+                           "exact_reaction_annotation": exact, "opposite_direction_only": opposite,
+                           "source": source, "taxonomy_id": next(iter(values(row.get("taxonomy_id"))), None),
+                           "pdb": list(dict.fromkeys(ref for record in (row, *records) for ref in values(record.get("pdb")))),
+                           "alphafold": list(dict.fromkeys(accessions))})
+    reference_sequences = {row["accession"]: row["sequence"] for row in examples}
+    accession_counts = Counter(row["accession"] for row in candidates)
+    for row in candidates:
+        accession, sequence = row["accession"], row["sequence"]
+        if accession_counts[accession] > 1 or reference_sequences.get(accession, sequence) != sequence:
+            row["accession"] += f".{fingerprint(sequence)[:16]}"
+    search = StructureSearch(sync=QUERY_ONLY if online else False)
+    search.cache_alignment_inputs = True
+    search.progress = progress
+    search.checkpoints = checkpoints
+    structural = search.score(candidates, examples, cached_only=True, fill_missing=True)
+    for row, candidate in zip(rows, candidates, strict=True):
+        for field in STRUCTURE_FIELDS:
+            if field in candidate:
+                row[field] = candidate[field]
+            else:
+                row.pop(field, None)
+    summary = {**structural, "policy_version": STRUCTURE_POLICY_VERSION}
+    summary["compared_count"] = sum(bool(row.get("structure_alignment")) for row in rows)
+    summary["independent_alignments"] = sum(full_length_structure_score(row.get("structure_alignment")) is not None
+                                            for row in rows)
+    return summary
 
 
 def screen_candidates(union, examples, step, weights, *, submitted_literature=None, structure_lookup_online=False,
@@ -171,43 +214,23 @@ def screen_candidates(union, examples, step, weights, *, submitted_literature=No
     """Collect literature and compare whole structures independently of site inspection."""
     if not union:
         return [], {"status": "no_candidates", "literature_status": "no_candidates", "excluded": []}
-    if not examples:
-        for row in union:
-            row["screening_status"] = "no_reference"
-        return union, {"status": "no_reference", "literature_status": "no_reference", "excluded": []}
-    candidates = []
     for row in union:
         records = [record for group in row.get("source_records", {}).values() for record in group]
         exact_experiment = any(record.get("evidence") == "A" and record.get("exact_reaction_annotation")
                                for record in records)
         row["evidence"] = "A" if exact_experiment else "B" if "annotation" in row["channels"] else "C"
-        candidates.append({"accession": f"{row['accession']}.{row['sequence_id'][:12]}",
-                           "sequence": row["sequence"], "evidence": row["evidence"],
-                           "taxonomy_id": next(iter(row.get("taxonomy_id", [])), None),
-                           "pdb": list(dict.fromkeys(ref for record in records for ref in values(record.get("pdb")))),
-                           "alphafold": row.get("identifiers", {}).get("UniProtKB", ())})
-    if step and literature is None:
+    if step and examples and literature is None:
         literature = prepare_sites({**step, "seed_records": examples}, weights,
                                    QUERY_ONLY if literature_lookup_online else False, reference_basis=reference_basis,
                                    submitted_literature=submitted_literature)
     rules = sites_by_reference(literature)
-    search = StructureSearch(sync=QUERY_ONLY if structure_lookup_online else False)
-    search.cache_alignment_inputs = True
-    search.progress = progress
-    if checkpoints is not None:
-        search.checkpoints = checkpoints
-    structural = search.score(candidates, examples, cached_only=True)
-    for row, candidate in zip(union, candidates, strict=True):
-        row["structure_status"] = candidate["structure_status"]
-        for field in ("structure_alignment", "coordinate_source", "structure_lookup"):
-            if field in candidate:
-                row[field] = candidate[field]
-            else:
-                row.pop(field, None)
+    structural = compare_candidate_structures(union, examples, online=structure_lookup_online,
+                                              checkpoints=checkpoints, progress=progress)
+    for row in union:
         row["screening_status"] = "retained"
     return union, {**structural, "reference_basis": reference_basis,
                       "sequence_site_comparisons": 0,
-                      "literature_status": "sites_available" if rules else "no_verified_sites",
+                      "literature_status": "sites_available" if rules else "no_verified_sites" if examples else "no_reference",
                       "literature": literature, "excluded": [], "retained_count": len(union)}
 
 

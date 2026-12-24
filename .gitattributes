@@ -5,3 +5,4 @@
 /output/ismb2027_closure/*.tsv -text whitespace=-blank-at-eol
 /data/raw/literature_danshensu_cd_glud.fasta -text whitespace=-blank-at-eof
 /data/raw/literature_danshensu_ec_tyrb.fasta -text whitespace=-blank-at-eof
+/data/raw/template_models/d00352b070a83abe0e9a9ead85b82d8061adb7d5975ab931046b8f6831730fb0.pdb -text whitespace=-blank-at-eol,-blank-at-eof

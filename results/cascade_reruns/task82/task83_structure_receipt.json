@@ -1,0 +1,215 @@
+{
+  "source_history_id": 81,
+  "first_structure_attempt": 82,
+  "updated_history_id": 83,
+  "history_sha256": {
+    "81": "e104223ba27e195aa61ae16d69e3a99b2a924ec3867656b0ccb6980a282ba33b",
+    "82": "192b93cc9713f675fae58485535f0b2a7ba465c00a2cb7a6037aaa70f7a19c88",
+    "83": "4fc942152a836633cc261a94c9e4cfb1d60cbc3d1df0260c41520b6a327bf096"
+  },
+  "reference_accession": "ACT45717.1",
+  "reference_model": {
+    "type": "PDBFixer/OpenMM 主链同源模型",
+    "id": "local-d00352b070a8",
+    "file": "template_models/d00352b070a83abe0e9a9ead85b82d8061adb7d5975ab931046b8f6831730fb0.pdb",
+    "sha256": "2aaaaef979956aec632f6ca3d650018ff96eb9da3451ecc154f2344b659154b4",
+    "sequence_sha256": "69092d3cb586df1a98b445304e86721105f48bbf0c5370386b11868366920a4f",
+    "template": "3TAT",
+    "template_type": "PDB 实验结构",
+    "template_url": "https://www.rcsb.org/structure/3TAT",
+    "template_sequence_identity": 0.9974811083123426,
+    "template_backbone_coverage": 1.0,
+    "template_dependent": true,
+    "backbone_only": true,
+    "method_version": "pdbfixer-openmm-backbone-2",
+    "chain": "A",
+    "coordinate_coverage": 1.0
+  },
+  "steps": [
+    {
+      "step": "step_1",
+      "candidates": 7,
+      "before_compared": 0,
+      "first_attempt_compared": 0,
+      "after_compared": 5,
+      "statuses": {
+        "template_dependent": 5,
+        "no_structure": 1,
+        "reference": 1
+      },
+      "references": [
+        {
+          "accession": "ACT45717.1",
+          "model": "local-d00352b070a8"
+        }
+      ],
+      "candidate_outcomes": [
+        {
+          "accession": "F4H833",
+          "status": "template_dependent",
+          "tm_score": 0.0915,
+          "candidate_coverage": 0.7166666666666667,
+          "reference_coverage": 0.10831234256926953,
+          "template_dependent": true,
+          "lookup": {}
+        },
+        {
+          "accession": "Q8NLI6",
+          "status": "no_structure",
+          "tm_score": null,
+          "candidate_coverage": null,
+          "reference_coverage": null,
+          "template_dependent": null,
+          "lookup": {
+            "PDBe": "no_records",
+            "AlphaFold DB": "low_confidence",
+            "AlphaFold 3 缓存": "not_cached",
+            "本地模板模型": "not_cached"
+          }
+        },
+        {
+          "accession": "P54343",
+          "status": "template_dependent",
+          "tm_score": 0.1038,
+          "candidate_coverage": 0.9074074074074074,
+          "reference_coverage": 0.12342569269521411,
+          "template_dependent": true,
+          "lookup": {}
+        },
+        {
+          "accession": "F4H7Z6",
+          "status": "template_dependent",
+          "tm_score": 0.7741,
+          "candidate_coverage": 0.8425925925925926,
+          "reference_coverage": 0.9168765743073047,
+          "template_dependent": true,
+          "lookup": {}
+        },
+        {
+          "accession": "Q01802",
+          "status": "template_dependent",
+          "tm_score": 0.869,
+          "candidate_coverage": 0.8669623059866962,
+          "reference_coverage": 0.9848866498740554,
+          "template_dependent": true,
+          "lookup": {}
+        },
+        {
+          "accession": "P23542",
+          "status": "template_dependent",
+          "tm_score": 0.9169,
+          "candidate_coverage": 0.9473684210526315,
+          "reference_coverage": 0.9974811083123426,
+          "template_dependent": true,
+          "lookup": {}
+        },
+        {
+          "accession": "ACT45717.1",
+          "status": "reference",
+          "tm_score": null,
+          "candidate_coverage": null,
+          "reference_coverage": null,
+          "template_dependent": null,
+          "lookup": {}
+        }
+      ],
+      "structure_gaps": [
+        {
+          "accession": "Q8NLI6",
+          "status": "token_missing",
+          "fallbacks": {
+            "esmfold": "source_unavailable",
+            "template": "no_template"
+          },
+          "lookup": {
+            "online": true,
+            "attempts": [
+              {
+                "source": "PDBe",
+                "id": "Q8NLI6",
+                "status": "no_records"
+              },
+              {
+                "source": "AlphaFold DB",
+                "id": "Q8NLI6",
+                "status": "low_confidence",
+                "model_id": "AF-Q8NLI6-F1",
+                "usable_residues": 0,
+                "mapped_residues": 68,
+                "sequence_length": 68,
+                "required_residues": 48,
+                "max_plddt": 67.69,
+                "minimum_plddt": 70
+              },
+              {
+                "source": "AlphaFold 3 缓存",
+                "id": null,
+                "status": "not_cached"
+              },
+              {
+                "source": "本地模板模型",
+                "id": null,
+                "status": "not_cached"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "step_2",
+      "candidates": 1050,
+      "before_compared": 728,
+      "first_attempt_compared": 728,
+      "after_compared": 728,
+      "statuses": {
+        "below_threshold": 676,
+        "no_structure": 302,
+        "partial_alignment": 49,
+        "alignment_failed": 19,
+        "eligible": 3,
+        "reference": 1
+      },
+      "references": [
+        {
+          "accession": "KRL27985.1",
+          "model": "AF-A0A0R1P600-F1"
+        }
+      ]
+    },
+    {
+      "step": "step_3",
+      "candidates": 3756,
+      "before_compared": 2573,
+      "first_attempt_compared": 2573,
+      "after_compared": 2573,
+      "statuses": {
+        "no_structure": 1069,
+        "below_threshold": 2052,
+        "partial_alignment": 514,
+        "alignment_failed": 113,
+        "eligible": 7,
+        "reference": 1
+      },
+      "references": [
+        {
+          "accession": "P24295",
+          "model": "1AUP"
+        },
+        {
+          "accession": "AAA62756.1",
+          "model": "AF-P27346-F1"
+        }
+      ]
+    }
+  ],
+  "combination_ranking": {
+    "count": 27606600,
+    "objective": "bottleneck",
+    "first": [
+      "ACT45717.1",
+      "F4H4T3",
+      "WP_157665531.1"
+    ]
+  }
+}

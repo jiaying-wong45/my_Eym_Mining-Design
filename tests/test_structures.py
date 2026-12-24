@@ -2,6 +2,7 @@ import json
 import unittest
 from io import BytesIO
 from pathlib import Path
+from random import Random
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -12,7 +13,7 @@ from enzyme_miner.esmfold import predict as predict_esmfold
 from enzyme_miner.review import METRICS, rank_group
 from enzyme_miner.sources import QUERY_ONLY
 from enzyme_miner.structures import (
-    Coordinates, StructureSearch, alphafold_model, compare_fragments, compare_pair, coordinate_mapping, find_coordinates,
+    AMINO_ACIDS, Coordinates, StructureSearch, alphafold_model, compare_fragments, compare_pair, coordinate_mapping, find_coordinates,
     full_length_structure_score, match_chain, parse_detailed_alignment, read_cif_chains, swiss_coordinates,
 )
 from enzyme_miner.swiss import Project, coordinates_url, project_models
@@ -52,9 +53,20 @@ class StructureTests(unittest.TestCase):
               patch("enzyme_miner.compatibility.inputs.pull_interactive", side_effect=query)):
             self.assertIsNone(find_coordinates(protein, QUERY_ONLY, reference_sources={}, attempts=attempts))
         self.assertEqual([(row["source"], row["status"]) for row in attempts],
-                         [("PDBe", "no_records"), ("AlphaFold DB", "low_confidence"), ("AlphaFold 3 缓存", "not_cached")])
+                         [("PDBe", "no_records"), ("AlphaFold DB", "low_confidence"), ("AlphaFold 3 缓存", "not_cached"),
+                          ("本地模板模型", "not_cached")])
         self.assertEqual((attempts[1]["usable_residues"], attempts[1]["sequence_length"], attempts[1]["max_plddt"]),
                          (0, 64, 67.56))
+
+    def test_exact_match_does_not_relabel_a_nearby_experimental_chain(self):
+        sequence = "".join(Random(7).choices("ACDEFGHIKLMNPQRSTVWY", k=80))
+        names = {symbol: name for name, symbol in AMINO_ACIDS.items() if name not in {"MSE", "KCX"}}
+        mutated = sequence[:34] + ("A" if sequence[34] != "A" else "G") + sequence[35:]
+        residues = {index: (names[symbol], (index, 0, 0), 1) for index, symbol in enumerate(mutated, 1)}
+        self.assertIsNotNone(match_chain({"A": residues}, sequence, {}, False))
+        diagnosis = {}
+        self.assertIsNone(match_chain({"A": residues}, sequence, {}, False, require_exact=True, diagnosis=diagnosis))
+        self.assertEqual(diagnosis["status"], "sequence_mismatch")
 
     def test_alphafold_lookup_reports_unavailable_source_separately_from_missing_record(self):
         with TemporaryDirectory() as temp, patch("enzyme_miner.structures.RAW", Path(temp)):
