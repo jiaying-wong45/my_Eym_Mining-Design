@@ -1,0 +1,11 @@
+{
+  "model": "DLKcat",
+  "scope": "047ea153d96066669aab4b19250289ae5f4bec656f66089083cac5f08fb1f20d",
+  "kind": "batch",
+  "count": 10,
+  "ok": 10,
+  "failed": 0,
+  "input_sha256": "feb3900f5f36e004b27985f7d7299f7f1ecae459923be8fa16754f8263f8d9a2",
+  "output_sha256": "b66523eecbdafa7149d6a9d5120ec408f98fc536cbb6c78f14b59882f40818c1",
+  "device": "cuda"
+}
