@@ -1068,6 +1068,11 @@ def show_multichannel(mining, *, username, options):
     examples = submitted.get("examples") or reference_selection.get("proteins", ())
     show_mining_candidate_details(mining, rows, examples, literature=screen,
                                   comparison_key=f"{username}_{mining['run_id']}", joint=selected)
+    try:
+        from enzyme_miner.enzymind_p2_ui import show_p2
+        show_p2(mining, username)
+    except Exception as error:
+        st.warning(f"独立 kcat 工具暂不可用 · {error}")
     if not rows:
         st.caption("当前没有可排名的候选酶。")
         return
