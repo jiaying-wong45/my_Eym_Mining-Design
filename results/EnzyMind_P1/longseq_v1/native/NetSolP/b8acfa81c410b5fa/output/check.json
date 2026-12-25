@@ -1,0 +1,38 @@
+{
+  "model": "NetSolP",
+  "scope": "7446415b376dfb716cf29385d77e97e68deeca040c5b1d0706377a5d0b9cf628",
+  "device": "cuda",
+  "planned": 710,
+  "cli_reverse": {
+    "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d": 6.457521628533414e-09,
+    "b45bf3ea9a5906ef0758265159bc7dccc4a825b6f929d0c49ebe59047fcb02eb": 7.488877851180575e-10
+  },
+  "folds": 5,
+  "layer": [
+    "2550",
+    "2550",
+    "2550",
+    "2550",
+    "2550"
+  ],
+  "dimension": 768,
+  "short_checked": {
+    "510": 32,
+    "1022": 38
+  },
+  "max_error": 1.4648490420654525e-08,
+  "fold_max_error": [
+    4.215452165112765e-08,
+    5.1395775024776214e-08,
+    2.8467210921867547e-08,
+    3.626282873980813e-08,
+    5.230774918763004e-08
+  ],
+  "reversed_padded_error": 1.2658476156168774e-08,
+  "first_window_error": 2.406604393545564e-08,
+  "native_success": 710,
+  "completed": {
+    "feature_1022": 672,
+    "feature_510": 672
+  }
+}
