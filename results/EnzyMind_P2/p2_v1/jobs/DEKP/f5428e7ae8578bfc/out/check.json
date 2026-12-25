@@ -1,0 +1,11 @@
+{
+  "model": "DEKP",
+  "scope": "f5428e7ae8578bfcbb884d25621d2c5de887a0debe4478925adf8295ebd54911",
+  "kind": "batch",
+  "count": 10,
+  "ok": 10,
+  "failed": 0,
+  "input_sha256": "d88e1d587997ca1b6587afd8c3829df393ce76fae386fbdc9e125e58ab8a7581",
+  "output_sha256": "cb32dabf0f36892f01fc3ae32969c95269084bcb0b196357297c2a598fbd40ba",
+  "device": "cuda:0"
+}
