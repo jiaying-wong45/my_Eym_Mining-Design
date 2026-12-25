@@ -784,7 +784,9 @@ def show_decision_preview(decision, candidates, *, key, mining=None):
         if decision.get("status") == "insufficient_candidates":
             st.caption(f"当前只有 {len(candidates)} 条候选，少于 Top {decision['k']} 所需数量。")
             return
-        if evidence := decision.get("model_evidence"):
+        evidence = {name: item for name, item in (decision.get("model_evidence") or {}).items()
+                    if name != "EZSpecificity" or item.get("successful_predictions")}
+        if evidence:
             sources = {"live": "实际推理", "archive": "归档或缓存",
                        "existing_workbench_scores": "读取工作台已有分数",
                        "unavailable": "无可用分数", "not_requested": "未调用"}
@@ -797,9 +799,9 @@ def show_decision_preview(decision, candidates, *, key, mining=None):
                  else "未调用" if row["source"] == "not_requested" else "无可用分数",
                  "已评分": f"{row['successful_predictions']:,} / {row['candidate_count']:,}",
                  "本次联合决策实际推理": row["actual_predictions"],
-                 "状态": reasons.get(row.get("reason"), "")}
+                 "状态": "" if model == "EZSpecificity" else reasons.get(row.get("reason"), "")}
                 for model, row in evidence.items()
-            ], hide_index=True, alt="四个 P0 模型的分数来源和覆盖率")
+            ], hide_index=True, alt="参与决策的模型与分数来源")
             if computed := evidence.get("EzHit", {}).get("retrieval_predictions_this_run"):
                 st.caption(f"EzHit 在前面的检索阶段实际推理 {computed:,} 条。")
         rankings = decision.get("rankings", {})
@@ -823,7 +825,9 @@ def show_decision_preview(decision, candidates, *, key, mining=None):
 
 def show_live_decision_preview(decision, candidates, *, key, mining):
     from enzyme_miner.enzymind_p0 import workbench_p0_decision
-    from enzyme_miner.enzymind_p0_report import (MODELS, TRACK, decision_coverage, decision_rows, decision_sets,
+    from enzyme_miner.enzymind_decision import AUX_POLICY, PRIMARY
+    from enzyme_miner.enzymind_p0_report import scoring_models, auxiliary_scores
+    from enzyme_miner.enzymind_p0_report import (TRACK, decision_coverage, decision_rows, decision_sets,
                                                  compare_orders, cross_family, family_counts, reason_label, reference_family_groups, rows_csv)
     from enzyme_miner.compatibility.inputs import read_json
     from enzyme_miner.sources import ROOT, write_json
@@ -832,12 +836,14 @@ def show_live_decision_preview(decision, candidates, *, key, mining):
     artifact = ROOT / mining["artifact_directory"] / "decision_ranking.json"
     with st.container():
         score_file = mining["p0_decision_input"].get("score_file")
-        writable = bool(score_file and (ROOT / score_file).is_file() and decision.get("reaction_identity"))
+        is_current = decision.get("policy") == AUX_POLICY
+        writable = bool(is_current and score_file and (ROOT / score_file).is_file() and decision.get("reaction_identity"))
         if artifact.is_file():
             try:
                 saved = read_json(artifact)
-                if (decision.get("reaction_identity") and saved.get("candidate_ids") == decision.get("candidate_ids")
-                        and saved.get("k") == decision.get("k")
+                if (saved.get("policy") == decision.get("policy") and decision.get("reaction_identity")
+                        and saved.get("candidate_ids") == decision.get("candidate_ids")
+                        and saved.get("k") == decision.get("k") and saved.get("rounds") == decision.get("rounds")
                         and saved.get("reaction_identity") == decision.get("reaction_identity")):
                     decision = saved
                 else:
@@ -846,6 +852,8 @@ def show_live_decision_preview(decision, candidates, *, key, mining):
                 writable = False
         if not writable:
             st.caption("当前记录只读，显示任务保存时的结果。")
+        if not is_current:
+            st.caption("历史联合决策，保留原有计算依据和名次。")
         heading = st.empty()
         reaction = mining["reaction"]
         st.text(reaction.get("original_input") or reaction.get("input") or reaction.get("equation", ""))
@@ -858,7 +866,7 @@ def show_live_decision_preview(decision, candidates, *, key, mining):
             st.caption(f"决策池只有 {len(decision['candidate_ids'])} 条候选，少于 Top {decision['k']} 所需数量。")
         else:
             evaluated = method in decision.get("rankings", {})
-            has_gaps = any(item.get("failed_candidates") for item in decision.get("model_requests", {}).get(TRACK[method], ()))
+            has_gaps = any(item.get("failed_candidates") and item["model"] in PRIMARY for item in decision.get("model_requests", {}).get(TRACK[method], ()))
             label = "补算当前方法缺项" if evaluated else "计算当前方法"
             if writable and (has_gaps or not evaluated) and st.button(label, key=f"{key}_calculate_{method}"):
                 with st.spinner("计算当前轨迹所需的模型分数"):
@@ -884,22 +892,33 @@ def show_live_decision_preview(decision, candidates, *, key, mining):
                                 "家族分布": "、".join(f"{family} {count}" for family, count in summary["families"].items()),
                                 "未知": summary["unknown"], "待确定": summary["ambiguous"]})
         st.dataframe(family_rows, hide_index=True, alt="检索、决策与推荐名单的家族分布")
+        aux = auxiliary_scores(decision)
+        if aux:
+            with st.expander("查看候选详情 · 底物特异性参考"):
+                st.caption("EZSpecificity 原始 logit 仅供参考，未用于排名。")
+                for sid in sets["D"]:
+                    if sid in aux:
+                        label = candidates[sid].get("accession") or sid
+                        st.text(f"{label} · 底物特异性参考 · EZSpecificity · {aux[sid]} logit")
         if ranks is None:
             st.caption("该方法尚未运行或没有返回排名，可查看下方综合榜。")
             return method, None
         coverage = decision_coverage(candidates, decision, method)
-        st.caption(f"决策池四模型共同覆盖 {coverage['common']}/{len(sets['D'])} · 推荐名单仅 EzHit "
-                   f"{coverage['only_ezhit']}/{coverage['top']} · 至少两个模型 {coverage['two_or_more']}/{coverage['top']}"
-                   f" · 四模型均参与 {coverage['all_four']}/{coverage['top']}")
+        displayed_models = [m for m in scoring_models(decision)
+                            if m != "EZSpecificity" or coverage["effective"][m]]
+        if is_current:
+            st.caption(f"三项排名模型共同覆盖 {coverage['common']}/{len(sets['D'])}")
+        st.caption(f"推荐名单仅 EzHit {coverage['only_ezhit']}/{coverage['top']} · "
+                   f"至少两个模型参与 {coverage['two_or_more']}/{coverage['top']}")
         request_rows = {row["model"]: row for row in decision.get("model_requests", {}).get(TRACK[method], ())}
         participating = decision.get("participating_models", {}).get(method, ())
         st.dataframe([{"模型": name, "本次实推": row.get("actual_predictions", 0),
                        "缓存或检索复用": row.get("cache_hits", 0), "有效评分": coverage["effective"][name],
                        "参与候选数": coverage["used"][name], "前列参与数": coverage["used_top"][name],
                        "参与排序": name in participating,
-                       "状态": ("未调用" if not row else "分数无区分度" if row.get("successful_predictions") and name not in participating
+                       "状态": ("" if name == "EZSpecificity" else "未调用" if not row else "分数无区分度" if row.get("successful_predictions") and name not in participating
                               else "、".join(f"{reason_label(reason)} {count}" for reason, count in row.get("failure_reasons", {}).items()))}
-                      for name in MODELS for row in (request_rows.get(name, {}),)], hide_index=True,
+                      for name in displayed_models for row in (request_rows.get(name, {}),)], hide_index=True,
                      alt="当前决策轨迹的模型覆盖和评分来源")
         if len(participating) == 1:
             st.caption(f"仅 {participating[0]} 参与")
@@ -913,15 +932,15 @@ def show_live_decision_preview(decision, candidates, *, key, mining):
         st.dataframe(rows, hide_index=True, alt="当前结果的联合决策候选顺序",
                      column_order=("rank", "accession", "family_display", "participating_models", "overall_rank", "ranking_basis",
                                    "rank_score", "votes", "family_source", "reference_family_relation", "organism", "channels",
-                                   *MODELS, *(f"{name}_status_label" for name in MODELS), "sequence_id"),
+                                   *displayed_models, *(f"{name}_status_label" for name in PRIMARY), "sequence_id"),
                      column_config={"rank": f"{method} 名次", "overall_rank": "原综合名次", "accession": "蛋白编号",
                                     "organism": "物种", "family_display": "家族或未知原因",
                                     "family_source": "家族依据", "channels": "检索来源", "CatPred": "CatPred log10(kcat / s⁻¹)",
                                     "reference_family_relation": "与已确认参考家族比较" if references else None,
                                     "ranking_basis": "本候选排序依据", "participating_count": "本候选参与模型数",
                                     "participating_models": "本候选参与模型", "rank_score": "排序分", "votes": "投票数",
-                                    **{f"{name}_status_label": f"{name} 状态" for name in MODELS},
-                                    **{f"{name}_reason": None for name in MODELS}})
+                                    **{f"{name}_status_label": f"{name} 状态" for name in PRIMARY},
+                                    **{f"{name}_reason": None for name in PRIMARY}})
         st.download_button("下载当前联合排名 CSV", rows_csv(rows), file_name=f"decision_ranking_{method}.csv",
                            mime="text/csv", key=f"{key}_decision_download_{method}")
         if overall and set(sets["D"]) <= set(overall):

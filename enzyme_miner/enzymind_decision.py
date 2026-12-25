@@ -8,6 +8,8 @@ from time import perf_counter
 
 E, T, C, S = "EzHit", "CatPred", "EnzymeCAGE", "EZSpecificity"
 ORDER = (E, T, C, S)
+PRIMARY = (E, T, C)
+AUX_POLICY = "primary-three-aux-ezspecificity-v1"
 
 
 def percentiles(ids, values):
@@ -91,16 +93,19 @@ def assess(ids, k, visible):
     return _assess(ids, k, visible)[0]
 
 
-def _replay(ids, k, fetch, adaptive, rounds):
+def _replay(ids, k, fetch, adaptive, rounds, eligible=ORDER):
     ids = tuple(sorted(ids))
     if len(set(ids)) != len(ids) or not 1 <= k <= len(ids) or rounds not in (2, 3, 4):
         raise ValueError("Check unique IDs, K and budget")
     visible, trace = {}, []
-    reason = "budget" if rounds < 4 else "exhausted"
+    if tuple(eligible) not in (ORDER, PRIMARY):
+        raise ValueError("Unrecognized scoring policy")
+    rounds = min(rounds, len(eligible))
+    reason = "budget" if rounds < len(eligible) else "exhausted"
     normalization_seconds = adaptive_assessment_seconds = 0.0
     for step in range(rounds):
-        if not adaptive or step < 2:
-            model = ORDER[step]
+        if not adaptive or step < 2 or len(eligible) == 3:
+            model = eligible[step]
         elif step == 2:
             changes = result["changes"]
             model = C if not visible[E] or changes.get(E, 0) >= changes.get(T, 0) else S
@@ -127,20 +132,20 @@ def _replay(ids, k, fetch, adaptive, rounds):
     return {**result, "trace": trace, "stop": reason, "requests": len(trace) * len(ids)}, fixed_seconds, robust_seconds
 
 
-def replay(ids, k, fetch, adaptive, rounds=4):
+def replay(ids, k, fetch, adaptive, rounds=4, *, eligible=ORDER):
     """Run the Appendix A policy. Fetch only the requested model for the frozen IDs."""
-    return _replay(ids, k, fetch, adaptive, rounds)[0]
+    return _replay(ids, k, fetch, adaptive, rounds, eligible)[0]
 
 
-def decisions(ids, k, fixed_fetch, adaptive_fetch, rounds=4):
+def decisions(ids, k, fixed_fetch, adaptive_fetch, rounds=4, *, eligible=ORDER):
     """Run two fetch trajectories and return their four results and ranking times.
 
     Times exclude model fetches. Adaptive times include the earlier assessments
     needed to choose models. Robust times include the final vote-based sort.
     """
     ids = tuple(ids)
-    fixed, v3_seconds, v5_seconds = _replay(ids, k, fixed_fetch, False, rounds)
-    adaptive, v4_seconds, v6_seconds = _replay(ids, k, adaptive_fetch, True, rounds)
+    fixed, v3_seconds, v5_seconds = _replay(ids, k, fixed_fetch, False, rounds, eligible)
+    adaptive, v4_seconds, v6_seconds = _replay(ids, k, adaptive_fetch, True, rounds, eligible)
     return {
         "fixed": fixed,
         "adaptive": adaptive,

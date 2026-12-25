@@ -561,12 +561,12 @@ def launch_ezhit(request, workspace, prepared=(), emit=None):
     return make_response(request, found, source="live", failures=dict.fromkeys(ids - found.keys(), "ezhit_live_score_unavailable"))
 
 
-def build_p0_providers(mining, score_file, workspace, *, config=None, prepared_ezhit=(), allow_archive=True, emit=None, retry_missing=False):
+def build_p0_providers(mining, score_file, workspace, *, config=None, prepared_ezhit=(), allow_archive=True, emit=None, retry_missing=False, ranking_only=False):
     """Register the same native workers for fixed panels and production candidates."""
     config = read_config() if config is None else config
     channel = mining.get("channels", {}).get("ezhit", {})
     archive = {}
-    if allow_archive:
+    if allow_archive and not ranking_only:
         from .enzymind_ezspecificity import prepared_ezspecificity_models
 
         archive = prepared_ezspecificity_models(mining)
@@ -590,7 +590,7 @@ def build_p0_providers(mining, score_file, workspace, *, config=None, prepared_e
 
     providers = {"EzHit": ModelProvider(IDENTITIES["EzHit"], partial(launch_ezhit, workspace=workspace,
                                prepared=prepared_ezhit, emit=emit), batch_size=512, lookup=existing_ezhit, lookup_source="retrieval")}
-    for model in ("CatPred", "EnzymeCAGE", "EZSpecificity"):
+    for model in (("CatPred", "EnzymeCAGE") if ranking_only else ("CatPred", "EnzymeCAGE", "EZSpecificity")):
         profile = native_profile(config, model)
         identity = IDENTITIES.get(model)
         if identity and (recipe := (profile or {}).get("feature_revision")):
@@ -624,20 +624,62 @@ def build_p0_providers(mining, score_file, workspace, *, config=None, prepared_e
     return providers
 
 
+def attach_auxiliary(decision, fetch):
+    """Only the optional invocation is isolated. Keep cancellations and primary errors visible."""
+    from tools.cci_job import JobStopped
+    from .enzymind_p0_report import valid_auxiliary
+
+    if "auxiliary_predictions" in decision:
+        return decision
+    scores, trace = {}, {}
+    ids = decision["candidate_ids"]
+    if ids:
+        try:
+            outcomes, trace = fetch(tuple(ids))
+            scores = {key: {**row, "unit": "logit"} for key, row in outcomes.items()
+                      if key in ids and valid_auxiliary(row)}
+        except JobStopped:
+            raise
+        except Exception as exc:
+            from concurrent.futures import CancelledError
+            if isinstance(exc, CancelledError):
+                raise
+            trace = {"error": type(exc).__name__, "detail": str(exc)}
+    return {**decision, "auxiliary_predictions": {"EZSpecificity": scores},
+            "auxiliary_requests": {"EZSpecificity": trace}}
+
+
 def workbench_p0_decision(mining, method, *, emit=None, previous=None, refill_missing=False):
     from .enzymind_experts import workbench_decision
+    from .enzymind_decision import AUX_POLICY
+    from .enzymind_runtime import RuntimeExperts
     from .enzymind_p0_report import TRACK
 
     specification = mining["p0_decision_input"]
     score_file = ROOT / specification["score_file"]
     run_root = Path(os.environ.get("ENZYME_MINER_P0_WORKBENCH", P0_ROOT / "workbench")) / mining["run_id"]
     prepared = {**mining, "reaction": with_substrate(mining["reaction"])}
-    if previous and "reaction_identity" not in previous:
-        previous = {**previous, "reaction_identity": reaction_identity(prepared["reaction"])}
+    if previous and previous.get("policy") != AUX_POLICY:
+        previous = None
     if previous and refill_missing:
         track = TRACK[method]
         previous = {key: value for key, value in previous.items() if key != track}
         previous["rankings"] = {name: ranking for name, ranking in previous["rankings"].items() if TRACK[name] != track}
-    providers = build_p0_providers(prepared, score_file, run_root / "native", emit=emit, retry_missing=refill_missing)
-    return workbench_decision(prepared, score_file, model_providers=providers, score_cache=score_cache(run_root / "scores.sqlite3"),
-                              candidate_ids=specification["candidate_ids"], method=method, previous=previous)
+    cache_store = score_cache(run_root / "scores.sqlite3")
+    providers = build_p0_providers(prepared, score_file, run_root / "native", emit=emit,
+                                   retry_missing=refill_missing, ranking_only=True)
+    decision = workbench_decision(prepared, score_file, model_providers=providers, score_cache=cache_store,
+                                  candidate_ids=specification["candidate_ids"], method=method,
+                                  previous=previous, policy=AUX_POLICY)
+
+    def fetch_auxiliary(ids):
+        if not prepared["reaction"].get("substrate_smiles"):
+            return {}, {"reason": "substrate_unconfirmed"}
+        provider = build_p0_providers(prepared, score_file, run_root / "native")["EZSpecificity"]
+        selected = set(ids)
+        rows = [row for row in prepared["union"] if row["sequence_id"] in selected]
+        runtime = RuntimeExperts(prepared["reaction"], rows, {"EZSpecificity": provider}, cache=cache_store)
+        runtime.fetch("EZSpecificity", ids)
+        return runtime.latest, runtime.trace[-1]
+
+    return attach_auxiliary(decision, fetch_auxiliary)

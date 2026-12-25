@@ -82,9 +82,15 @@ def archived_experts(candidates, source):
 
 
 def workbench_decision(mining, score_file, *, k=5, rounds=4, model_providers=None,
-                       score_cache=None, candidate_ids=None, method=None, previous=None):
+                       score_cache=None, candidate_ids=None, method=None, previous=None, policy=None):
     """Run the same decision policy for existing scores and trusted model workers."""
-    from .enzymind_decision import decisions, replay
+    from .enzymind_decision import AUX_POLICY, ORDER, PRIMARY, decisions, replay
+    if policy not in (None, AUX_POLICY):
+        raise ValueError("Unknown workbench decision policy")
+    eligible = PRIMARY if policy == AUX_POLICY else ORDER
+    if rounds not in (2, 3, 4):
+        raise ValueError("Invalid scoring budget")
+    rounds = min(rounds, len(eligible))
     from .enzymind_runtime import reaction_identity
     from .mining_ranking import load_ezhit_scores
 
@@ -96,7 +102,7 @@ def workbench_decision(mining, score_file, *, k=5, rounds=4, model_providers=Non
     if selected is not None and selected != set(ids):
         raise ValueError("The EnzyMind candidate shortlist is outside the workbench pool")
     if len(ids) < k:
-        return {"status": "insufficient_candidates", "k": k, "rounds": rounds, "rankings": {},
+        return {"policy": policy, "status": "insufficient_candidates", "k": k, "rounds": rounds, "rankings": {},
                 "candidate_ids": ids, "candidate_count": len(ids)}
 
     @cache
@@ -122,7 +128,7 @@ def workbench_decision(mining, score_file, *, k=5, rounds=4, model_providers=Non
     by_track = {"fixed": {}, "adaptive": {}}
     runtime = None
     current_identity = reaction_identity(mining["reaction"]) if model_providers else None
-    same_input = (previous and previous.get("reaction_identity") == current_identity
+    same_input = (previous and previous.get("policy") == policy and previous.get("reaction_identity") == current_identity
                   and previous.get("candidate_ids") == ids and previous.get("k") == k
                   and previous.get("rounds") == rounds)
     if model_providers:
@@ -171,14 +177,14 @@ def workbench_decision(mining, score_file, *, k=5, rounds=4, model_providers=Non
         return fetch(adaptive, adaptive_trace, "adaptive", model, keys)
 
     if method is None:
-        result = decisions(ids, k, fixed_fetch, adaptive_fetch, rounds=rounds)
+        result = decisions(ids, k, fixed_fetch, adaptive_fetch, rounds=rounds, eligible=eligible)
         track = "fixed"
     else:
         is_adaptive = method in {"V4", "V6"}
         track = "adaptive" if is_adaptive else "fixed"
         result = dict(previous) if same_input else {"rankings": {}}
         if track not in result:
-            result[track] = replay(ids, k, adaptive_fetch if is_adaptive else fixed_fetch, is_adaptive, rounds=rounds)
+            result[track] = replay(ids, k, adaptive_fetch if is_adaptive else fixed_fetch, is_adaptive, rounds=rounds, eligible=eligible)
         pair = ("V4", "V6") if is_adaptive else ("V3", "V5")
         result["rankings"] = {**result["rankings"], pair[0]: result[track]["fixed"], pair[1]: result[track]["robust"]}
     requests = {**result.get("model_requests", {})}
@@ -189,7 +195,7 @@ def workbench_decision(mining, score_file, *, k=5, rounds=4, model_providers=Non
             predictions[name] = by_track[name]
     evidence = {}
     for model, (priority, endpoint, _) in EXPERTS.items():
-        if priority != "P0":
+        if priority != "P0" or model not in eligible:
             continue
         row = next((item for item in requests[track] if item["model"] == model), None)
         if row:
@@ -210,7 +216,7 @@ def workbench_decision(mining, score_file, *, k=5, rounds=4, model_providers=Non
         result["model_predictions"] = {**result.get("model_predictions", {}), **runtime.outcomes}
     active = method or "V6"
     result.update(
-        k=k, rounds=rounds, candidate_count=len(ids), candidate_ids=ids, model_evidence=evidence,
+        policy=policy, k=k, rounds=rounds, candidate_count=len(ids), candidate_ids=ids, model_evidence=evidence,
         active_method=active, reaction_identity=current_identity,
         status="available_scores" if result["rankings"][active] else "no_scores",
         model_requests=requests, trajectory_predictions=predictions,

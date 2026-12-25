@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 
 from .mining_union import values
+from .enzymind_decision import PRIMARY, AUX_POLICY
 
 
 MODELS = ("EzHit", "CatPred", "EnzymeCAGE", "EZSpecificity")
@@ -195,10 +196,27 @@ def scored(item):
     return type(value) in (int, float) and isfinite(value) and item.get("status", "ok") == "ok"
 
 
+def valid_auxiliary(row):
+    return (isinstance(row, dict) and row.get("status") == "ok" and
+            row.get("source") in ("live", "archive", "receipt", "same_run_reuse") and scored(row))
+
+
+def auxiliary_scores(decision):
+    if decision.get("policy") != AUX_POLICY:
+        return {}
+    selected = set(decision.get("candidate_ids", ()))
+    return {key: row["score"] for key, row in decision.get("auxiliary_predictions", {}).get("EZSpecificity", {}).items()
+            if key in selected and valid_auxiliary(row)}
+
+
+def scoring_models(decision):
+    return PRIMARY if decision.get("policy") == AUX_POLICY else MODELS
+
+
 def ranking_evidence(decision, method, key):
     scores = candidate_scores(decision, method, key)
     active = set(decision.get("participating_models", {}).get(method, ()))
-    return [name for name in MODELS if name in active and scored(scores[name])]
+    return [name for name in scoring_models(decision) if name in active and scored(scores[name])]
 
 
 def decision_coverage(candidates, decision, method):
@@ -212,7 +230,7 @@ def decision_coverage(candidates, decision, method):
     return {"effective": {name: len(ids) for name, ids in columns.items()},
             "used": {name: sum(name in ranking_evidence(decision, method, key) for key in sets["D"]) for name in MODELS},
             "used_top": {name: sum(name in models for models in top) for name in MODELS},
-            "common": len(set.intersection(*columns.values())), "top": len(top),
+            "common": len(set.intersection(*(columns[m] for m in scoring_models(decision)))), "top": len(top),
             "only_ezhit": sum(models == ["EzHit"] for models in top),
             "two_or_more": sum(len(models) >= 2 for models in top), "all_four": sum(len(models) == len(MODELS) for models in top)}
 
@@ -255,6 +273,7 @@ def decision_rows(candidates, decision, method, *, reference_groups=None, overal
     sets = decision_sets(candidates, decision, method)
     positions = {key: rank for rank, key in enumerate(overall, 1)}
     track = decision.get(TRACK[method], {})
+    aux = auxiliary_scores(decision)
     rows = []
     for position, key in enumerate(sets["T"], 1):
         candidate = candidates[key]
@@ -265,7 +284,15 @@ def decision_rows(candidates, decision, method, *, reference_groups=None, overal
                "participating_models": "; ".join(used), "participating_count": len(used),
                "ranking_basis": "仅 EzHit" if used == ["EzHit"] else "、".join(used), "rank_score": track.get("score", {}).get(key),
                "votes": track.get("votes", {}).get(key) if method in {"V5", "V6"} else None}
+        if key in aux:
+            row["EZSpecificity_aux_logit"] = aux[key]
         for name, item in model_details(decision, method, key):
+            if name == "EZSpecificity":
+                if decision.get("policy") != AUX_POLICY and scored(item):
+                    row[name] = item["score"]
+                    row[name + "_unit"] = item.get("unit")
+                    row[name + "_source"] = item.get("source")
+                continue
             row[name] = item.get("score")
             row[f"{name}_unit"] = item.get("unit")
             row[f"{name}_source"] = item.get("source")

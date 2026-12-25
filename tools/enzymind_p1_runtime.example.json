@@ -1,0 +1,52 @@
+{
+  "TmProt": {
+    "distribution": "https://github.com/loschmidt/TmProt",
+    "entry": "package/bin/tmprot --input <FASTA> --outdir <OUT> --no-cache",
+    "base_revision": "facebook/esm2_t33_650M_UR50D@08e4846e537177426273712802403f7ba8261b6c",
+    "environment": "torch 2.3.1+cu121, transformers 4.46.3, peft 0.13.2, accelerate 1.1.1, biopython 1.83",
+    "remote_python": "/path/to/remote/python",
+    "remote_root": "/path/to/p1",
+    "local_python": "C:/path/to/python.exe",
+    "local_root": "C:/path/to/p1",
+    "threads": 2,
+    "batch_size": 39,
+    "version": "1.0.0-esm2_lora-6ep-s42",
+    "assets": {
+      "package/tmprot/cli.py": "425d6e3d849197879edb52e0a9283620d2800f63e1d1abe46370d630e1e086e7",
+      "package/tmprot/helpers.py": "9d88aa8e7d3b543258296734c62024b89682e2d5a98f9ec23ff8c332409dd507",
+      "package/tmprot/__init__.py": "276fd64ba9c76389b4d0c96448dfa2ac207b794824d3f9ad2e431983b97046b2",
+      "package/tmprot/model/adapter_config.json": "528b52f14bdf8d42d72f8b5473a96fbfa2385bb0871532df3960a99330bf0773",
+      "package/tmprot/model/adapter_model.safetensors": "fedfe6b68ec0116e63050540bfc8cc1b3ea7b9df3193e9bb96c1286f120f0dbe",
+      "package/tmprot/model/special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+      "package/tmprot/model/tokenizer_config.json": "0318865d1afb7f445e54e14627aa897982d106af25a00ddf5cf8a8288951ada9",
+      "package/tmprot/model/vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+      "facebook/esm2_t33_650M_UR50D/config.json": "539095c22efc52a09d6147074ba4ca119f76a890df5901213b2b55f7d2f96b2b",
+      "facebook/esm2_t33_650M_UR50D/special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+      "facebook/esm2_t33_650M_UR50D/tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+      "facebook/esm2_t33_650M_UR50D/vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+      "facebook/esm2_t33_650M_UR50D/model.safetensors": "a08adabb949fa67ad3c14b509d04fd60368b35007b0095e3358f81200c4f4db0"
+    }
+  },
+  "NetSolP": {
+    "distribution": "https://github.com/teevee112/NetSolP-1.0",
+    "entry": "ns/predict.py --MODEL_TYPE ESM12 --PREDICTION_TYPE S",
+    "environment": "torch 2.3.1+cu121, fair-esm 2.0.0, onnxruntime-gpu 1.20.2, pandas, numpy",
+    "remote_python": "/path/to/remote/python",
+    "remote_root": "/path/to/p1",
+    "local_python": "C:/path/to/python.exe",
+    "local_root": "C:/path/to/p1",
+    "threads": 2,
+    "batch_size": 39,
+    "version": "1.0-ESM12-S-5fold",
+    "assets": {
+      "ns/data.py": "f7f06e4dfec467c598d3879629fb772be2eb9983f6251f43b67a028a4e35abc1",
+      "ns/predict.py": "4f0c76ccbfcb412397a312a106835388c50f65e0c8aea86ff5fbc6c7d43341f0",
+      "ns/models/ESM12_alphabet.pkl": "8e3eb50cd9471d5a8444751717b3776cb93fca9c7773cd34da3136e77bf0efdd",
+      "ns/models/Solubility_ESM12_0_quantized.onnx": "720b7cacea8b3ea5f52e99d51a698f4ebab6a15093aac06f8eb99a9a457c309c",
+      "ns/models/Solubility_ESM12_1_quantized.onnx": "b5dc0701e8fc3b3e1bc1bd371c9c1790592021682859f3c134716110b6e22754",
+      "ns/models/Solubility_ESM12_2_quantized.onnx": "23a67da498c2490592e788f266cddbb47f0a259108dab09ebbc231670f9fc6f1",
+      "ns/models/Solubility_ESM12_3_quantized.onnx": "2ce293021d747ab429c7cbe5fc04220c2253d71cacf7302ab2bfbac5a169c1f3",
+      "ns/models/Solubility_ESM12_4_quantized.onnx": "6f97f9aeb4893ae3b4f6e601dbd5b6bce450748034c18c31a29fd671298781e3"
+    }
+  }
+}

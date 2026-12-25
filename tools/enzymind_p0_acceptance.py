@@ -211,6 +211,20 @@ def verify_ui(at, mining, method, *, exports=None, refill_missing=True, check_de
     checks = len(tables) == 1 and downloads.get(fname) == rows_csv(expected) and old_download
     if checks:
         checks = bool(pd.DataFrame(expected).equals(tables[0]))
+        from enzyme_miner.enzymind_decision import AUX_POLICY
+        from enzyme_miner.enzymind_p0_report import auxiliary_scores
+        if decision.get("policy") == AUX_POLICY:
+            aux = auxiliary_scores(decision)
+            visible = "\n".join(str(item.value) for group in (at.text, at.caption, at.info, at.warning) for item in group)
+            checks &= all(f"{candidates[sid].get('accession') or sid} · 底物特异性参考 · EZSpecificity · {v} logit"
+                          in visible for sid, v in aux.items())
+            if not aux:
+                checks &= "EZSpecificity" not in visible
+            checks &= all("EZSpecificity" not in str(frame.value["模型"].tolist()) for frame in at.dataframe
+                          if "模型" in frame.value.columns and "参与排序" in frame.value.columns)
+            checks &= all("EZSpecificity_reason" not in text and "EZSpecificity_status_label" not in text
+                          for text in (downloads[fname], data))
+            checks &= ("EZSpecificity_aux_logit" in downloads[fname]) == any(row["sequence_id"] in aux for row in expected)
         if not refill_missing:
             checks &= any(f"联合决策 {method}" in item.value for item in at.subheader)
             checks &= at.selectbox(key=key).value == method
