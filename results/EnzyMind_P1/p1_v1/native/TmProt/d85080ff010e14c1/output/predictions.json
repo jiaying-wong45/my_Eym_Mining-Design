@@ -1,0 +1,203 @@
+{
+  "model": "TmProt",
+  "scope": "7097b1de8ddf7b639a39b255ca40f45aec16f8ff09d8ea4dbb2c2361cc022f18",
+  "device": "cuda",
+  "compared": 2,
+  "results": {
+    "3ea0206b9a1d55325b272951695e6e3505f83ff6bc9baa896b19b0a6fd7e4f3b": {
+      "status": "ok",
+      "score": 49.84,
+      "input_length": 548
+    },
+    "95abe1f189e0e15eba7a96cd04acfaa8cb33710bf2d37c0c1f1c85cd1d44ff90": {
+      "status": "ok",
+      "score": 61.04,
+      "input_length": 1022
+    },
+    "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d": {
+      "status": "ok",
+      "score": 46.84,
+      "input_length": 484
+    },
+    "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c": {
+      "status": "ok",
+      "score": 67.38,
+      "input_length": 758
+    },
+    "ff1558b6285c5a6b5afb5cec74205f61494162e0693ec4ebd44a183bf502b143": {
+      "status": "ok",
+      "score": 55.91,
+      "input_length": 771
+    },
+    "b45bf3ea9a5906ef0758265159bc7dccc4a825b6f929d0c49ebe59047fcb02eb": {
+      "status": "ok",
+      "score": 47.53,
+      "input_length": 465
+    },
+    "4ad084d846c6050314e72c50b29d6db0284015ea1b77f2cdd5eb697901fe3cd8": {
+      "status": "ok",
+      "score": 44.28,
+      "input_length": 477
+    },
+    "34b0bb9af03740636ba36144c830bf7b9020e609f670d4f3c6e486755162b2e4": {
+      "status": "ok",
+      "score": 47.21,
+      "input_length": 469
+    },
+    "445f57dd725245695833eeb95e471e4f76750f8af40685fd5c23b4baf0ac94e2": {
+      "status": "ok",
+      "score": 45.37,
+      "input_length": 479
+    },
+    "558d4d080ecfdadd3d382ae7ef01587ca1cae110c0fd7169b073cc12ad1f4745": {
+      "status": "ok",
+      "score": 62.33,
+      "input_length": 96
+    },
+    "07d939935f9cf9fe47a5a2c5e34a9f6f043af82eac93e075d10cf3c278dca003": {
+      "status": "ok",
+      "score": 44.69,
+      "input_length": 384
+    },
+    "26b0101adfccdaf47825ed03a4d078f74770c51aafa59595e9046e9e839ec249": {
+      "status": "ok",
+      "score": 45.46,
+      "input_length": 325
+    },
+    "5acd0b36a680912fae7c45ad53063e37eeb5fccda58ecb326f3fb8f4b7594944": {
+      "status": "ok",
+      "score": 60.39,
+      "input_length": 64
+    },
+    "1c2aa80606489aaac8090cf5a800efe1c0e43800be77f002915e46e491bddfeb": {
+      "status": "ok",
+      "score": 57.53,
+      "input_length": 110
+    },
+    "649e1d99ca5fed48414fb56ad467b08cff1d9bf271d15b50c508b13d335b25ff": {
+      "status": "ok",
+      "score": 49.29,
+      "input_length": 154
+    },
+    "e6e34aa92f81153578a6f2054589d83495997febf91e184700b47db3f31ae0a2": {
+      "status": "ok",
+      "score": 51.04,
+      "input_length": 68
+    },
+    "eaca4e170994f95651063240380af8f122df0cf3b52601168d4b0dbc3868b4bb": {
+      "status": "ok",
+      "score": 65.11,
+      "input_length": 104
+    },
+    "67c0cae00601b143feae3074a69c4e7c199feda94ff25bf3c02da0076f73c2e1": {
+      "status": "ok",
+      "score": 45.97,
+      "input_length": 289
+    },
+    "37ef6aeed88c59b4d670beb5416b742535c609463abb2226eaa00f6737b45547": {
+      "status": "ok",
+      "score": 56.07,
+      "input_length": 161
+    },
+    "2f1e1bbc6223dbd669596cafda23868e398390710e26afe877c8cb1a01606b60": {
+      "status": "ok",
+      "score": 45.07,
+      "input_length": 328
+    },
+    "4a5bb708ee2a7a3868ef32cbc42d4f891a1992c6afd62e74a15a42a76f2c730a": {
+      "status": "ok",
+      "score": 46.78,
+      "input_length": 290
+    },
+    "fd0b9c77f7f6203d884790ff08fe0347dc9001efafc3f767b6cbf1fb3dd9d47c": {
+      "status": "ok",
+      "score": 50.41,
+      "input_length": 276
+    },
+    "b897b2dc444fccc2ffda3d1d49d0bebd83e0d0fdb3f4549e13240394a868b39b": {
+      "status": "ok",
+      "score": 45.33,
+      "input_length": 342
+    },
+    "ca2be11a36f8ae8e008fd7ed701b78262a1060238c12ce333dd55379c427d4be": {
+      "status": "ok",
+      "score": 47.21,
+      "input_length": 313
+    },
+    "aa5c318418495c160c573935026aa0617e89a1e90e790bd2746c797d8cca1ff6": {
+      "status": "ok",
+      "score": 54.81,
+      "input_length": 320
+    },
+    "c98defafac892c6ec10a83c2be4b0a1f75e7c6cc75e365826860ba2974cb2301": {
+      "status": "ok",
+      "score": 54.65,
+      "input_length": 268
+    },
+    "f066db3e9bb1adf043058e0baf36994efe2f30cdba5b9dc5ddee01eb3a15d1e4": {
+      "status": "ok",
+      "score": 60.85,
+      "input_length": 295
+    },
+    "67e0e884414321853fa6db593c7c2e6b68ee5f982fe6835a4759b8c61c8dc983": {
+      "status": "ok",
+      "score": 52.87,
+      "input_length": 286
+    },
+    "d8bcca13d8fb23eff21131574717f55e378d43ae064ceb28c223ddc3993e596f": {
+      "status": "ok",
+      "score": 44.31,
+      "input_length": 251
+    },
+    "a607bb24956036e8944f97fd8eec92854a2530c602bd3782f31823730cbef388": {
+      "status": "ok",
+      "score": 53.5,
+      "input_length": 407
+    },
+    "c3e6acd081e15eca83379ae5b0dc19f2be288b1711346f443f12b89b49c19ac1": {
+      "status": "ok",
+      "score": 47.3,
+      "input_length": 592
+    },
+    "d37ba791a085a2085d15a64b8f1410ddf364447de9472db2e074fd32dcf2d4fb": {
+      "status": "ok",
+      "score": 47.06,
+      "input_length": 419
+    },
+    "f3b0cda10d9f51087b0d49626948bb3a4d1a4ee558809a22fd8a201d7b88f079": {
+      "status": "ok",
+      "score": 45.07,
+      "input_length": 451
+    },
+    "d0312c623eb1862bfb162826601f1c7f29c6cb81887bce63e4a79bf4fb2dd9ce": {
+      "status": "ok",
+      "score": 46.13,
+      "input_length": 444
+    },
+    "8089a99624bc3b1613f9fc0b0211285737505c35da7e6641578d746bb175caba": {
+      "status": "ok",
+      "score": 51.43,
+      "input_length": 386
+    },
+    "768b022dae88c0dcac3812e8655d037665b70c73a9edb405a3440cc17e122888": {
+      "status": "ok",
+      "score": 46.24,
+      "input_length": 548
+    },
+    "26d6b75ab31b6d54aaeeeddba6a2913a96d68d93cca5169a2bc4940270132ebf": {
+      "status": "ok",
+      "score": 44.4,
+      "input_length": 561
+    },
+    "59eb1f5308f1aaa0ca562cd524e875fac164b319e715aea65c7471458d49c6da": {
+      "status": "ok",
+      "score": 47.01,
+      "input_length": 392
+    },
+    "7f75039b192ec6b2c222222bbd2a4f362556cc0ae208500950a448ee5af48b2c": {
+      "status": "ok",
+      "score": 47.05,
+      "input_length": 389
+    }
+  }
+}
