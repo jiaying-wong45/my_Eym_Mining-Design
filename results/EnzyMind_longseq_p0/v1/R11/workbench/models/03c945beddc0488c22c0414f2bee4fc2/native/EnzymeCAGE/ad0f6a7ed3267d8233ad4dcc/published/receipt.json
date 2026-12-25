@@ -1,0 +1,27 @@
+{
+  "request_id": "ad0f6a7ed3267d8233ad4dcc8bf3fe30c082f017a72a35643387b737dcaecb0e",
+  "device": "cuda",
+  "requested": 4,
+  "scored": 0,
+  "inputs": [
+    {
+      "sequence_id": "558d4d080ecfdadd3d382ae7ef01587ca1cae110c0fd7169b073cc12ad1f4745",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-F4H427-F1-model_v6.pdb",
+      "sha256": "5fb8118d487166f607ceafff3b509c2ba673a604ba6382b6aa822653a83c4a8f"
+    },
+    {
+      "sequence_id": "5acd0b36a680912fae7c45ad53063e37eeb5fccda58ecb326f3fb8f4b7594944",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-C0H3Z2-F1-model_v6.pdb",
+      "sha256": "30fd74633d6c91d1cd7b9ad075983db53c44dfc1ab623865a9ec0b9ebe4b233c"
+    },
+    {
+      "sequence_id": "eaca4e170994f95651063240380af8f122df0cf3b52601168d4b0dbc3868b4bb",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-F4H256-F1-model_v6.pdb",
+      "sha256": "19a7255311c4b8daebb57fd6e7483751a73c6e11f093fff7e61d06c3aea5eb0a"
+    }
+  ],
+  "response_sha256": "205b3e59cf00174b3aebee9ac0c4698a48380768ca66a391d368b232d9865b03"
+}

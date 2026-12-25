@@ -1,0 +1,39 @@
+{
+  "schema": "enzymind.expert.v1",
+  "model": {
+    "name": "EnzymeCAGE",
+    "revision": "seed42-epoch19-esmc-v1-native-pocket-esmc-v1",
+    "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "endpoint": "reaction_match_structure",
+    "unit": "probability"
+  },
+  "reaction": {
+    "rhea_direction": null,
+    "smiles": "O.OC1OC[C@@H](O[C@@H]2OC[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O>>O[C@@H]1[C@@H](O)[C@H](O)OC[C@H]1O.O[C@@H]1[C@@H](O)[C@H](O)OC[C@H]1O",
+    "substrate_smiles": "OC1OC[C@@H](O[C@@H]2OC[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@H]1O"
+  },
+  "request_id": "ad0f6a7ed3267d8233ad4dcc8bf3fe30c082f017a72a35643387b737dcaecb0e",
+  "source": "live",
+  "predictions": [
+    {
+      "sequence_id": "26b0101adfccdaf47825ed03a4d078f74770c51aafa59595e9046e9e839ec249",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "558d4d080ecfdadd3d382ae7ef01587ca1cae110c0fd7169b073cc12ad1f4745",
+      "status": "unavailable",
+      "reason": "cage_pocket_not_found"
+    },
+    {
+      "sequence_id": "5acd0b36a680912fae7c45ad53063e37eeb5fccda58ecb326f3fb8f4b7594944",
+      "status": "unavailable",
+      "reason": "cage_pocket_not_found"
+    },
+    {
+      "sequence_id": "eaca4e170994f95651063240380af8f122df0cf3b52601168d4b0dbc3868b4bb",
+      "status": "unavailable",
+      "reason": "cage_pocket_not_found"
+    }
+  ]
+}
