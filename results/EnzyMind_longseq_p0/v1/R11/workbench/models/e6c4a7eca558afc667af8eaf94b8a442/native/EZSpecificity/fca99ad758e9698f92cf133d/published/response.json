@@ -1,0 +1,29 @@
+{
+  "schema": "enzymind.expert.v1",
+  "model": {
+    "name": "EZSpecificity",
+    "revision": "official-logit-complex-v1-b24c4db6c71bd289",
+    "artifact_sha256": "58fa7296882a6e32d571aad6c0549c2651edc279b36f68a8b3a87e9ac3d57937",
+    "endpoint": "substrate_match",
+    "unit": "model_score"
+  },
+  "reaction": {
+    "rhea_direction": 30680,
+    "smiles": "O.OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O>>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+    "substrate_smiles": "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O"
+  },
+  "request_id": "fca99ad758e9698f92cf133ddcd932b478c08f8d70ce1bcac5bedc92ae50c35b",
+  "source": "live",
+  "predictions": [
+    {
+      "sequence_id": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+      "status": "ok",
+      "score": -1.3911073207855225
+    },
+    {
+      "sequence_id": "dcb842d91e5c4156e48a36c048eb1288fc7e16c7959ae1d4a08c61d3c436959c",
+      "status": "ok",
+      "score": -1.4262738227844238
+    }
+  ]
+}
