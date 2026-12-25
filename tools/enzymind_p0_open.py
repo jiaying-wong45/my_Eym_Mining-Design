@@ -7,7 +7,7 @@ import os
 from zipfile import ZipFile
 
 from enzyme_miner.compatibility.inputs import read_json
-from enzyme_miner.enzymind_p0_report import (MODELS, TRACK, candidate_family, decision_coverage, decision_sets, family_counts,
+from enzyme_miner.enzymind_p0_report import (MODELS, TRACK, candidate_family, cross_family, decision_coverage, decision_sets, family_counts,
                                              ranking_evidence, reference_family_groups, rows_csv, scored, candidate_scores)
 from enzyme_miner.sources import ROOT, write_json
 from tools.enzymind_p0_acceptance import (failure_summary, format_family, historical_check, report_candidates,
@@ -15,7 +15,7 @@ from tools.enzymind_p0_acceptance import (failure_summary, format_family, histor
 from tools.enzymind_p0_workbench import REQUESTS, configure, run_workbench, xylobiose_supplement
 
 
-def labels_for(case, reaction):
+def labels_for(case, reaction, *, conflicts=None):
     from enzyme_miner.enzymind_p0_panels import fixed_panels
 
     query = {"C1": "cellobiose_hydrolysis", "C2": "xylobiose_hydrolysis", "C4": "l_alanine_transamination"}.get(case)
@@ -23,9 +23,18 @@ def labels_for(case, reaction):
         panel = fixed_panels()[query]
         if not same_directed_assay(reaction.get("smiles"), panel["reaction"]["smiles"]):
             return {}
-        return {row["sequence_id"]: {"historic_family": row.get("family", ""),
-                                    "historic_status": panel["labels"].get(row["accession"], ""),
-                                    "historic_accession": row["accession"]} for row in panel["candidates"]}
+        labels = {}
+        for row in panel["candidates"]:
+            key = row["sequence_id"]
+            if key in labels and labels[key]["historic_status"] != panel["labels"].get(row["accession"], ""):
+                if conflicts is not None:
+                    conflicts.add(key)
+                labels[key]["historic_status"] = "conflict"
+                continue
+            labels[key] = {"historic_family": row.get("family", ""),
+                           "historic_status": panel["labels"].get(row["accession"], ""),
+                           "historic_accession": row["accession"]}
+        return {k: v for k, v in labels.items() if v["historic_status"] != "conflict"}
     if str(reaction.get("rhea_direction")) != "58149":
         return {}
     from tools.benchmark_data_completion import ASSAYS
@@ -41,6 +50,8 @@ def labels_for(case, reaction):
         for row in esterase(archive, None):
             if row.get("rhea") == "58149" and row["sequence_sha256"] and row["status"] in {"detected", "not_detected"}:
                 records[row["sequence_sha256"]].append(row)
+    if conflicts is not None:
+        conflicts.update(key for key, rows in records.items() if len({(r["status"], r.get("family")) for r in rows}) > 1)
     return {key: {"historic_family": str(rows[0].get("family") or ""), "historic_status": rows[0]["status"],
                   "historic_accession": rows[0].get("accession") or rows[0]["enzyme_id"]}
             for key, rows in records.items() if len({(row["status"], row.get("family")) for row in rows}) == 1}
@@ -70,26 +81,37 @@ def comparison(counts):
     return f"{counts['detected']}/{counts['measured']}（{'、'.join(counts['families']) or '无阳性家族'}）"
 
 
-def isolated_case(work, case, *, attempt=None):
+def isolated_case(work, case, *, attempt=None, original_only=False, switch_back=False):
     directory = work / (attempt or case)
     record_path = directory / "workbench.json"
     trace = {"request": REQUESTS[case], "actions": []}
     try:
-        at, trace, result = run_workbench(work, case, attempt=attempt)
-        if (case == "C2" and not attempt and not result and trace.get("state") == "waiting"
+        at, trace, result = run_workbench(work, case, attempt=attempt, original_only=original_only)
+        if (not original_only and case == "C2" and (not attempt or switch_back) and not result and trace.get("state") == "waiting"
                 and any(item.get("scope") == "structure" for item in trace.get("pending", ()))):
-            write_json(directory / "first_submission.json", trace)
-            at, trace, result = run_workbench(work, case, supplement=xylobiose_supplement())
+            if not (directory / "first_submission.json").exists():
+                write_json(directory / "first_submission.json", trace)
+            at, trace, result = run_workbench(work, case, attempt=attempt, supplement=xylobiose_supplement())
         if not result or result.get("workflow") != "multichannel":
             return trace, result, {}
         methods = {}
-        for method in ("V6", "V3"):
-            check, decision = verify_ui(at, result["multichannel"], method, exports=directory / "exports", refill_missing=False)
+        for method in (("V6", "V3", "V6") if switch_back else ("V6", "V3")):
+            check, decision = verify_ui(at, result["multichannel"], method, exports=directory / "exports",
+                                        refill_missing=False, check_default=switch_back and not methods)
+            if method in methods:
+                first = methods[method]
+                if first["decision"]["rankings"].get(method) != decision["rankings"].get(method):
+                    raise ValueError("Returning to V6 changed the saved order")
+                first["check"]["switch_back"] = check["download"]
+                first["check"]["download"] &= check["download"]
+                write_json(directory / "V6.json", first)
+                continue
             methods[method] = {"check": check, "decision": decision}
             write_json(directory / f"{method}.json", methods[method])
         mining = result["multichannel"]
         candidates = {row["sequence_id"]: row for row in mining["union"]}
         write_json(directory / "verified_rankings.json", {method: {"check": value["check"],
+            **({"task_id": trace["task_id"]} if switch_back else {}),
             "sets": decision_sets(candidates, value["decision"], method)} for method, value in methods.items()})
         return trace, result, methods
     except (OSError, RuntimeError, ValueError, KeyError) as error:
@@ -174,7 +196,7 @@ def report(output, cases, prior, initial=None):
             history, paths = historical_check(labels, sets, order)
             counts_by_method[method] = comparison(history["T"])
             active = set(decision.get("participating_models", {}).get(method, ()))
-            any_auto_cross |= bool(phase == "全自动" and check["download"] and (families["T"]["family_count"] or 0) >= 2)
+            any_auto_cross |= bool(phase == "全自动" and check["download"] and cross_family(families["T"]))
             distinct = {name: len({item["score"] for key in sets["D"] if scored(item := candidate_scores(decision, method, key)[name])})
                         for name in MODELS}
             any_four |= bool(method == "V3" and check["download"] and active == set(MODELS)

@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 import csv
+import os
 from importlib.metadata import version
 from pathlib import Path
 import shutil
@@ -109,7 +110,14 @@ def search_sequences(seeds, library, executable, work, *, identity, coverage, ev
     target, database = sequence_database(executable, candidates, database_folder or work.parent.parent / "mmseqs_databases", engine_sha,
                                          indexed=indexed, threads=threads)
     output, log = work / "mmseqs.tsv", work / "mmseqs.log"
-    with TemporaryDirectory(dir=work, prefix="mmseqs-") as directory:
+    # MMseqs creates several nested 20-digit paths. On Windows a deep task
+    # directory can break cleanup before the already-written TSV is parsed.
+    scratch = work
+    if os.name == "nt" and (tasks := os.environ.get("ENZYME_MINER_WORKBENCH_TASKS")):
+        root = Path(tasks).resolve()
+        if work.resolve().is_relative_to(root):
+            scratch = root
+    with TemporaryDirectory(dir=scratch, prefix="mmseqs-") as directory:
         base = Path(directory).resolve()
         query = base / "query.fasta"
         write_fasta(query, {key: row["sequence"] for key, row in seeds.items()})

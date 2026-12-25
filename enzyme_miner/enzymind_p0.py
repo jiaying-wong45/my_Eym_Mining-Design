@@ -2,6 +2,7 @@
 
 import csv
 from functools import cache, partial
+from itertools import chain
 import json
 import os
 from pathlib import Path
@@ -35,7 +36,15 @@ IDENTITIES = {
 def read_config():
     if configured := os.environ.get("ENZYME_MINER_P0_CONFIG"):
         path = Path(configured)
-        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        try:
+            loaded = json.loads(path.read_text(encoding="utf-8-sig"))
+            if not isinstance(loaded, dict):
+                raise ValueError("Invalid runtime profile")
+            return loaded
+        except OSError:
+            return {"EZSpecificity": {"configuration_error": "ezspec_path_unreadable"}}
+        except ValueError:
+            return {"EZSpecificity": {"configuration_error": "ezspec_manifest_invalid"}}
     path = P0_ROOT / "resources/runtime.json"
     config = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     overlay = P0_ROOT / "open_resources/runtime.json"
@@ -77,63 +86,183 @@ def failure(request, reason):
 def native_profile(config, model):
     try:
         profile = config[model]
+        if not isinstance(profile, dict):
+            return None
+        if profile.get("configuration_error"):
+            return profile
         if not (profile.get("remote_python") or profile.get("local_python")):
             return None
         if model == "EZSpecificity" and profile.get("prepared_roots"):
-            discovered = [(marker.parent.resolve().relative_to(ROOT).as_posix())
-                          for root in profile["prepared_roots"] for marker in sorted((ROOT / root).glob("*/prepared_inputs.json"))]
+            discovered = [marker.parent.resolve().relative_to(ROOT).as_posix()
+                          for root in profile["prepared_roots"] for marker in sorted((ROOT / root).glob("*/prepared_inputs.json"))
+                          if marker.resolve().is_relative_to(ROOT)]
             profile = {**profile, "prepared_bundles": list(dict.fromkeys([*profile.get("prepared_bundles", ()), *discovered]))}
         return profile
     except KeyError:
         return None
 
 
-def ezspecificity_inputs(request, profile):
-    target = request["reaction"].get("substrate_smiles")
-    sequences = {row["sequence"] for row in request["candidates"]}
+def ezspec_assets(request, profile, *, diagnostics=None):
+    """Resolve real full-length pairs once per request, retaining per-ID diagnostics."""
+    from hashlib import sha256
+    from tools.enzymind_ezspec_worker import FEATURE_FILES
+
+    ids = {r["sequence_id"]: r.get("sequence") for r in request["candidates"]}
+    if not all(ids.values()):
+        from .mining_frozen import CURRENT_LIBRARY, CURRENT_SHA256, library_context
+        if CURRENT_LIBRARY.is_file():
+            library, meta = library_context(CURRENT_LIBRARY)
+            if meta["sha256"] == CURRENT_SHA256:
+                for key, seq in ids.items():
+                    original = library["proteins"].get(key, {}).get("sequence")
+                    if not seq and original and sha256(original.encode("ascii")).hexdigest() == key:
+                        ids[key] = original
+    seen_sequences, seen_substrates = set(), set()
+
+    def missing(reason):
+        return [], [], dict.fromkeys(ids, reason)
+
+    if profile is None:
+        return missing("native_runtime_not_configured")
+    if profile.get("configuration_error"):
+        return missing(profile["configuration_error"])
+    target = canonical_molecule(request["reaction"].get("substrate_smiles") or "")
+    if not target or not target[0]:
+        return missing("substrate_unconfirmed")
+    version = request.get("model", {}).get("artifact_sha256")
+    if version and profile.get("artifact_sha256") and profile["artifact_sha256"] != version:
+        return missing("native_ezspecificity_checkpoint_identity_mismatch")
+    if any(not (ROOT / name).exists() for name in profile.get("inputs", ())):
+        return missing("ezspec_path_unreadable")
+    bundles, pairs, issues, problems, ready = [], {}, {}, [], set()
+    adapter = profile.get("complex_adapter")
+    can_prepare = bool(adapter and (ROOT / adapter).is_file())
+    required = {"Enzymes.csv", "Substrates.csv", "testing_datas.csv", "prepare.json", "high_quality_id.txt", *FEATURE_FILES}
+
+    def read_rows(path):
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    def match(sequence, smiles):
+        key = sha256(sequence.encode("ascii")).hexdigest()
+        molecule = canonical_molecule(smiles)
+        if ids.get(key) == sequence:
+            seen_sequences.add(key)
+        if molecule and molecule[0] == target[0]:
+            seen_substrates.add(molecule[0])
+            if ids.get(key) == sequence:
+                return key
+        return None
+
+    def verified(path, expected):
+        return path.is_file() and path.resolve().is_relative_to(ROOT) and digest(path) == expected
+
+    for name in profile.get("prepared_roots", ()):
+        if not (ROOT / name).is_dir():
+            problems.append("ezspec_path_unreadable")
     for name in profile.get("prepared_bundles", ()):
         bundle = ROOT / name
         marker = bundle / "prepared_inputs.json"
         try:
-            names = json.loads(marker.read_text(encoding="utf-8"))["files"]
-            with (bundle / "Enzymes.csv").open(newline="", encoding="utf-8-sig") as stream:
-                enzymes = [row["Protein sequence"] for row in csv.DictReader(stream)]
-            with (bundle / "Substrates.csv").open(newline="", encoding="utf-8-sig") as stream:
-                substrates = [canonical_molecule(row["Substrate_SMILES"]) for row in csv.DictReader(stream)]
-            with (bundle / "testing_datas.csv").open(newline="", encoding="utf-8-sig") as stream:
-                docks = {int(row["Dock Index"]) for row in csv.DictReader(stream)
-                         if (substrate := substrates[int(row["Substrate Index"])]) and substrate[0] == target
-                         and enzymes[int(row["Enzyme Index"])] in sequences}
-        except (OSError, ValueError, KeyError, IndexError):
-            continue
-        if not docks:
-            continue
-        paths = [marker, *(bundle / entry for entry in names)]
-        for dock in sorted(docks):
-            paths.extend((bundle / "Structure" / folder / f"{dock}.{suffix}") for folder, suffix in
-                         (("complex", "pdb"), ("str_tmp_data/pocket", "pdb"), ("str_tmp_data/ligand", "sdf")))
-        yield bundle, [path for path in paths if path.is_file()]
+            files = json.loads(marker.read_text(encoding="utf8"))["files"]
+            if not isinstance(files, dict):
+                raise ValueError("Invalid file receipt")
+            if any(not (bundle / f).resolve().is_relative_to(bundle.resolve()) for f in files):
+                raise ValueError("Invalid file location")
+            if not all(verified(bundle / f, files.get(f)) for f in ("Enzymes.csv", "Substrates.csv", "testing_datas.csv", "prepare.json")):
+                problems.append("ezspec_inputs_incomplete")
+                continue
+            enzymes = read_rows(bundle / "Enzymes.csv")
+            substrates = read_rows(bundle / "Substrates.csv")
+            hashes = json.loads((bundle / "prepare.json").read_text(encoding="utf8"))["complex_hashes"]
+            for entry in enzymes:
+                sequence = entry["Protein sequence"]
+                key = sha256(sequence.encode("ascii")).hexdigest()
+                if ids.get(key) == sequence:
+                    seen_sequences.add(key)
+            for entry in substrates:
+                molecule = canonical_molecule(entry["Substrate_SMILES"])
+                if molecule and molecule[0] == target[0]:
+                    seen_substrates.add(molecule[0])
+            found = {}
+            for row in read_rows(bundle / "testing_datas.csv"):
+                i, j, dock = (int(row[f"{field} Index"]) for field in ("Enzyme", "Substrate", "Dock"))
+                if min(i, j, dock) < 0:
+                    raise ValueError("Negative feature index")
+                seq, smiles = enzymes[i]["Protein sequence"], substrates[j]["Substrate_SMILES"]
+                if key := match(seq, smiles):
+                    if key in found or dock in found.values() or int(row["Label"]) not in (0, 1) or int(row["positive_reactions"]) != j:
+                        raise ValueError("Ambiguous or invalid pairing")
+                    found[key] = dock
+            if not found:
+                continue
+            valid = required <= files.keys() and all(verified(bundle / f, sha) for f, sha in files.items())
+            paths = [marker, *(bundle / f for f in files)]
+            eligible = []
+            for key, dock in found.items():
+                pdb, pocket, ligand = [bundle / "Structure" / sub / f"{dock}.{ext}" for sub, ext in
+                                       (("complex", "pdb"), ("str_tmp_data/pocket", "pdb"), ("str_tmp_data/ligand", "sdf"))]
+                sha = hashes.get(str(dock))
+                if not verified(pdb, sha):
+                    issues[key] = "ezspec_inputs_incomplete"
+                    continue
+                if can_prepare:
+                    pairs[key] = ({"structure_sequence": ids[key], "structure_smiles": target[0], "complex_sha256": sha}, pdb)
+                if valid and all(f.is_file() and f.stat().st_size for f in (pocket, ligand)):
+                    paths.extend((pdb, pocket, ligand))
+                    eligible.append(key)
+                else:
+                    issues[key] = "ezspec_inputs_incomplete"
+            if eligible:
+                bundles.append((bundle, paths))
+                ready.update(eligible)
+        except OSError:
+            problems.append("ezspec_path_unreadable")
+        except (KeyError, IndexError, TypeError, ValueError, csv.Error, AttributeError):
+            problems.append("ezspec_manifest_invalid")
+    if name := profile.get("complex_manifest"):
+        manifest = ROOT / name
+        try:
+            with manifest.open(encoding="utf-8-sig", newline="") as stream:
+                table = csv.DictReader(stream)
+                if not {"structure_sequence", "structure_smiles", "complex_pdb", "complex_sha256"} <= set(table.fieldnames or ()):
+                    raise ValueError("Invalid complex manifest")
+                for row in table:
+                    if key := match(row["structure_sequence"], row["structure_smiles"]):
+                        path = (manifest.parent / row["complex_pdb"]).resolve()
+                        if not verified(path, row["complex_sha256"]):
+                            issues[key] = "ezspec_inputs_incomplete"
+                        elif not can_prepare:
+                            issues[key] = "missing_native_ezspecificity_environment"
+                        else:
+                            pairs[key] = (row, path)
+        except OSError:
+            problems.append("ezspec_path_unreadable")
+        except (KeyError, TypeError, ValueError, csv.Error, AttributeError):
+            problems.append("ezspec_manifest_invalid")
+    fallback = ("missing_exact_enzyme_substrate_complex" if profile.get("prepared_bundles") or profile.get("complex_manifest")
+                else "ezspec_inputs_not_configured")
+    absent = {key: issues.get(key, problems[0] if problems else fallback) for key in ids.keys() - ready - pairs.keys()}
+    absent.update({key: "missing_sequence_features" for key, seq in ids.items() if not seq})
+    if diagnostics is not None:
+        diagnostics.update({key: {"sequence_present": key in seen_sequences,
+                                  "substrate_present": bool(seen_substrates),
+                                  "ready": key in ready or key in pairs} for key in ids})
+    if len(ready | pairs.keys()) == 1:
+        absent.update(dict.fromkeys(ready | pairs.keys(), "native_minimum_two_complexes"))
+    # Route a mixed batch through the real adapter together, before any inference.
+    # A separate bundle index cannot be concatenated with another bundle's LMDB.
+    if can_prepare and len(pairs) >= 2 and (len(pairs.keys() - ready) == 1 or len(ready) == 1 or len(bundles) > 1):
+        bundles = []
+    return bundles, list(pairs.values()), absent
+
+
+def ezspecificity_inputs(request, profile):
+    yield from ezspec_assets(request, profile)[0]
 
 
 def exact_complexes(request, profile):
-    substrate = request["reaction"].get("substrate_smiles")
-    if not substrate or not profile.get("complex_manifest"):
-        return []
-    candidates = {row["sequence"] for row in request["candidates"]}
-    manifest = ROOT / profile["complex_manifest"]
-    if not manifest.is_file():
-        return []
-    pairs = []
-    with manifest.open(newline="", encoding="utf-8-sig") as stream:
-        for row in csv.DictReader(stream):
-            if row["structure_sequence"] not in candidates:
-                continue
-            canonical = canonical_molecule(row["structure_smiles"])
-            path = (manifest.parent / row["complex_pdb"]).resolve()
-            if (canonical and canonical[0] == substrate and path.is_relative_to(ROOT) and path.is_file()
-                    and digest(path) == row["complex_sha256"]):
-                pairs.append((row, path))
-    return pairs
+    return ezspec_assets(request, profile)[1]
 
 
 def prepare_native_job(request, profile, folder, *, context=None):
@@ -179,10 +308,11 @@ def prepare_native_job(request, profile, folder, *, context=None):
     else:
         features = []
     if request["model"]["name"] == "EZSpecificity":
-        for bundle, files in ezspecificity_inputs(request, profile):
+        bundles, pairs, _ = ezspec_assets(request, profile)
+        for bundle, files in bundles:
             features.extend(("--ezspecificity-bundle", relative(bundle)))
             inputs.extend(relative(path) for path in files)
-        if pairs := exact_complexes(request, profile):
+        if pairs:
             staged = folder / "complex_inputs.csv"
             fields = ("complex_pdb", "complex_sha256", "structure_sequence", "structure_smiles")
             with staged.open("w", newline="", encoding="utf-8") as stream:
@@ -268,19 +398,55 @@ def resource_signature(profile):
     if features := profile.get("features"):
         files.append(ROOT / features)
     if complex_file := profile.get("complex_manifest"):
-        files.append(ROOT / complex_file)
-    return input_signature([profile, {path.as_posix(): digest(path) for path in files if path.is_file()}])
+        manifest = ROOT / complex_file
+        files.append(manifest)
+        if manifest.is_file():
+            try:
+                with manifest.open(encoding="utf-8-sig", newline="") as stream:
+                    for row in csv.DictReader(stream):
+                        path = (manifest.parent / row["complex_pdb"]).resolve()
+                        if path.is_relative_to(ROOT):
+                            files.append(path)
+            except (TypeError, KeyError, ValueError, csv.Error):
+                pass  # The resolver reports malformed manifests for the affected pairs.
+    if adapter := profile.get("complex_adapter"):
+        files.append(ROOT / adapter)
+    inventory = []
+    for name in profile.get("prepared_bundles", ()):
+        for path in sorted((ROOT / name).rglob("*")):
+            if path.is_file():
+                stat = path.stat()
+                inventory.append((path.relative_to(ROOT / name).as_posix(), stat.st_size, stat.st_mtime_ns))
+    parts = [profile, {path.as_posix(): digest(path) for path in files if path.is_file()}]
+    return input_signature([*parts, inventory] if inventory else parts)
 
 
-def native_outputs(request, workspace):
+def compatible_prepared_receipt(original, model, receipt, profile):
+    """An added bundle changes the catalogue revision, not an unchanged scored pair."""
+    if model["name"] != "EZSpecificity" or not profile:
+        return False
+    if not all(row.get("revision", "").startswith("official-logit-complex-v1-") for row in (model, original)):
+        return False
+    if {**original, "revision": model["revision"]} != model:
+        return False
+    hashes = {digest(marker) for name in profile.get("prepared_bundles", ())
+              if (marker := ROOT / name / "prepared_inputs.json").is_file()}
+    inputs = receipt.get("inputs", ())
+    return bool(inputs) and all(item.get("prepared_inputs_sha256") in hashes for item in inputs)
+
+
+def native_outputs(request, workspace, profile=None):
     root = workspace / request["model"]["name"]
     for response in sorted(root.glob("*/result/response.json")):
         folder = response.parent.parent
         try:
             original = json.loads((folder / "request.json").read_text(encoding="utf-8"))
-            if original["model"] != request["model"] or original["reaction"] != request["reaction"]:
+            if original["reaction"] != request["reaction"]:
                 continue
             receipt = json.loads((response.parent / "receipt.json").read_text(encoding="utf-8"))
+            if original["model"] != request["model"] and not compatible_prepared_receipt(
+                    original["model"], request["model"], receipt, profile):
+                continue
             if receipt["request_id"] != original["request_id"] or receipt["response_sha256"] != digest(response):
                 continue
             results = validate_response(original, json.loads(response.read_text(encoding="utf-8")), source="live")
@@ -292,22 +458,31 @@ def native_outputs(request, workspace):
 
 def launch_native(request, profile, workspace, emit=None, retry_missing=False, context=None):
     if profile is None:
-        reason = ("missing_exact_enzyme_substrate_complex" if request["model"]["name"] == "EZSpecificity"
-                  else "native_runtime_not_configured")
-        return failure(request, reason)
-    if (request["model"]["name"] == "EZSpecificity" and profile.get("prepared_bundles")
-            and not tuple(ezspecificity_inputs(request, profile)) and not exact_complexes(request, profile)):
-        return failure(request, "missing_exact_enzyme_substrate_complex")
-    signature = resource_signature(profile)
+        return failure(request, "native_runtime_not_configured")
+    if profile.get("configuration_error"):
+        return failure(request, profile["configuration_error"])
+    try:
+        signature = resource_signature(profile)
+    except OSError:
+        return failure(request, "ezspec_path_unreadable" if request["model"]["name"] == "EZSpecificity" else "native_runtime_not_configured")
     ids = {row["sequence_id"] for row in request["candidates"]}
     found, absent = {}, {}
-    for outcomes, available_assets in native_outputs(request, workspace):
+    receipts = [workspace]
+    if prior := os.environ.get("ENZYME_MINER_P0_PRIOR_MODELS"):
+        receipts.extend(sorted(Path(prior).glob("*/native")))
+    for outcomes, available_assets in chain.from_iterable(native_outputs(request, path, profile) for path in receipts):
         for key in ids & outcomes.keys():
             item = outcomes[key]
             if item["status"] == "ok":
                 found[key] = item["score"]
             elif signature == available_assets and not retry_missing:
                 absent[key] = item["reason"]
+    if request["model"]["name"] == "EZSpecificity":
+        pending = [row for row in request["candidates"] if row["sequence_id"] not in found]
+        _, _, gaps = ezspec_assets({**request, "candidates": pending}, profile)
+        # Recheck file availability even when the index itself did not change.
+        absent = {key: value for key, value in absent.items() if value.startswith("native_ezspecificity_")}
+        absent.update(gaps)
     missing = ids - found.keys() - absent.keys()
     if not missing:
         return ModelBatch(make_response(request, found, source="live", failures={key: absent[key] for key in ids - found.keys()}), frozenset(), 0)
@@ -425,7 +600,11 @@ def build_p0_providers(mining, score_file, workspace, *, config=None, prepared_e
 
             artifact = (profile or {}).get("artifact_sha256", base_identity.artifact_sha256)
             prepared = (profile or {}).get("prepared_bundles", ())
-            receipts = [digest(marker) for name in prepared if (marker := ROOT / name / "prepared_inputs.json").is_file()]
+            try:
+                receipts = [digest(marker) for name in prepared if (marker := ROOT / name / "prepared_inputs.json").is_file()]
+            except OSError:
+                profile = {**profile, "configuration_error": "ezspec_path_unreadable"}
+                receipts = []
             receipt_sha = input_signature(receipts)[:16] if receipts else "native"
             identity = ModelIdentity(model, "official-logit-complex-v1-" + receipt_sha, artifact, "substrate_match", "model_score")
         old = archive.get(model)

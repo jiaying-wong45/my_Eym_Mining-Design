@@ -60,6 +60,11 @@ def prepared_predictions(args, request, rows, work, canonical):
                 continue
             complex_path = bundle / "Structure/complex" / f"{dock}.pdb"
             expected = prepared["complex_hashes"].get(str(dock))
+            derived = [bundle / "Structure/str_tmp_data" / folder / f"{dock}.{ext}"
+                       for folder, ext in (("pocket", "pdb"), ("ligand", "sdf"))]
+            if not all(path.is_file() and path.stat().st_size for path in derived):
+                unavailable[key] = "ezspec_inputs_incomplete"
+                continue
             if not expected or not complex_path.is_file() or cage.file_sha256(complex_path) != expected:
                 unavailable[key] = "missing_or_unverified_exact_complex"
                 continue

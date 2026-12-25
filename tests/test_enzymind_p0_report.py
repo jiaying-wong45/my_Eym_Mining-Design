@@ -16,9 +16,46 @@ class P0ReportTests(unittest.TestCase):
             "d": {"pfam": ["PF00001"]},
         }
         self.assertEqual(candidate_family(candidates["a"])["family_id"], "GH1")
-        self.assertEqual(family_counts(candidates, ["a", "b", "a", "c", "d"]),
-                         {"sequences": 4, "confirmed_sequences": 2, "family_count": 2,
-                          "families": {"GH1": 1, "GH3": 1}, "unknown": 1, "ambiguous": 1})
+        counts = family_counts(candidates, ["a", "b", "a", "c", "d"])
+        self.assertEqual((counts["sequences"], counts["confirmed_sequences"], counts["unknown"], counts["ambiguous"]),
+                         (4, 2, 1, 1))
+        self.assertEqual(counts["families_by_scheme"]["CAZy GH / family"], {"GH1": 1, "GH3": 1})
+        self.assertEqual(counts["families_by_scheme"]["InterPro / family"], {"IPR001360": 1})
+        self.assertIsNone(counts["family_count"])
+
+    def test_multi_mapping_and_independent_conflicts(self):
+        from enzyme_miner.enzymind_p0_report import cross_family, confirmed_groups
+        candidate = {"pfam": ["PF00232", "PF00933"], "interpro": ["IPR001360"]}
+        result = candidate_family(candidate)
+        self.assertEqual(list(confirmed_groups(result)), [(("InterPro", "family"), "IPR001360")])
+        rows = {"a": {"interpro": ["IPR001360"]}, "b": {"pfam": ["PF00135"]}, "c": {"pfam": ["PF00657"]},
+                "d": {"pfam": ["PF04616"]}}
+        together = family_counts(rows, ["a", "a", "b"])
+        self.assertEqual(together["confirmed_sequences"], 2)
+        self.assertFalse(cross_family(together))
+        self.assertTrue(cross_family(family_counts(rows, ["b", "c", "d"])))
+        self.assertFalse(cross_family(family_counts(rows, ["a"])))
+        self.assertEqual(candidate_family({"pfam_full_domains": [{"interpro": "IPR000653"}]})["family_status"], "unknown")
+        self.assertEqual(candidate_family({"protein_name": "PF00155"})["family_reason"], "scan_unavailable")
+
+    def test_two_scope_comparisons_and_missing_ranks(self):
+        from enzyme_miner.enzymind_p0_report import compare_orders
+        report = compare_orders(list("abcde"), list("cde"), ["e"], 5)
+        self.assertEqual((report["returned"], report["overlap"]), (1, 1))
+        report = compare_orders(list("abcde"), list("cde"), ["e", "d"], 2)
+        self.assertEqual((report["eligible"], report["same_pool"]), (0, 1))
+        with self.assertRaises(ValueError):
+            compare_orders(["a", "a"], ["a"], [], 5)
+
+    def test_exact_inputs_and_unavailable_model(self):
+        from enzyme_miner.enzymind_p0 import ezspec_assets
+        from enzyme_miner.enzymind_decision import percentiles
+        request = {"candidates": [{"sequence_id": "a", "sequence": "A"}], "reaction": {"substrate_smiles": "CCO"}}
+        self.assertEqual(ezspec_assets(request, None)[2]["a"], "native_runtime_not_configured")
+        self.assertEqual(ezspec_assets(request, {})[2]["a"], "ezspec_inputs_not_configured")
+        self.assertEqual(ezspec_assets(request, {"complex_manifest": "absent.csv"})[2]["a"], "ezspec_path_unreadable")
+        self.assertFalse(percentiles(["a", "b"], {"a": 1}))
+        self.assertFalse(percentiles(["a", "b"], {"a": 1, "b": 1}))
 
     def test_export_follows_current_ranks_and_retains_zero(self):
         candidates = {"a": {"accession": "A"}, "b": {"accession": "B"}}

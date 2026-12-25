@@ -1,5 +1,6 @@
 """Run the live P0 acceptance and write its two result files."""
 
+import json
 import os
 from statistics import mean
 from unittest.mock import patch
@@ -138,7 +139,7 @@ def historical_check(labels, sets, ranking):
     return counts, paths
 
 
-def verify_ui(at, mining, method, *, exports=None, refill_missing=True):
+def verify_ui(at, mining, method, *, exports=None, refill_missing=True, check_default=False):
     import pandas as pd
     import streamlit as st
     from enzyme_miner.enzymind_p0_report import reference_family_groups
@@ -151,10 +152,14 @@ def verify_ui(at, mining, method, *, exports=None, refill_missing=True):
     artifact = ROOT / mining["artifact_directory"] / "decision_ranking.json"
     if not key:
         return {"download": False, "reason": "页面未显示联合决策方法"}, read_json(artifact)
-    at.selectbox(key=key).select(method)
-    refresh(at)
+    if check_default:
+        if at.selectbox(key=key).value != method:
+            raise ValueError("Unexpected initial method")
+    else:
+        at.selectbox(key=key).select(method)
+        refresh(at)
     previous = read_json(artifact)
-    if calculate := button(at, "计算当前方法"):
+    if not check_default and (calculate := button(at, "计算当前方法")):
         calculate.click()
     elif refill_missing and method == "V3" and (refill := button(at, "补算当前方法缺项")):
         config = read_config()
@@ -192,15 +197,23 @@ def verify_ui(at, mining, method, *, exports=None, refill_missing=True):
                     raise ValueError(f"V6 and V3 received different native {model} scores for the same candidate")
     candidates = {row["sequence_id"]: row for row in mining["union"]}
     references = reference_family_groups(candidates, mining.get("reference_selection", {}))
-    expected = decision_rows(candidates, decision, method, reference_groups=references)
+    overall = [item["sequence_id"] for item in (mining.get("overall_ranking") or {}).get("ranking", ())]
+    expected = decision_rows(candidates, decision, method, reference_groups=references, overall=overall)
+    if [row["sequence_id"] for row in expected] != decision["rankings"].get(method, [])[:decision["k"]]:
+        raise ValueError("Decision presentation differs from saved ranking")
     tables = [frame.value for frame in at.dataframe if {"rank", "sequence_id", "rank_score"} <= set(frame.value.columns)]
     fname = f"decision_ranking_{method}.csv"
-    old_download = "candidate_overall_ranking.json" in downloads
+    data = downloads.get("candidate_overall_ranking.json")
+    original_order = [item["sequence_id"] for item in json.loads(data)["ranking"]] if data else []
+    old_download = bool(data and len(set(original_order)) == len(original_order) and original_order == overall)
     if not expected:
         return {"download": False, "reason": "当前方法无联合排名可供下载", "original_download": old_download}, decision
     checks = len(tables) == 1 and downloads.get(fname) == rows_csv(expected) and old_download
     if checks:
         checks = bool(pd.DataFrame(expected).equals(tables[0]))
+        if not refill_missing:
+            checks &= any(f"联合决策 {method}" in item.value for item in at.subheader)
+            checks &= at.selectbox(key=key).value == method
     if exports and fname in downloads:
         exports.mkdir(parents=True, exist_ok=True)
         (exports / fname).write_text(downloads[fname], encoding="utf-8", newline="")

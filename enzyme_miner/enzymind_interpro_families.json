@@ -1,0 +1,316 @@
+{
+  "version": "InterPro 111.0 / Pfam 39.0",
+  "source": "https://ftp.ebi.ac.uk/pub/databases/interpro/current_release/interpro.xml.gz",
+  "sha256": "2717f2a2bf4763a34b215b5ad3bf89677a8166b1f54692452486fcc5b17f0e03",
+  "entry_type": "Family",
+  "level": "family",
+  "scope": "Observed top-level enzyme families with catalytic GO annotation or reviewed InterPro Family description. This is not evidence of substrate specificity.",
+  "families": [
+    {
+      "id": "IPR000514",
+      "name": "Glycoside hydrolase, family 39",
+      "evidence": [
+        "GO:0004553"
+      ],
+      "profiles": [
+        "IPR000514"
+      ]
+    },
+    {
+      "id": "IPR000639",
+      "name": "Epoxide hydrolase-like",
+      "evidence": [
+        "GO:0003824"
+      ],
+      "profiles": [
+        "IPR000639"
+      ]
+    },
+    {
+      "id": "IPR000653",
+      "name": "DegT/DnrJ/EryC1/StrS aminotransferase",
+      "evidence": "Family abstract",
+      "profiles": [
+        "IPR000653"
+      ]
+    },
+    {
+      "id": "IPR000675",
+      "name": "Cutinase/acetylxylan esterase",
+      "evidence": [
+        "GO:0016787"
+      ],
+      "profiles": [
+        "IPR000675"
+      ]
+    },
+    {
+      "id": "IPR000796",
+      "name": "Aspartate/other aminotransferase",
+      "evidence": [
+        "GO:0008483"
+      ],
+      "profiles": [
+        "IPR000796"
+      ]
+    },
+    {
+      "id": "IPR000805",
+      "name": "Glycoside hydrolase family 26",
+      "evidence": [
+        "GO:0016985"
+      ],
+      "profiles": [
+        "IPR000805"
+      ]
+    },
+    {
+      "id": "IPR000997",
+      "name": "Cholinesterase",
+      "evidence": [
+        "GO:0004104"
+      ],
+      "profiles": [
+        "IPR000997"
+      ]
+    },
+    {
+      "id": "IPR001087",
+      "name": "GDSL lipase/esterase",
+      "evidence": [
+        "GO:0016788"
+      ],
+      "profiles": [
+        "IPR001087"
+      ]
+    },
+    {
+      "id": "IPR001360",
+      "name": "Glycoside hydrolase family 1",
+      "evidence": [
+        "GO:0004553"
+      ],
+      "profiles": [
+        "IPR001360"
+      ]
+    },
+    {
+      "id": "IPR002918",
+      "name": "Lipase EstA/Esterase EstB",
+      "evidence": [
+        "GO:0016787"
+      ],
+      "profiles": [
+        "IPR002918"
+      ]
+    },
+    {
+      "id": "IPR003703",
+      "name": "Acyl-CoA thioesterase",
+      "evidence": [
+        "GO:0047617"
+      ],
+      "profiles": [
+        "IPR003703"
+      ]
+    },
+    {
+      "id": "IPR005152",
+      "name": "Lipase, secreted",
+      "evidence": [
+        "GO:0004806"
+      ],
+      "profiles": [
+        "IPR005152"
+      ]
+    },
+    {
+      "id": "IPR005861",
+      "name": "Histidinol-phosphate aminotransferase family",
+      "evidence": [
+        "GO:0004400"
+      ],
+      "profiles": [
+        "IPR005861"
+      ]
+    },
+    {
+      "id": "IPR006710",
+      "name": "Glycoside hydrolase, family 43",
+      "evidence": [
+        "GO:0004553"
+      ],
+      "profiles": [
+        "IPR006710"
+      ]
+    },
+    {
+      "id": "IPR010662",
+      "name": "Serine hydrolase RBBP9/YdeN",
+      "evidence": [
+        "GO:0016787"
+      ],
+      "profiles": [
+        "IPR010662"
+      ]
+    },
+    {
+      "id": "IPR012354",
+      "name": "Carboxylesterase-like",
+      "evidence": [
+        "GO:0052689"
+      ],
+      "profiles": [
+        "IPR012354"
+      ]
+    },
+    {
+      "id": "IPR012386",
+      "name": "2',3'-cyclic-nucleotide 3'-phosphodiesterase",
+      "evidence": [
+        "GO:0004112"
+      ],
+      "profiles": [
+        "IPR012386"
+      ]
+    },
+    {
+      "id": "IPR016812",
+      "name": "Protein phosphatase methylesterase, eukaryotic",
+      "evidence": [
+        "GO:0051723"
+      ],
+      "profiles": [
+        "IPR016812"
+      ]
+    },
+    {
+      "id": "IPR019363",
+      "name": "Lipid droplet-associated hydrolase",
+      "evidence": [
+        "GO:0016298"
+      ],
+      "profiles": [
+        "IPR019363"
+      ]
+    },
+    {
+      "id": "IPR024551",
+      "name": "Aspartate aminotransferase Ic",
+      "evidence": [
+        "GO:0004069"
+      ],
+      "profiles": [
+        "IPR024551"
+      ]
+    },
+    {
+      "id": "IPR026968",
+      "name": "3-oxoadipate enol-lactonase 1/2",
+      "evidence": [
+        "GO:0047570"
+      ],
+      "profiles": [
+        "IPR026968"
+      ]
+    },
+    {
+      "id": "IPR037459",
+      "name": "Rhamnogalacturonan acetylesterase RhgT-like",
+      "evidence": [
+        "GO:0016787"
+      ],
+      "profiles": [
+        "IPR037459"
+      ]
+    },
+    {
+      "id": "IPR037460",
+      "name": "Streptomyces scabies esterase-like",
+      "evidence": [
+        "GO:0016788"
+      ],
+      "profiles": [
+        "IPR037460"
+      ]
+    },
+    {
+      "id": "IPR039069",
+      "name": "Carbohydrate esterase 7 family",
+      "evidence": [
+        "GO:0016788"
+      ],
+      "profiles": [
+        "IPR039069"
+      ]
+    },
+    {
+      "id": "IPR045088",
+      "name": "Aminotransferase ALAT1/2-like",
+      "evidence": [
+        "GO:0008483"
+      ],
+      "profiles": [
+        "IPR045088"
+      ]
+    },
+    {
+      "id": "IPR050266",
+      "name": "AB hydrolase RutD-like",
+      "evidence": "Family abstract",
+      "profiles": [
+        "IPR050266"
+      ]
+    },
+    {
+      "id": "IPR050471",
+      "name": "AB hydrolase",
+      "evidence": "Family abstract",
+      "profiles": [
+        "IPR050471"
+      ]
+    },
+    {
+      "id": "IPR050859",
+      "name": "Class-I pyridoxal-phosphate-dependent aminotransferase-like",
+      "evidence": [
+        "GO:0008483"
+      ],
+      "profiles": [
+        "IPR050859"
+      ]
+    },
+    {
+      "id": "IPR051044",
+      "name": "Monoacylglycerol and Diacylglycerol Lipase",
+      "evidence": "Family abstract",
+      "profiles": [
+        "IPR051044"
+      ]
+    },
+    {
+      "id": "IPR051340",
+      "name": "Haloalkane Dehalogenase Enzyme",
+      "evidence": "Family abstract",
+      "profiles": [
+        "IPR051340"
+      ]
+    },
+    {
+      "id": "IPR051915",
+      "name": "Cellulose Degradation Glycosyl Hydrolase 3",
+      "evidence": "Family abstract",
+      "profiles": [
+        "IPR051915"
+      ]
+    },
+    {
+      "id": "IPR051926",
+      "name": "Alanine Aminotransferase",
+      "evidence": "Family abstract",
+      "profiles": [
+        "IPR051926"
+      ]
+    }
+  ]
+}

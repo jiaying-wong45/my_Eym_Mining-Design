@@ -12,8 +12,18 @@ from zlib import error as CompressionError
 from .checkpoints import input_signature
 from .sources import ROOT
 
-CACHE = ROOT / "data" / "structure_review_cache"
+CACHE = Path(os.environ.get("ENZYME_MINER_STRUCTURE_CACHE", ROOT / "data" / "structure_review_cache"))
 CACHE_VERSION = 1
+
+
+def prior_sources():
+    """Hints only. load_model still verifies the sequence, source and cached payload."""
+    if os.environ.get("ENZYME_MINER_STRUCTURE_CACHE"):
+        try:
+            return json.loads((CACHE / "prior_sources.json").read_text(encoding="utf8"))
+        except (ValueError, OSError):
+            pass
+    return {}
 
 
 def model_key(sequence, source):

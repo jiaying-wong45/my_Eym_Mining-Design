@@ -2,7 +2,7 @@
 
 from collections import Counter
 import csv
-from functools import cache
+from functools import lru_cache
 import io
 import json
 from math import isfinite
@@ -16,6 +16,14 @@ MODELS = ("EzHit", "CatPred", "EnzymeCAGE", "EZSpecificity")
 METHODS = ("V3", "V4", "V5", "V6")
 TRACK = {"V3": "fixed", "V4": "adaptive", "V5": "fixed", "V6": "adaptive"}
 REASON_LABELS = {
+    "ezspec_path_unreadable": "预处理资源路径不可读", "ezspec_manifest_invalid": "配对清单或索引不可解析",
+    "ezspec_inputs_incomplete": "精确配对的文件缺失或校验失败", "ezspec_inputs_not_configured": "未配置复合物资源",
+    "missing_native_ezspecificity_environment": "缺少原版准备程序",
+    "native_ezspecificity_feature_or_model_failed": "原版特征准备或推理失败",
+    "native_ezspecificity_feature_or_model_filtered": "原版未返回有效值",
+    "native_ezspecificity_checkpoint_identity_mismatch": "模型版本不匹配",
+    "missing_or_unverified_exact_complex": "复合物文件缺失或校验失败",
+    "undetermined": "未确定",
     "not_requested": "此方法未请求", "no_prediction": "原版模型未返回此候选分数", "score_not_used": "分数未参与排序",
     "missing_exact_enzyme_substrate_complex": "缺少匹配序列与底物的复合物",
     "native_minimum_two_complexes": "原版入口至少需两个复合物",
@@ -35,33 +43,93 @@ REASON_LABELS = {
 def reason_label(reason):
     return REASON_LABELS.get(reason, reason)
 
-@cache
+FAMILY_REASONS = {
+    "scan_unavailable": "未扫描或扫描结果不可用", "outside_frozen_library": "不在冻结扫描库",
+    "no_domain_hit": "已扫描，无域命中", "unmapped_domains": "有域，催化家族证据不足",
+    "conflicting_families": "同体系同层级证据冲突，待确定", "confirmed": "已确认",
+}
+FAMILY_FILES = tuple(Path(__file__).with_name(name) for name in
+                     ("enzymind_family_profiles.json", "enzymind_interpro_families.json"))
+
+
+@lru_cache(maxsize=2)
+def _profiles(versions):
+    index = {}
+    for path, *_ in versions:
+        resource = json.loads(path.read_text(encoding="utf-8"))
+        for item in resource["families"]:
+            row = {"version": resource["version"], **item}
+            if resource.get("entry_type") == "Family":
+                row.update(scheme="InterPro", level=resource["level"],
+                           source="https://www.ebi.ac.uk/interpro/entry/InterPro/" + item["id"] + "/")
+            for profile in row["profiles"]:
+                index.setdefault(profile, []).append(row)
+    return index
+
+
 def family_profiles():
-    resource = json.loads(Path(__file__).with_name("enzymind_family_profiles.json").read_text(encoding="utf-8"))
-    return {profile: {**row, "version": resource["version"]} for row in resource["families"] for profile in row["profiles"]}
+    return _profiles(tuple((path, stat.st_mtime_ns, stat.st_size)
+                           for path in FAMILY_FILES for stat in [path.stat()]))
 
 
-def candidate_family(candidate):
-    profiles = family_profiles()
-    observed = set()
-    records = [candidate, *(record for rows in candidate.get("source_records", {}).values() for record in rows)]
+def observed_profiles(candidate, *, direct=False):
+    records = [candidate, *(record for rows in (candidate.get("source_records") or {}).values() for record in rows)]
     for record in records:
         for field in ("pfam", "interpro", "pfam_full_domains"):
+            if direct and field == "pfam_full_domains":
+                continue
             for item in values(record.get(field)):
-                observed.update(re.findall(r"\b(?:PF\d{5}|IPR\d{6})\b", str(item)))
-    groups = {}
-    for profile in sorted(observed & profiles.keys()):
-        record = profiles[profile]
-        key = (record["scheme"], record["level"], record["id"])
-        groups.setdefault(key, []).append(profile)
-    single = profiles[next(iter(groups.values()))[0]] if len(groups) == 1 else {}
-    scan = candidate.get("pfam_full_scan_status", "unavailable")
-    reason = "confirmed" if single else "conflicting_families" if groups else "unmapped_domains" if observed or scan == "hit" else {
+                if isinstance(item, dict):
+                    item = [item.get(key) for key in ("profile", "pfam_accession", "interpro",
+                                                       "interpro_accessions", "accession", "id")]
+                yield from re.findall(r"\b(?:PF\d{5}|IPR\d{6})\b", str(item))
+
+
+def candidate_family(candidate, profiles=None):
+    profiles = family_profiles() if profiles is None else profiles
+    observed = set(observed_profiles(candidate))
+    direct = set(observed_profiles(candidate, direct=True))
+    grouped = {}
+    for profile in sorted(observed):
+        for record in profiles.get(profile, ()):
+            if record["scheme"] == "InterPro" and profile not in direct:
+                continue  # a local Pfam fragment alone is not a whole-protein family annotation
+            group = grouped.setdefault((record["scheme"], record["level"]), {})
+            entry = group.setdefault(record["id"], {"id": record["id"], "name": record["name"], "evidence": []})
+            source = {name: record[name] for name in ("version", "source")}
+            evidence = {"profile": profile, **source}
+            if evidence not in entry["evidence"]:
+                entry["evidence"].append(evidence)
+    groups, confirmed, sources = [], [], []
+    for (scheme, level), mapping in sorted(grouped.items(), key=lambda x: x[0][0] == "InterPro"):
+        status = "confirmed" if len(mapping) == 1 else "ambiguous"
+        group = {"scheme": scheme, "level": level, "status": status, "families": list(mapping.values())}
+        groups.append(group)
+        if status == "confirmed":
+            confirmed.append(group)
+        for family in mapping.values():
+            for item in family["evidence"]:
+                sources.append(f"{scheme}/{level} {family['id']} ({item['profile']}, {item['version']}) {item['source']}"
+                               + (" 待确定" if status == "ambiguous" else ""))
+    first = confirmed[0] if confirmed else {}
+    single = first["families"][0] if first else {}
+    scan = candidate.get("pfam_full_scan_status")
+    reason = "confirmed" if confirmed else "conflicting_families" if groups else "unmapped_domains" if observed or scan == "hit" else {
         "outside_frozen_library": "outside_frozen_library", "no_hits": "no_domain_hit"}.get(scan, "scan_unavailable")
-    evidence = [f"{name} ({', '.join(ids)}) {profiles[ids[0]]['source']}" for (_, _, name), ids in sorted(groups.items())]
-    return {"family_scheme": single.get("scheme", ""), "family_level": single.get("level", ""), "family_id": single.get("id", ""),
-            "family_name": single.get("name", ""), "family_version": single.get("version", ""), "family_reason": reason,
-            "family_source": "; ".join(evidence), "family_status": "confirmed" if single else "ambiguous" if groups else "unknown"}
+    return {"family_scheme": first.get("scheme", ""), "family_level": first.get("level", ""), "family_id": single.get("id", ""),
+            "family_name": single.get("name", ""), "family_version": single["evidence"][0]["version"] if single else "",
+            "family_reason": reason, "family_source": "; ".join(sources) or ", ".join(sorted(observed)),
+            "family_status": "confirmed" if confirmed else "ambiguous" if groups else "unknown",
+            "family_display": "、".join(g["families"][0]["id"] for g in confirmed) or FAMILY_REASONS[reason],
+            "family_groups": json.dumps(groups, ensure_ascii=False, separators=(",", ":"))}
+
+
+def confirmed_groups(item):
+    for group in json.loads(item.get("family_groups", "[]")):
+        if group["status"] == "confirmed":
+            yield (group["scheme"], group["level"]), group["families"][0]["id"]
+    if "family_groups" not in item and item["family_status"] == "confirmed":
+        yield (item["family_scheme"], item["family_level"]), item["family_id"]
 
 
 def decision_sets(candidates, decision, method):
@@ -76,17 +144,24 @@ def decision_sets(candidates, decision, method):
 
 
 def family_counts(candidates, ids):
-    profiles = [candidate_family(candidates[key]) for key in dict.fromkeys(ids)]
+    index = family_profiles()
+    profiles = [candidate_family(candidates[key], index) for key in dict.fromkeys(ids)]
     groups = {}
     for item in profiles:
-        if item["family_status"] == "confirmed":
-            groups.setdefault((item["family_scheme"], item["family_level"]), Counter())[item["family_id"]] += 1
-    counts = next(iter(groups.values()), Counter()) if len(groups) <= 1 else Counter({f"{scheme} {family}": count
-              for (scheme, _), group in groups.items() for family, count in group.items()})
-    return {"sequences": len(profiles), "confirmed_sequences": sum(counts.values()), "family_count": len(counts) if len(groups) <= 1 else None,
+        for key, family in confirmed_groups(item):
+            groups.setdefault(key, Counter())[family] += 1
+    counts = next(iter(groups.values()), Counter()) if len(groups) <= 1 else Counter({
+        f"{scheme} / {level} {family}": count for (scheme, level), group in groups.items() for family, count in group.items()})
+    return {"sequences": len(profiles), "confirmed_sequences": sum(item["family_status"] == "confirmed" for item in profiles),
+            "family_count": len(counts) if len(groups) <= 1 else None,
             "families": dict(sorted(counts.items())), "unknown": sum(item["family_status"] == "unknown" for item in profiles),
             "ambiguous": sum(item["family_status"] == "ambiguous" for item in profiles),
             **({"families_by_scheme": {f"{scheme} / {level}": dict(group) for (scheme, level), group in groups.items()}} if len(groups) > 1 else {})}
+
+
+def cross_family(summary):
+    groups = summary.get("families_by_scheme", {"single": summary["families"]})
+    return any(len(group) >= 2 for group in groups.values())
 
 
 def reference_family_groups(candidates, selection):
@@ -98,17 +173,16 @@ def reference_family_groups(candidates, selection):
             family = candidate_family({"pfam": reference.get("reference_families", ())})
         else:
             continue
-        if family["family_status"] == "confirmed":
-            key = (family["family_scheme"], family["family_level"])
-            groups.setdefault(key, set()).add(family["family_id"])
+        for key, family_id in confirmed_groups(family):
+            groups.setdefault(key, set()).add(family_id)
     return groups
 
 
 def reference_family_relation(family, reference_groups):
-    comparable = (reference_groups or {}).get((family["family_scheme"], family["family_level"]))
-    if not comparable or family["family_status"] != "confirmed":
-        return ""
-    return "同参考家族" if family["family_id"] in comparable else "已确认的参考家族之外"
+    matches = [(key, identifier in reference_groups[key]) for key, identifier in confirmed_groups(family)
+               if key in (reference_groups or {})]
+    return "、".join((f"{scheme}/{level} " if len(matches) > 1 else "")
+                    + ("同参考家族" if same else "已确认的参考家族之外") for (scheme, level), same in matches)
 
 
 def candidate_scores(decision, method, key):
@@ -136,6 +210,8 @@ def decision_coverage(candidates, decision, method):
                 columns[name].add(key)
     top = [ranking_evidence(decision, method, key) for key in sets["T"]]
     return {"effective": {name: len(ids) for name, ids in columns.items()},
+            "used": {name: sum(name in ranking_evidence(decision, method, key) for key in sets["D"]) for name in MODELS},
+            "used_top": {name: sum(name in models for models in top) for name in MODELS},
             "common": len(set.intersection(*columns.values())), "top": len(top),
             "only_ezhit": sum(models == ["EzHit"] for models in top),
             "two_or_more": sum(len(models) >= 2 for models in top), "all_four": sum(len(models) == len(MODELS) for models in top)}
@@ -162,15 +238,29 @@ def model_details(decision, method, key, *, eligible=True):
         yield name, details
 
 
-def decision_rows(candidates, decision, method, *, reference_groups=None):
+def compare_orders(overall, ids, ranking, k):
+    if any(len(values) != len(set(values)) for values in (overall, ids, ranking)):
+        raise ValueError("Duplicate sequence in ranking or decision pool")
+    pool = set(ids)
+    if not set(ranking) <= pool <= set(overall):
+        raise ValueError("Joint and overall scopes do not match")
+    filtered = [key for key in overall if key in pool]
+    top = set(ranking[:k])
+    return {"overall_in_d": filtered, "eligible": len(set(overall[:k]) & pool),
+            "overlap": len(set(overall[:k]) & top), "same_pool": len(set(filtered[:k]) & top),
+            "returned": len(top), "overall_returned": len(overall[:k])}
+
+
+def decision_rows(candidates, decision, method, *, reference_groups=None, overall=()):
     sets = decision_sets(candidates, decision, method)
+    positions = {key: rank for rank, key in enumerate(overall, 1)}
     track = decision.get(TRACK[method], {})
     rows = []
     for position, key in enumerate(sets["T"], 1):
         candidate = candidates[key]
         family = candidate_family(candidate)
         used = ranking_evidence(decision, method, key)
-        row = {"method": method, "rank": position, "sequence_id": key, **display_values(candidate),
+        row = {"method": method, "rank": position, "overall_rank": positions.get(key), "sequence_id": key, **display_values(candidate),
                **family, "reference_family_relation": reference_family_relation(family, reference_groups),
                "participating_models": "; ".join(used), "participating_count": len(used),
                "ranking_basis": "仅 EzHit" if used == ["EzHit"] else "、".join(used), "rank_score": track.get("score", {}).get(key),

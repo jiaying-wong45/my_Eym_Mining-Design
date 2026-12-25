@@ -169,6 +169,8 @@ def structure_pending(screening):
 
 def compare_candidate_structures(rows, examples, *, online=False, checkpoints=None, progress=None):
     """Enrich candidate records using coordinate sources scoped to their exact sequences."""
+    from .structure_cache import prior_sources
+    prior = prior_sources()
     candidates = []
     for row in rows:
         records = [record for group in row.get("source_records", {}).values() for record in group]
@@ -183,7 +185,7 @@ def compare_candidate_structures(rows, examples, *, online=False, checkpoints=No
         candidates.append({"accession": row["accession"], "name": row.get("name") or row["accession"],
                            "sequence": row["sequence"], "evidence": row["evidence"], "reviewed": reviewed,
                            "exact_reaction_annotation": exact, "opposite_direction_only": opposite,
-                           "prior_coordinate_source": row.get("coordinate_source"),
+                           "prior_coordinate_source": row.get("coordinate_source") or prior.get(row.get("sequence_id")),
                            "source": source, "taxonomy_id": next(iter(values(row.get("taxonomy_id"))), None),
                            "pdb": list(dict.fromkeys(ref for record in (row, *records) for ref in values(record.get("pdb")))),
                            "alphafold": list(dict.fromkeys(accessions))})

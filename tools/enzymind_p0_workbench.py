@@ -70,7 +70,7 @@ def wait_for_change(at, username, run_id, directory):
     return load_search(username, run_id), {"status": "timeout", "notice": "Workbench observation timed out; the saved task can resume."}
 
 
-def run_workbench(output, scenario, *, supplement=None, attempt=None):
+def run_workbench(output, scenario, *, supplement=None, attempt=None, original_only=False):
     from streamlit.testing.v1 import AppTest
     from enzyme_miner.history import recent_search_ids
 
@@ -101,7 +101,11 @@ def run_workbench(output, scenario, *, supplement=None, attempt=None):
         saved, status = wait_for_change(at, username, run_id, directory)
         record.update(state=status.get("status"), issue=status.get("notice") or saved.get("error"),
                       pending=saved["options"].get("pending_reactions", ()))
+        if original_only and not (directory / "first_submission.json").exists():
+            write_json(directory / "first_submission.json", record)
         if saved.get("result") or status.get("status") != "waiting":
+            break
+        if original_only:
             break
         action = None
         if confirmation := button(at, "确认反应并继续分析"):

@@ -355,6 +355,7 @@ def run_ezspecificity(args, request, rows, work):
         molecule = Chem.MolFromSmiles(smiles)
         return Chem.MolToSmiles(molecule) if molecule is not None else None
 
+    # Mixed singleton batches have already been staged together by ezspec_assets.
     prepared, prepared_missing, prepared_sources = {}, {}, []
     if args.ezspecificity_bundle:
         from tools.enzymind_ezspec_worker import prepared_predictions
@@ -372,7 +373,8 @@ def run_ezspecificity(args, request, rows, work):
         path = (args.complexes.parent / row["complex_pdb"]).resolve()
         if path.is_file() and cage.file_sha256(path) == row["complex_sha256"]:
             selected[key] = {**row, "complex_pdb": str(path), "structure_smiles": substrate}
-    missing = dict.fromkeys(rows.keys() - selected.keys(), "missing_exact_enzyme_substrate_complex")
+    missing = {key: prepared_missing.get(key, "missing_exact_enzyme_substrate_complex")
+               for key in rows.keys() - selected.keys()}
     if len(selected) < 2:
         return prepared, {**missing, **dict.fromkeys(selected, "native_minimum_two_complexes")}, prepared_sources
     adapter = args.ezspecificity_adapter or args.native_source

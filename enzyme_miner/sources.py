@@ -18,7 +18,7 @@ from uuid import uuid4
 from zipfile import is_zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "raw"
+RAW = Path(os.environ.get("ENZYME_MINER_RAW_CACHE", ROOT / "data" / "raw"))
 NETWORK_CONFIG = ROOT / "data" / "network.local.json"
 CASES = json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf-8"))
 UNIPROT = "https://rest.uniprot.org/uniprotkb"
