@@ -1,0 +1,11 @@
+{
+  "model": "UniKP",
+  "scope": "401948a929ad78c15c7bc9da1d7e3587599ee1e9939373af18c3319a05a3c0ed",
+  "kind": "legacy",
+  "count": 20,
+  "ok": 20,
+  "failed": 0,
+  "input_sha256": "69a882d462fdd6ea095419f0143abbaa65d23d7c571e4f386343c376b29ffe17",
+  "output_sha256": "5c1e1f135b7e26978f64f164e63bdf08f17d0316353a726ff72262a11ca9e84c",
+  "device": "cuda"
+}
