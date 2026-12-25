@@ -1,0 +1,11 @@
+{
+  "model": "UniKP",
+  "scope": "0c86161cfd2502bebab472e91cab9fa032a85f0acc16044a5b15ba8954af5f3f",
+  "kind": "batch",
+  "count": 10,
+  "ok": 10,
+  "failed": 0,
+  "input_sha256": "4db69839303b230544cb089c7044efc383d439b531970d216a5b55aa751b487a",
+  "output_sha256": "2ce81dcaf5606100d8b276346c68c6c1443e24da8fa703a7bdd51070a7c97300",
+  "device": "cuda"
+}
