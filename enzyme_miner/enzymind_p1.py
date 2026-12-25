@@ -122,8 +122,11 @@ def _predict(name, rows, profile, work, compare):
     return records
 
 
-def predict_p1(mining, candidate_ids, config, workspace, *, compare=False):
+def predict_p1(mining, candidate_ids, config, workspace, *, compare=False, longseq_methods=None):
     """Read only full sequences. Never attach predictions to performance or decision state."""
+    if longseq_methods is not None:
+        from .enzymind_longseq import predict_longseq
+        return predict_longseq(mining, candidate_ids, config, workspace, methods=longseq_methods)
     rows = candidates_for(mining, candidate_ids)
     results = {}
     for name in MODELS:
