@@ -1,0 +1,69 @@
+{
+  "schema": "enzymind.expert.v1",
+  "model": {
+    "name": "EnzymeCAGE",
+    "revision": "seed42-epoch19-esmc-v1-native-pocket-esmc-v1",
+    "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "endpoint": "reaction_match_structure",
+    "unit": "probability"
+  },
+  "reaction": {
+    "rhea_direction": 33796,
+    "smiles": "O.OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O>>OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@](O)(CO)[C@@H](O)[C@@H]1O",
+    "substrate_smiles": "OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O"
+  },
+  "request_id": "7ec7f6d359c7081750cfd1c44904d0474b0b304853bee25c4e770a7dd466ce99",
+  "source": "live",
+  "predictions": [
+    {
+      "sequence_id": "15fd770c9bc251b5e74e3d17514dc098a0a9b815b7579a20a106a93ed0bd938a",
+      "status": "unavailable",
+      "reason": "cage_structure_sequence_mismatch"
+    },
+    {
+      "sequence_id": "2e0266199dd60abd25b706b8d64bdfde1cbaff1faf9a5a3f267a5c9f436531a7",
+      "status": "ok",
+      "score": 0.0020439755
+    },
+    {
+      "sequence_id": "497ea7cb9e9733dd51a976a7af2d62ddd41a63cffd4698fd751a2a03fe62ad1d",
+      "status": "ok",
+      "score": 0.031538583
+    },
+    {
+      "sequence_id": "97022af0128ba1fd85ec5ab79a2117ae0493fad4d030870fe509835bec153b82",
+      "status": "ok",
+      "score": 0.0007127499
+    },
+    {
+      "sequence_id": "a3fdb03b2301b49c34a61d2ff95449e8f42a1ad7add0e119b719ef5359597637",
+      "status": "ok",
+      "score": 0.000206131
+    },
+    {
+      "sequence_id": "bc17cb59ad06059faeeb078bd5f829de4dd78b3dddcb7b9d41b5726370f9c0a2",
+      "status": "ok",
+      "score": 0.007729476
+    },
+    {
+      "sequence_id": "c59b26220739a35b83eadd976161aa30265c84066fcff4d10986cd554370814b",
+      "status": "ok",
+      "score": 0.00026422323
+    },
+    {
+      "sequence_id": "d1bf0cef15b14d1b0bb645050f1da2e1a5f4ea0792bb95e5a81e143f6c0b58fe",
+      "status": "ok",
+      "score": 0.0022866367
+    },
+    {
+      "sequence_id": "dd5d25a820fc0665c40ae11a3e995cc997b9ddc8db2ff567aaf5b8e8dc3d40ad",
+      "status": "ok",
+      "score": 0.015451334
+    },
+    {
+      "sequence_id": "ff30b47850321bfb61ca9e4476fc12eec8d9d4c0ed75794186dd75c9c0c572a7",
+      "status": "ok",
+      "score": 0.0009029899
+    }
+  ]
+}
