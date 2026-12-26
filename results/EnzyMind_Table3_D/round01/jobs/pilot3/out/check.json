@@ -1,0 +1,1 @@
+{"dataset": "A02", "model": "EZSpecificity", "version": "V4-v2", "checkpoint": "8d06328e9cb9d16465f2ff27f1b930ce0f4c6f438e7a36b7087ed30a3eb7d22b", "requested": 62, "ok": 62, "failed": 0, "device": "cuda", "source": "e2022e16e2441cc57c190409e2e6eb95c348adcfd7a8d45dce69b59b52badeeb", "output": "6af65e6831124fa92228f92636b2bb04916dd1f164f6204fc3b287292df76a0e"}
