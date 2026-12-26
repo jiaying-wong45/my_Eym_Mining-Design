@@ -1,0 +1,11 @@
+{
+  "model": "DEKP",
+  "scope": "Table3_D_afhalo",
+  "kind": "legacy",
+  "count": 422,
+  "ok": 422,
+  "failed": 0,
+  "input_sha256": "c5e85b4196db546111dd54fa1b2bb40dcc649be62c3dc5730b34f132f646a57e",
+  "output_sha256": "ee5c21697c6655a02dd2dbcccc5b0724796a80c67699b56e32f989e8d7218fd4",
+  "device": "cuda:0"
+}
