@@ -1,0 +1,11 @@
+{
+  "model": "DEKP",
+  "scope": "Table3_D_dkpilot",
+  "kind": "legacy",
+  "count": 1,
+  "ok": 1,
+  "failed": 0,
+  "input_sha256": "a6299d5a7578ce74184353cad2ae71f63ad9d5532b2dd62953438e2bb6e7d2f6",
+  "output_sha256": "a422ae79eb83a6aa744b05cb9e76063a51fe1c69e3c5856e78dbe4442d7fcdb4",
+  "device": "cuda:0"
+}
