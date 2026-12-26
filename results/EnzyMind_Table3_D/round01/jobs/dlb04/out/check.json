@@ -1,0 +1,11 @@
+{
+  "model": "DLKcat",
+  "scope": "Table3_D_B04",
+  "kind": "legacy",
+  "count": 38,
+  "ok": 31,
+  "failed": 7,
+  "input_sha256": "c4c83c6d9b66348ca2a1d39e5791ad8fa4c4ee31a1566bb169ab08503544cd1a",
+  "output_sha256": "c4a8dc0571dce4f35332bf58b979edda98465f384d09aee763716ae7c95dd288",
+  "device": "cuda"
+}
