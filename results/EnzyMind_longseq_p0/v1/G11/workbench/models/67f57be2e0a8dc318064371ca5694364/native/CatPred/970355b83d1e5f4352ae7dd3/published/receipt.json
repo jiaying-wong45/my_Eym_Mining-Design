@@ -1,0 +1,34 @@
+{
+  "request_id": "970355b83d1e5f4352ae7dd3108b1d1f7e955edbae0dd7cb9d8d5175950fa8cf",
+  "device": "cuda",
+  "requested": 5,
+  "scored": 5,
+  "inputs": [
+    {
+      "sequence_id": "34b0bb9af03740636ba36144c830bf7b9020e609f670d4f3c6e486755162b2e4",
+      "sha256": "9acb50ec7bce9648c23a2e907bd8e7f705d15652e17cf1127d4d558c473a3855",
+      "mode": "generated_esm2_reuse"
+    },
+    {
+      "sequence_id": "445f57dd725245695833eeb95e471e4f76750f8af40685fd5c23b4baf0ac94e2",
+      "sha256": "0c8522d336931e14e8b9a92b1e704bfc99d2947ac71b556122f57899cb98a5bd",
+      "mode": "generated_esm2_reuse"
+    },
+    {
+      "sequence_id": "4ad084d846c6050314e72c50b29d6db0284015ea1b77f2cdd5eb697901fe3cd8",
+      "sha256": "d11d02ff672de2ebe382be76e02dfc0a6bc6ed43f8bdbf50d24ce6da8c0626d8",
+      "mode": "generated_esm2_reuse"
+    },
+    {
+      "sequence_id": "a9cb3cf48661676ec049e1b3b0fddf912c458337762d44de9d01d4965280194d",
+      "sha256": "80ddbe94dac19b9f5adb433302d3fa1d855dd871776b76d6be5ed2ed334ee2c4",
+      "mode": "exact_esm2_features"
+    },
+    {
+      "sequence_id": "b45bf3ea9a5906ef0758265159bc7dccc4a825b6f929d0c49ebe59047fcb02eb",
+      "sha256": "5225d6adaa5d938c6b092a6984775064e530e798210816bbbe8e55c9db026075",
+      "mode": "generated_esm2_reuse"
+    }
+  ],
+  "response_sha256": "35c461ea1e6248cae2a63e9a768e55e2196085f51c97dc12c7c30a6760a21102"
+}
