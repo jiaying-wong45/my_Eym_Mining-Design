@@ -1,0 +1,66 @@
+{
+  "request_id": "d3a8bfccdb70739519f150ee362cb55b5bab4606b1feaf24cb7bd8f19c0d64fc",
+  "device": "cuda",
+  "requested": 10,
+  "scored": 5,
+  "inputs": [
+    {
+      "sequence_id": "43bacab6dfe32291aa925390f4a9d155b45f53a5c8bc149dd7d407ae3af7d070",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P94537-F1-model_v6.pdb",
+      "sha256": "0f2c5f7031276b942bf07e52fa8dfc40088a42a1fdb0b15846ed8509afd718bf"
+    },
+    {
+      "sequence_id": "deecbb85fb1cac7139522c84a1a8ee44272bdec1ec50e0dcb2f9fe89ba9c391c",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-Q8NRE8-F1-model_v6.pdb",
+      "sha256": "2e095466086c97f73228dcd53130108459e52b6afd75a665517b2a538c9fb6c0"
+    },
+    {
+      "sequence_id": "89ef9c0967ed6afdb29f9ba71da21d1231ef258b90b9e4412983461433f16463",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-O32166-F1-model_v6.pdb",
+      "sha256": "58095d166b99ca591cf6fc0072f29e3d51f72162e52de65ac44f54b2cd842c5b"
+    },
+    {
+      "sequence_id": "1d12cf759ca9b0ed953dadd9f1a8e04abb5411bfccaf201d4f4692c86032af44",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P42089-F1-model_v6.pdb",
+      "sha256": "85d145a7b6817a05a8bbcf296c79ecc6f9b92a7f83b970b86482e4c4a1f96a9c"
+    },
+    {
+      "sequence_id": "a3fdb03b2301b49c34a61d2ff95449e8f42a1ad7add0e119b719ef5359597637",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-Q06537-F1-model_v6.pdb",
+      "sha256": "4ac97732b566487fbec3bdd0254bdef03bdee08b425a8d2de7d1c3886881c730"
+    },
+    {
+      "sequence_id": "49ae1276e3cb7018fc555e1fa4d884a7de4616fcb81c8225021f459b8c0781e1",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-A0A2K4Z9I7-F1-model_v6.pdb",
+      "sha256": "0d8fb0a358497ca596b0788574988c173e7fe7b0389b07e70dddcb8c179836cd"
+    },
+    {
+      "sequence_id": "dd7c8a40e2a25c1d19a0962b5eecb8ac8930af7aa0d35e123d50ecec9c8dc687",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P49779-F1-model_v6.pdb",
+      "sha256": "ea2022374cf4ab8ede895d7d08d3a5a88d9f29465886598f237f970c9ff317b7"
+    },
+    {
+      "sequence_id": "5aee8c6489197f6c56a0f3bb0e5664f0b594824ee43b9ce07bed6773b55b82a4",
+      "mode": "alphafold_db_exact",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-P47155-F1-model_v6.pdb",
+      "sha256": "8c6b4b92384afdd31d37f99c5aa5179f9d822b9c6d7f0b1c154c8c71f501f7a1"
+    },
+    {
+      "sequence_id": "b40b7545154f9087ffd195db5c0a1ac421ac70289145cd8d3998404d4142728d",
+      "mode": "verified_existing_coordinates",
+      "sha256": "62da94753687759992052b1a3f160d7a6a5c9a2665b4c71f601475c18518b6e1"
+    },
+    {
+      "encoder_sha256": "8ef856e1a237ee3f995442df997a962e70057faadecf38fc0c8561bd3c2f4324",
+      "native_protein_features": 5
+    }
+  ],
+  "response_sha256": "740434ce3319e78e76883fdad073fd386da7a0ffd7d52758993eb9ce1f12c4c2"
+}

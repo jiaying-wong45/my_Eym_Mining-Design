@@ -1,0 +1,69 @@
+{
+  "schema": "enzymind.expert.v1",
+  "model": {
+    "name": "EnzymeCAGE",
+    "revision": "seed42-epoch19-esmc-v1-native-pocket-esmc-v1",
+    "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "endpoint": "reaction_match_structure",
+    "unit": "probability"
+  },
+  "reaction": {
+    "rhea_direction": null,
+    "smiles": "O.OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O>>OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@](O)(CO)[C@@H](O)[C@@H]1O",
+    "substrate_smiles": "OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O"
+  },
+  "request_id": "d3a8bfccdb70739519f150ee362cb55b5bab4606b1feaf24cb7bd8f19c0d64fc",
+  "source": "live",
+  "predictions": [
+    {
+      "sequence_id": "1d12cf759ca9b0ed953dadd9f1a8e04abb5411bfccaf201d4f4692c86032af44",
+      "status": "unavailable",
+      "reason": "cage_pocket_not_found"
+    },
+    {
+      "sequence_id": "43bacab6dfe32291aa925390f4a9d155b45f53a5c8bc149dd7d407ae3af7d070",
+      "status": "ok",
+      "score": 5.1342384e-05
+    },
+    {
+      "sequence_id": "49ae1276e3cb7018fc555e1fa4d884a7de4616fcb81c8225021f459b8c0781e1",
+      "status": "unavailable",
+      "reason": "cage_pocket_not_found"
+    },
+    {
+      "sequence_id": "5aee8c6489197f6c56a0f3bb0e5664f0b594824ee43b9ce07bed6773b55b82a4",
+      "status": "ok",
+      "score": 0.009933571
+    },
+    {
+      "sequence_id": "89ef9c0967ed6afdb29f9ba71da21d1231ef258b90b9e4412983461433f16463",
+      "status": "ok",
+      "score": 0.00012965864
+    },
+    {
+      "sequence_id": "a3fdb03b2301b49c34a61d2ff95449e8f42a1ad7add0e119b719ef5359597637",
+      "status": "ok",
+      "score": 0.00020613139
+    },
+    {
+      "sequence_id": "b40b7545154f9087ffd195db5c0a1ac421ac70289145cd8d3998404d4142728d",
+      "status": "unavailable",
+      "reason": "cage_pocket_not_found"
+    },
+    {
+      "sequence_id": "dd7c8a40e2a25c1d19a0962b5eecb8ac8930af7aa0d35e123d50ecec9c8dc687",
+      "status": "unavailable",
+      "reason": "cage_pocket_not_found"
+    },
+    {
+      "sequence_id": "deecbb85fb1cac7139522c84a1a8ee44272bdec1ec50e0dcb2f9fe89ba9c391c",
+      "status": "ok",
+      "score": 0.020816663
+    },
+    {
+      "sequence_id": "ed237e5339cd7f25f6e02491b8a1efefc8ffa3fc5ba0829efc243cd1803b706c",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    }
+  ]
+}
