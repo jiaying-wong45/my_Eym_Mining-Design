@@ -13,6 +13,12 @@ from .sources import ROOT, digest, write_json
 P2 = ROOT / "results/EnzyMind_P2"
 WORKER = Path("tools/enzymind_p2_worker.py")
 MODELS = ("DLKcat", "UniKP", "DEKP")
+FULL_SOURCES = (Path("tools/enzymind_full_inputs.py"),Path("enzyme_miner/long_sequence.py"))
+LONG_ROOT = ROOT / "results/EnzyMind_longseq_p0"
+
+
+def input_revision():
+    return input_signature(["p2-full-1",1000,2510,*[digest(ROOT/f) for f in (WORKER,*FULL_SOURCES)]])
 
 
 def read(path):
@@ -37,12 +43,14 @@ def dispatch(workspace, model, profile, inputs, *, kind="batch"):
         assets=profile["assets"],
         version=profile["version"],
         worker=digest(ROOT / WORKER),
+        input_revision=input_revision(),
+        compare=bool(profile.get("compare_windows",False)),
         rows=inputs,
         units_verified=profile.get("units_verified", False),
     )
     scope = payload["scope"] = input_signature(payload)
     folder = Path(workspace).resolve() / "jobs" / model / scope[:16]
-    if not folder.is_relative_to(P2.resolve()):
+    if not folder.is_relative_to(P2.resolve()) and not folder.is_relative_to(LONG_ROOT.resolve()):
         raise ValueError("P2 requires an isolated project directory")
     request, manifest, target = folder / "request.json", folder / "cci_job.json", folder / "out"
     paths = list(dict.fromkeys(r["pdbpath"] for r in inputs if r.get("pdbpath")))
@@ -62,7 +70,7 @@ def dispatch(workspace, model, profile, inputs, *, kind="batch"):
         ]
 
     job = dict(
-        inputs=[relative(request), WORKER.as_posix(), *paths],
+        inputs=[relative(request), WORKER.as_posix(), *(p.as_posix() for p in FULL_SOURCES), *paths],
         remote=command("remote"),
         local=command("local"),
         resume_remote=True,
@@ -109,4 +117,7 @@ def dispatch(workspace, model, profile, inputs, *, kind="batch"):
         raise ValueError("Wrong P2 receipt")
     with (target / "kcat.csv").open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
+    proofs=read(target/"native.json").get("residue_proofs",{})
+    for row in rows:
+        row["residue_proof"]=proofs.get(row["prediction_key"])
     return rows, dict(calculation=scope, origin=relative(target), reused=reused, published=published.exists())

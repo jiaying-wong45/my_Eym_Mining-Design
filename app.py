@@ -100,10 +100,23 @@ STRUCTURE_STATUS = {
     "partial_alignment": "已比较对应结构片段，供参考",
     "no_structure": "缺少可用结构",
     "alignment_failed": "结构比对未完成",
+    "below_fragment_minimum": "比对已执行，片段过短",
+    "insufficient_common_coordinates": "共同坐标不足，无法比对",
     "structure_lookup_failed": "结构查询中断",
     "reference": "本步结构参考",
     "not_aligned": "已取得结构，待比对",
 }
+
+
+def structure_outcome(row):
+    """Explain legacy no-score rows using recorded pair outcomes, leaving exports untouched."""
+    status = row.get("structure_status")
+    if status != "alignment_failed":
+        return status
+    outcomes = {pair.get("status") for pair in row.get("structure_pairs") or ()}
+    if outcomes and outcomes <= {"below_fragment_minimum", "insufficient_common_coordinates"}:
+        return "below_fragment_minimum" if "below_fragment_minimum" in outcomes else "insufficient_common_coordinates"
+    return status
 
 
 def structure_lookup_notes(lookup, *, compact=False):
@@ -230,7 +243,7 @@ def show_combination_member(label, row, step):
     st.dataframe(estimates, hide_index=True, alt="候选酶的性能数值、来源和缺失原因")
     if alignment := row.get("structure_alignment"):
         show_structure_alignment(alignment)
-    status = STRUCTURE_STATUS.get(row.get("structure_status"), "暂缺结构比对")
+    status = STRUCTURE_STATUS.get(structure_outcome(row), "暂缺结构比对")
     if not missing_structure:
         st.write(status)
     if model := row.get("coordinate_source"):
@@ -1143,6 +1156,8 @@ def show_mining_candidate_details(mining, rows, examples, *, literature, compari
         "eligible": "通过", "reference": "与示例序列相同", "no_structure": "暂无可用候选结构",
         "not_aligned": "待比对", "partial_alignment": "部分比对", "below_threshold": "低于结构阈值",
         "shared_template": "共享模板", "template_dependent": "依赖模板", "alignment_failed": "比对不可用",
+        "below_fragment_minimum": STRUCTURE_STATUS["below_fragment_minimum"],
+        "insufficient_common_coordinates": STRUCTURE_STATUS["insufficient_common_coordinates"],
     }
     def display_values(row, *, prediction_only=False):
         result = {}
@@ -1197,7 +1212,7 @@ def show_mining_candidate_details(mining, rows, examples, *, literature, compari
     for position, row in enumerate(rows, 1):
         structure = row.get("structure_alignment") or {}
         similarity = full_length_structure_score(structure)
-        status = row.get("structure_status")
+        status = structure_outcome(row)
         if similarity is not None:
             similarity_display = f"{similarity:.4f}"
         elif status == "no_structure":
@@ -1237,13 +1252,21 @@ def show_mining_candidate_details(mining, rows, examples, *, literature, compari
     show_mining_candidate_table(records, tuple(properties.values()) if predictions else (), key=comparison_key)
     if literature:
         show_manual_site_review(mining, rows, literature, key=comparison_key)
-    evidence = [row for row in rows if row.get("structure_alignment") or row.get("structure_status") == "no_structure"]
+    evidence = [row for row in rows if row.get("structure_alignment") or row.get("structure_pairs")
+                or row.get("structure_status") == "no_structure"]
     if evidence:
         with st.expander("查看候选结构比对明细"):
             index = st.selectbox("候选蛋白", range(len(evidence)), format_func=lambda i: evidence[i]["accession"])
             row = evidence[index]
-            if status := comparisons.get(row.get("structure_status")):
+            if status := comparisons.get(structure_outcome(row)):
                 st.caption(f"结构比对状态 · {status}")
+            for pair in row.get("structure_pairs") or ():
+                outcome = pair.get("status")
+                if outcome == "aligned":
+                    continue
+                count = pair.get("common") if outcome == "insufficient_common_coordinates" else pair.get("aligned_residues")
+                detail = f" · {count} 个残基" if count is not None else ""
+                st.caption(f"参考酶 {pair.get('reference_accession', '')} · {STRUCTURE_STATUS.get(outcome, '待核实')}{detail}")
             if row.get("structure_status") == "no_structure":
                 recheck = row.get("structure_lookup_recheck")
                 if recheck:
@@ -2042,7 +2065,7 @@ def show_cascade_results(result, *, run_id=None):
                     row.update({"结构相似度（TM-score）": alignment.get("tm_score"),
                                 "结构覆盖率": alignment.get("candidate_coverage"),
                                 "实际比对参考酶": alignment.get("reference_accession"),
-                                "结构状态": STRUCTURE_STATUS.get(candidate.get("structure_status"), "暂无比对结果")})
+                                "结构状态": STRUCTURE_STATUS.get(structure_outcome(candidate), "暂无比对结果")})
                     if not alignment and candidate.get("structure_status") != "reference":
                         reasons = structure_lookup_notes(candidate.get("structure_lookup", {}), compact=True)
                         row["结构缺失原因"] = "、".join(reasons[:2]) or None

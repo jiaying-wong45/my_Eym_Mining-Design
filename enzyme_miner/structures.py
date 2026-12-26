@@ -545,7 +545,8 @@ def find_coordinates(protein, sync, *, reference_sources=None, attempts=None, se
             return model
     if attempts is not None and not accessions:
         attempts.append({"source": "AlphaFold DB", "status": "no_uniprot_id"})
-    archived = read_model("AlphaFold 3 缓存", None, af3_coordinates, sequence) or local
+    archived = local if structure_cache.exclude_af3() else (
+        read_model("AlphaFold 3 缓存", None, af3_coordinates, sequence) or local)
     if search_sequence and public_sequence(protein) and (
             not archived or archived.source.get("partial") or archived.source.get("template_dependent")):
         detail = {"source": "RCSB PDB 序列搜索"}
@@ -559,6 +560,8 @@ def find_coordinates(protein, sync, *, reference_sources=None, attempts=None, se
 
 
 def af3_coordinates(sequence, *, diagnosis=None):
+    if structure_cache.exclude_af3():
+        return None
     cached = cached_prediction(sequence)
     if cached:
         path, metadata = cached
@@ -749,7 +752,7 @@ def compare_pair(executable, reference, candidate, ref_length, candidate_length,
     return None
 
 
-def compare_fragments(engine, pair_path, reference, candidate, reference_sequence, candidate_sequence, *, detailed):
+def compare_fragments(engine, pair_path, reference, candidate, reference_sequence, candidate_sequence, *, detailed, outcome=None):
     if (reference.source.get("confidence_filtered_fragment") or candidate.source.get("confidence_filtered_fragment")) and not any(
         model.source.get("template_dependent") for model in (reference, candidate)
     ):
@@ -762,6 +765,10 @@ def compare_fragments(engine, pair_path, reference, candidate, reference_sequenc
         if result and result["aligned_residues"] >= MIN_FRAGMENT_RESIDUES:
             result.update(eligible=False, partial=True)
             return result, reference, candidate
+        if result and outcome is not None:
+            outcome.update(result)
+            outcome.pop("alignment_columns", None)
+            outcome["status"] = "below_fragment_minimum"
         return None, reference, candidate
     mapped = global_alignment(reference_sequence, candidate_sequence, reference.positions)["mapped_positions"]
     candidate_atoms = dict(zip(candidate.positions, candidate.residues, strict=True))
@@ -769,6 +776,8 @@ def compare_fragments(engine, pair_path, reference, candidate, reference_sequenc
              for position, atom in zip(reference.positions, reference.residues, strict=True)
              if position in mapped and mapped[position] in candidate_atoms]
     if len(pairs) < MIN_FRAGMENT_RESIDUES:
+        if outcome is not None:
+            outcome.update(status="insufficient_common_coordinates", common=len(pairs))
         return None, reference, candidate
     ref_positions, ref_atoms, cand_positions, cand_atoms = zip(*pairs, strict=True)
     paired_reference = Coordinates(ref_atoms, reference.source, ref_positions)
@@ -1107,9 +1116,10 @@ class StructureSearch:
         allow_prediction = not cached_only or bool(fill_missing and self.sync and references)
         prediction_targets = {key: row for key, row in proteins.items()
                               if self.models[key] is None or self.models[key].source.get("template_dependent")}
+        use_af3 = allow_prediction and not structure_cache.exclude_af3()
         summary["af3"] = (predict_missing(row["sequence"] for row in prediction_targets.values())
-                          if allow_prediction else "cached_only")
-        if allow_prediction:
+                          if use_af3 else "excluded" if structure_cache.exclude_af3() else "cached_only")
+        if use_af3:
             for accession, row in prediction_targets.items():
                 if predicted := af3_coordinates(row["sequence"]):
                     self.models[accession] = predicted
@@ -1153,6 +1163,7 @@ class StructureSearch:
             row.pop("coordinate_source", None)
             row.pop("structure_alignment", None)
             row.pop("structure_lookup", None)
+            row.pop("structure_pairs", None)
             if model := self.models[accession]:
                 row["coordinate_source"] = model.source
             else:
@@ -1225,10 +1236,10 @@ class StructureSearch:
 
                 reference_inputs = [inputs(row) for row in references]
                 engine_hash = digest(Path(self.engine))
-                fields = ("structure_status", "structure_alignment", "residue_screen")
+                fields = ("structure_status", "structure_alignment", "residue_screen", "structure_pairs")
                 for offset in range(0, len(candidates), 16):
                     batch = candidates[offset:offset + 16]
-                    signature_inputs = [engine_hash, reference_inputs, [inputs(row) for row in batch]]
+                    signature_inputs = ["pairs-v1", engine_hash, reference_inputs, [inputs(row) for row in batch]]
                     if self.cache_alignment_inputs:
                         signature_inputs.append(structure_cache.CACHE_VERSION)
                     signature = input_signature(signature_inputs)
@@ -1252,14 +1263,19 @@ class StructureSearch:
         if accession not in files:
             row["structure_status"] = "no_structure"
             return
-        if any(row["sequence"] == reference["sequence"] for reference in references):
-            row["structure_status"] = "reference"
-            return
+        self_reference = any(row["sequence"] == reference["sequence"] for reference in references)
+        row["structure_pairs"] = []
         comparisons = []
         correspondences = {}
         for reference in references:
             seed = reference["accession"]
+            if reference["sequence"] == row["sequence"]:
+                continue
             reference_model, candidate_model = self.models[seed], self.models[accession]
+            pair = dict(reference_accession=seed, candidate_accession=accession, status="alignment_failed",
+                        reference_chain=reference_model.source.get("chain"),
+                        candidate_chain=candidate_model.source.get("chain"))
+            row["structure_pairs"].append(pair)
             site_screen = row.get("residue_screen", {})
             check_sites = bool(site_screen.get("sites") and site_screen["seed_accession"] == seed)
             detailed = check_sites or self.cache_alignment_inputs
@@ -1267,7 +1283,7 @@ class StructureSearch:
                 prefix = files[seed].with_name(f"{files[seed].stem}-{files[accession].stem}")
                 alignment, reference_model, candidate_model = compare_fragments(
                     self.engine, prefix, reference_model, candidate_model, reference["sequence"], row["sequence"],
-                    detailed=detailed,
+                    detailed=detailed, outcome=pair,
                 )
             else:
                 alignment = compare_pair(
@@ -1302,8 +1318,13 @@ class StructureSearch:
                 if check_sites:
                     site_screen["structure_alignment"] = alignment
                     site_screen["coordinate_mapping"] = mapping
+                pair.update({k: alignment[k] for k in ("tm_reference", "tm_candidate", "rmsd_A", "aligned_residues",
+                             "reference_coverage", "candidate_coverage", "eligible", "partial") if k in alignment})
+                pair["status"] = "aligned"
                 comparisons.append(alignment)
-        if comparisons:
+        if self_reference:
+            row["structure_status"] = "reference"
+        elif comparisons:
             best = max(comparisons, key=lambda alignment: (
                 alignment["eligible"] and not alignment["shared_template"] and not alignment["template_dependent"],
                 not alignment.get("partial"),

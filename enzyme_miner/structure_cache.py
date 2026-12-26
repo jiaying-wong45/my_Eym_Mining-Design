@@ -16,6 +16,21 @@ CACHE = Path(os.environ.get("ENZYME_MINER_STRUCTURE_CACHE", ROOT / "data" / "str
 CACHE_VERSION = 1
 
 
+def exclude_af3():
+    """One process tree shares a source policy, including workbench retries."""
+    return os.environ.get("ENZYME_MINER_EXCLUDE_AF3") == "1"
+
+
+def permitted_source(source):
+    if not exclude_af3():
+        return True
+    for key in ("type", "file", "provider", "source"):
+        label = str((source or {}).get(key, "")).casefold()
+        if "alphafold3" in re.sub(r"[ _-]", "", label) or re.search(r"(?:^|[/\\])af3(?:\b|_)", label):
+            return False
+    return True
+
+
 def prior_sources():
     """Hints only. load_model still verifies the sequence, source and cached payload."""
     if os.environ.get("ENZYME_MINER_STRUCTURE_CACHE"):
@@ -68,6 +83,8 @@ def save_model(sequence, coordinates):
 def load_model(sequence, source):
     from .structures import Coordinates
 
+    if not permitted_source(source):
+        return None
     if (data := _read("models", model_key(sequence, source))) is not None:
         positions, residues = data
         return Coordinates(tuple((letter, tuple(xyz), score) for letter, xyz, score in residues),

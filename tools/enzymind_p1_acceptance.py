@@ -16,6 +16,14 @@ def read(path):
 
 
 def prepare(output):
+    import os
+    if (base := os.environ.get("ENZYME_MINER_LONGSEQ_OUTPUT")) and output.resolve().parent == ROOT.joinpath(base).resolve() and output.name != "R00":
+        from tools.enzymind_p0_workbench import configure
+        work = output / "workbench"
+        configure(work)
+        os.environ["ENZYME_MINER_P0_PRIOR_MODELS"] = str(output.parent / "R00/workbench/models" if output.name.startswith("R")
+                                                         else output / "workbench/models")
+        return work
     work = prepare_workbench(output)
     index = output / "cache/structure/prior_sources.json"
     if not index.is_file():

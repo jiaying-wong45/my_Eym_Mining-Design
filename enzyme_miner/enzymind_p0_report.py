@@ -4,6 +4,7 @@ from collections import Counter
 import csv
 from functools import lru_cache
 import io
+import os
 import json
 from math import isfinite
 from pathlib import Path
@@ -69,8 +70,11 @@ def _profiles(versions):
 
 
 def family_profiles():
+    files = FAMILY_FILES
+    if os.environ.get("ENZYME_MINER_LONGSEQ_RUN") not in {"R00", "G00", "M00", "R10"}:
+        files = (*files, Path(__file__).with_name("enzymind_interpro_extensions.json"))
     return _profiles(tuple((path, stat.st_mtime_ns, stat.st_size)
-                           for path in FAMILY_FILES for stat in [path.stat()]))
+                           for path in files for stat in [path.stat()]))
 
 
 def observed_profiles(candidate, *, direct=False):
@@ -86,11 +90,48 @@ def observed_profiles(candidate, *, direct=False):
                 yield from re.findall(r"\b(?:PF\d{5}|IPR\d{6})\b", str(item))
 
 
+@lru_cache(maxsize=2)
+def _external_profiles(path, modified):
+    return json.loads(path.read_bytes())
+
+
+def scanned_candidate(candidate):
+    """Use a pinned, sequence-specific external scan on reopen or after a retry."""
+    base = os.environ.get("ENZYME_MINER_LONGSEQ_OUTPUT")
+    run = os.environ.get("ENZYME_MINER_LONGSEQ_RUN")
+    if not base or run not in {"R11","G11","M11","R01"} or candidate.get("pfam_full_scan_status")!="outside_frozen_library":
+        return candidate
+    from .mining_pfam_cache import PFAM_RELEASE
+    from .benchmarks import fingerprint
+    path=Path(base)/"library/external/index.json"
+    if not path.is_file() or not candidate.get("sequence"):
+        return candidate
+    sid=fingerprint(candidate["sequence"])
+    if sid!=candidate.get("sequence_id"):
+        return candidate
+    record=_external_profiles(path,path.stat().st_mtime_ns).get(sid)
+    if not record or record.get("version")!=PFAM_RELEASE or not record.get("receipt"):
+        return candidate
+    return dict(candidate,pfam_full_scan_status="hit" if record["hits"] else "no_hits",
+                pfam_full_domains=record["hits"],pfam_external_receipt=record["receipt"])
+
+
 def candidate_family(candidate, profiles=None):
+    candidate=scanned_candidate(candidate)
     profiles = family_profiles() if profiles is None else profiles
     observed = set(observed_profiles(candidate))
     direct = set(observed_profiles(candidate, direct=True))
     grouped = {}
+    intervals = {}
+    if os.environ.get("ENZYME_MINER_LONGSEQ_RUN") not in {"R00", "G00", "M00"}:
+        for hit in candidate.get("pfam_full_domains", ()) or ():
+            if not isinstance(hit, dict):
+                continue
+            a, b = hit.get("start"), hit.get("end")
+            if not (isinstance(a, int) and isinstance(b, int) and 1 <= a <= b <= candidate.get("length", b)):
+                continue
+            for profile in observed_profiles({"pfam_full_domains": [hit]}):
+                intervals.setdefault(profile, set()).add((a, b))
     for profile in sorted(observed):
         for record in profiles.get(profile, ()):
             if record["scheme"] == "InterPro" and profile not in direct:
@@ -99,6 +140,8 @@ def candidate_family(candidate, profiles=None):
             entry = group.setdefault(record["id"], {"id": record["id"], "name": record["name"], "evidence": []})
             source = {name: record[name] for name in ("version", "source")}
             evidence = {"profile": profile, **source}
+            if profile in intervals:
+                evidence["domain_intervals_1based"] = sorted(intervals[profile])
             if evidence not in entry["evidence"]:
                 entry["evidence"].append(evidence)
     groups, confirmed, sources = [], [], []
@@ -110,7 +153,9 @@ def candidate_family(candidate, profiles=None):
             confirmed.append(group)
         for family in mapping.values():
             for item in family["evidence"]:
+                spans = ",".join(f"{a}–{b}" for a, b in item.get("domain_intervals_1based", ()))
                 sources.append(f"{scheme}/{level} {family['id']} ({item['profile']}, {item['version']}) {item['source']}"
+                               + (" 域位置 " + spans if spans else "")
                                + (" 待确定" if status == "ambiguous" else ""))
     first = confirmed[0] if confirmed else {}
     single = first["families"][0] if first else {}

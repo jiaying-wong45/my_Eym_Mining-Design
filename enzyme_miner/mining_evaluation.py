@@ -17,7 +17,7 @@ from .structures import (
 )
 
 PROPERTIES = ("kcat", "tm", "solubility")
-STRUCTURE_FIELDS = ("structure_status", "structure_alignment", "coordinate_source", "structure_lookup", "modeling_status")
+STRUCTURE_FIELDS = ("structure_pairs", "structure_status", "structure_alignment", "coordinate_source", "structure_lookup", "modeling_status")
 PREDICTION_FIELDS = ("performance", "performance_evidence", "prediction_status", "prediction_missing_reasons",
                      "prediction_risks")
 
@@ -159,6 +159,8 @@ def structure_pending(screening):
     if any(attempt.get("status") == "source_unavailable"
            for gap in screening.get("structure_gaps", ()) for attempt in gap.get("lookup", {}).get("attempts", ())):
         return True
+    if screening.get("failed_pairs"):
+        return True
     if status != "no_eligible_alignment":
         return False
     counts = screening.get("statuses", {})
@@ -207,6 +209,7 @@ def compare_candidate_structures(rows, examples, *, online=False, checkpoints=No
             else:
                 row.pop(field, None)
     summary = {**structural, "policy_version": STRUCTURE_POLICY_VERSION}
+    summary["failed_pairs"] = sum(pair["status"] == "alignment_failed" for item in rows for pair in item.get("structure_pairs", ()))
     summary["compared_count"] = sum(bool(row.get("structure_alignment")) for row in rows)
     summary["independent_alignments"] = sum(independent_structure_score(row.get("structure_alignment")) is not None
                                             for row in rows)

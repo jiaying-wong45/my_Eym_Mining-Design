@@ -106,7 +106,8 @@ def check_case(work, case, models):
                 or r.get("substrate_smiles") != directed_input(m["reaction"])
                 or r.get("direction") != (m["reaction"].get("direction") or "as_written")
                 or r.get("model_signature") != model_key(r["model"], config.get(r["model"], {}))
-                or r.get("status") not in ("ok", "truncated", "structure_missing")
+                or r.get("status") not in ("ok", "structure_missing")
+                or (r.get("status") == "ok" and r.get("encoded_length") != r.get("original_length"))
                 for r in rows
             )
         )
@@ -150,7 +151,11 @@ def check_case(work, case, models):
     rows = records["rows"]
     verify_values(m, ids, models, rows, task, case)
     data = check_export(at, rows)
-    del at
+    # The full workbench history can contain thousands of annotated candidates.
+    # Release it before each independent reopen so only one result is resident.
+    total, overall = len(m["union"]), len(m["overall_ranking"]["ranking"])
+    del at, m, result
+    gc.collect()
     reopened, trace2, result2 = run_workbench(work, case, attempt=case)
     if (
         task != trace2["task_id"]
@@ -159,7 +164,8 @@ def check_case(work, case, models):
         or before["ranks"] != ranks(result2["multichannel"], read(artifact))
     ):
         raise ValueError("Reopen changed the calculation or rankings")
-    del reopened
+    del reopened, result2
+    gc.collect()
     after = snapshot(work, case, after=True)
     if after != before:
         raise ValueError("Rank or export changed after P2")
@@ -173,8 +179,8 @@ def check_case(work, case, models):
         reopened=True,
         export=True,
         ids=ids,
-        total=len(m["union"]),
-        overall=len(m["overall_ranking"]["ranking"]),
+        total=total,
+        overall=overall,
         rank_hash=after["ranks"],
         file_hashes=after["files"],
     )

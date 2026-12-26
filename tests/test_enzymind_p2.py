@@ -38,6 +38,10 @@ def native(model, key, raw=0):
 
 def fake_dispatch(folder, model, profile, inputs):
     values = [native(model, item["prediction_key"], i) for i, item in enumerate(inputs)]
+    for item,value in zip(inputs,values):
+        n=len(item["sequence"])
+        fields=dict(spans=[[0,n]],windows=1,covered=n,network_words=n,hidden_rows=n,features=1024,nodes=n,token_count=n)
+        value["residue_proof"]=dict(sequence_id=item["sequence_id"],branches={k:fields for k in ("3mer","DEKP_tokens","DEKP_graph","ProtT5")})
     return list(reversed(values)), dict(calculation=p2.input_signature(inputs), origin="test", reused=False)
 
 
@@ -222,8 +226,8 @@ class PipelineTests(unittest.TestCase):
         self.ids = [r["sequence_id"] for r in self.m["union"]]
         result = self.run_model(["UniKP"])["UniKP"]
         self.assertEqual(result[self.ids[0]]["status"], "invalid_input")
-        self.assertEqual(result[self.ids[1]]["status"], "truncated")
-        self.assertEqual(result[self.ids[1]]["encoded_length"], 1000)
+        self.assertEqual(result[self.ids[1]]["status"], "ok")
+        self.assertEqual(result[self.ids[1]]["encoded_length"], 1001)
         self.assertEqual(len(self.calls.call_args.args[-1][0]["sequence"]), 1001)
         self.rx.pop("substrate_smiles")
         self.assertEqual(self.run_model()["DLKcat"][self.ids[0]]["status"], "input_pending")

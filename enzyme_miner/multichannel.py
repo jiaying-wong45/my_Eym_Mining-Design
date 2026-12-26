@@ -23,7 +23,7 @@ from .checkpoints import input_signature
 from .compatibility.inputs import CHEBI_SDF, provenance, pull, read_json, restore_chebi
 from .enzymind_p0 import workbench_p0_decision
 from .mining_frozen import (
-    COMPLETE_EC, CURRENT_LIBRARY, CURRENT_SHA256, annotation_index, annotation_links, in_library, library_context,
+    COMPLETE_EC, CURRENT_LIBRARY, CURRENT_SHA256, retrieval_revision, link_exact, annotation_index, annotation_links, in_library, library_context,
 )
 from .mining_library import freeze_uniprot_library, manifest_receipt
 from .mining_ranking import DEFAULT_R7_RERANKER, RERANKERS, rank_mined_union
@@ -258,6 +258,10 @@ def plan_agent_target(request, species, index, inventory, config, resolver, *, s
             blocked[name] = structure_issue or "缺少可核验的完整反应结构。"
     elif not row:
         blocked["homology"] = "未找到具有明确方向的 Rhea 记录，无法选择独立参考酶。"
+    if (chemistry and not identifier and not row and retrieval_revision()[0] != "original"
+            and chemistry.get("reaction_smiles")):
+        # A verified directed structure can be searched without an accession.
+        supplied_structure = chemistry["reaction_smiles"]
     if annotation_issue:
         blocked["annotation"] = annotation_issue
     step = annotation_plan[1][0] if annotation_plan else {}
@@ -346,7 +350,12 @@ def full_similarity(target, key, threshold, library, metadata, legacy_index):
     lookup = target.get("structural_lookup") or search_catalogue(
         catalogue, target.get("index_query", f"RHEA:{key}"), threshold)
     structure_only = target.get("structure_only") or key.startswith("smiles_") and not target.get("reaction_record")
+    if (structure_only and retrieval_revision()[0] != "original" and target.get("reaction_smiles")
+            and (target.get("supplied_structure") or target.get("requested_input", "").count(">") == 2)):
+        structure_only = False
     curated = set() if structure_only else {row["rhea"] for row in legacy_index["reactions"]}
+    if target.get("mask_direct"):
+        curated -= {r["rhea"] for r in lookup["matched_reactions"] if r.get("drfp_tanimoto")==1}
     hits, queries = similarity_candidates(lookup["matched_reactions"], library,
         annotation_index(CURRENT_LIBRARY, metadata["sha256"]), curated)
     return {"complete": True, "status": "complete" if lookup["matched_reactions"] else "no_hits",
@@ -368,7 +377,7 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         raise ValueError("未知 R7 重排策略。")
     config = read_json(AGENT_CONFIG)
     if checkpoints is not None:
-        checkpoints = checkpoints.section("mining_" + input_signature([config, CURRENT_SHA256])[:16])
+        checkpoints = checkpoints.section("mining_" + input_signature([config, CURRENT_SHA256, retrieval_revision()])[:16])
     run_id = input_signature(str(checkpoints.directory))[:32] if checkpoints is not None else uuid4().hex
     output = checkpoints.directory if checkpoints is not None else AGENT_WORK / "runs" / run_id
     options = agent_options(output, online)
@@ -402,6 +411,19 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
     if planned is None:
         return None
     key, target = planned
+    if (os.environ.get("ENZYME_MINER_LONGSEQ_RUN") in {"M00","M11"}
+            and os.environ.get("ENZYME_MINER_MASK_DIRECT") == "1"):
+        if not target.get("reaction_smiles"):
+            raise ValueError("No directional reaction to mask")
+        chemistry = target["reaction_smiles"]
+        key = "smiles_" + fingerprint(chemistry)[:24]
+        target = {**target, "dynamic": True, "reaction_record": None, "annotation_plan": None,
+                  "index_query": chemistry, "supplied_structure": True, "mask_direct": True,
+                  "blocked_channels": {"homology": "屏蔽参考对照", "annotation": "屏蔽直接注释对照"}}
+        target["reaction"] = {**target["reaction"], "rhea_direction": None, "rhea_masters": [], "ec": []}
+        step_references = ()
+        review_references = None
+        target.pop("seeds", None)
     public_result = None
     if candidate_lookup_online and target.get("annotation_plan"):
         from threading import Lock
@@ -551,6 +573,11 @@ def execute_multichannel(request, species, online, resolver, emit, *, strict=Fal
         rows = read_json(options.output / detail["candidate_file"]) if "candidate_file" in detail else []
         receipt = read_json(options.output / detail["status_file"]) if "status_file" in detail else {}
         initial_count = len(rows)
+        if channel == "annotation" and retrieval_revision()[0] != "original" and getattr(options, "frozen_context", None):
+            def allowed(record):
+                return (not requested_species or matching_taxon(record, requested_species)
+                        or str(record.get("taxonomy_id")) in taxon_ids)
+            rows = [link_exact(row, options.frozen_context[0], allowed) for row in rows]
         if requested_species and channel != "annotation":
             rows = [row for row in rows if any(matching_taxon(record, requested_species) or
                                                str(record.get("taxonomy_id")) in taxon_ids
@@ -969,6 +996,8 @@ def with_full_domains(union, sources, library_path):
         if candidate["sequence_id"] not in library["proteins"]:
             candidate["pfam_full_scan_status"] = "outside_frozen_library"
             candidate["pfam_full_domains"] = []
+            from .enzymind_p0_report import scanned_candidate
+            candidate.update(scanned_candidate(candidate))
             continue
         rows = domain_evidence(domains.get(candidate["sequence_id"], ()), candidate["length"], links)
         candidate["pfam_full_scan_status"] = "hit" if rows else "no_hits"
@@ -1435,6 +1464,9 @@ def run_channel(args, config, cases=None):
                         for profile in set(re.findall(r"PF\d{5}", str(row.get("pfam") or ""))):
                             profiles.setdefault(profile, []).append(checksum)
                     reference_query = {"scope": "references_selected_before_retrieval", "seeds": len(seeds)}
+                elif (current and search_only and not target.get("reaction_record")
+                      and retrieval_revision()[0] != "original"):
+                    return unavailable("无可核验参考，独立检索通道照常执行。")
                 elif target.get("dynamic") and current and search_only:
                     seeds, profiles = frozen_reference_seeds(target["reaction_record"], library, database, lib_path)
                     reference_query = {"scope": "frozen_library", "cited_seeds": len(seeds)}

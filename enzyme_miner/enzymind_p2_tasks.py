@@ -12,12 +12,13 @@ from tools.cci_job import lock
 from .checkpoints import input_signature
 from .enzymind_p2 import MODELS, P2, config_profiles, predict_p2, read
 from .sources import ROOT, write_json
+from .enzymind_p2_transport import LONG_ROOT
 from .workbench_tasks import worker_is_running
 
 
 def workspace():
     path = Path(os.environ.get("ENZYME_MINER_P2_OUTPUT", P2 / "workbench_live")).resolve()
-    if not path.is_relative_to(P2.resolve()) or path == P2.resolve():
+    if not ((path.is_relative_to(P2.resolve()) and path!=P2.resolve()) or (path.is_relative_to(LONG_ROOT.resolve()) and path!=LONG_ROOT.resolve())):
         raise ValueError("Invalid P2 workspace")
     return path
 

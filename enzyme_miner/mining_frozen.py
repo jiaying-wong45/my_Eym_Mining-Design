@@ -3,6 +3,9 @@
 from collections import defaultdict
 from functools import lru_cache
 import re
+import os
+import json
+from pathlib import Path
 
 from .sources import ROOT, digest
 
@@ -13,11 +16,65 @@ RHEA_ID = re.compile(r"(?:RHEA:)?(\d+)", re.I)
 COMPLETE_EC = re.compile(r"\d+\.\d+\.\d+\.\d+")
 
 
+def snapshot_path():
+    value = os.environ.get("ENZYME_MINER_LIBRARY_OVERLAY")
+    return Path(value).resolve() if value else None
+
+
+def retrieval_revision():
+    legacy = os.environ.get("ENZYME_MINER_LONGSEQ_RUN") in {"R00", "R10", "G00", "M00"}
+    path = snapshot_path()
+    return ["original" if legacy else "exact-v1", digest(path) if path else None]
+
+
+def apply_overlay(library, sha, path):
+    """Overlay annotations only. All sequence-based indices still require the original hash."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data["schema"] != 1 or data["base_sha256"] != sha or not data["receipts"] or not all(
+            r["complete"] and r["total"] == r["received"] > 0 for r in data["receipts"]):
+        raise ValueError("Mismatched protein index or incomplete provider pages")
+    records = data["records"].copy()
+    for sid, protein in library["proteins"].items():
+        for record in protein["records"]:
+            if record.get("database") != "UniProtKB":
+                continue
+            x = records.pop(record["accession"], None)
+            if (not x or x["sequence_id"] != sid or x["taxon"] != str(record["taxonomy_id"])
+                    or str(x["version"]) != str(record["entry_version"])):
+                raise ValueError("Mismatched sequence, taxon or entry version")
+            refs = x["xrefs"]
+            record["uniprot_aliases"] = sorted(set(x["secondary"]) | set(record.get("uniprot_aliases", [])))
+            record["pdb"] = sorted(set(refs.get("PDB", [])) | set(record.get("pdb", [])))
+            aliases = set(filter(None, (record.get("refseq") or "").split(";")))
+            record["refseq"] = ";".join(sorted(aliases | set(refs.get("RefSeq", []))))
+            for attr, db in (("interpro", "InterPro"), ("pfam", "Pfam")):
+                record[attr] = list(dict.fromkeys([*record.get(attr, []), *refs.get(db, [])]))
+    if records:
+        raise ValueError("Overlay contains unknown accessions")
+
+
+def link_exact(row, library, accepts=None):
+    """Use records from other sources only on equal full sequences within scope."""
+    protein = library["proteins"].get(row["sequence_id"])
+    if not protein or protein["sequence"] != row["sequence"]:
+        return row
+    records = [r for r in protein["records"] if not accepts or accepts(r)]
+    if not records:
+        return row
+    return {**row, "records": [*row.get("records", ()), *records]}
+
+
 def library_context(path):
     from .ezhit_full_worker import read_library
 
     library, sha = read_library(path)
-    return library, {"version": library["source"].get("release"), "sha256": sha,
+    extra = {}
+    version = library["source"].get("release")
+    if (overlay := snapshot_path()) and Path(path).resolve() == CURRENT_LIBRARY.resolve():
+        apply_overlay(library, sha, overlay)
+        extra = {"snapshot_sha256": digest(overlay)}
+        version += "+" + extra["snapshot_sha256"][:12]
+    return library, {**extra, "version": version, "sha256": sha,
                      "manifest_sha256": digest(path), "sequences": len(library["proteins"]),
                      "source_records": library["accessions"], "complete": library["complete"]}
 

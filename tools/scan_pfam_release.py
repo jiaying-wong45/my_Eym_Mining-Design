@@ -112,7 +112,7 @@ def run(args):
     from pyhmmer import easel, hmmer, plan7
 
     progress(0, PFAM_COUNT, "Verifying the complete official Pfam-A archive")
-    archive = fetch_pfam(args.cache, require_cached=args.require_cached_archive)
+    archive = fetch_pfam(getattr(args,"archive_cache",args.cache), require_cached=args.require_cached_archive)
     proteins, library_hash = load_targets(args.library, easel)
     key = sha256(f"v1:{library_hash}:{PFAM_MD5}:{pyhmmer.__version__}:{args.batch_size}".encode()).hexdigest()
     saves = args.cache / key

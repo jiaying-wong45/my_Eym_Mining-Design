@@ -7,6 +7,7 @@ from .enzymind_p2_tasks import context, directory, history, state, submit
 
 LABELS = {
     "ok": "全长",
+    "incomplete_input": "输入覆盖未通过",
     "truncated": "原版裁剪",
     "structure_missing": "缺匹配结构",
     "input_pending": "输入待确认",
@@ -64,7 +65,9 @@ def display(folder, choices):
                 "候选": r["accession"],
                 "模型": r["model"],
                 "kcat (s⁻¹)": r.get("kcat"),
-                "状态": LABELS.get(r["status"], r["status"]),
+                "状态": "实验扩展" if r.get("experimental") else LABELS.get(r["status"], r["status"]),
+                "输入方法": {"whole":"整链一次推理","residue_windows":"全位置分窗融合"}.get(r.get("method"),""),
+                "成功窗口": r.get("successful_windows"),
                 "底物 SMILES": r.get("substrate_smiles"),
                 "权重来源": r.get("weight_source"),
                 "来源": SOURCES.get(r["source"], r["source"]),

@@ -106,6 +106,11 @@ def main():
                     raise ValueError("DEKP validation failed")
                 dump(prior,checked)
             cmd+=["--confirm-native-units","--confirm-structure-mapping","--skip-replay"]
+        measured=req["kind"] not in ("legacy","independent")
+        if measured:
+            sys.path.insert(0,str(Path.cwd()))
+            from enzymind_full_inputs import stage_adapter
+            cmd[1]=str(stage_adapter(script,work,env,model,compare=req.get("compare",False)))
         cmd+=["--input",str(inp),"--output",str(dest)]
         progress(0,n,model+" "+req["kind"])
         subprocess.run(cmd,cwd=work,env=env,check=True)
@@ -127,7 +132,14 @@ def main():
                         or x["prediction_unit"]!="s^-1" or x["raw_scale"]!=("log2_s^-1" if model=="DLKcat" else "log10")):
                     raise ValueError("unverified physical unit")
         shutil.copyfile(dest,out/"kcat.csv")
-        shutil.copyfile(dest.with_suffix(".csv.run_config.json"),out/"native.json")
+        if measured:
+            traces={}
+            for r in inputs:
+                f=work/"coverage"/(r["sequence_id"]+".json")
+                if f.exists():
+                    traces[r["prediction_key"]]=json.loads(f.read_text())
+            manifest["residue_proofs"]=traces
+        dump(out/"native.json",manifest)
     ok=sum(r["prediction_status"]=="OK" for r in predicted)
     check=dict(model=model,scope=req["scope"],kind=req["kind"],count=n,ok=ok,failed=n-ok,
                input_sha256=manifest["input_sha256"],output_sha256=manifest["output_sha256"],

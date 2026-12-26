@@ -1,0 +1,401 @@
+{
+  "version": "InterPro 111.0 / Pfam 39.0",
+  "source": "https://ftp.ebi.ac.uk/pub/databases/interpro/current_release/interpro.xml.gz",
+  "sha256": "2717f2a2bf4763a34b215b5ad3bf89677a8166b1f54692452486fcc5b17f0e03",
+  "entry_type": "Family",
+  "level": "family",
+  "scope": "Direct top-level InterPro Family entries with enzyme activity GO annotations in observed proteins. No substrate specificity implied.",
+  "families": [
+    {
+      "id": "IPR000872",
+      "name": "Tafazzin",
+      "profiles": [
+        "IPR000872"
+      ],
+      "evidence": {
+        "GO:0016746": "acyltransferase activity"
+      }
+    },
+    {
+      "id": "IPR000888",
+      "name": "dTDP-4-dehydrorhamnose 3,5-epimerase-like",
+      "profiles": [
+        "IPR000888"
+      ],
+      "evidence": {
+        "GO:0008830": "dTDP-4-dehydrorhamnose 3,5-epimerase activity"
+      }
+    },
+    {
+      "id": "IPR001731",
+      "name": "Delta-aminolevulinic acid dehydratase",
+      "profiles": [
+        "IPR001731"
+      ],
+      "evidence": {
+        "GO:0004655": "porphobilinogen synthase activity"
+      }
+    },
+    {
+      "id": "IPR001733",
+      "name": "Peptidase S26B",
+      "profiles": [
+        "IPR001733"
+      ],
+      "evidence": {
+        "GO:0008233": "peptidase activity"
+      }
+    },
+    {
+      "id": "IPR001834",
+      "name": "NADH:cytochrome b5 reductase-like",
+      "profiles": [
+        "IPR001834"
+      ],
+      "evidence": {
+        "GO:0016491": "oxidoreductase activity"
+      }
+    },
+    {
+      "id": "IPR002213",
+      "name": "UDP-glucuronosyl/UDP-glucosyltransferase",
+      "profiles": [
+        "IPR002213"
+      ],
+      "evidence": {
+        "GO:0008194": "UDP-glycosyltransferase activity"
+      }
+    },
+    {
+      "id": "IPR002220",
+      "name": "DapA-like",
+      "profiles": [
+        "IPR002220"
+      ],
+      "evidence": {
+        "GO:0016829": "lyase activity"
+      }
+    },
+    {
+      "id": "IPR002410",
+      "name": "Peptidase S33",
+      "profiles": [
+        "IPR002410"
+      ],
+      "evidence": {
+        "GO:0008233": "peptidase activity"
+      }
+    },
+    {
+      "id": "IPR003816",
+      "name": "Nitrate reductase, gamma subunit",
+      "profiles": [
+        "IPR003816"
+      ],
+      "evidence": {
+        "GO:0008940": "nitrate reductase activity"
+      }
+    },
+    {
+      "id": "IPR004363",
+      "name": "Methylglyoxal synthase",
+      "profiles": [
+        "IPR004363"
+      ],
+      "evidence": {
+        "GO:0008929": "methylglyoxal synthase activity"
+      }
+    },
+    {
+      "id": "IPR004378",
+      "name": "F420H(2)-dependent quinone reductase",
+      "profiles": [
+        "IPR004378"
+      ],
+      "evidence": {
+        "GO:0016491": "oxidoreductase activity"
+      }
+    },
+    {
+      "id": "IPR004723",
+      "name": "8-amino-7-oxononanoate synthase, Archaea/Proteobacteria type",
+      "profiles": [
+        "IPR004723"
+      ],
+      "evidence": {
+        "GO:0008710": "8-amino-7-oxononanoate synthase activity"
+      }
+    },
+    {
+      "id": "IPR004960",
+      "name": "Bacterial lipid A biosynthesis acyltransferase",
+      "profiles": [
+        "IPR004960"
+      ],
+      "evidence": {
+        "GO:0016740": "transferase activity"
+      }
+    },
+    {
+      "id": "IPR005320",
+      "name": "Peptidase S51",
+      "profiles": [
+        "IPR005320"
+      ],
+      "evidence": {
+        "GO:0008236": "serine-type peptidase activity"
+      }
+    },
+    {
+      "id": "IPR005552",
+      "name": "Scramblase",
+      "profiles": [
+        "IPR005552"
+      ],
+      "evidence": {
+        "GO:0017128": "phospholipid scramblase activity"
+      }
+    },
+    {
+      "id": "IPR007213",
+      "name": "Methyltransferase Ppm1/Ppm2/Tcmp",
+      "profiles": [
+        "IPR007213"
+      ],
+      "evidence": {
+        "GO:0008168": "methyltransferase activity"
+      }
+    },
+    {
+      "id": "IPR007315",
+      "name": "GPI mannosyltransferase 2",
+      "profiles": [
+        "IPR007315"
+      ],
+      "evidence": {
+        "GO:0000009": "alpha-1,6-mannosyltransferase activity",
+        "GO:0004376": "GPI mannosyltransferase activity"
+      }
+    },
+    {
+      "id": "IPR008183",
+      "name": "Aldose 1-/Glucose-6-phosphate 1-epimerase",
+      "profiles": [
+        "IPR008183"
+      ],
+      "evidence": {
+        "GO:0016853": "isomerase activity"
+      }
+    },
+    {
+      "id": "IPR008729",
+      "name": "Phenolic acid decarboxylase",
+      "profiles": [
+        "IPR008729"
+      ],
+      "evidence": {
+        "GO:0016831": "carboxy-lyase activity"
+      }
+    },
+    {
+      "id": "IPR010451",
+      "name": "Acetoacetate decarboxylase",
+      "profiles": [
+        "IPR010451"
+      ],
+      "evidence": {
+        "GO:0016829": "lyase activity"
+      }
+    },
+    {
+      "id": "IPR012110",
+      "name": "Pyruvate decarboxylase/indolepyruvate decarboxylase-like",
+      "profiles": [
+        "IPR012110"
+      ],
+      "evidence": {
+        "GO:0016831": "carboxy-lyase activity"
+      }
+    },
+    {
+      "id": "IPR016542",
+      "name": "Phosphatidylinositol N-acetylglucosaminyltransferase, GPI19/PIG-P subunit",
+      "profiles": [
+        "IPR016542"
+      ],
+      "evidence": {
+        "GO:0017176": "phosphatidylinositol N-acetylglucosaminyltransferase activity"
+      }
+    },
+    {
+      "id": "IPR016900",
+      "name": "Alpha-2-glucosyltransferase Alg10",
+      "profiles": [
+        "IPR016900"
+      ],
+      "evidence": {
+        "GO:0106073": "dolichyl pyrophosphate Glc2Man9GlcNAc2 alpha-1,2-glucosyltransferase activity"
+      }
+    },
+    {
+      "id": "IPR018191",
+      "name": "4-oxalocrotonate tautomerase",
+      "profiles": [
+        "IPR018191"
+      ],
+      "evidence": {
+        "GO:0016853": "isomerase activity"
+      }
+    },
+    {
+      "id": "IPR018584",
+      "name": "Glycosyltransferase family 87",
+      "profiles": [
+        "IPR018584"
+      ],
+      "evidence": {
+        "GO:0016758": "hexosyltransferase activity"
+      }
+    },
+    {
+      "id": "IPR020471",
+      "name": "Aldo-keto reductase",
+      "profiles": [
+        "IPR020471"
+      ],
+      "evidence": {
+        "GO:0016491": "oxidoreductase activity"
+      }
+    },
+    {
+      "id": "IPR020946",
+      "name": "Flavin monooxygenase-like",
+      "profiles": [
+        "IPR020946"
+      ],
+      "evidence": {
+        "GO:0004499": "N,N-dimethylaniline monooxygenase activity"
+      }
+    },
+    {
+      "id": "IPR022485",
+      "name": "2-succinyl-6-hydroxy-2,4-cyclohexadiene-1-carboxylate synthase",
+      "profiles": [
+        "IPR022485"
+      ],
+      "evidence": {
+        "GO:0070205": "2-succinyl-6-hydroxy-2,4-cyclohexadiene-1-carboxylate synthase activity"
+      }
+    },
+    {
+      "id": "IPR025993",
+      "name": "Ceramide glucosyltransferase/diacylglycerol beta-galactosyltransferase",
+      "profiles": [
+        "IPR025993"
+      ],
+      "evidence": {
+        "GO:0016757": "glycosyltransferase activity"
+      }
+    },
+    {
+      "id": "IPR026770",
+      "name": "Ribonuclease kappa",
+      "profiles": [
+        "IPR026770"
+      ],
+      "evidence": {
+        "GO:0004521": "RNA endonuclease activity"
+      }
+    },
+    {
+      "id": "IPR026856",
+      "name": "Sialidase family",
+      "profiles": [
+        "IPR026856"
+      ],
+      "evidence": {
+        "GO:0004308": "exo-alpha-sialidase activity"
+      }
+    },
+    {
+      "id": "IPR026898",
+      "name": "Intramembrane metalloprotease PrsW",
+      "profiles": [
+        "IPR026898"
+      ],
+      "evidence": {
+        "GO:0008233": "peptidase activity"
+      }
+    },
+    {
+      "id": "IPR027519",
+      "name": "Kynurenine formamidase, vertebrates/fungi-type",
+      "profiles": [
+        "IPR027519"
+      ],
+      "evidence": {
+        "GO:0004061": "arylformamidase activity"
+      }
+    },
+    {
+      "id": "IPR032465",
+      "name": "2-amino-3-carboxymuconate-6-semialdehyde decarboxylase",
+      "profiles": [
+        "IPR032465"
+      ],
+      "evidence": {
+        "GO:0016831": "carboxy-lyase activity"
+      }
+    },
+    {
+      "id": "IPR044152",
+      "name": "NADPH dehydrogenase YqjM-like",
+      "profiles": [
+        "IPR044152"
+      ],
+      "evidence": {
+        "GO:0003959": "NADPH dehydrogenase activity"
+      }
+    },
+    {
+      "id": "IPR045170",
+      "name": "MTOX",
+      "profiles": [
+        "IPR045170"
+      ],
+      "evidence": {
+        "GO:0016491": "oxidoreductase activity"
+      }
+    },
+    {
+      "id": "IPR045247",
+      "name": "Oxidoreductase Oye-like",
+      "profiles": [
+        "IPR045247"
+      ],
+      "evidence": {
+        "GO:0016491": "oxidoreductase activity"
+      }
+    },
+    {
+      "id": "IPR050351",
+      "name": "Bacteriophytochrome/Sensor protein kinase WalK/GraS-like",
+      "profiles": [
+        "IPR050351"
+      ],
+      "evidence": {
+        "GO:0000155": "phosphorelay sensor kinase activity"
+      }
+    },
+    {
+      "id": "IPR050398",
+      "name": "Heme sensor protein HssS/ArlS-like",
+      "profiles": [
+        "IPR050398"
+      ],
+      "evidence": {
+        "GO:0000155": "phosphorelay sensor kinase activity"
+      }
+    }
+  ]
+}

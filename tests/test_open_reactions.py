@@ -556,7 +556,8 @@ class OpenReactionTests(unittest.TestCase):
         self.assertTrue(step["reference_resolved_ambiguity"])
 
     def test_chinese_name_normalization_preserves_coefficients_and_reverse_arrow(self):
-        reaction = "乙醇 + 乙酸 ← 2 乙酸乙酯 + 水"
+        # Use an unregistered synonym so this exercises the mocked refresh, even with local aliases.
+        reaction = "乙醇 + 乙酸 ← 2 待解析酯名 + 水"
         events = []
         compound = {"chebi": "CHEBI:27750", "name": "ethyl acetate", "source": "fixture"}
         with patch("enzyme_miner.compound_names.resolve_compound_name", return_value=(compound, "ok")) as lookup, \
@@ -564,7 +565,7 @@ class OpenReactionTests(unittest.TestCase):
             normalized = normalize_reaction_names(reaction, [reaction], True,
                                                  lambda tool, status, **data: events.append(data))
         self.assertEqual(normalized, "ethanol + acetate ← 2 CHEBI:27750 + h2o")
-        lookup.assert_called_once_with("乙酸乙酯", True, microspecies={})
+        lookup.assert_called_once_with("待解析酯名", True, microspecies={})
         self.assertEqual(events[0]["english_name"], "ethyl acetate")
 
     def test_english_alias_uses_verified_members_and_microspecies(self):
@@ -940,8 +941,9 @@ class OpenReactionTests(unittest.TestCase):
             resolve("甘油 → 甘油酸\n乳糖 → 葡萄糖")
 
     def test_name_refresh_preserves_separate_equation_boundaries(self):
-        first = "乙醇 + 乙酸 → 乙酸乙酯 + 水"
-        second = "乙酸乙酯 + 水 → 乙醇 + 乙酸"
+        # Use an unregistered synonym so this exercises the mocked refresh, even with local aliases.
+        first = "乙醇 + 乙酸 → 待解析酯名 + 水"
+        second = "待解析酯名 + 水 → 乙醇 + 乙酸"
         compound = {"chebi": "CHEBI:27750", "name": "ethyl acetate", "source": "fixture"}
         with patch("enzyme_miner.compound_names.resolve_compound_name", return_value=(compound, "ok")):
             normalized = normalize_reaction_names(first + "\n" + second, [first], False, lambda *_args, **_kwargs: None)

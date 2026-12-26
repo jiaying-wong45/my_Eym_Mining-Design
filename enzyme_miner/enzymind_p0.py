@@ -470,6 +470,8 @@ def launch_native(request, profile, workspace, emit=None, retry_missing=False, c
     receipts = [workspace]
     if prior := os.environ.get("ENZYME_MINER_P0_PRIOR_MODELS"):
         receipts.extend(sorted(Path(prior).glob("*/native")))
+        if os.environ.get("ENZYME_MINER_LONGSEQ_RUN") == "R11":
+            receipts.extend(sorted((ROOT/"results/EnzyMind_P0/p0_v3/workbench/models").glob("*/native")))
     for outcomes, available_assets in chain.from_iterable(native_outputs(request, path, profile) for path in receipts):
         for key in ids & outcomes.keys():
             item = outcomes[key]

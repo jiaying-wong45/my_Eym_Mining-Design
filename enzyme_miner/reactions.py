@@ -1,6 +1,7 @@
 """Match a user-specified reaction against the archived Rhea release."""
 
 import csv
+import os
 import hashlib
 import json
 import re
@@ -219,6 +220,14 @@ def normalize(name):
         name = variants[0]
     if name not in ALIASES:
         name = re.sub(r"(?<!\w)[αβ](?=[,-])", lambda match: {"α": "alpha", "β": "beta"}[match[0]], name)
+    if os.environ.get("ENZYME_MINER_LONGSEQ_RUN") != "G00":
+        # Preserve anomer and D/L prefixes when resolving neutral sugar synonyms.
+        sugars = {"棉子糖": "raffinose", "棉籽糖": "raffinose", "蔗糖": "sucrose", "乳糖": "lactose",
+                  "葡萄糖": "glucose", "半乳糖": "galactose", "果糖": "fructose", "甘露糖": "mannose",
+                  "核糖": "ribose", "木糖": "xylose", "阿拉伯糖": "arabinose"}
+        if (term := re.fullmatch(r"((?:alpha-|beta-)?(?:d-|l-)?)([一-龥]+)", name)) and term[2] in sugars:
+            if term[1] or name not in ALIASES:
+                return term[1]+sugars[term[2]]
     if synonyms := re.fullmatch(r"(.+?)\s*\(([^()]+)\)", name):
         base, alias = (value.strip() for value in synonyms.groups())
         if alias in ALIASES and ALIASES.get(base, base) == ALIASES[alias]:
