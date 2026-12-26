@@ -1,0 +1,30 @@
+{
+  "model": "CatPred",
+  "device": "cuda",
+  "requested": 56,
+  "ok": 56,
+  "failed": 0,
+  "assets": "fc77395355c5afc06523cc6df5270954a980cdc62f09799ed961d3d7af5d5d65",
+  "seeds": 9,
+  "weight_count": 88,
+  "files": {
+    "pilot_0.csv": "757a6c5bd80f5d4f5efde004d1e472e31ff511273d189c2c539dfa93a1616a0f",
+    "pilot_10.csv": "9c8bbd429052de5ef6dc6e1133817a86d490bbfd09f9f7d64a44c8789a2644b0",
+    "pilot_20.csv": "58297e180f694ed6fd9292dfa328f9adddd0e10a07d94ba73bf6cc116da19abe",
+    "pilot_30.csv": "dc8f5c35383b4d33566292cf093cb2de060e8d3478cda9443b3bd94d187dd763",
+    "pilot_40.csv": "9db59a22f00780d0795bf17bbf27969fbc6609a7657c8abf0ae0d12d33d5fd9c",
+    "pilot_50.csv": "9088adae223c31fb0c0d49be334d55b1736be39a3f694d6032dc3f22a3dd8852",
+    "pilot_60.csv": "72196678c864f0e8c7259b1fe2b506aa9af838b9437eaa4f2c30809e63f9f57f",
+    "pilot_70.csv": "5cd5cfbaaf70f6859b8773c252e6f78c897b74876886d197299b5e85a745c4d1",
+    "pilot_80.csv": "ac56f94f6222ee6f51ffc56c533cf2a32b0277c99a67834ae56152e1a19674ee",
+    "rest_0.csv": "d18888f5c44ed339df6b0ce3c35bc31dcef6197467a07d64a61024515a03dcbf",
+    "rest_10.csv": "226188eb893ceb1ab453abc36a2adbf07f156144d7f076ae380c4ec5811f732f",
+    "rest_20.csv": "5389b839bd0d73f578f6700ad418295ebf4c3878313959f2a7527f53414ece1e",
+    "rest_30.csv": "f0e3f81750bcca670d6ca364264d40ea8a6da8f29d647c7edca1310847fc19b4",
+    "rest_40.csv": "2765a2d794469abf95c634d59e48f248bae2207ebe07ee523f8424d4dc1e3ca3",
+    "rest_50.csv": "49d8879f85080a3deb12b3c542575d62e1402298bbfe74f09a77478326ff3f13",
+    "rest_60.csv": "060c3766596ce180a535f7dd95eb3ccd337e419122a83fcbe6316709ce9fbbb6",
+    "rest_70.csv": "612e51c1af3318b8934e6fbee015f1e97492f4a3c6d6a814e3e421bf20470588",
+    "rest_80.csv": "213dd7cef6b0f00c75763da49d9ffc4b00c8235c2adb3158cc398581a0bb6f8a"
+  }
+}
