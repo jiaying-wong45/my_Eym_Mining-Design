@@ -1,0 +1,69 @@
+{
+  "schema": "enzymind.expert.v1",
+  "model": {
+    "name": "CatPred",
+    "revision": "1.0.1-seed0-model0-esm2-v1-author-esm2-full-v1",
+    "artifact_sha256": "cd77579e4446a2dafbdf846fa9563fc71ea1a733be1dba7e4d0276095682d5b2",
+    "endpoint": "kcat",
+    "unit": "log10_s^-1"
+  },
+  "reaction": {
+    "rhea_direction": null,
+    "smiles": "O.OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O>>OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@](O)(CO)[C@@H](O)[C@@H]1O",
+    "substrate_smiles": "OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O"
+  },
+  "request_id": "f4407b19b6b5083054dea604cca7571b870f3ba5d594c440641f6e06b59cd55f",
+  "source": "live",
+  "predictions": [
+    {
+      "sequence_id": "1d12cf759ca9b0ed953dadd9f1a8e04abb5411bfccaf201d4f4692c86032af44",
+      "status": "ok",
+      "score": 0.9697889988770755
+    },
+    {
+      "sequence_id": "43bacab6dfe32291aa925390f4a9d155b45f53a5c8bc149dd7d407ae3af7d070",
+      "status": "ok",
+      "score": -0.857024337333889
+    },
+    {
+      "sequence_id": "49ae1276e3cb7018fc555e1fa4d884a7de4616fcb81c8225021f459b8c0781e1",
+      "status": "ok",
+      "score": 0.8053522687412796
+    },
+    {
+      "sequence_id": "5aee8c6489197f6c56a0f3bb0e5664f0b594824ee43b9ce07bed6773b55b82a4",
+      "status": "ok",
+      "score": -0.7406996708067879
+    },
+    {
+      "sequence_id": "89ef9c0967ed6afdb29f9ba71da21d1231ef258b90b9e4412983461433f16463",
+      "status": "ok",
+      "score": -1.3044056837634048
+    },
+    {
+      "sequence_id": "a3fdb03b2301b49c34a61d2ff95449e8f42a1ad7add0e119b719ef5359597637",
+      "status": "ok",
+      "score": -1.450926367054463
+    },
+    {
+      "sequence_id": "b40b7545154f9087ffd195db5c0a1ac421ac70289145cd8d3998404d4142728d",
+      "status": "ok",
+      "score": 0.22154189719400563
+    },
+    {
+      "sequence_id": "dd7c8a40e2a25c1d19a0962b5eecb8ac8930af7aa0d35e123d50ecec9c8dc687",
+      "status": "ok",
+      "score": 0.38804030025182656
+    },
+    {
+      "sequence_id": "deecbb85fb1cac7139522c84a1a8ee44272bdec1ec50e0dcb2f9fe89ba9c391c",
+      "status": "ok",
+      "score": 0.04200543743078233
+    },
+    {
+      "sequence_id": "ed237e5339cd7f25f6e02491b8a1efefc8ffa3fc5ba0829efc243cd1803b706c",
+      "status": "ok",
+      "score": 0.06274087264312156
+    }
+  ]
+}
