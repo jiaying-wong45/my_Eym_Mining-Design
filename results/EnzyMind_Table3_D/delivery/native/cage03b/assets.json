@@ -1,0 +1,40 @@
+{
+  "input_sha256": "d0ac1aa45575af6d1586b8a86f33dad435ee0847927e278838aaa60b93b25447",
+  "seeds": [
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "checkpoints": {
+    "40": "80ff9be1f2f302f3ee444895687e0ab4187a6fad348df03a5c9814f06eb348ed",
+    "41": "4e6bb2224317b5d3536763fa1cdb55d24980c9d773334ddf634a30b6a02ebeba",
+    "42": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "43": "43a3523dfdef6d7ce4114035f93804f58ebff92777d9e190783a18f476187b2a",
+    "44": "d118695430094c82655ca1b1991c93487b4cf38e92c1e28da272accb5de0630a"
+  },
+  "esm_sha256": "8ef856e1a237ee3f995442df997a962e70057faadecf38fc0c8561bd3c2f4324",
+  "source_sha256": {
+    "infer.py": "0770693b94e9b18f4ab88ccedaac086003307fce3dfe4dfae62d80283684d2a9",
+    "evaluate.py": "46dd0a7b3f15376e135754033f7e759be4d9b8f68f78b63801e87413808a43ab",
+    "feature/main.py": "816863072bfe502f14d5dfc632d48d938cf1cb4f26ea693da06b4e777aaea2da",
+    "repro/run_feature_local.py": "571702f81754b8d08776bae6210f885b4c819006114ee12c39b2b7bfaaf2bf0b",
+    "enzymecage/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "enzymecage/attention.py": "388db15eac48ac4c6251879b3b1be695bbe632ab1be3040e45df7cfaf2a3ca95",
+    "enzymecage/base.py": "abdfe7875a2b0c49032031dbc54915c435ed0bda895e0cce14c92be0be7421de",
+    "enzymecage/baseline.py": "a8a3b7abaf347e7089e87b1a89d0ca94bdffb10fa4fc4a5ec9901e1f3dcb961b",
+    "enzymecage/dataset/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "enzymecage/dataset/baseline.py": "0ebd354b5ba05c0d8ee9f6c23c03d88b4a81ad3b8657e5b15b70e38a05b62806",
+    "enzymecage/dataset/geometric.py": "8428fae9fe3d8debf0571e4421f466d878a075d6c39e90acad2773832639906e",
+    "enzymecage/gvp/__init__.py": "b00e7695c7794f61127214a1fa53e7be3d8508ea26aab25db8948a3d8d18b27d",
+    "enzymecage/gvp/atom3d.py": "194f3ac6da4c4392801aca57eb47fc78e8c53ceda19ce0aabe897d4d16c246ff",
+    "enzymecage/gvp/data.py": "41e24418ccc55dedca57b1906cd8463961e11d3f9d975f6af9ea7fbc99f62965",
+    "enzymecage/gvp/gvp_dataset.py": "35a6a078d31592e91af35fb144ef4b9409617650b9c3e2ecfa710edf9d5e8b05",
+    "enzymecage/gvp/prepare_feature.py": "410e6ec64909d62de1cb3942bfa49bc4aafe6be7700374cd03477a5474ec552a",
+    "enzymecage/interaction.py": "1e03b0a4bcf5bf68019c9af4542bb673eb8f8f717427b652674ac88bc706ada3",
+    "enzymecage/model.py": "e7a765b79353ad01fbd19bfa798acafd8558806f3f666df6f4e2fa1ae1e305bd",
+    "enzymecage/rxn_similarity.py": "aa1e8ba972b284071c2c6790fce8eb1dc42a13f9fd30aaa9919632d5ef6824a0",
+    "enzymecage/schnet.py": "39489c710d53cc9e4c05e0dedffc19a2179c58e3ac3bb54374194f40129e446c"
+  }
+}

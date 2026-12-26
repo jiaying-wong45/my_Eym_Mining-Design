@@ -1,0 +1,9 @@
+{
+  "model": "EzHit",
+  "ok": 28,
+  "failed": 0,
+  "device": "cuda",
+  "input": "73b77b36668b2c39d1bc7131fbaa63907ea65f7e7e490db49633523364a64530",
+  "output": "5514fc087d5c213e647a20d45185acb2bab14153b494db41f57c6e04a7dc7467",
+  "protocol": "corrected_v3_ezhit_general"
+}

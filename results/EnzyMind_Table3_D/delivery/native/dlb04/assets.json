@@ -1,0 +1,13 @@
+{
+  "checkpoint_sha256": "df5f6ab139b7a73557c6b1ba84e06dc28a120315409328631fc0887d364f786b",
+  "source_sha256": {
+    "model.py": "63dd6c56c07fc691b717befe800bb893e0d8aed17c67b58fffd30983f35fd508",
+    "prediction_for_input.py": "5268b767bbcc5d206193e5008bde0eab5ab27b450ce7e1b0182097b16d21a496"
+  },
+  "input_sha256": "c4c83c6d9b66348ca2a1d39e5791ad8fa4c4ee31a1566bb169ab08503544cd1a",
+  "n_total": 38,
+  "n_success": 31,
+  "n_failed": 7,
+  "output_sha256": "c4a8dc0571dce4f35332bf58b979edda98465f384d09aee763716ae7c95dd288",
+  "model_files": {}
+}

@@ -1,0 +1,118 @@
+{
+  "version": "mode-D v2",
+  "seed": 17,
+  "fit_pair_cap": 1024,
+  "datasets": {
+    "A00": {
+      "selected": 25,
+      "conflicting_keys": 0,
+      "clean": 25
+    },
+    "A01": {
+      "selected": 14112,
+      "conflicting_keys": 0,
+      "clean": 14112
+    },
+    "A02": {
+      "selected": 36406,
+      "conflicting_keys": 0,
+      "clean": 36406
+    },
+    "A03": {
+      "selected": 450,
+      "conflicting_keys": 0,
+      "clean": 450
+    },
+    "A04": {
+      "selected": 797,
+      "conflicting_keys": 7,
+      "clean": 677
+    },
+    "A05": {
+      "selected": 522,
+      "conflicting_keys": 0,
+      "clean": 522
+    },
+    "A06": {
+      "selected": 139,
+      "conflicting_keys": 0,
+      "clean": 139
+    },
+    "A07": {
+      "selected": 499,
+      "conflicting_keys": 0,
+      "clean": 499
+    },
+    "A08": {
+      "selected": 2771,
+      "conflicting_keys": 1,
+      "clean": 2736
+    },
+    "A09": {
+      "selected": 667,
+      "conflicting_keys": 0,
+      "clean": 667
+    },
+    "A10": {
+      "selected": 4347,
+      "conflicting_keys": 0,
+      "clean": 4347
+    },
+    "A11": {
+      "selected": 652,
+      "conflicting_keys": 0,
+      "clean": 652
+    },
+    "A13": {
+      "selected": 17296,
+      "conflicting_keys": 0,
+      "clean": 17296
+    },
+    "A14": {
+      "selected": 2988,
+      "conflicting_keys": 1,
+      "clean": 2986
+    },
+    "A15": {
+      "selected": 2446,
+      "conflicting_keys": 0,
+      "clean": 2446
+    },
+    "B01": {
+      "selected": 1740,
+      "conflicting_keys": 0,
+      "clean": 1740
+    },
+    "B03": {
+      "selected": 158,
+      "conflicting_keys": 1,
+      "clean": 48
+    },
+    "B04": {
+      "selected": 8362,
+      "conflicting_keys": 378,
+      "clean": 5857
+    }
+  },
+  "source_sha256": {
+    "A00.csv.gz": "2e358efbba0c85daa7a2f0e5951cc0519b370bf0d8f848fb099c74479ce502b3",
+    "A01.csv.gz": "8fbb5b114880795d1d91dd1234a84d05f3c95d3f1c1e6d1c8a43a17bf8559648",
+    "A02.csv.gz": "09345e4f9edf91409c65ca7550eb8461e7bd7e7bbfd0a939032fc7d70e272a87",
+    "A03.csv.gz": "fec7abf5f8fb8262c6c45a34d57466f9321293339d52945c878bf219f0589833",
+    "A04.csv.gz": "9dcf0f98bafe3786b016132ecc61ca4a550d449b40c7146c402f527519707509",
+    "A05.csv.gz": "ca4d4ee005f318d91416947e77a71db110e12fd5aa340443bc65cfadb6802324",
+    "A06.csv.gz": "4ebdbe8dec05ab37447ee23140062c7c4c0dc5dd824c60d31d004ab2cc955141",
+    "A07.csv.gz": "9b97197b59dda0bc5d6a4bac387701d74621990720e5ba1a0d253f9b7ae612b5",
+    "A08.csv.gz": "e8fcf9ccedf3c7ba8ee1eb2d4a1088b5a54ec9bb04131b13fa566d237c15c87f",
+    "A09.csv.gz": "c7d8f0eafbcc4ec56a5a0543ef2272a5b0a1fac159023c6a5383840fcd68d416",
+    "A10.csv.gz": "2c33cb9223e6491c05db2643b80d0738f140dca182cda545522f0ba2d157d04c",
+    "A11.csv.gz": "c5802d274be5ffdb9e430a18b6e3dd539e0480b31a51bcb86bb9b44b2682bb35",
+    "A13.csv.gz": "69fc1913a82d748ef2bdf7aa6f5778852dc12800ab70d6c0fe2087571094a4a6",
+    "A14.csv.gz": "674f2a8c12ca69ec1e24d1aa8ef91e5abfea11b69583af034f01861dd1353272",
+    "A15.csv.gz": "c2bf5fe54cec28200986706f447886743a9760422bae372e38a8c4501e765923",
+    "B01.csv.gz": "39b1b58d8aca2831804a21b7160ebd88f78f9066912eb0ed3c1092024ccbef4d",
+    "B02.csv.gz": "69152c86f15c07b8fcd720a0bb2a2080fb6dd8415a701b1ebce3ccd03ef8979c",
+    "B03.csv.gz": "17271d238c23445aa684c7ec61c2d01d1ed9e2f53b659921b3f0d6eded84ede9",
+    "B04.csv.gz": "53706eda287e9bfd15a1ae375b77cc16a5f03ba7b6fb9ebdfacc2446b53c5448"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "316c8ebdcd02f58327d4": {
+    "sequence_hash": "316c8ebdcd02f58327d4",
+    "uniprot": "Q0VTL7",
+    "protein_sha256": "06980acfd609994c74c9f0794b121428deaa13f9ee9d3c18ac97925945eba055",
+    "complex_sha256": "48b98bb08e3bac411f2a2222573438adbba4d3cdbad60ce64aafe8843e0ea690",
+    "native_dock_index": "0",
+    "atoms": 2606,
+    "extracted_sha256": "9052547d6606feb3422eb5fbc529c685259701347c969f65daf2ff621a244070"
+  },
+  "3445459ce069bbac107d": {
+    "sequence_hash": "3445459ce069bbac107d",
+    "uniprot": "A0AB33YZC0",
+    "protein_sha256": "3667c36e3c527f63a63037e02f1cc397acce7b318c6edcaeeeb68373d1b6155b",
+    "complex_sha256": "316b61e2a91e6ae70d600185f7232a55515759fec31a945e3957147c21e21ea8",
+    "native_dock_index": "1",
+    "atoms": 2201,
+    "extracted_sha256": "f0ebc1839c0aa0bfca54946962c76ec3908fec874a608c233e51c03eac4e498e"
+  },
+  "04e777e670e6f21f636d": {
+    "sequence_hash": "04e777e670e6f21f636d",
+    "uniprot": "S5T9L0",
+    "protein_sha256": "ffe17976c07db94218eda568af3a9b4c8143c2b6bd49d34a04219babc3fe5031",
+    "complex_sha256": "cd5434380899c29846da87fe774230c159bc49932bb705da6adf289b10c3ea41",
+    "native_dock_index": "2",
+    "atoms": 2190,
+    "extracted_sha256": "ce099e1d1fa0a903f25e3ad63f4a9bfdb1eeb44c5ddf3fabd3fced5d5bd2d85a"
+  },
+  "cdabd5db8845c8d4feb2": {
+    "sequence_hash": "cdabd5db8845c8d4feb2",
+    "uniprot": "R9QZL3",
+    "protein_sha256": "3eec21f0f26562465fb5a2ae8c8365d7cf949c8abddae220608eab03340bd833",
+    "complex_sha256": "9e953e8c70f44bc25a15ce02fd64cf7e020a9c262f8d5150777c65460a555224",
+    "native_dock_index": "3",
+    "atoms": 1701,
+    "extracted_sha256": "0f25587ed6e741faa424682c29225bcdd95e345c7f4daa4ef4e056dca5023f4e"
+  },
+  "70d90fde4ebb49ba0dd0": {
+    "sequence_hash": "70d90fde4ebb49ba0dd0",
+    "uniprot": "A0AB33Z3L8",
+    "protein_sha256": "4f28c439825dcbed0bec2257c9d451f2c923510f5560eed42ab0dfe36059c7ff",
+    "complex_sha256": "16d1acdc2b2f89f91566f21fd25515d7e47a480a7126414fd5d265ab9741db42",
+    "native_dock_index": "4",
+    "atoms": 2116,
+    "extracted_sha256": "6ea9f7a187ad6a22ea6e9785c4f08df3ecb2e6a709132e9c4cae527306b845c8"
+  },
+  "900fdcfd90b340dd0f20": {
+    "sequence_hash": "900fdcfd90b340dd0f20",
+    "uniprot": "Q0VT77",
+    "protein_sha256": "83f669d5d91a0e3fcb59fbc5c703ae8d122d93cc1fd176eda86054a1cb27558a",
+    "complex_sha256": "8bed66f5c3255cf744297418dbe47a0b6671def4683879be8152246976c44156",
+    "native_dock_index": "5",
+    "atoms": 2455,
+    "extracted_sha256": "8e98867785c3230be85ec8e86fda43c89d90c813a7ba85f71c1b339ecdb3fbee"
+  },
+  "179395ad6ff90e2645bf": {
+    "sequence_hash": "179395ad6ff90e2645bf",
+    "uniprot": "A0AB33Z3P6",
+    "protein_sha256": "33c7857b4dfb8126a86d9b73732b28d2eff149506d277d7bc9e76e3977339177",
+    "complex_sha256": "b8dd7bb54a22cca0716e79242f16b5c3263c3ee0dbf9e4050f74650bd14f4d57",
+    "native_dock_index": "6",
+    "atoms": 2159,
+    "extracted_sha256": "5788352baf04733d1fed352b46ddce402875a903bc7ba9541be7f967897d147b"
+  },
+  "bfd17fd3ebeb5bc3d8cb": {
+    "sequence_hash": "bfd17fd3ebeb5bc3d8cb",
+    "uniprot": "R9R099",
+    "protein_sha256": "eb9009168fdae2c955f8a01d48fb8bf73ae3e22c168f7236f29efc83d76d6a0e",
+    "complex_sha256": "0e9ea0eaa1daa9c2442c5272b5c992177d6ad64986605f95eb88d5c3497c4387",
+    "native_dock_index": "7",
+    "atoms": 2227,
+    "extracted_sha256": "f973642183a5eb19f99091740909937bfc1e136a2b716784a27b0c7cdb40d537"
+  },
+  "1a6b86fb671ce3a05728": {
+    "sequence_hash": "1a6b86fb671ce3a05728",
+    "uniprot": "A0AB33Z0C5",
+    "protein_sha256": "7b16f42109e54a5ae0c016f717c623b4d0bfe5948451ead34290252c098093fd",
+    "complex_sha256": "26a458fe401c3598916deb6e695e3cb22b4725f572d076c04ea6d7c927a72260",
+    "native_dock_index": "8",
+    "atoms": 2269,
+    "extracted_sha256": "14779d2158592fc9de30024c56767815528cd333de353724c30a8c200e8355d2"
+  },
+  "0cdc6ba91722308a0142": {
+    "sequence_hash": "0cdc6ba91722308a0142",
+    "uniprot": "A0A1Y0IHK7",
+    "protein_sha256": "26dc04c429f19fe70a8776006824197c61734ed494adaa4cc6e46f39474588f5",
+    "complex_sha256": "aeb044bd347acc905b8e81dcf13e1dfd0c51211120b2383664882d5fff7fbacb",
+    "native_dock_index": "9",
+    "atoms": 2380,
+    "extracted_sha256": "92df86c5bd6d5bd930ae04ce3eb23229969517e16803b8a1a8023f2187607df3"
+  },
+  "9f8c70fae9ab6acaa85f": {
+    "sequence_hash": "9f8c70fae9ab6acaa85f",
+    "uniprot": "Q0VLQ1",
+    "protein_sha256": "07f30fefa6bf8f6a1f060a5fe63d20e1c275eab54ae8ed0bc6e3502712c99a05",
+    "complex_sha256": "8fba36f869aa9db9068565ccd6b4222845fa012a5f3116df2774144200362c0f",
+    "native_dock_index": "10",
+    "atoms": 2283,
+    "extracted_sha256": "af841f2d0169209f349422492ed3f6cd716b8bd72b501cb6b886fe2a7d32d831"
+  },
+  "2ea8d63bb639d8b4eded": {
+    "sequence_hash": "2ea8d63bb639d8b4eded",
+    "uniprot": "Q0VQ49",
+    "protein_sha256": "c47f0e7e9f14a7c45ac988b9b3fc50a0707879b11ea61e4b0f247e5fc0d22eb3",
+    "complex_sha256": "d0cc41b8ada1e88a7938b567f2ee6b71a468b141bffe3a5a6229132613ab4085",
+    "native_dock_index": "11",
+    "atoms": 3848,
+    "extracted_sha256": "9af906c9b6e535ea5dada06502d08c63b005b3cf44ec64c9f12b367f981f9684"
+  },
+  "7364c548f354a5c07448": {
+    "sequence_hash": "7364c548f354a5c07448",
+    "uniprot": "W0M2H4",
+    "protein_sha256": "b72265b9150bb9b82d445bce8670c8003ce8f35d89b1e8118f460beacc91ce4b",
+    "complex_sha256": "fdc0ebc264aaf326d986c19ead1332cae0f26b4c3a15d19850ce6b4dcef90b38",
+    "native_dock_index": "12",
+    "atoms": 3219,
+    "extracted_sha256": "8fdd0ba6632c5e1c176268cdc1a7f41f2dcbc2141b04f7faf67b8676c803eef1"
+  },
+  "0857e9d26cde2e15938b": {
+    "sequence_hash": "0857e9d26cde2e15938b",
+    "uniprot": "A0A0G3FEK2",
+    "protein_sha256": "1f78dcbcb51eabb6a3535b417b9cf88a48495ea7ed428861084935e96b6f9fb8",
+    "complex_sha256": "6efcebf470a02b4fabe7fe67e603379ead9ca04905265638db518616ceba13e5",
+    "native_dock_index": "13",
+    "atoms": 2599,
+    "extracted_sha256": "3e062c00cb8e246f71ad1a1d60d12d2fa921cdb2403f94da62e4cf4396524c8b"
+  },
+  "0ee8c786955e26c9df8d": {
+    "sequence_hash": "0ee8c786955e26c9df8d",
+    "uniprot": "A0AAQ1G6F0",
+    "protein_sha256": "e5e559f42f19993c729c95fdb21846cceaebdc14322e1492585d479dff6f5be4",
+    "complex_sha256": "91facd0c07caf1988cf0fce28292fc114fba7b5dd6e8249106af64a5a3641bb2",
+    "native_dock_index": "14",
+    "atoms": 2337,
+    "extracted_sha256": "9805c9d7c8a8fa79ed493a15263bc277fffe3a33279f79cc1a3e43c96f9dc9bc"
+  },
+  "3238d01cf9925a3d4d32": {
+    "sequence_hash": "3238d01cf9925a3d4d32",
+    "uniprot": "A0A0B5KGV8",
+    "protein_sha256": "483f8e33715e79e65a34f83fb2690bfdb7b6c2f69e7b7917a3eab5b3b5cfa3b4",
+    "complex_sha256": "66562f968ade19fe1e9b957416d62f3348901c6a39c76ed53c373f8531d9f5a0",
+    "native_dock_index": "15",
+    "atoms": 1891,
+    "extracted_sha256": "b676868c09dd8f0425c0eb904c75b8c40d083f0b148bf1b40b106416387db7e8"
+  },
+  "76458acdefcb12073544": {
+    "sequence_hash": "76458acdefcb12073544",
+    "uniprot": "Q0VL01",
+    "protein_sha256": "4ee5f297009f7b1a6cff3dc28b41822ad09c6b3c9f981578e08f689413202c2f",
+    "complex_sha256": "00a5e13392ab1c39097ed09355128f2c456795a4ecb3b0cf009264b7202ad13a",
+    "native_dock_index": "16",
+    "atoms": 3745,
+    "extracted_sha256": "dbc847abe258ccb3053f8fef78dd2abb1ac88fd1def450c3f464020fb5ff6219"
+  },
+  "ac7d1879dd390b21e71b": {
+    "sequence_hash": "ac7d1879dd390b21e71b",
+    "uniprot": "Q0VL36",
+    "protein_sha256": "c974f940761061121029a78a7b1efce8d869f139a36583b088c9b2d40b084aa9",
+    "complex_sha256": "ba768dd612aa9ec42ff9a21b3d4e12e68e8c7b001b0df3628e08eddd0ef199f9",
+    "native_dock_index": "17",
+    "atoms": 2221,
+    "extracted_sha256": "808fc41a8d8af72c42c61eca679df534ef842ec7a5327e228cdb1c44a5dee7a1"
+  },
+  "e4c874cc5cbe9b11d720": {
+    "sequence_hash": "e4c874cc5cbe9b11d720",
+    "uniprot": "S5T995",
+    "protein_sha256": "3da43dc9a4db3f5cc8601b86dc58dbfc98d1679f1ce049024593d98fc1874cb8",
+    "complex_sha256": "69b7aadc9310d9d2db597176a32783533ffcf766fb3234e2aa18501db674f6d5",
+    "native_dock_index": "18",
+    "atoms": 1656,
+    "extracted_sha256": "ea1144f4c9921c86f5c81b2743358042f3f6df496634df5d49bc8f3a3ddf1c26"
+  },
+  "2a2543a1c891c7333d31": {
+    "sequence_hash": "2a2543a1c891c7333d31",
+    "uniprot": "Q0VLK5",
+    "protein_sha256": "ff36915556a947e837a7d80936b1d95e0249b3a8079b9bc013d0f4c83100f083",
+    "complex_sha256": "e2aa1dd3d575a4d67b40ce533698823a59243ffc191ace0d9fc74d6705f33602",
+    "native_dock_index": "19",
+    "atoms": 1526,
+    "extracted_sha256": "5b0b4833ed005c486a5d6bea49128f46a91ab9f9bc35b7f35b7d72bca7b72dda"
+  },
+  "8f27f034f786f94a5cd9": {
+    "sequence_hash": "8f27f034f786f94a5cd9",
+    "uniprot": "Q0VQA3",
+    "protein_sha256": "20d5f8703e0feb54212260c4404e9e5032b1590c5e63e50ccaf53bb541dac4a9",
+    "complex_sha256": "edb4b6349d575678744bc4b3daebafc5b8f80f95089f39d97b691e30a52e2d50",
+    "native_dock_index": "20",
+    "atoms": 2469,
+    "extracted_sha256": "49cf31e29724b3303f133d70da28193bf91721b6e517187dbdc15d5cdb103b2d"
+  }
+}

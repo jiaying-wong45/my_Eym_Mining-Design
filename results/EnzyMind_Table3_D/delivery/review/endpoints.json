@@ -1,0 +1,36 @@
+{
+  "sources": {
+    "B02_Lewis_Halogenase/raw/oc9b00835_si_005.xlsx": "d3f7c8a2b7a8679a530a5cb5c638bc6e732131a7e859371b4fbac32a04f667be",
+    "B02_Lewis_Halogenase/raw/oc9b00835_si_004.xlsx": "f3f0aa1ad64eb3dfcc26959c43072f39b0559483f7c9e11d5c285346fe38a125",
+    "A12_CATNIP_BioCatSet1/author_processed/reaction_table.csv": "ac7690417a85115c8ea6893dc7dc692492279b7688ea0af70f0d523e371995d4",
+    "A11_HaloS/experiment/reactions.csv": "76dabcb4b8bbc915ebd777833477078fef948ae831aeb5b896d6c1d26832e279",
+    "B01_PpEST_CSIRO/PpEST_collated_activity_mean.csv": "6616fe74b910db09b5bfa29e5f3e3bba7391f0ae5924d2092c21668a5f96f8dc"
+  },
+  "A12": {
+    "rows": 356,
+    "flags": {
+      "": 130,
+      "X": 226
+    },
+    "unreported_is_negative": false
+  },
+  "B02": {
+    "sequences": 93,
+    "linked": 52,
+    "assays": 1262,
+    "unique_pairs": 607,
+    "queries": 61,
+    "potential_comparisons_with_replicate_means": 53,
+    "extra_cells_D": 0,
+    "upper_bound_in_separate_protocol": 16,
+    "note": "同研究、同序列的转化率记录。原可溶性任务无指定底物。同底物同卤盐、重复测量按均值仅估算可比组数，尚未引入标签。与 A05/A06 同源，须防止重复评价。"
+  },
+  "A11": {
+    "source": 89,
+    "unchanged": 89
+  },
+  "B01": {
+    "n": 1740,
+    "single_butyrate_mean_matches": 18
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "model": "DEKP",
+  "scope": "Table3_D_afa08",
+  "kind": "legacy",
+  "count": 2583,
+  "ok": 2583,
+  "failed": 0,
+  "input_sha256": "780ed0ef157fc38fc0b246269923b2e939a684f17a56c6d0c3c5212ade816f31",
+  "output_sha256": "e98bde16ac1c9f4e102543f43e3970c64a43275e85e22c8ed142ec8a8deb4e25",
+  "device": "cuda:0"
+}

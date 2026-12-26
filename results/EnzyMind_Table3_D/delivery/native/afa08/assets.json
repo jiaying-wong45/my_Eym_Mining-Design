@@ -1,0 +1,30 @@
+{
+  "checkpoint_id": "DEKP/custom/kcat/seed3407_bs256/best+ET_latent",
+  "input_sha256": "780ed0ef157fc38fc0b246269923b2e939a684f17a56c6d0c3c5212ade816f31",
+  "output_sha256": "e98bde16ac1c9f4e102543f43e3970c64a43275e85e22c8ed142ec8a8deb4e25",
+  "source_sha256": {
+    "train_dekp.py": "0758b1c000aeecda9040498ae0b81575dee770045207612122104700adc825fe",
+    "extract_embeddings.py": "945822cf5f7a345adb535301576b7f8ed448d6b5a11d5f1ce0a12b26500ca856",
+    "pretrain_reproduce.py": "33de4cce8ac55d65f6150e9d1214e6cc23af05c87bd73a1b95c1aeb2da78ca0e",
+    "extract_dssp_feature.py": "86983158c4874d00c1fb6cf7433926b3c591badfe75dc8fda5f0aeb29e54c8e1",
+    "extract_molformer_feature.py": "215a7e923d636f1352f80bad506459a80279746ac98b2a7bacbb4119a64690c3",
+    "extract_pdb_feature.py": "33999cd47cde5c9da6e463406a553df8e6d307c56c1612c24f37ce1eda2efdd5",
+    "extract_prott5_feature.py": "093cb63a6b801117e087587db7da449f4dd07e548cb7bf3cb991fa7a87bac981",
+    "extract_pst_feature.py": "f31bf16423a672ae28e61f49d25e37072239379a206fa684b678b0449e0d03f5",
+    "extract_smiles_trfm_features.py": "9a8aec9b0813d5e5ad14b629bb596bda335e93d5d8fc2ee2757879a6fb241181"
+  },
+  "n_total": 2583,
+  "n_success": 2583,
+  "n_failed": 0,
+  "native_units_confirmed": true,
+  "structure_mapping_confirmed": true,
+  "model_files": {
+    "best.pt": "3ecf833b2352c018902ee3e68043bda706c1a13c59f6796839db0e0cf4626174",
+    "ET_latent.joblib": "b8b9b4c84ddf4c681c2efd45faf446d3e5ea913c11d2c8628f0432c221773cd0",
+    "config.json": "04affe06e7320ace6abd12d4f815238c0acbff8564a0b707d04d21f1e42d0566",
+    "latest.pt": "fb741a4da4f4d19f2e7111f21d43f4d23b7cde712f56ebacc8734267be84d33e",
+    "split_seed3407.tsv": "ea1717a797aca7fdd3f572b12ce445be75a0aaad6cec34da8eb9344eb85e0a13",
+    "test_predictions.csv": "395487a9cdc53e98c3d7a599690dcc2f21c334e02753d0148a278c99feb7f9b2",
+    "metrics.csv": "0efc1e23ff2b8f150a9551e5b49392d0d60b0939bd0aad7f9aa1e19c7fc063c0"
+  }
+}

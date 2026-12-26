@@ -1,0 +1,15 @@
+{
+  "model": "EnzymeCAGE",
+  "input": "d0ac1aa45575af6d1586b8a86f33dad435ee0847927e278838aaa60b93b25447",
+  "files": {
+    "predictions_seed40.csv": "add0ee5e19509b58ea7e268d6de874d2d71b33991fbd60e482c3488911a55acb",
+    "predictions_seed41.csv": "0916cc1f65ddfdafde947ca945428322be34d8208d0e0939d9e5d22a15ab73e3",
+    "predictions_seed42.csv": "e4cb89b9e236c54aea560c1f9468f727be505bb18e61350b9988ef5f17c6c324",
+    "predictions_seed43.csv": "0a60f9ddecb04e17afd0f9de3b9bc3c7c1a5e049351f4cdae0c9bb3096dae975",
+    "predictions_seed44.csv": "acd05909c339fbdca81024f23a9c7fc5fd5dac3120635aa9cfa6da5cec0cdefc"
+  },
+  "ok": 1,
+  "failed": 0,
+  "seeds": 5,
+  "structure": "25a6fc50a717ef1262c617e266c40f1320e871bf9acd8a0a4c4267bce6ffd2e6"
+}
