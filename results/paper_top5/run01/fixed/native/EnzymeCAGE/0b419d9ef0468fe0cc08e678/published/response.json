@@ -1,0 +1,179 @@
+{
+  "schema": "enzymind.expert.v1",
+  "model": {
+    "name": "EnzymeCAGE",
+    "revision": "seed42-epoch19-esmc-v1-native-pocket-esmc-v1",
+    "artifact_sha256": "8ab2bb4bdbde2adff9949bf645daf4292cabe4095273b1022aadc7c292ef24c2",
+    "endpoint": "reaction_match_structure",
+    "unit": "probability"
+  },
+  "reaction": {
+    "rhea_direction": null,
+    "smiles": "O.O=[N+]([O-])c1ccc(O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)cc1>>O=[N+]([O-])c1ccc(O)cc1.OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+    "substrate_smiles": "O=[N+]([O-])c1ccc(O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)cc1"
+  },
+  "request_id": "0b419d9ef0468fe0cc08e678bfad9866d3246f894a3dbd21d20b556e77fd3e03",
+  "source": "live",
+  "predictions": [
+    {
+      "sequence_id": "9cc7e6427dbe91804d13dfd97255563795f0a9a578f66d8ee2821bd5bf5f8ad3",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "9df2997bc73d26c3c801046f3fef25deee95040d0427072bf9241a22b921ce86",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "9fc91e794b60132430707ba3b1d2f6dcb705ba3b30fa881ca4036ade566e1298",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "9fef38d8f00cfdc5cd693631dd20ce48a4749c35541b40c9a3ef42383e522084",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "a14576c1537f8863324103665bc836eb2398072ecda9d8b8245c18dd8dbe3019",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "a1a908ab685d1a6c47e3a87c3c318c3e5fab25abb551df5692c5c582433c3837",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "a3bfddaf9eab26658678fd9af364701b480a2cf8ab870425a26c3c6ad8694d9f",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "ab7c4a4ac3063e51492c5d9b131de4f92d03d6a627b0b73b4b4f98e678abe1e4",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "abd1884bfd169c764898a69d0384aa0d947e1c67a8226c2c88731616801159ce",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "b00840470304650642fd6eb7660edce0f9db13a8169f24680c1570b516e9dbc2",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "b0a387437160af220f85d6b0f669a0f82cfc7abb1e0a356711503f99135c1b11",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "b2dd14e54d03755f565bf239bbb3f051b559722f1d754ae4f1eab1d654935978",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "b32bbf94a57e36239df28ab05f30f516d937218f68c8bfae65ec173a027c3a5b",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "b3667ac2794dd01548863032a6f7d2404930156043787c15567dae55b68d55a8",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "b4247caa3e7d6de77f0d2b79cf9b77475892cc9c10b46e6e609c2e1ac8d793a7",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "b52333fe5d1d617931a75ddef7f37b7a7a6ee5daed1b4b1f8790c8a2ee63bab8",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "b57cc8f848f24861630e1a7cab71d966be87002e253e1ca0a5122086301352b2",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "b8b317bfe2cf29e5e16acd44fa039e9cf5f7dd3fcb7b934a2da01ef1dc2e93b6",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "ba55b611bbbcfe166c1e01123c2ab72a1191fa0b80d508b592da29ee0995bb58",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "bfa3ccc63ab39263f0d36fc672e3e886fba98dd44631bc88e359eeaa717daf5e",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "c002aa0d2e5cace5fdad41a703ba8d776382fc2da4402b144a6952dc719244f2",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "c26b367b0f1856bfc9ff1fea1ceaca65bd127243829573a34a194108993186f5",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "c49c146790ff912b4a56f57fdd65018aca3ad3ecc3de18ab47a1dd2429db7399",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "c8e1fef26c4c91cd0af58fb6cd9651c043e85031786bc9dc2967315902ddf3d7",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "d067f19cc09e73729def3d7d5ea2a4effe0c38b0ecf0534e2f3c46c2bd93d19d",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "d10e9cc3f1babf8db3bcf94470998d79ca8a1f58a5873ad21cee0a6cba039702",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "d16df6d9f231adf7df483765304094a2f76c0f9ccd3fbe8a3d741892c83f457a",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "d1a062a50c4111e76cb6ac596ea890d971768c80f1f2d51543fb01caaf59ee0a",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "d1c8362163c6be36b506d7cfb9afaf5afb57df64d8439f56ec38b39431752ece",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "d4fadbfe2f9d89c539dac3f11992b8b8362d13fbb6d8b9d4612b8920df9fe96d",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "dae30e6344cacd9eaceecb63187af5fdd165d0ca499b539d6ac0bca66097e274",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    },
+    {
+      "sequence_id": "db7018e8a430a7e2e426fc2e4f6d01708875d1a5376dfee52c943527f44f2754",
+      "status": "unavailable",
+      "reason": "cage_missing_structure"
+    }
+  ]
+}
