@@ -1,0 +1,8 @@
+{
+  "request_id": "f96de9aef3b4c8c3ac1bdce9d44ddc893beb5d7f336cb7d82933f55482cdd512",
+  "device": "cuda",
+  "requested": 32,
+  "scored": 0,
+  "inputs": [],
+  "response_sha256": "a37a04aecdc498d718cd3a7eff177bba2c27e0a89ff66535a28d0a1548f77cda"
+}
