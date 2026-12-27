@@ -1,0 +1,81 @@
+{
+  "request_id": "3beba698dacd3ac18d199091fe9b2345f4446e3b88b93928523e1ed19f5d700e",
+  "device": "cuda",
+  "requested": 9,
+  "scored": 8,
+  "inputs": [
+    {
+      "sequence_id": "e041148daff37f1681958e34cd37bb9b4d96cfce6a7d971094b79a931025f177",
+      "sha256": "b5f8281cee71fca4ae656ae706547bbd3a6f3e6347ed5f35bb1e3cdc3798dd97",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "e12fd75114fc24bde0e5c84c2a2bd77d6290bca39a204b76101a082f8037831f",
+      "sha256": "02b029424e4ed499eb670a6a56a337e227b8b848f53dae41c9b6f7a15366599a",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "eed659520c9d4c26079fcfc239730db14c3b43f2c35b3eb727f162c5345111de",
+      "sha256": "e9e45c7582bbe86d73471c8f81ab656a93842826dbfd083de5c4c7eb72ee7c4f",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "f394941c6d3bbf1077fef23ee1c2334aa2895803871474bc78f7429084d49915",
+      "sha256": "4adc26d0c47c2a47c044cbdae1bb5232e20af2d6c215008ad143b1b24c9680f2",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "f40d97dcabf79b86a16ee979de74c4be00de8c0f6dad5b4bc40ef23cb6600ead",
+      "sha256": "2d3320a0dc98f601f0f0f2483f67543aa700d85bc8fa1d5caad8d3dd3b2dfd35",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "f5f6b56d804d223d6f7bd8bb3ec49ff2de27612c82e889d47f4f318fb4211b95",
+      "sha256": "3ebc7bd62125061c4d75d36aa23b7b9cbb87ee62e01cd5279fdccc071ae59f82",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "f9e5b357b2dea6a05e9da0c5416da839de064e69b4370d1392befa80792add9a",
+      "sha256": "c38bd520c259fead5b34144184710559c80ad2b5c100ebc296ff827ffdb5b8f2",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    },
+    {
+      "sequence_id": "fc5d03a95827fe4ef09facddf9edd61d85ea7db2d34c3b7b94528a370e007f5b",
+      "sha256": "9294fa47eb36bdcbf9e1a927435fc58b3fda2ed619c9453a0ac6a2acc5d52bac",
+      "assets": {
+        "esm2_t33_650M_UR50D.pt": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+        "esm2_t33_650M_UR50D-contact-regression.pt": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575"
+      },
+      "mode": "native_esm2_generated"
+    }
+  ],
+  "response_sha256": "2a6f9f3dad6b2c388f1db39033827f730f84d582a8a7de11764bc095099f4b68"
+}
